@@ -1,0 +1,90 @@
+"""Download the Shakespeare and WikiText-2 corpora used by the tutorial."""
+
+from io import BytesIO
+import json
+from pathlib import Path
+import random
+from urllib.request import Request, urlopen
+from zipfile import ZipFile
+
+
+URL = "https://www.gutenberg.org/ebooks/100.txt.utf-8"
+DATA_DIR = Path(__file__).resolve().parent / "data"
+OUTPUT_PATH = DATA_DIR / "shakespeare_complete.txt"
+WIKITEXT_URL = "https://huggingface.co/datasets/ggml-org/ci/resolve/main/wikitext-2-raw-v1.zip"
+WIKITEXT_DIR = DATA_DIR / "wikitext"
+DOLLY_URL = "https://huggingface.co/datasets/databricks/databricks-dolly-15k/resolve/bdd27f4/databricks-dolly-15k.jsonl"
+DOLLY_RAW_PATH = DATA_DIR / "dolly-15k.jsonl"
+DOLLY_SAMPLE_PATH = DATA_DIR / "dolly-instructions-1000.jsonl"
+
+
+def main() -> None:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    if not OUTPUT_PATH.exists():
+        print(f"Downloading {URL}")
+        request = Request(URL, headers={"User-Agent": "tiny-llm-learning-project/1.0"})
+        with urlopen(request, timeout=30) as response:
+            text = response.read().decode("utf-8")
+
+        start_marker = "*** START OF THE PROJECT GUTENBERG EBOOK"
+        end_marker = "*** END OF THE PROJECT GUTENBERG EBOOK"
+        start = text.find(start_marker)
+        end = text.find(end_marker)
+        content_start = 0
+        if start >= 0:
+            marker_line_end = text.find("\n", start)
+            content_start = marker_line_end + 1 if marker_line_end >= 0 else len(text)
+        content_end = end if end >= content_start else len(text)
+        text = text[content_start:content_end].strip() + "\n"
+        OUTPUT_PATH.write_text(text, encoding="utf-8")
+        print(f"Saved {len(text):,} characters of Shakespeare to {OUTPUT_PATH}")
+    else:
+        print(f"Already downloaded: {OUTPUT_PATH}")
+
+    expected_files = ("wiki.train.raw", "wiki.valid.raw", "wiki.test.raw")
+    if all((WIKITEXT_DIR / name).exists() for name in expected_files):
+        print(f"Already downloaded: {WIKITEXT_DIR}")
+    else:
+        print(f"Downloading WikiText-2 from {WIKITEXT_URL}")
+        request = Request(WIKITEXT_URL, headers={"User-Agent": "tiny-llm-learning-project/1.0"})
+        with urlopen(request, timeout=60) as response:
+            archive_data = response.read()
+        WIKITEXT_DIR.mkdir(parents=True, exist_ok=True)
+        with ZipFile(BytesIO(archive_data)) as archive:
+            for filename in expected_files:
+                member = next((name for name in archive.namelist() if name.endswith(filename)), None)
+                if member is None:
+                    raise RuntimeError(f"{filename} was not found in the WikiText-2 archive")
+                contents = archive.read(member).decode("utf-8")
+                (WIKITEXT_DIR / filename).write_text(contents, encoding="utf-8")
+                print(f"Saved {len(contents):,} characters to {WIKITEXT_DIR / filename}")
+
+    if DOLLY_SAMPLE_PATH.exists():
+        print(f"Already prepared: {DOLLY_SAMPLE_PATH}")
+        return
+    if not DOLLY_RAW_PATH.exists():
+        print(f"Downloading instruction examples from {DOLLY_URL}")
+        request = Request(DOLLY_URL, headers={"User-Agent": "tiny-llm-learning-project/1.0"})
+        with urlopen(request, timeout=60) as response:
+            DOLLY_RAW_PATH.write_bytes(response.read())
+
+    records = [
+        json.loads(line)
+        for line in DOLLY_RAW_PATH.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    sample = random.Random(1337).sample(records, min(1000, len(records)))
+    with DOLLY_SAMPLE_PATH.open("w", encoding="utf-8") as output:
+        for record in sample:
+            prompt = record["instruction"].strip()
+            context = record.get("context", "").strip()
+            if context:
+                prompt += f"\n\nContext:\n{context}"
+            row = {"prompt": prompt, "response": record["response"].strip()}
+            output.write(json.dumps(row, ensure_ascii=False) + "\n")
+    print(f"Prepared {len(sample):,} instruction examples at {DOLLY_SAMPLE_PATH}")
+
+
+if __name__ == "__main__":
+    main()
+

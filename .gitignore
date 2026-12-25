@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+artifacts/
+
+# Downloaded training data (reproducible via download_data.py)
+data/shakespeare_complete.txt
+data/wikitext/
+data/dolly-15k.jsonl
+data/dolly-instructions-1000.jsonl
+
+# OS / editor files
+.DS_Store
+

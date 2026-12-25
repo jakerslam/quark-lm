@@ -1,0 +1,217 @@
+"""Train a tiny decoder-only language model from random initialization."""
+
+import argparse
+import math
+from pathlib import Path
+
+import torch
+
+from model import GPTLanguageModel
+from tokenizer import BPETokenizer, load_tokenizer
+
+
+PROJECT_DIR = Path(__file__).resolve().parent
+
+
+def choose_device(requested: str) -> torch.device:
+    if requested != "auto":
+        return torch.device(requested)
+    if torch.backends.mps.is_available():
+        return torch.device("mps")
+    if torch.cuda.is_available():
+        return torch.device("cuda")
+    return torch.device("cpu")
+
+
+def get_batch(
+    data: torch.Tensor, batch_size: int, block_size: int, device: torch.device
+) -> tuple[torch.Tensor, torch.Tensor]:
+    starts = torch.randint(len(data) - block_size, (batch_size,))
+    x = torch.stack([data[start : start + block_size] for start in starts.tolist()])
+    y = torch.stack([data[start + 1 : start + block_size + 1] for start in starts.tolist()])
+    return x.to(device), y.to(device)
+
+
+@torch.no_grad()
+def estimate_loss(
+    model: GPTLanguageModel,
+    train_data: torch.Tensor,
+    val_data: torch.Tensor,
+    batch_size: int,
+    block_size: int,
+    eval_iters: int,
+    device: torch.device,
+) -> dict[str, float]:
+    model.eval()
+    results = {}
+    for name, data in (("train", train_data), ("val", val_data)):
+        losses = []
+        for _ in range(eval_iters):
+            x, y = get_batch(data, batch_size, block_size, device)
+            _, loss = model(x, y)
+            losses.append(loss.item())
+        results[name] = sum(losses) / len(losses)
+    model.train()
+    return results
+
+
+def get_lr(step: int, total_steps: int, max_lr: float, warmup_steps: int) -> float:
+    min_lr = max_lr * 0.1
+    if warmup_steps > 0 and step <= warmup_steps:
+        return max_lr * step / warmup_steps
+    if total_steps <= warmup_steps:
+        return max_lr
+    progress = (step - warmup_steps) / max(1, total_steps - warmup_steps)
+    progress = min(1.0, max(0.0, progress))
+    cosine = 0.5 * (1.0 + math.cos(math.pi * progress))
+    return min_lr + (max_lr - min_lr) * cosine
+
+
+def save_checkpoint(
+    path: Path,
+    model: GPTLanguageModel,
+    model_config: dict,
+    tokenizer: BPETokenizer,
+    step: int,
+    val_loss: float,
+    optimizer: torch.optim.Optimizer | None = None,
+) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    state = {key: value.detach().cpu() for key, value in model.state_dict().items()}
+    payload = {
+        "model_config": model_config,
+        "model_state": state,
+        "tokenizer": tokenizer.to_dict(),
+        "step": step,
+        "val_loss": val_loss,
+    }
+    if optimizer is not None:
+        payload["optimizer_state"] = optimizer.state_dict()
+    torch.save(payload, path)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", type=Path, action="append", help="training text; repeat for multiple files")
+    parser.add_argument("--val-data", type=Path, default=PROJECT_DIR / "data/wikitext/wiki.valid.raw")
+    parser.add_argument("--output", type=Path, default=PROJECT_DIR / "artifacts/mixed-pretrain.pt")
+    parser.add_argument("--resume", type=Path, default=None, help="checkpoint to resume pretraining from")
+    parser.add_argument("--steps", type=int, default=3000)
+    parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument("--block-size", type=int, default=256)
+    parser.add_argument("--n-embd", type=int, default=192)
+    parser.add_argument("--n-head", type=int, default=6)
+    parser.add_argument("--n-layer", type=int, default=4)
+    parser.add_argument("--vocab-size", type=int, default=512)
+    parser.add_argument("--dropout", type=float, default=0.1)
+    parser.add_argument("--learning-rate", type=float, default=3e-4)
+    parser.add_argument("--warmup-steps", type=int, default=200)
+    parser.add_argument("--grad-clip", type=float, default=1.0)
+    parser.add_argument("--eval-interval", type=int, default=200)
+    parser.add_argument("--eval-iters", type=int, default=25)
+    parser.add_argument("--device", choices=("auto", "mps", "cuda", "cpu"), default="auto")
+    parser.add_argument("--seed", type=int, default=1337)
+    args = parser.parse_args()
+
+    data_paths = args.data or [
+        PROJECT_DIR / "data/shakespeare_complete.txt",
+        PROJECT_DIR / "data/wikitext/wiki.train.raw",
+    ]
+    missing_paths = [path for path in [*data_paths, args.val_data] if not path.exists()]
+    if missing_paths:
+        formatted = "\n".join(f"  {path}" for path in missing_paths)
+        raise SystemExit(f"Training text not found:\n{formatted}\nRun `python3 download_data.py` first.")
+
+    torch.manual_seed(args.seed)
+    device = choose_device(args.device)
+    text = "\n\n".join(path.read_text(encoding="utf-8") for path in data_paths)
+    validation_text = args.val_data.read_text(encoding="utf-8")
+
+    if args.resume is not None:
+        if not args.resume.exists():
+            raise SystemExit(f"Checkpoint not found: {args.resume}")
+        checkpoint = torch.load(args.resume, map_location="cpu", weights_only=True)
+        tokenizer = load_tokenizer(checkpoint["tokenizer"])
+        model_config = checkpoint["model_config"]
+        model = GPTLanguageModel(**model_config)
+        model.load_state_dict(checkpoint["model_state"])
+        model.to(device)
+        optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate)
+        if "optimizer_state" in checkpoint:
+            optimizer.load_state_dict(checkpoint["optimizer_state"])
+            for group in optimizer.param_groups:
+                group["lr"] = args.learning_rate
+        start_step = checkpoint.get("step", 0) + 1
+        best_val_loss = checkpoint.get("val_loss", math.inf)
+        block_size = model_config["block_size"]
+    else:
+        tokenizer = BPETokenizer.train(text, vocab_size=args.vocab_size)
+        model_config = {
+            "vocab_size": tokenizer.vocab_size,
+            "block_size": args.block_size,
+            "n_embd": args.n_embd,
+            "n_head": args.n_head,
+            "n_layer": args.n_layer,
+            "dropout": args.dropout,
+        }
+        model = GPTLanguageModel(**model_config).to(device)
+        optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate)
+        start_step = 1
+        best_val_loss = math.inf
+        block_size = args.block_size
+
+    train_data = torch.tensor(tokenizer.encode(text), dtype=torch.long)
+    val_data = torch.tensor(tokenizer.encode(validation_text), dtype=torch.long)
+    if min(len(train_data), len(val_data)) <= block_size:
+        raise SystemExit("The text file is too short for this block size.")
+
+    end_step = start_step + args.steps - 1
+    print(f"Device: {device}")
+    print(f"Parameters: {sum(parameter.numel() for parameter in model.parameters()):,}")
+    print(f"Training text: {len(text):,} characters, {len(train_data):,} tokens")
+    print(f"Validation text: {len(validation_text):,} characters, {len(val_data):,} tokens")
+    print(f"BPE vocabulary: {tokenizer.vocab_size}")
+    if args.resume is not None:
+        print(f"Resuming from {args.resume} at step {start_step - 1:,} (best val loss {best_val_loss:.3f})")
+    print(f"Training for {args.steps:,} steps ({start_step:,} to {end_step:,})")
+
+    warmup_steps = min(args.warmup_steps, max(0, args.steps // 5))
+    for step in range(start_step, end_step + 1):
+        lr = get_lr(step - start_step + 1, args.steps, args.learning_rate, warmup_steps)
+        for group in optimizer.param_groups:
+            group["lr"] = lr
+
+        x, y = get_batch(train_data, args.batch_size, block_size, device)
+        _, loss = model(x, y)
+        optimizer.zero_grad(set_to_none=True)
+        loss.backward()
+        if args.grad_clip > 0:
+            torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
+        optimizer.step()
+
+        if step == start_step or step % args.eval_interval == 0 or step == end_step:
+            losses = estimate_loss(
+                model,
+                train_data,
+                val_data,
+                args.batch_size,
+                block_size,
+                args.eval_iters,
+                device,
+            )
+            print(
+                f"step {step:>5}/{end_step} | lr {lr:.2e} | "
+                f"train loss {losses['train']:.3f} | val loss {losses['val']:.3f}"
+            )
+            if losses["val"] < best_val_loss:
+                best_val_loss = losses["val"]
+                save_checkpoint(
+                    args.output, model, model_config, tokenizer, step, best_val_loss, optimizer
+                )
+
+    print(f"Saved model to {args.output}")
+
+
+if __name__ == "__main__":
+    main()
+
