@@ -103,6 +103,7 @@ def main() -> None:
     parser.add_argument("--n-head", type=int, default=6)
     parser.add_argument("--n-kv-head", type=int, default=None, help="KV heads for GQA (defaults to --n-head)")
     parser.add_argument("--n-layer", type=int, default=4)
+    parser.add_argument("--n-recur", type=int, default=1, help="repeat the layer stack N times (weight sharing)")
     parser.add_argument("--vocab-size", type=int, default=512)
     parser.add_argument("--dropout", type=float, default=0.1)
     parser.add_argument("--learning-rate", type=float, default=3e-4)
@@ -154,6 +155,7 @@ def main() -> None:
             "n_head": args.n_head,
             "n_kv_head": args.n_kv_head if args.n_kv_head is not None else args.n_head,
             "n_layer": args.n_layer,
+            "n_recur": args.n_recur,
             "dropout": args.dropout,
         }
         model = GPTLanguageModel(**model_config).to(device)

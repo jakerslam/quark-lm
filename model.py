@@ -132,9 +132,13 @@ class GPTLanguageModel(nn.Module):
         n_layer: int = 4,
         dropout: float = 0.1,
         n_kv_head: int | None = None,
+        n_recur: int = 1,
     ):
         super().__init__()
+        if n_recur < 1:
+            raise ValueError("n_recur must be at least 1")
         self.block_size = block_size
+        self.n_recur = n_recur
         self.token_embedding = nn.Embedding(vocab_size, n_embd)
         self.blocks = nn.ModuleList(
             [
@@ -169,8 +173,9 @@ class GPTLanguageModel(nn.Module):
         x = self.token_embedding(token_ids)
         rope_cos = self.rope_cos[:sequence_length]
         rope_sin = self.rope_sin[:sequence_length]
-        for block in self.blocks:
-            x = block(x, rope_cos, rope_sin)
+        for _ in range(self.n_recur):
+            for block in self.blocks:
+                x = block(x, rope_cos, rope_sin)
         logits = self.language_model_head(self.final_norm(x))
 
         loss = None
