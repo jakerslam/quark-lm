@@ -1,34 +1,51 @@
-# A small language model, built to learn from
+# quark-lm
 
-This project keeps the transformer and training loop in PyTorch code you can read. It uses PyTorch for tensor math and automatic differentiation, but it starts with random weights and does not load a pretrained model.
+A small decoder-only language model built in readable PyTorch to learn how modern LLMs work — from scratch, with no pretrained weights.
 
-The next version has three stages:
+## Architecture
 
-1. **Pretraining:** learn next-token patterns from the complete Shakespeare text and WikiText-2's Wikipedia articles.
-2. **Instruction tuning:** continue from the pretraining checkpoint on a small sample of prompt/answer data. The loss is applied to answer tokens, so this stage teaches the model how to respond.
-3. **Generation:** compare the base and instruction-tuned checkpoints on the same prompts.
+`quark-lm` uses a modern Llama-style transformer core in [`model.py`](model.py):
 
-The model is still small and educational. It will learn some useful language patterns, but it will make mistakes and will not reason like a large assistant.
+- **Fused causal self-attention** via `F.scaled_dot_product_attention(..., is_causal=True)`
+- **RoPE** (Rotary Positional Embeddings) for relative position awareness
+- **RMSNorm** instead of `LayerNorm`
+- **SwiGLU** gated feed-forward network instead of a 2-layer `GELU` MLP
+- **Tied input/output embeddings**
 
-## Run the stages on macOS
+## Training stages
+
+1. **Pretraining:** learn next-token patterns from Shakespeare and WikiText-2 using AdamW, linear warmup + cosine LR decay, and gradient clipping.
+2. **Instruction tuning:** continue from the pretraining checkpoint on prompt/answer data. Loss is masked so only answer tokens are scored.
+3. **Generation:** compare base and instruction-tuned checkpoints on the same prompts.
+
+## Run on macOS
 
 PyTorch automatically uses Apple MPS when available.
 
 ```sh
-cd "/Users/jay/Document (Lcl)/Coding/tiny-llm"
 python3 download_data.py
-python3 train.py
-python3 train_sft.py
-python3 generate.py
+python3 train.py --output artifacts/mixed-pretrain-v2.pt --steps 3000
+python3 train_sft.py --checkpoint artifacts/mixed-pretrain-v2.pt --output artifacts/instruction-tuned-v2.pt
+python3 generate.py --checkpoint artifacts/instruction-tuned-v2.pt
 ```
 
-The pretraining defaults use a 512-token BPE vocabulary, a 256-token context, and a roughly 1.9-million-parameter transformer. The training text combines Shakespeare with WikiText-2. WikiText validation text measures pretraining progress; its test file is kept out of training and validation. Instruction tuning combines the hand-written examples in `data/instructions.jsonl` with a deterministic 1,000-example sample of Dolly 15k.
+Resume pretraining from an existing checkpoint:
+
+```sh
+python3 train.py --resume artifacts/mixed-pretrain-v2.pt --steps 3000 --learning-rate 1e-4
+```
+
+Train instruction tuning on the full Dolly 15k dataset instead of the 1,000-example sample:
+
+```sh
+python3 train_sft.py --checkpoint artifacts/mixed-pretrain-v2.pt --output artifacts/instruction-tuned-v2.pt --data data/instructions.jsonl --data data/dolly-15k.jsonl --steps 1000
+```
 
 Compare before and after instruction tuning:
 
 ```sh
-python3 generate.py --checkpoint artifacts/mixed-pretrain.pt --prompt $'User: Explain what a variable is.\nAssistant:'
-python3 generate.py --checkpoint artifacts/instruction-tuned.pt --prompt $'User: Explain what a variable is.\nAssistant:'
+python3 generate.py --checkpoint artifacts/mixed-pretrain-v2.pt --prompt $'User: Explain what a variable is.\nAssistant:'
+python3 generate.py --checkpoint artifacts/instruction-tuned-v2.pt --prompt $'User: Explain what a variable is.\nAssistant:'
 ```
 
 You can edit or add examples in `data/instructions.jsonl` and run `python3 train_sft.py` again. Keep some examples out of training if you want a more honest check of whether the model learned the response pattern.
