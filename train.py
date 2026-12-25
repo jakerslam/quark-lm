@@ -55,6 +55,18 @@ def estimate_loss(
     return results
 
 
+def configure_optimizer(
+    model: GPTLanguageModel, lr: float, weight_decay: float
+) -> torch.optim.AdamW:
+    decay_params = [p for p in model.parameters() if p.requires_grad and p.ndim >= 2]
+    nodecay_params = [p for p in model.parameters() if p.requires_grad and p.ndim < 2]
+    param_groups = [
+        {"params": decay_params, "weight_decay": weight_decay},
+        {"params": nodecay_params, "weight_decay": 0.0},
+    ]
+    return torch.optim.AdamW(param_groups, lr=lr, betas=(0.9, 0.95))
+
+
 def get_lr(step: int, total_steps: int, max_lr: float, warmup_steps: int) -> float:
     min_lr = max_lr * 0.1
     if warmup_steps > 0 and step <= warmup_steps:
@@ -107,6 +119,8 @@ def main() -> None:
     parser.add_argument("--vocab-size", type=int, default=512)
     parser.add_argument("--dropout", type=float, default=0.1)
     parser.add_argument("--learning-rate", type=float, default=3e-4)
+    parser.add_argument("--weight-decay", type=float, default=0.1)
+    parser.add_argument("--grad-accum", type=int, default=1, help="micro-batches per optimizer step")
     parser.add_argument("--warmup-steps", type=int, default=200)
     parser.add_argument("--grad-clip", type=float, default=1.0)
     parser.add_argument("--eval-interval", type=int, default=200)
@@ -138,7 +152,7 @@ def main() -> None:
         model = GPTLanguageModel(**model_config)
         model.load_state_dict(checkpoint["model_state"])
         model.to(device)
-        optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate)
+        optimizer = configure_optimizer(model, args.learning_rate, args.weight_decay)
         if "optimizer_state" in checkpoint:
             optimizer.load_state_dict(checkpoint["optimizer_state"])
             for group in optimizer.param_groups:
@@ -159,7 +173,7 @@ def main() -> None:
             "dropout": args.dropout,
         }
         model = GPTLanguageModel(**model_config).to(device)
-        optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate)
+        optimizer = configure_optimizer(model, args.learning_rate, args.weight_decay)
         start_step = 1
         best_val_loss = math.inf
         block_size = args.block_size
@@ -185,10 +199,11 @@ def main() -> None:
         for group in optimizer.param_groups:
             group["lr"] = lr
 
-        x, y = get_batch(train_data, args.batch_size, block_size, device)
-        _, loss = model(x, y)
         optimizer.zero_grad(set_to_none=True)
-        loss.backward()
+        for _ in range(args.grad_accum):
+            x, y = get_batch(train_data, args.batch_size, block_size, device)
+            _, loss = model(x, y)
+            (loss / args.grad_accum).backward()
         if args.grad_clip > 0:
             torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
         optimizer.step()
