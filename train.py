@@ -118,6 +118,7 @@ def main() -> None:
     parser.add_argument("--n-recur", type=int, default=1, help="repeat the layer stack N times (weight sharing)")
     parser.add_argument("--n-experts", type=int, default=1, help="number of SwiGLU experts per layer (>1 enables MoE)")
     parser.add_argument("--top-k-experts", type=int, default=2, help="active experts per token for MoE")
+    parser.add_argument("--use-mtp", action="store_true", help="enable Multi-Token Prediction auxiliary head")
     parser.add_argument("--no-qk-norm", action="store_true", help="disable QK-Norm in attention")
     parser.add_argument("--amp", action="store_true", help="enable bfloat16 mixed precision on cuda/mps")
     parser.add_argument("--vocab-size", type=int, default=4096)
@@ -177,6 +178,7 @@ def main() -> None:
             "use_qk_norm": not args.no_qk_norm,
             "n_experts": args.n_experts,
             "top_k_experts": args.top_k_experts,
+            "use_mtp": args.use_mtp,
             "dropout": args.dropout,
         }
         model = GPTLanguageModel(**model_config).to(device)

@@ -133,13 +133,25 @@ class MoELayer(nn.Module):
         self.top_k = top_k
         self.router = nn.Linear(n_embd, n_experts, bias=False)
         self.experts = nn.ModuleList([FeedForward(n_embd, dropout) for _ in range(n_experts)])
+        self.aux_loss: torch.Tensor | None = None
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         orig_shape = x.shape
         flat_x = x.reshape(-1, orig_shape[-1])
         logits = self.router(flat_x)
+        probs = F.softmax(logits, dim=-1)
         top_vals, top_idx = torch.topk(logits, self.top_k, dim=-1)
         top_weights = F.softmax(top_vals, dim=-1)
+
+        # Switch-style auxiliary load-balancing loss to prevent router collapse:
+        # encourages uniform token routing across all experts.
+        if self.training:
+            one_hot = F.one_hot(top_idx, num_classes=self.n_experts).float()
+            tokens_per_expert = one_hot.sum(dim=1).mean(dim=0) / self.top_k
+            mean_prob_per_expert = probs.mean(dim=0)
+            self.aux_loss = self.n_experts * torch.sum(tokens_per_expert * mean_prob_per_expert)
+        else:
+            self.aux_loss = None
 
         output = torch.zeros_like(flat_x)
         for expert_id, expert in enumerate(self.experts):
@@ -201,12 +213,18 @@ class GPTLanguageModel(nn.Module):
         use_qk_norm: bool = True,
         n_experts: int = 1,
         top_k_experts: int = 2,
+        moe_aux_weight: float = 0.01,
+        use_mtp: bool = False,
+        mtp_weight: float = 0.3,
     ):
         super().__init__()
         if n_recur < 1:
             raise ValueError("n_recur must be at least 1")
         self.block_size = block_size
         self.n_recur = n_recur
+        self.moe_aux_weight = moe_aux_weight
+        self.use_mtp = use_mtp
+        self.mtp_weight = mtp_weight
         self.token_embedding = nn.Embedding(vocab_size, n_embd)
         self.blocks = nn.ModuleList(
             [
@@ -229,6 +247,8 @@ class GPTLanguageModel(nn.Module):
         self.final_norm = nn.RMSNorm(n_embd)
         self.language_model_head = nn.Linear(n_embd, vocab_size, bias=False)
         self.language_model_head.weight = self.token_embedding.weight
+        if use_mtp:
+            self.mtp_head = nn.Linear(n_embd, vocab_size, bias=False)
         self.apply(self._initialize_weights)
 
     @staticmethod
@@ -262,11 +282,28 @@ class GPTLanguageModel(nn.Module):
                 if kv_caches is not None:
                     kv_caches[cache_idx] = new_cache
                 cache_idx += 1
-        logits = self.language_model_head(self.final_norm(x))
+        hidden = self.final_norm(x)
+        logits = self.language_model_head(hidden)
 
         loss = None
         if targets is not None:
             loss = F.cross_entropy(logits.reshape(-1, logits.size(-1)), targets.reshape(-1))
+            if self.use_mtp and hidden.size(1) > 1:
+                mtp_logits = self.mtp_head(hidden[:, :-1, :])
+                mtp_targets = targets[:, 1:]
+                mtp_loss = F.cross_entropy(
+                    mtp_logits.reshape(-1, mtp_logits.size(-1)), mtp_targets.reshape(-1)
+                )
+                loss = loss + self.mtp_weight * mtp_loss
+            if self.moe_aux_weight > 0 and self.training:
+                aux_losses = [
+                    block.feed_forward.aux_loss
+                    for block in self.blocks
+                    if isinstance(block.feed_forward, MoELayer)
+                    and block.feed_forward.aux_loss is not None
+                ]
+                if aux_losses:
+                    loss = loss + self.moe_aux_weight * (sum(aux_losses) / len(aux_losses))
         return logits, loss
 
     @torch.no_grad()
