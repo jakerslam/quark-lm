@@ -36,6 +36,7 @@ class CausalSelfAttention(nn.Module):
         block_size: int,
         dropout: float,
         n_kv_head: int | None = None,
+        use_qk_norm: bool = True,
     ):
         super().__init__()
         if n_embd % n_head != 0:
@@ -48,38 +49,59 @@ class CausalSelfAttention(nn.Module):
         self.n_kv_head = n_kv_head
         self.kv_repeats = n_head // n_kv_head
         self.head_size = n_embd // n_head
+        self.use_qk_norm = use_qk_norm
         self.q_proj = nn.Linear(n_embd, n_head * self.head_size, bias=False)
         self.k_proj = nn.Linear(n_embd, n_kv_head * self.head_size, bias=False)
         self.v_proj = nn.Linear(n_embd, n_kv_head * self.head_size, bias=False)
         self.projection = nn.Linear(n_embd, n_embd, bias=False)
+        if use_qk_norm:
+            self.q_norm = nn.RMSNorm(self.head_size)
+            self.k_norm = nn.RMSNorm(self.head_size)
         self.dropout = dropout
         self.residual_dropout = nn.Dropout(dropout)
 
     def forward(
-        self, x: torch.Tensor, rope_cos: torch.Tensor, rope_sin: torch.Tensor
-    ) -> torch.Tensor:
+        self,
+        x: torch.Tensor,
+        rope_cos: torch.Tensor,
+        rope_sin: torch.Tensor,
+        kv_cache: tuple[torch.Tensor, torch.Tensor] | None = None,
+    ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor]]:
         batch_size, sequence_length, n_embd = x.shape
         q = self.q_proj(x).view(batch_size, sequence_length, self.n_head, self.head_size).transpose(1, 2)
         k = self.k_proj(x).view(batch_size, sequence_length, self.n_kv_head, self.head_size).transpose(1, 2)
         v = self.v_proj(x).view(batch_size, sequence_length, self.n_kv_head, self.head_size).transpose(1, 2)
 
+        if self.use_qk_norm:
+            q = self.q_norm(q)
+            k = self.k_norm(k)
+
         q = apply_rope(q, rope_cos, rope_sin)
         k = apply_rope(k, rope_cos, rope_sin)
 
-        if self.kv_repeats > 1:
-            k = k.repeat_interleave(self.kv_repeats, dim=1)
-            v = v.repeat_interleave(self.kv_repeats, dim=1)
+        if kv_cache is not None:
+            past_k, past_v = kv_cache
+            k = torch.cat((past_k, k), dim=2)
+            v = torch.cat((past_v, v), dim=2)
+        new_cache = (k, v)
 
+        if self.kv_repeats > 1:
+            k_attn = k.repeat_interleave(self.kv_repeats, dim=1)
+            v_attn = v.repeat_interleave(self.kv_repeats, dim=1)
+        else:
+            k_attn, v_attn = k, v
+
+        is_causal = kv_cache is None and sequence_length > 1
         attended = F.scaled_dot_product_attention(
             q,
-            k,
-            v,
+            k_attn,
+            v_attn,
             dropout_p=self.dropout if self.training else 0.0,
-            is_causal=True,
+            is_causal=is_causal,
         )
 
         attended = attended.transpose(1, 2).contiguous().view(batch_size, sequence_length, n_embd)
-        return self.residual_dropout(self.projection(attended))
+        return self.residual_dropout(self.projection(attended)), new_cache
 
 
 class FeedForward(nn.Module):
@@ -100,6 +122,36 @@ class FeedForward(nn.Module):
         return self.dropout(self.down_proj(F.silu(self.gate_proj(x)) * self.up_proj(x)))
 
 
+class MoELayer(nn.Module):
+    """Sparse Mixture-of-Experts layer with top-k routing over SwiGLU experts."""
+
+    def __init__(self, n_embd: int, dropout: float, n_experts: int, top_k: int = 2):
+        super().__init__()
+        if top_k < 1 or top_k > n_experts:
+            raise ValueError("top_k must be between 1 and n_experts")
+        self.n_experts = n_experts
+        self.top_k = top_k
+        self.router = nn.Linear(n_embd, n_experts, bias=False)
+        self.experts = nn.ModuleList([FeedForward(n_embd, dropout) for _ in range(n_experts)])
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        orig_shape = x.shape
+        flat_x = x.reshape(-1, orig_shape[-1])
+        logits = self.router(flat_x)
+        top_vals, top_idx = torch.topk(logits, self.top_k, dim=-1)
+        top_weights = F.softmax(top_vals, dim=-1)
+
+        output = torch.zeros_like(flat_x)
+        for expert_id, expert in enumerate(self.experts):
+            mask = top_idx == expert_id
+            if not mask.any():
+                continue
+            token_idx, slot_idx = torch.where(mask)
+            expert_out = expert(flat_x[token_idx])
+            output.index_add_(0, token_idx, expert_out * top_weights[token_idx, slot_idx].unsqueeze(-1))
+        return output.reshape(orig_shape)
+
+
 class TransformerBlock(nn.Module):
     def __init__(
         self,
@@ -108,18 +160,31 @@ class TransformerBlock(nn.Module):
         block_size: int,
         dropout: float,
         n_kv_head: int | None = None,
+        use_qk_norm: bool = True,
+        n_experts: int = 1,
+        top_k_experts: int = 2,
     ):
         super().__init__()
         self.attention_norm = nn.RMSNorm(n_embd)
-        self.attention = CausalSelfAttention(n_embd, n_head, block_size, dropout, n_kv_head)
+        self.attention = CausalSelfAttention(
+            n_embd, n_head, block_size, dropout, n_kv_head, use_qk_norm
+        )
         self.feed_forward_norm = nn.RMSNorm(n_embd)
-        self.feed_forward = FeedForward(n_embd, dropout)
+        if n_experts > 1:
+            self.feed_forward = MoELayer(n_embd, dropout, n_experts, top_k_experts)
+        else:
+            self.feed_forward = FeedForward(n_embd, dropout)
 
     def forward(
-        self, x: torch.Tensor, rope_cos: torch.Tensor, rope_sin: torch.Tensor
-    ) -> torch.Tensor:
-        x = x + self.attention(self.attention_norm(x), rope_cos, rope_sin)
-        return x + self.feed_forward(self.feed_forward_norm(x))
+        self,
+        x: torch.Tensor,
+        rope_cos: torch.Tensor,
+        rope_sin: torch.Tensor,
+        kv_cache: tuple[torch.Tensor, torch.Tensor] | None = None,
+    ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor]]:
+        attn_out, new_cache = self.attention(self.attention_norm(x), rope_cos, rope_sin, kv_cache)
+        x = x + attn_out
+        return x + self.feed_forward(self.feed_forward_norm(x)), new_cache
 
 
 class GPTLanguageModel(nn.Module):
@@ -133,6 +198,9 @@ class GPTLanguageModel(nn.Module):
         dropout: float = 0.1,
         n_kv_head: int | None = None,
         n_recur: int = 1,
+        use_qk_norm: bool = True,
+        n_experts: int = 1,
+        top_k_experts: int = 2,
     ):
         super().__init__()
         if n_recur < 1:
@@ -142,7 +210,16 @@ class GPTLanguageModel(nn.Module):
         self.token_embedding = nn.Embedding(vocab_size, n_embd)
         self.blocks = nn.ModuleList(
             [
-                TransformerBlock(n_embd, n_head, block_size, dropout, n_kv_head)
+                TransformerBlock(
+                    n_embd,
+                    n_head,
+                    block_size,
+                    dropout,
+                    n_kv_head,
+                    use_qk_norm,
+                    n_experts,
+                    top_k_experts,
+                )
                 for _ in range(n_layer)
             ]
         )
@@ -164,18 +241,27 @@ class GPTLanguageModel(nn.Module):
             nn.init.normal_(module.weight, mean=0.0, std=0.02)
 
     def forward(
-        self, token_ids: torch.Tensor, targets: torch.Tensor | None = None
+        self,
+        token_ids: torch.Tensor,
+        targets: torch.Tensor | None = None,
+        kv_caches: list[tuple[torch.Tensor, torch.Tensor] | None] | None = None,
+        pos_offset: int = 0,
     ) -> tuple[torch.Tensor, torch.Tensor | None]:
         _, sequence_length = token_ids.shape
-        if sequence_length > self.block_size:
+        if pos_offset + sequence_length > self.block_size:
             raise ValueError(f"sequence length exceeds context size {self.block_size}")
 
         x = self.token_embedding(token_ids)
-        rope_cos = self.rope_cos[:sequence_length]
-        rope_sin = self.rope_sin[:sequence_length]
+        rope_cos = self.rope_cos[pos_offset : pos_offset + sequence_length]
+        rope_sin = self.rope_sin[pos_offset : pos_offset + sequence_length]
+        cache_idx = 0
         for _ in range(self.n_recur):
             for block in self.blocks:
-                x = block(x, rope_cos, rope_sin)
+                cache = None if kv_caches is None else kv_caches[cache_idx]
+                x, new_cache = block(x, rope_cos, rope_sin, cache)
+                if kv_caches is not None:
+                    kv_caches[cache_idx] = new_cache
+                cache_idx += 1
         logits = self.language_model_head(self.final_norm(x))
 
         loss = None
@@ -194,9 +280,14 @@ class GPTLanguageModel(nn.Module):
         if temperature <= 0:
             raise ValueError("temperature must be greater than zero")
 
+        context = token_ids[:, -self.block_size :]
+        kv_caches: list[tuple[torch.Tensor, torch.Tensor] | None] = [
+            None
+        ] * (len(self.blocks) * self.n_recur)
+        logits, _ = self(context, kv_caches=kv_caches, pos_offset=0)
+        pos_offset = context.size(1)
+
         for _ in range(max_new_tokens):
-            context = token_ids[:, -self.block_size :]
-            logits, _ = self(context)
             next_logits = logits[:, -1, :] / temperature
             if top_k is not None:
                 k = min(top_k, next_logits.size(-1))
@@ -205,5 +296,14 @@ class GPTLanguageModel(nn.Module):
             probabilities = F.softmax(next_logits, dim=-1)
             next_token = torch.multinomial(probabilities, num_samples=1)
             token_ids = torch.cat((token_ids, next_token), dim=1)
+
+            if pos_offset >= self.block_size:
+                context = token_ids[:, -self.block_size :]
+                kv_caches = [None] * (len(self.blocks) * self.n_recur)
+                logits, _ = self(context, kv_caches=kv_caches, pos_offset=0)
+                pos_offset = context.size(1)
+            else:
+                logits, _ = self(next_token, kv_caches=kv_caches, pos_offset=pos_offset)
+                pos_offset += 1
         return token_ids
 

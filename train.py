@@ -116,7 +116,11 @@ def main() -> None:
     parser.add_argument("--n-kv-head", type=int, default=None, help="KV heads for GQA (defaults to --n-head)")
     parser.add_argument("--n-layer", type=int, default=4)
     parser.add_argument("--n-recur", type=int, default=1, help="repeat the layer stack N times (weight sharing)")
-    parser.add_argument("--vocab-size", type=int, default=512)
+    parser.add_argument("--n-experts", type=int, default=1, help="number of SwiGLU experts per layer (>1 enables MoE)")
+    parser.add_argument("--top-k-experts", type=int, default=2, help="active experts per token for MoE")
+    parser.add_argument("--no-qk-norm", action="store_true", help="disable QK-Norm in attention")
+    parser.add_argument("--amp", action="store_true", help="enable bfloat16 mixed precision on cuda/mps")
+    parser.add_argument("--vocab-size", type=int, default=4096)
     parser.add_argument("--dropout", type=float, default=0.1)
     parser.add_argument("--learning-rate", type=float, default=3e-4)
     parser.add_argument("--weight-decay", type=float, default=0.1)
@@ -170,6 +174,9 @@ def main() -> None:
             "n_kv_head": args.n_kv_head if args.n_kv_head is not None else args.n_head,
             "n_layer": args.n_layer,
             "n_recur": args.n_recur,
+            "use_qk_norm": not args.no_qk_norm,
+            "n_experts": args.n_experts,
+            "top_k_experts": args.top_k_experts,
             "dropout": args.dropout,
         }
         model = GPTLanguageModel(**model_config).to(device)
@@ -193,6 +200,7 @@ def main() -> None:
         print(f"Resuming from {args.resume} at step {start_step - 1:,} (best val loss {best_val_loss:.3f})")
     print(f"Training for {args.steps:,} steps ({start_step:,} to {end_step:,})")
 
+    use_amp = args.amp and device.type in ("cuda", "mps")
     warmup_steps = min(args.warmup_steps, max(0, args.steps // 5))
     for step in range(start_step, end_step + 1):
         lr = get_lr(step - start_step + 1, args.steps, args.learning_rate, warmup_steps)
@@ -202,7 +210,11 @@ def main() -> None:
         optimizer.zero_grad(set_to_none=True)
         for _ in range(args.grad_accum):
             x, y = get_batch(train_data, args.batch_size, block_size, device)
-            _, loss = model(x, y)
+            if use_amp:
+                with torch.autocast(device_type=device.type, dtype=torch.bfloat16):
+                    _, loss = model(x, y)
+            else:
+                _, loss = model(x, y)
             (loss / args.grad_accum).backward()
         if args.grad_clip > 0:
             torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
