@@ -29,15 +29,29 @@ def apply_rope(x: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor) -> torch.T
 
 
 class CausalSelfAttention(nn.Module):
-    def __init__(self, n_embd: int, n_head: int, block_size: int, dropout: float):
+    def __init__(
+        self,
+        n_embd: int,
+        n_head: int,
+        block_size: int,
+        dropout: float,
+        n_kv_head: int | None = None,
+    ):
         super().__init__()
         if n_embd % n_head != 0:
             raise ValueError("n_embd must be divisible by n_head")
+        n_kv_head = n_head if n_kv_head is None else n_kv_head
+        if n_head % n_kv_head != 0:
+            raise ValueError("n_head must be divisible by n_kv_head")
 
         self.n_head = n_head
+        self.n_kv_head = n_kv_head
+        self.kv_repeats = n_head // n_kv_head
         self.head_size = n_embd // n_head
-        self.qkv = nn.Linear(n_embd, 3 * n_embd)
-        self.projection = nn.Linear(n_embd, n_embd)
+        self.q_proj = nn.Linear(n_embd, n_head * self.head_size, bias=False)
+        self.k_proj = nn.Linear(n_embd, n_kv_head * self.head_size, bias=False)
+        self.v_proj = nn.Linear(n_embd, n_kv_head * self.head_size, bias=False)
+        self.projection = nn.Linear(n_embd, n_embd, bias=False)
         self.dropout = dropout
         self.residual_dropout = nn.Dropout(dropout)
 
@@ -45,14 +59,16 @@ class CausalSelfAttention(nn.Module):
         self, x: torch.Tensor, rope_cos: torch.Tensor, rope_sin: torch.Tensor
     ) -> torch.Tensor:
         batch_size, sequence_length, n_embd = x.shape
-        q, k, v = self.qkv(x).chunk(3, dim=-1)
-
-        q = q.view(batch_size, sequence_length, self.n_head, self.head_size).transpose(1, 2)
-        k = k.view(batch_size, sequence_length, self.n_head, self.head_size).transpose(1, 2)
-        v = v.view(batch_size, sequence_length, self.n_head, self.head_size).transpose(1, 2)
+        q = self.q_proj(x).view(batch_size, sequence_length, self.n_head, self.head_size).transpose(1, 2)
+        k = self.k_proj(x).view(batch_size, sequence_length, self.n_kv_head, self.head_size).transpose(1, 2)
+        v = self.v_proj(x).view(batch_size, sequence_length, self.n_kv_head, self.head_size).transpose(1, 2)
 
         q = apply_rope(q, rope_cos, rope_sin)
         k = apply_rope(k, rope_cos, rope_sin)
+
+        if self.kv_repeats > 1:
+            k = k.repeat_interleave(self.kv_repeats, dim=1)
+            v = v.repeat_interleave(self.kv_repeats, dim=1)
 
         attended = F.scaled_dot_product_attention(
             q,
@@ -85,10 +101,17 @@ class FeedForward(nn.Module):
 
 
 class TransformerBlock(nn.Module):
-    def __init__(self, n_embd: int, n_head: int, block_size: int, dropout: float):
+    def __init__(
+        self,
+        n_embd: int,
+        n_head: int,
+        block_size: int,
+        dropout: float,
+        n_kv_head: int | None = None,
+    ):
         super().__init__()
         self.attention_norm = nn.RMSNorm(n_embd)
-        self.attention = CausalSelfAttention(n_embd, n_head, block_size, dropout)
+        self.attention = CausalSelfAttention(n_embd, n_head, block_size, dropout, n_kv_head)
         self.feed_forward_norm = nn.RMSNorm(n_embd)
         self.feed_forward = FeedForward(n_embd, dropout)
 
@@ -108,13 +131,14 @@ class GPTLanguageModel(nn.Module):
         n_head: int = 4,
         n_layer: int = 4,
         dropout: float = 0.1,
+        n_kv_head: int | None = None,
     ):
         super().__init__()
         self.block_size = block_size
         self.token_embedding = nn.Embedding(vocab_size, n_embd)
         self.blocks = nn.ModuleList(
             [
-                TransformerBlock(n_embd, n_head, block_size, dropout)
+                TransformerBlock(n_embd, n_head, block_size, dropout, n_kv_head)
                 for _ in range(n_layer)
             ]
         )

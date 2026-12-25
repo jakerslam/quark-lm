@@ -101,6 +101,7 @@ def main() -> None:
     parser.add_argument("--block-size", type=int, default=256)
     parser.add_argument("--n-embd", type=int, default=192)
     parser.add_argument("--n-head", type=int, default=6)
+    parser.add_argument("--n-kv-head", type=int, default=None, help="KV heads for GQA (defaults to --n-head)")
     parser.add_argument("--n-layer", type=int, default=4)
     parser.add_argument("--vocab-size", type=int, default=512)
     parser.add_argument("--dropout", type=float, default=0.1)
@@ -151,6 +152,7 @@ def main() -> None:
             "block_size": args.block_size,
             "n_embd": args.n_embd,
             "n_head": args.n_head,
+            "n_kv_head": args.n_kv_head if args.n_kv_head is not None else args.n_head,
             "n_layer": args.n_layer,
             "dropout": args.dropout,
         }
