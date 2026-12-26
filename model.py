@@ -41,6 +41,7 @@ class CausalSelfAttention(nn.Module):
         use_qk_norm: bool = True,
         use_value_residual: bool = False,
         use_diff_attn: bool = False,
+        use_gated_attn: bool = False,
     ):
         super().__init__()
         if n_embd % n_head != 0:
@@ -56,6 +57,7 @@ class CausalSelfAttention(nn.Module):
         self.use_qk_norm = use_qk_norm
         self.use_value_residual = use_value_residual
         self.use_diff_attn = use_diff_attn
+        self.use_gated_attn = use_gated_attn
         if use_diff_attn and self.head_size % 4 != 0:
             raise ValueError("head_size must be divisible by 4 for differential attention")
         self.q_proj = nn.Linear(n_embd, n_head * self.head_size, bias=False)
@@ -70,6 +72,8 @@ class CausalSelfAttention(nn.Module):
         if use_diff_attn:
             self.diff_lambda = nn.Parameter(torch.full((1, n_head, 1, 1), 0.1))
             self.diff_norm = nn.RMSNorm(self.head_size)
+        if use_gated_attn:
+            self.attn_gate = nn.Linear(n_embd, n_head * self.head_size, bias=False)
         self.dropout = dropout
         self.residual_dropout = nn.Dropout(dropout)
 
@@ -139,6 +143,12 @@ class CausalSelfAttention(nn.Module):
                 is_causal=is_causal,
                 enable_gqa=self.kv_repeats > 1,
             )
+
+        if self.use_gated_attn:
+            gate = torch.sigmoid(
+                self.attn_gate(x).view(batch_size, sequence_length, self.n_head, self.head_size).transpose(1, 2)
+            )
+            attended = attended * gate
 
         attended = attended.transpose(1, 2).contiguous().view(batch_size, sequence_length, n_embd)
         return self.residual_dropout(self.projection(attended)), new_cache, v_out
@@ -249,6 +259,7 @@ class TransformerBlock(nn.Module):
         use_post_norm: bool = False,
         use_value_residual: bool = False,
         use_diff_attn: bool = False,
+        use_gated_attn: bool = False,
     ):
         super().__init__()
         self.attention_norm = nn.RMSNorm(n_embd)
@@ -261,6 +272,7 @@ class TransformerBlock(nn.Module):
             use_qk_norm,
             use_value_residual=use_value_residual,
             use_diff_attn=use_diff_attn,
+            use_gated_attn=use_gated_attn,
         )
         self.attention_post_norm = nn.RMSNorm(n_embd) if use_post_norm else None
         self.feed_forward_norm = nn.RMSNorm(n_embd)
@@ -315,6 +327,7 @@ class GPTLanguageModel(nn.Module):
         use_post_norm: bool = False,
         logit_softcap: float = 0.0,
         use_diff_attn: bool = False,
+        use_gated_attn: bool = False,
     ):
         super().__init__()
         if n_recur < 1:
@@ -343,6 +356,7 @@ class GPTLanguageModel(nn.Module):
                     use_post_norm=use_post_norm,
                     use_value_residual=use_value_residual,
                     use_diff_attn=use_diff_attn,
+                    use_gated_attn=use_gated_attn,
                 )
                 for _ in range(n_layer)
             ]

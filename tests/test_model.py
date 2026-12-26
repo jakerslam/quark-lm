@@ -7,6 +7,7 @@ import torch
 from torch.nn import functional as F
 
 from model import GPTLanguageModel
+from muon import configure_muon_optimizer
 from tokenizer import BPETokenizer
 from train import cache_key
 
@@ -86,6 +87,27 @@ class TestQuarkModel(unittest.TestCase):
         tok1 = BPETokenizer.train("abababab cdcdcd", vocab_size=64)
         tok2 = BPETokenizer.train("xyzxyzxy mnmnmn", vocab_size=64)
         self.assertNotEqual(cache_key([path], tok1), cache_key([path], tok2))
+
+    def test_gated_attn_and_muon_optimizer(self) -> None:
+        model = GPTLanguageModel(
+            vocab_size=64,
+            block_size=16,
+            n_embd=32,
+            n_head=4,
+            n_kv_head=2,
+            n_layer=2,
+            use_gated_attn=True,
+            dropout=0.0,
+        )
+        opt = configure_muon_optimizer(model, lr=1e-3, weight_decay=0.1)
+        x = torch.randint(0, 64, (2, 8))
+        _, loss1 = model(x, x)
+        opt.zero_grad(set_to_none=True)
+        loss1.backward()
+        opt.step()
+        _, loss2 = model(x, x)
+        self.assertTrue(torch.isfinite(loss2))
+        self.assertLess(loss2.item(), loss1.item())
 
     def test_existing_checkpoint_loads(self) -> None:
         ckpt_path = Path(__file__).resolve().parent.parent / "artifacts" / "quark-wiki103.pt"

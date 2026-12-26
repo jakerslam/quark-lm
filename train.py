@@ -10,6 +10,7 @@ from pathlib import Path
 import torch
 
 from model import GPTLanguageModel
+from muon import configure_muon_optimizer
 from tokenizer import BPETokenizer, load_tokenizer
 
 
@@ -152,6 +153,8 @@ def main() -> None:
     parser.add_argument("--use-post-norm", action="store_true", help="apply RMSNorm before residual add (sandwich norm)")
     parser.add_argument("--logit-softcap", type=float, default=0.0, help="Gemma-2 style soft-cap for final logits (0 disables)")
     parser.add_argument("--use-diff-attn", action="store_true", help="enable Differential Attention")
+    parser.add_argument("--use-gated-attn", action="store_true", help="enable Qwen-style Gated Attention")
+    parser.add_argument("--optimizer", choices=("adamw", "muon"), default="adamw", help="optimizer choice")
     parser.add_argument("--no-qk-norm", action="store_true", help="disable QK-Norm in attention")
     parser.add_argument("--amp", action="store_true", help="enable bfloat16 mixed precision on cuda/mps")
     parser.add_argument("--vocab-size", type=int, default=4096)
@@ -190,11 +193,15 @@ def main() -> None:
         model = GPTLanguageModel(**model_config)
         model.load_state_dict(checkpoint["model_state"])
         model.to(device)
-        optimizer = configure_optimizer(model, args.learning_rate, args.weight_decay)
+        if args.optimizer == "muon":
+            optimizer = configure_muon_optimizer(model, args.learning_rate, args.weight_decay)
+        else:
+            optimizer = configure_optimizer(model, args.learning_rate, args.weight_decay)
         if "optimizer_state" in checkpoint:
             optimizer.load_state_dict(checkpoint["optimizer_state"])
             for group in optimizer.param_groups:
-                group["lr"] = args.learning_rate
+                scale = group.get("muon_lr_scale", 1.0) if group.get("kind") == "muon" else 1.0
+                group["lr"] = args.learning_rate * scale
         start_step = checkpoint.get("step", 0) + 1
         best_val_loss = checkpoint.get("val_loss", math.inf)
         block_size = model_config["block_size"]
@@ -218,10 +225,14 @@ def main() -> None:
             "use_post_norm": args.use_post_norm,
             "logit_softcap": args.logit_softcap,
             "use_diff_attn": args.use_diff_attn,
+            "use_gated_attn": args.use_gated_attn,
             "dropout": args.dropout,
         }
         model = GPTLanguageModel(**model_config).to(device)
-        optimizer = configure_optimizer(model, args.learning_rate, args.weight_decay)
+        if args.optimizer == "muon":
+            optimizer = configure_muon_optimizer(model, args.learning_rate, args.weight_decay)
+        else:
+            optimizer = configure_optimizer(model, args.learning_rate, args.weight_decay)
         start_step = 1
         best_val_loss = math.inf
         block_size = args.block_size
@@ -249,7 +260,8 @@ def main() -> None:
     for step in range(start_step, end_step + 1):
         lr = get_lr(step - start_step + 1, args.steps, args.learning_rate, warmup_steps)
         for group in optimizer.param_groups:
-            group["lr"] = lr
+            scale = group.get("muon_lr_scale", 1.0) if group.get("kind") == "muon" else 1.0
+            group["lr"] = lr * scale
 
         optimizer.zero_grad(set_to_none=True)
         for _ in range(args.grad_accum):
