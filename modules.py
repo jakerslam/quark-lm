@@ -11,6 +11,14 @@ from torch import nn
 from torch.nn import functional as F
 
 
+class RMSNorm(nn.RMSNorm):
+    """Drop-in RMSNorm that casts weight to activation dtype for fused bfloat16/fp16 AMP."""
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        w = self.weight.to(x.dtype) if self.weight is not None else None
+        return F.rms_norm(x, self.normalized_shape, w, self.eps)
+
+
 # Independent prime multiplier/offset tuples for multi-hash addressing.
 HASH_FAMILIES: tuple[tuple[int, int, int], ...] = (
     (1000003, 1000033, 17),
@@ -194,8 +202,8 @@ class EngramMemory(nn.Module):
             nn.init.normal_(bank.weight, mean=0.0, std=0.02 / (total_banks**0.5))
         self.key_proj = nn.Linear(mem_dim, n_embd, bias=False)
         self.val_proj = nn.Linear(mem_dim, n_embd, bias=False)
-        self.query_norm = nn.RMSNorm(n_embd)
-        self.key_norm = nn.RMSNorm(n_embd)
+        self.query_norm = RMSNorm(n_embd)
+        self.key_norm = RMSNorm(n_embd)
         self.scale = n_embd**-0.5
 
     def forward(
@@ -244,7 +252,7 @@ class ContentAttentionResidual(nn.Module):
     def __init__(self, n_embd: int):
         super().__init__()
         self.query = nn.Parameter(torch.zeros(n_embd))
-        self.norm = nn.RMSNorm(n_embd)
+        self.norm = RMSNorm(n_embd)
         self.scale = n_embd**-0.5
 
     def forward(self, history: list[torch.Tensor]) -> torch.Tensor:
@@ -274,7 +282,7 @@ class BlockAttentionResidual(nn.Module):
         super().__init__()
         self.block_size = max(1, block_size)
         self.query = nn.Parameter(torch.zeros(n_embd))
-        self.norm = nn.RMSNorm(n_embd)
+        self.norm = RMSNorm(n_embd)
         self.scale = n_embd**-0.5
 
     def forward(self, block_summaries: list[torch.Tensor]) -> torch.Tensor:

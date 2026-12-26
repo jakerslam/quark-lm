@@ -31,18 +31,22 @@ Executed on CPU (`steps=30`, `batch_size=4`, `block_size=64`, `n_embd=128`, `n_h
 - **Negative / short-budget results:** `deep` (`n_layer=8`, factorized `emb_rank=32`), `hybrid` (DeltaNet+Attn), and `multistream` (4-stream mHC) trailed `reference` over 30 steps — indicating that deeper factorized embeddings, DeltaNet state matrices, and multi-stream mixers need longer training schedules or tuned per-module LRs rather than assuming instant short-horizon wins.
 - `Reasoning = 0.000` across all variants after 30 steps on unformatted WikiText-2 text (no synthetic reasoning formatting in pretraining text).
 
-## Unexecuted Larger-Scale Tournament Commands (MPS / GPU)
+## Controlled MPS Micro-Tournament (`docs/tournament_mps_micro.json`)
 
-To compare profiles at meaningful scale (`micro` ~7.5M params, 5,000 steps) without competing with active user runs:
+Executed on Apple MPS (`steps=400`, `batch_size=16`, `block_size=512`, `n_embd=256`, `n_head=8`, `n_kv_head=4`, `n_layer=6`, `vocab_size=4096`, `optimizer=muon`, `--amp` bfloat16, FineWeb-Edu 150M-char train `b79a59c0f4693884` / val `748ba65eb8941e6e`, `3,276,800` tokens):
 
-```sh
-python3 tournament.py \
-  --train-data data/fineweb-edu-train.txt \
-  --val-data data/fineweb-edu-val.txt \
-  --profiles reference efficient recurrent memory hybrid multistream \
-  --optimizer muon \
-  --steps 2000 --batch-size 16 --block-size 512 \
-  --n-embd 256 --n-head 8 --n-kv-head 4 --n-layer 6 --vocab-size 4096 \
-  --device mps \
-  --out-json docs/tournament_mps_micro.json
-```
+| Rank | Profile | Params | Est. FLOPs | Val Loss | Val BPB | Throughput | Time |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | `memory` (`N-gram + Engram`) | `6,576,129` | `87.0T` | **`3.593`** | **`2.265`** | `18,795 tok/s` | `174.34s` |
+| 2 | `recurrent` (middle core ×2) | `5,869,196` | `94.8T` | **`3.634`** | **`2.290`** | `11,823 tok/s` | `277.16s` |
+| 3 | `efficient` (`Gated + ValueEmb + ResidScale`) | `6,393,484` | `105.1T` | `3.651` | `2.301` | `18,726 tok/s` | `174.98s` |
+| 4 | `hybrid` (`DeltaNet + Attn`) | `5,881,436` | `95.0T` | `3.661` | `2.308` | `2,173 tok/s` | `1,507.83s` |
+| 5 | `reference` (dense baseline) | `5,475,968` | `87.0T` | `3.668` | `2.312` | `20,196 tok/s` | `162.25s` |
+| 6 | `multistream` (4-stream mHC) | `5,869,328` | `94.8T` | `3.787` | `2.387` | `13,088 tok/s` | `250.37s` |
+
+### MPS Tournament Findings
+- **`memory` won decisively** (`-0.047 bpb` vs `reference`) at identical estimated training FLOPs (`87.0T`) and nearly identical wall-clock speed (`18.8k` vs `20.2k tok/s`).
+- **`recurrent` placed 2nd** (`2.290 bpb`), outperforming `efficient` (`2.301 bpb`) with 524k fewer parameters (`5.87M` vs `6.39M`), trading ~1.6× speed (`11.8k tok/s`) for depth `10` vs `6`.
+- **`hybrid` (`GatedDeltaNet`)** slightly beat `reference` (`3.661` vs `3.668`), but the pure-Python `for t in range(512)` loop ran ~9× slower (`2.17k tok/s`), pointing directly to chunkwise parallelization as future work.
+- **`multistream` (mHC)** underperformed `reference` over 400 steps (`2.387` vs `2.312 bpb`).
+- **AMP `RMSNorm` dtype fix:** the MPS run exposed a `float32` weight / `bfloat16` activation mismatch preventing fused `rms_norm`; fixed via `RMSNorm` weight casting in `modules.py`/`model.py`.

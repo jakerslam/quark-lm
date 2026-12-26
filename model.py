@@ -14,6 +14,7 @@ from modules import (
     EngramMemory,
     HashedNGramEmbedding,
     ManifoldHyperConnection,
+    RMSNorm,
     UNetSkipGate,
 )
 
@@ -82,13 +83,13 @@ class CausalSelfAttention(nn.Module):
         self.v_proj = nn.Linear(n_embd, n_kv_head * self.v_head_dim, bias=False)
         self.projection = nn.Linear(n_head * self.v_head_dim, n_embd, bias=False)
         if use_qk_norm:
-            self.q_norm = nn.RMSNorm(self.head_size)
-            self.k_norm = nn.RMSNorm(self.head_size)
+            self.q_norm = RMSNorm(self.head_size)
+            self.k_norm = RMSNorm(self.head_size)
         if use_value_residual:
             self.v_mix = nn.Parameter(torch.zeros(1, n_kv_head, 1, 1))
         if use_diff_attn:
             self.diff_lambda = nn.Parameter(torch.full((1, n_head, 1, 1), 0.1))
-            self.diff_norm = nn.RMSNorm(self.v_head_dim)
+            self.diff_norm = RMSNorm(self.v_head_dim)
         if use_gated_attn:
             self.attn_gate = nn.Linear(n_embd, n_head * self.v_head_dim, bias=False)
         self.dropout = dropout
@@ -338,7 +339,7 @@ class TransformerBlock(nn.Module):
         if mixer_type not in ("attn", "deltanet"):
             raise ValueError(f"unsupported mixer_type: {mixer_type}")
         self.mixer_type = mixer_type
-        self.attention_norm = nn.RMSNorm(n_embd)
+        self.attention_norm = RMSNorm(n_embd)
         if mixer_type == "deltanet":
             self.attention = GatedDeltaNet(n_embd, n_head=n_head, dropout=dropout)
         else:
@@ -356,9 +357,9 @@ class TransformerBlock(nn.Module):
                 use_rope=use_rope,
                 v_head_dim=v_head_dim,
             )
-        self.attention_post_norm = nn.RMSNorm(n_embd) if use_post_norm else None
+        self.attention_post_norm = RMSNorm(n_embd) if use_post_norm else None
         self.attn_resid_scale = nn.Parameter(torch.ones(1)) if use_resid_scale else None
-        self.feed_forward_norm = nn.RMSNorm(n_embd)
+        self.feed_forward_norm = RMSNorm(n_embd)
         if shared_ffn_module is not None:
             self.feed_forward = shared_ffn_module
         elif n_experts > 1:
@@ -374,7 +375,7 @@ class TransformerBlock(nn.Module):
                 mult=ffn_mult,
                 nested_width_ratio=nested_width_ratio,
             )
-        self.feed_forward_post_norm = nn.RMSNorm(n_embd) if use_post_norm else None
+        self.feed_forward_post_norm = RMSNorm(n_embd) if use_post_norm else None
         self.ff_resid_scale = nn.Parameter(torch.ones(1)) if use_resid_scale else None
 
     def forward(
@@ -586,7 +587,7 @@ class GPTLanguageModel(nn.Module):
         rope_cos, rope_sin = precompute_rope_freqs(n_embd // n_head, block_size)
         self.register_buffer("rope_cos", rope_cos, persistent=False)
         self.register_buffer("rope_sin", rope_sin, persistent=False)
-        self.final_norm = nn.RMSNorm(n_embd)
+        self.final_norm = RMSNorm(n_embd)
         if untied_lm_head or emb_rank is not None:
             if untied_lm_head and emb_rank is not None:
                 self.lm_head_proj = nn.Linear(n_embd, emb_rank, bias=False)
