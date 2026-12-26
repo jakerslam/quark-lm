@@ -38,9 +38,10 @@ class MuonAdamW(Optimizer):
         betas: tuple[float, float] = (0.9, 0.95),
         eps: float = 1e-8,
         weight_decay: float = 0.1,
+        muon_weight_decay: float = 0.0,
     ):
         param_groups = [
-            {"params": muon_params, "kind": "muon", "lr": lr * muon_lr_scale, "weight_decay": 0.0},
+            {"params": muon_params, "kind": "muon", "lr": lr * muon_lr_scale, "weight_decay": muon_weight_decay},
             {"params": adamw_decay_params, "kind": "adamw", "lr": lr, "weight_decay": weight_decay},
             {"params": adamw_nodecay_params, "kind": "adamw", "lr": lr, "weight_decay": 0.0},
         ]
@@ -68,9 +69,12 @@ class MuonAdamW(Optimizer):
             if kind == "muon":
                 momentum = group["momentum"]
                 ns_steps = group["ns_steps"]
+                wd = group["weight_decay"]
                 for p in group["params"]:
                     if p.grad is None:
                         continue
+                    if wd != 0.0:
+                        p.mul_(1.0 - lr * wd)
                     g = p.grad
                     state = self.state[p]
                     if "momentum_buffer" not in state:
@@ -112,7 +116,11 @@ class MuonAdamW(Optimizer):
 
 
 def configure_muon_optimizer(
-    model: torch.nn.Module, lr: float, weight_decay: float, muon_lr_scale: float = 10.0
+    model: torch.nn.Module,
+    lr: float,
+    weight_decay: float,
+    muon_lr_scale: float = 10.0,
+    muon_weight_decay: float = 0.0,
 ) -> MuonAdamW:
     muon_params = []
     adamw_decay = []
@@ -135,4 +143,5 @@ def configure_muon_optimizer(
         lr=lr,
         muon_lr_scale=muon_lr_scale,
         weight_decay=weight_decay,
+        muon_weight_decay=muon_weight_decay,
     )

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "leaderboards": ["parameter_golf", "compute_golf", "data_golf", "intelligence_golf"],
+  "experiments": [
+    {
+      "id": "quark-wiki103-v2-step3400",
+      "status": "interrupted_resumable",
+      "checkpoint": "artifacts/quark-wiki103.pt",
+      "dataset": "data/wikitext-103/wiki.train.raw",
+      "val_dataset": "data/wikitext-103/wiki.valid.raw",
+      "model_config": {
+        "vocab_size": 4096,
+        "block_size": 1024,
+        "n_embd": 192,
+        "n_head": 6,
+        "n_kv_head": 2,
+        "n_layer": 4,
+        "n_recur": 1,
+        "use_qk_norm": true,
+        "n_experts": 1,
+        "top_k_experts": 2,
+        "use_mtp": false,
+        "dropout": 0.1
+      },
+      "total_params": 3147712,
+      "active_params": 3147712,
+      "step": 3400,
+      "planned_steps": 5000,
+      "optimizer": "adamw",
+      "val_loss": 2.3079345703125,
+      "notes": "Saved cleanly before system crash at step 3400/5000; optimizer_state intact."
+    }
+  ]
+}

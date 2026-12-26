@@ -116,18 +116,25 @@ class CausalSelfAttention(nn.Module):
             past_k, past_v = kv_cache
             k = torch.cat((past_k, k), dim=2)
             v = torch.cat((past_v, v), dim=2)
-        new_cache = (k, v)
+        if self.window_size is not None and k.size(2) > self.window_size and sequence_length == 1:
+            k = k[:, :, -self.window_size :]
+            v = v[:, :, -self.window_size :]
+        if self.window_size is not None and k.size(2) > self.window_size:
+            new_cache = (k[:, :, -self.window_size :], v[:, :, -self.window_size :])
+        else:
+            new_cache = (k, v)
 
         attn_mask = None
         if doc_ids is not None and sequence_length > 1:
             is_causal = False
-            past_len = k.size(2) - sequence_length
+            total_k = k.size(2)
+            past_len = total_k - sequence_length
             q_pos = torch.arange(past_len, past_len + sequence_length, device=x.device).unsqueeze(1)
-            k_pos = torch.arange(k.size(2), device=x.device).unsqueeze(0)
+            k_pos = torch.arange(total_k, device=x.device).unsqueeze(0)
             causal = k_pos <= q_pos
             if self.window_size is not None:
                 causal = causal & ((q_pos - k_pos) < self.window_size)
-            same_doc = doc_ids[:, past_len:].unsqueeze(2) == doc_ids.unsqueeze(1)
+            same_doc = doc_ids[:, -sequence_length:].unsqueeze(2) == doc_ids[:, -total_k:].unsqueeze(1)
             attn_mask = (causal.unsqueeze(0) & same_doc).unsqueeze(1)
         elif self.window_size is not None and sequence_length > 1:
             is_causal = False
@@ -437,6 +444,8 @@ class GPTLanguageModel(nn.Module):
             if isinstance(block.feed_forward, MoELayer):
                 for expert in block.feed_forward.experts:
                     nn.init.normal_(expert.down_proj.weight, mean=0.0, std=resid_std)
+                for shared in block.feed_forward.shared_experts:
+                    nn.init.normal_(shared.down_proj.weight, mean=0.0, std=resid_std)
             else:
                 nn.init.normal_(block.feed_forward.down_proj.weight, mean=0.0, std=resid_std)
 
@@ -468,6 +477,7 @@ class GPTLanguageModel(nn.Module):
         cache_idx = 0
         v_first: torch.Tensor | None = None
         layer_history: list[torch.Tensor] | None = [x] if self.use_attn_resid else None
+        collected_aux_losses: list[torch.Tensor] = []
         for _ in range(self.n_recur):
             for block in self.blocks:
                 if layer_history is not None:
@@ -483,6 +493,13 @@ class GPTLanguageModel(nn.Module):
                     value_emb,
                     doc_ids,
                 )
+                if (
+                    self.moe_aux_weight > 0
+                    and self.training
+                    and isinstance(block.feed_forward, MoELayer)
+                    and block.feed_forward.aux_loss is not None
+                ):
+                    collected_aux_losses.append(block.feed_forward.aux_loss)
                 if layer_history is not None:
                     layer_history.append(x)
                 if self.use_value_residual and v_first is None:
@@ -501,19 +518,20 @@ class GPTLanguageModel(nn.Module):
             if self.use_mtp and self.training and hidden.size(1) > 1:
                 mtp_logits = self.mtp_head(hidden[:, :-1, :])
                 mtp_targets = targets[:, 1:]
+                if doc_ids is not None and doc_ids.size(1) == targets.size(1):
+                    # Mask MTP targets that cross document boundaries.
+                    cross_doc = doc_ids[:, 1:] != doc_ids[:, :-1]
+                    mtp_targets = mtp_targets.masked_fill(cross_doc, -100)
                 mtp_loss = F.cross_entropy(
-                    mtp_logits.reshape(-1, mtp_logits.size(-1)), mtp_targets.reshape(-1)
+                    mtp_logits.reshape(-1, mtp_logits.size(-1)),
+                    mtp_targets.reshape(-1),
+                    ignore_index=-100,
                 )
                 loss = loss + self.mtp_weight * mtp_loss
-            if self.moe_aux_weight > 0 and self.training:
-                aux_losses = [
-                    block.feed_forward.aux_loss
-                    for block in self.blocks
-                    if isinstance(block.feed_forward, MoELayer)
-                    and block.feed_forward.aux_loss is not None
-                ]
-                if aux_losses:
-                    loss = loss + self.moe_aux_weight * (sum(aux_losses) / len(aux_losses))
+            if collected_aux_losses:
+                loss = loss + self.moe_aux_weight * (
+                    sum(collected_aux_losses) / len(collected_aux_losses)
+                )
         return logits, loss
 
     @torch.no_grad()

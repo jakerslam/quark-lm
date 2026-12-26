@@ -160,6 +160,9 @@ def main() -> None:
     parser.add_argument("--nope-every", type=int, default=0, help="skip RoPE on every K-th layer (0 = all RoPE)")
     parser.add_argument("--use-attn-resid", action="store_true", help="enable Kimi-style learnable Attention Residuals")
     parser.add_argument("--optimizer", choices=("adamw", "muon"), default="adamw", help="optimizer choice")
+    parser.add_argument("--muon-weight-decay", type=float, default=0.0, help="decoupled weight decay for Muon params")
+    parser.add_argument("--reset-optimizer", action="store_true", help="do not restore optimizer_state on --resume")
+    parser.add_argument("--no-byte-fallback", action="store_true", help="disable UTF-8 byte fallback tokens for new BPE tokenizers")
     parser.add_argument("--no-qk-norm", action="store_true", help="disable QK-Norm in attention")
     parser.add_argument("--amp", action="store_true", help="enable bfloat16 mixed precision on cuda/mps")
     parser.add_argument("--vocab-size", type=int, default=4096)
@@ -199,19 +202,26 @@ def main() -> None:
         model.load_state_dict(checkpoint["model_state"])
         model.to(device)
         if args.optimizer == "muon":
-            optimizer = configure_muon_optimizer(model, args.learning_rate, args.weight_decay)
+            optimizer = configure_muon_optimizer(
+                model, args.learning_rate, args.weight_decay, muon_weight_decay=args.muon_weight_decay
+            )
         else:
             optimizer = configure_optimizer(model, args.learning_rate, args.weight_decay)
-        if "optimizer_state" in checkpoint:
-            optimizer.load_state_dict(checkpoint["optimizer_state"])
-            for group in optimizer.param_groups:
-                scale = group.get("muon_lr_scale", 1.0) if group.get("kind") == "muon" else 1.0
-                group["lr"] = args.learning_rate * scale
+        if "optimizer_state" in checkpoint and not args.reset_optimizer:
+            try:
+                optimizer.load_state_dict(checkpoint["optimizer_state"])
+                for group in optimizer.param_groups:
+                    scale = group.get("muon_lr_scale", 1.0) if group.get("kind") == "muon" else 1.0
+                    group["lr"] = args.learning_rate * scale
+            except (ValueError, KeyError) as exc:
+                print(f"Warning: skipping incompatible optimizer_state ({exc})")
         start_step = checkpoint.get("step", 0) + 1
         best_val_loss = checkpoint.get("val_loss", math.inf)
         block_size = model_config["block_size"]
     else:
-        tokenizer = BPETokenizer.train(text, vocab_size=args.vocab_size)
+        tokenizer = BPETokenizer.train(
+            text, vocab_size=args.vocab_size, byte_fallback=not args.no_byte_fallback
+        )
         model_config = {
             "vocab_size": tokenizer.vocab_size,
             "block_size": args.block_size,
@@ -240,7 +250,9 @@ def main() -> None:
         }
         model = GPTLanguageModel(**model_config).to(device)
         if args.optimizer == "muon":
-            optimizer = configure_muon_optimizer(model, args.learning_rate, args.weight_decay)
+            optimizer = configure_muon_optimizer(
+                model, args.learning_rate, args.weight_decay, muon_weight_decay=args.muon_weight_decay
+            )
         else:
             optimizer = configure_optimizer(model, args.learning_rate, args.weight_decay)
         start_step = 1
