@@ -31,6 +31,39 @@
       "val_loss": 2.276,
       "val_bpb": 1.486,
       "notes": "Completed 5000 steps (resumed cleanly from step 3400 crash checkpoint). Zero overfitting."
+    },
+    {
+      "id": "quark-micro-v3-step5000",
+      "status": "completed",
+      "checkpoint": "artifacts/quark-micro-v3.pt",
+      "dataset": "data/wikitext-103/wiki.train.raw",
+      "val_dataset": "data/wikitext-103/wiki.valid.raw",
+      "model_config": {
+        "vocab_size": 4096,
+        "block_size": 512,
+        "n_embd": 256,
+        "n_head": 8,
+        "n_kv_head": 4,
+        "n_layer": 6,
+        "n_recur": 1,
+        "use_qk_norm": true,
+        "n_experts": 1,
+        "top_k_experts": 2,
+        "use_mtp": false,
+        "use_gated_attn": true,
+        "use_resid_scale": true,
+        "use_value_emb": true,
+        "dropout": 0.1
+      },
+      "total_params": 7442060,
+      "active_params": 7442060,
+      "step": 5000,
+      "planned_steps": 5000,
+      "optimizer": "muon",
+      "train_loss": 2.228,
+      "val_loss": 2.193,
+      "val_bpb": 1.443,
+      "notes": "MuonAdamW + Gated Attention + Value Embeddings + Residual Scaling. -0.083 val loss and -0.043 bpb vs v2 baseline."
     }
   ]
 }

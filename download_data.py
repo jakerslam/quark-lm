@@ -19,6 +19,45 @@ WIKITEXT_103_DIR = DATA_DIR / "wikitext-103"
 DOLLY_URL = "https://huggingface.co/datasets/databricks/databricks-dolly-15k/resolve/bdd27f4/databricks-dolly-15k.jsonl"
 DOLLY_RAW_PATH = DATA_DIR / "dolly-15k.jsonl"
 DOLLY_SAMPLE_PATH = DATA_DIR / "dolly-instructions-1000.jsonl"
+FINEWEB_TRAIN_PATH = DATA_DIR / "fineweb-edu-train.txt"
+FINEWEB_VAL_PATH = DATA_DIR / "fineweb-edu-val.txt"
+
+
+def download_fineweb_edu(target_chars: int = 150_000_000, val_chars: int = 2_000_000) -> None:
+    if FINEWEB_TRAIN_PATH.exists() and FINEWEB_VAL_PATH.exists():
+        print(f"Already downloaded: {FINEWEB_TRAIN_PATH} and {FINEWEB_VAL_PATH}")
+        return
+    try:
+        from datasets import load_dataset
+    except ImportError as exc:
+        raise SystemExit(
+            "Install Hugging Face `datasets` first: python3 -m pip install datasets"
+        ) from exc
+
+    print(
+        f"Streaming FineWeb-Edu (sample-10BT): {target_chars:,} train chars + {val_chars:,} val chars"
+    )
+    ds = load_dataset("HuggingFaceFW/fineweb-edu", name="sample-10BT", split="train", streaming=True)
+    val_docs: list[str] = []
+    train_docs: list[str] = []
+    val_len = 0
+    train_len = 0
+    for row in ds:
+        text = row["text"].strip()
+        if not text:
+            continue
+        if val_len < val_chars:
+            val_docs.append(text)
+            val_len += len(text)
+        else:
+            train_docs.append(text)
+            train_len += len(text)
+            if train_len >= target_chars:
+                break
+    FINEWEB_VAL_PATH.write_text("\n\n".join(val_docs), encoding="utf-8")
+    FINEWEB_TRAIN_PATH.write_text("\n\n".join(train_docs), encoding="utf-8")
+    print(f"Saved {len(val_docs):,} val docs ({val_len:,} chars) to {FINEWEB_VAL_PATH}")
+    print(f"Saved {len(train_docs):,} train docs ({train_len:,} chars) to {FINEWEB_TRAIN_PATH}")
 
 
 def download_wikitext103() -> None:
@@ -48,11 +87,24 @@ def main() -> None:
         action="store_true",
         help="also download WikiText-103 (~500 MB raw text) to data/wikitext-103/",
     )
+    parser.add_argument(
+        "--fineweb-edu",
+        action="store_true",
+        help="stream a clean FineWeb-Edu sample (train + val) via Hugging Face `datasets`",
+    )
+    parser.add_argument(
+        "--fineweb-chars",
+        type=int,
+        default=150_000_000,
+        help="approximate number of FineWeb-Edu training characters to download (default: 150M)",
+    )
     args = parser.parse_args()
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     if args.wikitext103:
         download_wikitext103()
+    if args.fineweb_edu:
+        download_fineweb_edu(target_chars=args.fineweb_chars)
     if not OUTPUT_PATH.exists():
         print(f"Downloading {URL}")
         request = Request(URL, headers={"User-Agent": "tiny-llm-learning-project/1.0"})

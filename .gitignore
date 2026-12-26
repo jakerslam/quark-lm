@@ -9,6 +9,8 @@ data/wikitext-103/
 data/.cache/
 data/dolly-15k.jsonl
 data/dolly-instructions-1000.jsonl
+data/oasst1-chat.jsonl
+data/fineweb-edu-*.txt
 
 # OS / editor files
 .DS_Store
