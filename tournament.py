@@ -245,7 +245,7 @@ def main() -> None:
         suite_ex = build_suite(seed=args.seeds[0])
         train_ex = [e for e in suite_ex if e.split == "train"]
         ood_ex = [e for e in suite_ex if e.split == "ood"]
-        corpus = "\n".join(f"{e.prompt} {e.answer}" for e in suite_ex)
+        corpus = "\n".join(f"{e.prompt} {e.answer}" for e in train_ex)
         tokenizer = BPETokenizer.train(corpus, vocab_size=min(args.vocab_size, 512), byte_fallback=True)
         configs = (
             build_memory_ablation_suite(vocab_size=tokenizer.vocab_size, block_size=args.block_size, dropout=0.0)
