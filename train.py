@@ -1,7 +1,9 @@
 """Train a tiny decoder-only language model from random initialization."""
 
 import argparse
+import hashlib
 import math
+import time
 from pathlib import Path
 
 import torch
@@ -79,6 +81,29 @@ def get_lr(step: int, total_steps: int, max_lr: float, warmup_steps: int) -> flo
     return min_lr + (max_lr - min_lr) * cosine
 
 
+def cache_key(paths: list[Path], tokenizer: BPETokenizer) -> str:
+    h = hashlib.sha256()
+    for p in paths:
+        stat = p.stat()
+        h.update(f"{p.resolve()}:{stat.st_size}:{stat.st_mtime_ns}\n".encode("utf-8"))
+    h.update(f"vocab:{tokenizer.vocab_size}:{len(tokenizer.merges)}\n".encode("utf-8"))
+    return h.hexdigest()[:16]
+
+
+def encode_with_cache(
+    paths: list[Path], text: str, tokenizer: BPETokenizer, cache_dir: Path
+) -> torch.Tensor:
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    cache_path = cache_dir / f"tokens-{cache_key(paths, tokenizer)}.pt"
+    if cache_path.exists():
+        print(f"Loaded cached tokens from {cache_path}")
+        return torch.load(cache_path, map_location="cpu", weights_only=True)
+    tokens = torch.tensor(tokenizer.encode(text), dtype=torch.long)
+    torch.save(tokens, cache_path)
+    print(f"Cached {len(tokens):,} tokens to {cache_path}")
+    return tokens
+
+
 def save_checkpoint(
     path: Path,
     model: GPTLanguageModel,
@@ -110,7 +135,7 @@ def main() -> None:
     parser.add_argument("--resume", type=Path, default=None, help="checkpoint to resume pretraining from")
     parser.add_argument("--steps", type=int, default=3000)
     parser.add_argument("--batch-size", type=int, default=16)
-    parser.add_argument("--block-size", type=int, default=256)
+    parser.add_argument("--block-size", type=int, default=1024)
     parser.add_argument("--n-embd", type=int, default=192)
     parser.add_argument("--n-head", type=int, default=6)
     parser.add_argument("--n-kv-head", type=int, default=None, help="KV heads for GQA (defaults to --n-head)")
@@ -119,6 +144,12 @@ def main() -> None:
     parser.add_argument("--n-experts", type=int, default=1, help="number of SwiGLU experts per layer (>1 enables MoE)")
     parser.add_argument("--top-k-experts", type=int, default=2, help="active experts per token for MoE")
     parser.add_argument("--use-mtp", action="store_true", help="enable Multi-Token Prediction auxiliary head")
+    parser.add_argument("--use-value-residual", action="store_true", help="mix layer 0 values into deeper layers")
+    parser.add_argument("--n-shared-experts", type=int, default=0, help="always-active shared experts for MoE")
+    parser.add_argument("--ffn-act", choices=("swiglu", "relu2"), default="swiglu", help="FFN activation")
+    parser.add_argument("--use-post-norm", action="store_true", help="apply RMSNorm before residual add (sandwich norm)")
+    parser.add_argument("--logit-softcap", type=float, default=0.0, help="Gemma-2 style soft-cap for final logits (0 disables)")
+    parser.add_argument("--use-diff-attn", action="store_true", help="enable Differential Attention")
     parser.add_argument("--no-qk-norm", action="store_true", help="disable QK-Norm in attention")
     parser.add_argument("--amp", action="store_true", help="enable bfloat16 mixed precision on cuda/mps")
     parser.add_argument("--vocab-size", type=int, default=4096)
@@ -179,6 +210,12 @@ def main() -> None:
             "n_experts": args.n_experts,
             "top_k_experts": args.top_k_experts,
             "use_mtp": args.use_mtp,
+            "use_value_residual": args.use_value_residual,
+            "n_shared_experts": args.n_shared_experts,
+            "ffn_act": args.ffn_act,
+            "use_post_norm": args.use_post_norm,
+            "logit_softcap": args.logit_softcap,
+            "use_diff_attn": args.use_diff_attn,
             "dropout": args.dropout,
         }
         model = GPTLanguageModel(**model_config).to(device)
@@ -187,8 +224,9 @@ def main() -> None:
         best_val_loss = math.inf
         block_size = args.block_size
 
-    train_data = torch.tensor(tokenizer.encode(text), dtype=torch.long)
-    val_data = torch.tensor(tokenizer.encode(validation_text), dtype=torch.long)
+    cache_dir = PROJECT_DIR / "data" / ".cache"
+    train_data = encode_with_cache(data_paths, text, tokenizer, cache_dir)
+    val_data = encode_with_cache([args.val_data], validation_text, tokenizer, cache_dir)
     if min(len(train_data), len(val_data)) <= block_size:
         raise SystemExit("The text file is too short for this block size.")
 
@@ -204,6 +242,8 @@ def main() -> None:
 
     use_amp = args.amp and device.type in ("cuda", "mps")
     warmup_steps = min(args.warmup_steps, max(0, args.steps // 5))
+    t0 = time.perf_counter()
+    tokens_per_step = args.batch_size * block_size * args.grad_accum
     for step in range(start_step, end_step + 1):
         lr = get_lr(step - start_step + 1, args.steps, args.learning_rate, warmup_steps)
         for group in optimizer.param_groups:
@@ -232,9 +272,16 @@ def main() -> None:
                 args.eval_iters,
                 device,
             )
+            elapsed = max(1e-6, time.perf_counter() - t0)
+            steps_done = step - start_step + 1
+            tok_per_s = (steps_done * tokens_per_step) / elapsed
+            steps_left = end_step - step
+            eta_s = steps_left * (elapsed / steps_done)
+            eta_min, eta_sec = divmod(int(eta_s), 60)
             print(
                 f"step {step:>5}/{end_step} | lr {lr:.2e} | "
-                f"train loss {losses['train']:.3f} | val loss {losses['val']:.3f}"
+                f"train loss {losses['train']:.3f} | val loss {losses['val']:.3f} | "
+                f"{tok_per_s:,.0f} tok/s | ETA {eta_min}m{eta_sec:02d}s"
             )
             if losses["val"] < best_val_loss:
                 best_val_loss = losses["val"]

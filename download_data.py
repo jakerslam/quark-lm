@@ -1,5 +1,6 @@
 """Download the Shakespeare and WikiText-2 corpora used by the tutorial."""
 
+import argparse
 from io import BytesIO
 import json
 from pathlib import Path
@@ -13,13 +14,45 @@ DATA_DIR = Path(__file__).resolve().parent / "data"
 OUTPUT_PATH = DATA_DIR / "shakespeare_complete.txt"
 WIKITEXT_URL = "https://huggingface.co/datasets/ggml-org/ci/resolve/main/wikitext-2-raw-v1.zip"
 WIKITEXT_DIR = DATA_DIR / "wikitext"
+WIKITEXT_103_URL = "https://huggingface.co/datasets/mattdangerw/wikitext-103-raw/resolve/main/wikitext-103-raw-v1.zip"
+WIKITEXT_103_DIR = DATA_DIR / "wikitext-103"
 DOLLY_URL = "https://huggingface.co/datasets/databricks/databricks-dolly-15k/resolve/bdd27f4/databricks-dolly-15k.jsonl"
 DOLLY_RAW_PATH = DATA_DIR / "dolly-15k.jsonl"
 DOLLY_SAMPLE_PATH = DATA_DIR / "dolly-instructions-1000.jsonl"
 
 
+def download_wikitext103() -> None:
+    expected_files = ("wiki.train.raw", "wiki.valid.raw", "wiki.test.raw")
+    if all((WIKITEXT_103_DIR / name).exists() for name in expected_files):
+        print(f"Already downloaded: {WIKITEXT_103_DIR}")
+        return
+    print(f"Downloading WikiText-103 from {WIKITEXT_103_URL}")
+    request = Request(WIKITEXT_103_URL, headers={"User-Agent": "quark-lm-learning-project/1.0"})
+    with urlopen(request, timeout=300) as response:
+        archive_data = response.read()
+    WIKITEXT_103_DIR.mkdir(parents=True, exist_ok=True)
+    with ZipFile(BytesIO(archive_data)) as archive:
+        for filename in expected_files:
+            member = next((name for name in archive.namelist() if name.endswith(filename)), None)
+            if member is None:
+                raise RuntimeError(f"{filename} was not found in the WikiText-103 archive")
+            contents = archive.read(member).decode("utf-8")
+            (WIKITEXT_103_DIR / filename).write_text(contents, encoding="utf-8")
+            print(f"Saved {len(contents):,} characters to {WIKITEXT_103_DIR / filename}")
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--wikitext103",
+        action="store_true",
+        help="also download WikiText-103 (~500 MB raw text) to data/wikitext-103/",
+    )
+    args = parser.parse_args()
+
     DATA_DIR.mkdir(parents=True, exist_ok=True)
+    if args.wikitext103:
+        download_wikitext103()
     if not OUTPUT_PATH.exists():
         print(f"Downloading {URL}")
         request = Request(URL, headers={"User-Agent": "tiny-llm-learning-project/1.0"})

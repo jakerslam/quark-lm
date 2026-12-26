@@ -5,6 +5,8 @@ artifacts/
 # Downloaded training data (reproducible via download_data.py)
 data/shakespeare_complete.txt
 data/wikitext/
+data/wikitext-103/
+data/.cache/
 data/dolly-15k.jsonl
 data/dolly-instructions-1000.jsonl
 

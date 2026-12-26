@@ -1,5 +1,7 @@
 """A small decoder-only transformer language model implemented in PyTorch."""
 
+import math
+
 import torch
 from torch import nn
 from torch.nn import functional as F
@@ -37,6 +39,8 @@ class CausalSelfAttention(nn.Module):
         dropout: float,
         n_kv_head: int | None = None,
         use_qk_norm: bool = True,
+        use_value_residual: bool = False,
+        use_diff_attn: bool = False,
     ):
         super().__init__()
         if n_embd % n_head != 0:
@@ -50,6 +54,10 @@ class CausalSelfAttention(nn.Module):
         self.kv_repeats = n_head // n_kv_head
         self.head_size = n_embd // n_head
         self.use_qk_norm = use_qk_norm
+        self.use_value_residual = use_value_residual
+        self.use_diff_attn = use_diff_attn
+        if use_diff_attn and self.head_size % 4 != 0:
+            raise ValueError("head_size must be divisible by 4 for differential attention")
         self.q_proj = nn.Linear(n_embd, n_head * self.head_size, bias=False)
         self.k_proj = nn.Linear(n_embd, n_kv_head * self.head_size, bias=False)
         self.v_proj = nn.Linear(n_embd, n_kv_head * self.head_size, bias=False)
@@ -57,6 +65,11 @@ class CausalSelfAttention(nn.Module):
         if use_qk_norm:
             self.q_norm = nn.RMSNorm(self.head_size)
             self.k_norm = nn.RMSNorm(self.head_size)
+        if use_value_residual:
+            self.v_mix = nn.Parameter(torch.zeros(1, n_kv_head, 1, 1))
+        if use_diff_attn:
+            self.diff_lambda = nn.Parameter(torch.full((1, n_head, 1, 1), 0.1))
+            self.diff_norm = nn.RMSNorm(self.head_size // 2)
         self.dropout = dropout
         self.residual_dropout = nn.Dropout(dropout)
 
@@ -66,11 +79,17 @@ class CausalSelfAttention(nn.Module):
         rope_cos: torch.Tensor,
         rope_sin: torch.Tensor,
         kv_cache: tuple[torch.Tensor, torch.Tensor] | None = None,
-    ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor]]:
+        v_first: torch.Tensor | None = None,
+    ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor], torch.Tensor]:
         batch_size, sequence_length, n_embd = x.shape
         q = self.q_proj(x).view(batch_size, sequence_length, self.n_head, self.head_size).transpose(1, 2)
         k = self.k_proj(x).view(batch_size, sequence_length, self.n_kv_head, self.head_size).transpose(1, 2)
         v = self.v_proj(x).view(batch_size, sequence_length, self.n_kv_head, self.head_size).transpose(1, 2)
+
+        if v_first is not None:
+            alpha = torch.sigmoid(self.v_mix) if self.use_value_residual else 0.5
+            v = (1.0 - alpha) * v + alpha * v_first
+        v_out = v
 
         if self.use_qk_norm:
             q = self.q_norm(q)
@@ -85,54 +104,88 @@ class CausalSelfAttention(nn.Module):
             v = torch.cat((past_v, v), dim=2)
         new_cache = (k, v)
 
-        if self.kv_repeats > 1:
-            k_attn = k.repeat_interleave(self.kv_repeats, dim=1)
-            v_attn = v.repeat_interleave(self.kv_repeats, dim=1)
-        else:
-            k_attn, v_attn = k, v
-
         is_causal = kv_cache is None and sequence_length > 1
-        attended = F.scaled_dot_product_attention(
-            q,
-            k_attn,
-            v_attn,
-            dropout_p=self.dropout if self.training else 0.0,
-            is_causal=is_causal,
-        )
+        if self.use_diff_attn:
+            half = self.head_size // 2
+            q1, q2 = q.split(half, dim=-1)
+            k1, k2 = k.split(half, dim=-1)
+            v1, v2 = v.split(half, dim=-1)
+            attn1 = F.scaled_dot_product_attention(
+                q1, k1, v1, dropout_p=self.dropout if self.training else 0.0,
+                is_causal=is_causal, enable_gqa=self.kv_repeats > 1,
+            )
+            attn2 = F.scaled_dot_product_attention(
+                q2, k2, v2, dropout_p=self.dropout if self.training else 0.0,
+                is_causal=is_causal, enable_gqa=self.kv_repeats > 1,
+            )
+            diff = self.diff_norm(attn1 - self.diff_lambda * attn2)
+            attended = torch.cat((diff, diff), dim=-1)
+        else:
+            attended = F.scaled_dot_product_attention(
+                q,
+                k,
+                v,
+                dropout_p=self.dropout if self.training else 0.0,
+                is_causal=is_causal,
+                enable_gqa=self.kv_repeats > 1,
+            )
 
         attended = attended.transpose(1, 2).contiguous().view(batch_size, sequence_length, n_embd)
-        return self.residual_dropout(self.projection(attended)), new_cache
+        return self.residual_dropout(self.projection(attended)), new_cache, v_out
 
 
 class FeedForward(nn.Module):
-    """SwiGLU feed-forward network (Llama-style gated MLP)."""
+    """Feed-forward network supporting SwiGLU (default) and ReLU^2."""
 
-    def __init__(self, n_embd: int, dropout: float):
+    def __init__(self, n_embd: int, dropout: float, act: str = "swiglu"):
         super().__init__()
-        # Use ~8/3 * n_embd (rounded up to a multiple of 64) to match the parameter
-        # count of a standard 4x two-layer MLP.
-        hidden_dim = int(8 * n_embd / 3)
-        hidden_dim = ((hidden_dim + 63) // 64) * 64
-        self.gate_proj = nn.Linear(n_embd, hidden_dim, bias=False)
-        self.up_proj = nn.Linear(n_embd, hidden_dim, bias=False)
-        self.down_proj = nn.Linear(hidden_dim, n_embd, bias=False)
+        if act not in ("swiglu", "relu2"):
+            raise ValueError(f"unsupported ffn activation: {act}")
+        self.act = act
+        if act == "swiglu":
+            # Use ~8/3 * n_embd (rounded up to a multiple of 64) to match the parameter
+            # count of a standard 4x two-layer MLP.
+            hidden_dim = int(8 * n_embd / 3)
+            hidden_dim = ((hidden_dim + 63) // 64) * 64
+            self.gate_proj = nn.Linear(n_embd, hidden_dim, bias=False)
+            self.up_proj = nn.Linear(n_embd, hidden_dim, bias=False)
+            self.down_proj = nn.Linear(hidden_dim, n_embd, bias=False)
+        else:
+            hidden_dim = ((4 * n_embd + 63) // 64) * 64
+            self.up_proj = nn.Linear(n_embd, hidden_dim, bias=False)
+            self.down_proj = nn.Linear(hidden_dim, n_embd, bias=False)
         self.dropout = nn.Dropout(dropout)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.dropout(self.down_proj(F.silu(self.gate_proj(x)) * self.up_proj(x)))
+        if self.act == "swiglu":
+            return self.dropout(self.down_proj(F.silu(self.gate_proj(x)) * self.up_proj(x)))
+        return self.dropout(self.down_proj(F.relu(self.up_proj(x)).square()))
 
 
 class MoELayer(nn.Module):
-    """Sparse Mixture-of-Experts layer with top-k routing over SwiGLU experts."""
+    """Sparse Mixture-of-Experts layer with top-k routing and optional shared experts."""
 
-    def __init__(self, n_embd: int, dropout: float, n_experts: int, top_k: int = 2):
+    def __init__(
+        self,
+        n_embd: int,
+        dropout: float,
+        n_experts: int,
+        top_k: int = 2,
+        n_shared_experts: int = 0,
+        ffn_act: str = "swiglu",
+    ):
         super().__init__()
         if top_k < 1 or top_k > n_experts:
             raise ValueError("top_k must be between 1 and n_experts")
         self.n_experts = n_experts
         self.top_k = top_k
         self.router = nn.Linear(n_embd, n_experts, bias=False)
-        self.experts = nn.ModuleList([FeedForward(n_embd, dropout) for _ in range(n_experts)])
+        self.experts = nn.ModuleList(
+            [FeedForward(n_embd, dropout, act=ffn_act) for _ in range(n_experts)]
+        )
+        self.shared_experts = nn.ModuleList(
+            [FeedForward(n_embd, dropout, act=ffn_act) for _ in range(n_shared_experts)]
+        )
         self.aux_loss: torch.Tensor | None = None
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
@@ -161,6 +214,8 @@ class MoELayer(nn.Module):
             token_idx, slot_idx = torch.where(mask)
             expert_out = expert(flat_x[token_idx])
             output.index_add_(0, token_idx, expert_out * top_weights[token_idx, slot_idx].unsqueeze(-1))
+        for shared in self.shared_experts:
+            output = output + shared(flat_x)
         return output.reshape(orig_shape)
 
 
@@ -175,17 +230,33 @@ class TransformerBlock(nn.Module):
         use_qk_norm: bool = True,
         n_experts: int = 1,
         top_k_experts: int = 2,
+        n_shared_experts: int = 0,
+        ffn_act: str = "swiglu",
+        use_post_norm: bool = False,
+        use_value_residual: bool = False,
+        use_diff_attn: bool = False,
     ):
         super().__init__()
         self.attention_norm = nn.RMSNorm(n_embd)
         self.attention = CausalSelfAttention(
-            n_embd, n_head, block_size, dropout, n_kv_head, use_qk_norm
+            n_embd,
+            n_head,
+            block_size,
+            dropout,
+            n_kv_head,
+            use_qk_norm,
+            use_value_residual=use_value_residual,
+            use_diff_attn=use_diff_attn,
         )
+        self.attention_post_norm = nn.RMSNorm(n_embd) if use_post_norm else None
         self.feed_forward_norm = nn.RMSNorm(n_embd)
         if n_experts > 1:
-            self.feed_forward = MoELayer(n_embd, dropout, n_experts, top_k_experts)
+            self.feed_forward = MoELayer(
+                n_embd, dropout, n_experts, top_k_experts, n_shared_experts, ffn_act=ffn_act
+            )
         else:
-            self.feed_forward = FeedForward(n_embd, dropout)
+            self.feed_forward = FeedForward(n_embd, dropout, act=ffn_act)
+        self.feed_forward_post_norm = nn.RMSNorm(n_embd) if use_post_norm else None
 
     def forward(
         self,
@@ -193,10 +264,18 @@ class TransformerBlock(nn.Module):
         rope_cos: torch.Tensor,
         rope_sin: torch.Tensor,
         kv_cache: tuple[torch.Tensor, torch.Tensor] | None = None,
-    ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor]]:
-        attn_out, new_cache = self.attention(self.attention_norm(x), rope_cos, rope_sin, kv_cache)
+        v_first: torch.Tensor | None = None,
+    ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor], torch.Tensor]:
+        attn_out, new_cache, v_out = self.attention(
+            self.attention_norm(x), rope_cos, rope_sin, kv_cache, v_first
+        )
+        if self.attention_post_norm is not None:
+            attn_out = self.attention_post_norm(attn_out)
         x = x + attn_out
-        return x + self.feed_forward(self.feed_forward_norm(x)), new_cache
+        ff_out = self.feed_forward(self.feed_forward_norm(x))
+        if self.feed_forward_post_norm is not None:
+            ff_out = self.feed_forward_post_norm(ff_out)
+        return x + ff_out, new_cache, v_out
 
 
 class GPTLanguageModel(nn.Module):
@@ -216,6 +295,12 @@ class GPTLanguageModel(nn.Module):
         moe_aux_weight: float = 0.01,
         use_mtp: bool = False,
         mtp_weight: float = 0.3,
+        use_value_residual: bool = False,
+        n_shared_experts: int = 0,
+        ffn_act: str = "swiglu",
+        use_post_norm: bool = False,
+        logit_softcap: float = 0.0,
+        use_diff_attn: bool = False,
     ):
         super().__init__()
         if n_recur < 1:
@@ -225,6 +310,8 @@ class GPTLanguageModel(nn.Module):
         self.moe_aux_weight = moe_aux_weight
         self.use_mtp = use_mtp
         self.mtp_weight = mtp_weight
+        self.use_value_residual = use_value_residual
+        self.logit_softcap = logit_softcap
         self.token_embedding = nn.Embedding(vocab_size, n_embd)
         self.blocks = nn.ModuleList(
             [
@@ -237,6 +324,11 @@ class GPTLanguageModel(nn.Module):
                     use_qk_norm,
                     n_experts,
                     top_k_experts,
+                    n_shared_experts=n_shared_experts,
+                    ffn_act=ffn_act,
+                    use_post_norm=use_post_norm,
+                    use_value_residual=use_value_residual,
+                    use_diff_attn=use_diff_attn,
                 )
                 for _ in range(n_layer)
             ]
@@ -250,6 +342,16 @@ class GPTLanguageModel(nn.Module):
         if use_mtp:
             self.mtp_head = nn.Linear(n_embd, vocab_size, bias=False)
         self.apply(self._initialize_weights)
+        # Scale residual output projections by 1 / sqrt(2 * effective_layers)
+        # to keep residual stream variance stable as depth grows.
+        resid_std = 0.02 / math.sqrt(2 * n_layer * n_recur)
+        for block in self.blocks:
+            nn.init.normal_(block.attention.projection.weight, mean=0.0, std=resid_std)
+            if isinstance(block.feed_forward, MoELayer):
+                for expert in block.feed_forward.experts:
+                    nn.init.normal_(expert.down_proj.weight, mean=0.0, std=resid_std)
+            else:
+                nn.init.normal_(block.feed_forward.down_proj.weight, mean=0.0, std=resid_std)
 
     @staticmethod
     def _initialize_weights(module: nn.Module) -> None:
@@ -275,15 +377,26 @@ class GPTLanguageModel(nn.Module):
         rope_cos = self.rope_cos[pos_offset : pos_offset + sequence_length]
         rope_sin = self.rope_sin[pos_offset : pos_offset + sequence_length]
         cache_idx = 0
+        v_first: torch.Tensor | None = None
         for _ in range(self.n_recur):
             for block in self.blocks:
                 cache = None if kv_caches is None else kv_caches[cache_idx]
-                x, new_cache = block(x, rope_cos, rope_sin, cache)
+                x, new_cache, v_out = block(
+                    x,
+                    rope_cos,
+                    rope_sin,
+                    cache,
+                    v_first if self.use_value_residual else None,
+                )
+                if self.use_value_residual and v_first is None:
+                    v_first = v_out
                 if kv_caches is not None:
                     kv_caches[cache_idx] = new_cache
                 cache_idx += 1
         hidden = self.final_norm(x)
         logits = self.language_model_head(hidden)
+        if self.logit_softcap > 0:
+            logits = self.logit_softcap * torch.tanh(logits / self.logit_softcap)
 
         loss = None
         if targets is not None:
