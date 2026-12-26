@@ -53,14 +53,21 @@ class BPETokenizer:
 
     @classmethod
     def train(
-        cls, text: str, vocab_size: int = 512, max_piece_types: int = 30_000
+        cls,
+        text: str,
+        vocab_size: int = 512,
+        max_piece_types: int = 30_000,
+        byte_fallback: bool = False,
     ) -> "BPETokenizer":
         piece_counts = Counter(cls.piece_pattern.findall(text))
         common_pieces = piece_counts.most_common(max_piece_types)
         sequences = {piece: list(piece) for piece, _ in common_pieces}
 
         initial_characters = sorted({character for piece in sequences for character in piece})
-        tokens = [cls.unknown_token, *initial_characters]
+        tokens = [cls.unknown_token]
+        if byte_fallback:
+            tokens.extend(f"<0x{byte:02X}>" for byte in range(256))
+        tokens.extend(ch for ch in initial_characters if ch not in tokens)
         token_to_id = {token: index for index, token in enumerate(tokens)}
         merges: list[tuple[str, str]] = []
 
@@ -139,14 +146,42 @@ class BPETokenizer:
                         merged_sequence.append(sequence[index])
                         index += 1
                 sequence = merged_sequence
-            token_ids.extend(self.token_to_id.get(token, 0) for token in sequence)
+            for token in sequence:
+                token_id = self.token_to_id.get(token)
+                if token_id is not None:
+                    token_ids.append(token_id)
+                elif "<0x00>" in self.token_to_id:
+                    for byte in token.encode("utf-8"):
+                        token_ids.append(self.token_to_id[f"<0x{byte:02X}>"])
+                else:
+                    token_ids.append(0)
         return token_ids
 
     def decode(self, token_ids: list[int]) -> str:
-        return "".join(
-            "\ufffd" if token_id == 0 else self.tokens[token_id]
-            for token_id in token_ids
-        )
+        parts: list[str] = []
+        byte_buf: bytearray = bytearray()
+
+        def flush_bytes() -> None:
+            if byte_buf:
+                parts.append(byte_buf.decode("utf-8", errors="replace"))
+                byte_buf.clear()
+
+        for token_id in token_ids:
+            if token_id == 0:
+                flush_bytes()
+                parts.append("\ufffd")
+                continue
+            token = self.tokens[token_id]
+            if len(token) == 6 and token.startswith("<0x") and token.endswith(">"):
+                try:
+                    byte_buf.append(int(token[3:5], 16))
+                    continue
+                except ValueError:
+                    pass
+            flush_bytes()
+            parts.append(token)
+        flush_bytes()
+        return "".join(parts)
 
 
 def load_tokenizer(data: dict) -> CharacterTokenizer | BPETokenizer:

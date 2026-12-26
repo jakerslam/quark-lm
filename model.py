@@ -89,6 +89,7 @@ class CausalSelfAttention(nn.Module):
         kv_cache: tuple[torch.Tensor, torch.Tensor] | None = None,
         v_first: torch.Tensor | None = None,
         value_emb: torch.Tensor | None = None,
+        doc_ids: torch.Tensor | None = None,
     ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor], torch.Tensor]:
         batch_size, sequence_length, n_embd = x.shape
         q = self.q_proj(x).view(batch_size, sequence_length, self.n_head, self.head_size).transpose(1, 2)
@@ -118,7 +119,17 @@ class CausalSelfAttention(nn.Module):
         new_cache = (k, v)
 
         attn_mask = None
-        if self.window_size is not None and sequence_length > 1:
+        if doc_ids is not None and sequence_length > 1:
+            is_causal = False
+            past_len = k.size(2) - sequence_length
+            q_pos = torch.arange(past_len, past_len + sequence_length, device=x.device).unsqueeze(1)
+            k_pos = torch.arange(k.size(2), device=x.device).unsqueeze(0)
+            causal = k_pos <= q_pos
+            if self.window_size is not None:
+                causal = causal & ((q_pos - k_pos) < self.window_size)
+            same_doc = doc_ids[:, past_len:].unsqueeze(2) == doc_ids.unsqueeze(1)
+            attn_mask = (causal.unsqueeze(0) & same_doc).unsqueeze(1)
+        elif self.window_size is not None and sequence_length > 1:
             is_causal = False
             past_len = k.size(2) - sequence_length
             q_pos = torch.arange(past_len, past_len + sequence_length, device=x.device).unsqueeze(1)
@@ -314,9 +325,10 @@ class TransformerBlock(nn.Module):
         kv_cache: tuple[torch.Tensor, torch.Tensor] | None = None,
         v_first: torch.Tensor | None = None,
         value_emb: torch.Tensor | None = None,
+        doc_ids: torch.Tensor | None = None,
     ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor], torch.Tensor]:
         attn_out, new_cache, v_out = self.attention(
-            self.attention_norm(x), rope_cos, rope_sin, kv_cache, v_first, value_emb
+            self.attention_norm(x), rope_cos, rope_sin, kv_cache, v_first, value_emb, doc_ids
         )
         if self.attention_post_norm is not None:
             attn_out = self.attention_post_norm(attn_out)
@@ -443,6 +455,7 @@ class GPTLanguageModel(nn.Module):
         targets: torch.Tensor | None = None,
         kv_caches: list[tuple[torch.Tensor, torch.Tensor] | None] | None = None,
         pos_offset: int = 0,
+        doc_ids: torch.Tensor | None = None,
     ) -> tuple[torch.Tensor, torch.Tensor | None]:
         _, sequence_length = token_ids.shape
         if pos_offset + sequence_length > self.block_size:
@@ -468,6 +481,7 @@ class GPTLanguageModel(nn.Module):
                     cache,
                     v_first if self.use_value_residual else None,
                     value_emb,
+                    doc_ids,
                 )
                 if layer_history is not None:
                     layer_history.append(x)

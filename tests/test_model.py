@@ -142,6 +142,28 @@ class TestQuarkModel(unittest.TestCase):
         self.assertIsNotNone(model.value_embedding.weight.grad)
         self.assertIsNotNone(model.attn_resid_weights[0].grad)
 
+    def test_byte_fallback_tokenizer_roundtrip(self) -> None:
+        tok = BPETokenizer.train("hello world", vocab_size=320, byte_fallback=True)
+        sample = "hello 🚀 café"
+        ids = tok.encode(sample)
+        self.assertNotIn(0, ids)
+        self.assertEqual(tok.decode(ids), sample)
+
+    def test_doc_aware_masking_isolates_documents(self) -> None:
+        model = GPTLanguageModel(
+            vocab_size=64, block_size=16, n_embd=32, n_head=4, n_layer=2, dropout=0.0
+        )
+        model.eval()
+        tokens = torch.randint(0, 64, (1, 8))
+        doc_ids = torch.tensor([[0, 0, 0, 0, 1, 1, 1, 1]])
+        tokens_modified = tokens.clone()
+        tokens_modified[0, 0] = (tokens_modified[0, 0] + 1) % 64
+        with torch.no_grad():
+            out1, _ = model(tokens, doc_ids=doc_ids)
+            out2, _ = model(tokens_modified, doc_ids=doc_ids)
+        # Changing doc 0 must not affect doc 1 logits.
+        self.assertTrue(torch.allclose(out1[0, 4:], out2[0, 4:], atol=1e-5))
+
     def test_existing_checkpoint_loads(self) -> None:
         ckpt_path = Path(__file__).resolve().parent.parent / "artifacts" / "quark-wiki103.pt"
         if not ckpt_path.exists():
