@@ -154,6 +154,11 @@ def main() -> None:
     parser.add_argument("--logit-softcap", type=float, default=0.0, help="Gemma-2 style soft-cap for final logits (0 disables)")
     parser.add_argument("--use-diff-attn", action="store_true", help="enable Differential Attention")
     parser.add_argument("--use-gated-attn", action="store_true", help="enable Qwen-style Gated Attention")
+    parser.add_argument("--use-resid-scale", action="store_true", help="enable learnable per-layer residual scaling")
+    parser.add_argument("--use-value-emb", action="store_true", help="inject learned value embeddings into attention")
+    parser.add_argument("--window-size", type=int, default=None, help="sliding-window attention span (None = full causal)")
+    parser.add_argument("--nope-every", type=int, default=0, help="skip RoPE on every K-th layer (0 = all RoPE)")
+    parser.add_argument("--use-attn-resid", action="store_true", help="enable Kimi-style learnable Attention Residuals")
     parser.add_argument("--optimizer", choices=("adamw", "muon"), default="adamw", help="optimizer choice")
     parser.add_argument("--no-qk-norm", action="store_true", help="disable QK-Norm in attention")
     parser.add_argument("--amp", action="store_true", help="enable bfloat16 mixed precision on cuda/mps")
@@ -226,6 +231,11 @@ def main() -> None:
             "logit_softcap": args.logit_softcap,
             "use_diff_attn": args.use_diff_attn,
             "use_gated_attn": args.use_gated_attn,
+            "use_resid_scale": args.use_resid_scale,
+            "use_value_emb": args.use_value_emb,
+            "window_size": args.window_size,
+            "nope_every": args.nope_every,
+            "use_attn_resid": args.use_attn_resid,
             "dropout": args.dropout,
         }
         model = GPTLanguageModel(**model_config).to(device)
@@ -253,6 +263,8 @@ def main() -> None:
         print(f"Resuming from {args.resume} at step {start_step - 1:,} (best val loss {best_val_loss:.3f})")
     print(f"Training for {args.steps:,} steps ({start_step:,} to {end_step:,})")
 
+    val_bytes = len(validation_text.encode("utf-8"))
+    val_tokens_per_byte = len(val_data) / max(1, val_bytes)
     use_amp = args.amp and device.type in ("cuda", "mps")
     warmup_steps = min(args.warmup_steps, max(0, args.steps // 5))
     t0 = time.perf_counter()
@@ -292,10 +304,11 @@ def main() -> None:
             steps_left = end_step - step
             eta_s = steps_left * (elapsed / steps_done)
             eta_min, eta_sec = divmod(int(eta_s), 60)
+            val_bpb = (losses["val"] / math.log(2.0)) * val_tokens_per_byte
             print(
                 f"step {step:>5}/{end_step} | lr {lr:.2e} | "
                 f"train loss {losses['train']:.3f} | val loss {losses['val']:.3f} | "
-                f"{tok_per_s:,.0f} tok/s | ETA {eta_min}m{eta_sec:02d}s"
+                f"bpb {val_bpb:.3f} | {tok_per_s:,.0f} tok/s | ETA {eta_min}m{eta_sec:02d}s"
             )
             if losses["val"] < best_val_loss:
                 best_val_loss = losses["val"]

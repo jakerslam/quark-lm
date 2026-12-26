@@ -42,6 +42,8 @@ class CausalSelfAttention(nn.Module):
         use_value_residual: bool = False,
         use_diff_attn: bool = False,
         use_gated_attn: bool = False,
+        window_size: int | None = None,
+        use_rope: bool = True,
     ):
         super().__init__()
         if n_embd % n_head != 0:
@@ -58,6 +60,8 @@ class CausalSelfAttention(nn.Module):
         self.use_value_residual = use_value_residual
         self.use_diff_attn = use_diff_attn
         self.use_gated_attn = use_gated_attn
+        self.window_size = window_size
+        self.use_rope = use_rope
         if use_diff_attn and self.head_size % 4 != 0:
             raise ValueError("head_size must be divisible by 4 for differential attention")
         self.q_proj = nn.Linear(n_embd, n_head * self.head_size, bias=False)
@@ -84,11 +88,15 @@ class CausalSelfAttention(nn.Module):
         rope_sin: torch.Tensor,
         kv_cache: tuple[torch.Tensor, torch.Tensor] | None = None,
         v_first: torch.Tensor | None = None,
+        value_emb: torch.Tensor | None = None,
     ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor], torch.Tensor]:
         batch_size, sequence_length, n_embd = x.shape
         q = self.q_proj(x).view(batch_size, sequence_length, self.n_head, self.head_size).transpose(1, 2)
         k = self.k_proj(x).view(batch_size, sequence_length, self.n_kv_head, self.head_size).transpose(1, 2)
         v = self.v_proj(x).view(batch_size, sequence_length, self.n_kv_head, self.head_size).transpose(1, 2)
+
+        if value_emb is not None:
+            v = v + value_emb.view(batch_size, sequence_length, self.n_kv_head, self.head_size).transpose(1, 2)
 
         if v_first is not None:
             alpha = torch.sigmoid(self.v_mix) if self.use_value_residual else 0.5
@@ -99,8 +107,9 @@ class CausalSelfAttention(nn.Module):
             q = self.q_norm(q)
             k = self.k_norm(k)
 
-        q = apply_rope(q, rope_cos, rope_sin)
-        k = apply_rope(k, rope_cos, rope_sin)
+        if self.use_rope:
+            q = apply_rope(q, rope_cos, rope_sin)
+            k = apply_rope(k, rope_cos, rope_sin)
 
         if kv_cache is not None:
             past_k, past_v = kv_cache
@@ -109,7 +118,13 @@ class CausalSelfAttention(nn.Module):
         new_cache = (k, v)
 
         attn_mask = None
-        if kv_cache is None:
+        if self.window_size is not None and sequence_length > 1:
+            is_causal = False
+            past_len = k.size(2) - sequence_length
+            q_pos = torch.arange(past_len, past_len + sequence_length, device=x.device).unsqueeze(1)
+            k_pos = torch.arange(k.size(2), device=x.device).unsqueeze(0)
+            attn_mask = (k_pos <= q_pos) & ((q_pos - k_pos) < self.window_size)
+        elif kv_cache is None:
             is_causal = sequence_length > 1
         elif sequence_length > 1:
             is_causal = False
@@ -260,6 +275,9 @@ class TransformerBlock(nn.Module):
         use_value_residual: bool = False,
         use_diff_attn: bool = False,
         use_gated_attn: bool = False,
+        use_resid_scale: bool = False,
+        window_size: int | None = None,
+        use_rope: bool = True,
     ):
         super().__init__()
         self.attention_norm = nn.RMSNorm(n_embd)
@@ -273,8 +291,11 @@ class TransformerBlock(nn.Module):
             use_value_residual=use_value_residual,
             use_diff_attn=use_diff_attn,
             use_gated_attn=use_gated_attn,
+            window_size=window_size,
+            use_rope=use_rope,
         )
         self.attention_post_norm = nn.RMSNorm(n_embd) if use_post_norm else None
+        self.attn_resid_scale = nn.Parameter(torch.ones(1)) if use_resid_scale else None
         self.feed_forward_norm = nn.RMSNorm(n_embd)
         if n_experts > 1:
             self.feed_forward = MoELayer(
@@ -283,6 +304,7 @@ class TransformerBlock(nn.Module):
         else:
             self.feed_forward = FeedForward(n_embd, dropout, act=ffn_act)
         self.feed_forward_post_norm = nn.RMSNorm(n_embd) if use_post_norm else None
+        self.ff_resid_scale = nn.Parameter(torch.ones(1)) if use_resid_scale else None
 
     def forward(
         self,
@@ -291,16 +313,21 @@ class TransformerBlock(nn.Module):
         rope_sin: torch.Tensor,
         kv_cache: tuple[torch.Tensor, torch.Tensor] | None = None,
         v_first: torch.Tensor | None = None,
+        value_emb: torch.Tensor | None = None,
     ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor], torch.Tensor]:
         attn_out, new_cache, v_out = self.attention(
-            self.attention_norm(x), rope_cos, rope_sin, kv_cache, v_first
+            self.attention_norm(x), rope_cos, rope_sin, kv_cache, v_first, value_emb
         )
         if self.attention_post_norm is not None:
             attn_out = self.attention_post_norm(attn_out)
+        if self.attn_resid_scale is not None:
+            attn_out = attn_out * self.attn_resid_scale
         x = x + attn_out
         ff_out = self.feed_forward(self.feed_forward_norm(x))
         if self.feed_forward_post_norm is not None:
             ff_out = self.feed_forward_post_norm(ff_out)
+        if self.ff_resid_scale is not None:
+            ff_out = ff_out * self.ff_resid_scale
         return x + ff_out, new_cache, v_out
 
 
@@ -328,6 +355,11 @@ class GPTLanguageModel(nn.Module):
         logit_softcap: float = 0.0,
         use_diff_attn: bool = False,
         use_gated_attn: bool = False,
+        use_resid_scale: bool = False,
+        use_value_emb: bool = False,
+        window_size: int | None = None,
+        nope_every: int = 0,
+        use_attn_resid: bool = False,
     ):
         super().__init__()
         if n_recur < 1:
@@ -339,7 +371,13 @@ class GPTLanguageModel(nn.Module):
         self.mtp_weight = mtp_weight
         self.use_value_residual = use_value_residual
         self.logit_softcap = logit_softcap
+        self.use_value_emb = use_value_emb
+        self.use_attn_resid = use_attn_resid
+        eff_kv_head = n_head if n_kv_head is None else n_kv_head
         self.token_embedding = nn.Embedding(vocab_size, n_embd)
+        self.value_embedding = (
+            nn.Embedding(vocab_size, eff_kv_head * (n_embd // n_head)) if use_value_emb else None
+        )
         self.blocks = nn.ModuleList(
             [
                 TransformerBlock(
@@ -357,10 +395,19 @@ class GPTLanguageModel(nn.Module):
                     use_value_residual=use_value_residual,
                     use_diff_attn=use_diff_attn,
                     use_gated_attn=use_gated_attn,
+                    use_resid_scale=use_resid_scale,
+                    window_size=window_size,
+                    use_rope=not (nope_every > 0 and (i + 1) % nope_every == 0),
                 )
-                for _ in range(n_layer)
+                for i in range(n_layer)
             ]
         )
+        if use_attn_resid:
+            # Per-step learnable weights over all previous layer representations (incl. embedding).
+            n_steps = n_layer * n_recur
+            self.attn_resid_weights = nn.ParameterList(
+                [nn.Parameter(torch.zeros(step + 1)) for step in range(n_steps)]
+            )
         rope_cos, rope_sin = precompute_rope_freqs(n_embd // n_head, block_size)
         self.register_buffer("rope_cos", rope_cos, persistent=False)
         self.register_buffer("rope_sin", rope_sin, persistent=False)
@@ -402,12 +449,17 @@ class GPTLanguageModel(nn.Module):
             raise ValueError(f"sequence length exceeds context size {self.block_size}")
 
         x = self.token_embedding(token_ids)
+        value_emb = self.value_embedding(token_ids) if self.value_embedding is not None else None
         rope_cos = self.rope_cos[pos_offset : pos_offset + sequence_length]
         rope_sin = self.rope_sin[pos_offset : pos_offset + sequence_length]
         cache_idx = 0
         v_first: torch.Tensor | None = None
+        layer_history: list[torch.Tensor] | None = [x] if self.use_attn_resid else None
         for _ in range(self.n_recur):
             for block in self.blocks:
+                if layer_history is not None:
+                    weights = F.softmax(self.attn_resid_weights[cache_idx], dim=0)
+                    x = sum(w * h for w, h in zip(weights, layer_history))
                 cache = None if kv_caches is None else kv_caches[cache_idx]
                 x, new_cache, v_out = block(
                     x,
@@ -415,7 +467,10 @@ class GPTLanguageModel(nn.Module):
                     rope_sin,
                     cache,
                     v_first if self.use_value_residual else None,
+                    value_emb,
                 )
+                if layer_history is not None:
+                    layer_history.append(x)
                 if self.use_value_residual and v_first is None:
                     v_first = v_out
                 if kv_caches is not None:

@@ -109,6 +109,39 @@ class TestQuarkModel(unittest.TestCase):
         self.assertTrue(torch.isfinite(loss2))
         self.assertLess(loss2.item(), loss1.item())
 
+    def test_resid_scale_receives_gradient(self) -> None:
+        model = GPTLanguageModel(
+            vocab_size=64, block_size=16, n_embd=32, n_head=4, n_layer=2, use_resid_scale=True, dropout=0.0
+        )
+        x = torch.randint(0, 64, (2, 8))
+        _, loss = model(x, x)
+        loss.backward()
+        self.assertIsNotNone(model.blocks[0].attn_resid_scale.grad)
+        self.assertIsNotNone(model.blocks[0].ff_resid_scale.grad)
+
+    def test_value_emb_window_nope_attn_resid(self) -> None:
+        model = GPTLanguageModel(
+            vocab_size=64,
+            block_size=32,
+            n_embd=32,
+            n_head=4,
+            n_kv_head=2,
+            n_layer=4,
+            use_value_emb=True,
+            window_size=8,
+            nope_every=2,
+            use_attn_resid=True,
+            dropout=0.0,
+        )
+        self.assertTrue(model.blocks[0].attention.use_rope)
+        self.assertFalse(model.blocks[1].attention.use_rope)
+        x = torch.randint(0, 64, (2, 16))
+        logits, loss = model(x, x)
+        self.assertEqual(logits.shape, (2, 16, 64))
+        loss.backward()
+        self.assertIsNotNone(model.value_embedding.weight.grad)
+        self.assertIsNotNone(model.attn_resid_weights[0].grad)
+
     def test_existing_checkpoint_loads(self) -> None:
         ckpt_path = Path(__file__).resolve().parent.parent / "artifacts" / "quark-wiki103.pt"
         if not ckpt_path.exists():
