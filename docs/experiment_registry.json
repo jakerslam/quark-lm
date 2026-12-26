@@ -3,8 +3,8 @@
   "leaderboards": ["parameter_golf", "compute_golf", "data_golf", "intelligence_golf"],
   "experiments": [
     {
-      "id": "quark-wiki103-v2-step3400",
-      "status": "interrupted_resumable",
+      "id": "quark-wiki103-v2-step5000",
+      "status": "completed",
       "checkpoint": "artifacts/quark-wiki103.pt",
       "dataset": "data/wikitext-103/wiki.train.raw",
       "val_dataset": "data/wikitext-103/wiki.valid.raw",
@@ -24,11 +24,13 @@
       },
       "total_params": 3147712,
       "active_params": 3147712,
-      "step": 3400,
+      "step": 5000,
       "planned_steps": 5000,
       "optimizer": "adamw",
-      "val_loss": 2.3079345703125,
-      "notes": "Saved cleanly before system crash at step 3400/5000; optimizer_state intact."
+      "train_loss": 2.290,
+      "val_loss": 2.276,
+      "val_bpb": 1.486,
+      "notes": "Completed 5000 steps (resumed cleanly from step 3400 crash checkpoint). Zero overfitting."
     }
   ]
 }

@@ -24,7 +24,14 @@ def encode_examples(
             if not line.strip():
                 continue
             row = json.loads(line)
-            prompt = tokenizer.encode(f"User: {row['prompt']}\nAssistant:")
+            if "prompt" in row:
+                prompt_text = row["prompt"]
+            elif "instruction" in row:
+                context = (row.get("context") or "").strip()
+                prompt_text = f"{row['instruction'].strip()}\n\nContext: {context}" if context else row["instruction"].strip()
+            else:
+                continue
+            prompt = tokenizer.encode(f"User: {prompt_text}\nAssistant:")
             answer = tokenizer.encode(f" {row['response'].strip()}\n")
             if len(answer) > block_size // 2:
                 answer = answer[: block_size // 2]
@@ -69,6 +76,8 @@ def estimate_loss(
         _, loss = model(x, y)
         losses.append(loss.item())
     model.train()
+    if device.type == "mps":
+        torch.mps.empty_cache()
     return sum(losses) / len(losses)
 
 
