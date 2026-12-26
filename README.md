@@ -1,79 +1,106 @@
 # quark-lm
 
-A small decoder-only language model built in readable PyTorch to learn how modern LLMs work — from scratch, with no pretrained weights.
+A decoder-only transformer language model implemented in PyTorch from scratch with no pretrained weights.
 
 ## Architecture
 
-`quark-lm` uses a modern Llama-style transformer core in [`model.py`](model.py):
+`quark-lm` implements a modern Llama-style transformer core in [`model.py`](model.py) with opt-in experimental extensions:
 
-- **Fused causal self-attention** via `F.scaled_dot_product_attention(..., is_causal=True)`
-- **RoPE** (Rotary Positional Embeddings) for relative position awareness
-- **RMSNorm** instead of `LayerNorm`
-- **SwiGLU** gated feed-forward network instead of a 2-layer `GELU` MLP
+- **Fused causal self-attention** via `F.scaled_dot_product_attention(..., is_causal=True)` with native **GQA** (`enable_gqa=True`)
+- **RoPE** (Rotary Positional Embeddings)
+- **RMSNorm** and **QK-Norm**
+- **SwiGLU** (default) or **ReLU²** (`--ffn-act relu2`) feed-forward networks
+- **Residual projection init scaling** (`0.02 / sqrt(2 * n_layer * n_recur)`)
 - **Tied input/output embeddings**
+- **KV cache** for autoregressive generation
+- **Sparse MoE** (`--n-experts`, `--top-k-experts`) with Switch-style load-balancing auxiliary loss and optional **shared experts** (`--n-shared-experts`)
+- **Multi-Token Prediction (MTP)** auxiliary head (`--use-mtp`)
+- **Cross-layer weight sharing** (`--n-recur`)
+- **Value residual connections** with a learnable per-head gate (`--use-value-residual`)
+- **Post-norm / sandwich norm** (`--use-post-norm`)
+- **Gemma-2 style logit soft-capping** (`--logit-softcap`)
+- **Differential attention** (`--use-diff-attn`)
 
-## Training stages
+## Training pipeline
 
-1. **Pretraining:** learn next-token patterns from Shakespeare and WikiText-2 using AdamW, linear warmup + cosine LR decay, and gradient clipping.
-2. **Instruction tuning:** continue from the pretraining checkpoint on prompt/answer data. Loss is masked so only answer tokens are scored.
-3. **Generation:** compare base and instruction-tuned checkpoints on the same prompts.
+1. **Pretraining ([`train.py`](train.py)):** Next-token prediction with AdamW weight decay groups, linear warmup + cosine LR decay, gradient clipping, gradient accumulation, optional `bfloat16` AMP, disk-cached tokenization (`data/.cache/`), and throughput/ETA logging.
+2. **Supervised fine-tuning ([`train_sft.py`](train_sft.py)):** Prompt/answer formatting with loss masking so only answer tokens are scored.
+3. **Preference alignment ([`train_dpo.py`](train_dpo.py)):** Direct Preference Optimization (DPO) on preference pairs.
+4. **Generation ([`generate.py`](generate.py)):** KV-cached autoregressive sampling with temperature and top-k filtering.
 
-## Run on macOS
+## Quick start
 
-PyTorch automatically uses Apple MPS when available.
-
-```sh
-python3 download_data.py
-python3 train.py --output artifacts/mixed-pretrain-v2.pt --steps 3000
-python3 train_sft.py --checkpoint artifacts/mixed-pretrain-v2.pt --output artifacts/instruction-tuned-v2.pt
-python3 generate.py --checkpoint artifacts/instruction-tuned-v2.pt
-```
-
-Resume pretraining from an existing checkpoint:
-
-```sh
-python3 train.py --resume artifacts/mixed-pretrain-v2.pt --steps 3000 --learning-rate 1e-4
-```
-
-Train instruction tuning on the full Dolly 15k dataset instead of the 1,000-example sample:
+PyTorch automatically uses Apple MPS when available (or CUDA / CPU).
 
 ```sh
-python3 train_sft.py --checkpoint artifacts/mixed-pretrain-v2.pt --output artifacts/instruction-tuned-v2.pt --data data/instructions.jsonl --data data/dolly-15k.jsonl --steps 1000
+python3 download_data.py --wikitext103
 ```
 
-Compare before and after instruction tuning:
+Pretrain on WikiText-103:
 
 ```sh
-python3 generate.py --checkpoint artifacts/mixed-pretrain-v2.pt --prompt $'User: Explain what a variable is.\nAssistant:'
-python3 generate.py --checkpoint artifacts/instruction-tuned-v2.pt --prompt $'User: Explain what a variable is.\nAssistant:'
+python3 train.py \
+  --data data/wikitext-103/wiki.train.raw \
+  --val-data data/wikitext-103/wiki.valid.raw \
+  --output artifacts/quark-wiki103.pt \
+  --steps 5000 \
+  --n-embd 192 --n-head 6 --n-kv-head 2 --n-layer 4 \
+  --block-size 1024 \
+  --amp
 ```
 
-You can edit or add examples in `data/instructions.jsonl` and run `python3 train_sft.py` again. Keep some examples out of training if you want a more honest check of whether the model learned the response pattern.
+Resume from a checkpoint:
 
-The current run is intentionally tiny. It demonstrates how the stages fit together, but generated answers may still be garbled. If training loss keeps falling while validation loss rises, the model is memorizing its examples; use that signal to stop or change the data.
+```sh
+python3 train.py --resume artifacts/quark-wiki103.pt --output artifacts/quark-wiki103.pt --steps 3000 --learning-rate 1e-4
+```
 
-## What each file teaches
+Example run enabling the newer architecture options:
 
-- `tokenizer.py`: a basic character tokenizer and a BPE tokenizer that repeatedly merges frequent adjacent pieces.
-- `model.py`: token and position embeddings, masked self-attention, feed-forward layers, and next-token prediction.
-- `train.py`: mixed-corpus pretraining, validation loss, AdamW updates, and checkpoint saving.
-- `train_sft.py`: prompt/answer formatting and loss masking so only answer tokens are scored.
-- `generate.py`: autoregressive sampling from a saved checkpoint.
-- `download_data.py`: downloads and extracts the small tutorial corpora, then prepares the Dolly sample.
+```sh
+python3 train.py \
+  --data data/wikitext-103/wiki.train.raw \
+  --val-data data/wikitext-103/wiki.valid.raw \
+  --n-embd 256 --n-head 8 --n-kv-head 2 --n-layer 6 \
+  --n-experts 4 --n-shared-experts 1 \
+  --use-value-residual --use-post-norm --logit-softcap 30.0 --use-diff-attn \
+  --amp --output artifacts/quark-v3.pt
+```
+
+Instruction-tune and generate:
+
+```sh
+python3 train_sft.py \
+  --checkpoint artifacts/quark-wiki103.pt \
+  --output artifacts/instruction-tuned.pt \
+  --data data/instructions.jsonl --data data/dolly-15k.jsonl \
+  --steps 1000
+
+python3 generate.py \
+  --checkpoint artifacts/instruction-tuned.pt \
+  --prompt $'User: Explain what a variable is.\nAssistant:'
+```
+
+## Project layout
+
+- [`model.py`](model.py): Transformer architecture, attention variants, MoE, MTP, and KV-cached generation.
+- [`tokenizer.py`](tokenizer.py): BPE and character tokenizers.
+- [`train.py`](train.py): Pretraining loop with token caching, validation eval, and checkpointing.
+- [`train_sft.py`](train_sft.py): Masked instruction fine-tuning.
+- [`train_dpo.py`](train_dpo.py): Direct Preference Optimization (DPO) training script.
+- [`generate.py`](generate.py): CLI for sampling from saved checkpoints.
+- [`download_data.py`](download_data.py): Downloads Shakespeare, WikiText-2, optional WikiText-103, and Dolly 15k.
 
 ## Data sources
 
-- [Project Gutenberg eBook 100](https://www.gutenberg.org/ebooks/100) supplies Shakespeare's complete works text; Gutenberg lists it as public domain in the USA.
-- [WikiText-2](https://huggingface.co/datasets/Salesforce/wikitext) supplies Wikipedia-derived articles. Its dataset card lists CC BY-SA and GFDL licensing; preserve attribution and those terms if you share derived data or artifacts.
-- [Dolly 15k](https://huggingface.co/datasets/databricks/databricks-dolly-15k) supplies instruction-following examples across answering, summarizing, classifying, and writing. Databricks licenses it under CC BY-SA 3.0; include attribution and share-alike terms if you redistribute the dataset or derived material.
+- [Project Gutenberg eBook 100](https://www.gutenberg.org/ebooks/100) — Shakespeare's complete works (public domain in the USA).
+- [WikiText-2](https://huggingface.co/datasets/Salesforce/wikitext) & [WikiText-103](https://huggingface.co/datasets/mattdangerw/wikitext-103-raw) — Wikipedia-derived articles (CC BY-SA / GFDL).
+- [Dolly 15k](https://huggingface.co/datasets/databricks/databricks-dolly-15k) — Instruction-following dataset (CC BY-SA 3.0).
 
 ## Optional environment setup
-
-If you want a virtual environment:
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
 ```
-
