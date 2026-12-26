@@ -70,12 +70,19 @@ def generate_multihop_deduction(n: int = 16, hops: int = 2, seed: int = 4, split
     rng = random.Random(seed)
     entities = [f"E{i}" for i in range(1, 20)]
     examples = []
-    for _ in range(n):
-        chain = rng.sample(entities, hops + 1)
-        facts = " ".join(f"{chain[i]}>{chain[i+1]}" for i in range(hops))
-        examples.append(
-            ReasoningExample("multihop", f"{facts} ? {chain[0]}>>{chain[-1]} ->", "YES", split)
-        )
+    for i in range(n):
+        chain = rng.sample(entities, hops + 2)
+        facts = " ".join(f"{chain[j]}>{chain[j+1]}" for j in range(hops))
+        if i % 2 == 0:
+            examples.append(
+                ReasoningExample("multihop", f"{facts} ? {chain[0]}>>{chain[hops]} ->", "YES", split)
+            )
+        else:
+            # Balanced negative: reversed or unreachable query has answer NO.
+            query = f"{chain[hops]}>>{chain[0]}" if (i % 4 == 1) else f"{chain[0]}>>{chain[hops + 1]}"
+            examples.append(
+                ReasoningExample("multihop", f"{facts} ? {query} ->", "NO", split)
+            )
     return examples
 
 
@@ -111,7 +118,7 @@ def build_suite(seed: int = 42) -> list[ReasoningExample]:
 
 
 @torch.no_grad()
-def evaluate_model(model, tokenizer, device, max_new_tokens: int = 8, examples: list[ReasoningExample] | None = None) -> dict[str, float]:
+def evaluate_model(model, tokenizer, device, max_new_tokens: int | None = None, examples: list[ReasoningExample] | None = None) -> dict[str, float]:
     """Score a model with greedy decoding exact-match across train and ood splits."""
     suite = examples if examples is not None else build_suite()
     model.eval()
@@ -120,13 +127,17 @@ def evaluate_model(model, tokenizer, device, max_new_tokens: int = 8, examples: 
         prompt_ids = tokenizer.encode(ex.prompt)
         if not prompt_ids:
             continue
+        budget = max_new_tokens if max_new_tokens is not None else max(16, len(tokenizer.encode(f" {ex.answer}\n")) + 4)
         x = torch.tensor([prompt_ids], dtype=torch.long, device=device)
         out_ids = x
-        for _ in range(max_new_tokens):
+        for _ in range(budget):
             ctx = out_ids[:, -model.block_size :]
             logits, _ = model(ctx)
             next_tok = logits[:, -1, :].argmax(dim=-1, keepdim=True)
             out_ids = torch.cat((out_ids, next_tok), dim=1)
+            partial = tokenizer.decode(out_ids[0, len(prompt_ids) :].tolist())
+            if "\n" in partial:
+                break
         generated = tokenizer.decode(out_ids[0, len(prompt_ids) :].tolist()).strip()
         pred = generated.split()[0] if generated else ""
         hit = int(pred == ex.answer)

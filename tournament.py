@@ -202,8 +202,8 @@ def run_reasoning_experiment(
         opt.step()
     elapsed = max(1e-6, time.perf_counter() - t0)
 
-    train_scores = evaluate_model(model, tokenizer, device, max_new_tokens=4, examples=train_examples)
-    ood_scores = evaluate_model(model, tokenizer, device, max_new_tokens=4, examples=ood_examples)
+    train_scores = evaluate_model(model, tokenizer, device, max_new_tokens=None, examples=train_examples)
+    ood_scores = evaluate_model(model, tokenizer, device, max_new_tokens=None, examples=ood_examples)
     return {
         "profile": name,
         "total_params": sum(p.numel() for p in model.parameters()),

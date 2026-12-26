@@ -694,6 +694,41 @@ class TestQuarkModel(unittest.TestCase):
         self.assertEqual(res["scored_tokens"], 39)
         self.assertTrue(res["val_bpb"] > 0.0)
 
+    def test_reasoning_scorer_oracle_and_balanced_multihop(self) -> None:
+        from eval_reasoning import build_suite, evaluate_model
+
+        suite = build_suite(seed=42)
+        mh_answers = [ex.answer for ex in suite if ex.task == "multihop"]
+        self.assertEqual(mh_answers.count("YES"), mh_answers.count("NO"))
+
+        corpus = "\n".join(f"{e.prompt} {e.answer}" for e in suite if e.split == "train")
+        tok = BPETokenizer.train(corpus, vocab_size=384, byte_fallback=True)
+
+        # Build an exact oracle lookup model to verify the scorer scores 1.000 across all tasks
+        # (including 8-character OOD copy answers).
+        table = {tuple(tok.encode(ex.prompt)): tok.encode(f" {ex.answer}\n") for ex in suite}
+
+        class OracleModel:
+            block_size = 128
+
+            def eval(self) -> None:
+                pass
+
+            def __call__(self, x: torch.Tensor):
+                seq = x[0].tolist()
+                logits = torch.full((1, len(seq), tok.vocab_size), -1e4)
+                for p_ids, a_ids in table.items():
+                    if seq[: len(p_ids)] == list(p_ids):
+                        step = len(seq) - len(p_ids)
+                        if 0 <= step < len(a_ids):
+                            logits[0, -1, a_ids[step]] = 1e4
+                            break
+                return logits, None
+
+        scores = evaluate_model(OracleModel(), tok, torch.device("cpu"), examples=suite)
+        for task_split, acc in scores.items():
+            self.assertEqual(acc, 1.0, f"oracle failed on {task_split}: {acc}")
+
     def test_existing_checkpoint_loads(self) -> None:
         ckpt_path = Path(__file__).resolve().parent.parent / "artifacts" / "quark-wiki103.pt"
         if not ckpt_path.exists():
