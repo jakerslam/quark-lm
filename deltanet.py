@@ -40,6 +40,7 @@ class GatedDeltaNet(nn.Module):
         self,
         x: torch.Tensor,
         state: torch.Tensor | None = None,
+        doc_ids: torch.Tensor | None = None,
     ) -> tuple[torch.Tensor, torch.Tensor]:
         """Run causal Gated DeltaNet forward pass.
 
@@ -75,7 +76,10 @@ class GatedDeltaNet(nn.Module):
             at = alpha[:, t].unsqueeze(-1).unsqueeze(-1)     # (B, H, 1, 1)
             bt = beta[:, t].unsqueeze(-1)                    # (B, H, 1)
 
-            # Decay previous memory state.
+            # Decay previous memory state, resetting across document boundaries when doc_ids change.
+            if doc_ids is not None and t > 0:
+                same_doc = (doc_ids[:, t] == doc_ids[:, t - 1]).view(batch_size, 1, 1, 1)
+                S = torch.where(same_doc, S, torch.zeros_like(S))
             S = at * S
             # Delta rule: predict current value from decayed state, write correction.
             pred = torch.einsum("bhdk,bhd->bhk", S, kt)

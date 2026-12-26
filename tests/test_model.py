@@ -400,6 +400,132 @@ class TestQuarkModel(unittest.TestCase):
             counts = count_module_params(m)
             self.assertEqual(counts["total"], counts["dense_compute"] + counts["ngram_memory"] + counts["engram_memory"])
 
+    def test_analytical_params_match_instantiated_models(self) -> None:
+        from param_solver import estimate_params
+        from profiles import QUARK_PROFILES, build_profile_config
+
+        for name in QUARK_PROFILES:
+            cfg = build_profile_config(
+                name, vocab_size=64, block_size=32, n_embd=32, n_head=4, n_kv_head=2, n_layer=4, dropout=0.0
+            )
+            m = GPTLanguageModel(**cfg)
+            actual = sum(p.numel() for p in m.parameters())
+            est = estimate_params(cfg)["total"]
+            self.assertEqual(actual, est, f"mismatch for profile {name}: actual={actual} est={est}")
+
+    def test_factorized_emb_asymmetric_dims_and_nested_ffn(self) -> None:
+        model = GPTLanguageModel(
+            vocab_size=64,
+            block_size=16,
+            n_embd=32,
+            n_head=4,
+            n_kv_head=2,
+            n_layer=2,
+            emb_rank=8,
+            v_head_dim=6,
+            ffn_dims=[48, 64],
+            dropout=0.0,
+        )
+        x = torch.randint(0, 64, (2, 8))
+        for ratio in (0.25, 0.5, 0.75, 1.0):
+            model.set_nested_width(ratio)
+            logits, loss = model(x, x)
+            self.assertEqual(logits.shape, (2, 8, 64))
+            loss.backward()
+            model.zero_grad()
+
+    def test_mhc_sinkhorn_doubly_stochastic_and_multistream(self) -> None:
+        from modules import sinkhorn_knopp
+
+        logits = torch.randn(4, 4)
+        M = sinkhorn_knopp(logits, iters=10)
+        self.assertTrue(torch.allclose(M.sum(dim=-1), torch.ones(4), atol=1e-4))
+        self.assertTrue(torch.allclose(M.sum(dim=-2), torch.ones(4), atol=1e-4))
+        self.assertTrue((M >= 0).all())
+
+        model = GPTLanguageModel(
+            vocab_size=64, block_size=16, n_embd=32, n_head=4, n_layer=2, n_streams=4, hc_mode="mhc", dropout=0.0
+        )
+        x = torch.randint(0, 64, (2, 8))
+        _, loss = model(x, x)
+        loss.backward()
+        self.assertIsNotNone(model.hyper_conns[0].H_res.grad)
+
+    def test_adaptive_recur_block_resid_and_hierarchy_causality(self) -> None:
+        from hierarchy import DynamicBoundaryCompressor, StaticPatchLM
+
+        # Adaptive recurrence strict causality
+        m = GPTLanguageModel(
+            vocab_size=64,
+            block_size=16,
+            n_embd=32,
+            n_head=4,
+            n_layer=2,
+            use_adaptive_recur=True,
+            max_recur_steps=3,
+            use_block_attn_resid=True,
+            dropout=0.0,
+        )
+        m.eval()
+        x1 = torch.randint(0, 64, (1, 8))
+        x2 = x1.clone()
+        x2[0, -1] = (x2[0, -1] + 1) % 64
+        with torch.no_grad():
+            o1, _ = m(x1)
+            o2, _ = m(x2)
+        self.assertTrue(torch.allclose(o1[:, :-1], o2[:, :-1], atol=1e-5))
+        m.train()
+        _, loss = m(x1, x1)
+        loss.backward()
+        self.assertIsNotNone(m.adaptive_gate.halt_proj.weight.grad)
+
+        # StaticPatchLM strict causality
+        patch_lm = StaticPatchLM(vocab_size=64, block_size=16, patch_size=4, n_embd=32, n_head=4)
+        patch_lm.eval()
+        with torch.no_grad():
+            po1, _ = patch_lm(x1)
+            po2, _ = patch_lm(x2)
+        self.assertTrue(torch.allclose(po1[:, :-1], po2[:, :-1], atol=1e-5))
+
+        comp = DynamicBoundaryCompressor(n_embd=32)
+        h = torch.randn(2, 8, 32)
+        pooled, probs, rate_loss = comp(h)
+        self.assertEqual(pooled.shape, h.shape)
+        self.assertEqual(probs.shape, (2, 8))
+        self.assertTrue(torch.isfinite(rate_loss))
+
+    def test_pack_docs_deltanet_reset_and_all_masked_no_nan(self) -> None:
+        from config import architecture_fingerprint, migrate_checkpoint_config
+        from deltanet import GatedDeltaNet
+        from train import pack_documents
+
+        docs = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]
+        x, y, doc_ids = pack_documents(docs, block_size=6)
+        # Boundary between doc 0 and doc 1 must be masked to -100
+        self.assertIn(-100, y[0].tolist())
+
+        # All -100 targets must not produce NaN
+        m = GPTLanguageModel(vocab_size=64, block_size=16, n_embd=32, n_head=4, n_layer=2, dropout=0.0)
+        all_masked = torch.full((1, 6), -100, dtype=torch.long)
+        _, zero_loss = m(x[:1], all_masked)
+        self.assertTrue(torch.isfinite(zero_loss))
+        self.assertEqual(zero_loss.item(), 0.0)
+
+        # DeltaNet document boundary reset isolates doc 1 from doc 0
+        dn = GatedDeltaNet(n_embd=16, n_head=2)
+        dn.eval()
+        inp1 = torch.randn(1, 6, 16)
+        inp2 = inp1.clone()
+        inp2[:, :3] = torch.randn(1, 3, 16)
+        dids = torch.tensor([[0, 0, 0, 1, 1, 1]])
+        with torch.no_grad():
+            do1, _ = dn(inp1, doc_ids=dids)
+            do2, _ = dn(inp2, doc_ids=dids)
+        self.assertTrue(torch.allclose(do1[:, 3:], do2[:, 3:], atol=1e-5))
+
+        mig = migrate_checkpoint_config({"vocab_size": 64, "block_size": 16, "n_embd": 32, "n_head": 4, "n_layer": 2})
+        self.assertEqual(len(architecture_fingerprint(mig)), 12)
+
     def test_existing_checkpoint_loads(self) -> None:
         ckpt_path = Path(__file__).resolve().parent.parent / "artifacts" / "quark-wiki103.pt"
         if not ckpt_path.exists():

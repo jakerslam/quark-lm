@@ -21,6 +21,21 @@ QUARK_PROFILES: dict[str, dict[str, Any]] = {
             "use_resid_scale": True,
         },
     },
+    "deep": {
+        "description": "Depth-optimized configuration with factorized embeddings and narrower width.",
+        "overrides": {
+            "use_gated_attn": True,
+            "use_resid_scale": True,
+        },
+    },
+    "multistream": {
+        "description": "Manifold-Constrained Hyper-Connections (4 residual streams via Sinkhorn-Knopp).",
+        "overrides": {
+            "use_gated_attn": True,
+            "n_streams": 4,
+            "hc_mode": "mhc",
+        },
+    },
     "recurrent": {
         "description": "Unique input/output layers with a shared recurrent middle core.",
         "overrides": {
@@ -89,6 +104,9 @@ def build_profile_config(
         cfg["mixer_types"] = ["deltanet" if i % 2 == 0 else "attn" for i in range(n_layer)]
     if profile == "memory":
         cfg["ngram_rank"] = max(32, n_embd // 4)
+    if profile == "deep":
+        cfg["emb_rank"] = max(32, n_embd // 4)
+        cfg["n_layer"] = max(n_layer, 8)
     return cfg
 
 

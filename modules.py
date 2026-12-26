@@ -265,3 +265,82 @@ class UNetSkipGate(nn.Module):
 
     def forward(self, x: torch.Tensor, skip: torch.Tensor) -> torch.Tensor:
         return x + self.alpha * skip
+
+
+class BlockAttentionResidual(nn.Module):
+    """Block Attention Residuals: pools depth representations per block to cut memory."""
+
+    def __init__(self, n_embd: int, block_size: int = 2):
+        super().__init__()
+        self.block_size = max(1, block_size)
+        self.query = nn.Parameter(torch.zeros(n_embd))
+        self.norm = nn.RMSNorm(n_embd)
+        self.scale = n_embd**-0.5
+
+    def forward(self, block_summaries: list[torch.Tensor]) -> torch.Tensor:
+        stacked = torch.stack(block_summaries, dim=2)
+        keys = self.norm(stacked)
+        scores = torch.einsum("btlc,c->btl", keys, self.query) * self.scale
+        weights = F.softmax(scores, dim=-1).unsqueeze(-1)
+        return (weights * stacked).sum(dim=2)
+
+
+def sinkhorn_knopp(logits: torch.Tensor, iters: int = 5) -> torch.Tensor:
+    """Project positive matrix onto the Birkhoff polytope (doubly stochastic matrices)."""
+    M = torch.exp(logits - logits.amax(dim=(-2, -1), keepdim=True))
+    for _ in range(iters):
+        M = M / (M.sum(dim=-1, keepdim=True) + 1e-8)
+        M = M / (M.sum(dim=-2, keepdim=True) + 1e-8)
+    return M
+
+
+class ManifoldHyperConnection(nn.Module):
+    """Multi-stream residual mixing supporting unconstrained, static, and Sinkhorn mHC."""
+
+    def __init__(self, n_streams: int, mode: str = "mhc"):
+        super().__init__()
+        if n_streams < 1:
+            raise ValueError("n_streams must be >= 1")
+        if mode not in ("unconstrained", "static", "mhc"):
+            raise ValueError(f"unsupported hc_mode: {mode}")
+        self.n_streams = n_streams
+        self.mode = mode
+        # Initialize near-identity so stream mixing starts as standard parallel residuals.
+        init_h = torch.eye(n_streams) * 4.0 if mode == "mhc" else torch.eye(n_streams)
+        self.H_res = nn.Parameter(init_h)
+        self.H_in = nn.Parameter(torch.full((n_streams,), 1.0 / n_streams))
+        self.H_out = nn.Parameter(torch.ones(n_streams))
+
+    def mixing_matrix(self) -> torch.Tensor:
+        if self.mode == "mhc":
+            return sinkhorn_knopp(self.H_res)
+        if self.mode == "static":
+            return F.softmax(self.H_res, dim=-1)
+        return self.H_res
+
+    def read_in(self, streams: torch.Tensor) -> torch.Tensor:
+        # streams: (B, T, S, C) -> collapsed (B, T, C)
+        w = F.softmax(self.H_in, dim=0) if self.mode != "unconstrained" else self.H_in
+        return torch.einsum("s,btsc->btc", w, streams)
+
+    def write_out(self, streams: torch.Tensor, branch_out: torch.Tensor) -> torch.Tensor:
+        M = self.mixing_matrix()
+        mixed = torch.einsum("ij,btjc->btic", M, streams)
+        w_out = F.softmax(self.H_out, dim=0) if self.mode != "unconstrained" else self.H_out
+        return mixed + torch.einsum("s,btc->btsc", w_out, branch_out)
+
+
+class AdaptiveRecurrenceGate(nn.Module):
+    """Strictly causal per-token halting gate for Adaptive Computation / MoR."""
+
+    def __init__(self, n_embd: int):
+        super().__init__()
+        self.halt_proj = nn.Linear(n_embd, 1, bias=True)
+        nn.init.zeros_(self.halt_proj.weight)
+        # Mild negative bias encourages taking multiple recurrence steps initially.
+        nn.init.constant_(self.halt_proj.bias, -1.0)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        # Causal tokenwise halt probability in (0, 1) with shape (B, T, 1).
+        return torch.sigmoid(self.halt_proj(x))
+

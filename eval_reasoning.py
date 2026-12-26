@@ -52,6 +52,47 @@ def generate_mod_arithmetic(n: int = 32, mod: int = 17, seed: int = 2, split: st
     return examples
 
 
+def generate_variable_binding(n: int = 16, seed: int = 3, split: str = "ood") -> list[ReasoningExample]:
+    rng = random.Random(seed)
+    vars_ = ["X", "Y", "Z", "W"]
+    vals = [str(i) for i in range(10, 50)]
+    examples = []
+    for _ in range(n):
+        a, b = rng.sample(vals, 2)
+        v1, v2 = rng.sample(vars_, 2)
+        examples.append(
+            ReasoningExample("var_bind", f"LET {v1}={a}; LET {v2}={v1}; RETURN {v2} ->", a, split)
+        )
+    return examples
+
+
+def generate_multihop_deduction(n: int = 16, hops: int = 2, seed: int = 4, split: str = "ood") -> list[ReasoningExample]:
+    rng = random.Random(seed)
+    entities = [f"E{i}" for i in range(1, 20)]
+    examples = []
+    for _ in range(n):
+        chain = rng.sample(entities, hops + 1)
+        facts = " ".join(f"{chain[i]}>{chain[i+1]}" for i in range(hops))
+        examples.append(
+            ReasoningExample("multihop", f"{facts} ? {chain[0]}>>{chain[-1]} ->", "YES", split)
+        )
+    return examples
+
+
+def generate_contradiction(n: int = 16, seed: int = 5, split: str = "ood") -> list[ReasoningExample]:
+    rng = random.Random(seed)
+    props = ["P", "Q", "R", "S"]
+    examples = []
+    for i in range(n):
+        p = rng.choice(props)
+        is_contra = i % 2 == 0
+        stmt = f"{p}=T AND {p}=F" if is_contra else f"{p}=T AND {p}=T"
+        examples.append(
+            ReasoningExample("contradiction", f"CHECK {stmt} ->", "CONTRA" if is_contra else "OK", split)
+        )
+    return examples
+
+
 def build_suite(seed: int = 42) -> list[ReasoningExample]:
     return [
         *generate_associative_recall(n=16, n_pairs=4, seed=seed, split="train"),
@@ -60,6 +101,12 @@ def build_suite(seed: int = 42) -> list[ReasoningExample]:
         *generate_copy_task(n=16, length=8, seed=seed + 101, split="ood"),
         *generate_mod_arithmetic(n=16, mod=17, seed=seed + 2, split="train"),
         *generate_mod_arithmetic(n=16, mod=29, seed=seed + 102, split="ood"),
+        *generate_variable_binding(n=16, seed=seed + 3, split="train"),
+        *generate_variable_binding(n=16, seed=seed + 103, split="ood"),
+        *generate_multihop_deduction(n=16, hops=2, seed=seed + 4, split="train"),
+        *generate_multihop_deduction(n=16, hops=4, seed=seed + 104, split="ood"),
+        *generate_contradiction(n=16, seed=seed + 5, split="train"),
+        *generate_contradiction(n=16, seed=seed + 105, split="ood"),
     ]
 
 

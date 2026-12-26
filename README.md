@@ -82,21 +82,25 @@ python3 -m unittest discover -s tests -v
 
 ## Project layout
 
-- [`model.py`](model.py): Transformer architecture, attention/residual/MoE/MTP options, and KV-cached generation.
-- [`modules.py`](modules.py): Standalone Phase 2 modules (`HashedNGramEmbedding`, `EngramMemory`, `ContentAttentionResidual`, `UNetSkipGate`).
-- [`deltanet.py`](deltanet.py): Reference Gated DeltaNet recurrent linear-attention module.
-- [`muon.py`](muon.py): `MuonAdamW` hybrid optimizer with Newton-Schulz orthogonalization.
-- [`tokenizer.py`](tokenizer.py): Character and BPE tokenizers with optional byte-level fallback.
-- [`train.py`](train.py): Pretraining loop with token caching, `bpb`/ETA logging, and checkpointing.
+- [`model.py`](model.py): Transformer architecture, attention/residual/MoE/MTP/mHC/adaptive-recurrence options, and KV-cached generation.
+- [`config.py`](config.py): Validated `QuarkConfig` schema, JSON/YAML loader, architecture fingerprints, and checkpoint migration.
+- [`profiles.py`](profiles.py): Versioned Campaign III–IV profiles (`reference`, `efficient`, `deep`, `recurrent`, `memory`, `hybrid`, `multistream`, `experimental`).
+- [`modules.py`](modules.py): Stateful compound N-gram embeddings, Engram memory, Attention Residuals, Block Attention Residuals, Sinkhorn mHC, and adaptive halting gates.
+- [`hierarchy.py`](hierarchy.py): Strictly causal `StaticPatchLM` and `DynamicBoundaryCompressor` for latent sequence compression.
+- [`deltanet.py`](deltanet.py): Reference Gated DeltaNet recurrent linear-attention module with document-boundary resets.
+- [`muon.py`](muon.py): `MuonAdamW` hybrid optimizer with Newton-Schulz orthogonalization and configurable Muon weight decay.
+- [`tokenizer.py`](tokenizer.py): Character and BPE tokenizers with default UTF-8 byte-level fallback.
+- [`train.py`](train.py): Pretraining loop with `--config`/`--profile`, `--pack-docs`, token caching, `bpb`/ETA logging, and checkpointing.
 - [`train_sft.py`](train_sft.py): Masked instruction fine-tuning with Dolly-15k & prompt/response support.
 - [`train_dpo.py`](train_dpo.py): Direct Preference Optimization (DPO) training script.
 - [`generate.py`](generate.py): CLI for sampling from saved checkpoints.
 - [`download_data.py`](download_data.py): Downloads Shakespeare, WikiText-2, WikiText-103, Dolly 15k, and FineWeb-Edu.
-- [`param_solver.py`](param_solver.py): Parameter-budget solver across standardized model tiers.
-- [`benchmark.py`](benchmark.py): Throughput/stability tournament harness.
-- [`eval_reasoning.py`](eval_reasoning.py): Deterministic synthetic reasoning & OOD generalization benchmark.
-- [`tests/test_model.py`](tests/test_model.py): CPU regression suite (also run in GitHub Actions CI).
-- [`docs/`](docs/): Research registry and machine-readable experiment registry.
+- [`param_solver.py`](param_solver.py): Analytical parameter, active-parameter, and FLOP budget solver across standardized tiers.
+- [`tournament.py`](tournament.py): Reproducible empirical tournament harness with dataset/tokenizer hashes and JSON reports.
+- [`benchmark.py`](benchmark.py): Throughput/stability smoke benchmark harness.
+- [`eval_reasoning.py`](eval_reasoning.py): Deterministic synthetic reasoning & OOD generalization benchmark with greedy model evaluation.
+- [`tests/test_model.py`](tests/test_model.py): 26-test CPU regression and mathematical invariant suite (also run in GitHub Actions CI).
+- [`docs/`](docs/): Research registry, experiment registry, Campaign IV report, and tournament outputs.
 
 ## Data sources
 

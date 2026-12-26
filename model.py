@@ -7,7 +7,15 @@ from torch import nn
 from torch.nn import functional as F
 
 from deltanet import GatedDeltaNet
-from modules import ContentAttentionResidual, EngramMemory, HashedNGramEmbedding, UNetSkipGate
+from modules import (
+    AdaptiveRecurrenceGate,
+    BlockAttentionResidual,
+    ContentAttentionResidual,
+    EngramMemory,
+    HashedNGramEmbedding,
+    ManifoldHyperConnection,
+    UNetSkipGate,
+)
 
 
 def precompute_rope_freqs(
@@ -47,6 +55,7 @@ class CausalSelfAttention(nn.Module):
         use_gated_attn: bool = False,
         window_size: int | None = None,
         use_rope: bool = True,
+        v_head_dim: int | None = None,
     ):
         super().__init__()
         if n_embd % n_head != 0:
@@ -59,6 +68,7 @@ class CausalSelfAttention(nn.Module):
         self.n_kv_head = n_kv_head
         self.kv_repeats = n_head // n_kv_head
         self.head_size = n_embd // n_head
+        self.v_head_dim = self.head_size if v_head_dim is None else v_head_dim
         self.use_qk_norm = use_qk_norm
         self.use_value_residual = use_value_residual
         self.use_diff_attn = use_diff_attn
@@ -69,8 +79,8 @@ class CausalSelfAttention(nn.Module):
             raise ValueError("head_size must be divisible by 4 for differential attention")
         self.q_proj = nn.Linear(n_embd, n_head * self.head_size, bias=False)
         self.k_proj = nn.Linear(n_embd, n_kv_head * self.head_size, bias=False)
-        self.v_proj = nn.Linear(n_embd, n_kv_head * self.head_size, bias=False)
-        self.projection = nn.Linear(n_embd, n_embd, bias=False)
+        self.v_proj = nn.Linear(n_embd, n_kv_head * self.v_head_dim, bias=False)
+        self.projection = nn.Linear(n_head * self.v_head_dim, n_embd, bias=False)
         if use_qk_norm:
             self.q_norm = nn.RMSNorm(self.head_size)
             self.k_norm = nn.RMSNorm(self.head_size)
@@ -78,9 +88,9 @@ class CausalSelfAttention(nn.Module):
             self.v_mix = nn.Parameter(torch.zeros(1, n_kv_head, 1, 1))
         if use_diff_attn:
             self.diff_lambda = nn.Parameter(torch.full((1, n_head, 1, 1), 0.1))
-            self.diff_norm = nn.RMSNorm(self.head_size)
+            self.diff_norm = nn.RMSNorm(self.v_head_dim)
         if use_gated_attn:
-            self.attn_gate = nn.Linear(n_embd, n_head * self.head_size, bias=False)
+            self.attn_gate = nn.Linear(n_embd, n_head * self.v_head_dim, bias=False)
         self.dropout = dropout
         self.residual_dropout = nn.Dropout(dropout)
 
@@ -94,13 +104,13 @@ class CausalSelfAttention(nn.Module):
         value_emb: torch.Tensor | None = None,
         doc_ids: torch.Tensor | None = None,
     ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor], torch.Tensor]:
-        batch_size, sequence_length, n_embd = x.shape
+        batch_size, sequence_length, _ = x.shape
         q = self.q_proj(x).view(batch_size, sequence_length, self.n_head, self.head_size).transpose(1, 2)
         k = self.k_proj(x).view(batch_size, sequence_length, self.n_kv_head, self.head_size).transpose(1, 2)
-        v = self.v_proj(x).view(batch_size, sequence_length, self.n_kv_head, self.head_size).transpose(1, 2)
+        v = self.v_proj(x).view(batch_size, sequence_length, self.n_kv_head, self.v_head_dim).transpose(1, 2)
 
         if value_emb is not None:
-            v = v + value_emb.view(batch_size, sequence_length, self.n_kv_head, self.head_size).transpose(1, 2)
+            v = v + value_emb.view(batch_size, sequence_length, self.n_kv_head, self.v_head_dim).transpose(1, 2)
 
         if v_first is not None:
             alpha = torch.sigmoid(self.v_mix) if self.use_value_residual else 0.5
@@ -182,37 +192,55 @@ class CausalSelfAttention(nn.Module):
 
         if self.use_gated_attn:
             gate = torch.sigmoid(
-                self.attn_gate(x).view(batch_size, sequence_length, self.n_head, self.head_size).transpose(1, 2)
+                self.attn_gate(x).view(batch_size, sequence_length, self.n_head, self.v_head_dim).transpose(1, 2)
             )
             attended = attended * gate
 
-        attended = attended.transpose(1, 2).contiguous().view(batch_size, sequence_length, n_embd)
+        attended = attended.transpose(1, 2).contiguous().view(batch_size, sequence_length, self.n_head * self.v_head_dim)
         return self.residual_dropout(self.projection(attended)), new_cache, v_out
 
 
 class FeedForward(nn.Module):
-    """Feed-forward network supporting SwiGLU (default) and ReLU^2."""
+    """Feed-forward network supporting SwiGLU (default), ReLU^2, and MatFormer nesting."""
 
-    def __init__(self, n_embd: int, dropout: float, act: str = "swiglu"):
+    def __init__(
+        self,
+        n_embd: int,
+        dropout: float,
+        act: str = "swiglu",
+        hidden_dim: int | None = None,
+        mult: float | None = None,
+        nested_width_ratio: float = 1.0,
+    ):
         super().__init__()
         if act not in ("swiglu", "relu2"):
             raise ValueError(f"unsupported ffn activation: {act}")
         self.act = act
+        self.nested_width_ratio = nested_width_ratio
+        if hidden_dim is None:
+            if act == "swiglu":
+                raw = int((8 * n_embd / 3) if mult is None else (mult * n_embd))
+            else:
+                raw = int((4 * n_embd) if mult is None else (mult * n_embd))
+            hidden_dim = ((raw + 63) // 64) * 64
+        self.hidden_dim = hidden_dim
         if act == "swiglu":
-            # Use ~8/3 * n_embd (rounded up to a multiple of 64) to match the parameter
-            # count of a standard 4x two-layer MLP.
-            hidden_dim = int(8 * n_embd / 3)
-            hidden_dim = ((hidden_dim + 63) // 64) * 64
             self.gate_proj = nn.Linear(n_embd, hidden_dim, bias=False)
             self.up_proj = nn.Linear(n_embd, hidden_dim, bias=False)
             self.down_proj = nn.Linear(hidden_dim, n_embd, bias=False)
         else:
-            hidden_dim = ((4 * n_embd + 63) // 64) * 64
             self.up_proj = nn.Linear(n_embd, hidden_dim, bias=False)
             self.down_proj = nn.Linear(hidden_dim, n_embd, bias=False)
         self.dropout = nn.Dropout(dropout)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
+        if self.nested_width_ratio < 1.0:
+            w = max(1, int(self.hidden_dim * self.nested_width_ratio))
+            up = F.linear(x, self.up_proj.weight[:w])
+            if self.act == "swiglu":
+                gate = F.silu(F.linear(x, self.gate_proj.weight[:w]))
+                return self.dropout(F.linear(gate * up, self.down_proj.weight[:, :w]))
+            return self.dropout(F.linear(F.relu(up).square(), self.down_proj.weight[:, :w]))
         if self.act == "swiglu":
             return self.dropout(self.down_proj(F.silu(self.gate_proj(x)) * self.up_proj(x)))
         return self.dropout(self.down_proj(F.relu(self.up_proj(x)).square()))
@@ -300,6 +328,11 @@ class TransformerBlock(nn.Module):
         window_size: int | None = None,
         use_rope: bool = True,
         mixer_type: str = "attn",
+        v_head_dim: int | None = None,
+        ffn_hidden_dim: int | None = None,
+        ffn_mult: float | None = None,
+        nested_width_ratio: float = 1.0,
+        shared_ffn_module: nn.Module | None = None,
     ):
         super().__init__()
         if mixer_type not in ("attn", "deltanet"):
@@ -321,16 +354,26 @@ class TransformerBlock(nn.Module):
                 use_gated_attn=use_gated_attn,
                 window_size=window_size,
                 use_rope=use_rope,
+                v_head_dim=v_head_dim,
             )
         self.attention_post_norm = nn.RMSNorm(n_embd) if use_post_norm else None
         self.attn_resid_scale = nn.Parameter(torch.ones(1)) if use_resid_scale else None
         self.feed_forward_norm = nn.RMSNorm(n_embd)
-        if n_experts > 1:
+        if shared_ffn_module is not None:
+            self.feed_forward = shared_ffn_module
+        elif n_experts > 1:
             self.feed_forward = MoELayer(
                 n_embd, dropout, n_experts, top_k_experts, n_shared_experts, ffn_act=ffn_act
             )
         else:
-            self.feed_forward = FeedForward(n_embd, dropout, act=ffn_act)
+            self.feed_forward = FeedForward(
+                n_embd,
+                dropout,
+                act=ffn_act,
+                hidden_dim=ffn_hidden_dim,
+                mult=ffn_mult,
+                nested_width_ratio=nested_width_ratio,
+            )
         self.feed_forward_post_norm = nn.RMSNorm(n_embd) if use_post_norm else None
         self.ff_resid_scale = nn.Parameter(torch.ones(1)) if use_resid_scale else None
 
@@ -345,7 +388,7 @@ class TransformerBlock(nn.Module):
         doc_ids: torch.Tensor | None = None,
     ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor] | torch.Tensor, torch.Tensor | None]:
         if self.mixer_type == "deltanet":
-            attn_out, new_cache = self.attention(self.attention_norm(x), state=kv_cache)
+            attn_out, new_cache = self.attention(self.attention_norm(x), state=kv_cache, doc_ids=doc_ids)
             v_out = None
         else:
             attn_out, new_cache, v_out = self.attention(
@@ -403,6 +446,21 @@ class GPTLanguageModel(nn.Module):
         ngram_rank: int | None = None,
         engram_slots: int = 8191,
         engram_dim: int = 64,
+        emb_rank: int | None = None,
+        untied_lm_head: bool = False,
+        v_head_dim: int | None = None,
+        ffn_mult: float | None = None,
+        ffn_dims: list[int] | None = None,
+        shared_ffn: bool = False,
+        nested_width_ratio: float = 1.0,
+        window_sizes: list[int | None] | None = None,
+        use_block_attn_resid: bool = False,
+        attn_resid_block_size: int = 2,
+        n_streams: int = 1,
+        hc_mode: str = "mhc",
+        use_adaptive_recur: bool = False,
+        max_recur_steps: int = 4,
+        reset_doc_positions: bool = False,
     ):
         super().__init__()
         if n_recur < 1:
@@ -415,6 +473,10 @@ class GPTLanguageModel(nn.Module):
             self.layer_schedule = list(range(n_layer)) * n_recur
         if mixer_types is not None and len(mixer_types) != n_layer:
             raise ValueError(f"mixer_types must have length n_layer={n_layer}")
+        if ffn_dims is not None and len(ffn_dims) != n_layer:
+            raise ValueError(f"ffn_dims must have length n_layer={n_layer}")
+        if window_sizes is not None and len(window_sizes) != n_layer:
+            raise ValueError(f"window_sizes must have length n_layer={n_layer}")
         self.mixer_types = list(mixer_types) if mixer_types is not None else ["attn"] * n_layer
         self.block_size = block_size
         self.n_recur = n_recur
@@ -428,9 +490,21 @@ class GPTLanguageModel(nn.Module):
         self.use_ngram_emb = use_ngram_emb
         self.use_engram = use_engram
         self.use_content_attn_resid = use_content_attn_resid
+        self.use_block_attn_resid = use_block_attn_resid
+        self.attn_resid_block_size = max(1, attn_resid_block_size)
         self.use_unet_skip = use_unet_skip
+        self.n_streams = n_streams
+        self.use_adaptive_recur = use_adaptive_recur
+        self.max_recur_steps = max(1, max_recur_steps)
+        self.reset_doc_positions = reset_doc_positions
         eff_kv_head = n_head if n_kv_head is None else n_kv_head
-        self.token_embedding = nn.Embedding(vocab_size, n_embd)
+        eff_v_dim = (n_embd // n_head) if v_head_dim is None else v_head_dim
+        if emb_rank is not None:
+            self.token_embedding = nn.Embedding(vocab_size, emb_rank)
+            self.emb_proj = nn.Linear(emb_rank, n_embd, bias=False)
+        else:
+            self.token_embedding = nn.Embedding(vocab_size, n_embd)
+            self.emb_proj = None
         self.ngram_embedding = (
             HashedNGramEmbedding(n_embd, num_buckets=ngram_buckets, rank=ngram_rank)
             if use_ngram_emb
@@ -442,8 +516,18 @@ class GPTLanguageModel(nn.Module):
             else None
         )
         self.value_embedding = (
-            nn.Embedding(vocab_size, eff_kv_head * (n_embd // n_head)) if use_value_emb else None
+            nn.Embedding(vocab_size, eff_kv_head * eff_v_dim) if use_value_emb else None
         )
+        shared_ffn_mod = None
+        if shared_ffn and n_experts == 1:
+            shared_ffn_mod = FeedForward(
+                n_embd,
+                dropout,
+                act=ffn_act,
+                hidden_dim=ffn_dims[0] if ffn_dims else None,
+                mult=ffn_mult,
+                nested_width_ratio=nested_width_ratio,
+            )
         self.blocks = nn.ModuleList(
             [
                 TransformerBlock(
@@ -462,9 +546,14 @@ class GPTLanguageModel(nn.Module):
                     use_diff_attn=use_diff_attn,
                     use_gated_attn=use_gated_attn,
                     use_resid_scale=use_resid_scale,
-                    window_size=window_size,
+                    window_size=window_sizes[i] if window_sizes is not None else window_size,
                     use_rope=not (nope_every > 0 and (i + 1) % nope_every == 0),
                     mixer_type=self.mixer_types[i],
+                    v_head_dim=v_head_dim,
+                    ffn_hidden_dim=ffn_dims[i] if ffn_dims is not None else None,
+                    ffn_mult=ffn_mult,
+                    nested_width_ratio=nested_width_ratio,
+                    shared_ffn_module=shared_ffn_mod,
                 )
                 for i in range(n_layer)
             ]
@@ -479,17 +568,40 @@ class GPTLanguageModel(nn.Module):
             self.content_attn_resids = nn.ModuleList(
                 [ContentAttentionResidual(n_embd) for _ in range(n_steps)]
             )
+        if use_block_attn_resid:
+            self.block_attn_resids = nn.ModuleList(
+                [BlockAttentionResidual(n_embd, block_size=attn_resid_block_size) for _ in range(n_steps)]
+            )
         if use_unet_skip:
             half_layers = n_steps // 2
             self.unet_skip_gates = nn.ModuleList(
                 [UNetSkipGate(n_embd, channel_wise=True) for _ in range(half_layers)]
             )
+        if n_streams > 1:
+            self.hyper_conns = nn.ModuleList(
+                [ManifoldHyperConnection(n_streams, mode=hc_mode) for _ in range(n_steps)]
+            )
+        if use_adaptive_recur:
+            self.adaptive_gate = AdaptiveRecurrenceGate(n_embd)
         rope_cos, rope_sin = precompute_rope_freqs(n_embd // n_head, block_size)
         self.register_buffer("rope_cos", rope_cos, persistent=False)
         self.register_buffer("rope_sin", rope_sin, persistent=False)
         self.final_norm = nn.RMSNorm(n_embd)
-        self.language_model_head = nn.Linear(n_embd, vocab_size, bias=False)
-        self.language_model_head.weight = self.token_embedding.weight
+        if untied_lm_head or emb_rank is not None:
+            if untied_lm_head and emb_rank is not None:
+                self.lm_head_proj = nn.Linear(n_embd, emb_rank, bias=False)
+                self.language_model_head = nn.Linear(emb_rank, vocab_size, bias=False)
+            elif emb_rank is not None:
+                self.lm_head_proj = nn.Linear(n_embd, emb_rank, bias=False)
+                self.language_model_head = nn.Linear(emb_rank, vocab_size, bias=False)
+                self.language_model_head.weight = self.token_embedding.weight
+            else:
+                self.lm_head_proj = None
+                self.language_model_head = nn.Linear(n_embd, vocab_size, bias=False)
+        else:
+            self.lm_head_proj = None
+            self.language_model_head = nn.Linear(n_embd, vocab_size, bias=False)
+            self.language_model_head.weight = self.token_embedding.weight
         if use_mtp:
             self.mtp_head = nn.Linear(n_embd, vocab_size, bias=False)
         self.apply(self._initialize_weights)
@@ -520,6 +632,12 @@ class GPTLanguageModel(nn.Module):
         elif isinstance(module, nn.Embedding):
             nn.init.normal_(module.weight, mean=0.0, std=0.02)
 
+    def set_nested_width(self, ratio: float) -> None:
+        """Set MatFormer nested FFN width ratio across all dense FeedForward layers."""
+        for block in self.blocks:
+            if isinstance(block.feed_forward, FeedForward):
+                block.feed_forward.nested_width_ratio = ratio
+
     def forward(
         self,
         token_ids: torch.Tensor,
@@ -534,6 +652,8 @@ class GPTLanguageModel(nn.Module):
             raise ValueError(f"sequence length exceeds context size {self.block_size}")
 
         x = self.token_embedding(token_ids)
+        if self.emb_proj is not None:
+            x = self.emb_proj(x)
         if self.ngram_embedding is not None:
             ngram_in = compound_state.get("ngram") if compound_state is not None else None
             x, new_ngram = self.ngram_embedding(
@@ -545,17 +665,25 @@ class GPTLanguageModel(nn.Module):
         rope_cos = self.rope_cos[pos_offset : pos_offset + sequence_length]
         rope_sin = self.rope_sin[pos_offset : pos_offset + sequence_length]
         v_first: torch.Tensor | None = None
-        use_history = self.use_attn_resid or self.use_content_attn_resid
+        use_history = self.use_attn_resid or self.use_content_attn_resid or self.use_block_attn_resid
         layer_history: list[torch.Tensor] | None = [x] if use_history else None
+        block_summaries: list[torch.Tensor] = [x] if self.use_block_attn_resid else []
         collected_aux_losses: list[torch.Tensor] = []
         n_steps = len(self.layer_schedule)
         half_steps = n_steps // 2
         encoder_skips: list[torch.Tensor] = []
+        streams = x.unsqueeze(2).expand(-1, -1, self.n_streams, -1).contiguous() if self.n_streams > 1 else None
+        ponder_loss: torch.Tensor | None = None
+
         for step_idx, layer_idx in enumerate(self.layer_schedule):
             block = self.blocks[layer_idx]
-            if layer_history is not None:
+            if streams is not None:
+                x = self.hyper_conns[step_idx].read_in(streams)
+            elif layer_history is not None:
                 if self.use_content_attn_resid:
                     x = self.content_attn_resids[step_idx](layer_history)
+                elif self.use_block_attn_resid:
+                    x = self.block_attn_resids[step_idx](block_summaries)
                 elif self.use_attn_resid:
                     weights = F.softmax(self.attn_resid_weights[step_idx], dim=0)
                     x = sum(w * h for w, h in zip(weights, layer_history))
@@ -563,7 +691,7 @@ class GPTLanguageModel(nn.Module):
                 skip_idx = n_steps - 1 - step_idx
                 x = self.unet_skip_gates[skip_idx](x, encoder_skips[skip_idx])
             cache = None if kv_caches is None else kv_caches[step_idx]
-            x, new_cache, v_out = block(
+            x_out, new_cache, v_out = block(
                 x,
                 rope_cos,
                 rope_sin,
@@ -572,6 +700,11 @@ class GPTLanguageModel(nn.Module):
                 value_emb,
                 doc_ids,
             )
+            if streams is not None:
+                streams = self.hyper_conns[step_idx].write_out(streams, x_out - x)
+                x = self.hyper_conns[step_idx].read_in(streams)
+            else:
+                x = x_out
             if self.engram_memory is not None and step_idx == 0:
                 engram_in = compound_state.get("engram") if compound_state is not None else None
                 x, new_engram = self.engram_memory(
@@ -590,18 +723,48 @@ class GPTLanguageModel(nn.Module):
                 collected_aux_losses.append(block.feed_forward.aux_loss)
             if layer_history is not None:
                 layer_history.append(x)
+                if self.use_block_attn_resid and (step_idx + 1) % self.attn_resid_block_size == 0:
+                    start_b = max(0, len(layer_history) - self.attn_resid_block_size)
+                    block_summaries.append(sum(layer_history[start_b:]) / (len(layer_history) - start_b))
             if self.use_value_residual and v_first is None and v_out is not None:
                 v_first = v_out
             if kv_caches is not None:
                 kv_caches[step_idx] = new_cache
+
+        if self.use_adaptive_recur and kv_caches is None:
+            # Causal tokenwise adaptive halting over the final transformer block.
+            halt_acc = x.new_zeros((x.size(0), x.size(1), 1))
+            y_acc = torch.zeros_like(x)
+            ponder_sum = x.new_zeros(())
+            cur_x = x
+            core_blk = self.blocks[-1]
+            for r_step in range(self.max_recur_steps):
+                p = self.adaptive_gate(cur_x)
+                is_last = r_step == self.max_recur_steps - 1
+                weight = (1.0 - halt_acc) if is_last else torch.minimum(p, 1.0 - halt_acc)
+                cur_x, _, _ = core_blk(cur_x, rope_cos, rope_sin, None, None, value_emb, doc_ids)
+                y_acc = y_acc + weight * cur_x
+                halt_acc = halt_acc + weight
+                ponder_sum = ponder_sum + (1.0 - halt_acc).mean()
+            x = y_acc
+            ponder_loss = 0.01 * ponder_sum
+
         hidden = self.final_norm(x)
-        logits = self.language_model_head(hidden)
+        head_in = self.lm_head_proj(hidden) if self.lm_head_proj is not None else hidden
+        logits = self.language_model_head(head_in)
         if self.logit_softcap > 0:
             logits = self.logit_softcap * torch.tanh(logits / self.logit_softcap)
 
         loss = None
         if targets is not None:
-            loss = F.cross_entropy(logits.reshape(-1, logits.size(-1)), targets.reshape(-1))
+            flat_targets = targets.reshape(-1)
+            valid_count = (flat_targets != -100).sum()
+            if valid_count == 0:
+                loss = logits.sum() * 0.0
+            else:
+                loss = F.cross_entropy(
+                    logits.reshape(-1, logits.size(-1)), flat_targets, ignore_index=-100
+                )
             if self.use_mtp and self.training and hidden.size(1) > 1:
                 mtp_logits = self.mtp_head(hidden[:, :-1, :])
                 mtp_targets = targets[:, 1:]
@@ -609,16 +772,20 @@ class GPTLanguageModel(nn.Module):
                     # Mask MTP targets that cross document boundaries.
                     cross_doc = doc_ids[:, 1:] != doc_ids[:, :-1]
                     mtp_targets = mtp_targets.masked_fill(cross_doc, -100)
-                mtp_loss = F.cross_entropy(
-                    mtp_logits.reshape(-1, mtp_logits.size(-1)),
-                    mtp_targets.reshape(-1),
-                    ignore_index=-100,
-                )
-                loss = loss + self.mtp_weight * mtp_loss
+                flat_mtp = mtp_targets.reshape(-1)
+                if (flat_mtp != -100).any():
+                    mtp_loss = F.cross_entropy(
+                        mtp_logits.reshape(-1, mtp_logits.size(-1)),
+                        flat_mtp,
+                        ignore_index=-100,
+                    )
+                    loss = loss + self.mtp_weight * mtp_loss
             if collected_aux_losses:
                 loss = loss + self.moe_aux_weight * (
                     sum(collected_aux_losses) / len(collected_aux_losses)
                 )
+            if ponder_loss is not None and self.training:
+                loss = loss + ponder_loss
         return logits, loss
 
     @torch.no_grad()
