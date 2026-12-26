@@ -1,100 +1,108 @@
 # quark-lm
 
-A decoder-only transformer language model implemented in PyTorch from scratch with no pretrained weights. The current WikiText-103 checkpoint (`artifacts/quark-wiki103.pt`) has **3,147,712 (~3.15M) parameters** (`n_embd=192`, `n_head=6`, `n_kv_head=2`, `n_layer=4`, `block_size=1024`, `vocab_size=4096`).
+A decoder-only transformer language model implemented in PyTorch from scratch with no pretrained weights.
+
+## Measured Checkpoints
+
+| Checkpoint | Params | Optimizer & Key Flags | `val loss` | `val bpb` |
+| --- | ---: | --- | ---: | ---: |
+| `artifacts/quark-wiki103.pt` (v2) | `3,147,712` (~3.15M) | AdamW, `n_embd=192, n_layer=4, block_size=1024` | `2.276` | `1.486` |
+| `artifacts/quark-micro-v3.pt` (v3) | `7,442,060` (~7.44M) | Muon + Gated Attn + Value Emb + Resid Scale, `n_embd=256, n_layer=6, block_size=512` | **`2.193`** | **`1.443`** |
+
+Full run metadata is tracked in [`docs/experiment_registry.json`](docs/experiment_registry.json). Mechanism sources and fidelity notes live in [`docs/research_registry.md`](docs/research_registry.md).
 
 ## Architecture
 
-`quark-lm` implements a modern Llama-style transformer core in [`model.py`](model.py) with opt-in experimental extensions:
+`quark-lm` implements a modern Llama-style transformer core in [`model.py`](model.py) with independently configurable opt-in research extensions:
 
-- **Fused causal self-attention** via `F.scaled_dot_product_attention(..., is_causal=True)` with native **GQA** (`enable_gqa=True`)
-- **RoPE** (Rotary Positional Embeddings)
-- **RMSNorm** and **QK-Norm**
-- **SwiGLU** (default) or **ReLU²** (`--ffn-act relu2`) feed-forward networks
-- **Residual projection init scaling** (`0.02 / sqrt(2 * n_layer * n_recur)`)
-- **Tied input/output embeddings**
-- **KV cache** for autoregressive generation
-- **Sparse MoE** (`--n-experts`, `--top-k-experts`) with Switch-style load-balancing auxiliary loss and optional **shared experts** (`--n-shared-experts`)
-- **Multi-Token Prediction (MTP)** auxiliary head (`--use-mtp`)
-- **Cross-layer weight sharing** (`--n-recur`)
-- **Value residual connections** with a learnable per-head gate (`--use-value-residual`)
-- **Post-norm / sandwich norm** (`--use-post-norm`)
-- **Gemma-2 style logit soft-capping** (`--logit-softcap`)
-- **Differential attention** (`--use-diff-attn`)
+- **Core (default):** Fused causal self-attention (`F.scaled_dot_product_attention` with native `enable_gqa=True`), **RoPE**, **RMSNorm**, **QK-Norm**, **SwiGLU**, **residual projection init scaling**, **tied embeddings**, and **KV cache**.
+- **Attention variants:** Qwen-style **Gated Attention** (`--use-gated-attn`), **Differential Attention** (`--use-diff-attn`), **Sliding-Window Attention** with bounded local KV cache (`--window-size`), **Document-Aware Masking** (`doc_ids`), and **Hybrid RoPE/NoPE** (`--nope-every`).
+- **Residual & embedding variants:** **Value Residual** (`--use-value-residual`), **Value Embeddings** (`--use-value-emb`), **Learned Residual Scaling** (`--use-resid-scale`), **Post-Norm / Sandwich Norm** (`--use-post-norm`), **Static & Content-Dependent Attention Residuals** (`--use-attn-resid`, `--use-content-attn-resid`), **U-Net Depth Skip Gates** (`--use-unet-skip`), **Hashed N-gram Embeddings** (`--use-ngram-emb`), and **Engram-inspired Conditional Memory** (`--use-engram`).
+- **FFN, MoE & heads:** **ReLU²** (`--ffn-act relu2`), **Sparse MoE** with load-balancing aux loss and **shared experts** (`--n-experts`, `--top-k-experts`, `--n-shared-experts`), **Multi-Token Prediction** (`--use-mtp`), **cross-layer weight sharing** (`--n-recur`), and **logit soft-capping** (`--logit-softcap`).
+- **Standalone reference:** [`deltanet.py`](deltanet.py) provides a numerically checked **Gated DeltaNet** reference implementation.
 
-## Training pipeline
+## Training & Evaluation Pipeline
 
-1. **Pretraining ([`train.py`](train.py)):** Next-token prediction with AdamW weight decay groups, linear warmup + cosine LR decay, gradient clipping, gradient accumulation, optional `bfloat16` AMP, disk-cached tokenization (`data/.cache/`), and throughput/ETA logging.
-2. **Supervised fine-tuning ([`train_sft.py`](train_sft.py)):** Prompt/answer formatting with loss masking so only answer tokens are scored.
-3. **Preference alignment ([`train_dpo.py`](train_dpo.py)):** Direct Preference Optimization (DPO) on preference pairs.
-4. **Generation ([`generate.py`](generate.py)):** KV-cached autoregressive sampling with temperature and top-k filtering.
+1. **Data ([`download_data.py`](download_data.py)):** Shakespeare, WikiText-2, WikiText-103 (`--wikitext103`), Dolly 15k, and streaming **FineWeb-Edu** (`--fineweb-edu`).
+2. **Tokenizer ([`tokenizer.py`](tokenizer.py)):** BPE with default **UTF-8 byte-level fallback** (`<0x00>..<0xFF>`) for lossless Unicode round-trips (`--no-byte-fallback` to disable).
+3. **Pretraining ([`train.py`](train.py)):** `AdamW` or **`MuonAdamW`** (`--optimizer muon`, [`muon.py`](muon.py)) with configurable `--muon-weight-decay`, linear warmup + cosine LR decay, gradient accumulation, `bfloat16` AMP, disk token caching (`data/.cache/`), `--reset-optimizer`, and `bpb` / `tok/s` / `ETA` logging.
+4. **SFT & Alignment ([`train_sft.py`](train_sft.py), [`train_dpo.py`](train_dpo.py)):** Masked instruction tuning (supports both `{"prompt", "response"}` and Dolly-15k `{"instruction", "context", "response"}` schemas) and Direct Preference Optimization.
+5. **Generation ([`generate.py`](generate.py)):** KV-cached autoregressive sampling with temperature and top-k filtering.
+6. **Benchmarks & Solver:** [`param_solver.py`](param_solver.py) (`nano`/`micro`/`mini`/`small`/`base`), [`benchmark.py`](benchmark.py) throughput tournament, and [`eval_reasoning.py`](eval_reasoning.py) deterministic synthetic reasoning suite.
 
 ## Quick start
 
 PyTorch automatically uses Apple MPS when available (or CUDA / CPU).
 
 ```sh
-python3 download_data.py --wikitext103
-```
+# Download clean FineWeb-Edu (150M train chars + 2M val split)
+python3 download_data.py --fineweb-edu --fineweb-chars 150000000
 
-Pretrain on WikiText-103:
-
-```sh
+# Train quark-micro-v4 (~7.44M params, Muon + Gated Attn + Value Emb + Resid Scale)
 python3 train.py \
-  --data data/wikitext-103/wiki.train.raw \
-  --val-data data/wikitext-103/wiki.valid.raw \
-  --output artifacts/quark-wiki103.pt \
-  --steps 5000 \
-  --n-embd 192 --n-head 6 --n-kv-head 2 --n-layer 4 \
-  --block-size 1024 \
+  --data data/fineweb-edu-train.txt \
+  --val-data data/fineweb-edu-val.txt \
+  --output artifacts/quark-micro-v4-edu.pt \
+  --steps 15000 \
+  --batch-size 16 \
+  --block-size 512 \
+  --n-embd 256 --n-head 8 --n-kv-head 4 --n-layer 6 \
+  --optimizer muon \
+  --use-gated-attn \
+  --use-value-emb \
+  --use-resid-scale \
   --amp
 ```
 
-Resume from a checkpoint:
+Resume pretraining:
 
 ```sh
-python3 train.py --resume artifacts/quark-wiki103.pt --output artifacts/quark-wiki103.pt --steps 3000 --learning-rate 1e-4
-```
-
-Example run enabling the newer architecture options:
-
-```sh
-python3 train.py \
-  --data data/wikitext-103/wiki.train.raw \
-  --val-data data/wikitext-103/wiki.valid.raw \
-  --n-embd 256 --n-head 8 --n-kv-head 2 --n-layer 6 \
-  --n-experts 4 --n-shared-experts 1 \
-  --use-value-residual --use-post-norm --logit-softcap 30.0 --use-diff-attn \
-  --amp --output artifacts/quark-v3.pt
+python3 train.py --resume artifacts/quark-micro-v4-edu.pt --output artifacts/quark-micro-v4-edu.pt --steps 5000 --learning-rate 1e-4
 ```
 
 Instruction-tune and generate:
 
 ```sh
 python3 train_sft.py \
-  --checkpoint artifacts/quark-wiki103.pt \
-  --output artifacts/instruction-tuned.pt \
+  --checkpoint artifacts/quark-micro-v3.pt \
+  --output artifacts/quark-micro-v3-sft.pt \
   --data data/instructions.jsonl --data data/dolly-15k.jsonl \
-  --steps 1000
+  --steps 1000 --learning-rate 5e-5
 
 python3 generate.py \
-  --checkpoint artifacts/instruction-tuned.pt \
+  --checkpoint artifacts/quark-micro-v3-sft.pt \
   --prompt $'User: Explain what a variable is.\nAssistant:'
+```
+
+Run tests:
+
+```sh
+python3 -m unittest discover -s tests -v
 ```
 
 ## Project layout
 
-- [`model.py`](model.py): Transformer architecture, attention variants, MoE, MTP, and KV-cached generation.
-- [`tokenizer.py`](tokenizer.py): BPE and character tokenizers.
-- [`train.py`](train.py): Pretraining loop with token caching, validation eval, and checkpointing.
-- [`train_sft.py`](train_sft.py): Masked instruction fine-tuning.
+- [`model.py`](model.py): Transformer architecture, attention/residual/MoE/MTP options, and KV-cached generation.
+- [`modules.py`](modules.py): Standalone Phase 2 modules (`HashedNGramEmbedding`, `EngramMemory`, `ContentAttentionResidual`, `UNetSkipGate`).
+- [`deltanet.py`](deltanet.py): Reference Gated DeltaNet recurrent linear-attention module.
+- [`muon.py`](muon.py): `MuonAdamW` hybrid optimizer with Newton-Schulz orthogonalization.
+- [`tokenizer.py`](tokenizer.py): Character and BPE tokenizers with optional byte-level fallback.
+- [`train.py`](train.py): Pretraining loop with token caching, `bpb`/ETA logging, and checkpointing.
+- [`train_sft.py`](train_sft.py): Masked instruction fine-tuning with Dolly-15k & prompt/response support.
 - [`train_dpo.py`](train_dpo.py): Direct Preference Optimization (DPO) training script.
 - [`generate.py`](generate.py): CLI for sampling from saved checkpoints.
-- [`download_data.py`](download_data.py): Downloads Shakespeare, WikiText-2, optional WikiText-103, and Dolly 15k.
+- [`download_data.py`](download_data.py): Downloads Shakespeare, WikiText-2, WikiText-103, Dolly 15k, and FineWeb-Edu.
+- [`param_solver.py`](param_solver.py): Parameter-budget solver across standardized model tiers.
+- [`benchmark.py`](benchmark.py): Throughput/stability tournament harness.
+- [`eval_reasoning.py`](eval_reasoning.py): Deterministic synthetic reasoning & OOD generalization benchmark.
+- [`tests/test_model.py`](tests/test_model.py): CPU regression suite (also run in GitHub Actions CI).
+- [`docs/`](docs/): Research registry and machine-readable experiment registry.
 
 ## Data sources
 
 - [Project Gutenberg eBook 100](https://www.gutenberg.org/ebooks/100) — Shakespeare's complete works (public domain in the USA).
 - [WikiText-2](https://huggingface.co/datasets/Salesforce/wikitext) & [WikiText-103](https://huggingface.co/datasets/mattdangerw/wikitext-103-raw) — Wikipedia-derived articles (CC BY-SA / GFDL).
+- [FineWeb-Edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu) — Filtered educational web text (ODC-By).
 - [Dolly 15k](https://huggingface.co/datasets/databricks/databricks-dolly-15k) — Instruction-following dataset (CC BY-SA 3.0).
 
 ## Optional environment setup
