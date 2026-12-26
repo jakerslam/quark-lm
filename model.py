@@ -6,6 +6,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+from deltanet import GatedDeltaNet
 from modules import ContentAttentionResidual, EngramMemory, HashedNGramEmbedding, UNetSkipGate
 
 
@@ -298,22 +299,29 @@ class TransformerBlock(nn.Module):
         use_resid_scale: bool = False,
         window_size: int | None = None,
         use_rope: bool = True,
+        mixer_type: str = "attn",
     ):
         super().__init__()
+        if mixer_type not in ("attn", "deltanet"):
+            raise ValueError(f"unsupported mixer_type: {mixer_type}")
+        self.mixer_type = mixer_type
         self.attention_norm = nn.RMSNorm(n_embd)
-        self.attention = CausalSelfAttention(
-            n_embd,
-            n_head,
-            block_size,
-            dropout,
-            n_kv_head,
-            use_qk_norm,
-            use_value_residual=use_value_residual,
-            use_diff_attn=use_diff_attn,
-            use_gated_attn=use_gated_attn,
-            window_size=window_size,
-            use_rope=use_rope,
-        )
+        if mixer_type == "deltanet":
+            self.attention = GatedDeltaNet(n_embd, n_head=n_head, dropout=dropout)
+        else:
+            self.attention = CausalSelfAttention(
+                n_embd,
+                n_head,
+                block_size,
+                dropout,
+                n_kv_head,
+                use_qk_norm,
+                use_value_residual=use_value_residual,
+                use_diff_attn=use_diff_attn,
+                use_gated_attn=use_gated_attn,
+                window_size=window_size,
+                use_rope=use_rope,
+            )
         self.attention_post_norm = nn.RMSNorm(n_embd) if use_post_norm else None
         self.attn_resid_scale = nn.Parameter(torch.ones(1)) if use_resid_scale else None
         self.feed_forward_norm = nn.RMSNorm(n_embd)
@@ -331,14 +339,18 @@ class TransformerBlock(nn.Module):
         x: torch.Tensor,
         rope_cos: torch.Tensor,
         rope_sin: torch.Tensor,
-        kv_cache: tuple[torch.Tensor, torch.Tensor] | None = None,
+        kv_cache: tuple[torch.Tensor, torch.Tensor] | torch.Tensor | None = None,
         v_first: torch.Tensor | None = None,
         value_emb: torch.Tensor | None = None,
         doc_ids: torch.Tensor | None = None,
-    ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor], torch.Tensor]:
-        attn_out, new_cache, v_out = self.attention(
-            self.attention_norm(x), rope_cos, rope_sin, kv_cache, v_first, value_emb, doc_ids
-        )
+    ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor] | torch.Tensor, torch.Tensor | None]:
+        if self.mixer_type == "deltanet":
+            attn_out, new_cache = self.attention(self.attention_norm(x), state=kv_cache)
+            v_out = None
+        else:
+            attn_out, new_cache, v_out = self.attention(
+                self.attention_norm(x), rope_cos, rope_sin, kv_cache, v_first, value_emb, doc_ids
+            )
         if self.attention_post_norm is not None:
             attn_out = self.attention_post_norm(attn_out)
         if self.attn_resid_scale is not None:
@@ -385,10 +397,25 @@ class GPTLanguageModel(nn.Module):
         use_engram: bool = False,
         use_content_attn_resid: bool = False,
         use_unet_skip: bool = False,
+        layer_schedule: list[int] | None = None,
+        mixer_types: list[str] | None = None,
+        ngram_buckets: int = 4099,
+        ngram_rank: int | None = None,
+        engram_slots: int = 8191,
+        engram_dim: int = 64,
     ):
         super().__init__()
         if n_recur < 1:
             raise ValueError("n_recur must be at least 1")
+        if layer_schedule is not None:
+            if not layer_schedule or any(i < 0 or i >= n_layer for i in layer_schedule):
+                raise ValueError(f"layer_schedule entries must be in [0, {n_layer - 1}]")
+            self.layer_schedule = list(layer_schedule)
+        else:
+            self.layer_schedule = list(range(n_layer)) * n_recur
+        if mixer_types is not None and len(mixer_types) != n_layer:
+            raise ValueError(f"mixer_types must have length n_layer={n_layer}")
+        self.mixer_types = list(mixer_types) if mixer_types is not None else ["attn"] * n_layer
         self.block_size = block_size
         self.n_recur = n_recur
         self.moe_aux_weight = moe_aux_weight
@@ -404,8 +431,16 @@ class GPTLanguageModel(nn.Module):
         self.use_unet_skip = use_unet_skip
         eff_kv_head = n_head if n_kv_head is None else n_kv_head
         self.token_embedding = nn.Embedding(vocab_size, n_embd)
-        self.ngram_embedding = HashedNGramEmbedding(n_embd) if use_ngram_emb else None
-        self.engram_memory = EngramMemory(n_embd) if use_engram else None
+        self.ngram_embedding = (
+            HashedNGramEmbedding(n_embd, num_buckets=ngram_buckets, rank=ngram_rank)
+            if use_ngram_emb
+            else None
+        )
+        self.engram_memory = (
+            EngramMemory(n_embd, mem_dim=engram_dim, num_slots=engram_slots)
+            if use_engram
+            else None
+        )
         self.value_embedding = (
             nn.Embedding(vocab_size, eff_kv_head * (n_embd // n_head)) if use_value_emb else None
         )
@@ -429,23 +464,23 @@ class GPTLanguageModel(nn.Module):
                     use_resid_scale=use_resid_scale,
                     window_size=window_size,
                     use_rope=not (nope_every > 0 and (i + 1) % nope_every == 0),
+                    mixer_type=self.mixer_types[i],
                 )
                 for i in range(n_layer)
             ]
         )
+        n_steps = len(self.layer_schedule)
         if use_attn_resid:
             # Per-step learnable weights over all previous layer representations (incl. embedding).
-            n_steps = n_layer * n_recur
             self.attn_resid_weights = nn.ParameterList(
                 [nn.Parameter(torch.zeros(step + 1)) for step in range(n_steps)]
             )
         if use_content_attn_resid:
-            n_steps = n_layer * n_recur
             self.content_attn_resids = nn.ModuleList(
                 [ContentAttentionResidual(n_embd) for _ in range(n_steps)]
             )
         if use_unet_skip:
-            half_layers = n_layer // 2
+            half_layers = n_steps // 2
             self.unet_skip_gates = nn.ModuleList(
                 [UNetSkipGate(n_embd, channel_wise=True) for _ in range(half_layers)]
             )
@@ -460,9 +495,14 @@ class GPTLanguageModel(nn.Module):
         self.apply(self._initialize_weights)
         # Scale residual output projections by 1 / sqrt(2 * effective_layers)
         # to keep residual stream variance stable as depth grows.
-        resid_std = 0.02 / math.sqrt(2 * n_layer * n_recur)
+        resid_std = 0.02 / math.sqrt(2 * len(self.layer_schedule))
         for block in self.blocks:
-            nn.init.normal_(block.attention.projection.weight, mean=0.0, std=resid_std)
+            out_proj = (
+                block.attention.out_proj
+                if block.mixer_type == "deltanet"
+                else block.attention.projection
+            )
+            nn.init.normal_(out_proj.weight, mean=0.0, std=resid_std)
             if isinstance(block.feed_forward, MoELayer):
                 for expert in block.feed_forward.experts:
                     nn.init.normal_(expert.down_proj.weight, mean=0.0, std=resid_std)
@@ -484,9 +524,10 @@ class GPTLanguageModel(nn.Module):
         self,
         token_ids: torch.Tensor,
         targets: torch.Tensor | None = None,
-        kv_caches: list[tuple[torch.Tensor, torch.Tensor] | None] | None = None,
+        kv_caches: list | None = None,
         pos_offset: int = 0,
         doc_ids: torch.Tensor | None = None,
+        compound_state: dict | None = None,
     ) -> tuple[torch.Tensor, torch.Tensor | None]:
         _, sequence_length = token_ids.shape
         if pos_offset + sequence_length > self.block_size:
@@ -494,57 +535,65 @@ class GPTLanguageModel(nn.Module):
 
         x = self.token_embedding(token_ids)
         if self.ngram_embedding is not None:
-            x = self.ngram_embedding(token_ids, x)
+            ngram_in = compound_state.get("ngram") if compound_state is not None else None
+            x, new_ngram = self.ngram_embedding(
+                token_ids, x, state=ngram_in, doc_ids=doc_ids, return_state=True
+            )
+            if compound_state is not None:
+                compound_state["ngram"] = new_ngram
         value_emb = self.value_embedding(token_ids) if self.value_embedding is not None else None
         rope_cos = self.rope_cos[pos_offset : pos_offset + sequence_length]
         rope_sin = self.rope_sin[pos_offset : pos_offset + sequence_length]
-        cache_idx = 0
         v_first: torch.Tensor | None = None
         use_history = self.use_attn_resid or self.use_content_attn_resid
         layer_history: list[torch.Tensor] | None = [x] if use_history else None
         collected_aux_losses: list[torch.Tensor] = []
-        n_layers = len(self.blocks)
-        half_layers = n_layers // 2
-        for _ in range(self.n_recur):
-            encoder_skips: list[torch.Tensor] = []
-            for layer_i, block in enumerate(self.blocks):
-                if layer_history is not None:
-                    if self.use_content_attn_resid:
-                        x = self.content_attn_resids[cache_idx](layer_history)
-                    elif self.use_attn_resid:
-                        weights = F.softmax(self.attn_resid_weights[cache_idx], dim=0)
-                        x = sum(w * h for w, h in zip(weights, layer_history))
-                if self.use_unet_skip and layer_i >= n_layers - half_layers:
-                    skip_idx = n_layers - 1 - layer_i
-                    x = self.unet_skip_gates[skip_idx](x, encoder_skips[skip_idx])
-                cache = None if kv_caches is None else kv_caches[cache_idx]
-                x, new_cache, v_out = block(
-                    x,
-                    rope_cos,
-                    rope_sin,
-                    cache,
-                    v_first if self.use_value_residual else None,
-                    value_emb,
-                    doc_ids,
+        n_steps = len(self.layer_schedule)
+        half_steps = n_steps // 2
+        encoder_skips: list[torch.Tensor] = []
+        for step_idx, layer_idx in enumerate(self.layer_schedule):
+            block = self.blocks[layer_idx]
+            if layer_history is not None:
+                if self.use_content_attn_resid:
+                    x = self.content_attn_resids[step_idx](layer_history)
+                elif self.use_attn_resid:
+                    weights = F.softmax(self.attn_resid_weights[step_idx], dim=0)
+                    x = sum(w * h for w, h in zip(weights, layer_history))
+            if self.use_unet_skip and step_idx >= n_steps - half_steps:
+                skip_idx = n_steps - 1 - step_idx
+                x = self.unet_skip_gates[skip_idx](x, encoder_skips[skip_idx])
+            cache = None if kv_caches is None else kv_caches[step_idx]
+            x, new_cache, v_out = block(
+                x,
+                rope_cos,
+                rope_sin,
+                cache,
+                v_first if self.use_value_residual else None,
+                value_emb,
+                doc_ids,
+            )
+            if self.engram_memory is not None and step_idx == 0:
+                engram_in = compound_state.get("engram") if compound_state is not None else None
+                x, new_engram = self.engram_memory(
+                    token_ids, x, state=engram_in, doc_ids=doc_ids, return_state=True
                 )
-                if self.engram_memory is not None and cache_idx == 0:
-                    x = self.engram_memory(token_ids, x)
-                if self.use_unet_skip and layer_i < half_layers:
-                    encoder_skips.append(x)
-                if (
-                    self.moe_aux_weight > 0
-                    and self.training
-                    and isinstance(block.feed_forward, MoELayer)
-                    and block.feed_forward.aux_loss is not None
-                ):
-                    collected_aux_losses.append(block.feed_forward.aux_loss)
-                if layer_history is not None:
-                    layer_history.append(x)
-                if self.use_value_residual and v_first is None:
-                    v_first = v_out
-                if kv_caches is not None:
-                    kv_caches[cache_idx] = new_cache
-                cache_idx += 1
+                if compound_state is not None:
+                    compound_state["engram"] = new_engram
+            if self.use_unet_skip and step_idx < half_steps:
+                encoder_skips.append(x)
+            if (
+                self.moe_aux_weight > 0
+                and self.training
+                and isinstance(block.feed_forward, MoELayer)
+                and block.feed_forward.aux_loss is not None
+            ):
+                collected_aux_losses.append(block.feed_forward.aux_loss)
+            if layer_history is not None:
+                layer_history.append(x)
+            if self.use_value_residual and v_first is None and v_out is not None:
+                v_first = v_out
+            if kv_caches is not None:
+                kv_caches[step_idx] = new_cache
         hidden = self.final_norm(x)
         logits = self.language_model_head(hidden)
         if self.logit_softcap > 0:
@@ -584,10 +633,11 @@ class GPTLanguageModel(nn.Module):
             raise ValueError("temperature must be greater than zero")
 
         context = token_ids[:, -self.block_size :]
-        kv_caches: list[tuple[torch.Tensor, torch.Tensor] | None] = [
-            None
-        ] * (len(self.blocks) * self.n_recur)
-        logits, _ = self(context, kv_caches=kv_caches, pos_offset=0)
+        kv_caches: list = [None] * len(self.layer_schedule)
+        compound_state: dict = {}
+        logits, _ = self(
+            context, kv_caches=kv_caches, pos_offset=0, compound_state=compound_state
+        )
         pos_offset = context.size(1)
 
         for _ in range(max_new_tokens):
@@ -602,11 +652,19 @@ class GPTLanguageModel(nn.Module):
 
             if pos_offset >= self.block_size:
                 context = token_ids[:, -self.block_size :]
-                kv_caches = [None] * (len(self.blocks) * self.n_recur)
-                logits, _ = self(context, kv_caches=kv_caches, pos_offset=0)
+                kv_caches = [None] * len(self.layer_schedule)
+                compound_state = {}
+                logits, _ = self(
+                    context, kv_caches=kv_caches, pos_offset=0, compound_state=compound_state
+                )
                 pos_offset = context.size(1)
             else:
-                logits, _ = self(next_token, kv_caches=kv_caches, pos_offset=pos_offset)
+                logits, _ = self(
+                    next_token,
+                    kv_caches=kv_caches,
+                    pos_offset=pos_offset,
+                    compound_state=compound_state,
+                )
                 pos_offset += 1
         return token_ids
 

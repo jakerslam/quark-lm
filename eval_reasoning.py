@@ -3,6 +3,8 @@
 import random
 from dataclasses import dataclass
 
+import torch
+
 
 @dataclass(frozen=True)
 class ReasoningExample:
@@ -59,6 +61,31 @@ def build_suite(seed: int = 42) -> list[ReasoningExample]:
         *generate_mod_arithmetic(n=16, mod=17, seed=seed + 2, split="train"),
         *generate_mod_arithmetic(n=16, mod=29, seed=seed + 102, split="ood"),
     ]
+
+
+@torch.no_grad()
+def evaluate_model(model, tokenizer, device, max_new_tokens: int = 8, examples: list[ReasoningExample] | None = None) -> dict[str, float]:
+    """Score a model with greedy decoding exact-match across train and ood splits."""
+    suite = examples if examples is not None else build_suite()
+    model.eval()
+    stats: dict[str, list[int]] = {}
+    for ex in suite:
+        prompt_ids = tokenizer.encode(ex.prompt)
+        if not prompt_ids:
+            continue
+        x = torch.tensor([prompt_ids], dtype=torch.long, device=device)
+        out_ids = x
+        for _ in range(max_new_tokens):
+            ctx = out_ids[:, -model.block_size :]
+            logits, _ = model(ctx)
+            next_tok = logits[:, -1, :].argmax(dim=-1, keepdim=True)
+            out_ids = torch.cat((out_ids, next_tok), dim=1)
+        generated = tokenizer.decode(out_ids[0, len(prompt_ids) :].tolist()).strip()
+        pred = generated.split()[0] if generated else ""
+        hit = int(pred == ex.answer)
+        key = f"{ex.task}:{ex.split}"
+        stats.setdefault(key, []).append(hit)
+    return {k: sum(v) / max(1, len(v)) for k, v in sorted(stats.items())}
 
 
 if __name__ == "__main__":

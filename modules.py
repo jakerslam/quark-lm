@@ -1,11 +1,9 @@
-"""Standalone Phase 2 research modules for quark-lm.
+"""Phase 2/3 research modules for quark-lm with stateful incremental inference.
 
-Kept separate from the baseline dense transformer in `model.py` so each
-mechanism can be tested, benchmarked, and ablated independently:
-- HashedNGramEmbedding: strictly causal bigram/trigram multi-hash embeddings
-- EngramMemory: Engram-inspired conditional memory with retrieval gating
-- ContentAttentionResidual: per-token content-dependent depth attention
-- UNetSkipGate: learnable scalar or channel-wise skip gate for layer pairing
+All compound-token modules (`HashedNGramEmbedding`, `EngramMemory`) maintain
+explicit `prev_tokens` history state of length `(order - 1)` so full-sequence
+training, chunked prefill, and single-token autoregressive decoding produce
+numerically identical compound addresses and outputs.
 """
 
 import torch
@@ -13,106 +11,231 @@ from torch import nn
 from torch.nn import functional as F
 
 
-def _causal_ngram_hashes(
+# Independent prime multiplier/offset tuples for multi-hash addressing.
+HASH_FAMILIES: tuple[tuple[int, int, int], ...] = (
+    (1000003, 1000033, 17),
+    (1000037, 1000039, 53),
+    (1000081, 1000099, 97),
+    (1000117, 1000121, 139),
+    (1000133, 1000151, 193),
+    (1000159, 1000171, 251),
+)
+
+
+def compute_causal_ngram_hashes(
     token_ids: torch.Tensor,
     order: int,
     num_buckets: int,
-    seed: int = 1,
-) -> torch.Tensor:
-    """Compute strictly causal deterministic hashes for adjacent n-grams."""
+    hash_index: int = 0,
+    prev_tokens: torch.Tensor | None = None,
+    doc_ids: torch.Tensor | None = None,
+    prev_doc_ids: torch.Tensor | None = None,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor | None]:
+    """Compute strictly causal n-gram hash addresses with explicit history state.
+
+    Returns:
+        buckets: (batch, seq_len) int64 bucket indices in [0, num_buckets)
+        new_prev_tokens: (batch, order - 1) tail tokens for next incremental call
+        new_prev_doc_ids: (batch, order - 1) tail doc IDs if doc_ids provided, else None
+    """
     if order < 2:
         raise ValueError("n-gram order must be at least 2")
     batch_size, seq_len = token_ids.shape
-    primes = (1000003, 1000033, 1000037, 1000039, 1000081)
-    h = torch.full((batch_size, seq_len), seed, dtype=torch.long, device=token_ids.device)
-    for shift in range(order):
-        if shift == 0:
-            shifted = token_ids
+    hist_len = order - 1
+    p1, p2, offset = HASH_FAMILIES[hash_index % len(HASH_FAMILIES)]
+
+    if prev_tokens is None:
+        pad = torch.full((batch_size, hist_len), -1, dtype=torch.long, device=token_ids.device)
+        full_tokens = torch.cat((pad, token_ids), dim=1)
+    else:
+        if prev_tokens.shape != (batch_size, hist_len):
+            raise ValueError(f"expected prev_tokens shape {(batch_size, hist_len)}, got {tuple(prev_tokens.shape)}")
+        full_tokens = torch.cat((prev_tokens, token_ids), dim=1)
+
+    if doc_ids is not None:
+        if prev_doc_ids is None:
+            doc_pad = torch.full((batch_size, hist_len), -1, dtype=torch.long, device=token_ids.device)
+            full_docs = torch.cat((doc_pad, doc_ids), dim=1)
         else:
-            pad = torch.zeros((batch_size, shift), dtype=torch.long, device=token_ids.device)
-            shifted = torch.cat((pad, token_ids[:, :-shift]), dim=1)
-        h = (h * primes[shift % len(primes)] + shifted + 1) % num_buckets
-    return h
+            full_docs = torch.cat((prev_doc_ids, doc_ids), dim=1)
+        cur_docs = full_docs[:, hist_len:]
+    else:
+        full_docs = None
+        cur_docs = None
+
+    # Mix each position t with its strictly causal window [t - (order - 1) .. t].
+    # Any history slot that is padding (-1) or belongs to a different document is masked to 0.
+    h = torch.full((batch_size, seq_len), offset, dtype=torch.long, device=token_ids.device)
+    for shift in range(order):
+        start = hist_len - shift
+        tok_slice = full_tokens[:, start : start + seq_len]
+        valid = tok_slice >= 0
+        if full_docs is not None and cur_docs is not None:
+            valid = valid & (full_docs[:, start : start + seq_len] == cur_docs)
+        safe_tok = torch.where(valid, tok_slice + 1, torch.zeros_like(tok_slice))
+        mult = p1 if (shift % 2 == 0) else p2
+        h = (h * mult + safe_tok * (shift + 1)) % num_buckets
+
+    new_prev_tokens = full_tokens[:, -hist_len:].detach()
+    new_prev_doc_ids = full_docs[:, -hist_len:].detach() if full_docs is not None else None
+    return h, new_prev_tokens, new_prev_doc_ids
 
 
 class HashedNGramEmbedding(nn.Module):
-    """Causal multi-hash bigram/trigram embedding with context-dependent injection gate."""
+    """Stateful, low-rank-capable causal multi-hash bigram/trigram embedding."""
 
     def __init__(
         self,
         n_embd: int,
-        num_buckets: int = 8192,
+        num_buckets: int = 4099,  # prime table size reduces modular collisions
         orders: tuple[int, ...] = (2, 3),
         n_hashes: int = 2,
+        rank: int | None = None,
     ):
         super().__init__()
         self.n_embd = n_embd
         self.num_buckets = num_buckets
         self.orders = orders
+        self.max_order = max(orders)
         self.n_hashes = n_hashes
+        self.rank = rank if rank is not None else n_embd
         total_tables = len(orders) * n_hashes
         self.tables = nn.ModuleList(
-            [nn.Embedding(num_buckets, n_embd) for _ in range(total_tables)]
+            [nn.Embedding(num_buckets, self.rank) for _ in range(total_tables)]
         )
         for tbl in self.tables:
             nn.init.normal_(tbl.weight, mean=0.0, std=0.02 / (total_tables**0.5))
+        self.proj = nn.Linear(self.rank, n_embd, bias=False) if self.rank != n_embd else nn.Identity()
         self.gate = nn.Linear(n_embd, 1, bias=True)
         nn.init.zeros_(self.gate.weight)
         nn.init.constant_(self.gate.bias, -2.0)
 
-    def forward(self, token_ids: torch.Tensor, x: torch.Tensor) -> torch.Tensor:
-        emb = torch.zeros_like(x)
+    def forward(
+        self,
+        token_ids: torch.Tensor,
+        x: torch.Tensor,
+        state: tuple[torch.Tensor, torch.Tensor | None] | None = None,
+        doc_ids: torch.Tensor | None = None,
+        return_state: bool = False,
+    ) -> torch.Tensor | tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor | None]]:
+        prev_tokens, prev_doc_ids = (None, None) if state is None else state
+        emb = x.new_zeros((x.size(0), x.size(1), self.rank))
         idx = 0
+        # Track history for the largest order; slice tail for smaller orders.
+        max_hist = self.max_order - 1
+        new_prev_tokens = None
+        new_prev_doc_ids = None
         for order in self.orders:
+            sub_prev = prev_tokens[:, -(order - 1) :] if prev_tokens is not None else None
+            sub_doc = prev_doc_ids[:, -(order - 1) :] if prev_doc_ids is not None else None
             for h_i in range(self.n_hashes):
-                buckets = _causal_ngram_hashes(
-                    token_ids, order=order, num_buckets=self.num_buckets, seed=17 * order + h_i * 31 + 1
+                buckets, npt, npd = compute_causal_ngram_hashes(
+                    token_ids,
+                    order=order,
+                    num_buckets=self.num_buckets,
+                    hash_index=order * self.n_hashes + h_i,
+                    prev_tokens=sub_prev,
+                    doc_ids=doc_ids,
+                    prev_doc_ids=sub_doc,
                 )
                 emb = emb + self.tables[idx](buckets)
                 idx += 1
+                if order == self.max_order and h_i == 0:
+                    new_prev_tokens = npt
+                    new_prev_doc_ids = npd
+        if new_prev_tokens is None:
+            pad = torch.full((token_ids.size(0), max_hist), -1, dtype=torch.long, device=token_ids.device)
+            new_prev_tokens = pad
         gate = torch.sigmoid(self.gate(x))
-        return x + gate * emb
+        out = x + gate * self.proj(emb)
+        if return_state:
+            return out, (new_prev_tokens, new_prev_doc_ids)
+        return out
 
     @torch.no_grad()
-    def collision_rate(self, token_ids: torch.Tensor, order: int = 2) -> float:
-        """Estimate bucket collision fraction across unique n-grams in token_ids."""
+    def collision_rate(self, token_ids: torch.Tensor, order: int = 2, hash_index: int = 0) -> float:
+        """Measure bucket collision rate using the exact forward hash function."""
         flat = token_ids.reshape(-1)
         if flat.numel() < order:
             return 0.0
-        ngrams = {tuple(flat[i : i + order].tolist()) for i in range(flat.numel() - order + 1)}
+        ngrams = list({tuple(flat[i : i + order].tolist()) for i in range(flat.numel() - order + 1)})
         if not ngrams:
             return 0.0
-        seen_buckets = set()
-        for ng in ngrams:
-            h = 17 * order + 1
-            for s, tok in enumerate(reversed(ng)):
-                h = (h * (1000003 + 30 * s) + tok + 1) % self.num_buckets
-            seen_buckets.add(h)
-        return 1.0 - (len(seen_buckets) / len(ngrams))
+        batch = torch.tensor(ngrams, dtype=torch.long, device=token_ids.device)
+        buckets, _, _ = compute_causal_ngram_hashes(
+            batch, order=order, num_buckets=self.num_buckets, hash_index=hash_index
+        )
+        # Final token column holds the full order-length n-gram hash.
+        final_buckets = buckets[:, -1].tolist()
+        return 1.0 - (len(set(final_buckets)) / len(ngrams))
 
 
 class EngramMemory(nn.Module):
-    """Engram-inspired conditional memory with deterministic addressing and gated retrieval."""
+    """Engram-inspired conditional memory with stateful compound addressing and gating."""
 
-    def __init__(self, n_embd: int, mem_dim: int = 128, num_slots: int = 16384, order: int = 3):
+    def __init__(
+        self,
+        n_embd: int,
+        mem_dim: int = 64,
+        num_slots: int = 8191,  # prime table size
+        orders: tuple[int, ...] = (2, 3),
+        n_hashes: int = 1,
+    ):
         super().__init__()
         self.num_slots = num_slots
-        self.order = order
-        self.memory = nn.Embedding(num_slots, mem_dim)
-        nn.init.normal_(self.memory.weight, mean=0.0, std=0.02)
+        self.orders = orders
+        self.max_order = max(orders)
+        self.n_hashes = n_hashes
+        total_banks = len(orders) * n_hashes
+        self.banks = nn.ModuleList(
+            [nn.Embedding(num_slots, mem_dim) for _ in range(total_banks)]
+        )
+        for bank in self.banks:
+            nn.init.normal_(bank.weight, mean=0.0, std=0.02 / (total_banks**0.5))
         self.key_proj = nn.Linear(mem_dim, n_embd, bias=False)
         self.val_proj = nn.Linear(mem_dim, n_embd, bias=False)
         self.query_norm = nn.RMSNorm(n_embd)
         self.key_norm = nn.RMSNorm(n_embd)
         self.scale = n_embd**-0.5
 
-    def forward(self, token_ids: torch.Tensor, x: torch.Tensor) -> torch.Tensor:
-        slots = _causal_ngram_hashes(token_ids, order=self.order, num_buckets=self.num_slots, seed=97)
-        mem = self.memory(slots)
+    def forward(
+        self,
+        token_ids: torch.Tensor,
+        x: torch.Tensor,
+        state: tuple[torch.Tensor, torch.Tensor | None] | None = None,
+        doc_ids: torch.Tensor | None = None,
+        return_state: bool = False,
+    ) -> torch.Tensor | tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor | None]]:
+        prev_tokens, prev_doc_ids = (None, None) if state is None else state
+        mem = x.new_zeros((x.size(0), x.size(1), self.key_proj.in_features))
+        idx = 0
+        new_prev_tokens = None
+        new_prev_doc_ids = None
+        for order in self.orders:
+            sub_prev = prev_tokens[:, -(order - 1) :] if prev_tokens is not None else None
+            sub_doc = prev_doc_ids[:, -(order - 1) :] if prev_doc_ids is not None else None
+            for h_i in range(self.n_hashes):
+                slots, npt, npd = compute_causal_ngram_hashes(
+                    token_ids,
+                    order=order,
+                    num_buckets=self.num_slots,
+                    hash_index=1 + order * self.n_hashes + h_i,
+                    prev_tokens=sub_prev,
+                    doc_ids=doc_ids,
+                    prev_doc_ids=sub_doc,
+                )
+                mem = mem + self.banks[idx](slots)
+                idx += 1
+                if order == self.max_order and h_i == 0:
+                    new_prev_tokens = npt
+                    new_prev_doc_ids = npd
         q = self.query_norm(x)
         k = self.key_norm(self.key_proj(mem))
         gate = torch.sigmoid((q * k).sum(dim=-1, keepdim=True) * self.scale)
-        return x + gate * self.val_proj(mem)
+        out = x + gate * self.val_proj(mem)
+        if return_state:
+            return out, (new_prev_tokens, new_prev_doc_ids)
+        return out
 
 
 class ContentAttentionResidual(nn.Module):
@@ -125,7 +248,6 @@ class ContentAttentionResidual(nn.Module):
         self.scale = n_embd**-0.5
 
     def forward(self, history: list[torch.Tensor]) -> torch.Tensor:
-        # history: list of (B, T, C) tensors -> stacked (B, T, L, C)
         stacked = torch.stack(history, dim=2)
         keys = self.norm(stacked)
         scores = torch.einsum("btlc,c->btl", keys, self.query) * self.scale

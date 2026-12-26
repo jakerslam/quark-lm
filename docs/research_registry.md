@@ -26,11 +26,13 @@ Tracks every architectural, optimization, and tokenization mechanism in `quark-l
 | **Hybrid RoPE/NoPE** | Implemented (opt-in) | Faithful | SmolLM3 | `--nope-every K` skips RoPE on every K-th layer. |
 | **Static Attention Residuals** | Implemented (opt-in) | Simplified / inspired | Kimi Attention Residuals (`arxiv:2603.15031`) | Softmax-weighted static learned mix over previous layer outputs (distinct from content-dependent Attention Residuals). |
 | **Content-Dependent Attention Residuals** | Implemented (opt-in) | Target faithful | Kimi Attention Residuals (`arxiv:2603.15031`) | Per-token learned query attending over preceding layer representations (`--use-content-attn-resid`). |
-| **Hashed N-gram Embeddings** | Implemented (opt-in) | Inspired variant | OpenAI Parameter Golf | Causal bigram/trigram hashed embedding tables with context gating and collision diagnostics (`--use-ngram-emb`). |
-| **Engram-Inspired Conditional Memory** | Implemented (opt-in) | Inspired variant | DeepSeek Engram | Deterministic compound addressing, retrieval gating, inserted after layer 0 (`--use-engram`). |
+| **Hashed N-gram Embeddings** | Implemented (opt-in, stateful) | Inspired variant | OpenAI Parameter Golf | Independent prime hash families, prime-sized tables, low-rank projection (`ngram_rank`), explicit `prev_tokens` history state, doc-boundary hash reset, exact forward-matching collision diagnostics (`--use-ngram-emb`). |
+| **Engram-Inspired Conditional Memory** | Implemented (opt-in, stateful) | Inspired variant | DeepSeek Engram | Multi-order independent memory banks, context-dependent retrieval gating, explicit `prev_tokens` state, doc-boundary reset, separate memory param accounting (`--use-engram`). |
+| **Selective Depth Recurrence** | Implemented (opt-in) | Faithful | Universal / Loop Transformer | Arbitrary `layer_schedule` (unique input/output + shared recurrent middle core) with per-execution-occurrence cache separation. |
+| **Architecture Profiles** | Implemented | Clean schema | Quark Campaign III | Versioned presets (`reference`, `efficient`, `recurrent`, `memory`, `hybrid`, `experimental`) in `profiles.py` with dense vs memory param breakdown. |
 | **U-Net Depth Skip Gates** | Implemented (opt-in) | Faithful | U-Net / modded-nanoGPT | Symmetric encoder/decoder channel-wise skip gates (`--use-unet-skip`). |
 | **Byte-level BPE Fallback** | Implemented (opt-in, new default in CLI) | Faithful | GPT-2 / Llama byte fallback | `<0x00>..<0xFF>` byte tokens for lossless UTF-8 round-trip; legacy checkpoints preserved. |
-| **Gated DeltaNet** | Implemented (standalone reference) | Reference implementation | Yang et al. (`arxiv:2412.06464`) | Recurrent state update with input-dependent forget/write gates in `deltanet.py`; sequential state caching verified against full pass. |
+| **Gated DeltaNet** | Implemented (integrated hybrid + standalone) | Reference implementation | Yang et al. (`arxiv:2412.06464`) | Recurrent state update with input-dependent forget/write gates in `deltanet.py`; integrated via `mixer_types` in `model.py` with exact streaming equivalence verified. |
 
 ## Scale Tiers
 

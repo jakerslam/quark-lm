@@ -235,7 +235,7 @@ class TestQuarkModel(unittest.TestCase):
         tokens2[:, -1] = (tokens2[:, -1] + 1) % 64
         self.assertTrue(torch.allclose(ngram(tokens, x)[:, :-1], ngram(tokens2, x)[:, :-1]))
 
-        engram = EngramMemory(n_embd=32, mem_dim=16, num_slots=256, order=3)
+        engram = EngramMemory(n_embd=32, mem_dim=16, num_slots=256, orders=(2, 3))
         self.assertTrue(torch.allclose(engram(tokens, x)[:, :-1], engram(tokens2, x)[:, :-1]))
 
         car = ContentAttentionResidual(n_embd=32)
@@ -292,11 +292,113 @@ class TestQuarkModel(unittest.TestCase):
         self.assertEqual(logits.shape, (2, 10, 64))
         loss.backward()
         self.assertIsNotNone(model.ngram_embedding.gate.bias.grad)
-        self.assertIsNotNone(model.engram_memory.memory.weight.grad)
+        self.assertIsNotNone(model.engram_memory.banks[0].weight.grad)
         self.assertIsNotNone(model.content_attn_resids[0].query.grad)
         self.assertIsNotNone(model.unet_skip_gates[0].alpha.grad)
         gen = model.generate(x[:1, :4], 3)
         self.assertEqual(gen.shape, (1, 7))
+
+    def test_stateful_compound_tokens_match_full_forward(self) -> None:
+        model = GPTLanguageModel(
+            vocab_size=64,
+            block_size=32,
+            n_embd=32,
+            n_head=4,
+            n_kv_head=2,
+            n_layer=3,
+            use_ngram_emb=True,
+            use_engram=True,
+            ngram_buckets=257,
+            ngram_rank=16,
+            engram_slots=257,
+            engram_dim=16,
+            dropout=0.0,
+        )
+        model.eval()
+        tokens = torch.randint(0, 64, (2, 10))
+        with torch.no_grad():
+            full_logits, _ = model(tokens)
+            kv_caches = [None] * len(model.layer_schedule)
+            compound_state: dict = {}
+            part1, _ = model(
+                tokens[:, :4], kv_caches=kv_caches, pos_offset=0, compound_state=compound_state
+            )
+            step_outs = [part1]
+            for pos in range(4, tokens.size(1)):
+                l, _ = model(
+                    tokens[:, pos : pos + 1],
+                    kv_caches=kv_caches,
+                    pos_offset=pos,
+                    compound_state=compound_state,
+                )
+                step_outs.append(l)
+            inc_logits = torch.cat(step_outs, dim=1)
+        self.assertTrue(torch.allclose(full_logits, inc_logits, atol=1e-5))
+
+    def test_compound_hash_doc_boundary_reset(self) -> None:
+        from modules import compute_causal_ngram_hashes
+
+        tokens = torch.tensor([[5, 6, 7, 8, 9, 10]])
+        doc_ids = torch.tensor([[0, 0, 0, 1, 1, 1]])
+        tokens_changed = torch.tensor([[99, 88, 77, 8, 9, 10]])
+        h1, _, _ = compute_causal_ngram_hashes(tokens, order=3, num_buckets=257, doc_ids=doc_ids)
+        h2, _, _ = compute_causal_ngram_hashes(tokens_changed, order=3, num_buckets=257, doc_ids=doc_ids)
+        # Document 1 hashes must be identical even when document 0 tokens change.
+        self.assertTrue(torch.equal(h1[:, 3:], h2[:, 3:]))
+
+    def test_selective_recurrence_and_hybrid_deltanet_equivalence(self) -> None:
+        # Selective recurrence: A -> B -> C -> B -> C -> D
+        rec_model = GPTLanguageModel(
+            vocab_size=64,
+            block_size=32,
+            n_embd=32,
+            n_head=4,
+            n_kv_head=2,
+            n_layer=4,
+            layer_schedule=[0, 1, 2, 1, 2, 3],
+            dropout=0.0,
+        )
+        rec_model.eval()
+        tokens = torch.randint(0, 64, (2, 10))
+        with torch.no_grad():
+            full_r, _ = rec_model(tokens)
+            caches_r = [None] * len(rec_model.layer_schedule)
+            p1, _ = rec_model(tokens[:, :5], kv_caches=caches_r, pos_offset=0)
+            p2, _ = rec_model(tokens[:, 5:], kv_caches=caches_r, pos_offset=5)
+            inc_r = torch.cat((p1, p2), dim=1)
+        self.assertTrue(torch.allclose(full_r, inc_r, atol=1e-5))
+
+        # Hybrid DeltaNet + GQA attention schedule
+        hyb_model = GPTLanguageModel(
+            vocab_size=64,
+            block_size=32,
+            n_embd=32,
+            n_head=4,
+            n_kv_head=2,
+            n_layer=4,
+            mixer_types=["deltanet", "attn", "deltanet", "attn"],
+            dropout=0.0,
+        )
+        hyb_model.eval()
+        with torch.no_grad():
+            full_h, _ = hyb_model(tokens)
+            caches_h = [None] * len(hyb_model.layer_schedule)
+            hp1, _ = hyb_model(tokens[:, :4], kv_caches=caches_h, pos_offset=0)
+            hsteps = [hp1]
+            for pos in range(4, tokens.size(1)):
+                l, _ = hyb_model(tokens[:, pos : pos + 1], kv_caches=caches_h, pos_offset=pos)
+                hsteps.append(l)
+            inc_h = torch.cat(hsteps, dim=1)
+        self.assertTrue(torch.allclose(full_h, inc_h, atol=1e-5))
+
+    def test_all_profiles_instantiate_and_report_params(self) -> None:
+        from profiles import QUARK_PROFILES, build_profile_config, count_module_params
+
+        for name in QUARK_PROFILES:
+            cfg = build_profile_config(name, vocab_size=64, block_size=32, n_embd=32, n_head=4, n_kv_head=2, n_layer=4, dropout=0.0)
+            m = GPTLanguageModel(**cfg)
+            counts = count_module_params(m)
+            self.assertEqual(counts["total"], counts["dense_compute"] + counts["ngram_memory"] + counts["engram_memory"])
 
     def test_existing_checkpoint_loads(self) -> None:
         ckpt_path = Path(__file__).resolve().parent.parent / "artifacts" / "quark-wiki103.pt"

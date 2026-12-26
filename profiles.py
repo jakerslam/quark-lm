@@ -1,0 +1,110 @@
+"""Versioned Quark-LM architecture profiles for controlled experiments.
+
+Each profile returns a clean `model_config` dict compatible with
+`GPTLanguageModel(**cfg)` so architectures can be compared systematically
+without juggling dozens of ad-hoc boolean flags.
+"""
+
+from typing import Any
+
+
+QUARK_PROFILES: dict[str, dict[str, Any]] = {
+    "reference": {
+        "description": "Conventional dense transformer control (GQA + QK-Norm + RoPE + SwiGLU).",
+        "overrides": {},
+    },
+    "efficient": {
+        "description": "Validated efficiency stack: Gated Attention + Value Embeddings + Residual Scaling.",
+        "overrides": {
+            "use_gated_attn": True,
+            "use_value_emb": True,
+            "use_resid_scale": True,
+        },
+    },
+    "recurrent": {
+        "description": "Unique input/output layers with a shared recurrent middle core.",
+        "overrides": {
+            "use_gated_attn": True,
+            "use_resid_scale": True,
+        },
+    },
+    "memory": {
+        "description": "Dense core paired with low-rank hashed N-gram embeddings and Engram conditional memory.",
+        "overrides": {
+            "use_ngram_emb": True,
+            "use_engram": True,
+            "ngram_buckets": 2053,
+            "engram_slots": 4099,
+            "engram_dim": 64,
+        },
+    },
+    "hybrid": {
+        "description": "Alternating Gated DeltaNet recurrent mixers and conventional GQA attention.",
+        "overrides": {
+            "use_gated_attn": True,
+            "use_resid_scale": True,
+        },
+    },
+    "experimental": {
+        "description": "Sandbox combining Content Attention Residuals, U-Net skips, Value Embeddings, and softcap.",
+        "overrides": {
+            "use_gated_attn": True,
+            "use_value_emb": True,
+            "use_resid_scale": True,
+            "use_content_attn_resid": True,
+            "use_unet_skip": True,
+            "logit_softcap": 30.0,
+        },
+    },
+}
+
+
+def build_profile_config(
+    profile: str,
+    vocab_size: int = 4096,
+    block_size: int = 512,
+    n_embd: int = 256,
+    n_head: int = 8,
+    n_kv_head: int = 4,
+    n_layer: int = 6,
+    dropout: float = 0.1,
+) -> dict[str, Any]:
+    if profile not in QUARK_PROFILES:
+        raise ValueError(f"unknown profile {profile!r}; choose from {sorted(QUARK_PROFILES)}")
+    cfg: dict[str, Any] = {
+        "vocab_size": vocab_size,
+        "block_size": block_size,
+        "n_embd": n_embd,
+        "n_head": n_head,
+        "n_kv_head": n_kv_head,
+        "n_layer": n_layer,
+        "dropout": dropout,
+        **QUARK_PROFILES[profile]["overrides"],
+    }
+    if profile == "recurrent" and n_layer >= 4:
+        # Input layer 0 -> repeat middle layers twice -> output layer (n_layer - 1).
+        mid = list(range(1, n_layer - 1))
+        cfg["layer_schedule"] = [0, *mid, *mid, n_layer - 1]
+    if profile == "hybrid":
+        cfg["mixer_types"] = ["deltanet" if i % 2 == 0 else "attn" for i in range(n_layer)]
+    if profile == "memory":
+        cfg["ngram_rank"] = max(32, n_embd // 4)
+    return cfg
+
+
+def count_module_params(model) -> dict[str, int]:
+    """Separate dense computational params from conditional memory/compound params."""
+    total = sum(p.numel() for p in model.parameters())
+    emb = model.token_embedding.weight.numel()
+    ngram = sum(p.numel() for p in model.ngram_embedding.parameters()) if getattr(model, "ngram_embedding", None) is not None else 0
+    engram = sum(p.numel() for p in model.engram_memory.parameters()) if getattr(model, "engram_memory", None) is not None else 0
+    memory = ngram + engram
+    return {
+        "total": total,
+        "dense_compute": total - memory,
+        "embedding": emb,
+        "ngram_memory": ngram,
+        "engram_memory": engram,
+        "unique_layers": len(model.blocks),
+        "effective_depth": len(getattr(model, "layer_schedule", model.blocks)),
+    }
