@@ -50,3 +50,23 @@ Executed on Apple MPS (`steps=400`, `batch_size=16`, `block_size=512`, `n_embd=2
 - **`hybrid` (`GatedDeltaNet`)** slightly beat `reference` (`3.661` vs `3.668`), but the pure-Python `for t in range(512)` loop ran ~9× slower (`2.17k tok/s`), pointing directly to chunkwise parallelization as future work.
 - **`multistream` (mHC)** underperformed `reference` over 400 steps (`2.387` vs `2.312 bpb`).
 - **AMP `RMSNorm` dtype fix:** the MPS run exposed a `float32` weight / `bfloat16` activation mismatch preventing fused `rms_norm`; fixed via `RMSNorm` weight casting in `modules.py`/`model.py`.
+
+## Parameter-Matched 3-Seed Memory Ablation (`docs/tournament_memory_ablation.json`)
+
+Executed on Apple MPS with **matched ~6.58M parameters (±1.2%)**, **isolated identical training batches**, **64 strided validation blocks**, **3 random seeds (`1337, 1338, 1339`)**, `steps=400`, `Muon` + `bfloat16` AMP (zero `RMSNorm` warnings):
+
+| Rank | Variant | Params | Val Loss | Val BPB (mean±std) | tok/s | Total Time (3 seeds) |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | `F_memory_recurrent` (`N-gram + Engram + middle×2`) | `6,576,129` | **`3.621`** | **`2.282±0.002`** | `13,164` | `746.8s` |
+| 2 | `B_ref_ngram` (Ref + Hashed N-grams) | `6,541,953` | `3.629` | `2.288±0.001` | `13,992` | `726.8s` |
+| 3 | `D_ref_memory` (Ref + N-grams + Engram) | `6,576,129` | `3.631` | `2.289±0.001` | `16,678` | `589.4s` |
+| 4 | `C_ref_engram` (Ref + Engram) | `6,557,696` | `3.640` | `2.294±0.004` | **`16,904`** | `582.9s` |
+| 5 | `A_reference_wide` (6L wide FFN `3.75×`) | `6,655,616` | `3.659` | `2.307±0.004` | `14,931` | `664.8s` |
+| 6 | `E_larger_dense` (8L deep dense `2.4×`) | `6,558,464` | `3.661` | `2.307±0.001` | `13,447` | `731.7s` |
+| 7 | `G_factorized_memory` (`emb_rank=64` + memory) | `6,608,897` | `4.112` | `2.592±0.006` | `16,722` | `587.9s` |
+
+### Key Conclusions (6.58M matched budget, 400 steps)
+- **Statistically real win:** `F_memory_recurrent` (`2.282±0.002`) beat both parameter-matched dense controls (`A` and `E`, both `2.307`) by **`-0.025 bpb`** (>6σ separation).
+- **Both memory primitives beat dense controls individually:** `B_ref_ngram` (`2.288±0.001`) and `C_ref_engram` (`2.294±0.004`) each outperformed wider/deeper dense transformers (`2.307`), while running **faster** (`C` hit `16.9k tok/s` vs `E` `13.4k tok/s`).
+- **Recurrence + memory compounds cleanly:** adding middle-core recurrence (`F`) shaved another `-0.007 bpb` off `D_ref_memory` (`2.282` vs `2.289`) with zero extra parameters.
+- **Negative finding on `G_factorized_memory`:** cutting embedding rank to `64` hurt badly (`2.592±0.006`), likely bottlenecking the tied output head or requiring higher projection LR at short step counts.
