@@ -64,6 +64,39 @@
       "val_loss": 2.193,
       "val_bpb": 1.443,
       "notes": "MuonAdamW + Gated Attention + Value Embeddings + Residual Scaling. -0.083 val loss and -0.043 bpb vs v2 baseline."
+    },
+    {
+      "id": "quark-micro-v4-edu-step15000",
+      "status": "completed",
+      "checkpoint": "artifacts/quark-micro-v4-edu.pt",
+      "dataset": "data/fineweb-edu-train.txt",
+      "val_dataset": "data/fineweb-edu-val.txt",
+      "model_config": {
+        "vocab_size": 4096,
+        "block_size": 512,
+        "n_embd": 256,
+        "n_head": 8,
+        "n_kv_head": 4,
+        "n_layer": 6,
+        "n_recur": 1,
+        "use_qk_norm": true,
+        "n_experts": 1,
+        "top_k_experts": 2,
+        "use_mtp": false,
+        "use_gated_attn": true,
+        "use_resid_scale": true,
+        "use_value_emb": true,
+        "dropout": 0.1
+      },
+      "total_params": 7442060,
+      "active_params": 7442060,
+      "step": 13400,
+      "planned_steps": 15000,
+      "optimizer": "muon",
+      "train_loss": 2.304,
+      "val_loss": 2.3387,
+      "val_bpb": 1.486,
+      "notes": "Completed 15k steps (~123M tokens) on FineWeb-Edu; best saved checkpoint at step 13400 (val_loss 2.3387), final step 15000 val_loss 2.357 (bpb 1.486)."
     }
   ]
 }
