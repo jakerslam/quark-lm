@@ -4,12 +4,13 @@ A decoder-only transformer language model implemented in PyTorch from scratch wi
 
 ## Measured Checkpoints
 
-| Checkpoint | Params | Optimizer & Key Flags | `val loss` | `val bpb` |
-| --- | ---: | --- | ---: | ---: |
-| `artifacts/quark-wiki103.pt` (v2) | `3,147,712` (~3.15M) | AdamW, `n_embd=192, n_layer=4, block_size=1024` | `2.276` | `1.486` |
-| `artifacts/quark-micro-v3.pt` (v3) | `7,442,060` (~7.44M) | Muon + Gated Attn + Value Emb + Resid Scale, `n_embd=256, n_layer=6, block_size=512` | **`2.193`** | **`1.443`** |
+| Checkpoint | Params | Dataset | Optimizer & Key Flags | `val loss` | `val bpb` |
+| --- | ---: | --- | --- | ---: | ---: |
+| `artifacts/quark-wiki103.pt` (v2) | `3,147,712` (~3.15M) | WikiText-103 | AdamW, `n_embd=192, n_layer=4, block_size=1024` | `2.276` | `1.486` |
+| `artifacts/quark-micro-v3.pt` (v3) | `7,442,060` (~7.44M) | WikiText-103 | Muon + Gated Attn + Value Emb + Resid Scale, `n_embd=256, n_layer=6, block_size=512` | **`2.193`** | **`1.443`** |
+| `artifacts/quark-micro-v4-edu.pt` (v4) | `7,442,060` (~7.44M) | FineWeb-Edu | Muon + Gated Attn + Value Emb + Resid Scale + byte-fallback BPE (15k steps; best ckpt step 13.4k `2.339`) | `2.357` | `1.486` |
 
-Full run metadata is tracked in [`docs/experiment_registry.json`](docs/experiment_registry.json). Mechanism sources and fidelity notes live in [`docs/research_registry.md`](docs/research_registry.md).
+Full run metadata is tracked in [`docs/experiment_registry.json`](docs/experiment_registry.json). Mechanism sources and fidelity notes live in [`docs/research_registry.md`](docs/research_registry.md), and Campaign IV findings are in [`docs/campaign_iv_report.md`](docs/campaign_iv_report.md).
 
 ## Architecture
 
@@ -72,6 +73,19 @@ python3 train_sft.py \
 python3 generate.py \
   --checkpoint artifacts/quark-micro-v3-sft.pt \
   --prompt $'User: Explain what a variable is.\nAssistant:'
+```
+
+Run the empirical tournament across versioned profiles:
+
+```sh
+python3 tournament.py \
+  --train-data data/fineweb-edu-train.txt \
+  --val-data data/fineweb-edu-val.txt \
+  --tokenizer-from artifacts/quark-micro-v4-edu.pt \
+  --profiles reference efficient recurrent memory hybrid multistream \
+  --optimizer muon --steps 400 --batch-size 16 --block-size 512 \
+  --n-embd 256 --n-head 8 --n-kv-head 4 --n-layer 6 \
+  --amp --device mps --out-json docs/tournament_mps_micro.json
 ```
 
 Run tests:
