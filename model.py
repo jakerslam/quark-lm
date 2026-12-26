@@ -15,6 +15,7 @@ from modules import (
     HashedNGramEmbedding,
     ManifoldHyperConnection,
     RMSNorm,
+    SmearGate,
     UNetSkipGate,
 )
 
@@ -30,16 +31,26 @@ def precompute_rope_freqs(
     return angles.cos(), angles.sin()
 
 
-def apply_rope(x: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor) -> torch.Tensor:
+def apply_rope(
+    x: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor, rope_dim: int | None = None
+) -> torch.Tensor:
     # x: (batch, n_head, seq_len, head_size)
-    # cos, sin: (seq_len, head_size // 2) -> broadcast to (1, 1, seq_len, head_size // 2)
-    cos = cos.unsqueeze(0).unsqueeze(0).to(x.dtype)
-    sin = sin.unsqueeze(0).unsqueeze(0).to(x.dtype)
-    x_even = x[..., 0::2]
-    x_odd = x[..., 1::2]
-    rotated_even = x_even * cos - x_odd * sin
-    rotated_odd = x_even * sin + x_odd * cos
-    return torch.stack((rotated_even, rotated_odd), dim=-1).flatten(-2)
+    head_size = x.size(-1)
+    dim = head_size if rope_dim is None else min(head_size, rope_dim)
+    if dim <= 0:
+        return x
+    half = dim // 2
+    cos_b = cos[:, :half].unsqueeze(0).unsqueeze(0).to(x.dtype)
+    sin_b = sin[:, :half].unsqueeze(0).unsqueeze(0).to(x.dtype)
+    x_rot = x[..., :dim]
+    x_even = x_rot[..., 0::2]
+    x_odd = x_rot[..., 1::2]
+    rotated_even = x_even * cos_b - x_odd * sin_b
+    rotated_odd = x_even * sin_b + x_odd * cos_b
+    rot_out = torch.stack((rotated_even, rotated_odd), dim=-1).flatten(-2)
+    if dim == head_size:
+        return rot_out
+    return torch.cat((rot_out, x[..., dim:]), dim=-1)
 
 
 class CausalSelfAttention(nn.Module):
@@ -57,6 +68,9 @@ class CausalSelfAttention(nn.Module):
         window_size: int | None = None,
         use_rope: bool = True,
         v_head_dim: int | None = None,
+        use_xsa: bool = False,
+        use_qk_gain: bool = False,
+        rope_frac: float = 1.0,
     ):
         super().__init__()
         if n_embd % n_head != 0:
@@ -76,6 +90,9 @@ class CausalSelfAttention(nn.Module):
         self.use_gated_attn = use_gated_attn
         self.window_size = window_size
         self.use_rope = use_rope
+        self.use_xsa = use_xsa
+        self.use_qk_gain = use_qk_gain
+        self.rope_dim = int((self.head_size * rope_frac) // 2) * 2
         if use_diff_attn and self.head_size % 4 != 0:
             raise ValueError("head_size must be divisible by 4 for differential attention")
         self.q_proj = nn.Linear(n_embd, n_head * self.head_size, bias=False)
@@ -85,6 +102,9 @@ class CausalSelfAttention(nn.Module):
         if use_qk_norm:
             self.q_norm = RMSNorm(self.head_size)
             self.k_norm = RMSNorm(self.head_size)
+        if use_qk_gain:
+            self.q_gain = nn.Parameter(torch.ones(1, n_head, 1, 1))
+            self.k_gain = nn.Parameter(torch.ones(1, n_kv_head, 1, 1))
         if use_value_residual:
             self.v_mix = nn.Parameter(torch.zeros(1, n_kv_head, 1, 1))
         if use_diff_attn:
@@ -118,13 +138,17 @@ class CausalSelfAttention(nn.Module):
             v = (1.0 - alpha) * v + alpha * v_first
         v_out = v
 
+        v_cur = v
         if self.use_qk_norm:
             q = self.q_norm(q)
             k = self.k_norm(k)
+        if self.use_qk_gain:
+            q = q * self.q_gain
+            k = k * self.k_gain
 
         if self.use_rope:
-            q = apply_rope(q, rope_cos, rope_sin)
-            k = apply_rope(k, rope_cos, rope_sin)
+            q = apply_rope(q, rope_cos, rope_sin, self.rope_dim)
+            k = apply_rope(k, rope_cos, rope_sin, self.rope_dim)
 
         if kv_cache is not None:
             past_k, past_v = kv_cache
@@ -190,6 +214,11 @@ class CausalSelfAttention(nn.Module):
                 is_causal=is_causal,
                 enable_gqa=self.kv_repeats > 1,
             )
+
+        if self.use_xsa:
+            v_rep = v_cur.repeat_interleave(self.kv_repeats, dim=1) if self.kv_repeats > 1 else v_cur
+            v_norm = F.normalize(v_rep, dim=-1, eps=1e-6)
+            attended = attended - (attended * v_norm).sum(dim=-1, keepdim=True) * v_norm
 
         if self.use_gated_attn:
             gate = torch.sigmoid(
@@ -334,11 +363,16 @@ class TransformerBlock(nn.Module):
         ffn_mult: float | None = None,
         nested_width_ratio: float = 1.0,
         shared_ffn_module: nn.Module | None = None,
+        use_xsa: bool = False,
+        use_qk_gain: bool = False,
+        rope_frac: float = 1.0,
+        use_parallel_resid: bool = False,
     ):
         super().__init__()
         if mixer_type not in ("attn", "deltanet"):
             raise ValueError(f"unsupported mixer_type: {mixer_type}")
         self.mixer_type = mixer_type
+        self.use_parallel_resid = use_parallel_resid
         self.attention_norm = RMSNorm(n_embd)
         if mixer_type == "deltanet":
             self.attention = GatedDeltaNet(n_embd, n_head=n_head, dropout=dropout)
@@ -356,6 +390,9 @@ class TransformerBlock(nn.Module):
                 window_size=window_size,
                 use_rope=use_rope,
                 v_head_dim=v_head_dim,
+                use_xsa=use_xsa,
+                use_qk_gain=use_qk_gain,
+                rope_frac=rope_frac,
             )
         self.attention_post_norm = RMSNorm(n_embd) if use_post_norm else None
         self.attn_resid_scale = nn.Parameter(torch.ones(1)) if use_resid_scale else None
@@ -399,6 +436,13 @@ class TransformerBlock(nn.Module):
             attn_out = self.attention_post_norm(attn_out)
         if self.attn_resid_scale is not None:
             attn_out = attn_out * self.attn_resid_scale
+        if self.use_parallel_resid:
+            ff_out = self.feed_forward(self.feed_forward_norm(x))
+            if self.feed_forward_post_norm is not None:
+                ff_out = self.feed_forward_post_norm(ff_out)
+            if self.ff_resid_scale is not None:
+                ff_out = ff_out * self.ff_resid_scale
+            return x + attn_out + ff_out, new_cache, v_out
         x = x + attn_out
         ff_out = self.feed_forward(self.feed_forward_norm(x))
         if self.feed_forward_post_norm is not None:
@@ -462,6 +506,12 @@ class GPTLanguageModel(nn.Module):
         use_adaptive_recur: bool = False,
         max_recur_steps: int = 4,
         reset_doc_positions: bool = False,
+        use_smear_gate: bool = False,
+        use_xsa: bool = False,
+        use_qk_gain: bool = False,
+        rope_frac: float = 1.0,
+        use_parallel_resid: bool = False,
+        init_mode: str = "normal",
     ):
         super().__init__()
         if n_recur < 1:
@@ -511,6 +561,7 @@ class GPTLanguageModel(nn.Module):
             if use_ngram_emb
             else None
         )
+        self.smear_gate = SmearGate(n_embd) if use_smear_gate else None
         self.engram_memory = (
             EngramMemory(n_embd, mem_dim=engram_dim, num_slots=engram_slots)
             if use_engram
@@ -555,6 +606,10 @@ class GPTLanguageModel(nn.Module):
                     ffn_mult=ffn_mult,
                     nested_width_ratio=nested_width_ratio,
                     shared_ffn_module=shared_ffn_mod,
+                    use_xsa=use_xsa,
+                    use_qk_gain=use_qk_gain,
+                    rope_frac=rope_frac,
+                    use_parallel_resid=use_parallel_resid,
                 )
                 for i in range(n_layer)
             ]
@@ -606,6 +661,11 @@ class GPTLanguageModel(nn.Module):
         if use_mtp:
             self.mtp_head = nn.Linear(n_embd, vocab_size, bias=False)
         self.apply(self._initialize_weights)
+        if init_mode == "orthogonal":
+            for block in self.blocks:
+                for _, mod in block.named_modules():
+                    if isinstance(mod, nn.Linear) and min(mod.weight.shape) > 1:
+                        nn.init.orthogonal_(mod.weight)
         # Scale residual output projections by 1 / sqrt(2 * effective_layers)
         # to keep residual stream variance stable as depth grows.
         resid_std = 0.02 / math.sqrt(2 * len(self.layer_schedule))
@@ -655,6 +715,13 @@ class GPTLanguageModel(nn.Module):
         x = self.token_embedding(token_ids)
         if self.emb_proj is not None:
             x = self.emb_proj(x)
+        if self.smear_gate is not None:
+            smear_in = compound_state.get("smear") if compound_state is not None else None
+            x, new_smear = self.smear_gate(
+                x, state=smear_in, doc_ids=doc_ids, return_state=True
+            )
+            if compound_state is not None:
+                compound_state["smear"] = new_smear
         if self.ngram_embedding is not None:
             ngram_in = compound_state.get("ngram") if compound_state is not None else None
             x, new_ngram = self.ngram_embedding(

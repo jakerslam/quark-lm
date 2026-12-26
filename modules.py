@@ -338,6 +338,47 @@ class ManifoldHyperConnection(nn.Module):
         return mixed + torch.einsum("s,btc->btsc", w_out, branch_out)
 
 
+class SmearGate(nn.Module):
+    """Causal neighboring-token embedding blending with explicit incremental state."""
+
+    def __init__(self, n_embd: int, channel_wise: bool = True):
+        super().__init__()
+        out_dim = n_embd if channel_wise else 1
+        self.gate_proj = nn.Linear(n_embd, out_dim, bias=True)
+        nn.init.zeros_(self.gate_proj.weight)
+        # Identity-preserving init: start mostly on current token embedding.
+        nn.init.constant_(self.gate_proj.bias, -3.0)
+
+    def forward(
+        self,
+        x: torch.Tensor,
+        state: tuple[torch.Tensor, torch.Tensor | None] | None = None,
+        doc_ids: torch.Tensor | None = None,
+        return_state: bool = False,
+    ) -> torch.Tensor | tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor | None]]:
+        B, T, C = x.shape
+        prev_emb, prev_doc = (None, None) if state is None else state
+        if prev_emb is None:
+            prev = torch.cat((x.new_zeros((B, 1, C)), x[:, :-1]), dim=1)
+        else:
+            prev = torch.cat((prev_emb, x[:, :-1]), dim=1)
+        if doc_ids is not None:
+            if prev_doc is None:
+                pdoc = torch.cat((torch.full((B, 1), -1, dtype=doc_ids.dtype, device=doc_ids.device), doc_ids[:, :-1]), dim=1)
+            else:
+                pdoc = torch.cat((prev_doc, doc_ids[:, :-1]), dim=1)
+            same_doc = (pdoc == doc_ids).unsqueeze(-1)
+            prev = torch.where(same_doc, prev, torch.zeros_like(prev))
+            new_doc = doc_ids[:, -1:].detach()
+        else:
+            new_doc = None
+        gate = torch.sigmoid(self.gate_proj(x))
+        out = (1.0 - gate) * x + gate * prev
+        if return_state:
+            return out, (x[:, -1:].detach(), new_doc)
+        return out
+
+
 class AdaptiveRecurrenceGate(nn.Module):
     """Strictly causal per-token halting gate for Adaptive Computation / MoR."""
 

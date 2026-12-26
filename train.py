@@ -10,8 +10,9 @@ from pathlib import Path
 import torch
 
 from config import architecture_fingerprint, load_config_file, migrate_checkpoint_config, validate_config
+from ema import ExponentialMovingAverage, StochasticWeightAveraging
 from model import GPTLanguageModel
-from muon import configure_muon_optimizer
+from muon import configure_muon_optimizer, set_muon_momentum
 from profiles import QUARK_PROFILES, build_profile_config
 from tokenizer import BPETokenizer, load_tokenizer
 
@@ -108,14 +109,27 @@ def configure_optimizer(
     return torch.optim.AdamW(param_groups, lr=lr, betas=(0.9, 0.95))
 
 
-def get_lr(step: int, total_steps: int, max_lr: float, warmup_steps: int) -> float:
+def get_lr(
+    step: int,
+    total_steps: int,
+    max_lr: float,
+    warmup_steps: int,
+    schedule: str = "cosine",
+) -> float:
     min_lr = max_lr * 0.1
     if warmup_steps > 0 and step <= warmup_steps:
         return max_lr * step / warmup_steps
     if total_steps <= warmup_steps:
         return max_lr
-    progress = (step - warmup_steps) / max(1, total_steps - warmup_steps)
-    progress = min(1.0, max(0.0, progress))
+    progress = min(1.0, max(0.0, (step - warmup_steps) / max(1, total_steps - warmup_steps)))
+    if schedule == "linear_warmdown":
+        return min_lr + (max_lr - min_lr) * (1.0 - progress)
+    if schedule == "wsd":
+        # Hold peak LR for first 80% of post-warmup steps, then linear decay over final 20%.
+        if progress < 0.8:
+            return max_lr
+        decay_p = (progress - 0.8) / 0.2
+        return min_lr + (max_lr - min_lr) * (1.0 - decay_p)
     cosine = 0.5 * (1.0 + math.cos(math.pi * progress))
     return min_lr + (max_lr - min_lr) * cosine
 
@@ -208,6 +222,19 @@ def main() -> None:
     parser.add_argument("--hc-mode", choices=("unconstrained", "static", "mhc"), default="mhc")
     parser.add_argument("--use-block-attn-resid", action="store_true", help="enable Block Attention Residuals")
     parser.add_argument("--use-adaptive-recur", action="store_true", help="enable causal ACT/MoR adaptive recurrence")
+    parser.add_argument("--use-smear-gate", action="store_true", help="enable SmearGate causal embedding blending")
+    parser.add_argument("--use-xsa", action="store_true", help="enable Exclusive Self Attention")
+    parser.add_argument("--use-qk-gain", action="store_true", help="enable per-head learned QK scaling")
+    parser.add_argument("--rope-frac", type=float, default=1.0, help="fraction of head dims rotated by RoPE")
+    parser.add_argument("--use-parallel-resid", action="store_true", help="enable parallel attention+FFN residuals")
+    parser.add_argument("--init-mode", choices=("normal", "orthogonal"), default="normal", help="weight init mode")
+    parser.add_argument("--lr-schedule", choices=("cosine", "wsd", "linear_warmdown"), default="cosine")
+    parser.add_argument("--ema-decay", type=float, default=0.0, help="EMA shadow weight decay (0 disables)")
+    parser.add_argument("--swa-start", type=int, default=0, help="step to begin SWA averaging (0 disables)")
+    parser.add_argument("--muon-momentum-warmup", type=int, default=0, help="steps to warm Muon momentum 0.85->0.95")
+    parser.add_argument("--embed-lr-scale", type=float, default=1.0)
+    parser.add_argument("--head-lr-scale", type=float, default=1.0)
+    parser.add_argument("--memory-lr-scale", type=float, default=1.0)
     parser.add_argument("--nested-width-ratio", type=float, default=1.0, help="MatFormer nested FFN width ratio")
     parser.add_argument("--pack-docs", action="store_true", help="pack documents with explicit doc_ids and boundary masking")
     parser.add_argument("--optimizer", choices=("adamw", "muon"), default="adamw", help="optimizer choice")
@@ -254,7 +281,13 @@ def main() -> None:
         model.to(device)
         if args.optimizer == "muon":
             optimizer = configure_muon_optimizer(
-                model, args.learning_rate, args.weight_decay, muon_weight_decay=args.muon_weight_decay
+                model,
+                args.learning_rate,
+                args.weight_decay,
+                muon_weight_decay=args.muon_weight_decay,
+                embed_lr_scale=args.embed_lr_scale,
+                head_lr_scale=args.head_lr_scale,
+                memory_lr_scale=args.memory_lr_scale,
             )
         else:
             optimizer = configure_optimizer(model, args.learning_rate, args.weight_decay)
@@ -324,6 +357,12 @@ def main() -> None:
                     "hc_mode": args.hc_mode,
                     "use_adaptive_recur": args.use_adaptive_recur,
                     "nested_width_ratio": args.nested_width_ratio,
+                    "use_smear_gate": args.use_smear_gate,
+                    "use_xsa": args.use_xsa,
+                    "use_qk_gain": args.use_qk_gain,
+                    "rope_frac": args.rope_frac,
+                    "use_parallel_resid": args.use_parallel_resid,
+                    "init_mode": args.init_mode,
                     "dropout": args.dropout,
                 }
             )
@@ -331,7 +370,13 @@ def main() -> None:
         model = GPTLanguageModel(**model_config).to(device)
         if args.optimizer == "muon":
             optimizer = configure_muon_optimizer(
-                model, args.learning_rate, args.weight_decay, muon_weight_decay=args.muon_weight_decay
+                model,
+                args.learning_rate,
+                args.weight_decay,
+                muon_weight_decay=args.muon_weight_decay,
+                embed_lr_scale=args.embed_lr_scale,
+                head_lr_scale=args.head_lr_scale,
+                memory_lr_scale=args.memory_lr_scale,
             )
         else:
             optimizer = configure_optimizer(model, args.learning_rate, args.weight_decay)
@@ -361,10 +406,15 @@ def main() -> None:
     warmup_steps = min(args.warmup_steps, max(0, args.steps // 5))
     t0 = time.perf_counter()
     tokens_per_step = args.batch_size * block_size * args.grad_accum
+    ema = ExponentialMovingAverage(model, decay=args.ema_decay) if args.ema_decay > 0 else None
+    swa = StochasticWeightAveraging() if args.swa_start > 0 else None
     for step in range(start_step, end_step + 1):
-        lr = get_lr(step - start_step + 1, args.steps, args.learning_rate, warmup_steps)
+        rel_step = step - start_step + 1
+        lr = get_lr(rel_step, args.steps, args.learning_rate, warmup_steps, schedule=args.lr_schedule)
+        if args.optimizer == "muon" and args.muon_momentum_warmup > 0:
+            set_muon_momentum(optimizer, rel_step, warmup_steps=args.muon_momentum_warmup)
         for group in optimizer.param_groups:
-            scale = group.get("muon_lr_scale", 1.0) if group.get("kind") == "muon" else 1.0
+            scale = group.get("lr_scale", group.get("muon_lr_scale", 1.0) if group.get("kind") == "muon" else 1.0)
             group["lr"] = lr * scale
 
         optimizer.zero_grad(set_to_none=True)
@@ -379,6 +429,10 @@ def main() -> None:
         if args.grad_clip > 0:
             torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
         optimizer.step()
+        if ema is not None:
+            ema.update(model, rel_step)
+        if swa is not None and rel_step >= args.swa_start and rel_step % 25 == 0:
+            swa.update(model)
 
         if step == start_step or step % args.eval_interval == 0 or step == end_step:
             losses = estimate_loss(
@@ -409,6 +463,23 @@ def main() -> None:
                 )
 
     print(f"Saved model to {args.output}")
+    if ema is not None and ema.updates > 0:
+        ema.apply_to(model)
+        ema_losses = estimate_loss(
+            model, train_data, val_data, args.batch_size, block_size, args.eval_iters, device
+        )
+        ema_path = args.output.with_name(f"{args.output.stem}-ema{args.output.suffix}")
+        save_checkpoint(ema_path, model, model_config, tokenizer, end_step, ema_losses["val"])
+        print(f"EMA val loss: {ema_losses['val']:.3f} -> saved to {ema_path}")
+        ema.restore(model)
+    if swa is not None and swa.count > 0:
+        swa.apply_to(model)
+        swa_losses = estimate_loss(
+            model, train_data, val_data, args.batch_size, block_size, args.eval_iters, device
+        )
+        swa_path = args.output.with_name(f"{args.output.stem}-swa{args.output.suffix}")
+        save_checkpoint(swa_path, model, model_config, tokenizer, end_step, swa_losses["val"])
+        print(f"SWA val loss: {swa_losses['val']:.3f} -> saved to {swa_path}")
 
 
 if __name__ == "__main__":

@@ -66,6 +66,22 @@ QUARK_PROFILES: dict[str, dict[str, Any]] = {
             "engram_dim": 64,
         },
     },
+    "golf": {
+        "description": "Parameter Golf candidate: SmearGate + XSA + Gated Attn + QK-Gain + Partial RoPE + BigramHash + Engram.",
+        "overrides": {
+            "use_smear_gate": True,
+            "use_xsa": True,
+            "use_gated_attn": True,
+            "use_qk_gain": True,
+            "use_resid_scale": True,
+            "rope_frac": 0.5,
+            "use_ngram_emb": True,
+            "use_engram": True,
+            "ngram_buckets": 2053,
+            "engram_slots": 4099,
+            "engram_dim": 64,
+        },
+    },
     "hybrid": {
         "description": "Alternating Gated DeltaNet recurrent mixers and conventional GQA attention.",
         "overrides": {
@@ -115,7 +131,7 @@ def build_profile_config(
         cfg["layer_schedule"] = [0, *mid, *mid, n_layer - 1]
     if profile == "hybrid":
         cfg["mixer_types"] = ["deltanet" if i % 2 == 0 else "attn" for i in range(n_layer)]
-    if profile in ("memory", "efficient_memory"):
+    if profile in ("memory", "efficient_memory", "golf"):
         cfg["ngram_rank"] = max(32, n_embd // 4)
     if profile == "deep":
         cfg["emb_rank"] = max(32, n_embd // 4)

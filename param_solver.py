@@ -54,6 +54,7 @@ def estimate_params(cfg: dict[str, Any]) -> dict[str, int]:
     if c["use_ngram_emb"]:
         nr = c["ngram_rank"] or C
         ngram_params = 4 * c["ngram_buckets"] * nr + (nr * C if nr != C else 0) + (C + 1)
+    smear_params = (C * C + C) if c["use_smear_gate"] else 0
 
     engram_params = 0
     if c["use_engram"]:
@@ -84,6 +85,8 @@ def estimate_params(cfg: dict[str, Any]) -> dict[str, int]:
             attn_total += C * q_dim + C * kv_dim + C * vv_dim + v_out_dim * C
             if c["use_qk_norm"]:
                 attn_total += 2 * head_dim
+            if c["use_qk_gain"]:
+                attn_total += H + Hkv
             if c["use_value_residual"]:
                 attn_total += Hkv
             if c["use_diff_attn"]:
@@ -131,6 +134,7 @@ def estimate_params(cfg: dict[str, Any]) -> dict[str, int]:
         + val_emb_params
         + mtp_params
         + ngram_params
+        + smear_params
         + engram_params
         + attn_total
         + ffn_total

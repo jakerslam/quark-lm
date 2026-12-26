@@ -217,7 +217,7 @@ def run_reasoning_experiment(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("lm", "reasoning"), default="lm")
-    parser.add_argument("--suite", choices=("profiles", "memory_ablation"), default="profiles")
+    parser.add_argument("--suite", choices=("profiles", "memory_ablation", "golf"), default="profiles")
     parser.add_argument("--train-data", type=Path, default=PROJECT_DIR / "data/wikitext/wiki.train.raw")
     parser.add_argument("--val-data", type=Path, default=PROJECT_DIR / "data/wikitext/wiki.valid.raw")
     parser.add_argument("--profiles", nargs="+", default=["reference", "efficient", "recurrent", "memory", "hybrid", "multistream"])
@@ -296,10 +296,28 @@ def main() -> None:
         val_tokens = encode_with_cache([args.val_data], val_text, tokenizer, cache_dir)
     val_bytes = len(val_text.encode("utf-8"))
 
-    configs = (
-        build_memory_ablation_suite(vocab_size=tokenizer.vocab_size, block_size=args.block_size, dropout=0.0)
-        if args.suite == "memory_ablation"
-        else {
+    if args.suite == "golf":
+        base = dict(
+            vocab_size=tokenizer.vocab_size, block_size=args.block_size, n_embd=args.n_embd,
+            n_head=args.n_head, n_kv_head=args.n_kv_head, n_layer=args.n_layer, dropout=0.0,
+        )
+        configs = {
+            "reference": base,
+            "smear_gate": {**base, "use_smear_gate": True},
+            "xsa": {**base, "use_xsa": True},
+            "qk_gain": {**base, "use_qk_gain": True},
+            "partial_rope_0.5": {**base, "rope_frac": 0.5},
+            "parallel_resid": {**base, "use_parallel_resid": True},
+            "golf_combined": build_profile_config(
+                "golf", vocab_size=tokenizer.vocab_size, block_size=args.block_size,
+                n_embd=args.n_embd, n_head=args.n_head, n_kv_head=args.n_kv_head,
+                n_layer=args.n_layer, dropout=0.0,
+            ),
+        }
+    elif args.suite == "memory_ablation":
+        configs = build_memory_ablation_suite(vocab_size=tokenizer.vocab_size, block_size=args.block_size, dropout=0.0)
+    else:
+        configs = {
             p: build_profile_config(
                 p, vocab_size=tokenizer.vocab_size, block_size=args.block_size,
                 n_embd=args.n_embd, n_head=args.n_head, n_kv_head=args.n_kv_head,
@@ -307,7 +325,6 @@ def main() -> None:
             )
             for p in args.profiles
         }
-    )
 
     all_results = []
     print(f"Dataset train={sha256_file(args.train_data)} val={sha256_file(args.val_data)} | seeds={args.seeds} | device={device}")

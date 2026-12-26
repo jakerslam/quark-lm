@@ -62,6 +62,12 @@ class QuarkConfig:
     use_adaptive_recur: bool = False
     max_recur_steps: int = 4
     reset_doc_positions: bool = False
+    use_smear_gate: bool = False
+    use_xsa: bool = False
+    use_qk_gain: bool = False
+    rope_frac: float = 1.0
+    use_parallel_resid: bool = False
+    init_mode: str = "normal"
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
