@@ -25,11 +25,12 @@ Tracks every architectural, optimization, and tokenization mechanism in `quark-l
 | **Document-Aware Masking** | Implemented (opt-in) | Faithful | SmolLM3 / FlashAttn varlen | Per-token `doc_ids` prevents cross-document attention and masks cross-boundary CE/MTP targets. |
 | **Hybrid RoPE/NoPE** | Implemented (opt-in) | Faithful | SmolLM3 | `--nope-every K` skips RoPE on every K-th layer. |
 | **Static Attention Residuals** | Implemented (opt-in) | Simplified / inspired | Kimi Attention Residuals (`arxiv:2603.15031`) | Softmax-weighted static learned mix over previous layer outputs (distinct from content-dependent Attention Residuals). |
-| **Content-Dependent Attention Residuals** | Phase 2 (pending) | Target faithful | Kimi Attention Residuals (`arxiv:2603.15031`) | Per-token learned query attending over preceding layer representations. |
-| **Hashed N-gram Embeddings** | Phase 2 (pending) | Target faithful | OpenAI Parameter Golf | Causal bigram/trigram hashed embedding tables with context gating. |
-| **Engram-Inspired Conditional Memory** | Phase 2 (pending) | Inspired variant | DeepSeek Engram | Deterministic compound addressing, retrieval gating, collision tracking. |
+| **Content-Dependent Attention Residuals** | Implemented (opt-in) | Target faithful | Kimi Attention Residuals (`arxiv:2603.15031`) | Per-token learned query attending over preceding layer representations (`--use-content-attn-resid`). |
+| **Hashed N-gram Embeddings** | Implemented (opt-in) | Inspired variant | OpenAI Parameter Golf | Causal bigram/trigram hashed embedding tables with context gating and collision diagnostics (`--use-ngram-emb`). |
+| **Engram-Inspired Conditional Memory** | Implemented (opt-in) | Inspired variant | DeepSeek Engram | Deterministic compound addressing, retrieval gating, inserted after layer 0 (`--use-engram`). |
+| **U-Net Depth Skip Gates** | Implemented (opt-in) | Faithful | U-Net / modded-nanoGPT | Symmetric encoder/decoder channel-wise skip gates (`--use-unet-skip`). |
 | **Byte-level BPE Fallback** | Implemented (opt-in, new default in CLI) | Faithful | GPT-2 / Llama byte fallback | `<0x00>..<0xFF>` byte tokens for lossless UTF-8 round-trip; legacy checkpoints preserved. |
-| **Gated DeltaNet** | Phase 3 (pending) | Target reference | Yang et al. (`arxiv:2412.06464`) | Recurrent state update with input-dependent gates; hybrid layer schedules. |
+| **Gated DeltaNet** | Implemented (standalone reference) | Reference implementation | Yang et al. (`arxiv:2412.06464`) | Recurrent state update with input-dependent forget/write gates in `deltanet.py`; sequential state caching verified against full pass. |
 
 ## Scale Tiers
 

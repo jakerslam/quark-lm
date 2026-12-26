@@ -6,6 +6,8 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+from modules import ContentAttentionResidual, EngramMemory, HashedNGramEmbedding, UNetSkipGate
+
 
 def precompute_rope_freqs(
     head_size: int, block_size: int, base: float = 10000.0
@@ -379,6 +381,10 @@ class GPTLanguageModel(nn.Module):
         window_size: int | None = None,
         nope_every: int = 0,
         use_attn_resid: bool = False,
+        use_ngram_emb: bool = False,
+        use_engram: bool = False,
+        use_content_attn_resid: bool = False,
+        use_unet_skip: bool = False,
     ):
         super().__init__()
         if n_recur < 1:
@@ -392,8 +398,14 @@ class GPTLanguageModel(nn.Module):
         self.logit_softcap = logit_softcap
         self.use_value_emb = use_value_emb
         self.use_attn_resid = use_attn_resid
+        self.use_ngram_emb = use_ngram_emb
+        self.use_engram = use_engram
+        self.use_content_attn_resid = use_content_attn_resid
+        self.use_unet_skip = use_unet_skip
         eff_kv_head = n_head if n_kv_head is None else n_kv_head
         self.token_embedding = nn.Embedding(vocab_size, n_embd)
+        self.ngram_embedding = HashedNGramEmbedding(n_embd) if use_ngram_emb else None
+        self.engram_memory = EngramMemory(n_embd) if use_engram else None
         self.value_embedding = (
             nn.Embedding(vocab_size, eff_kv_head * (n_embd // n_head)) if use_value_emb else None
         )
@@ -426,6 +438,16 @@ class GPTLanguageModel(nn.Module):
             n_steps = n_layer * n_recur
             self.attn_resid_weights = nn.ParameterList(
                 [nn.Parameter(torch.zeros(step + 1)) for step in range(n_steps)]
+            )
+        if use_content_attn_resid:
+            n_steps = n_layer * n_recur
+            self.content_attn_resids = nn.ModuleList(
+                [ContentAttentionResidual(n_embd) for _ in range(n_steps)]
+            )
+        if use_unet_skip:
+            half_layers = n_layer // 2
+            self.unet_skip_gates = nn.ModuleList(
+                [UNetSkipGate(n_embd, channel_wise=True) for _ in range(half_layers)]
             )
         rope_cos, rope_sin = precompute_rope_freqs(n_embd // n_head, block_size)
         self.register_buffer("rope_cos", rope_cos, persistent=False)
@@ -471,18 +493,30 @@ class GPTLanguageModel(nn.Module):
             raise ValueError(f"sequence length exceeds context size {self.block_size}")
 
         x = self.token_embedding(token_ids)
+        if self.ngram_embedding is not None:
+            x = self.ngram_embedding(token_ids, x)
         value_emb = self.value_embedding(token_ids) if self.value_embedding is not None else None
         rope_cos = self.rope_cos[pos_offset : pos_offset + sequence_length]
         rope_sin = self.rope_sin[pos_offset : pos_offset + sequence_length]
         cache_idx = 0
         v_first: torch.Tensor | None = None
-        layer_history: list[torch.Tensor] | None = [x] if self.use_attn_resid else None
+        use_history = self.use_attn_resid or self.use_content_attn_resid
+        layer_history: list[torch.Tensor] | None = [x] if use_history else None
         collected_aux_losses: list[torch.Tensor] = []
+        n_layers = len(self.blocks)
+        half_layers = n_layers // 2
         for _ in range(self.n_recur):
-            for block in self.blocks:
+            encoder_skips: list[torch.Tensor] = []
+            for layer_i, block in enumerate(self.blocks):
                 if layer_history is not None:
-                    weights = F.softmax(self.attn_resid_weights[cache_idx], dim=0)
-                    x = sum(w * h for w, h in zip(weights, layer_history))
+                    if self.use_content_attn_resid:
+                        x = self.content_attn_resids[cache_idx](layer_history)
+                    elif self.use_attn_resid:
+                        weights = F.softmax(self.attn_resid_weights[cache_idx], dim=0)
+                        x = sum(w * h for w, h in zip(weights, layer_history))
+                if self.use_unet_skip and layer_i >= n_layers - half_layers:
+                    skip_idx = n_layers - 1 - layer_i
+                    x = self.unet_skip_gates[skip_idx](x, encoder_skips[skip_idx])
                 cache = None if kv_caches is None else kv_caches[cache_idx]
                 x, new_cache, v_out = block(
                     x,
@@ -493,6 +527,10 @@ class GPTLanguageModel(nn.Module):
                     value_emb,
                     doc_ids,
                 )
+                if self.engram_memory is not None and cache_idx == 0:
+                    x = self.engram_memory(token_ids, x)
+                if self.use_unet_skip and layer_i < half_layers:
+                    encoder_skips.append(x)
                 if (
                     self.moe_aux_weight > 0
                     and self.training

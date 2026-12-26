@@ -250,6 +250,54 @@ class TestQuarkModel(unittest.TestCase):
         self.assertGreater(info["total"], 0)
         self.assertGreater(len(build_suite()), 0)
 
+    def test_gated_deltanet_streaming_equivalence(self) -> None:
+        from deltanet import GatedDeltaNet
+
+        layer = GatedDeltaNet(n_embd=32, n_head=4, dropout=0.0)
+        layer.eval()
+        x = torch.randn(2, 10, 32)
+        with torch.no_grad():
+            full_out, full_state = layer(x)
+            state = None
+            step_outs = []
+            for t in range(x.size(1)):
+                out_t, state = layer(x[:, t : t + 1], state=state)
+                step_outs.append(out_t)
+            seq_out = torch.cat(step_outs, dim=1)
+        self.assertTrue(torch.allclose(full_out, seq_out, atol=1e-5))
+        self.assertTrue(torch.allclose(full_state, state, atol=1e-5))
+
+        layer.train()
+        out, _ = layer(x)
+        out.sum().backward()
+        self.assertIsNotNone(layer.alpha_proj.weight.grad)
+        self.assertIsNotNone(layer.beta_proj.weight.grad)
+
+    def test_wired_phase2_flags_forward_backward_generate(self) -> None:
+        model = GPTLanguageModel(
+            vocab_size=64,
+            block_size=24,
+            n_embd=32,
+            n_head=4,
+            n_kv_head=2,
+            n_layer=4,
+            use_ngram_emb=True,
+            use_engram=True,
+            use_content_attn_resid=True,
+            use_unet_skip=True,
+            dropout=0.0,
+        )
+        x = torch.randint(0, 64, (2, 10))
+        logits, loss = model(x, x)
+        self.assertEqual(logits.shape, (2, 10, 64))
+        loss.backward()
+        self.assertIsNotNone(model.ngram_embedding.gate.bias.grad)
+        self.assertIsNotNone(model.engram_memory.memory.weight.grad)
+        self.assertIsNotNone(model.content_attn_resids[0].query.grad)
+        self.assertIsNotNone(model.unet_skip_gates[0].alpha.grad)
+        gen = model.generate(x[:1, :4], 3)
+        self.assertEqual(gen.shape, (1, 7))
+
     def test_existing_checkpoint_loads(self) -> None:
         ckpt_path = Path(__file__).resolve().parent.parent / "artifacts" / "quark-wiki103.pt"
         if not ckpt_path.exists():

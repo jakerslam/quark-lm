@@ -158,7 +158,11 @@ def main() -> None:
     parser.add_argument("--use-value-emb", action="store_true", help="inject learned value embeddings into attention")
     parser.add_argument("--window-size", type=int, default=None, help="sliding-window attention span (None = full causal)")
     parser.add_argument("--nope-every", type=int, default=0, help="skip RoPE on every K-th layer (0 = all RoPE)")
-    parser.add_argument("--use-attn-resid", action="store_true", help="enable Kimi-style learnable Attention Residuals")
+    parser.add_argument("--use-attn-resid", action="store_true", help="enable static learnable Attention Residuals")
+    parser.add_argument("--use-ngram-emb", action="store_true", help="enable causal hashed n-gram embeddings")
+    parser.add_argument("--use-engram", action="store_true", help="enable Engram-inspired conditional memory")
+    parser.add_argument("--use-content-attn-resid", action="store_true", help="enable content-dependent Attention Residuals")
+    parser.add_argument("--use-unet-skip", action="store_true", help="enable symmetric U-Net depth skip gates")
     parser.add_argument("--optimizer", choices=("adamw", "muon"), default="adamw", help="optimizer choice")
     parser.add_argument("--muon-weight-decay", type=float, default=0.0, help="decoupled weight decay for Muon params")
     parser.add_argument("--reset-optimizer", action="store_true", help="do not restore optimizer_state on --resume")
@@ -246,6 +250,10 @@ def main() -> None:
             "window_size": args.window_size,
             "nope_every": args.nope_every,
             "use_attn_resid": args.use_attn_resid,
+            "use_ngram_emb": args.use_ngram_emb,
+            "use_engram": args.use_engram,
+            "use_content_attn_resid": args.use_content_attn_resid,
+            "use_unet_skip": args.use_unet_skip,
             "dropout": args.dropout,
         }
         model = GPTLanguageModel(**model_config).to(device)
