@@ -139,3 +139,47 @@ def count_module_params(model) -> dict[str, int]:
         "unique_layers": len(model.blocks),
         "effective_depth": len(getattr(model, "layer_schedule", model.blocks)),
     }
+
+
+def build_memory_ablation_suite(
+    vocab_size: int = 4096,
+    block_size: int = 512,
+    dropout: float = 0.0,
+) -> dict[str, dict[str, Any]]:
+    """Build the 7 ~6.58M parameter-matched variants (A..G) to isolate memory gains."""
+    base = dict(vocab_size=vocab_size, block_size=block_size, n_embd=256, n_head=8, n_kv_head=4, n_layer=6, dropout=dropout)
+    return {
+        "A_reference_wide": {**base, "ffn_mult": 3.75},
+        "B_ref_ngram": {**base, "use_ngram_emb": True, "ngram_buckets": 4099, "ngram_rank": 64},
+        "C_ref_engram": {**base, "use_engram": True, "engram_slots": 8191, "engram_dim": 64},
+        "D_ref_memory": {
+            **base,
+            "use_ngram_emb": True,
+            "ngram_buckets": 2053,
+            "ngram_rank": 64,
+            "use_engram": True,
+            "engram_slots": 4099,
+            "engram_dim": 64,
+        },
+        "E_larger_dense": {**base, "n_layer": 8, "ffn_mult": 2.4},
+        "F_memory_recurrent": {
+            **base,
+            "use_ngram_emb": True,
+            "ngram_buckets": 2053,
+            "ngram_rank": 64,
+            "use_engram": True,
+            "engram_slots": 4099,
+            "engram_dim": 64,
+            "layer_schedule": [0, 1, 2, 3, 2, 3, 4, 5],
+        },
+        "G_factorized_memory": {
+            **base,
+            "emb_rank": 64,
+            "use_ngram_emb": True,
+            "ngram_buckets": 2053,
+            "ngram_rank": 64,
+            "use_engram": True,
+            "engram_slots": 10243,
+            "engram_dim": 64,
+        },
+    }

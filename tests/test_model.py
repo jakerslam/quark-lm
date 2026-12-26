@@ -526,6 +526,26 @@ class TestQuarkModel(unittest.TestCase):
         mig = migrate_checkpoint_config({"vocab_size": 64, "block_size": 16, "n_embd": 32, "n_head": 4, "n_layer": 2})
         self.assertEqual(len(architecture_fingerprint(mig)), 12)
 
+    def test_memory_ablation_suite_matched_params_and_batch_rng(self) -> None:
+        from param_solver import estimate_params
+        from profiles import build_memory_ablation_suite
+        from tournament import sample_batch_starts
+
+        suite = build_memory_ablation_suite()
+        self.assertEqual(len(suite), 7)
+        target = estimate_params(suite["D_ref_memory"])["total"]
+        for name, cfg in suite.items():
+            est = estimate_params(cfg)["total"]
+            rel_err = abs(est - target) / target
+            self.assertLess(rel_err, 0.015, f"{name} param count {est} differs from {target}")
+
+        # Verify isolated batch RNG gives identical starts even after different model inits.
+        s1 = sample_batch_starts(1000, 32, 4, 5, seed=1337)
+        _ = torch.randn(100, 100)
+        s2 = sample_batch_starts(1000, 32, 4, 5, seed=1337)
+        for a, b in zip(s1, s2):
+            self.assertTrue(torch.equal(a, b))
+
     def test_existing_checkpoint_loads(self) -> None:
         ckpt_path = Path(__file__).resolve().parent.parent / "artifacts" / "quark-wiki103.pt"
         if not ckpt_path.exists():

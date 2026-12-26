@@ -138,8 +138,18 @@ def estimate_params(cfg: dict[str, Any]) -> dict[str, int]:
         + resid_extra
     )
     active_per_token = total - (ffn_total - active_ffn_total)
-    # Approximate 6 * N_active FLOPs per token during forward+backward training.
-    flops_per_token_train = 6 * (active_per_token - emb_params - ngram_params - engram_params)
+    # Recurrence-aware active compute FLOPs per token (6 * active_block_flops * effective_depth + head + attn)
+    non_block_params = emb_params + head_params + val_emb_params + mtp_params + ngram_params + engram_params
+    block_active_params = max(0, active_per_token - non_block_params)
+    depth_ratio = n_steps / max(1, L)
+    # Approximate 6 * active_block_params * depth_ratio + 6 * head_output + 12 * H * head_dim * seq_len + memory projections
+    mem_proj_flops = 6 * ((2 * c["engram_dim"] * C if c["use_engram"] else 0) + ((c["ngram_rank"] or C) * C if c["use_ngram_emb"] else 0))
+    attn_seq_flops = 12 * n_steps * C * c["block_size"]
+    flops_per_token_train = int(
+        6 * (block_active_params * depth_ratio + head_params + emb_params)
+        + mem_proj_flops
+        + attn_seq_flops
+    )
     return {
         "total": total,
         "active_per_token": active_per_token,
