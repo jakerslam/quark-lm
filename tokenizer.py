@@ -3,6 +3,8 @@
 import re
 from collections import Counter
 
+from caseops import decode_caseops_text, encode_caseops_text
+
 
 class CharacterTokenizer:
     """Map each character in the training text to one integer token."""
@@ -45,11 +47,14 @@ class BPETokenizer:
     unknown_token = "<unk>"
     piece_pattern = re.compile(r"\s+|[^\s]+", re.UNICODE)
 
-    def __init__(self, tokens: list[str], merges: list[tuple[str, str]]):
+    def __init__(
+        self, tokens: list[str], merges: list[tuple[str, str]], use_caseops: bool = False
+    ):
         self.tokens = list(tokens)
         self.token_to_id = {token: index for index, token in enumerate(self.tokens)}
         self.merges = list(merges)
         self.merge_rank = {pair: rank for rank, pair in enumerate(self.merges)}
+        self.use_caseops = use_caseops
 
     @classmethod
     def train(
@@ -58,7 +63,10 @@ class BPETokenizer:
         vocab_size: int = 512,
         max_piece_types: int = 30_000,
         byte_fallback: bool = False,
+        use_caseops: bool = False,
     ) -> "BPETokenizer":
+        if use_caseops:
+            text = encode_caseops_text(text)
         piece_counts = Counter(cls.piece_pattern.findall(text))
         common_pieces = piece_counts.most_common(max_piece_types)
         sequences = {piece: list(piece) for piece, _ in common_pieces}
@@ -102,12 +110,12 @@ class BPETokenizer:
                         index += 1
                 sequences[piece] = merged_sequence
 
-        return cls(tokens, merges)
+        return cls(tokens, merges, use_caseops=use_caseops)
 
     @classmethod
     def from_dict(cls, data: dict) -> "BPETokenizer":
         merges = [tuple(pair) for pair in data["merges"]]
-        return cls(data["tokens"], merges)
+        return cls(data["tokens"], merges, use_caseops=bool(data.get("use_caseops", False)))
 
     @property
     def vocab_size(self) -> int:
@@ -118,9 +126,12 @@ class BPETokenizer:
             "kind": "bpe",
             "tokens": self.tokens,
             "merges": [list(pair) for pair in self.merges],
+            "use_caseops": self.use_caseops,
         }
 
     def encode(self, text: str) -> list[int]:
+        if self.use_caseops:
+            text = encode_caseops_text(text)
         token_ids = []
         for piece in self.piece_pattern.findall(text):
             sequence = list(piece)
@@ -181,7 +192,8 @@ class BPETokenizer:
             flush_bytes()
             parts.append(token)
         flush_bytes()
-        return "".join(parts)
+        decoded = "".join(parts)
+        return decode_caseops_text(decoded) if self.use_caseops else decoded
 
 
 def load_tokenizer(data: dict) -> CharacterTokenizer | BPETokenizer:

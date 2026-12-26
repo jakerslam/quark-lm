@@ -654,6 +654,46 @@ class TestQuarkModel(unittest.TestCase):
         self.assertTrue(torch.allclose(y_seq, y_chk, atol=1e-4))
         self.assertTrue(torch.allclose(s_seq, s_chk, atol=1e-4))
 
+    def test_ternary_jepa_spectral_caseops_bpe_and_golf_eval(self) -> None:
+        from eval_golf import evaluate_sliding_window_bpb
+        from modules import JEPALatentPredictor, TernaryLinear
+        from spectral_init import spectral_embedding_init
+
+        # TernaryLinear STE gradient flow
+        tlin = TernaryLinear(16, 8)
+        inp = torch.randn(2, 4, 16)
+        out = tlin(inp)
+        out.sum().backward()
+        self.assertIsNotNone(tlin.weight.grad)
+        self.assertGreater(tlin.weight.grad.abs().sum().item(), 0.0)
+
+        # JEPALatentPredictor causality & anti-collapse loss
+        jepa = JEPALatentPredictor(n_embd=16, horizon=1)
+        h1 = torch.randn(2, 6, 16, requires_grad=True)
+        jloss = jepa(h1)
+        self.assertTrue(torch.isfinite(jloss))
+        jloss.backward()
+        self.assertIsNotNone(h1.grad)
+
+        # CaseOps integrated into BPETokenizer round-trip + dict serialization
+        text = "Hello NASA! iPhone15 café 🚀"
+        tok = BPETokenizer.train(text, vocab_size=320, byte_fallback=True, use_caseops=True)
+        tok2 = BPETokenizer.from_dict(tok.to_dict())
+        ids = tok2.encode(text)
+        self.assertEqual(tok2.decode(ids), text)
+
+        # Spectral embedding init on training tokens
+        train_toks = torch.randint(0, 32, (500,))
+        emb_w = spectral_embedding_init(train_toks, vocab_size=32, emb_dim=16)
+        self.assertEqual(emb_w.shape, (32, 16))
+        self.assertTrue(torch.isfinite(emb_w).all())
+
+        # Official-style sliding-window BPB evaluation
+        m = GPTLanguageModel(vocab_size=32, block_size=12, n_embd=16, n_head=2, n_layer=2, dropout=0.0)
+        res = evaluate_sliding_window_bpb(m, train_toks[:40], val_bytes=80, stride=6, device=torch.device("cpu"))
+        self.assertEqual(res["scored_tokens"], 39)
+        self.assertTrue(res["val_bpb"] > 0.0)
+
     def test_existing_checkpoint_loads(self) -> None:
         ckpt_path = Path(__file__).resolve().parent.parent / "artifacts" / "quark-wiki103.pt"
         if not ckpt_path.exists():

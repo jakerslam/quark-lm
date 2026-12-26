@@ -83,16 +83,46 @@ def estimate_loss(
     block_size: int,
     eval_iters: int,
     device: torch.device,
+    deterministic_val: bool = False,
+    full_val: bool = False,
 ) -> dict[str, float]:
     model.eval()
     results = {}
-    for name, data in (("train", train_data), ("val", val_data)):
-        losses = []
-        for _ in range(eval_iters):
-            x, y = get_batch(data, batch_size, block_size, device)
+    # Training estimate (fixed deterministic seed if deterministic_val)
+    train_losses = []
+    for i in range(eval_iters):
+        x, y = get_batch(train_data, batch_size, block_size, device)
+        _, loss = model(x, y)
+        train_losses.append(loss.item())
+    results["train"] = sum(train_losses) / len(train_losses)
+
+    # Validation estimate: random, deterministic strided, or full held-out token-weighted
+    if full_val or deterministic_val:
+        max_start = max(1, len(val_data) - block_size)
+        if full_val:
+            starts = list(range(0, max_start, block_size))
+        else:
+            n_blocks = min(eval_iters * batch_size, max(1, max_start // block_size))
+            stride = max(1, max_start // n_blocks)
+            starts = list(range(0, min(max_start, n_blocks * stride), stride))
+        total_nll = 0.0
+        total_toks = 0
+        for s in starts:
+            x = val_data[s : s + block_size].unsqueeze(0).to(device)
+            y = val_data[s + 1 : s + block_size + 1].unsqueeze(0).to(device)
             _, loss = model(x, y)
-            losses.append(loss.item())
-        results[name] = sum(losses) / len(losses)
+            total_nll += loss.item() * y.numel()
+            total_toks += y.numel()
+        results["val"] = total_nll / max(1, total_toks)
+        results["val_tokens_eval"] = total_toks
+    else:
+        val_losses = []
+        for _ in range(eval_iters):
+            x, y = get_batch(val_data, batch_size, block_size, device)
+            _, loss = model(x, y)
+            val_losses.append(loss.item())
+        results["val"] = sum(val_losses) / len(val_losses)
+        results["val_tokens_eval"] = eval_iters * batch_size * block_size
     model.train()
     return results
 
@@ -252,6 +282,11 @@ def main() -> None:
     parser.add_argument("--grad-clip", type=float, default=1.0)
     parser.add_argument("--eval-interval", type=int, default=200)
     parser.add_argument("--eval-iters", type=int, default=25)
+    parser.add_argument("--deterministic-val", action="store_true", help="evaluate fixed strided validation blocks")
+    parser.add_argument("--full-val", action="store_true", help="evaluate full validation corpus (token-weighted)")
+    parser.add_argument("--progressive-context", action="store_true", help="grow context length 128->256->512->block_size")
+    parser.add_argument("--progressive-recur", action="store_true", help="grow recurrence n_recur progressively 1->N")
+    parser.add_argument("--use-caseops", action="store_true", help="enable lossless CaseOps capitalization tokenization")
     parser.add_argument("--device", choices=("auto", "mps", "cuda", "cpu"), default="auto")
     parser.add_argument("--seed", type=int, default=1337)
     args = parser.parse_args()
@@ -304,7 +339,7 @@ def main() -> None:
         block_size = model_config["block_size"]
     else:
         tokenizer = BPETokenizer.train(
-            text, vocab_size=args.vocab_size, byte_fallback=not args.no_byte_fallback
+            text, vocab_size=args.vocab_size, byte_fallback=not args.no_byte_fallback, use_caseops=args.use_caseops
         )
         if args.config is not None:
             model_config = load_config_file(args.config)
@@ -410,6 +445,22 @@ def main() -> None:
     swa = StochasticWeightAveraging() if args.swa_start > 0 else None
     for step in range(start_step, end_step + 1):
         rel_step = step - start_step + 1
+        progress = rel_step / max(1, args.steps)
+        cur_block = block_size
+        if args.progressive_context and block_size >= 256:
+            if progress < 0.25:
+                cur_block = min(block_size, 128)
+            elif progress < 0.55:
+                cur_block = min(block_size, 256)
+        if args.progressive_recur and model_config["n_layer"] >= 4:
+            n_l = model_config["n_layer"]
+            mid = list(range(1, n_l - 1))
+            if progress < 0.33:
+                model.layer_schedule = list(range(n_l))
+            elif progress < 0.66:
+                model.layer_schedule = [0, *mid, *mid, n_l - 1]
+            else:
+                model.layer_schedule = [0, *mid, *mid, *mid, n_l - 1]
         lr = get_lr(rel_step, args.steps, args.learning_rate, warmup_steps, schedule=args.lr_schedule)
         if args.optimizer == "muon" and args.muon_momentum_warmup > 0:
             set_muon_momentum(optimizer, rel_step, warmup_steps=args.muon_momentum_warmup)
@@ -419,7 +470,7 @@ def main() -> None:
 
         optimizer.zero_grad(set_to_none=True)
         for _ in range(args.grad_accum):
-            x, y = get_batch(train_data, args.batch_size, block_size, device)
+            x, y = get_batch(train_data, args.batch_size, cur_block, device)
             if use_amp:
                 with torch.autocast(device_type=device.type, dtype=torch.bfloat16):
                     _, loss = model(x, y)
@@ -443,6 +494,8 @@ def main() -> None:
                 block_size,
                 args.eval_iters,
                 device,
+                deterministic_val=args.deterministic_val,
+                full_val=args.full_val,
             )
             elapsed = max(1e-6, time.perf_counter() - t0)
             steps_done = step - start_step + 1

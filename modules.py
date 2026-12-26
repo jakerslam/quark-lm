@@ -393,3 +393,46 @@ class AdaptiveRecurrenceGate(nn.Module):
         # Causal tokenwise halt probability in (0, 1) with shape (B, T, 1).
         return torch.sigmoid(self.halt_proj(x))
 
+
+class TernaryLinear(nn.Module):
+    """BitNet b1.58-style absmean ternary linear layer with straight-through estimator."""
+
+    def __init__(self, in_features: int, out_features: int, bias: bool = False):
+        super().__init__()
+        self.weight = nn.Parameter(torch.empty(out_features, in_features))
+        nn.init.normal_(self.weight, mean=0.0, std=0.02)
+        self.bias = nn.Parameter(torch.zeros(out_features)) if bias else None
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        scale = self.weight.abs().mean().clamp(min=1e-6)
+        w_q = torch.clamp(torch.round(self.weight / scale), -1.0, 1.0) * scale
+        # Straight-through estimator preserves gradients to FP32 master weights.
+        w_ste = self.weight + (w_q - self.weight).detach()
+        return F.linear(x, w_ste, self.bias)
+
+
+class JEPALatentPredictor(nn.Module):
+    """Causal JEPA latent predictor predicting t+horizon hidden states with stop-grad targets."""
+
+    def __init__(self, n_embd: int, horizon: int = 1):
+        super().__init__()
+        self.horizon = horizon
+        self.predictor = nn.Sequential(
+            nn.Linear(n_embd, n_embd, bias=False),
+            nn.SiLU(),
+            nn.Linear(n_embd, n_embd, bias=False),
+        )
+
+    def forward(self, hidden: torch.Tensor) -> torch.Tensor:
+        if hidden.size(1) <= self.horizon:
+            return hidden.sum() * 0.0
+        ctx = hidden[:, : -self.horizon]
+        target = hidden[:, self.horizon :].detach()
+        pred = F.normalize(self.predictor(ctx), dim=-1, eps=1e-6)
+        tgt_norm = F.normalize(target, dim=-1, eps=1e-6)
+        pred_loss = (pred - tgt_norm).pow(2).sum(dim=-1).mean()
+        # Mild std anti-collapse regularizer across batch/sequence
+        std = pred.reshape(-1, pred.size(-1)).std(dim=0)
+        var_loss = F.relu(0.1 - std).mean()
+        return pred_loss + 0.1 * var_loss
+
