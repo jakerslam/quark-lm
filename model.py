@@ -69,7 +69,7 @@ class CausalSelfAttention(nn.Module):
             self.v_mix = nn.Parameter(torch.zeros(1, n_kv_head, 1, 1))
         if use_diff_attn:
             self.diff_lambda = nn.Parameter(torch.full((1, n_head, 1, 1), 0.1))
-            self.diff_norm = nn.RMSNorm(self.head_size // 2)
+            self.diff_norm = nn.RMSNorm(self.head_size)
         self.dropout = dropout
         self.residual_dropout = nn.Dropout(dropout)
 
@@ -104,27 +104,37 @@ class CausalSelfAttention(nn.Module):
             v = torch.cat((past_v, v), dim=2)
         new_cache = (k, v)
 
-        is_causal = kv_cache is None and sequence_length > 1
+        attn_mask = None
+        if kv_cache is None:
+            is_causal = sequence_length > 1
+        elif sequence_length > 1:
+            is_causal = False
+            past_len = k.size(2) - sequence_length
+            q_pos = torch.arange(past_len, past_len + sequence_length, device=x.device).unsqueeze(1)
+            k_pos = torch.arange(k.size(2), device=x.device).unsqueeze(0)
+            attn_mask = k_pos <= q_pos
+        else:
+            is_causal = False
+
         if self.use_diff_attn:
             half = self.head_size // 2
             q1, q2 = q.split(half, dim=-1)
             k1, k2 = k.split(half, dim=-1)
-            v1, v2 = v.split(half, dim=-1)
             attn1 = F.scaled_dot_product_attention(
-                q1, k1, v1, dropout_p=self.dropout if self.training else 0.0,
+                q1, k1, v, attn_mask=attn_mask, dropout_p=self.dropout if self.training else 0.0,
                 is_causal=is_causal, enable_gqa=self.kv_repeats > 1,
             )
             attn2 = F.scaled_dot_product_attention(
-                q2, k2, v2, dropout_p=self.dropout if self.training else 0.0,
+                q2, k2, v, attn_mask=attn_mask, dropout_p=self.dropout if self.training else 0.0,
                 is_causal=is_causal, enable_gqa=self.kv_repeats > 1,
             )
-            diff = self.diff_norm(attn1 - self.diff_lambda * attn2)
-            attended = torch.cat((diff, diff), dim=-1)
+            attended = self.diff_norm(attn1 - self.diff_lambda * attn2)
         else:
             attended = F.scaled_dot_product_attention(
                 q,
                 k,
                 v,
+                attn_mask=attn_mask,
                 dropout_p=self.dropout if self.training else 0.0,
                 is_causal=is_causal,
                 enable_gqa=self.kv_repeats > 1,
@@ -194,7 +204,11 @@ class MoELayer(nn.Module):
         logits = self.router(flat_x)
         probs = F.softmax(logits, dim=-1)
         top_vals, top_idx = torch.topk(logits, self.top_k, dim=-1)
-        top_weights = F.softmax(top_vals, dim=-1)
+        if self.top_k == 1:
+            # Preserve task-loss gradient through the router probability when top_k=1.
+            top_weights = probs.gather(-1, top_idx)
+        else:
+            top_weights = F.softmax(top_vals, dim=-1)
 
         # Switch-style auxiliary load-balancing loss to prevent router collapse:
         # encourages uniform token routing across all experts.
@@ -401,7 +415,7 @@ class GPTLanguageModel(nn.Module):
         loss = None
         if targets is not None:
             loss = F.cross_entropy(logits.reshape(-1, logits.size(-1)), targets.reshape(-1))
-            if self.use_mtp and hidden.size(1) > 1:
+            if self.use_mtp and self.training and hidden.size(1) > 1:
                 mtp_logits = self.mtp_head(hidden[:, :-1, :])
                 mtp_targets = targets[:, 1:]
                 mtp_loss = F.cross_entropy(

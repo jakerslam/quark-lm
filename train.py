@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import json
 import math
 import time
 from pathlib import Path
@@ -86,7 +87,8 @@ def cache_key(paths: list[Path], tokenizer: BPETokenizer) -> str:
     for p in paths:
         stat = p.stat()
         h.update(f"{p.resolve()}:{stat.st_size}:{stat.st_mtime_ns}\n".encode("utf-8"))
-    h.update(f"vocab:{tokenizer.vocab_size}:{len(tokenizer.merges)}\n".encode("utf-8"))
+    tok_payload = json.dumps(tokenizer.to_dict(), sort_keys=True, ensure_ascii=False)
+    h.update(tok_payload.encode("utf-8"))
     return h.hexdigest()[:16]
 
 

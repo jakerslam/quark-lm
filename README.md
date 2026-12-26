@@ -1,6 +1,6 @@
 # quark-lm
 
-A decoder-only transformer language model implemented in PyTorch from scratch with no pretrained weights.
+A decoder-only transformer language model implemented in PyTorch from scratch with no pretrained weights. The current WikiText-103 checkpoint (`artifacts/quark-wiki103.pt`) has **3,147,712 (~3.15M) parameters** (`n_embd=192`, `n_head=6`, `n_kv_head=2`, `n_layer=4`, `block_size=1024`, `vocab_size=4096`).
 
 ## Architecture
 
