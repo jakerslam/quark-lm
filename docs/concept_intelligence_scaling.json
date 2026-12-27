@@ -1,0 +1,37 @@
+{
+  "D2": {
+    "depth": 2,
+    "rules_stored": 1024,
+    "rules_retrieved": 2,
+    "rules_fired": 2,
+    "indexed_median_ms": 0.0021
+  },
+  "D4": {
+    "depth": 4,
+    "rules_stored": 1024,
+    "rules_retrieved": 4,
+    "rules_fired": 4,
+    "indexed_median_ms": 0.0035
+  },
+  "D8": {
+    "depth": 8,
+    "rules_stored": 1024,
+    "rules_retrieved": 8,
+    "rules_fired": 8,
+    "indexed_median_ms": 0.0062
+  },
+  "D16": {
+    "depth": 16,
+    "rules_stored": 1024,
+    "rules_retrieved": 16,
+    "rules_fired": 16,
+    "indexed_median_ms": 0.0272
+  },
+  "D32": {
+    "depth": 32,
+    "rules_stored": 1024,
+    "rules_retrieved": 32,
+    "rules_fired": 32,
+    "indexed_median_ms": 0.0223
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "noise=0.00": {
+    "exact_symbolic_acc": 1.0,
+    "exact_symbolic_consistent_rate": 1.0,
+    "diff_rule_slots_acc": 1.0,
+    "neural_advantage": 0.0
+  },
+  "noise=0.05": {
+    "exact_symbolic_acc": 0.6,
+    "exact_symbolic_consistent_rate": 0.2,
+    "diff_rule_slots_acc": 0.9458,
+    "neural_advantage": 0.3458
+  },
+  "noise=0.10": {
+    "exact_symbolic_acc": 0.5333,
+    "exact_symbolic_consistent_rate": 0.0667,
+    "diff_rule_slots_acc": 0.9292,
+    "neural_advantage": 0.3958
+  },
+  "noise=0.15": {
+    "exact_symbolic_acc": 0.5333,
+    "exact_symbolic_consistent_rate": 0.0667,
+    "diff_rule_slots_acc": 0.9271,
+    "neural_advantage": 0.3938
+  },
+  "noise=0.20": {
+    "exact_symbolic_acc": 0.5,
+    "exact_symbolic_consistent_rate": 0.0,
+    "diff_rule_slots_acc": 0.8646,
+    "neural_advantage": 0.3646
+  }
+}

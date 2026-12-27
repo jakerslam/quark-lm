@@ -1,0 +1,7 @@
+{
+  "before_steps": 2,
+  "after_macro_steps": 2,
+  "macro_present_after_add": false,
+  "macro_invalidated_on_revision": true,
+  "post_revision_status": "unknown"
+}

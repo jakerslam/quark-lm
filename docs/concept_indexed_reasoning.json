@@ -1,0 +1,42 @@
+{
+  "R16": {
+    "rules_stored": 16,
+    "full_scan_retrieved": 16,
+    "indexed_retrieved": 4,
+    "indexed_evaluated": 4,
+    "full_scan_median_ms": 0.0108,
+    "indexed_median_ms": 0.0083,
+    "speedup": 1.3,
+    "equiv_status": true
+  },
+  "R128": {
+    "rules_stored": 128,
+    "full_scan_retrieved": 128,
+    "indexed_retrieved": 4,
+    "indexed_evaluated": 4,
+    "full_scan_median_ms": 0.0489,
+    "indexed_median_ms": 0.0084,
+    "speedup": 5.8,
+    "equiv_status": true
+  },
+  "R1024": {
+    "rules_stored": 1024,
+    "full_scan_retrieved": 1024,
+    "indexed_retrieved": 4,
+    "indexed_evaluated": 4,
+    "full_scan_median_ms": 0.152,
+    "indexed_median_ms": 0.004,
+    "speedup": 38.0,
+    "equiv_status": true
+  },
+  "R10000": {
+    "rules_stored": 10000,
+    "full_scan_retrieved": 10000,
+    "indexed_retrieved": 4,
+    "indexed_evaluated": 4,
+    "full_scan_median_ms": 1.6274,
+    "indexed_median_ms": 0.007,
+    "speedup": 231.1,
+    "equiv_status": true
+  }
+}

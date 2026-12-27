@@ -442,6 +442,36 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertTrue(verify_proof({"A", "B", "D"}, r.proof, reloaded.rules, "E"))
         self.assertEqual(reloaded.query_deduce({"A", "D"}, "E", max_steps=8).status, TruthStatus.UNKNOWN)
 
+    def test_autoresearch_cycle5_indexed_engine_and_macros(self) -> None:
+        from concept.architecture.indexed_engine import IndexedRuleEngine
+        from concept.architecture.nano import PersistentRule
+
+        eng = IndexedRuleEngine()
+        for j in range(100):
+            eng.add_rule(PersistentRule(f"d{j}", f"d{j}", frozenset({f"x{j}"}), consequence=f"y{j}"))
+        eng.add_rule(PersistentRule("r1", "a_to_b", frozenset({"A"}), consequence="B"))
+        eng.add_rule(PersistentRule("r2", "bz_to_w", frozenset({"B", "Z"}), consequence="W"))
+
+        rs = eng.query_full_scan({"A", "Z"}, "W")
+        ri = eng.query_indexed({"A", "Z"}, "W")
+        self.assertEqual(rs.status, "true")
+        self.assertEqual(ri.status, "true")
+        self.assertLess(ri.counters.rules_retrieved, rs.counters.rules_retrieved)
+
+        # Distinct epistemic & budget outcomes
+        self.assertEqual(eng.query_indexed({"A"}, "missing").status, "unknown")
+        self.assertEqual(eng.query_indexed({"A"}, "missing", negated_facts={"missing"}).status, "false")
+        self.assertEqual(eng.query_indexed({"A", "Z"}, "W", negated_facts={"W"}).status, "disputed")
+        self.assertEqual(eng.query_indexed({"A", "Z"}, "W", max_evals=1).status, "budget_exhausted")
+
+        # Macro consolidation + automatic dependency invalidation on rule removal
+        m = eng.consolidate_two_step_macro("r1", "r2", "macro_AB_W")
+        self.assertIsNotNone(m)
+        self.assertIn("macro_AB_W", eng.rules)
+        eng.remove_rule("r1")
+        self.assertNotIn("macro_AB_W", eng.rules)
+        self.assertEqual(eng.query_indexed({"A", "Z"}, "W").status, "unknown")
+
 
 if __name__ == "__main__":
     unittest.main()
