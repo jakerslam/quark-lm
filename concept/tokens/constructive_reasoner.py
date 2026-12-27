@@ -269,7 +269,6 @@ class Constructor:
             finally:
                 visiting.discard(goal)
         try:
-            ids = list(self.lib.tokens) if self.lib else []
             if self.index and domain == "number":
                 ids = []
                 for arity in (1, 2, 3):
@@ -279,13 +278,15 @@ class Constructor:
                 # Cycle 31 fix: optional recency-protected retrieval slot prevents
                 # newly promoted tokens from being crowded out as the library grows.
                 if self.recent_reserve > 0 and self.lib:
-                    ordered_src = self.acquisition_order if self.acquisition_order else list(self.lib.tokens)
-                    recent_all = [
+                    ordered_src = self.acquisition_order if self.acquisition_order else self.lib.tokens
+                    recent = (
                         tid for tid in reversed(ordered_src)
                         if tid in self.lib.tokens and self.domains.get(tid) == domain and not self.blocked(tid, excluded)
-                    ]
-                    ids.extend(recent_all[:self.recent_reserve])
+                    )
+                    ids.extend(islice(recent, self.recent_reserve))
                 ids = list(dict.fromkeys(ids))
+            else:
+                ids = list(self.lib.tokens) if self.lib else []
             w.retrieved_ids = list(ids)
             if self.backward_acquired and self.lib and domain == "number":
                 for tid in ids:

@@ -12,7 +12,9 @@ def align(left, right, *, operators=None, roles=None, literal_parameters=False,
     bijectively when renaming is enabled. Operator correspondence is supplied.
     """
     operators, roles = operators or {}, roles or {}
-    bindings = {} if bindings is None else bindings
+    destination = bindings
+    bindings = dict(bindings or {})
+    seen_literals = {}
     mapping, reverse, literals, differences = {}, {}, {}, []
     def walk(a,b):
         if isinstance(a,P) and a.name in parameters:
@@ -35,10 +37,13 @@ def align(left, right, *, operators=None, roles=None, literal_parameters=False,
                 return False
             return all(walk(x,y) for x,y in zip(a.args,b.args))
         if literal_parameters and type(a) in (int,Fraction) and type(b) in (int,Fraction):
-            if str(a) in literals and literals[str(a)] != b: return False
+            if a in seen_literals and seen_literals[a] != b: return False
+            seen_literals[a] = b
             if a != b: literals[str(a)] = b
             return True
         if type(a) in (int,Fraction) and type(b) in (int,Fraction): return a == b
         return type(a) is type(b) and a == b
     ok = walk(left,right)
+    if ok and destination is not None:
+        destination.update(bindings)
     return {"compatible":ok,"variables":mapping,"literals":literals,"differences":differences}
