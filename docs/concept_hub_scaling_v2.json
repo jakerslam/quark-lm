@@ -1,0 +1,47 @@
+{
+  "deg_10": {
+    "hub_degree": 10,
+    "single_premise_examined": 11,
+    "single_premise_ms": 0.0049,
+    "watched_examined": 1,
+    "watched_ms": 0.0017,
+    "exam_reduction": 11.0,
+    "speedup": 2.9
+  },
+  "deg_100": {
+    "hub_degree": 100,
+    "single_premise_examined": 101,
+    "single_premise_ms": 0.0297,
+    "watched_examined": 1,
+    "watched_ms": 0.0016,
+    "exam_reduction": 101.0,
+    "speedup": 18.3
+  },
+  "deg_1000": {
+    "hub_degree": 1000,
+    "single_premise_examined": 1001,
+    "single_premise_ms": 0.2949,
+    "watched_examined": 1,
+    "watched_ms": 0.0016,
+    "exam_reduction": 1001.0,
+    "speedup": 186.3
+  },
+  "deg_10000": {
+    "hub_degree": 10000,
+    "single_premise_examined": 10001,
+    "single_premise_ms": 3.2199,
+    "watched_examined": 1,
+    "watched_ms": 0.0017,
+    "exam_reduction": 10001.0,
+    "speedup": 1931.6
+  },
+  "deg_50000": {
+    "hub_degree": 50000,
+    "single_premise_examined": 50001,
+    "single_premise_ms": 16.6976,
+    "watched_examined": 1,
+    "watched_ms": 0.0026,
+    "exam_reduction": 50001.0,
+    "speedup": 6361.0
+  }
+}

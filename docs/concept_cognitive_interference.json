@@ -1,0 +1,30 @@
+{
+  "facts_0": {
+    "total_rules_and_facts": 3,
+    "cog_accuracy": 1,
+    "rules_examined": 3,
+    "latency_ms": 0.0139,
+    "peak_rss_mb": 109.1
+  },
+  "facts_1000": {
+    "total_rules_and_facts": 1003,
+    "cog_accuracy": 1,
+    "rules_examined": 3,
+    "latency_ms": 0.0085,
+    "peak_rss_mb": 109.1
+  },
+  "facts_10000": {
+    "total_rules_and_facts": 10003,
+    "cog_accuracy": 1,
+    "rules_examined": 3,
+    "latency_ms": 0.0134,
+    "peak_rss_mb": 109.1
+  },
+  "facts_100000": {
+    "total_rules_and_facts": 100003,
+    "cog_accuracy": 1,
+    "rules_examined": 3,
+    "latency_ms": 0.045,
+    "peak_rss_mb": 120.7
+  }
+}

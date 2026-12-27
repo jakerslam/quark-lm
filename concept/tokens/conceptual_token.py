@@ -103,7 +103,7 @@ class ConceptTokenNetwork:
         if target in facts:
             return "true", stats
 
-        agenda: deque[str] = deque(facts)
+        agenda: deque[str] = deque(initial_facts)
         fired: set[str] = set()
 
         while agenda:

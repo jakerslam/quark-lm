@@ -1,0 +1,13 @@
+{
+  "total_sqlite_rows": 1016,
+  "sqlite_disk_bytes": 139264,
+  "query_batch_ms": 0.115,
+  "derived_answers": {
+    "years_transistor_to_moon_landing": 22,
+    "years_constantinople_to_moon_landing": 516,
+    "silicon_minus_germanium_band_gap_eV": 0.46,
+    "gaas_minus_silicon_band_gap_eV": 0.3
+  },
+  "all_answers_exact": true,
+  "factual_correction_applied": true
+}

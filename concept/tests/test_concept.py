@@ -604,6 +604,34 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertTrue(net.find_path("mat.elastic", "motion.rebound", relation="ENABLES")[0])
         self.assertFalse(net.find_path("mat.elastic", "motion.rebound", relation="CONTAINS")[0])
 
+    def test_autoresearch_cycle11_watched_engine_and_sqlite_store(self) -> None:
+        import tempfile
+        from pathlib import Path
+        from concept.knowledge.sqlite_store import REAL_SEED_FACTS, SQLiteKnowledgeStore
+        from concept.tokens.watched_engine import HornRule, WatchedRuleEngine, reference_fixpoint_horn
+
+        # 1. Delayed premise arrival order completeness (rare premise arrives first, common second!)
+        rules = [
+            HornRule("r1", frozenset({"hub", "rare_a"}), "mid"),
+            HornRule("r2", frozenset({"mid", "common_b"}), "goal"),
+            *[HornRule(f"d{i}", frozenset({"hub", f"unused_{i}"}), f"o{i}") for i in range(200)],
+        ]
+        eng = WatchedRuleEngine(rules)
+        ok, stats = eng.deduce(["rare_a", "hub", "common_b"], "goal")
+        ref_ok, _ = reference_fixpoint_horn(rules, {"rare_a", "hub", "common_b"}, "goal")
+        self.assertTrue(ok)
+        self.assertEqual(ok, ref_ok)
+        self.assertLess(stats.rules_examined, 10)  # never scans 200 hub distractors!
+
+        # 2. SQLite disk-backed store lookup & arithmetic application
+        with tempfile.TemporaryDirectory() as td:
+            store = SQLiteKnowledgeStore(Path(td) / "k.db")
+            store.bulk_insert(list(REAL_SEED_FACTS))
+            t_yr = int(store.get_by_subject("transistor_invention_bell_labs")[0].value)
+            m_yr = int(store.get_by_subject("apollo_11_moon_landing")[0].value)
+            self.assertEqual(m_yr - t_yr, 22)
+            store.close()
+
 
 if __name__ == "__main__":
     unittest.main()
