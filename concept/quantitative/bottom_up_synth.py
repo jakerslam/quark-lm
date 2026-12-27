@@ -212,9 +212,9 @@ def validate_and_register_token(
         tmp.register(v)
     tmp.register(tok)
     for env, expected in val_demos:
-        # Substitute arg0 if unary scoped token expects param `v`
-        if len(param_names) == 1 and param_names[0] in env:
-            ce = ExprNode("CALL", (token_id, env[param_names[0]]))
+        # Handle ANY parameter arity (0, 1, 2, ...) via scoped CALL binding!
+        if param_names and all(p in env for p in param_names):
+            ce = ExprNode("CALL", (token_id,) + tuple(env[p] for p in param_names))
         else:
             ce = template
         r = eval_math_expr(ce, env, tmp)

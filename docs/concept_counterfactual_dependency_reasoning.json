@@ -1,0 +1,26 @@
+{
+  "cf_mass": {
+    "before_status": "derived",
+    "before_value": "floats",
+    "after_status": "derived",
+    "after_value": "sinks",
+    "changed": true,
+    "relevant_leaf_props": [
+      "fluid_density",
+      "mass",
+      "volume"
+    ]
+  },
+  "cf_color": {
+    "before_status": "derived",
+    "before_value": "floats",
+    "after_status": "derived",
+    "after_value": "floats",
+    "changed": false,
+    "relevant_leaf_props": [
+      "fluid_density",
+      "mass",
+      "volume"
+    ]
+  }
+}

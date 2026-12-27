@@ -1,0 +1,67 @@
+{
+  "before_learning_status": "unknown",
+  "before_learning_missing": [
+    "density"
+  ],
+  "density_discovered_cands": 42,
+  "density_status": "promoted_validated",
+  "density_template": "DIV(?mass, ?volume)",
+  "after_zorb_value": "floats",
+  "after_zorb_relevant_props": [
+    "fluid_density",
+    "mass",
+    "volume"
+  ],
+  "after_zorb_trace": [
+    {
+      "principle": "pr:acquired_density",
+      "epistemic": "acquired_validated",
+      "output": "density",
+      "token_call": "tok:learned_density",
+      "call_trace": [
+        [
+          "CALL",
+          "tok:learned_density(3/5,1/500)"
+        ]
+      ],
+      "result": 300.0,
+      "unit": "kg/m^3",
+      "depends_on": [
+        "mass",
+        "volume"
+      ]
+    },
+    {
+      "principle": "pr:buoyancy_cmp",
+      "epistemic": "supplied_principle",
+      "output": "buoyancy",
+      "result": "floats",
+      "depends_on": [
+        "density",
+        "fluid_density"
+      ]
+    }
+  ],
+  "after_rock_value": "sinks",
+  "ablated_removed_count": 1,
+  "ablated_status": "unknown",
+  "restored_value": "floats",
+  "serialized_json_bytes": 567,
+  "cross_process_unseen_cube": {
+    "status": "derived",
+    "value": "floats",
+    "relevant": [
+      "fluid_density",
+      "mass",
+      "volume"
+    ],
+    "used_tok": "tok:learned_density",
+    "torch": false
+  },
+  "second_family_weight_status": "promoted_validated",
+  "zorb_potential_energy_j": 11.772,
+  "zorb_pe_trace_tokens": [
+    "tok:learned_weight",
+    "tok:learned_pe"
+  ]
+}

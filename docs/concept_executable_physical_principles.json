@@ -1,0 +1,6 @@
+{
+  "mass_div_vol_is_density": true,
+  "mass_mul_accel_is_force": true,
+  "force_mul_len_is_energy": true,
+  "incompatible_add_rejected": true
+}

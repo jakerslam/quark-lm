@@ -1190,6 +1190,60 @@ class TestQuarkConcept(unittest.TestCase):
         lib = CognitiveTokenLibrary()
         self.assertEqual(validate_and_register_token(lib, "tok:rho", law.expr, (), [({"m": 15, "V": 3}, 5)]), "promoted_validated")
 
+    def test_autoresearch_cycle24_causal_pathways_and_learned_density(self) -> None:
+        from concept.tokens.cognitive_token_lib import CognitiveTokenLibrary
+        from concept.world.causal_world import DimensionError
+        from concept.world.principle_engine import (
+            CausalReasoner, DIM_ACCEL, DIM_DENSITY, DIM_ENERGY, DIM_FORCE,
+            DIM_LENGTH, DIM_MASS, DIM_VOLUME, DimQuantity, ExecutablePrinciple,
+            UnifiedEntity, acquire_and_ground_law,
+        )
+
+        # 1. Exact (M, L, T) dimensional algebra
+        self.assertTrue(DIM_MASS.div(DIM_VOLUME).matches(DIM_DENSITY))
+        self.assertTrue(DIM_MASS.mul(DIM_ACCEL).matches(DIM_FORCE))
+        self.assertTrue(DIM_FORCE.mul(DIM_LENGTH).matches(DIM_ENERGY))
+        with self.assertRaises(DimensionError):
+            DimQuantity(1.0, DIM_MASS).add(DimQuantity(2.0, DIM_LENGTH))
+
+        # 2. Learned-density integration: before=unknown -> acquire -> after=floats -> ablate=unknown
+        lib = CognitiveTokenLibrary()
+        r = CausalReasoner(lib)
+        env = {"fluid_density": DimQuantity(1000.0, DIM_DENSITY)}
+        r.add_entity(UnifiedEntity("ZORB", "concept:entity/unfamiliar", {
+            "mass": DimQuantity(0.6, DIM_MASS), "volume": DimQuantity(0.002, DIM_VOLUME),
+            "color": "orange", "owner": "Alex",
+        }))
+        r.register_principle(ExecutablePrinciple(
+            "pr:buoy", "buoyancy", (("density", DIM_DENSITY), ("fluid_density", DIM_DENSITY)),
+            None, classifier=lambda a: "floats" if a["density"].value < a["fluid_density"].value else "sinks",
+        ))
+        self.assertEqual(r.query("ZORB", "buoyancy", env_props=env).status, "unknown")
+
+        pr_rho, st_rho, _ = acquire_and_ground_law(
+            [({"mass": 6, "volume": 2}, 3), ({"mass": 10, "volume": 5}, 2), ({"mass": 12, "volume": 3}, 4)],
+            [({"mass": 15, "volume": 3}, 5), ({"mass": 3, "volume": 2}, 1.5)],
+            var_names=("mass", "volume"), output_name="density",
+            input_dims=(DIM_MASS, DIM_VOLUME), output_dim=DIM_DENSITY,
+            token_id="tok:rho", principle_id="pr:rho", token_lib=lib,
+        )
+        self.assertEqual(st_rho, "promoted_validated")
+        r.register_principle(pr_rho)
+
+        qr = r.query("ZORB", "buoyancy", env_props=env)
+        self.assertEqual(qr.status, "derived")
+        self.assertEqual(qr.value, "floats")
+        self.assertEqual(qr.relevant_leaf_props, ["fluid_density", "mass", "volume"])
+        self.assertEqual(qr.trace[0]["token_call"], "tok:rho")
+
+        # Counterfactuals: mass flips floats->sinks, color unchanged
+        self.assertTrue(r.counterfactual("ZORB", "buoyancy", {"mass": DimQuantity(3.0, DIM_MASS)}, env_props=env)["changed"])
+        self.assertFalse(r.counterfactual("ZORB", "buoyancy", {"color": "purple"}, env_props=env)["changed"])
+
+        # Causal ablation
+        self.assertEqual(r.remove_principle_for_token("tok:rho"), 1)
+        self.assertEqual(r.query("ZORB", "buoyancy", env_props=env).status, "unknown")
+
 
 if __name__ == "__main__":
     unittest.main()
