@@ -1448,6 +1448,34 @@ class TestQuarkConcept(unittest.TestCase):
         ))
         self.assertEqual(eng.query("P1", "miss_out").status, "unsupported_condition")
 
+    def test_autoresearch_cycle31_canonical_dag_and_recent_reserve(self) -> None:
+        from fractions import Fraction
+        from concept.benchmarks.cycle29_tasks import X, op
+        from concept.tokens.canonical_dag import pack_recursive_library, verify_dag_roundtrip
+        from concept.tokens.canonical_storage import sizes
+        from concept.tokens.recursive_library import RecursiveLibrary, scope_math
+
+        # 1. Canonical DAG achieves massive lossless reduction on repeated sources
+        g = RecursiveLibrary()
+        body = scope_math(op("ADD", op("MUL", X, 2), 3))
+        val = [({"x": Fraction(v)}, Fraction(2 * v + 3)) for v in (1, 2, 3)]
+        for i in range(40):
+            g.add_source(f"s_{i}", body, "number", "src:test", val)
+        pkg = pack_recursive_library(g, share_evidence=True, incremental_history=True)
+        rt = verify_dag_roundtrip(g, pkg)
+        self.assertTrue(rt["ok"])
+        self.assertEqual(pkg.stats["unique_nodes"], 5)
+        self.assertEqual(pkg.stats["unique_evidences"], 1)
+        c30_complete = sizes(g)["complete_bytes"]
+        self.assertLess(pkg.stats["complete_bytes"], c30_complete * 0.25)
+
+        # 2. Constructor recent_reserve parameter preserves default & exposes recently promoted tokens
+        from concept.tokens.constructive_reasoner import Constructor
+        c_def = Constructor(g.lib, g.domains)
+        self.assertEqual(c_def.recent_reserve, 0)
+        c_res = Constructor(g.lib, g.domains, recent_reserve=8)
+        self.assertEqual(c_res.recent_reserve, 8)
+
 
 if __name__ == "__main__":
     unittest.main()

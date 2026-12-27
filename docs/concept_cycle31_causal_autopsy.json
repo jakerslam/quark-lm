@@ -1,0 +1,239 @@
+{
+  "autopsy": "cycle31_causal_autopsy_checkpoint_100",
+  "baseline_recent_reserve_0": {
+    "recent_reserve": 0,
+    "total_contributions": 0,
+    "total_forks": 75,
+    "contribution_rate": 0.0,
+    "diagnoses": {
+      "retrieved_without_execution": 25,
+      "no_new_implementation": 3,
+      "new_definition_not_retrieved": 46,
+      "no_measured_gain_over_ablation": 1
+    },
+    "by_suite": {
+      "primary": {
+        "contributions": 0,
+        "forks": 39,
+        "diagnoses": {
+          "retrieved_without_execution": 12,
+          "no_new_implementation": 3,
+          "new_definition_not_retrieved": 24
+        }
+      },
+      "confirmation": {
+        "contributions": 0,
+        "forks": 18,
+        "diagnoses": {
+          "retrieved_without_execution": 7,
+          "new_definition_not_retrieved": 11
+        }
+      },
+      "confirmation_v2": {
+        "contributions": 0,
+        "forks": 18,
+        "diagnoses": {
+          "retrieved_without_execution": 6,
+          "new_definition_not_retrieved": 11,
+          "no_measured_gain_over_ablation": 1
+        }
+      }
+    },
+    "mean_fork_ms": 35.893,
+    "mean_ctrl_ms": 38.858
+  },
+  "interventions": {
+    "recent_reserve_0": {
+      "recent_reserve": 0,
+      "total_contributions": 0,
+      "total_forks": 75,
+      "contribution_rate": 0.0,
+      "diagnoses": {
+        "retrieved_without_execution": 25,
+        "no_new_implementation": 3,
+        "new_definition_not_retrieved": 46,
+        "no_measured_gain_over_ablation": 1
+      },
+      "by_suite": {
+        "primary": {
+          "contributions": 0,
+          "forks": 39,
+          "diagnoses": {
+            "retrieved_without_execution": 12,
+            "no_new_implementation": 3,
+            "new_definition_not_retrieved": 24
+          }
+        },
+        "confirmation": {
+          "contributions": 0,
+          "forks": 18,
+          "diagnoses": {
+            "retrieved_without_execution": 7,
+            "new_definition_not_retrieved": 11
+          }
+        },
+        "confirmation_v2": {
+          "contributions": 0,
+          "forks": 18,
+          "diagnoses": {
+            "retrieved_without_execution": 6,
+            "new_definition_not_retrieved": 11,
+            "no_measured_gain_over_ablation": 1
+          }
+        }
+      },
+      "mean_fork_ms": 35.893,
+      "mean_ctrl_ms": 38.858
+    },
+    "recent_reserve_8": {
+      "recent_reserve": 8,
+      "total_contributions": 6,
+      "total_forks": 75,
+      "contribution_rate": 0.08,
+      "diagnoses": {
+        "retrieved_without_execution": 58,
+        "no_new_implementation": 3,
+        "no_measured_gain_over_control": 8,
+        "contribution": 6
+      },
+      "by_suite": {
+        "primary": {
+          "contributions": 0,
+          "forks": 39,
+          "diagnoses": {
+            "retrieved_without_execution": 31,
+            "no_new_implementation": 3,
+            "no_measured_gain_over_control": 5
+          }
+        },
+        "confirmation": {
+          "contributions": 3,
+          "forks": 18,
+          "diagnoses": {
+            "retrieved_without_execution": 15,
+            "contribution": 3
+          }
+        },
+        "confirmation_v2": {
+          "contributions": 3,
+          "forks": 18,
+          "diagnoses": {
+            "retrieved_without_execution": 12,
+            "contribution": 3,
+            "no_measured_gain_over_control": 3
+          }
+        }
+      },
+      "mean_fork_ms": 43.771,
+      "mean_ctrl_ms": 44.105
+    },
+    "recent_reserve_16": {
+      "recent_reserve": 16,
+      "total_contributions": 6,
+      "total_forks": 75,
+      "contribution_rate": 0.08,
+      "diagnoses": {
+        "retrieved_without_execution": 58,
+        "no_new_implementation": 3,
+        "no_measured_gain_over_control": 8,
+        "contribution": 6
+      },
+      "by_suite": {
+        "primary": {
+          "contributions": 0,
+          "forks": 39,
+          "diagnoses": {
+            "retrieved_without_execution": 31,
+            "no_new_implementation": 3,
+            "no_measured_gain_over_control": 5
+          }
+        },
+        "confirmation": {
+          "contributions": 3,
+          "forks": 18,
+          "diagnoses": {
+            "retrieved_without_execution": 15,
+            "contribution": 3
+          }
+        },
+        "confirmation_v2": {
+          "contributions": 3,
+          "forks": 18,
+          "diagnoses": {
+            "retrieved_without_execution": 12,
+            "contribution": 3,
+            "no_measured_gain_over_control": 3
+          }
+        }
+      },
+      "mean_fork_ms": 35.079,
+      "mean_ctrl_ms": 35.646
+    }
+  },
+  "state_storage_comparison": [
+    {
+      "suite": "primary",
+      "seed": 3001,
+      "c30_state_bytes": 36952,
+      "c31_dag_bytes": 11944,
+      "reduction_pct": 67.68
+    },
+    {
+      "suite": "primary",
+      "seed": 3002,
+      "c30_state_bytes": 37458,
+      "c31_dag_bytes": 12083,
+      "reduction_pct": 67.74
+    },
+    {
+      "suite": "primary",
+      "seed": 3003,
+      "c30_state_bytes": 35352,
+      "c31_dag_bytes": 11562,
+      "reduction_pct": 67.29
+    },
+    {
+      "suite": "confirmation",
+      "seed": 3101,
+      "c30_state_bytes": 35260,
+      "c31_dag_bytes": 11380,
+      "reduction_pct": 67.73
+    },
+    {
+      "suite": "confirmation",
+      "seed": 3102,
+      "c30_state_bytes": 36611,
+      "c31_dag_bytes": 11897,
+      "reduction_pct": 67.5
+    },
+    {
+      "suite": "confirmation",
+      "seed": 3103,
+      "c30_state_bytes": 37168,
+      "c31_dag_bytes": 12012,
+      "reduction_pct": 67.68
+    },
+    {
+      "suite": "confirmation_v2",
+      "seed": 3201,
+      "c30_state_bytes": 33342,
+      "c31_dag_bytes": 10969,
+      "reduction_pct": 67.1
+    },
+    {
+      "suite": "confirmation_v2",
+      "seed": 3202,
+      "c30_state_bytes": 37423,
+      "c31_dag_bytes": 12159,
+      "reduction_pct": 67.51
+    },
+    {
+      "suite": "confirmation_v2",
+      "seed": 3203,
+      "c30_state_bytes": 34184,
+      "c31_dag_bytes": 11098,
+      "reduction_pct": 67.53
+    }
+  ],
+  "retrieval_crowding_confirmed": true
+}

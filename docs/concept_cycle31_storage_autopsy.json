@@ -1,0 +1,77 @@
+{
+  "autopsy": "cycle31_storage_autopsy_at_300",
+  "workloads": {
+    "repeated": {
+      "volume": 300,
+      "naive_bytes": 69191,
+      "c30_active_bytes": 21105,
+      "c30_archive_bytes": 101334,
+      "c30_complete_bytes": 122461,
+      "breakdown": {
+        "nodes_bytes": 170,
+        "source_body_and_domain_bytes": 20891,
+        "source_original_duplicate_bytes": 12791,
+        "source_validation_inline_bytes": 53291,
+        "source_provenance_and_evidence_count_bytes": 15191,
+        "tokens_bytes": 2,
+        "journal_bytes": 2,
+        "events_bytes": 17291
+      },
+      "c31_canonical_dag_complete_bytes": 9616,
+      "c31_canonical_dag_gzip_bytes": 2158,
+      "reduction_vs_c30_pct": 92.15,
+      "reduction_vs_naive_pct": 86.1,
+      "unique_nodes": 5,
+      "unique_evidences": 1,
+      "roundtrip_ok": true
+    },
+    "parameterized": {
+      "volume": 300,
+      "naive_bytes": 71273,
+      "c30_active_bytes": 24361,
+      "c30_archive_bytes": 103416,
+      "c30_complete_bytes": 127799,
+      "breakdown": {
+        "nodes_bytes": 3426,
+        "source_body_and_domain_bytes": 20891,
+        "source_original_duplicate_bytes": 12791,
+        "source_validation_inline_bytes": 53873,
+        "source_provenance_and_evidence_count_bytes": 16691,
+        "tokens_bytes": 2,
+        "journal_bytes": 2,
+        "events_bytes": 17291
+      },
+      "c31_canonical_dag_complete_bytes": 16334,
+      "c31_canonical_dag_gzip_bytes": 3025,
+      "reduction_vs_c30_pct": 87.22,
+      "reduction_vs_naive_pct": 77.08,
+      "unique_nodes": 48,
+      "unique_evidences": 35,
+      "roundtrip_ok": true
+    },
+    "mixed": {
+      "volume": 300,
+      "naive_bytes": 69160,
+      "c30_active_bytes": 39384,
+      "c30_archive_bytes": 109732,
+      "c30_complete_bytes": 149138,
+      "breakdown": {
+        "nodes_bytes": 27058,
+        "source_body_and_domain_bytes": 20891,
+        "source_original_duplicate_bytes": 12791,
+        "source_validation_inline_bytes": 53981,
+        "source_provenance_and_evidence_count_bytes": 14291,
+        "tokens_bytes": 2,
+        "journal_bytes": 2,
+        "events_bytes": 17291
+      },
+      "c31_canonical_dag_complete_bytes": 33988,
+      "c31_canonical_dag_gzip_bytes": 4762,
+      "reduction_vs_c30_pct": 77.21,
+      "reduction_vs_naive_pct": 50.86,
+      "unique_nodes": 331,
+      "unique_evidences": 120,
+      "roundtrip_ok": true
+    }
+  }
+}

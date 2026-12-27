@@ -128,13 +128,14 @@ from concept.tokens.structural_matching import align
 
 
 class Constructor:
-    def __init__(self, lib=None, domains=None, *, forward=True, analogy=True, max_depth=5, index=None):
+    def __init__(self, lib=None, domains=None, *, forward=True, analogy=True, max_depth=5, index=None, recent_reserve=0):
         self.index = index
         self.lib = lib
         self.domains = domains or {}
         self.forward = forward
         self.analogy = analogy
         self.max_depth = max_depth
+        self.recent_reserve = recent_reserve
 
     def blocked(self, tid, excluded, seen=frozenset()):
         if tid in excluded or tid in seen: return True
@@ -233,6 +234,14 @@ class Constructor:
                     found, info = self.index.retrieve(demos, arity, limit=12)
                     ids.extend(found)
                     w.retrieved += info["visited"]
+                # Cycle 31 fix: optional recency-protected retrieval slot prevents
+                # newly promoted tokens from being crowded out as the library grows.
+                if self.recent_reserve > 0 and self.lib:
+                    recent_all = [
+                        tid for tid in reversed(list(self.lib.tokens))
+                        if self.domains.get(tid) == domain and not self.blocked(tid, excluded)
+                    ]
+                    ids.extend(recent_all[:self.recent_reserve])
                 ids = list(dict.fromkeys(ids))
             w.retrieved_ids = list(ids)
             leaves = [Term(E("VAR",(n,)), tuple(e[n] for e in envs), 0, 0) for n in names]
@@ -376,9 +385,9 @@ class ConsolidatingLearner:
         learner.index_seconds = metadata["index_seconds"]
         return learner
 
-    def solve(self, demos, names, domain="number", excluded=frozenset()):
+    def solve(self, demos, names, domain="number", excluded=frozenset(), recent_reserve=0):
         t = time.perf_counter()
-        out = Constructor(self.graph.lib,self.graph.domains,index=self.index).solve(demos,names,domain,excluded=excluded)
+        out = Constructor(self.graph.lib,self.graph.domains,index=self.index,recent_reserve=recent_reserve).solve(demos,names,domain,excluded=excluded)
         self.seconds["search"] += time.perf_counter()-t
         return out
 
