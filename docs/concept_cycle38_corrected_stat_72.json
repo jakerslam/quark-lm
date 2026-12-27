@@ -1,0 +1,26 @@
+{
+  "experiment": "cycle38_corrected_stat_72_trial",
+  "configs": {
+    "bidirectional": {
+      "correct": 40,
+      "total": 72,
+      "cands": 17233,
+      "ops": 570504,
+      "ms": 1534.57
+    },
+    "statistical_fixed": {
+      "correct": 42,
+      "total": 72,
+      "cands": 17457,
+      "ops": 504738,
+      "ms": 1451.4
+    },
+    "hybrid_fixed": {
+      "correct": 42,
+      "total": 72,
+      "cands": 16354,
+      "ops": 544152,
+      "ms": 1485.03
+    }
+  }
+}

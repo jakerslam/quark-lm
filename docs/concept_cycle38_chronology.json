@@ -1,0 +1,23 @@
+{
+  "experiment": "cycle38_chronology_robustness_300",
+  "positions": {
+    "first": {
+      "solved": true,
+      "evals": 6,
+      "ms": 1.96,
+      "used": true
+    },
+    "middle": {
+      "solved": true,
+      "evals": 6,
+      "ms": 1.93,
+      "used": true
+    },
+    "last": {
+      "solved": true,
+      "evals": 6,
+      "ms": 1.67,
+      "used": true
+    }
+  }
+}

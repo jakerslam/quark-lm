@@ -1710,6 +1710,39 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertIsNotNone(expr)
         self.assertTrue(m.solved)
 
+    def test_autoresearch_cycle38_diversity_and_stat_fix(self) -> None:
+        from fractions import Fraction
+        from concept.benchmarks.cycle29_tasks import X, op
+        from concept.tokens.cognitive_token_lib import CognitiveToken
+        from concept.tokens.constructive_reasoner import ConsolidatingLearner, Work
+        from concept.tokens.recursive_library import scope_math
+        from concept.tokens.unified_scheduler import UnifiedScheduler
+
+        # 1. Statistical bonus uses [successes, failures] semantics strictly bounded in (0, 1)
+        sc = UnifiedScheduler(policy="hybrid_guided", op_stats={"ALL_OK": [10, 0], "ALL_FAIL": [0, 10], "MIXED": [5, 5], "ZERO": [0, 0]})
+        self.assertEqual(sc._stat_bonus("ZERO"), 0)
+        self.assertLess(sc._stat_bonus("ALL_OK"), sc._stat_bonus("MIXED"))
+        self.assertLess(sc._stat_bonus("MIXED"), sc._stat_bonus("ALL_FAIL"))
+
+        # 2. General diversity activation recovers buried quadratic under 299 affine distractors (SAME width!)
+        demos = [({"x": Fraction(v)}, Fraction((2 * v + 3) ** 2 + 2)) for v in (-1, 0, 1, 2)]
+        lr = ConsolidatingLearner()
+        rel_tpl = lr.graph.intern(scope_math(op("MUL", op("ADD", op("MUL", X, 2), 3), op("ADD", op("MUL", X, 2), 3))))
+        lr.graph.lib.register(CognitiveToken("tok:rel_sq_aff", rel_tpl, ("x",), "acquired", dependencies=("prim:math.add", "prim:math.mul"), epistemic_status="validated", validation_count=3))
+        lr.graph.domains["tok:rel_sq_aff"] = "number"
+        lr.graph.record_acquisition("tok:rel_sq_aff")
+        for i in range(299):
+            dt = lr.graph.intern(scope_math(op("ADD", op("MUL", X, 10 + i), 7 + (i % 13))))
+            tid = f"tok:dist_{i}"
+            lr.graph.lib.register(CognitiveToken(tid, dt, ("x",), "distractor", dependencies=("prim:math.add", "prim:math.mul"), epistemic_status="validated", validation_count=2))
+            lr.graph.domains[tid] = "number"
+            lr.graph.record_acquisition(tid)
+        lr.refresh()
+        expr, m = UnifiedScheduler(lr.graph.lib, lr.graph.domains, policy="bidirectional", index=lr.index, recent_reserve=8, acquisition_order=lr.graph.acquisition_order, residual_join=True, diversity_activation=True).solve(demos, ("x",), "number", Work(400, 100000))
+        self.assertIsNotNone(expr)
+        self.assertLess(m.candidates_evaluated, 20)
+        self.assertIn("tok:rel_sq_aff", m.acquired_calls_used)
+
 
 if __name__ == "__main__":
     unittest.main()

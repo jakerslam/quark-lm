@@ -36,8 +36,8 @@ class BehaviorIndex:
             self.descriptors[tid] = None
         self.build_seconds = time.perf_counter() - start
 
-    def retrieve(self, demos, arity: int, limit: int = 12):
-        """Rank exact matches, then related slopes and offsets. Return work counts."""
+    def retrieve(self, demos, arity: int, limit: int = 12, *, diversify: bool = False):
+        """Rank exact matches, then related slopes, offsets & other families. Return work counts."""
         start = time.perf_counter()
         result = []
         buckets = []
@@ -55,6 +55,25 @@ class BehaviorIndex:
         buckets.append(self.other.get(arity, ()))
         buckets.append(self.by_arity.get(arity, ()))
         visited = 0
+        if diversify:
+            # Round-robin across non-empty buckets so no single family crowds out others!
+            non_empty = [b for b in buckets if b]
+            round_i = 0
+            while non_empty and len(result) < limit:
+                progressed = False
+                for b in non_empty:
+                    if round_i < len(b):
+                        progressed = True
+                        visited += 1
+                        tid = b[round_i]
+                        if tid not in result:
+                            result.append(tid)
+                            if len(result) >= limit:
+                                break
+                if not progressed:
+                    break
+                round_i += 1
+            return result, {"visited": visited, "seconds": time.perf_counter() - start}
         for bucket in buckets:
             for tid in bucket:
                 visited += 1

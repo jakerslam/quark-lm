@@ -1,0 +1,157 @@
+{
+  "cycle": 38,
+  "baseline": "2e31179",
+  "title": "Hierarchical Intelligence Activation and Cognitive Utility",
+  "library_scaling": [
+    {
+      "library_size": 10,
+      "original": {
+        "solved": true,
+        "evals": 15,
+        "ops": 1020,
+        "ms": 3.13,
+        "recalled": true,
+        "used": true
+      },
+      "diversity": {
+        "solved": true,
+        "evals": 15,
+        "ops": 1020,
+        "ms": 3.06,
+        "recalled": true,
+        "used": true
+      }
+    },
+    {
+      "library_size": 30,
+      "original": {
+        "solved": false,
+        "evals": 400,
+        "ops": 33960,
+        "ms": 62.67,
+        "recalled": true,
+        "used": false
+      },
+      "diversity": {
+        "solved": true,
+        "evals": 6,
+        "ops": 124,
+        "ms": 1.74,
+        "recalled": true,
+        "used": true
+      }
+    },
+    {
+      "library_size": 100,
+      "original": {
+        "solved": false,
+        "evals": 400,
+        "ops": 35876,
+        "ms": 61.98,
+        "recalled": true,
+        "used": false
+      },
+      "diversity": {
+        "solved": true,
+        "evals": 6,
+        "ops": 124,
+        "ms": 1.67,
+        "recalled": true,
+        "used": true
+      }
+    },
+    {
+      "library_size": 300,
+      "original": {
+        "solved": false,
+        "evals": 400,
+        "ops": 36652,
+        "ms": 66.96,
+        "recalled": false,
+        "used": false
+      },
+      "diversity": {
+        "solved": true,
+        "evals": 6,
+        "ops": 124,
+        "ms": 1.97,
+        "recalled": true,
+        "used": true
+      }
+    },
+    {
+      "library_size": 1000,
+      "original": {
+        "solved": false,
+        "evals": 400,
+        "ops": 38092,
+        "ms": 62.5,
+        "recalled": false,
+        "used": false
+      },
+      "diversity": {
+        "solved": true,
+        "evals": 6,
+        "ops": 124,
+        "ms": 2.12,
+        "recalled": true,
+        "used": true
+      }
+    }
+  ],
+  "multi_nonlinear_300": {
+    "original": {
+      "solved": false,
+      "evals": 400,
+      "used": false
+    },
+    "diversity": {
+      "solved": true,
+      "evals": 16,
+      "used": true
+    }
+  },
+  "chronology_300": {
+    "first": {
+      "solved": true,
+      "evals": 6,
+      "ms": 1.96,
+      "used": true
+    },
+    "middle": {
+      "solved": true,
+      "evals": 6,
+      "ms": 1.93,
+      "used": true
+    },
+    "last": {
+      "solved": true,
+      "evals": 6,
+      "ms": 1.67,
+      "used": true
+    }
+  },
+  "corrected_stat_72": {
+    "bidirectional": {
+      "correct": 40,
+      "total": 72,
+      "cands": 17233,
+      "ops": 570504,
+      "ms": 1534.57
+    },
+    "statistical_fixed": {
+      "correct": 42,
+      "total": 72,
+      "cands": 17457,
+      "ops": 504738,
+      "ms": 1451.4
+    },
+    "hybrid_fixed": {
+      "correct": 42,
+      "total": 72,
+      "cands": 16354,
+      "ops": 544152,
+      "ms": 1485.03
+    }
+  }
+}

@@ -132,6 +132,7 @@ class UnifiedScheduler:
         keep_alternatives: int = 1,
         residual_join: bool = False,
         op_stats: dict[str, list[int]] | None = None,
+        diversity_activation: bool = False,
     ) -> None:
         self.lib = lib
         self.domains = domains or {}
@@ -143,18 +144,46 @@ class UnifiedScheduler:
         self.max_depth = max_depth
         self.max_bwd_depth = max_bwd_depth
         self.keep_alternatives = max(1, keep_alternatives)
-        # Optional statistical guidance table: op_or_tok -> [hits, attempts]
+        # Optional statistical guidance table: op_or_tok -> [successes, failures]
         self.op_stats: dict[str, list[int]] = op_stats if op_stats is not None else {}
+        self.diversity_activation = diversity_activation
 
     def _stat_bonus(self, key: str) -> int:
         if self.policy not in ("statistical_guided", "hybrid_guided"):
             return 0
-        ok, att = self.op_stats.get(key, [0, 0])
-        if att == 0:
+        ok, fail = self.op_stats.get(key, [0, 0])
+        total = ok + fail
+        if total == 0:
             return 0
-        # Laplace-smoothed empirical utility converted to small integer priority shift (-2..+1)
-        rate = (ok + 1.0) / (att + 2.0)
+        # Cycle 38 fix: explicit [successes, failures] semantics — strictly bounded in (0, 1)!
+        rate = (ok + 1.0) / (total + 2.0)
         return -2 if rate >= 0.7 else (-1 if rate >= 0.5 else 1)
+
+    def _select_diverse_unary(self, unary_toks: list[tuple[str, int]], limit: int = 12) -> list[tuple[str, int]]:
+        """Round-robin unary capabilities across derived structural families `(is_linear, op_root)`."""
+        if not self.diversity_activation or len(unary_toks) <= limit or self.lib is None:
+            return sorted(unary_toks, key=lambda x: (x[1], x[0]))[:limit]
+        families: dict[tuple[bool, str], list[tuple[str, int]]] = {}
+        for tid, ec in sorted(unary_toks, key=lambda x: (x[1], x[0])):
+            tok = self.lib.tokens[tid]
+            op_r = tok.template.op if isinstance(tok.template, E) else "CONST"
+            is_lin = _derive_linear_inverse(tid, self.lib) is not None
+            families.setdefault((is_lin, op_r), []).append((tid, ec))
+        ordered_fams = [families[k] for k in sorted(families)]
+        out: list[tuple[str, int]] = []
+        r = 0
+        while len(out) < limit:
+            progressed = False
+            for fam in ordered_fams:
+                if r < len(fam):
+                    progressed = True
+                    out.append(fam[r])
+                    if len(out) >= limit:
+                        break
+            if not progressed:
+                break
+            r += 1
+        return out
 
     def _eval_expr(self, expr: E, envs: list[dict[str, Any]], domain: str, w: Work) -> tuple[Any, ...] | None:
         if domain == "number":
@@ -227,7 +256,10 @@ class UnifiedScheduler:
         if self.lib is not None:
             if self.index and domain == "number":
                 for arity in (1, 2, 3):
-                    found, info = self.index.retrieve(demos, arity, limit=12)
+                    try:
+                        found, info = self.index.retrieve(demos, arity, limit=12, diversify=self.diversity_activation)
+                    except TypeError:
+                        found, info = self.index.retrieve(demos, arity, limit=12)
                     ids.extend(found)
                     w.retrieved += info["visited"]
                 if self.recent_reserve > 0:
@@ -358,7 +390,7 @@ class UnifiedScheduler:
             t_sig = _expr_signature(t.expr)
             # Unary acquired calls (direct CALL over a leaf gets shallow priority so high-value
             # acquired abstractions like C(x) aren't starved behind every raw primitive!)
-            for tid, ec in sorted(unary_toks, key=lambda x: (x[1], x[0]))[:12]:
+            for tid, ec in self._select_diverse_unary(unary_toks, 12):
                 if t.depth == 0:
                     p = 1
                 else:

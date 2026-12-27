@@ -1,0 +1,101 @@
+{
+  "experiment": "cycle38_depth16_bitlength_autopsy",
+  "stages": [
+    {
+      "stage": 0,
+      "name": "s0_affine",
+      "value_at_4_bit_length": 4,
+      "decimal_digits": 2
+    },
+    {
+      "stage": 1,
+      "name": "s1_sq",
+      "value_at_4_bit_length": 7,
+      "decimal_digits": 3
+    },
+    {
+      "stage": 2,
+      "name": "s2_add",
+      "value_at_4_bit_length": 7,
+      "decimal_digits": 3
+    },
+    {
+      "stage": 3,
+      "name": "s3_dbl",
+      "value_at_4_bit_length": 8,
+      "decimal_digits": 3
+    },
+    {
+      "stage": 4,
+      "name": "s4_sq",
+      "value_at_4_bit_length": 16,
+      "decimal_digits": 5
+    },
+    {
+      "stage": 5,
+      "name": "s5_add",
+      "value_at_4_bit_length": 16,
+      "decimal_digits": 5
+    },
+    {
+      "stage": 6,
+      "name": "s6_dbl",
+      "value_at_4_bit_length": 17,
+      "decimal_digits": 6
+    },
+    {
+      "stage": 7,
+      "name": "s7_sq",
+      "value_at_4_bit_length": 34,
+      "decimal_digits": 11
+    },
+    {
+      "stage": 8,
+      "name": "s8_add",
+      "value_at_4_bit_length": 34,
+      "decimal_digits": 11
+    },
+    {
+      "stage": 9,
+      "name": "s9_dbl",
+      "value_at_4_bit_length": 35,
+      "decimal_digits": 11
+    },
+    {
+      "stage": 10,
+      "name": "s10_sq",
+      "value_at_4_bit_length": 70,
+      "decimal_digits": 21
+    },
+    {
+      "stage": 11,
+      "name": "s11_add",
+      "value_at_4_bit_length": 70,
+      "decimal_digits": 21
+    },
+    {
+      "stage": 12,
+      "name": "s12_dbl",
+      "value_at_4_bit_length": 71,
+      "decimal_digits": 22
+    },
+    {
+      "stage": 13,
+      "name": "s13_sq",
+      "value_at_4_bit_length": 142,
+      "decimal_digits": 43
+    },
+    {
+      "stage": 14,
+      "name": "s14_add",
+      "value_at_4_bit_length": 142,
+      "decimal_digits": 43
+    },
+    {
+      "stage": 15,
+      "name": "s15_dbl",
+      "value_at_4_bit_length": 143,
+      "decimal_digits": 43
+    }
+  ]
+}
