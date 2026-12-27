@@ -489,6 +489,33 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertEqual(pred3, t_3op.test_out)
         self.assertIsNotNone(prog3)
 
+    def test_autoresearch_cycle7_semantic_codec_and_ceiling(self) -> None:
+        from concept.architecture.nano import QuarkNano
+        from concept.benchmarks.intelligence.arc_ceiling import generate_ceiling_tasks
+        from concept.codec.semantic_codec import parse_query_en, parse_rule_en, render_result_en, render_rule_en
+        from concept.ontology.schema import TruthStatus
+
+        reg = build_genesis_registry()
+        uid_to_idx = {p.uid: i for i, p in enumerate(reg.primitives.all_primitives())}
+        nano = QuarkNano(reg.primitives, uid_to_idx, dim=4)
+
+        r1 = parse_rule_en("If A and B then C.", "r1")
+        r2 = parse_rule_en("If C and not G then D.", "r2")
+        self.assertIsNotNone(r1)
+        self.assertIsNotNone(r2)
+        self.assertEqual(render_rule_en(r1), "If A and B then C.")
+        nano.register_rule(r1)
+        nano.register_rule(r2)
+
+        q = parse_query_en("Is D true?")
+        self.assertEqual(q, "D")
+        self.assertIn("Yes, D is true", render_result_en(q, nano.query_deduce({"A", "B"}, q)))
+        self.assertIn("Unknown", render_result_en(q, nano.query_deduce({"A", "B", "G"}, q)))
+        self.assertIn("Disputed", render_result_en(q, nano.query_deduce({"A", "B"}, q, negated_facts={"D"})))
+
+        ceiling_tasks = generate_ceiling_tasks(seed=77)
+        self.assertEqual(len({t.level for t in ceiling_tasks}), 6)
+
 
 if __name__ == "__main__":
     unittest.main()

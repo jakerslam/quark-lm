@@ -1,0 +1,10 @@
+{
+  "rule_round_trip_acc": 1.0,
+  "relation_parse_ok": true,
+  "en_answers": {
+    "positive_chain": "Yes, F is true (3 step(s)).",
+    "exception_blocked": "Unknown: insufficient evidence to determine F.",
+    "disputed_conflict": "Disputed: F is both derived and explicitly negated."
+  },
+  "epistemic_ok": true
+}

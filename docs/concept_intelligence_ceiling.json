@@ -1,0 +1,32 @@
+{
+  "L1_single_op": {
+    "n_tasks": 4,
+    "exact_grid_solve_rate": 1,
+    "mean_evals": 3.2
+  },
+  "L2_two_op": {
+    "n_tasks": 4,
+    "exact_grid_solve_rate": 1,
+    "mean_evals": 38
+  },
+  "L3_three_op": {
+    "n_tasks": 4,
+    "exact_grid_solve_rate": 1,
+    "mean_evals": 275.2
+  },
+  "L4_object_specific": {
+    "n_tasks": 4,
+    "exact_grid_solve_rate": 0,
+    "mean_evals": 584
+  },
+  "L5_conditional": {
+    "n_tasks": 4,
+    "exact_grid_solve_rate": 0,
+    "mean_evals": 584
+  },
+  "L6_depth4_comp": {
+    "n_tasks": 4,
+    "exact_grid_solve_rate": 0,
+    "mean_evals": 584
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "cycle": "autoresearch_cycle_7_intelligence_ceiling",
+  "track1_ceiling": {
+    "L1_single_op": {
+      "n_tasks": 4,
+      "exact_grid_solve_rate": 1,
+      "mean_evals": 3.2
+    },
+    "L2_two_op": {
+      "n_tasks": 4,
+      "exact_grid_solve_rate": 1,
+      "mean_evals": 38
+    },
+    "L3_three_op": {
+      "n_tasks": 4,
+      "exact_grid_solve_rate": 1,
+      "mean_evals": 275.2
+    },
+    "L4_object_specific": {
+      "n_tasks": 4,
+      "exact_grid_solve_rate": 0,
+      "mean_evals": 584
+    },
+    "L5_conditional": {
+      "n_tasks": 4,
+      "exact_grid_solve_rate": 0,
+      "mean_evals": 584
+    },
+    "L6_depth4_comp": {
+      "n_tasks": 4,
+      "exact_grid_solve_rate": 0,
+      "mean_evals": 584
+    }
+  },
+  "track2_cumulative_120": {
+    "n_problems": 120,
+    "macros_learned": 34,
+    "final_library_size": 42,
+    "overall_fresh_mean_evals": 126.4,
+    "overall_cumulative_mean_evals": 69.4,
+    "overall_speedup": 1.82,
+    "buckets": {
+      "1-20": {
+        "fresh_mean_evals": 63.0,
+        "cumulative_mean_evals": 58.4,
+        "speedup": 1.08
+      },
+      "21-40": {
+        "fresh_mean_evals": 125.1,
+        "cumulative_mean_evals": 122.8,
+        "speedup": 1.02
+      },
+      "41-60": {
+        "fresh_mean_evals": 157.2,
+        "cumulative_mean_evals": 116.7,
+        "speedup": 1.35
+      },
+      "61-80": {
+        "fresh_mean_evals": 115.5,
+        "cumulative_mean_evals": 30.6,
+        "speedup": 3.77
+      },
+      "81-100": {
+        "fresh_mean_evals": 126.3,
+        "cumulative_mean_evals": 59.7,
+        "speedup": 2.12
+      },
+      "101-120": {
+        "fresh_mean_evals": 171.3,
+        "cumulative_mean_evals": 27.9,
+        "speedup": 6.13
+      }
+    }
+  },
+  "track3_neural_grid_golf": {
+    "rot90": {
+      "quark_symbolic_0param": {
+        "params": 0,
+        "exact_grid_acc": 1.0,
+        "cell_acc": 1.0
+      },
+      "mlp_~1k": {
+        "params": 1354,
+        "exact_grid_acc": 0.0,
+        "cell_acc": 0.5969
+      },
+      "mlp_~10k": {
+        "params": 9868,
+        "exact_grid_acc": 0.93,
+        "cell_acc": 0.995
+      },
+      "mlp_~100k": {
+        "params": 99136,
+        "exact_grid_acc": 0.99,
+        "cell_acc": 0.9994
+      }
+    },
+    "gravity": {
+      "quark_symbolic_0param": {
+        "params": 0,
+        "exact_grid_acc": 1.0,
+        "cell_acc": 1.0
+      },
+      "mlp_~1k": {
+        "params": 1354,
+        "exact_grid_acc": 0.0,
+        "cell_acc": 0.7119
+      },
+      "mlp_~10k": {
+        "params": 9868,
+        "exact_grid_acc": 0.09,
+        "cell_acc": 0.8375
+      },
+      "mlp_~100k": {
+        "params": 99136,
+        "exact_grid_acc": 0.1,
+        "cell_acc": 0.8556
+      }
+    }
+  },
+  "track4_semantic_codec": {
+    "rule_round_trip_acc": 1.0,
+    "relation_parse_ok": true,
+    "en_answers": {
+      "positive_chain": "Yes, F is true (3 step(s)).",
+      "exception_blocked": "Unknown: insufficient evidence to determine F.",
+      "disputed_conflict": "Disputed: F is both derived and explicitly negated."
+    },
+    "epistemic_ok": true
+  }
+}

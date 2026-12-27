@@ -1,0 +1,46 @@
+{
+  "rot90": {
+    "quark_symbolic_0param": {
+      "params": 0,
+      "exact_grid_acc": 1.0,
+      "cell_acc": 1.0
+    },
+    "mlp_~1k": {
+      "params": 1354,
+      "exact_grid_acc": 0.0,
+      "cell_acc": 0.5969
+    },
+    "mlp_~10k": {
+      "params": 9868,
+      "exact_grid_acc": 0.93,
+      "cell_acc": 0.995
+    },
+    "mlp_~100k": {
+      "params": 99136,
+      "exact_grid_acc": 0.99,
+      "cell_acc": 0.9994
+    }
+  },
+  "gravity": {
+    "quark_symbolic_0param": {
+      "params": 0,
+      "exact_grid_acc": 1.0,
+      "cell_acc": 1.0
+    },
+    "mlp_~1k": {
+      "params": 1354,
+      "exact_grid_acc": 0.0,
+      "cell_acc": 0.7119
+    },
+    "mlp_~10k": {
+      "params": 9868,
+      "exact_grid_acc": 0.09,
+      "cell_acc": 0.8375
+    },
+    "mlp_~100k": {
+      "params": 99136,
+      "exact_grid_acc": 0.1,
+      "cell_acc": 0.8556
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "n_problems": 120,
+  "macros_learned": 34,
+  "final_library_size": 42,
+  "overall_fresh_mean_evals": 126.4,
+  "overall_cumulative_mean_evals": 69.4,
+  "overall_speedup": 1.82,
+  "buckets": {
+    "1-20": {
+      "fresh_mean_evals": 63.0,
+      "cumulative_mean_evals": 58.4,
+      "speedup": 1.08
+    },
+    "21-40": {
+      "fresh_mean_evals": 125.1,
+      "cumulative_mean_evals": 122.8,
+      "speedup": 1.02
+    },
+    "41-60": {
+      "fresh_mean_evals": 157.2,
+      "cumulative_mean_evals": 116.7,
+      "speedup": 1.35
+    },
+    "61-80": {
+      "fresh_mean_evals": 115.5,
+      "cumulative_mean_evals": 30.6,
+      "speedup": 3.77
+    },
+    "81-100": {
+      "fresh_mean_evals": 126.3,
+      "cumulative_mean_evals": 59.7,
+      "speedup": 2.12
+    },
+    "101-120": {
+      "fresh_mean_evals": 171.3,
+      "cumulative_mean_evals": 27.9,
+      "speedup": 6.13
+    }
+  }
+}
