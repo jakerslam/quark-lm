@@ -364,26 +364,59 @@ class ConsolidatingLearner:
                 continue
 
     def serialize(self):
-        import json
-        from concept.tokens.canonical_storage import split, serialize
-        active, archive = split(self.graph)
-        return serialize({"active":active,"archive":archive,"learner":{
-            "events":self.events,"seconds":self.seconds,"costs":self.costs,
-            "index_seconds":self.index_seconds}})
+        """Persist complete learner state using the lossless Cycle 31.1 canonical DAG format (schema v32)."""
+        from concept.tokens.canonical_dag import pack_recursive_library
+        metadata = {
+            "events": self.events,
+            "seconds": self.seconds,
+            "costs": self.costs,
+            "index_seconds": self.index_seconds,
+        }
+        return pack_recursive_library(
+            self.graph,
+            share_evidence=True,
+            incremental_history=True,
+            learner_metadata=metadata,
+        ).to_json()
 
     @classmethod
     def restore(cls, text):
+        """Restore schema v32 canonical DAG packages OR explicitly migrate legacy Cycle 30 packages."""
         import json
-        from concept.tokens.canonical_storage import join
+        from concept.tokens.canonical_dag import SCHEMA_VERSION, unpack_recursive_library
         raw = json.loads(text)
-        graph = RecursiveLibrary.restore(json.dumps(join(raw["active"],raw["archive"])))
-        learner = cls(graph)
-        metadata = raw["learner"]
-        learner.events = metadata["events"]
-        learner.seconds = metadata["seconds"]
-        learner.costs = metadata["costs"]
-        learner.index_seconds = metadata["index_seconds"]
-        return learner
+        if raw.get("v") == SCHEMA_VERSION:
+            graph, metadata = unpack_recursive_library(raw, return_metadata=True)
+            # Re-intern runtime AST nodes so restored graph shares Python objects too!
+            for sid, s in graph.sources.items():
+                s.body = graph.intern(s.body)
+                s.original = graph.intern(s.original)
+            for tid, tok in graph.lib.tokens.items():
+                tok.template = graph.intern(tok.template)
+            learner = cls(graph)
+            if metadata is not None:
+                learner.events = metadata["events"]
+                learner.seconds = metadata["seconds"]
+                learner.costs = metadata["costs"]
+                learner.index_seconds = metadata["index_seconds"]
+            return learner
+        if "active" in raw and "archive" in raw:
+            # Explicit legacy Cycle 30 migration path
+            from concept.tokens.canonical_storage import join
+            graph = RecursiveLibrary.restore(json.dumps(join(raw["active"], raw["archive"])))
+            for sid, s in graph.sources.items():
+                s.body = graph.intern(s.body)
+                s.original = graph.intern(s.original)
+            for tid, tok in graph.lib.tokens.items():
+                tok.template = graph.intern(tok.template)
+            learner = cls(graph)
+            metadata = raw["learner"]
+            learner.events = metadata["events"]
+            learner.seconds = metadata["seconds"]
+            learner.costs = metadata["costs"]
+            learner.index_seconds = metadata["index_seconds"]
+            return learner
+        raise ValueError(f"unsupported_learner_format:{sorted(raw.keys())}")
 
     def solve(self, demos, names, domain="number", excluded=frozenset(), recent_reserve=0):
         t = time.perf_counter()

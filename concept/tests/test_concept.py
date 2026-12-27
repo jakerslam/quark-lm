@@ -1476,6 +1476,56 @@ class TestQuarkConcept(unittest.TestCase):
         c_res = Constructor(g.lib, g.domains, recent_reserve=8)
         self.assertEqual(c_res.recent_reserve, 8)
 
+    def test_autoresearch_cycle31_1_lossless_canonical_and_integrity(self) -> None:
+        from fractions import Fraction
+        import json
+        from concept.benchmarks.cycle29_tasks import X, op
+        from concept.tokens.canonical_dag import SCHEMA_VERSION, pack_recursive_library, unpack_recursive_library, verify_dag_roundtrip
+        from concept.tokens.constructive_reasoner import ConsolidatingLearner
+        from concept.tokens.recursive_library import RecursiveLibrary, scope_math
+
+        # 1. Runtime hash-consing yields 0 duplicate runtime objects
+        g = RecursiveLibrary()
+        body = scope_math(op("ADD", op("MUL", X, 2), 3))
+        val = [({"x": Fraction(v)}, Fraction(2 * v + 3)) for v in (1, 2, 3)]
+        for i in range(10):
+            g.add_source(f"s_{i}", body, "number", "src:t", val)
+        self.assertEqual(g.runtime_sharing_stats()["duplicate_runtime_objects"], 0)
+        self.assertIs(g.sources["s_0"].body, g.sources["s_9"].body)
+
+        # 2. Lossless preservation of custom rich event metadata + learner default v32 serialization
+        g.events.append({"kind": "audit_note", "details": {"support": 3, "tags": ["a", "b"], "ok": True}})
+        meta = {"events": [{"kind": "promoted", "step": 1}], "seconds": {"search": 0.1}, "costs": {"validation_calls": 2}, "index_seconds": 0.01}
+        pkg = pack_recursive_library(g, learner_metadata=meta)
+        rt = verify_dag_roundtrip(g, pkg, learner_metadata=meta)
+        self.assertTrue(rt["ok"])
+        self.assertTrue(rt["reserialize_stable"])
+
+        learner = ConsolidatingLearner(g)
+        txt = learner.serialize()
+        self.assertEqual(json.loads(txt)["v"], SCHEMA_VERSION)
+        restored = ConsolidatingLearner.restore(txt)
+        self.assertEqual(restored.graph.events[-1]["details"]["tags"], ["a", "b"])
+        self.assertEqual(restored.graph.runtime_sharing_stats()["duplicate_runtime_objects"], 0)
+
+        # 3. Integrity rejections: bad schema, cyclic node, out-of-bounds node & string index
+        bad_schema = dict(pkg.payload, v=999)
+        with self.assertRaises(ValueError):
+            unpack_recursive_library(bad_schema)
+        bad_idx = json.loads(pkg.to_json())
+        bad_idx["r"][0][1] = 999999
+        with self.assertRaises(ValueError):
+            unpack_recursive_library(bad_idx)
+        bad_cycle = json.loads(pkg.to_json())
+        bad_cycle["n"].append([0, len(bad_cycle["n"])])  # self-cycle!
+        bad_cycle["r"][0][1] = len(bad_cycle["n"]) - 1
+        with self.assertRaises(ValueError):
+            unpack_recursive_library(bad_cycle)
+        bad_ev = json.loads(pkg.to_json())
+        bad_ev["r"][0][6] = 999999
+        with self.assertRaises(ValueError):
+            unpack_recursive_library(bad_ev)
+
 
 if __name__ == "__main__":
     unittest.main()

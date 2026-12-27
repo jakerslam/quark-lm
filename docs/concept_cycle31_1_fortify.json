@@ -1,0 +1,427 @@
+{
+  "cycle": "31.1",
+  "schema_version": 32,
+  "states_migrated": 9,
+  "all_roundtrips_ok": true,
+  "all_existing_exec_ok": true,
+  "all_continued_learning_ok": true,
+  "all_zero_duplicate_runtime_objs": true,
+  "mean_state_reduction_raw_pct": 41.55,
+  "mean_state_reduction_gzip_pct": 30.06,
+  "states": [
+    {
+      "suite": "primary",
+      "seed": 3001,
+      "file": "concept_cycle30_state_primary_3001.json",
+      "c30_raw_bytes": 36952,
+      "c30_gzip_bytes": 4467,
+      "c31_1_lossless_raw_bytes": 21662,
+      "c31_1_lossless_gzip_bytes": 3140,
+      "reduction_raw_pct": 41.38,
+      "reduction_gzip_pct": 29.71,
+      "runtime_sharing": {
+        "total_runtime_refs": 177,
+        "unique_python_objects": 71,
+        "unique_structural_subtrees": 71,
+        "duplicate_runtime_objects": 0,
+        "sharing_ratio": 0.5989
+      },
+      "verify_roundtrip": {
+        "ok": true,
+        "schema_version": 32,
+        "sources_checked": 31,
+        "tokens_checked": 22,
+        "journal_checked": 0,
+        "events_checked": 34,
+        "learner_metadata_checked": true,
+        "reserialize_stable": true
+      },
+      "existing_exec_ok": true,
+      "new_token_promoted": "tok:learn:58ea49088a5859b698df",
+      "continued_learning_ok": true,
+      "timings_ms": {
+        "restore_c30": 17.37,
+        "save_c31_1": 9.88,
+        "restore_c31_1": 10.41
+      }
+    },
+    {
+      "suite": "primary",
+      "seed": 3002,
+      "file": "concept_cycle30_state_primary_3002.json",
+      "c30_raw_bytes": 37458,
+      "c30_gzip_bytes": 4591,
+      "c31_1_lossless_raw_bytes": 21777,
+      "c31_1_lossless_gzip_bytes": 3139,
+      "reduction_raw_pct": 41.86,
+      "reduction_gzip_pct": 31.63,
+      "runtime_sharing": {
+        "total_runtime_refs": 184,
+        "unique_python_objects": 76,
+        "unique_structural_subtrees": 76,
+        "duplicate_runtime_objects": 0,
+        "sharing_ratio": 0.587
+      },
+      "verify_roundtrip": {
+        "ok": true,
+        "schema_version": 32,
+        "sources_checked": 31,
+        "tokens_checked": 22,
+        "journal_checked": 0,
+        "events_checked": 34,
+        "learner_metadata_checked": true,
+        "reserialize_stable": true
+      },
+      "existing_exec_ok": true,
+      "new_token_promoted": "tok:learn:58ea49088a5859b698df",
+      "continued_learning_ok": true,
+      "timings_ms": {
+        "restore_c30": 13.39,
+        "save_c31_1": 10.48,
+        "restore_c31_1": 12.32
+      }
+    },
+    {
+      "suite": "primary",
+      "seed": 3003,
+      "file": "concept_cycle30_state_primary_3003.json",
+      "c30_raw_bytes": 35352,
+      "c30_gzip_bytes": 4253,
+      "c31_1_lossless_raw_bytes": 20846,
+      "c31_1_lossless_gzip_bytes": 2998,
+      "reduction_raw_pct": 41.03,
+      "reduction_gzip_pct": 29.51,
+      "runtime_sharing": {
+        "total_runtime_refs": 172,
+        "unique_python_objects": 65,
+        "unique_structural_subtrees": 65,
+        "duplicate_runtime_objects": 0,
+        "sharing_ratio": 0.6221
+      },
+      "verify_roundtrip": {
+        "ok": true,
+        "schema_version": 32,
+        "sources_checked": 30,
+        "tokens_checked": 21,
+        "journal_checked": 0,
+        "events_checked": 33,
+        "learner_metadata_checked": true,
+        "reserialize_stable": true
+      },
+      "existing_exec_ok": true,
+      "new_token_promoted": "tok:learn:58ea49088a5859b698df",
+      "continued_learning_ok": true,
+      "timings_ms": {
+        "restore_c30": 17.34,
+        "save_c31_1": 11.33,
+        "restore_c31_1": 14.73
+      }
+    },
+    {
+      "suite": "confirmation",
+      "seed": 3101,
+      "file": "concept_cycle30_state_confirmation_3101.json",
+      "c30_raw_bytes": 35260,
+      "c30_gzip_bytes": 4318,
+      "c31_1_lossless_raw_bytes": 20450,
+      "c31_1_lossless_gzip_bytes": 3001,
+      "reduction_raw_pct": 42.0,
+      "reduction_gzip_pct": 30.5,
+      "runtime_sharing": {
+        "total_runtime_refs": 162,
+        "unique_python_objects": 69,
+        "unique_structural_subtrees": 69,
+        "duplicate_runtime_objects": 0,
+        "sharing_ratio": 0.5741
+      },
+      "verify_roundtrip": {
+        "ok": true,
+        "schema_version": 32,
+        "sources_checked": 30,
+        "tokens_checked": 21,
+        "journal_checked": 0,
+        "events_checked": 33,
+        "learner_metadata_checked": true,
+        "reserialize_stable": true
+      },
+      "existing_exec_ok": true,
+      "new_token_promoted": "tok:learn:58ea49088a5859b698df",
+      "continued_learning_ok": true,
+      "timings_ms": {
+        "restore_c30": 12.46,
+        "save_c31_1": 9.79,
+        "restore_c31_1": 14.35
+      }
+    },
+    {
+      "suite": "confirmation",
+      "seed": 3102,
+      "file": "concept_cycle30_state_confirmation_3102.json",
+      "c30_raw_bytes": 36611,
+      "c30_gzip_bytes": 4421,
+      "c31_1_lossless_raw_bytes": 21442,
+      "c31_1_lossless_gzip_bytes": 3136,
+      "reduction_raw_pct": 41.43,
+      "reduction_gzip_pct": 29.07,
+      "runtime_sharing": {
+        "total_runtime_refs": 187,
+        "unique_python_objects": 68,
+        "unique_structural_subtrees": 68,
+        "duplicate_runtime_objects": 0,
+        "sharing_ratio": 0.6364
+      },
+      "verify_roundtrip": {
+        "ok": true,
+        "schema_version": 32,
+        "sources_checked": 31,
+        "tokens_checked": 22,
+        "journal_checked": 0,
+        "events_checked": 34,
+        "learner_metadata_checked": true,
+        "reserialize_stable": true
+      },
+      "existing_exec_ok": true,
+      "new_token_promoted": "tok:learn:58ea49088a5859b698df",
+      "continued_learning_ok": true,
+      "timings_ms": {
+        "restore_c30": 12.66,
+        "save_c31_1": 11.42,
+        "restore_c31_1": 11.38
+      }
+    },
+    {
+      "suite": "confirmation",
+      "seed": 3103,
+      "file": "concept_cycle30_state_confirmation_3103.json",
+      "c30_raw_bytes": 37168,
+      "c30_gzip_bytes": 4532,
+      "c31_1_lossless_raw_bytes": 21635,
+      "c31_1_lossless_gzip_bytes": 3119,
+      "reduction_raw_pct": 41.79,
+      "reduction_gzip_pct": 31.18,
+      "runtime_sharing": {
+        "total_runtime_refs": 183,
+        "unique_python_objects": 74,
+        "unique_structural_subtrees": 74,
+        "duplicate_runtime_objects": 0,
+        "sharing_ratio": 0.5956
+      },
+      "verify_roundtrip": {
+        "ok": true,
+        "schema_version": 32,
+        "sources_checked": 31,
+        "tokens_checked": 22,
+        "journal_checked": 0,
+        "events_checked": 34,
+        "learner_metadata_checked": true,
+        "reserialize_stable": true
+      },
+      "existing_exec_ok": true,
+      "new_token_promoted": "tok:learn:58ea49088a5859b698df",
+      "continued_learning_ok": true,
+      "timings_ms": {
+        "restore_c30": 15.11,
+        "save_c31_1": 9.98,
+        "restore_c31_1": 9.94
+      }
+    },
+    {
+      "suite": "confirmation_v2",
+      "seed": 3201,
+      "file": "concept_cycle30_state_confirmation_v2_3201.json",
+      "c30_raw_bytes": 33342,
+      "c30_gzip_bytes": 4034,
+      "c31_1_lossless_raw_bytes": 19639,
+      "c31_1_lossless_gzip_bytes": 2926,
+      "reduction_raw_pct": 41.1,
+      "reduction_gzip_pct": 27.47,
+      "runtime_sharing": {
+        "total_runtime_refs": 154,
+        "unique_python_objects": 59,
+        "unique_structural_subtrees": 59,
+        "duplicate_runtime_objects": 0,
+        "sharing_ratio": 0.6169
+      },
+      "verify_roundtrip": {
+        "ok": true,
+        "schema_version": 32,
+        "sources_checked": 29,
+        "tokens_checked": 20,
+        "journal_checked": 0,
+        "events_checked": 32,
+        "learner_metadata_checked": true,
+        "reserialize_stable": true
+      },
+      "existing_exec_ok": true,
+      "new_token_promoted": "tok:learn:58ea49088a5859b698df",
+      "continued_learning_ok": true,
+      "timings_ms": {
+        "restore_c30": 17.63,
+        "save_c31_1": 10.26,
+        "restore_c31_1": 8.94
+      }
+    },
+    {
+      "suite": "confirmation_v2",
+      "seed": 3202,
+      "file": "concept_cycle30_state_confirmation_v2_3202.json",
+      "c30_raw_bytes": 37423,
+      "c30_gzip_bytes": 4559,
+      "c31_1_lossless_raw_bytes": 21897,
+      "c31_1_lossless_gzip_bytes": 3155,
+      "reduction_raw_pct": 41.49,
+      "reduction_gzip_pct": 30.8,
+      "runtime_sharing": {
+        "total_runtime_refs": 183,
+        "unique_python_objects": 74,
+        "unique_structural_subtrees": 74,
+        "duplicate_runtime_objects": 0,
+        "sharing_ratio": 0.5956
+      },
+      "verify_roundtrip": {
+        "ok": true,
+        "schema_version": 32,
+        "sources_checked": 31,
+        "tokens_checked": 22,
+        "journal_checked": 0,
+        "events_checked": 34,
+        "learner_metadata_checked": true,
+        "reserialize_stable": true
+      },
+      "existing_exec_ok": true,
+      "new_token_promoted": "tok:learn:58ea49088a5859b698df",
+      "continued_learning_ok": true,
+      "timings_ms": {
+        "restore_c30": 15.04,
+        "save_c31_1": 10.16,
+        "restore_c31_1": 11.32
+      }
+    },
+    {
+      "suite": "confirmation_v2",
+      "seed": 3203,
+      "file": "concept_cycle30_state_confirmation_v2_3203.json",
+      "c30_raw_bytes": 34184,
+      "c30_gzip_bytes": 4215,
+      "c31_1_lossless_raw_bytes": 19882,
+      "c31_1_lossless_gzip_bytes": 2922,
+      "reduction_raw_pct": 41.84,
+      "reduction_gzip_pct": 30.68,
+      "runtime_sharing": {
+        "total_runtime_refs": 153,
+        "unique_python_objects": 67,
+        "unique_structural_subtrees": 67,
+        "duplicate_runtime_objects": 0,
+        "sharing_ratio": 0.5621
+      },
+      "verify_roundtrip": {
+        "ok": true,
+        "schema_version": 32,
+        "sources_checked": 29,
+        "tokens_checked": 20,
+        "journal_checked": 0,
+        "events_checked": 32,
+        "learner_metadata_checked": true,
+        "reserialize_stable": true
+      },
+      "existing_exec_ok": true,
+      "new_token_promoted": "tok:learn:58ea49088a5859b698df",
+      "continued_learning_ok": true,
+      "timings_ms": {
+        "restore_c30": 11.21,
+        "save_c31_1": 11.31,
+        "restore_c31_1": 13.24
+      }
+    }
+  ],
+  "synthetic_at_300": [
+    {
+      "workload": "repeated",
+      "volume": 300,
+      "naive_bytes": 69191,
+      "c30_complete_bytes": 122461,
+      "c30_gzip_bytes": 3365,
+      "c31_1_lossless_complete_bytes": 22243,
+      "c31_1_lossless_gzip_bytes": 2445,
+      "reduction_vs_c30_pct": 81.84,
+      "reduction_vs_naive_pct": 67.85,
+      "runtime_sharing": {
+        "total_runtime_refs": 1200,
+        "unique_python_objects": 2,
+        "unique_structural_subtrees": 2,
+        "duplicate_runtime_objects": 0,
+        "sharing_ratio": 0.9983
+      },
+      "unique_nodes": 5,
+      "unique_evidences": 1,
+      "roundtrip_ok": true,
+      "reserialize_stable": true
+    },
+    {
+      "workload": "parameterized",
+      "volume": 300,
+      "naive_bytes": 71273,
+      "c30_complete_bytes": 127799,
+      "c30_gzip_bytes": 5360,
+      "c31_1_lossless_complete_bytes": 29234,
+      "c31_1_lossless_gzip_bytes": 3350,
+      "reduction_vs_c30_pct": 77.13,
+      "reduction_vs_naive_pct": 58.98,
+      "runtime_sharing": {
+        "total_runtime_refs": 1200,
+        "unique_python_objects": 40,
+        "unique_structural_subtrees": 40,
+        "duplicate_runtime_objects": 0,
+        "sharing_ratio": 0.9667
+      },
+      "unique_nodes": 48,
+      "unique_evidences": 35,
+      "roundtrip_ok": true,
+      "reserialize_stable": true
+    },
+    {
+      "workload": "mixed",
+      "volume": 300,
+      "naive_bytes": 69160,
+      "c30_complete_bytes": 149138,
+      "c30_gzip_bytes": 14866,
+      "c31_1_lossless_complete_bytes": 48065,
+      "c31_1_lossless_gzip_bytes": 5736,
+      "reduction_vs_c30_pct": 67.77,
+      "reduction_vs_naive_pct": 30.5,
+      "runtime_sharing": {
+        "total_runtime_refs": 1191,
+        "unique_python_objects": 315,
+        "unique_structural_subtrees": 315,
+        "duplicate_runtime_objects": 0,
+        "sharing_ratio": 0.7355
+      },
+      "unique_nodes": 437,
+      "unique_evidences": 120,
+      "roundtrip_ok": true,
+      "reserialize_stable": true
+    },
+    {
+      "workload": "independent",
+      "volume": 300,
+      "naive_bytes": 73170,
+      "c30_complete_bytes": 176971,
+      "c30_gzip_bytes": 28081,
+      "c31_1_lossless_complete_bytes": 87740,
+      "c31_1_lossless_gzip_bytes": 10458,
+      "reduction_vs_c30_pct": 50.42,
+      "reduction_vs_naive_pct": -19.91,
+      "runtime_sharing": {
+        "total_runtime_refs": 1200,
+        "unique_python_objects": 600,
+        "unique_structural_subtrees": 600,
+        "duplicate_runtime_objects": 0,
+        "sharing_ratio": 0.5
+      },
+      "unique_nodes": 1101,
+      "unique_evidences": 300,
+      "roundtrip_ok": true,
+      "reserialize_stable": true
+    }
+  ]
+}

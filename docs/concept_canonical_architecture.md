@@ -1,23 +1,35 @@
-# Concept Canonical Intelligence Architecture (Cycle 31 Spec)
+# Concept Canonical Intelligence Architecture (Cycle 31.1 Spec)
 
-This document defines enforceable invariants for Concept's persistent representation.
+This document defines enforceable invariants for Concept's canonical **runtime and persistent** representation (schema v32).
 
 ## Core Rule
 
-**The hierarchy IS the knowledge representation — never an extra index layered over duplicated expanded bodies.**
+**The hierarchy IS the knowledge representation — never an extra index or export layer over duplicated expanded bodies.**
 
-## Enforced Invariants (`concept/tokens/canonical_dag.py`)
+## Architectural Layers
 
-- **Invariant A — Structural Uniqueness:** Every AST node (primitive, call, literal, `ParamVar`) is hash-consed by SHA256 digest into ONE table-indexed integer DAG (`n`). Identical canonical structures share a single node ID.
-- **Invariant B — Actual Replacement:** Once validated/factored, sources store their factored root node ID. Full pre-factorization `original` AST copies are NOT duplicated per source.
-- **Invariant C — Recursive Sharing:** Primitives, acquired capabilities, abstractions, and source roots share the same node table `n` at every recursion depth.
-- **Invariant D — Semantic Preservation:** Distinct source IDs, domains, provenance strings, and role labels are preserved via an interned string table (`s`) even when sharing identical computational nodes.
-- **Invariant E — Recoverability:** Incremental journal deltas (`[src_idx, before_node_id]`) losslessly reconstruct prior source states without full AST snapshots.
-- **Invariant F — Complete Accounting:** Nodes (`n`), interned strings (`s`), tokens (`t`), sources (`r`), shared evidence records (`e`), incremental history (`j`), and compact events (`h`) ALL live inside the single serialized JSON envelope. External archives are prohibited for storage claims.
+1. **Canonical Persistent Intelligence (`concept/tokens/canonical_dag.py`, schema v32):**
+   - Single JSON envelope containing:
+     - `s`: interned string table (IDs, ops, domains, provenance, dict keys, string values).
+     - `n`: exact content-checked hash-consed DAG node table (integer indices, full SHA256 + equality check).
+     - `t`: tokens (`template`, `param_names`, `domain`, `dependencies`, `validation_count`, `provenance`, `epistemic_status`, `version`, `uses`).
+     - `r`: sources (`body` root, exact `original` root pointer, `domain`, `provenance`, `evidence` count, `ev_ref`).
+     - `e`: shared evidence pool preserving distinct source→evidence bindings.
+     - `j`: incremental journal deltas (`[src_idx, before_node_id]`).
+     - `h`: **lossless** full `graph.events` encoded via `s` and `n`.
+     - `l`: **lossless** `learner` metadata (`events`, `seconds`, `costs`, `index_seconds`).
+2. **Canonical Runtime Intelligence (`concept/tokens/recursive_library.py`):**
+   - `RecursiveLibrary.intern()` maintains an exact content-keyed runtime pool (`_node_pool`) so identical immutable `ExprNode` subtrees share Python object identity (`duplicate_runtime_objects == 0`).
+3. **Production Persistence (`concept/tokens/constructive_reasoner.py`):**
+   - `ConsolidatingLearner.serialize()` emits schema v32 by default.
+   - `ConsolidatingLearner.restore()` restores schema v32 AND explicitly migrates legacy Cycle 30 `{"active", "archive"}` packages, re-interning all runtime nodes on load.
+4. **Derived Indexes:** `BehaviorIndex` and `FamilyIndex` are derived from canonical tokens and rebuilt on restore — never authoritative copies.
+5. **Temporary Expanded Views:** `graph.expand()` produces expanded views on demand for execution/inspection only.
 
-## Verification
+## Cycle 32 Primary Composition Bottleneck (Accurate Description)
 
-Every canonical package must pass `verify_dag_roundtrip(graph, pkg)` verifying:
-1. Exact expanded AST equivalence for every source.
-2. Exact validation evidence and provenance equality for every source.
-3. Exact historical journal reconstruction.
+`Constructor.solve()` already inserts directly executed learned `CALL` expressions into its forward bank, where they can serve as anchors during recursive refinement. The true remaining limitation is:
+- Learned calls are initially bound primarily to primitive leaves.
+- Learned capabilities are not generally applied to recursively constructed arguments.
+- Recursive `descend()` primarily refines goals through foundational operators.
+- Arbitrary learned capabilities do not yet participate symmetrically in recursive goal construction and inversion.

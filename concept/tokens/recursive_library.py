@@ -173,6 +173,52 @@ class RecursiveLibrary:
         self.domains: dict[str, str] = {}
         self.journal: list[dict] = []
         self.events: list[dict] = []
+        # Cycle 31.1: exact content-keyed runtime hash-consing pool (zero truncated hashes)
+        self._node_pool: dict[tuple, E] = {}
+
+    def intern(self, node):
+        """Return the canonical shared Python `ExprNode` instance for an immutable AST subtree."""
+        if not isinstance(node, E):
+            return node
+        args = tuple(self.intern(a) for a in node.args)
+        # Distinguish bool vs int in Python dict keys (True == 1, False == 0)
+        key_args = tuple((type(a), a) if isinstance(a, (bool, int, Fraction)) else (id(a) if isinstance(a, E) else type(a), a) for a in args)
+        canon_key = (node.op, key_args)
+        existing = self._node_pool.get(canon_key)
+        if existing is not None:
+            return existing
+        shared = E(node.op, args)
+        self._node_pool[canon_key] = shared
+        return shared
+
+    def runtime_sharing_stats(self):
+        """Measure actual Python object-level sharing across sources, tokens & journal."""
+        unique_ids: set[int] = set()
+        structural_keys: set[str] = set()
+        total_refs = 0
+        def visit(n):
+            nonlocal total_refs
+            if isinstance(n, E):
+                total_refs += 1
+                unique_ids.add(id(n))
+                structural_keys.add(key(n))
+                for a in n.args:
+                    visit(a)
+        for s in self.sources.values():
+            visit(s.body)
+            visit(s.original)
+        for t in self.lib.tokens.values():
+            visit(t.template)
+        for j in self.journal:
+            for b in j["before"].values():
+                visit(b)
+        return {
+            "total_runtime_refs": total_refs,
+            "unique_python_objects": len(unique_ids),
+            "unique_structural_subtrees": len(structural_keys),
+            "duplicate_runtime_objects": max(0, len(unique_ids) - len(structural_keys)),
+            "sharing_ratio": round(1.0 - (len(unique_ids) / max(1, total_refs)), 4),
+        }
 
     def validate_tree(self, body, domain, parameters=None):
         """Check scoped leaves, primitive signatures and same-domain calls."""
@@ -297,7 +343,8 @@ class RecursiveLibrary:
         factored = self.reuse(body, domain)
         if self.expand(factored) != self.expand(body):
             raise ValueError("reuse_changed_semantics")
-        body = factored
+        body = self.intern(factored)
+        original = self.intern(original)
         self.sources[sid] = Source(body, domain, provenance, len(validation), original, validation)
         self.events.append({"kind": "source_validated", "source": sid, "evidence": len(validation)})
 
