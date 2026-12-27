@@ -1,0 +1,56 @@
+{
+  "hardware": {
+    "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "torch": "2.10.0",
+    "devices": [
+      "cpu",
+      "mps"
+    ]
+  },
+  "scaling": {
+    "cpu": {
+      "N100_E400": {
+        "full_sparse_median_ms": 1.059,
+        "full_sparse_p90_ms": 1.093,
+        "fixed_k16_median_ms": 0.335,
+        "fixed_k16_p90_ms": 0.346,
+        "indexed_k16_median_ms": 0.21,
+        "indexed_k16_p90_ms": 0.262,
+        "speedup_k16_vs_full": 3.16,
+        "speedup_indexed_vs_full": 5.04
+      },
+      "N1000_E4000": {
+        "full_sparse_median_ms": 4.518,
+        "full_sparse_p90_ms": 4.858,
+        "fixed_k16_median_ms": 0.806,
+        "fixed_k16_p90_ms": 1.616,
+        "indexed_k16_median_ms": 0.304,
+        "indexed_k16_p90_ms": 0.668,
+        "speedup_k16_vs_full": 5.61,
+        "speedup_indexed_vs_full": 14.86
+      }
+    },
+    "mps": {
+      "N100_E400": {
+        "full_sparse_median_ms": 24.344,
+        "full_sparse_p90_ms": 25.07,
+        "fixed_k16_median_ms": 24.543,
+        "fixed_k16_p90_ms": 25.566,
+        "indexed_k16_median_ms": 17.053,
+        "indexed_k16_p90_ms": 18.053,
+        "speedup_k16_vs_full": 0.99,
+        "speedup_indexed_vs_full": 1.43
+      },
+      "N1000_E4000": {
+        "full_sparse_median_ms": 25.883,
+        "full_sparse_p90_ms": 26.432,
+        "fixed_k16_median_ms": 23.378,
+        "fixed_k16_p90_ms": 24.8,
+        "indexed_k16_median_ms": 17.067,
+        "indexed_k16_p90_ms": 18.195,
+        "speedup_k16_vs_full": 1.11,
+        "speedup_indexed_vs_full": 1.52
+      }
+    }
+  }
+}

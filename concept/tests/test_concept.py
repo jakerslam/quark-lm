@@ -295,6 +295,65 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertEqual(u.graph.last_edges_executed, 2)
         self.assertGreaterEqual(hops, 1)
 
+    def test_genesis_iii_1_genuine_sparse_hook_and_integrated(self) -> None:
+        from concept.architecture.integrated_concept import IntegratedQuarkConcept
+        from concept.connectivity.edges import TypedEdge
+        from concept.connectivity.sparse_exec import GenuineSparseGraph
+        from concept.environments.integrated_scene import exact_integrated_oracle, generate_integrated_dataset
+        from concept.environments.rule_families import (
+            build_rule_families,
+            enumerate_binary_domain,
+            functional_equivalence,
+        )
+        from concept.ontology.schema import RelationType
+
+        # 1. Forward-hook proof that ONLY selected 10 edges per example execute (100 total!)
+        edges = [TypedEdge(i % 20, (i + 1) % 20, RelationType.CAUSES if i % 2 == 0 else RelationType.ENABLES) for i in range(100)]
+        g = GenuineSparseGraph(20, 8, edges, context_dim=8)
+        hook_vecs = [0]
+        handles = [op.register_forward_hook(lambda _m, inp, _o: hook_vecs.__setitem__(0, hook_vecs[0] + inp[0].shape[0])) for op in g.rel_ops]
+        x = torch.randn(3, 20, 8)
+        q = torch.randn(3, 8)
+        g.eval()
+        with torch.no_grad():
+            y_sp, counters = g.forward_sparse(x, q, top_k=10)
+        for h in handles:
+            h.remove()
+        with torch.no_grad():
+            y_ref = g.forward_masked_dense_ref(x, q, top_k=10)
+        self.assertEqual(hook_vecs[0], 30)  # 3 examples * 10 edges, NOT 300!
+        self.assertEqual(counters.executed_batch_edge_pairs, 30)
+        self.assertTrue(torch.allclose(y_sp, y_ref, atol=1e-5))
+
+        # 2. Functional rule equivalence across full 2^6=64 domain
+        domain = enumerate_binary_domain(6)
+        r_xor = [r for r in build_rule_families() if r.name == "xor_AB"][0]
+        eq = functional_equivalence(r_xor.eval_vec, lambda v: int(v[0] != v[1]), domain)
+        self.assertTrue(eq["exact_functional_equiv"])
+        self.assertEqual(eq["counterexamples"], 0)
+
+        # 3. Integrated scene oracle & single-loss gradient flow through ALL modules
+        ds = generate_integrated_dataset(4, 20, seed=7)
+        self.assertTrue(all(exact_integrated_oracle(s.entities, s.edges) == s.label for s in ds))
+        reg = build_genesis_registry()
+        prims = reg.primitives.all_primitives()
+        uid_to_idx = {p.uid: i for i, p in enumerate(prims)}
+        m = IntegratedQuarkConcept(reg.primitives, uid_to_idx, dim=16)
+        logits, state = m(
+            torch.randint(0, len(uid_to_idx), (2, 4, 4)),
+            torch.tensor([[0, 1], [1, 2]]),
+            torch.tensor([[1, 2], [2, 3]]),
+            torch.tensor([[0, 1], [0, 1]]),
+            torch.ones(2, 2),
+        )
+        logits.sum().backward()
+        self.assertIsNotNone(m.prim_emb.emb.weight.grad)
+        self.assertIsNotNone(m.bind_proj.weight.grad)
+        self.assertIsNotNone(m.query_vec.grad)
+        self.assertIsNotNone(m.rel_key.weight.grad)
+        self.assertIsNotNone(m.rule_net[0].weight.grad)
+        self.assertEqual(state.total_edges, 4)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,63 @@
+{
+  "fixed_3": {
+    "iid_1_3": {
+      "acc": 1.0,
+      "mean_hops": 2.33
+    },
+    "ood_4_8": {
+      "acc": 0.5,
+      "mean_hops": 3.0
+    },
+    "stress_9_16": {
+      "acc": 0.5,
+      "mean_hops": 3.0
+    }
+  },
+  "fixed_8": {
+    "iid_1_3": {
+      "acc": 1.0,
+      "mean_hops": 2.45
+    },
+    "ood_4_8": {
+      "acc": 1.0,
+      "mean_hops": 6.46
+    },
+    "stress_9_16": {
+      "acc": 0.5,
+      "mean_hops": 8.0
+    }
+  },
+  "fixed_16": {
+    "iid_1_3": {
+      "acc": 1.0,
+      "mean_hops": 2.45
+    },
+    "ood_4_8": {
+      "acc": 1.0,
+      "mean_hops": 6.53
+    },
+    "stress_9_16": {
+      "acc": 1.0,
+      "mean_hops": 12.97
+    }
+  },
+  "frontier_exhausted_16": {
+    "iid_1_3": {
+      "acc": 1.0,
+      "mean_hops": 2.45
+    },
+    "ood_4_8": {
+      "acc": 1.0,
+      "mean_hops": 6.53
+    },
+    "stress_9_16": {
+      "acc": 1.0,
+      "mean_hops": 12.97
+    }
+  },
+  "three_class_counts": {
+    "TRUE": 30,
+    "FALSE": 30,
+    "UNPROVABLE": 30
+  }
+}

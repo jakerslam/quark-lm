@@ -1,0 +1,106 @@
+{
+  "random": {
+    "k=4": {
+      "mean_domain_acc": 0.7604,
+      "version_space_identifiable_rate": 0.0
+    },
+    "k=8": {
+      "mean_domain_acc": 0.9792,
+      "version_space_identifiable_rate": 0.6667
+    },
+    "k=12": {
+      "mean_domain_acc": 1.0,
+      "version_space_identifiable_rate": 0.8333
+    },
+    "k=16": {
+      "mean_domain_acc": 1.0,
+      "version_space_identifiable_rate": 1.0
+    },
+    "k=24": {
+      "mean_domain_acc": 1.0,
+      "version_space_identifiable_rate": 1.0
+    },
+    "k=32": {
+      "mean_domain_acc": 1.0,
+      "version_space_identifiable_rate": 1.0
+    }
+  },
+  "balanced": {
+    "k=4": {
+      "mean_domain_acc": 0.7917,
+      "version_space_identifiable_rate": 0.0
+    },
+    "k=8": {
+      "mean_domain_acc": 0.875,
+      "version_space_identifiable_rate": 0.3333
+    },
+    "k=12": {
+      "mean_domain_acc": 0.9583,
+      "version_space_identifiable_rate": 0.8333
+    },
+    "k=16": {
+      "mean_domain_acc": 1.0,
+      "version_space_identifiable_rate": 1.0
+    },
+    "k=24": {
+      "mean_domain_acc": 1.0,
+      "version_space_identifiable_rate": 1.0
+    },
+    "k=32": {
+      "mean_domain_acc": 1.0,
+      "version_space_identifiable_rate": 1.0
+    }
+  },
+  "counterfactual": {
+    "k=4": {
+      "mean_domain_acc": 0.75,
+      "version_space_identifiable_rate": 0.0
+    },
+    "k=8": {
+      "mean_domain_acc": 0.75,
+      "version_space_identifiable_rate": 0.0
+    },
+    "k=12": {
+      "mean_domain_acc": 0.75,
+      "version_space_identifiable_rate": 0.0
+    },
+    "k=16": {
+      "mean_domain_acc": 0.75,
+      "version_space_identifiable_rate": 0.0
+    },
+    "k=24": {
+      "mean_domain_acc": 0.75,
+      "version_space_identifiable_rate": 0.0
+    },
+    "k=32": {
+      "mean_domain_acc": 0.75,
+      "version_space_identifiable_rate": 0.0
+    }
+  },
+  "info_gain": {
+    "k=4": {
+      "mean_domain_acc": 0.75,
+      "version_space_identifiable_rate": 0.0
+    },
+    "k=8": {
+      "mean_domain_acc": 1.0,
+      "version_space_identifiable_rate": 1.0
+    },
+    "k=12": {
+      "mean_domain_acc": 1.0,
+      "version_space_identifiable_rate": 1.0
+    },
+    "k=16": {
+      "mean_domain_acc": 1.0,
+      "version_space_identifiable_rate": 1.0
+    },
+    "k=24": {
+      "mean_domain_acc": 1.0,
+      "version_space_identifiable_rate": 1.0
+    },
+    "k=32": {
+      "mean_domain_acc": 1.0,
+      "version_space_identifiable_rate": 1.0
+    }
+  }
+}

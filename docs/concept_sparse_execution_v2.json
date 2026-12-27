@@ -1,0 +1,20 @@
+{
+  "graph_edges": 100,
+  "batch_size": 4,
+  "requested_top_k": 10,
+  "expected_batch_edge_pairs": 40,
+  "counter_executed_batch_edge_pairs": 40,
+  "hook_verified_transformed_vectors": 40,
+  "hook_verified_op_calls": 11,
+  "hook_matches_counter": true,
+  "max_abs_diff_vs_masked_dense_ref": 2.4e-07,
+  "indexed_frontier_2nodes_retrieved": 5,
+  "indexed_frontier_2nodes_total": 100,
+  "sparse_train_gradients": {
+    "transmission_weight": true,
+    "activation_logit": true,
+    "edge_key_emb": true,
+    "query_proj": true
+  },
+  "gate_a_passed": true
+}

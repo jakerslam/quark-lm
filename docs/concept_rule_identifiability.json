@@ -1,0 +1,32 @@
+{
+  "mono_AB": {
+    "compatible_rules": 1,
+    "functional_equiv_classes": 1,
+    "identifiable": true
+  },
+  "signed_A_notB": {
+    "compatible_rules": 1,
+    "functional_equiv_classes": 1,
+    "identifiable": true
+  },
+  "triple_AB_notC": {
+    "compatible_rules": 0,
+    "functional_equiv_classes": 0,
+    "identifiable": false
+  },
+  "dnf_AB_or_CD": {
+    "compatible_rules": 0,
+    "functional_equiv_classes": 0,
+    "identifiable": false
+  },
+  "xor_AB": {
+    "compatible_rules": 0,
+    "functional_equiv_classes": 0,
+    "identifiable": false
+  },
+  "exception_AnotB_or_CD": {
+    "compatible_rules": 0,
+    "functional_equiv_classes": 0,
+    "identifiable": false
+  }
+}

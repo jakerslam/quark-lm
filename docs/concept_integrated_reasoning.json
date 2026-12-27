@@ -1,0 +1,58 @@
+{
+  "integrated_full": {
+    "params": 16514,
+    "iid_acc": 0.9917,
+    "ood_acc": 0.9833,
+    "eval_executed_messages": 293,
+    "eval_total_edges": 413,
+    "grad_norms_step10": {
+      "prim_emb": 0.16709,
+      "bind_proj": 0.09544,
+      "query_vec": 0.42768,
+      "rel_key": 0.0611,
+      "rule_net_0": 0.11256
+    }
+  },
+  "ablate_binding": {
+    "params": 16514,
+    "iid_acc": 0.9333,
+    "ood_acc": 0.9417,
+    "eval_executed_messages": 413,
+    "eval_total_edges": 413,
+    "grad_norms_step10": {
+      "prim_emb": 0.14796,
+      "bind_proj": 0.08799,
+      "query_vec": 0.44213,
+      "rel_key": 0.06312,
+      "rule_net_0": 0.10653
+    }
+  },
+  "ablate_routing": {
+    "params": 16514,
+    "iid_acc": 1.0,
+    "ood_acc": 0.65,
+    "eval_executed_messages": 413,
+    "eval_total_edges": 413,
+    "grad_norms_step10": {
+      "prim_emb": 0.2787,
+      "bind_proj": 0.10247,
+      "query_vec": 0.0,
+      "rel_key": 0.0,
+      "rule_net_0": 0.07873
+    }
+  },
+  "ablate_graph": {
+    "params": 16514,
+    "iid_acc": 0.775,
+    "ood_acc": 0.775,
+    "eval_executed_messages": 0,
+    "eval_total_edges": 413,
+    "grad_norms_step10": {
+      "prim_emb": 0.1537,
+      "bind_proj": 0.03815,
+      "query_vec": 0.0,
+      "rel_key": 0.0,
+      "rule_net_0": 0.04698
+    }
+  }
+}

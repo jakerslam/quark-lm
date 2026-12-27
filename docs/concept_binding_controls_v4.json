@@ -1,0 +1,47 @@
+{
+  "overfit_diagnostic_32ex": {
+    "repaired_structured_transformer_acc": 1.0
+  },
+  "exact_symbolic": {
+    "iid": 1.0,
+    "ood_combo": 1.0,
+    "ood_e16": 1.0,
+    "ood_a4": 1.0
+  },
+  "models": {
+    "repaired_structured_transformer": {
+      "params": 20226,
+      "mean": {
+        "train": 0.9792,
+        "iid": 0.51,
+        "ood_combo": 0.5667,
+        "ood_e16": 0.5233,
+        "ood_a4": 0.52
+      },
+      "std": {
+        "train": 0.0238,
+        "iid": 0.0245,
+        "ood_combo": 0.0249,
+        "ood_e16": 0.0262,
+        "ood_a4": 0.0566
+      }
+    },
+    "generalized_factorized_product": {
+      "params": 7554,
+      "mean": {
+        "train": 1.0,
+        "iid": 1.0,
+        "ood_combo": 1.0,
+        "ood_e16": 1.0,
+        "ood_a4": 1.0
+      },
+      "std": {
+        "train": 0.0,
+        "iid": 0.0,
+        "ood_combo": 0.0,
+        "ood_e16": 0.0,
+        "ood_a4": 0.0
+      }
+    }
+  }
+}
