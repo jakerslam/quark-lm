@@ -1,0 +1,54 @@
+{
+  "checkpoints": [
+    0,
+    10,
+    30
+  ],
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "budget_per_challenge": 250,
+  "curve": [
+    {
+      "episodes": 0,
+      "mean_tokens": 0.0,
+      "mean_acq_cands": 0.0,
+      "fresh_solve_rate": 0.0,
+      "fresh_mean_cands": 250.0,
+      "isolated_solve_rate": 0.0,
+      "isolated_mean_cands": 250.0,
+      "assisted_solve_rate": 0.0,
+      "assisted_mean_cands": 250.0,
+      "assisted_call_token_solves": 0,
+      "sample_assisted_program": null
+    },
+    {
+      "episodes": 10,
+      "mean_tokens": 4.0,
+      "mean_acq_cands": 163.3,
+      "fresh_solve_rate": 0.0,
+      "fresh_mean_cands": 250.0,
+      "isolated_solve_rate": 0.0,
+      "isolated_mean_cands": 250.0,
+      "assisted_solve_rate": 0.1667,
+      "assisted_mean_cands": 223.5,
+      "assisted_call_token_solves": 1,
+      "sample_assisted_program": "d2_rot90_shift: SEQ(CALL('tok:ea_1', 7), PRIM('shift_right_1'))"
+    },
+    {
+      "episodes": 30,
+      "mean_tokens": 8.67,
+      "mean_acq_cands": 389.3,
+      "fresh_solve_rate": 0.0,
+      "fresh_mean_cands": 250.0,
+      "isolated_solve_rate": 0.0,
+      "isolated_mean_cands": 250.0,
+      "assisted_solve_rate": 0.3333,
+      "assisted_mean_cands": 245.0,
+      "assisted_call_token_solves": 2,
+      "sample_assisted_program": "d2_rot90_shift: SEQ(CALL('tok:ea_9', 7), PRIM('shift_right_1'))"
+    }
+  ]
+}

@@ -261,17 +261,22 @@ def solve_selective(
     include_masked: bool = True,
     budget: SearchBudget | None = None,
     max_retrieved: int = 6,
+    interleave_tokens: bool = False,
 ) -> tuple[SynthesisResult, int, int]:
     """Competitive search using ONLY contextually relevant acquired tokens.
 
-    Returns (SynthesisResult, library_entries_examined, tokens_retrieved).
+    Passes `exec_lib=index.lib` so retrieved higher-order tokens retain access to their
+    full dependency closure WITHOUT forcing those dependencies into the search frontier!
     """
     b = budget if budget is not None else SearchBudget(max_candidates=1000)
     examined = retrieved = 0
     sub_lib: CognitiveTokenLibrary | None = None
+    exec_lib: CognitiveTokenLibrary | None = None
     if index is not None and index.lib.tokens:
         sub_lib, examined, retrieved = index.retrieve_relevant(demos, min_score=1.0, max_tokens=max_retrieved)
-        if not sub_lib.tokens:
+        if sub_lib.tokens:
+            exec_lib = index.lib
+        else:
             sub_lib = None
 
     ordered = prim_names
@@ -282,6 +287,8 @@ def solve_selective(
         demos,
         test_in,
         token_lib=sub_lib,
+        exec_lib=exec_lib,
+        interleave_tokens=interleave_tokens,
         prim_names=ordered,
         include_masked=include_masked,
         max_depth=max_depth,

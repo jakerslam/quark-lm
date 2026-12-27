@@ -1,0 +1,34 @@
+{
+  "active_frontier_tokens": [
+    "tok:root_AB"
+  ],
+  "exec_closure_tokens": [
+    "tok:xform",
+    "tok:place",
+    "tok:root_AB"
+  ],
+  "executed_successfully": true,
+  "live_trace": [
+    [
+      "CALL",
+      "tok:root_AB"
+    ],
+    [
+      "CALL",
+      "tok:xform"
+    ],
+    [
+      "REL_LOCAL",
+      "largest:rot90"
+    ],
+    [
+      "CALL",
+      "tok:place"
+    ],
+    [
+      "REL_PLACE",
+      "largest->smallest:next_to_right"
+    ]
+  ],
+  "missing_closure_raises_keyerror": true
+}

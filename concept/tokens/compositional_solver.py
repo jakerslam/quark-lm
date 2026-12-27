@@ -102,6 +102,8 @@ def synthesize_compositional(
     test_in: Grid,
     *,
     token_lib: CognitiveTokenLibrary | None = None,
+    exec_lib: CognitiveTokenLibrary | None = None,
+    interleave_tokens: bool = False,
     prim_names: tuple[str, ...] = (
         "rot90", "rot180", "rot270", "flip_h", "flip_v", "transpose",
         "crop_nonzero", "tile_2x2", "concat_h_flip", "concat_v_flip",
@@ -113,13 +115,21 @@ def synthesize_compositional(
     use_behavioral_pruning: bool = True,
     budget: SearchBudget | None = None,
 ) -> SynthesisResult:
-    """Unified BFS compositional solver over primitives AND acquired CognitiveTokens."""
+    """Unified BFS compositional solver over primitives AND acquired CognitiveTokens.
+
+    - `token_lib`: root capabilities allowed into the ACTIVE search frontier.
+    - `exec_lib`: full dependency-closure library used when EXECUTING `CALL` references
+      (defaults to `token_lib`). Keeps dependencies executable without bloating search!
+    - `interleave_tokens`: when True, competitively interleaves token calls and raw
+      primitives so acquired tokens never starve foundational operations.
+    """
     b = budget if budget is not None else SearchBudget(max_candidates=1000)
+    resolve_lib = exec_lib if exec_lib is not None else token_lib
     demo_inputs = tuple(i for i, _ in demos)
     demo_outputs = tuple(o for _, o in demos)
 
-    # Atomic candidates: acquired CognitiveTokens FIRST (enables recursive depth expansion!)
-    atoms: list[ExprNode] = []
+    tok_atoms: list[ExprNode] = []
+    prim_atoms: list[ExprNode] = []
     changed_cols = infer_changed_colors(demos)
     all_cols = sorted({v for inp, _ in demos for row in inp for v in row if v != 0})
     bind_cols = changed_cols if changed_cols else all_cols
@@ -127,37 +137,49 @@ def synthesize_compositional(
     if token_lib is not None:
         def _tok_priority(t: CognitiveToken) -> tuple:
             vtypes = tuple(vt for _, vt in t.template.variables_typed())
-            # Prefer concrete color-parameterized tokens before broader op-parameterized ones
             is_op_param = int("op" in vtypes)
-            return (is_op_param, -token_lib.dependency_depth(t.immutable_id), -t.uses, t.immutable_id)
+            return (is_op_param, -resolve_lib.dependency_depth(t.immutable_id) if resolve_lib else 0, -t.uses, t.immutable_id)
         toks = sorted(token_lib.tokens.values(), key=_tok_priority)
         b.retrievals += 1
         for tok in toks:
             if len(tok.param_names) == 0:
-                atoms.append(ExprNode("CALL", (tok.immutable_id,)))
+                tok_atoms.append(ExprNode("CALL", (tok.immutable_id,)))
             elif len(tok.param_names) == 1:
                 vtypes = dict(tok.template.variables_typed())
                 ptype = vtypes.get(tok.param_names[0], "any")
                 if ptype == "color":
                     for c in bind_cols:
                         b.parameter_bindings += 1
-                        atoms.append(ExprNode("CALL", (tok.immutable_id, c)))
+                        tok_atoms.append(ExprNode("CALL", (tok.immutable_id, c)))
                 elif ptype == "op":
                     op_pool = ("rot90", "rot180", "rot270", "flip_h", "flip_v", "transpose") if tok.template.op == "APPLY" else prim_names
                     for op_n in op_pool:
                         b.parameter_bindings += 1
-                        atoms.append(ExprNode("CALL", (tok.immutable_id, op_n)))
+                        tok_atoms.append(ExprNode("CALL", (tok.immutable_id, op_n)))
 
     # Global primitive ops
     for op in prim_names:
-        atoms.append(ExprNode("PRIM", (op,)))
+        prim_atoms.append(ExprNode("PRIM", (op,)))
 
     # Masked color-selected ops (only when same dims across demos)
     same_dims = all(len(i) == len(o) and len(i[0]) == len(o[0]) for i, o in demos)
     if include_masked and same_dims:
         for op in ("rot90", "rot180", "rot270", "flip_h", "flip_v", "transpose"):
             for c in bind_cols:
-                atoms.append(ExprNode("APPLY", (ExprNode("PRIM", (op,)), ExprNode("SELECT_COLOR", (c,)))))
+                prim_atoms.append(ExprNode("APPLY", (ExprNode("PRIM", (op,)), ExprNode("SELECT_COLOR", (c,)))))
+
+    if interleave_tokens and tok_atoms:
+        atoms: list[ExprNode] = []
+        ti_idx = pi_idx = 0
+        while ti_idx < len(tok_atoms) or pi_idx < len(prim_atoms):
+            if pi_idx < len(prim_atoms):
+                atoms.append(prim_atoms[pi_idx])
+                pi_idx += 1
+            if ti_idx < len(tok_atoms):
+                atoms.append(tok_atoms[ti_idx])
+                ti_idx += 1
+    else:
+        atoms = tok_atoms + prim_atoms
 
     pruned_dups = 0
     seen_states: set[tuple[Grid, ...]] = {demo_inputs}
@@ -167,15 +189,15 @@ def synthesize_compositional(
     for expr in atoms:
         if not b.charge_candidate():
             return SynthesisResult(None, None, [], 0, pruned_dups, b)
-        outs = _run_step_outputs(expr, demo_inputs, token_lib, b)
+        outs = _run_step_outputs(expr, demo_inputs, resolve_lib, b)
         if isinstance(outs, InvalidOperation):
             continue
         if outs == demo_outputs:
-            pred = eval_expr_strict(expr, test_in, token_lib)
+            pred = eval_expr_strict(expr, test_in, resolve_lib)
             if not isinstance(pred, InvalidOperation):
                 return SynthesisResult(
                     expr, pred, _extract_called_tokens(expr),
-                    expanded_prim_cost(expr, token_lib), pruned_dups, b,
+                    expanded_prim_cost(expr, resolve_lib), pruned_dups, b,
                 )
             continue
         if use_behavioral_pruning:
@@ -195,16 +217,16 @@ def synthesize_compositional(
             for step in atoms:
                 if not b.charge_candidate():
                     return SynthesisResult(None, None, [], 0, pruned_dups, b)
-                outs = _run_step_outputs(step, prefix_outs, token_lib, b)
+                outs = _run_step_outputs(step, prefix_outs, resolve_lib, b)
                 if isinstance(outs, InvalidOperation):
                     continue
                 comp = ExprNode("SEQ", prefix_steps + (step,))
                 if outs == demo_outputs:
-                    pred = eval_expr_strict(comp, test_in, token_lib)
+                    pred = eval_expr_strict(comp, test_in, resolve_lib)
                     if not isinstance(pred, InvalidOperation):
                         return SynthesisResult(
                             comp, pred, _extract_called_tokens(comp),
-                            expanded_prim_cost(comp, token_lib), pruned_dups, b,
+                            expanded_prim_cost(comp, resolve_lib), pruned_dups, b,
                         )
                     continue
                 if use_behavioral_pruning:

@@ -997,6 +997,46 @@ class TestQuarkConcept(unittest.TestCase):
         rep = promote_fortified(progs, lib_p, min_support=2, max_vars=1, prefix="tok:mp")
         self.assertGreaterEqual(len(rep.promoted), 1)
 
+    def test_autoresearch_cycle19_experience_assisted_and_dep_closure(self) -> None:
+        from concept.perception.multi_entity import make_unified_rel_hooks
+        from concept.perception.spatial_ops import InvalidOperation, SPATIAL_PRIMITIVES, SearchBudget, apply_object_masked
+        from concept.tokens.anti_unify import ExprNode, execute_expr
+        from concept.tokens.cognitive_token_lib import CognitiveToken, CognitiveTokenLibrary
+        from concept.tokens.compositional_solver import eval_expr_strict, synthesize_compositional
+
+        # 1. Dependency-selective execution: exec_lib resolves nested CALLs NOT in token_lib frontier
+        full_lib = CognitiveTokenLibrary()
+        full_lib.register(CognitiveToken("tok:x", ExprNode("REL_LOCAL", ("largest", "rot90")), (), dependencies=("prim:rel_local",)))
+        full_lib.register(CognitiveToken("tok:p", ExprNode("REL_PLACE", ("largest", "smallest", "next_to_right")), (), dependencies=("prim:rel_place",)))
+        full_lib.register(CognitiveToken("tok:r", ExprNode("SEQ", (ExprNode("CALL", ("tok:x",)), ExprNode("CALL", ("tok:p",)))), (), dependencies=("tok:x", "tok:p")))
+        frontier_only = CognitiveTokenLibrary()
+        frontier_only.register(full_lib.tokens["tok:r"])
+
+        g_rel = (
+            (2, 0, 0, 0, 5, 0, 0, 0, 0),
+            (2, 2, 0, 0, 0, 0, 0, 0, 0),
+            (2, 0, 0, 0, 0, 0, 0, 0, 0),
+            (0, 0, 0, 0, 0, 0, 0, 2, 2),
+        )
+        out_ok = execute_expr(
+            ExprNode("CALL", ("tok:r",)), g_rel, SPATIAL_PRIMITIVES, apply_object_masked,
+            token_lib=full_lib, _invalid_cls=InvalidOperation, _rel_hooks=make_unified_rel_hooks(),
+        )
+        self.assertIsInstance(out_ok, tuple)
+        with self.assertRaises(KeyError):
+            execute_expr(
+                ExprNode("CALL", ("tok:r",)), g_rel, SPATIAL_PRIMITIVES, apply_object_masked,
+                token_lib=frontier_only, _invalid_cls=InvalidOperation, _rel_hooks=make_unified_rel_hooks(),
+            )
+
+        # 2. Competitive interleaving keeps global primitives reachable even with acquired tokens
+        lib_t = CognitiveTokenLibrary()
+        lib_t.register(CognitiveToken("tok:c0", ExprNode("APPLY", (ExprNode("PRIM", ("rot90",)), ExprNode("SELECT_COLOR", (1,)))), ()))
+        g_gl = ((1, 2, 0), (0, 3, 0), (0, 0, 0))
+        o_gl = eval_expr_strict(ExprNode("PRIM", ("flip_h",)), g_gl)
+        r_int = synthesize_compositional([(g_gl, o_gl)], g_gl, token_lib=lib_t, interleave_tokens=True, max_depth=1, budget=SearchBudget(25))
+        self.assertEqual(r_int.predicted, o_gl)
+
 
 if __name__ == "__main__":
     unittest.main()

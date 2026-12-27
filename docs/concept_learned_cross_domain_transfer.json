@@ -1,0 +1,16 @@
+{
+  "source_domain": "numeric_sequences",
+  "source_programs": [
+    "FILTER_MAP('gt_3', 'mul_10')",
+    "FILTER_MAP('even', 'add_5')"
+  ],
+  "autonomously_learned_template": "FILTER_MAP(?v0, ?v1)",
+  "learned_params": [
+    "v0",
+    "v1"
+  ],
+  "target_domain": "visual_scene_objects",
+  "target_instantiated": "FILTER_MAP('area_ge_4', 'recolor_9')",
+  "source_numeric_ok": true,
+  "target_visual_ok": true
+}
