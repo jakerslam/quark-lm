@@ -1063,6 +1063,58 @@ class TestQuarkConcept(unittest.TestCase):
             self.assertTrue(exp["valid"])
             self.assertEqual(exp["expanded_prim_cost"], 2)
 
+    def test_autoresearch_cycle21_quantitative_and_mixed_domain(self) -> None:
+        from fractions import Fraction
+        from concept.perception.spatial_ops import SearchBudget
+        from concept.quantitative.engine import (
+            MathError,
+            discover_math_expr,
+            eval_math_expr,
+            generalize_math_programs,
+        )
+        from concept.tokens.anti_unify import ExprNode
+        from concept.tokens.cognitive_token_lib import CognitiveTokenLibrary
+        from concept.tokens.compositional_solver import eval_expr_strict
+        from concept.tokens.selective_activation import SelectiveCognitiveIndex, solve_selective
+
+        lib = CognitiveTokenLibrary()
+        p1, _ = discover_math_expr([({"x": x}, 2 * x + 3) for x in (1, 2, 3, 4)])
+        p2, _ = discover_math_expr([({"x": x}, 5 * x + 7) for x in (1, 2, 3, 4)])
+        self.assertIsNotNone(p1)
+        self.assertIsNotNone(p2)
+
+        # Negative semantic validation MUST reject bad demos
+        bad_tok, bad_st = generalize_math_programs(
+            [p1, p2], lib, "tok:bad",
+            val_demos=[({"x": 2}, 99)], val_param_env={"v0": 4, "v1": 6}, max_vars=2,
+        )
+        self.assertIsNone(bad_tok)
+        self.assertEqual(bad_st, "semantic_validation_failed")
+
+        # Positive semantic validation MUST promote multi-param affine template
+        tok, st = generalize_math_programs(
+            [p1, p2], lib, "tok:aff",
+            val_demos=[({"x": 2}, 14), ({"x": 5}, 26)], val_param_env={"v0": 4, "v1": 6}, max_vars=2,
+        )
+        self.assertIsNotNone(tok)
+        self.assertEqual(st, "promoted_validated")
+        self.assertEqual(tok.param_names, ("v0", "v1"))
+
+        # Exact Fraction evaluation + explicit div0 error
+        self.assertEqual(
+            eval_math_expr(ExprNode("CALL", ("tok:aff", 7, 11)), {"x": Fraction(3, 2)}, lib),
+            Fraction(43, 2),
+        )
+        self.assertIsInstance(eval_math_expr(ExprNode("DIV", (1, 0)), {}, lib), MathError)
+
+        # Mixed-domain zero interference: quant token NOT retrieved for visual task
+        idx = SelectiveCognitiveIndex(lib)
+        g = ((1, 2, 0), (0, 3, 0), (0, 0, 0))
+        o = eval_expr_strict(ExprNode("PRIM", ("flip_h",)), g)
+        res, _, ret = solve_selective([(g, o)], g, idx, max_depth=1, budget=SearchBudget(25))
+        self.assertEqual(ret, 0)
+        self.assertEqual(res.predicted, o)
+
 
 if __name__ == "__main__":
     unittest.main()

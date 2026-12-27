@@ -1,0 +1,71 @@
+{
+  "family_A_prop": {
+    "template": "MUL(VAR('x'), ?v0)",
+    "cands": [
+      7,
+      13
+    ],
+    "status": "promoted_validated"
+  },
+  "family_B_offset": {
+    "template": "ADD(VAR('x'), ?v0)",
+    "cands": [
+      11,
+      17
+    ],
+    "status": "promoted_validated"
+  },
+  "family_C_cond": {
+    "template": "IF_GT(VAR('x'), ?v0, SUB(VAR('x'), ?v1), VAR('x'))",
+    "cands": [
+      203,
+      237
+    ],
+    "status": "promoted_validated"
+  },
+  "pricing_example": {
+    "qty": 4,
+    "unit_price": "15/2",
+    "shipping": 5,
+    "discount_if_gt_20": 6
+  },
+  "subtotal": "30",
+  "with_shipping": "35",
+  "final_total": "29",
+  "exact_match": true,
+  "live_trace": [
+    [
+      "CALL",
+      "tok:q_prop(15/2)"
+    ],
+    [
+      "VAR",
+      "x=4"
+    ],
+    [
+      "CALL",
+      "tok:q_offset(5)"
+    ],
+    [
+      "VAR",
+      "x=30"
+    ],
+    [
+      "CALL",
+      "tok:q_cond_discount(20,6)"
+    ],
+    [
+      "VAR",
+      "x=35"
+    ],
+    [
+      "VAR",
+      "x=35"
+    ]
+  ],
+  "composite_dependencies": [
+    "tok:q_prop",
+    "tok:q_offset",
+    "tok:q_cond_discount"
+  ]
+}

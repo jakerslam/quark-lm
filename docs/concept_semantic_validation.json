@@ -1,0 +1,6 @@
+{
+  "negative_validation_status": "semantic_validation_failed",
+  "negative_validation_rejected": true,
+  "positive_validation_status": "promoted_validated",
+  "positive_validation_accepted": true
+}

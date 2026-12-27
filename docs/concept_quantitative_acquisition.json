@@ -1,0 +1,28 @@
+{
+  "discovered_p1": "ADD(MUL(VAR('x'), 2), 3)",
+  "discovered_p1_cands": 29,
+  "discovered_p2": "ADD(MUL(VAR('x'), 5), 7)",
+  "discovered_p2_cands": 85,
+  "generalized_template": "ADD(MUL(VAR('x'), ?v0), ?v1)",
+  "generalized_params": [
+    "v0",
+    "v1"
+  ],
+  "serialized_json_bytes": 793,
+  "cross_process_restore": {
+    "exact_result": "43/2",
+    "ok": true,
+    "div0_error": "MathError(reason='division_by_zero')",
+    "trace": [
+      [
+        "CALL",
+        "tok:q_affine_2p(7,11)"
+      ],
+      [
+        "VAR",
+        "x=3/2"
+      ]
+    ],
+    "torch": false
+  }
+}
