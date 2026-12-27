@@ -70,3 +70,22 @@ Executed on Apple MPS with **matched ~6.58M parameters (±1.2%)**, **isolated id
 - **Both memory primitives beat dense controls individually:** `B_ref_ngram` (`2.288±0.001`) and `C_ref_engram` (`2.294±0.004`) each outperformed wider/deeper dense transformers (`2.307`), while running **faster** (`C` hit `16.9k tok/s` vs `E` `13.4k tok/s`).
 - **Recurrence + memory compounds cleanly:** adding middle-core recurrence (`F`) shaved another `-0.007 bpb` off `D_ref_memory` (`2.282` vs `2.289`) with zero extra parameters.
 - **Negative finding on `G_factorized_memory`:** cutting embedding rank to `64` hurt badly (`2.592±0.006`), likely bottlenecking the tied output head or requiring higher projection LR at short step counts.
+
+## Synthetic Reasoning Tournament (`docs/tournament_reasoning.json`)
+
+Executed on Apple MPS (`steps=500`, `batch_size=16`, `block_size=128`, `lr=1e-3`, `Muon`, tokenizer trained strictly on `train` split of 96 examples, evaluated on 96 held-out `ood` examples across associative recall, copy, modular arithmetic, variable binding, balanced YES/NO multihop, and contradiction):
+
+| Variant | Params | `TrainAcc` | `OODAcc` | Time |
+| --- | ---: | ---: | ---: | ---: |
+| `A_reference_wide` | `5,738,112` | `0.990` | **`0.302`** | `111.72s` |
+| `D_ref_memory` | `5,658,625` | `1.000` | `0.281` | `123.54s` |
+| `F_memory_recurrent` | `5,658,625` | `0.979` | `0.281` | `235.90s` |
+| `C_ref_engram` | `5,640,192` | `0.990` | `0.271` | `126.07s` |
+| `E_larger_dense` | `5,640,960` | `0.990` | `0.250` | `135.33s` |
+| `B_ref_ngram` | `5,624,449` | `1.000` | `0.240` | `139.91s` |
+| `G_factorized_memory` | `6,379,521` | `0.969` | `0.156` | `354.98s` |
+
+### Reasoning Tournament Takeaways
+- **Memorization vs OOD Generalization:** Every variant memorized the 96 training examples (`96.9%–100.0%`), while OOD generalization stayed low (`15.6%–30.2%`).
+- **Surface compound memory != reasoning:** While hashed N-grams (`B_ref_ngram`) and Engram (`C_ref_engram`) improved language-modeling `bpb` on FineWeb-Edu, neither beat `A_reference_wide` (`0.302`) on OOD reasoning — `B_ref_ngram` hit `1.000` train memorization and dropped to `0.240` OOD.
+- This cleanly validates our hypothesis boundary: hashed token memory helps surface compression, motivating **Quark Concept** (learned structural/composite operators & latent computation) for genuine OOD reasoning gains.

@@ -1,0 +1,58 @@
+[
+  {
+    "profile": "A_reference_wide",
+    "total_params": 5738112,
+    "train_acc": 0.9896,
+    "ood_acc": 0.3021,
+    "seconds": 111.72,
+    "seed": 1337
+  },
+  {
+    "profile": "B_ref_ngram",
+    "total_params": 5624449,
+    "train_acc": 1.0,
+    "ood_acc": 0.2396,
+    "seconds": 139.91,
+    "seed": 1337
+  },
+  {
+    "profile": "C_ref_engram",
+    "total_params": 5640192,
+    "train_acc": 0.9896,
+    "ood_acc": 0.2708,
+    "seconds": 126.07,
+    "seed": 1337
+  },
+  {
+    "profile": "D_ref_memory",
+    "total_params": 5658625,
+    "train_acc": 1.0,
+    "ood_acc": 0.2812,
+    "seconds": 123.54,
+    "seed": 1337
+  },
+  {
+    "profile": "E_larger_dense",
+    "total_params": 5640960,
+    "train_acc": 0.9896,
+    "ood_acc": 0.25,
+    "seconds": 135.33,
+    "seed": 1337
+  },
+  {
+    "profile": "F_memory_recurrent",
+    "total_params": 5658625,
+    "train_acc": 0.9792,
+    "ood_acc": 0.2812,
+    "seconds": 235.9,
+    "seed": 1337
+  },
+  {
+    "profile": "G_factorized_memory",
+    "total_params": 6379521,
+    "train_acc": 0.9688,
+    "ood_acc": 0.1562,
+    "seconds": 354.98,
+    "seed": 1337
+  }
+]
