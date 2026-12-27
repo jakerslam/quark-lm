@@ -1,0 +1,8 @@
+{
+  "split": "dev_v1_50",
+  "leak_free": true,
+  "cycle16_baseline_solved": 7,
+  "with_relational_solver_solved": 7,
+  "newly_solved_by_relational": [],
+  "elapsed_seconds": 10.668
+}

@@ -1,0 +1,17 @@
+{
+  "novel_composition_discovered": "REL_SEQ(CALL(rel:famA_transform), CALL(rel:famB_place))",
+  "referenced_tokens": [
+    "rel:famA_transform",
+    "rel:famB_place"
+  ],
+  "experienced_solved": true,
+  "experienced_candidates": 3,
+  "fresh_candidates": 14,
+  "composition_speedup_factor": 4.67,
+  "consolidated_composite_id": "rel:comp_AB",
+  "consolidated_dependencies": [
+    "rel:famA_transform",
+    "rel:famB_place"
+  ],
+  "marginal_acq_cost_note": "Fresh needed 14 cands vs Experienced 3 cands (4.67x fewer)"
+}

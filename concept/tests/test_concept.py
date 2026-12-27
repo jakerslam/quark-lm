@@ -878,6 +878,61 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertEqual(rs.predicted, o)     # selective stays immune!
         self.assertEqual(n_ret, 0)
 
+    def test_autoresearch_cycle17_relational_gates_abc(self) -> None:
+        from concept.perception.relational_engine import (
+            AmbiguousSelection,
+            RelationalProgram,
+            RelationalToken,
+            RelationalTokenLibrary,
+            execute_relational_program,
+            grid_to_scene,
+            select_object,
+            synthesize_relational,
+        )
+        from concept.perception.spatial_ops import InvalidOperation
+
+        def _scene(col: int, ref_col: int, h: int, w: int) -> tuple[tuple[int, ...], ...]:
+            g = [[0] * w for _ in range(h)]
+            for dr, dc in ((0, 0), (1, 0), (2, 0), (2, 1)):
+                g[dr][dc] = col
+            # Disconnected distractor SHARING exact same color `col`!
+            g[h - 1][w - 1] = col
+            g[h - 1][w - 2] = col
+            g[1][w // 2] = ref_col
+            return tuple(tuple(r) for r in g)
+
+        # Explicit ambiguity & out-of-bounds guards
+        tied = grid_to_scene(((2, 2, 0, 3, 3),))
+        self.assertIsInstance(select_object(tied.objects, "largest"), AmbiguousSelection)
+        s_small = _scene(2, 5, 5, 5)
+        self.assertIsInstance(execute_relational_program(RelationalProgram("largest", "smallest", "rot90", "next_to_right"), _scene(2, 5, 4, 4)), InvalidOperation)
+
+        s1, s2, s_unseen = _scene(2, 5, 8, 9), _scene(3, 7, 9, 10), _scene(4, 8, 10, 11)
+        fa = RelationalProgram("largest", "largest", "rot90", "stay")
+        fb = RelationalProgram("largest", "smallest", "identity", "next_to_right")
+        comp = RelationalProgram("largest", "smallest", "rot90", "next_to_right")
+
+        # Independently acquire Family A and Family B
+        dfa, _, _ = synthesize_relational([(s1, execute_relational_program(fa, s1)), (s2, execute_relational_program(fa, s2))], s_unseen)
+        dfb, _, _ = synthesize_relational([(s1, execute_relational_program(fb, s1)), (s2, execute_relational_program(fb, s2))], s_unseen)
+        self.assertIsNotNone(dfa)
+        self.assertIsNotNone(dfb)
+
+        lib = RelationalTokenLibrary()
+        lib.register(RelationalToken("rel:A", "transform", dfa.target_sel, dfa.ref_sel, dfa.local_op, dfa.rel_op))
+        lib.register(RelationalToken("rel:B", "place", dfb.target_sel, dfb.ref_sel, dfb.local_op, dfb.rel_op))
+
+        # Novel composition A + B solved faster using acquired tokens on unseen config!
+        dc = [(s1, execute_relational_program(comp, s1)), (s2, execute_relational_program(comp, s2))]
+        to = execute_relational_program(comp, s_unseen)
+        p_fresh, pred_fresh, b_fresh = synthesize_relational(dc, s_unseen, rel_lib=None)
+        p_exp, pred_exp, b_exp = synthesize_relational(dc, s_unseen, rel_lib=lib)
+        self.assertEqual(pred_fresh, to)
+        self.assertEqual(pred_exp, to)
+        self.assertEqual(p_exp.transform_token_id, "rel:A")
+        self.assertEqual(p_exp.place_token_id, "rel:B")
+        self.assertLess(b_exp.candidates_evaluated, b_fresh.candidates_evaluated)
+
 
 if __name__ == "__main__":
     unittest.main()

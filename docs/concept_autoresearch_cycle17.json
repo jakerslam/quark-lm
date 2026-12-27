@@ -1,0 +1,56 @@
+{
+  "cycle": "autoresearch_cycle_17",
+  "gate_a_relational_synthesis": {
+    "target_program": "REL_SEQ(LOCAL(largest, rot90), REL(next_to_right, ref=smallest))",
+    "discovered_program": "REL_SEQ(LOCAL(largest, rot90), REL(next_to_right, ref=smallest))",
+    "unseen_config_solved": true,
+    "fresh_candidates_evaluated": 14,
+    "same_color_objects_separated": true,
+    "ambiguous_selection_explicit": true,
+    "out_of_bounds_invalid_op_explicit": true
+  },
+  "gate_b_relational_acquisition": {
+    "family_A_discovered": "REL_SEQ(LOCAL(largest, rot90), REL(stay, ref=largest))",
+    "family_A_unseen_solved": true,
+    "family_A_acq_cands": 2,
+    "family_B_discovered": "REL_SEQ(LOCAL(largest, identity), REL(next_to_right, ref=smallest))",
+    "family_B_unseen_solved": true,
+    "family_B_acq_cands": 13,
+    "serialized_json_bytes": 482,
+    "cross_process_restore": {
+      "ok": true,
+      "prog": "REL_SEQ(CALL(rel:famA_transform), CALL(rel:famB_place))",
+      "cands": 3,
+      "t_tok": "rel:famA_transform",
+      "p_tok": "rel:famB_place",
+      "torch": false
+    }
+  },
+  "gate_c_independent_composition": {
+    "novel_composition_discovered": "REL_SEQ(CALL(rel:famA_transform), CALL(rel:famB_place))",
+    "referenced_tokens": [
+      "rel:famA_transform",
+      "rel:famB_place"
+    ],
+    "experienced_solved": true,
+    "experienced_candidates": 3,
+    "fresh_candidates": 14,
+    "composition_speedup_factor": 4.67,
+    "consolidated_composite_id": "rel:comp_AB",
+    "consolidated_dependencies": [
+      "rel:famA_transform",
+      "rel:famB_place"
+    ],
+    "marginal_acq_cost_note": "Fresh needed 14 cands vs Experienced 3 cands (4.67x fewer)"
+  },
+  "external_arc_relational": {
+    "split": "dev_v1_50",
+    "leak_free": true,
+    "cycle16_baseline_solved": 7,
+    "with_relational_solver_solved": 7,
+    "newly_solved_by_relational": [],
+    "elapsed_seconds": 10.668
+  },
+  "machine": "arm64",
+  "cpu_count": 11
+}

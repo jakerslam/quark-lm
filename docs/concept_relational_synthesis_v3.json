@@ -1,0 +1,9 @@
+{
+  "target_program": "REL_SEQ(LOCAL(largest, rot90), REL(next_to_right, ref=smallest))",
+  "discovered_program": "REL_SEQ(LOCAL(largest, rot90), REL(next_to_right, ref=smallest))",
+  "unseen_config_solved": true,
+  "fresh_candidates_evaluated": 14,
+  "same_color_objects_separated": true,
+  "ambiguous_selection_explicit": true,
+  "out_of_bounds_invalid_op_explicit": true
+}
