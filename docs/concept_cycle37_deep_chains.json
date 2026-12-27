@@ -1,0 +1,58 @@
+{
+  "experiment": "cycle37_deep_chains_2_4_8_16",
+  "budget": 400,
+  "rows": [
+    {
+      "depth": 2,
+      "complete_chains": 3,
+      "total_chains": 3,
+      "completion_rate": 1.0,
+      "first_failed_stages": [],
+      "sequential_reuse_links": 3,
+      "total_links": 3,
+      "total_evals": 46,
+      "total_ops": 440,
+      "total_ms": 5.79
+    },
+    {
+      "depth": 4,
+      "complete_chains": 3,
+      "total_chains": 3,
+      "completion_rate": 1.0,
+      "first_failed_stages": [],
+      "sequential_reuse_links": 9,
+      "total_links": 9,
+      "total_evals": 91,
+      "total_ops": 1444,
+      "total_ms": 22.84
+    },
+    {
+      "depth": 8,
+      "complete_chains": 3,
+      "total_chains": 3,
+      "completion_rate": 1.0,
+      "first_failed_stages": [],
+      "sequential_reuse_links": 20,
+      "total_links": 21,
+      "total_evals": 216,
+      "total_ops": 10668,
+      "total_ms": 96.82
+    },
+    {
+      "depth": 16,
+      "complete_chains": 0,
+      "total_chains": 3,
+      "completion_rate": 0.0,
+      "first_failed_stages": [
+        14,
+        14,
+        14
+      ],
+      "sequential_reuse_links": 36,
+      "total_links": 39,
+      "total_evals": 1250,
+      "total_ops": 434332,
+      "total_ms": 1357.44
+    }
+  ]
+}

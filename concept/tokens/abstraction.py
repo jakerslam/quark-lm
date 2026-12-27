@@ -94,10 +94,10 @@ class Linear:
 
 
 def linear_form(node: Any, scope: dict[str, Linear], width: int,
-                lib: CognitiveTokenLibrary, depth: int = 0, on_step=None) -> Linear:
+                lib: CognitiveTokenLibrary, depth: int = 0, on_step=None, max_depth: int = 64) -> Linear:
     """Evaluate symbolically in the unknown parameters, for one observed input."""
     if on_step: on_step(1)
-    if depth > 20:
+    if depth > max_depth:
         raise ValueError("recursion_limit")
     if isinstance(node, (int, Fraction)) and not isinstance(node, bool):
         return Linear(Fraction(node), (Fraction(0),) * width)
@@ -109,21 +109,21 @@ def linear_form(node: Any, scope: dict[str, Linear], width: int,
     if op == "VAR":
         return scope[str(args[0])]
     if op == "CONST":
-        return linear_form(args[0], scope, width, lib, depth + 1, on_step)
+        return linear_form(args[0], scope, width, lib, depth + 1, on_step, max_depth)
     if op == "CALL":
         tok = lib.tokens[str(args[0])]
         if len(args) - 1 != len(tok.param_names):
             raise ValueError("arity")
-        values = [linear_form(a, scope, width, lib, depth + 1, on_step) for a in args[1:]]
-        return linear_form(tok.template, dict(zip(tok.param_names, values)), width, lib, depth + 1, on_step)
+        values = [linear_form(a, scope, width, lib, depth + 1, on_step, max_depth) for a in args[1:]]
+        return linear_form(tok.template, dict(zip(tok.param_names, values)), width, lib, depth + 1, on_step, max_depth)
     if op == "IF_GT":
-        a, b = (linear_form(x, scope, width, lib, depth + 1, on_step) for x in args[:2])
+        a, b = (linear_form(x, scope, width, lib, depth + 1, on_step, max_depth) for x in args[:2])
         if not a.fixed or not b.fixed:
             raise ValueError("nonlinear_condition")
-        return linear_form(args[2] if a.constant > b.constant else args[3], scope, width, lib, depth + 1, on_step)
+        return linear_form(args[2] if a.constant > b.constant else args[3], scope, width, lib, depth + 1, on_step, max_depth)
     if op not in ("ADD", "SUB", "MUL", "DIV") or len(args) != 2:
         raise ValueError("unsupported")
-    a, b = (linear_form(x, scope, width, lib, depth + 1, on_step) for x in args)
+    a, b = (linear_form(x, scope, width, lib, depth + 1, on_step, max_depth) for x in args)
     if op == "ADD":
         return a.add(b)
     if op == "SUB":

@@ -131,6 +131,7 @@ class UnifiedScheduler:
         max_bwd_depth: int = 2,
         keep_alternatives: int = 1,
         residual_join: bool = False,
+        op_stats: dict[str, list[int]] | None = None,
     ) -> None:
         self.lib = lib
         self.domains = domains or {}
@@ -142,6 +143,18 @@ class UnifiedScheduler:
         self.max_depth = max_depth
         self.max_bwd_depth = max_bwd_depth
         self.keep_alternatives = max(1, keep_alternatives)
+        # Optional statistical guidance table: op_or_tok -> [hits, attempts]
+        self.op_stats: dict[str, list[int]] = op_stats if op_stats is not None else {}
+
+    def _stat_bonus(self, key: str) -> int:
+        if self.policy not in ("statistical_guided", "hybrid_guided"):
+            return 0
+        ok, att = self.op_stats.get(key, [0, 0])
+        if att == 0:
+            return 0
+        # Laplace-smoothed empirical utility converted to small integer priority shift (-2..+1)
+        rate = (ok + 1.0) / (att + 2.0)
+        return -2 if rate >= 0.7 else (-1 if rate >= 0.5 else 1)
 
     def _eval_expr(self, expr: E, envs: list[dict[str, Any]], domain: str, w: Work) -> tuple[Any, ...] | None:
         if domain == "number":
@@ -164,7 +177,7 @@ class UnifiedScheduler:
         return tuple(vals_l)
 
     def _violates_constraint(self, opname: str, arg_terms: tuple[Term, ...], domain: str) -> bool:
-        if self.policy not in ("constraint_guided", "bidirectional"):
+        if self.policy not in ("constraint_guided", "bidirectional", "hybrid_guided"):
             return False
         if domain != "number":
             return False
@@ -200,7 +213,7 @@ class UnifiedScheduler:
         envs = [e for e, _ in demos]
         target = tuple(y for _, y in demos)
         ops = NUMBER if domain == "number" else LOGIC
-        use_bwd = self.policy == "bidirectional"
+        use_bwd = self.policy in ("bidirectional", "hybrid_guided")
 
         def blocked(tid: str, seen: frozenset[str] = frozenset()) -> bool:
             if tid in excluded or tid in seen:
@@ -350,6 +363,7 @@ class UnifiedScheduler:
                     p = 1
                 else:
                     p = ec + t.cost if self.policy != "fixed_interleave" else t.depth + 1
+                p += self._stat_bonus(tid)
                 _push("acquired_call", p, t.depth + 1, (tid, (t,)))
             # Binary acquired calls with deterministic cost-ranked peers
             peers = _select_peers(6)
@@ -381,6 +395,7 @@ class UnifiedScheduler:
                             p = t.depth + other.depth + 1
                         else:
                             p = 1 + t.cost + other.cost
+                        p += self._stat_bonus(opname)
                         _push("primitive", p, 1 + max(t.depth, other.depth), (opname, (t, other)))
 
         t0_s = time.perf_counter()

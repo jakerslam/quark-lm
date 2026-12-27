@@ -1,0 +1,37 @@
+{
+  "experiment": "cycle37_library_scaling",
+  "rows": [
+    {
+      "library_size": 10,
+      "solved": true,
+      "evals": 15,
+      "ops": 1020,
+      "ms": 3.03,
+      "recalled_relevant": true
+    },
+    {
+      "library_size": 30,
+      "solved": false,
+      "evals": 400,
+      "ops": 33960,
+      "ms": 64.61,
+      "recalled_relevant": false
+    },
+    {
+      "library_size": 100,
+      "solved": false,
+      "evals": 400,
+      "ops": 35876,
+      "ms": 63.62,
+      "recalled_relevant": false
+    },
+    {
+      "library_size": 300,
+      "solved": false,
+      "evals": 400,
+      "ops": 36652,
+      "ms": 67.01,
+      "recalled_relevant": false
+    }
+  ]
+}

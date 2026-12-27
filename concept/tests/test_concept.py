@@ -1682,6 +1682,34 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertIsNotNone(ne)
         self.assertGreaterEqual(nm.meet_in_middle_hits, 1)
 
+    def test_autoresearch_cycle37_hybrid_guidance_and_deep_linear(self) -> None:
+        from fractions import Fraction
+        from concept.benchmarks.cycle29_tasks import X, op
+        from concept.tokens.abstraction import Linear, linear_form
+        from concept.tokens.cognitive_token_lib import CognitiveToken
+        from concept.tokens.constructive_reasoner import Work
+        from concept.tokens.recursive_library import RecursiveLibrary, scope_math
+        from concept.tokens.unified_scheduler import UnifiedScheduler
+
+        # 1. `linear_form` no longer hits artificial depth=20 ceiling (aligned to max_depth=64!)
+        g = RecursiveLibrary()
+        cur_tid = None
+        for i in range(25):
+            tpl = scope_math(op("ADD", X, 1)) if cur_tid is None else scope_math(op("CALL", cur_tid, X))
+            tid = f"tok:lin_{i}"
+            g.lib.register(CognitiveToken(tid, tpl, ("x",), "test", dependencies=((cur_tid,) if cur_tid else ()), epistemic_status="validated", validation_count=2))
+            g.domains[tid] = "number"
+            cur_tid = tid
+        lf = linear_form(g.lib.tokens[cur_tid].template, {"x": Linear(Fraction(0), (Fraction(1),))}, 1, g.lib)
+        self.assertEqual(lf.constant, Fraction(1))
+
+        # 2. `hybrid_guided` integrates exact constraints + residual join + statistical guidance
+        demos = [({"x": Fraction(v)}, Fraction((2 * v + 3) * v + 2)) for v in (-1, 0, 1, 2)]
+        stats = {"ADD": [10, 10], "MUL": [9, 10]}
+        expr, m = UnifiedScheduler(policy="hybrid_guided", residual_join=True, op_stats=stats).solve(demos, ("x",), "number", Work(400, 100000))
+        self.assertIsNotNone(expr)
+        self.assertTrue(m.solved)
+
 
 if __name__ == "__main__":
     unittest.main()

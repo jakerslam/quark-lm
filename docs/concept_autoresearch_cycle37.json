@@ -1,0 +1,159 @@
+{
+  "cycle": 37,
+  "baseline": "1c171ef",
+  "title": "Intelligent Prioritization, Deep Compounding and Hybrid Cognitive Guidance",
+  "deep_chains": [
+    {
+      "depth": 2,
+      "complete_chains": 3,
+      "total_chains": 3,
+      "completion_rate": 1.0,
+      "first_failed_stages": [],
+      "sequential_reuse_links": 3,
+      "total_links": 3,
+      "total_evals": 46,
+      "total_ops": 440,
+      "total_ms": 5.79
+    },
+    {
+      "depth": 4,
+      "complete_chains": 3,
+      "total_chains": 3,
+      "completion_rate": 1.0,
+      "first_failed_stages": [],
+      "sequential_reuse_links": 9,
+      "total_links": 9,
+      "total_evals": 91,
+      "total_ops": 1444,
+      "total_ms": 22.84
+    },
+    {
+      "depth": 8,
+      "complete_chains": 3,
+      "total_chains": 3,
+      "completion_rate": 1.0,
+      "first_failed_stages": [],
+      "sequential_reuse_links": 20,
+      "total_links": 21,
+      "total_evals": 216,
+      "total_ops": 10668,
+      "total_ms": 96.82
+    },
+    {
+      "depth": 16,
+      "complete_chains": 0,
+      "total_chains": 3,
+      "completion_rate": 0.0,
+      "first_failed_stages": [
+        14,
+        14,
+        14
+      ],
+      "sequential_reuse_links": 36,
+      "total_links": 39,
+      "total_evals": 1250,
+      "total_ops": 434332,
+      "total_ms": 1357.44
+    }
+  ],
+  "prioritization_72": {
+    "A_no_residual": {
+      "correct": 3,
+      "total": 72,
+      "accuracy": 0.0417,
+      "total_candidates": 28530,
+      "total_ops": 324378,
+      "total_ms": 2824.64
+    },
+    "B_bidirectional_residual": {
+      "correct": 40,
+      "total": 72,
+      "accuracy": 0.5556,
+      "total_candidates": 17233,
+      "total_ops": 570504,
+      "total_ms": 2400.48
+    },
+    "C_statistical_residual": {
+      "correct": 38,
+      "total": 72,
+      "accuracy": 0.5278,
+      "total_candidates": 18326,
+      "total_ops": 531875,
+      "total_ms": 2230.23
+    },
+    "D_hybrid_residual": {
+      "correct": 40,
+      "total": 72,
+      "accuracy": 0.5556,
+      "total_candidates": 17233,
+      "total_ops": 570504,
+      "total_ms": 1833.92
+    }
+  },
+  "cumulative_100ep_summary_100": {
+    "A_fresh_no_res": {
+      "mean_accuracy": 0.0,
+      "mean_evaluated": 2100,
+      "mean_used_acquired": 0,
+      "mean_tokens": 0
+    },
+    "B_fresh_residual": {
+      "mean_accuracy": 0.7778,
+      "mean_evaluated": 1038.3,
+      "mean_used_acquired": 0,
+      "mean_tokens": 0
+    },
+    "C_frozen10_res": {
+      "mean_accuracy": 0.6667,
+      "mean_evaluated": 602.3,
+      "mean_used_acquired": 3,
+      "mean_tokens": 9.7
+    },
+    "D_continual_res": {
+      "mean_accuracy": 0.7778,
+      "mean_evaluated": 427.3,
+      "mean_used_acquired": 4.67,
+      "mean_tokens": 29
+    },
+    "E_continual_hybrid": {
+      "mean_accuracy": 0.8889,
+      "mean_evaluated": 518,
+      "mean_used_acquired": 3.33,
+      "mean_tokens": 30.7
+    }
+  },
+  "library_scaling": [
+    {
+      "library_size": 10,
+      "solved": true,
+      "evals": 15,
+      "ops": 1020,
+      "ms": 3.03,
+      "recalled_relevant": true
+    },
+    {
+      "library_size": 30,
+      "solved": false,
+      "evals": 400,
+      "ops": 33960,
+      "ms": 64.61,
+      "recalled_relevant": false
+    },
+    {
+      "library_size": 100,
+      "solved": false,
+      "evals": 400,
+      "ops": 35876,
+      "ms": 63.62,
+      "recalled_relevant": false
+    },
+    {
+      "library_size": 300,
+      "solved": false,
+      "evals": 400,
+      "ops": 36652,
+      "ms": 67.01,
+      "recalled_relevant": false
+    }
+  ]
+}
