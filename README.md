@@ -7,10 +7,28 @@ A decoder-only transformer language model implemented in PyTorch from scratch wi
 | Checkpoint | Params | Dataset | Optimizer & Key Flags | `val loss` | `val bpb` |
 | --- | ---: | --- | --- | ---: | ---: |
 | `artifacts/quark-wiki103.pt` (v2) | `3,147,712` (~3.15M) | WikiText-103 | AdamW, `n_embd=192, n_layer=4, block_size=1024` | `2.276` | `1.486` |
-| `artifacts/quark-micro-v3.pt` (v3) | `7,442,060` (~7.44M) | WikiText-103 | Muon + Gated Attn + Value Emb + Resid Scale, `n_embd=256, n_layer=6, block_size=512` | **`2.193`** | **`1.443`** |
-| `artifacts/quark-micro-v4-edu.pt` (v4) | `7,442,060` (~7.44M) | FineWeb-Edu | Muon + Gated Attn + Value Emb + Resid Scale + byte-fallback BPE (15k steps; best ckpt step 13.4k `2.339`) | `2.357` | `1.486` |
+| `artifacts/quark-micro-v3.pt` (v3) | `6,393,484` (~6.39M)* | WikiText-103 | Muon + Gated Attn + Value Emb + Resid Scale, `n_embd=256, n_layer=6, block_size=512` | **`2.193`** | **`1.443`** |
+| `artifacts/quark-micro-v4-edu.pt` (v4) | `6,393,484` (~6.39M)* | FineWeb-Edu | Muon + Gated Attn + Value Emb + Resid Scale + byte-fallback BPE (15k steps; best ckpt step 13.4k `2.339`) | `2.357` | `1.486` |
 
-Full run metadata is tracked in [`docs/experiment_registry.json`](docs/experiment_registry.json). Mechanism sources and fidelity notes live in [`docs/research_registry.md`](docs/research_registry.md), and Campaign IV findings are in [`docs/campaign_iv_report.md`](docs/campaign_iv_report.md).
+_\*Unique parameter count (`model.parameters()`). Earlier `7.44M` counts included the tied `token_embedding.weight` / `language_model_head.weight` pair twice (`+4096×256 = 1,048,576`)._
+
+### Key Tournament Findings
+- **3-seed matched ~6.58M Memory Ablation (FineWeb-Edu):** `F_memory_recurrent` won at **`2.282±0.002` BPB** vs dense controls `2.307` (`docs/tournament_memory_ablation.json`).
+- **2-seed MPS Golf Tournament (`5.48M`):** **`XSA`** (`2.294±0.005`, `-1.38%`) and **`Parallel Residuals`** (`2.311±0.001`, `-0.64%`, 99% speed) both beat `reference` (`2.326±0.002`) with **0 extra parameters** (`docs/campaign_v_report.md`).
+- **Synthetic Reasoning Tournament (MPS):** All conventional/memory variants memorized `train` (`96.9%–100%`) while struggling on `ood` (`15.6%–30.2%`), motivating **Quark Concept** (`docs/tournament_reasoning.json`).
+
+## Quark Concept (`concept/`)
+
+An isolated experimental conceptual reasoning package alongside **Quark Core** (tagged `quark-core-v1`):
+
+- Typed primitive ontology (64 primitives, `TRUE`/`FALSE`/`UNKNOWN`/`DISPUTED`), decoupled hierarchical addressing, cross-branch graph, and rule cache invalidation.
+- Deterministic set engine (FCA intent/extent, minimal distinguishing descriptions), logic/contradiction/reachability, and geometric/topological operators.
+- Adaptive semantic resolution (`IDENTITY → MINIMAL → ACTIVE → EXPANDED`), HRR + `SlotBindingEncoder`, and `FactorizedBoundConceptModel`.
+- **Genesis Tournament (3 seeds, `docs/concept_genesis_report.md`):**
+  - **Task 1 (`ZORB_*` unseen objects):** `SymbolicControl` `1.000` OOD · `HierarchicalConcept` (`29k` params) `0.979±0.015` IID / `0.588±0.005` OOD · `QuarkCoreTransformer` (`69k` params) `0.547±0.050` IID / `0.492±0.060` OOD.
+  - **Task 2 (role-bound anti-bag-of-words):** **`FactorizedBound` (`7,554` params) `1.000±0.000` train / `1.000±0.000` OOD** · `BoundConcept` (`49k`) `0.889` train / `0.489` OOD · `QuarkCoreTransformer` (`67k`) `0.500` train / `0.500` OOD.
+
+Full run metadata is tracked in [`docs/experiment_registry.json`](docs/experiment_registry.json). Mechanism sources and fidelity notes live in [`docs/research_registry.md`](docs/research_registry.md), [`docs/golf_acquisition_registry.md`](docs/golf_acquisition_registry.md), [`docs/campaign_iv_report.md`](docs/campaign_iv_report.md), [`docs/campaign_v_report.md`](docs/campaign_v_report.md), and [`docs/concept_genesis_report.md`](docs/concept_genesis_report.md).
 
 ## Architecture
 
@@ -88,10 +106,18 @@ python3 tournament.py \
   --amp --device mps --out-json docs/tournament_mps_micro.json
 ```
 
-Run tests:
+Run tests (Quark Core + Quark Concept):
 
 ```sh
 python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s concept/tests -v
+```
+
+Run the Quark Concept Genesis Tournament and CLI registry inspector:
+
+```sh
+python3 -m concept.evaluation.tournament --steps 300 --seeds 1337 1338 1339
+python3 -m concept.tools.inspect_registry --intersect prim:orange prim:sphere
 ```
 
 ## Project layout
