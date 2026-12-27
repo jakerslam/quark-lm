@@ -9,16 +9,30 @@ Combines validated Cycle 1-2 mechanisms inside ONE persistent engine state:
   - Full total-system resource accounting (neural params + registry bytes + rule bytes)
 """
 
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 import json
+from pathlib import Path
 from typing import Any
 
 import torch
 from torch import nn
+from torch.nn import functional as F
 
 from concept.architecture.factorized import GeneralizedFactorizedConceptModel
+from concept.architecture.rule_slots import DifferentiableRuleSlots
 from concept.ontology.addressing import SemanticAddressTree
 from concept.ontology.schema import TruthStatus
+
+
+@dataclass(frozen=True)
+class Observation:
+    entity_id: str
+    pos_facts: frozenset[str]
+    neg_facts: frozenset[str] = field(default_factory=frozenset)
+    outcome_name: str = ""
+    outcome_value: int = 0
+    confidence: float = 1.0
+    provenance: str = "env"
 
 
 @dataclass
@@ -95,7 +109,156 @@ class QuarkNano(nn.Module):
         self.rules: dict[str, PersistentRule] = {}
         self.taxonomy: dict[str, str] = {}            # child -> parent
         self.inherited_props: dict[str, set[str]] = {} # taxon -> inherited property set
+        self.observations: list[Observation] = []
         self.revision_log: list[dict[str, Any]] = []
+
+    def observe(self, obs: Observation) -> None:
+        self.observations.append(obs)
+
+    def induce_rule(
+        self,
+        target_outcome: str,
+        vocab_uids: list[str],
+        max_clauses: int = 2,
+        steps: int = 500,
+        lr: float = 0.12,
+        seed: int = 1337,
+        sparsity_weight: float = 0.002,
+    ) -> dict[str, Any]:
+        """Autonomously induce a DNF rule from buffered Observations and compile it into `self.rules`.
+
+        Strictly uses ONLY stored observations — NEVER inspects hidden generating rules.
+        """
+        relevant = [o for o in self.observations if o.outcome_name == target_outcome]
+        if not relevant:
+            raise ValueError(f"No observations found for outcome {target_outcome!r}")
+        uid_pos = {u: i for i, u in enumerate(vocab_uids)}
+        V = len(vocab_uids)
+        X = torch.zeros((len(relevant), V), dtype=torch.float32)
+        y = torch.zeros(len(relevant), dtype=torch.long)
+        for ri, obs in enumerate(relevant):
+            for f in obs.pos_facts:
+                if f in uid_pos:
+                    X[ri, uid_pos[f]] = 1.0
+            y[ri] = int(obs.outcome_value)
+
+        q = torch.zeros(len(relevant), dtype=torch.long)
+        torch.manual_seed(seed)
+        rs = DifferentiableRuleSlots(V, 1, num_clauses=max_clauses, mode="dnf")
+        with torch.no_grad():
+            rs.tri_logits.copy_(torch.randn_like(rs.tri_logits) * 0.8)
+            rs.tri_logits[..., 0] += 0.5
+            rs.clause_gate.fill_(1.0)
+        opt = torch.optim.AdamW(rs.parameters(), lr=lr)
+        for _ in range(steps):
+            opt.zero_grad(set_to_none=True)
+            logits = rs.forward_presence(X, q)
+            loss = F.cross_entropy(logits, y) + sparsity_weight * rs.sparsity_loss()
+            loss.backward()
+            opt.step()
+
+        rs.eval()
+        with torch.no_grad():
+            obs_acc = float((rs.forward_presence(X, q).argmax(-1) == y).float().mean().item())
+        clauses = rs.extract_rules(vocab_uids, threshold=0.5).get(0, [])
+        compiled_ids: list[str] = []
+        for ci, (pos_set, neg_set) in enumerate(clauses):
+            rid = f"acq:{target_outcome}:c{ci}"
+            self.register_rule(
+                PersistentRule(
+                    rule_id=rid,
+                    name=f"acquired_{target_outcome}_clause_{ci}",
+                    pos_preconditions=frozenset(pos_set),
+                    neg_preconditions=frozenset(neg_set),
+                    consequence=target_outcome,
+                    confidence=obs_acc,
+                    provenance="autonomous_induction",
+                )
+            )
+            compiled_ids.append(rid)
+        return {
+            "target_outcome": target_outcome,
+            "observations_used": len(relevant),
+            "observation_fit_acc": round(obs_acc, 4),
+            "compiled_rule_ids": compiled_ids,
+            "clauses": [(sorted(p), sorted(n)) for p, n in clauses],
+            "_slot_model": rs,
+        }
+
+    def save_state(self, path: str | Path) -> int:
+        """Persist complete QuarkNano state (neural weights + rules + taxonomy + observations + log)."""
+        p = Path(path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "dim": self.dim,
+            "uid_to_idx": self.uid_to_idx,
+            "binder_state": self.binder.state_dict(),
+            "rules": {
+                rid: {
+                    "rule_id": r.rule_id,
+                    "name": r.name,
+                    "pos_preconditions": sorted(r.pos_preconditions),
+                    "neg_preconditions": sorted(r.neg_preconditions),
+                    "exception_conditions": sorted(r.exception_conditions),
+                    "consequence": r.consequence,
+                    "confidence": r.confidence,
+                    "provenance": r.provenance,
+                    "version": r.version,
+                }
+                for rid, r in self.rules.items()
+            },
+            "taxonomy": self.taxonomy,
+            "inherited_props": {k: sorted(v) for k, v in self.inherited_props.items()},
+            "observations": [
+                {
+                    "entity_id": o.entity_id,
+                    "pos_facts": sorted(o.pos_facts),
+                    "neg_facts": sorted(o.neg_facts),
+                    "outcome_name": o.outcome_name,
+                    "outcome_value": o.outcome_value,
+                    "confidence": o.confidence,
+                    "provenance": o.provenance,
+                }
+                for o in self.observations
+            ],
+            "revision_log": self.revision_log,
+        }
+        torch.save(payload, p)
+        return p.stat().st_size
+
+    @classmethod
+    def load_state(cls, path: str | Path, tree: SemanticAddressTree) -> "QuarkNano":
+        payload = torch.load(path, map_location="cpu", weights_only=False)
+        nano = cls(tree, payload["uid_to_idx"], dim=payload["dim"])
+        nano.binder.load_state_dict(payload["binder_state"])
+        for rid, rd in payload["rules"].items():
+            nano.rules[rid] = PersistentRule(
+                rule_id=rd["rule_id"],
+                name=rd["name"],
+                pos_preconditions=frozenset(rd["pos_preconditions"]),
+                neg_preconditions=frozenset(rd["neg_preconditions"]),
+                exception_conditions=frozenset(rd["exception_conditions"]),
+                consequence=rd["consequence"],
+                confidence=rd["confidence"],
+                provenance=rd["provenance"],
+                version=rd["version"],
+            )
+        nano.taxonomy = dict(payload["taxonomy"])
+        nano.inherited_props = {k: set(v) for k, v in payload["inherited_props"].items()}
+        nano.observations = [
+            Observation(
+                entity_id=o["entity_id"],
+                pos_facts=frozenset(o["pos_facts"]),
+                neg_facts=frozenset(o["neg_facts"]),
+                outcome_name=o["outcome_name"],
+                outcome_value=o["outcome_value"],
+                confidence=o["confidence"],
+                provenance=o["provenance"],
+            )
+            for o in payload["observations"]
+        ]
+        nano.revision_log = list(payload["revision_log"])
+        return nano
 
     # ---- Episode / knowledge persistence APIs ----
     def register_rule(self, rule: PersistentRule) -> None:

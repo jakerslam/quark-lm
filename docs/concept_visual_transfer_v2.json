@@ -1,0 +1,7 @@
+{
+  "n_pairs": 30,
+  "direct_edge_stripped_for_2hop": true,
+  "positive_2hop_acc": 1.0,
+  "negative_disjoint_acc": 1.0,
+  "balanced_acc": 1.0
+}

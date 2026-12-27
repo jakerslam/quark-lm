@@ -1,0 +1,14 @@
+{
+  "k=8": {
+    "symbolic_2lit_unobs_acc": 0.9286,
+    "diff_rule_slots_unobs_acc": 0.9
+  },
+  "k=16": {
+    "symbolic_2lit_unobs_acc": 0.9833,
+    "diff_rule_slots_unobs_acc": 0.95
+  },
+  "k=32": {
+    "symbolic_2lit_unobs_acc": 1.0,
+    "diff_rule_slots_unobs_acc": 1.0
+  }
+}

@@ -410,6 +410,38 @@ class TestQuarkConcept(unittest.TestCase):
         rv = nano.query_transitive_relation(rels, "contains", by_c[sc.objects[0].color], by_c[sc.objects[2].color])
         self.assertEqual(rv.status, TruthStatus.TRUE)
 
+    def test_autoresearch_cycle4_autonomous_induce_save_reload_compose(self) -> None:
+        import itertools, tempfile
+        from pathlib import Path
+        from concept.architecture.nano import Observation, QuarkNano, verify_proof
+        from concept.ontology.schema import TruthStatus
+
+        reg = build_genesis_registry()
+        uid_to_idx = {p.uid: i for i, p in enumerate(reg.primitives.all_primitives())}
+        nano = QuarkNano(reg.primitives, uid_to_idx, dim=4)
+
+        # Acquire two hidden local rules from observations only (NO manual register_rule!)
+        for bits in itertools.product((0, 1), repeat=2):
+            pos = frozenset(name for name, b in zip(("A", "B"), bits) if b == 1)
+            nano.observe(Observation(f"c{bits}", pos, outcome_name="C", outcome_value=int("A" in pos and "B" in pos)))
+        for bits in itertools.product((0, 1), repeat=2):
+            pos = frozenset(name for name, b in zip(("C", "D"), bits) if b == 1)
+            nano.observe(Observation(f"e{bits}", pos, outcome_name="E", outcome_value=int("C" in pos and "D" in pos)))
+        nano.induce_rule("C", ["A", "B"], max_clauses=1, steps=400, lr=0.12, seed=1337)
+        nano.induce_rule("E", ["C", "D"], max_clauses=1, steps=400, lr=0.12, seed=1337)
+
+        # Save to disk and reload into a BRAND-NEW QuarkNano instance
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "nano_c4.pt"
+            size = nano.save_state(p)
+            self.assertGreater(size, 0)
+            reloaded = QuarkNano.load_state(p, reg.primitives)
+
+        r = reloaded.query_deduce({"A", "B", "D"}, "E", max_steps=8)
+        self.assertEqual(r.status, TruthStatus.TRUE)
+        self.assertTrue(verify_proof({"A", "B", "D"}, r.proof, reloaded.rules, "E"))
+        self.assertEqual(reloaded.query_deduce({"A", "D"}, "E", max_steps=8).status, TruthStatus.UNKNOWN)
+
 
 if __name__ == "__main__":
     unittest.main()

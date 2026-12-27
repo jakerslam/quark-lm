@@ -1,0 +1,106 @@
+{
+  "human_rules_registered": 0,
+  "multistep_examples_shown": 0,
+  "reloaded_from_disk": true,
+  "acquired_local_rules": {
+    "C": {
+      "observations": 16,
+      "obs_fit_acc": 1.0,
+      "clauses": [
+        [
+          [
+            "A",
+            "B"
+          ],
+          []
+        ]
+      ]
+    },
+    "E": {
+      "observations": 16,
+      "obs_fit_acc": 1.0,
+      "clauses": [
+        [
+          [
+            "C",
+            "D"
+          ],
+          []
+        ]
+      ]
+    },
+    "F": {
+      "observations": 16,
+      "obs_fit_acc": 1.0,
+      "clauses": [
+        [
+          [
+            "E"
+          ],
+          [
+            "G"
+          ]
+        ]
+      ]
+    },
+    "I": {
+      "observations": 16,
+      "obs_fit_acc": 1.0,
+      "clauses": [
+        [
+          [
+            "F",
+            "H"
+          ],
+          []
+        ]
+      ]
+    }
+  },
+  "compositional_queries": {
+    "full_chain_positive": {
+      "expected": "true",
+      "predicted": "true",
+      "correct": true,
+      "steps_used": 4,
+      "proof_verified": true
+    },
+    "exception_G_blocks_R3": {
+      "expected": "unknown",
+      "predicted": "unknown",
+      "correct": true,
+      "steps_used": 2,
+      "proof_verified": null
+    },
+    "missing_B_blocks_R1": {
+      "expected": "unknown",
+      "predicted": "unknown",
+      "correct": true,
+      "steps_used": 0,
+      "proof_verified": null
+    },
+    "missing_H_blocks_R4": {
+      "expected": "unknown",
+      "predicted": "unknown",
+      "correct": true,
+      "steps_used": 3,
+      "proof_verified": null
+    },
+    "distractors_dont_break": {
+      "expected": "true",
+      "predicted": "true",
+      "correct": true,
+      "steps_used": 4,
+      "proof_verified": true
+    },
+    "partial_2step_to_E": {
+      "expected": "true",
+      "predicted": "true",
+      "correct": true,
+      "steps_used": 2,
+      "proof_verified": true
+    }
+  },
+  "query_accuracy": 1.0,
+  "positive_proof_verified_rate": 1.0
+}

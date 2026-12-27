@@ -1,0 +1,38 @@
+{
+  "mono_AB": {
+    "clauses_compiled": 2,
+    "neural_vs_compiled_equiv": 1.0,
+    "compiled_vs_gold_equiv": 1.0,
+    "zero_semantic_loss": true
+  },
+  "signed_A_notB": {
+    "clauses_compiled": 2,
+    "neural_vs_compiled_equiv": 1.0,
+    "compiled_vs_gold_equiv": 1.0,
+    "zero_semantic_loss": true
+  },
+  "triple_AB_notC": {
+    "clauses_compiled": 1,
+    "neural_vs_compiled_equiv": 1.0,
+    "compiled_vs_gold_equiv": 1.0,
+    "zero_semantic_loss": true
+  },
+  "dnf_AB_or_CD": {
+    "clauses_compiled": 2,
+    "neural_vs_compiled_equiv": 1.0,
+    "compiled_vs_gold_equiv": 1.0,
+    "zero_semantic_loss": true
+  },
+  "xor_AB": {
+    "clauses_compiled": 2,
+    "neural_vs_compiled_equiv": 1.0,
+    "compiled_vs_gold_equiv": 1.0,
+    "zero_semantic_loss": true
+  },
+  "exception_AnotB_or_CD": {
+    "clauses_compiled": 2,
+    "neural_vs_compiled_equiv": 1.0,
+    "compiled_vs_gold_equiv": 1.0,
+    "zero_semantic_loss": true
+  }
+}

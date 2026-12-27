@@ -1,0 +1,178 @@
+{
+  "cycle": "autoresearch_cycle_4",
+  "compilation_verification": {
+    "mono_AB": {
+      "clauses_compiled": 2,
+      "neural_vs_compiled_equiv": 1.0,
+      "compiled_vs_gold_equiv": 1.0,
+      "zero_semantic_loss": true
+    },
+    "signed_A_notB": {
+      "clauses_compiled": 2,
+      "neural_vs_compiled_equiv": 1.0,
+      "compiled_vs_gold_equiv": 1.0,
+      "zero_semantic_loss": true
+    },
+    "triple_AB_notC": {
+      "clauses_compiled": 1,
+      "neural_vs_compiled_equiv": 1.0,
+      "compiled_vs_gold_equiv": 1.0,
+      "zero_semantic_loss": true
+    },
+    "dnf_AB_or_CD": {
+      "clauses_compiled": 2,
+      "neural_vs_compiled_equiv": 1.0,
+      "compiled_vs_gold_equiv": 1.0,
+      "zero_semantic_loss": true
+    },
+    "xor_AB": {
+      "clauses_compiled": 2,
+      "neural_vs_compiled_equiv": 1.0,
+      "compiled_vs_gold_equiv": 1.0,
+      "zero_semantic_loss": true
+    },
+    "exception_AnotB_or_CD": {
+      "clauses_compiled": 2,
+      "neural_vs_compiled_equiv": 1.0,
+      "compiled_vs_gold_equiv": 1.0,
+      "zero_semantic_loss": true
+    }
+  },
+  "acquired_recursive_reasoning": {
+    "human_rules_registered": 0,
+    "multistep_examples_shown": 0,
+    "reloaded_from_disk": true,
+    "acquired_local_rules": {
+      "C": {
+        "observations": 16,
+        "obs_fit_acc": 1.0,
+        "clauses": [
+          [
+            [
+              "A",
+              "B"
+            ],
+            []
+          ]
+        ]
+      },
+      "E": {
+        "observations": 16,
+        "obs_fit_acc": 1.0,
+        "clauses": [
+          [
+            [
+              "C",
+              "D"
+            ],
+            []
+          ]
+        ]
+      },
+      "F": {
+        "observations": 16,
+        "obs_fit_acc": 1.0,
+        "clauses": [
+          [
+            [
+              "E"
+            ],
+            [
+              "G"
+            ]
+          ]
+        ]
+      },
+      "I": {
+        "observations": 16,
+        "obs_fit_acc": 1.0,
+        "clauses": [
+          [
+            [
+              "F",
+              "H"
+            ],
+            []
+          ]
+        ]
+      }
+    },
+    "compositional_queries": {
+      "full_chain_positive": {
+        "expected": "true",
+        "predicted": "true",
+        "correct": true,
+        "steps_used": 4,
+        "proof_verified": true
+      },
+      "exception_G_blocks_R3": {
+        "expected": "unknown",
+        "predicted": "unknown",
+        "correct": true,
+        "steps_used": 2,
+        "proof_verified": null
+      },
+      "missing_B_blocks_R1": {
+        "expected": "unknown",
+        "predicted": "unknown",
+        "correct": true,
+        "steps_used": 0,
+        "proof_verified": null
+      },
+      "missing_H_blocks_R4": {
+        "expected": "unknown",
+        "predicted": "unknown",
+        "correct": true,
+        "steps_used": 3,
+        "proof_verified": null
+      },
+      "distractors_dont_break": {
+        "expected": "true",
+        "predicted": "true",
+        "correct": true,
+        "steps_used": 4,
+        "proof_verified": true
+      },
+      "partial_2step_to_E": {
+        "expected": "true",
+        "predicted": "true",
+        "correct": true,
+        "steps_used": 2,
+        "proof_verified": true
+      }
+    },
+    "query_accuracy": 1.0,
+    "positive_proof_verified_rate": 1.0
+  },
+  "acquisition_tournament": {
+    "k=8": {
+      "symbolic_2lit_unobs_acc": 0.9286,
+      "diff_rule_slots_unobs_acc": 0.9
+    },
+    "k=16": {
+      "symbolic_2lit_unobs_acc": 0.9833,
+      "diff_rule_slots_unobs_acc": 0.95
+    },
+    "k=32": {
+      "symbolic_2lit_unobs_acc": 1.0,
+      "diff_rule_slots_unobs_acc": 1.0
+    }
+  },
+  "visual_transfer_v2": {
+    "n_pairs": 30,
+    "direct_edge_stripped_for_2hop": true,
+    "positive_2hop_acc": 1.0,
+    "negative_disjoint_acc": 1.0,
+    "balanced_acc": 1.0
+  },
+  "resources": {
+    "trainable_neural_params": 234,
+    "frozen_neural_params": 0,
+    "neural_fp32_bytes": 936,
+    "persistent_rules_count": 4,
+    "persistent_rules_bytes": 478,
+    "taxonomy_bytes": 24,
+    "total_system_bytes": 1438,
+    "actual_serialized_checkpoint_bytes": 12813
+  }
+}
