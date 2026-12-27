@@ -1,0 +1,32 @@
+{
+  "benchmark": "relevant_interference_scaling",
+  "counts_tested": [
+    0,
+    10,
+    100
+  ],
+  "rows": [
+    {
+      "relevant_distractors": 0,
+      "status": "derived",
+      "exact_value": "6/125",
+      "principles_examined": 5,
+      "elapsed_ms": 0.1091
+    },
+    {
+      "relevant_distractors": 10,
+      "status": "derived",
+      "exact_value": "6/125",
+      "principles_examined": 5,
+      "elapsed_ms": 0.0679
+    },
+    {
+      "relevant_distractors": 100,
+      "status": "derived",
+      "exact_value": "6/125",
+      "principles_examined": 5,
+      "elapsed_ms": 0.089
+    }
+  ],
+  "constant_examined_count": true
+}

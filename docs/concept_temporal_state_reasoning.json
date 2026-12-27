@@ -1,0 +1,51 @@
+{
+  "gate": "B2_temporal_state_reasoning",
+  "passed": true,
+  "checks": {
+    "before_event_operational": true,
+    "after_event_stopped": true,
+    "history_preserved": true,
+    "counterfactual_restore_works": true,
+    "counterfactual_did_not_mutate_state": true
+  },
+  "event_recorded": {
+    "step": 0,
+    "event": "switch_opens",
+    "before": {
+      "SW_1": {
+        "state": {
+          "type": "str",
+          "value": "closed",
+          "unit": "cat",
+          "status": "supplied_fact"
+        }
+      }
+    },
+    "after": {
+      "SW_1": {
+        "state": {
+          "type": "str",
+          "value": "open",
+          "unit": "cat",
+          "status": "supplied_fact"
+        }
+      }
+    }
+  },
+  "before": {
+    "operational": "derived",
+    "operating_cost": "6/125"
+  },
+  "after": {
+    "operational": "inapplicable",
+    "operating_cost": "inapplicable"
+  },
+  "counterfactual_restore": {
+    "before_status": "inapplicable",
+    "before": null,
+    "after_status": "derived",
+    "after": "True",
+    "changed": true
+  },
+  "post_counterfactual_actual_status": "inapplicable"
+}

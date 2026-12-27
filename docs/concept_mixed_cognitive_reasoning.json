@@ -1,0 +1,27 @@
+{
+  "gate": "B3_mixed_cognitive_reasoning",
+  "passed": true,
+  "checks": {
+    "mixed_query_exact_fraction": true,
+    "low_voltage_blocks_cost_via_qual_gate": true
+  },
+  "nominal_cost": {
+    "status": "derived",
+    "fraction": "6/125",
+    "float": 0.048,
+    "trace_domains": [
+      "systems_qual",
+      "systems_qual",
+      "electricity",
+      "electricity",
+      "cross_domain"
+    ]
+  },
+  "low_voltage_counterfactual": {
+    "before_status": "derived",
+    "before": "6/125",
+    "after_status": "inapplicable",
+    "after": null,
+    "changed": true
+  }
+}

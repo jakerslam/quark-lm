@@ -1,0 +1,52 @@
+{
+  "gate": "B1_functional_system_reasoning",
+  "passed": true,
+  "checks": {
+    "all_satisfied_operational": true,
+    "switch_open_stops_operation": true,
+    "damaged_motor_stops_operation": true,
+    "unknown_battery_gives_unknown": true,
+    "missing_wire_gives_unknown": true,
+    "irrelevant_color_unchanged": true
+  },
+  "scenarios": {
+    "all_ok": {
+      "status": "derived",
+      "value": true
+    },
+    "switch_open": {
+      "before_status": "derived",
+      "before": "True",
+      "after_status": "inapplicable",
+      "after": null,
+      "changed": true
+    },
+    "damaged_motor": {
+      "before_status": "derived",
+      "before": "True",
+      "after_status": "inapplicable",
+      "after": null,
+      "changed": true
+    },
+    "battery_unknown": {
+      "before_status": "derived",
+      "before": "True",
+      "after_status": "unknown",
+      "after": null,
+      "changed": true
+    },
+    "missing_wire": {
+      "status": "unknown",
+      "missing": [
+        "rel:MOTOR_1--connected_via-->?"
+      ]
+    },
+    "irrelevant_color": {
+      "before_status": "derived",
+      "before": "True",
+      "after_status": "derived",
+      "after": "True",
+      "changed": false
+    }
+  }
+}

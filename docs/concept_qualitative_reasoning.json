@@ -1,0 +1,49 @@
+{
+  "gate": "A_qualitative_reasoning",
+  "passed": true,
+  "checks": {
+    "one_to_many_preserved": true,
+    "forward_transfer_hot_to_spoon": true,
+    "reversed_transfer_spoon_to_ice": true,
+    "unknown_temp_stays_unknown": true,
+    "irrelevant_color_no_change": true,
+    "unsupported_condition_fails_closed": true,
+    "contradiction_detected": true
+  },
+  "samples": {
+    "one_to_many_contains": [
+      "SPOON_1",
+      "CUP_1",
+      "BOWL_1"
+    ],
+    "forward": {
+      "status": "derived",
+      "value": "HOT_WATER->METAL_SPOON"
+    },
+    "reversed": {
+      "status": "derived",
+      "value": "METAL_SPOON->ICE_CUBE"
+    },
+    "unknown": {
+      "status": "unknown",
+      "missing": [
+        "temperature"
+      ]
+    },
+    "color_counterfactual": {
+      "before_status": "derived",
+      "before": "HOT_WATER->METAL_SPOON",
+      "after_status": "derived",
+      "after": "HOT_WATER->METAL_SPOON",
+      "changed": false
+    },
+    "unsupported_condition": {
+      "status": "unsupported_condition",
+      "reason": "temperature:unsupported_condition:~=approx_magic"
+    },
+    "contradiction": {
+      "status": "contradicted",
+      "reason": "conflicting_values:['False', 'True']"
+    }
+  }
+}

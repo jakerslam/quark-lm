@@ -1,0 +1,44 @@
+{
+  "cycle": 26,
+  "title": "Qualitative World Intelligence & Cumulative Learning",
+  "gate_a_passed": true,
+  "gate_b_passed": true,
+  "gate_c_c_beats_fresh_at_30": false,
+  "gate_c_summary_at_30": {
+    "A_fresh": {
+      "mean_frozen_accuracy": 0.625,
+      "mean_frozen_candidates": 1081,
+      "mean_validated_acquisitions": 27,
+      "mean_frozen_used_token": 0,
+      "mean_serialized_bytes": 0,
+      "mean_elapsed_sec": 0.0359
+    },
+    "B_isolated": {
+      "mean_frozen_accuracy": 0.625,
+      "mean_frozen_candidates": 1081,
+      "mean_validated_acquisitions": 27,
+      "mean_frozen_used_token": 0,
+      "mean_serialized_bytes": 29072.3,
+      "mean_elapsed_sec": 0.0329
+    },
+    "C_assisted": {
+      "mean_frozen_accuracy": 0.625,
+      "mean_frozen_candidates": 1264,
+      "mean_validated_acquisitions": 30,
+      "mean_frozen_used_token": 5,
+      "mean_serialized_bytes": 30606.3,
+      "mean_elapsed_sec": 0.0473
+    }
+  },
+  "relevant_interference_constant": true,
+  "artifacts": [
+    "docs/concept_qualitative_reasoning.json",
+    "docs/concept_functional_system_reasoning.json",
+    "docs/concept_temporal_state_reasoning.json",
+    "docs/concept_mixed_cognitive_reasoning.json",
+    "docs/concept_knowledge_only_expansion.json",
+    "docs/concept_cumulative_learning_tournament.json",
+    "docs/concept_marginal_learning_productivity_v6.json",
+    "docs/concept_relevant_interference_scaling.json"
+  ]
+}

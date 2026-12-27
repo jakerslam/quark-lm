@@ -1314,6 +1314,82 @@ class TestQuarkConcept(unittest.TestCase):
             e.register_principle(PrincipleSpec(f"u:{i}", "unrelated", f"d_{i}", "1", (PrincipleInput(f"x_{i}", "1"),), expr=ExprNode("VAR", (f"x_{i}",))))
         self.assertEqual(e.query("H1", "operating_cost").principles_examined, 4)
 
+    def test_autoresearch_cycle26_qualitative_temporal_and_cumulative(self) -> None:
+        from fractions import Fraction
+        from concept.tokens.anti_unify import ExprNode
+        from concept.world.knowledge_engine import (
+            ExactQty, MultiDomainKnowledgeEngine, PrincipleInput, PrincipleSpec,
+        )
+
+        # 1. Fail-closed unknown condition operator + one-to-many relations
+        e = MultiDomainKnowledgeEngine()
+        e.add_relation("TRAY", "contains", "SPOON")
+        e.add_relation("TRAY", "contains", "CUP")
+        self.assertEqual(e.get_relations("TRAY", "contains"), ["SPOON", "CUP"])
+        e.add_entity("OBJ", {"temp": ExactQty(Fraction(50), "C")})
+        e.register_principle(PrincipleSpec(
+            "pr:bad", "audit", "bad_out", "cat", (PrincipleInput("temp", "C"),),
+            conditions=(("temp", "~=mystery"),), kind="qualitative", qual_output_value="nope",
+        ))
+        self.assertEqual(e.query("OBJ", "bad_out").status, "unsupported_condition")
+
+        # 2. Functional + temporal circuit with qualitative gate on quantitative cost
+        e.add_entity("BAT", {"voltage": ExactQty(Fraction(12), "V"), "charged": ExactQty(True, "bool")})
+        e.add_entity("SW", {"state": ExactQty("closed", "cat")})
+        e.add_entity("MOT", {"min_voltage": ExactQty(Fraction(9), "V"), "current": ExactQty(Fraction(5), "A")})
+        e.add_relation("MOT", "powered_by", "BAT")
+        e.add_relation("MOT", "controlled_by", "SW")
+        e.register_principle(PrincipleSpec(
+            "pr:op", "sys", "operational", "bool",
+            (PrincipleInput("charged", "bool", rel_via="powered_by"),
+             PrincipleInput("state", "cat", rel_via="controlled_by"),
+             PrincipleInput("voltage", "V", rel_via="powered_by"),
+             PrincipleInput("min_voltage", "V")),
+            conditions=(("charged", "==true"), ("state", "==closed"), ("voltage", ">=:min_voltage")),
+            kind="qualitative", qual_output_value=True,
+        ))
+        e.register_principle(PrincipleSpec(
+            "pr:pwr", "elec", "power", "W",
+            (PrincipleInput("voltage", "V", rel_via="powered_by"),
+             PrincipleInput("current", "A"),
+             PrincipleInput("operational", "bool")),
+            conditions=(("operational", "==true"),),
+            expr=ExprNode("MUL", (ExprNode("VAR", ("voltage",)), ExprNode("VAR", ("current",)))),
+        ))
+        self.assertEqual(e.query("MOT", "power").value.value, Fraction(60))
+        e.apply_event("switch_opens", {"SW": {"state": ExactQty("open", "cat")}})
+        self.assertEqual(e.query("MOT", "power").status, "inapplicable")
+        self.assertEqual(len(e.history), 1)
+        cf = e.counterfactual_event("MOT", "operational", {"SW": {"state": ExactQty("closed", "cat")}})
+        self.assertEqual(cf["after_status"], "derived")
+        self.assertEqual(e.query("MOT", "operational").status, "inapplicable")
+
+        # 3. Multi-entity bind_as + contradiction detection
+        e.add_entity("HOT", {"temperature": ExactQty(Fraction(90), "C")})
+        e.add_entity("COLD", {"temperature": ExactQty(Fraction(20), "C")})
+        e.add_entity("PAIR", {})
+        e.add_relation("PAIR", "a", "HOT")
+        e.add_relation("PAIR", "b", "COLD")
+        e.register_principle(PrincipleSpec(
+            "pr:ht", "thermo", "heat_dir", "cat",
+            (PrincipleInput("temperature", "C", rel_via="a"),
+             PrincipleInput("temperature", "C", rel_via="b", bind_as="temp_b")),
+            kind="qualitative",
+            qual_rules=({"if": [["temperature", ">", "$temp_b"]], "then_template": "{ref_temperature}->{ref_temp_b}"},),
+        ))
+        self.assertEqual(e.query("PAIR", "heat_dir").value.value, "HOT->COLD")
+
+        # 4. Experience-assisted teach_relationship passes self.lib
+        el = MultiDomainKnowledgeEngine()
+        _, st1, _ = el.teach_relationship(
+            [({"x": 3}, 6), ({"x": 4}, 8)], [({"x": 7}, 14)],
+            domain="math", var_names=("x",), input_units=("1",),
+            output_name="dbl", output_unit="1", token_id="tok:dbl", principle_id="pr:dbl",
+            use_library=True,
+        )
+        self.assertEqual(st1, "promoted_validated")
+        self.assertIn("tok:dbl", el.lib.tokens)
+
 
 if __name__ == "__main__":
     unittest.main()

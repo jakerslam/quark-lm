@@ -1,0 +1,21 @@
+{
+  "gate": "B4_knowledge_only_expansion",
+  "passed": true,
+  "checks": {
+    "engine_source_hash_unchanged": true,
+    "new_domain_wilting_true": true,
+    "new_domain_watered_inapplicable": true
+  },
+  "engine_sha256_before": "4927d88d9ee817ee8fd692fd7bb811bc7f3103ca499bd8a5560c6d6e7602c02f",
+  "engine_sha256_after": "4927d88d9ee817ee8fd692fd7bb811bc7f3103ca499bd8a5560c6d6e7602c02f",
+  "results": {
+    "FERN_1_wilting": {
+      "status": "derived",
+      "value": true
+    },
+    "FERN_2_wilting": {
+      "status": "inapplicable",
+      "reason": "watered==false (got True)"
+    }
+  }
+}

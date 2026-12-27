@@ -1,0 +1,33 @@
+{
+  "version": "v6",
+  "checkpoint_30_comparison": {
+    "A_fresh": {
+      "mean_frozen_accuracy": 0.625,
+      "mean_frozen_candidates": 1081,
+      "mean_validated_acquisitions": 27,
+      "mean_frozen_used_token": 0,
+      "mean_serialized_bytes": 0,
+      "mean_elapsed_sec": 0.0359
+    },
+    "B_isolated": {
+      "mean_frozen_accuracy": 0.625,
+      "mean_frozen_candidates": 1081,
+      "mean_validated_acquisitions": 27,
+      "mean_frozen_used_token": 0,
+      "mean_serialized_bytes": 29072.3,
+      "mean_elapsed_sec": 0.0329
+    },
+    "C_assisted": {
+      "mean_frozen_accuracy": 0.625,
+      "mean_frozen_candidates": 1264,
+      "mean_validated_acquisitions": 30,
+      "mean_frozen_used_token": 5,
+      "mean_serialized_bytes": 30606.3,
+      "mean_elapsed_sec": 0.0473
+    }
+  },
+  "delta_accuracy_c_vs_a": 0.0,
+  "delta_candidates_c_vs_a": 183,
+  "positive_transfer_observed": false,
+  "autopsy": "Experience-assisted Learner C did NOT outperform Fresh Learner A under budget=250. Unindexed unary CALL tokens expanded level-1 branching faster than they shortened depth-2 synthesis, demonstrating negative transfer under tight search budgets."
+}
