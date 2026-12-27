@@ -632,6 +632,52 @@ class TestQuarkConcept(unittest.TestCase):
             self.assertEqual(m_yr - t_yr, 22)
             store.close()
 
+    def test_autoresearch_cycle12_anti_unify_and_persistence(self) -> None:
+        import tempfile
+        from pathlib import Path
+        from concept.benchmarks.intelligence.arc_procedural import PRIMITIVE_OPS
+        from concept.benchmarks.intelligence.cognitive_dsl import apply_masked
+        from concept.tokens.anti_unify import ExprNode, anti_unify, execute_expr
+        from concept.tokens.cognitive_token_lib import CognitiveToken, CognitiveTokenLibrary
+
+        # 1. Structural anti-unification discovers parameterized APPLY(PRIM('rot90'), SELECT_COLOR(?v0))
+        e1 = ExprNode("APPLY", (ExprNode("PRIM", ("rot90",)), ExprNode("SELECT_COLOR", (1,))))
+        e2 = ExprNode("APPLY", (ExprNode("PRIM", ("rot90",)), ExprNode("SELECT_COLOR", (2,))))
+        lgg = anti_unify(e1, e2)
+        params = lgg.variables()
+        self.assertEqual(params, ("v0",))
+        self.assertEqual(lgg.pretty(), "APPLY(PRIM('rot90'), SELECT_COLOR(?v0))")
+
+        # Substitute unseen argument and verify execution
+        g = ((0, 4, 0), (0, 4, 4), (0, 0, 0))
+        concrete = lgg.substitute({"v0": 4})
+        self.assertEqual(
+            execute_expr(concrete, g, PRIMITIVE_OPS, apply_masked),
+            apply_masked(g, 4, PRIMITIVE_OPS["rot90"]),
+        )
+
+        # 2. Pure-JSON persistence & dependency invalidation
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "cog_tokens.json"
+            lib = CognitiveTokenLibrary()
+            lib.register(CognitiveToken(
+                immutable_id="tok:rot90_selected",
+                template=lgg,
+                param_names=params,
+                dependencies=("prim:rot90",),
+            ))
+            self.assertGreater(lib.save_json(p), 0)
+            reloaded = CognitiveTokenLibrary.load_json(p)
+            tok = reloaded.tokens.get("tok:rot90_selected")
+            self.assertIsNotNone(tok)
+            self.assertEqual(tok.param_names, ("v0",))
+            self.assertEqual(len(reloaded.invalidate_dependency("prim:rot90")), 1)
+            self.assertNotIn("tok:rot90_selected", reloaded.tokens)
+
+        # 3. Rectangular grid shape guard in apply_masked (caught by ARC-AGI-1 baseline)
+        rect = ((1, 0, 2), (0, 1, 0))
+        self.assertEqual(apply_masked(rect, 1, PRIMITIVE_OPS["rot90"]), rect)
+
 
 if __name__ == "__main__":
     unittest.main()

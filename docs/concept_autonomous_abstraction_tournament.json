@@ -1,0 +1,14 @@
+{
+  "discovered_lgg": "APPLY(PRIM('rot90'), SELECT_COLOR(?v0))",
+  "discovered_params": [
+    "v0"
+  ],
+  "unseen_colors_tested": [
+    3,
+    4,
+    5
+  ],
+  "fixed_macro_unseen_solve_rate": 0.0,
+  "auto_parameterized_unseen_solve_rate": 1.0,
+  "auto_parameterized_evals_per_color": 1
+}

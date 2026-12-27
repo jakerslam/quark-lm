@@ -1,0 +1,17 @@
+{
+  "dataset": "fchollet/ARC-AGI data/training (deterministic sample50, seed=2026)",
+  "tasks_evaluated": 50,
+  "identity_solved": 0,
+  "quark_frozen_solved": 3,
+  "quark_solve_rate": 0.06,
+  "solved_task_ids": [
+    "25ff71a9",
+    "67a3c6ac",
+    "74dd1130"
+  ],
+  "failure_taxonomy": {
+    "missing_primitive_or_composition": 27,
+    "grid_dimension_change_unsupported": 20
+  },
+  "total_seconds": 0.05
+}

@@ -1,0 +1,48 @@
+{
+  "cycle": "autoresearch_cycle_12",
+  "autonomous_abstraction": {
+    "discovered_lgg": "APPLY(PRIM('rot90'), SELECT_COLOR(?v0))",
+    "discovered_params": [
+      "v0"
+    ],
+    "unseen_colors_tested": [
+      3,
+      4,
+      5
+    ],
+    "fixed_macro_unseen_solve_rate": 0.0,
+    "auto_parameterized_unseen_solve_rate": 1.0,
+    "auto_parameterized_evals_per_color": 1
+  },
+  "cross_process_persistence": {
+    "serialized_json_bytes": 637,
+    "uses_pytorch": false,
+    "cross_process_unseen_color4_match": true,
+    "dependency_invalidated_count": 1
+  },
+  "full_closure_audit": {
+    "n_worlds": 100,
+    "includes_empty_premise_and_cycles": true,
+    "exact_full_closure_matches": 100,
+    "closure_equivalence_rate": 1.0
+  },
+  "arc_external_baseline": {
+    "dataset": "fchollet/ARC-AGI data/training (deterministic sample50, seed=2026)",
+    "tasks_evaluated": 50,
+    "identity_solved": 0,
+    "quark_frozen_solved": 3,
+    "quark_solve_rate": 0.06,
+    "solved_task_ids": [
+      "25ff71a9",
+      "67a3c6ac",
+      "74dd1130"
+    ],
+    "failure_taxonomy": {
+      "missing_primitive_or_composition": 27,
+      "grid_dimension_change_unsupported": 20
+    },
+    "total_seconds": 0.05
+  },
+  "machine": "arm64",
+  "cpu_count": 11
+}

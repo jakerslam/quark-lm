@@ -1,0 +1,6 @@
+{
+  "n_worlds": 100,
+  "includes_empty_premise_and_cycles": true,
+  "exact_full_closure_matches": 100,
+  "closure_equivalence_rate": 1.0
+}

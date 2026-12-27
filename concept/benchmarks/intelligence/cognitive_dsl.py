@@ -29,6 +29,8 @@ def apply_masked(g: Grid, target_color: int, fn: Callable[[Grid], Grid], counter
     if counter is not None:
         counter.primitive_ops_executed += 1
     H, W = len(g), len(g[0])
+    if not transformed or len(transformed) != H or len(transformed[0]) != W:
+        return g
     out = []
     for r in range(H):
         row = []
