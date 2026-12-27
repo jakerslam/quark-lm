@@ -1,0 +1,22 @@
+{
+  "RuleSlots_monotonic": {
+    "f1_mean": 0.7778,
+    "exact_rule_rate_mean": 0.5,
+    "avg_active_literals_mean": 2.0
+  },
+  "RuleSlots_signed": {
+    "f1_mean": 0.5626,
+    "exact_rule_rate_mean": 0.0,
+    "avg_active_literals_mean": 4.61
+  },
+  "RuleSlots_dnf2": {
+    "f1_mean": 0.5605,
+    "exact_rule_rate_mean": 0.0,
+    "avg_active_literals_mean": 4.64
+  },
+  "RuleSlots_ctx2": {
+    "f1_mean": 0.4296,
+    "exact_rule_rate_mean": 0.0,
+    "avg_active_literals_mean": 1.72
+  }
+}

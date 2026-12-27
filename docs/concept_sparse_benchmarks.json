@@ -1,0 +1,26 @@
+{
+  "E32": {
+    "loop_ms": 1.586,
+    "vectorized_ms": 0.583,
+    "speedup": 2.72,
+    "max_abs_diff": 2e-07
+  },
+  "E128": {
+    "loop_ms": 6.09,
+    "vectorized_ms": 0.878,
+    "speedup": 6.94,
+    "max_abs_diff": 2e-07
+  },
+  "E512": {
+    "loop_ms": 11.32,
+    "vectorized_ms": 1.004,
+    "speedup": 11.28,
+    "max_abs_diff": 2e-07
+  },
+  "E2048": {
+    "loop_ms": 44.842,
+    "vectorized_ms": 2.448,
+    "speedup": 18.32,
+    "max_abs_diff": 5e-07
+  }
+}

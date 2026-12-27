@@ -1,0 +1,15 @@
+{
+  "parameter_breakdown": {
+    "binding": 2754,
+    "rules": 1309,
+    "graph": 12424,
+    "readout": 227,
+    "total": 16714
+  },
+  "binding_ood_e16": 1.0,
+  "binding_ood_a4": 1.0,
+  "rules_ood_acc": 1.0,
+  "adaptive_halt_hops_used": 1,
+  "multihop_iid_samples": 60,
+  "multihop_ood_samples": 60
+}

@@ -1,0 +1,114 @@
+{
+  "identifiability": {
+    "world_0": {
+      "q_mono": {
+        "train_pos": 14,
+        "train_neg": 42,
+        "identifiable": true
+      },
+      "q_signed": {
+        "train_pos": 8,
+        "train_neg": 48,
+        "identifiable": true
+      },
+      "q_triple": {
+        "train_pos": 7,
+        "train_neg": 49,
+        "identifiable": true
+      },
+      "q_dnf": {
+        "train_pos": 16,
+        "train_neg": 40,
+        "identifiable": true
+      }
+    },
+    "world_1": {
+      "q_mono": {
+        "train_pos": 14,
+        "train_neg": 42,
+        "identifiable": true
+      },
+      "q_signed": {
+        "train_pos": 8,
+        "train_neg": 48,
+        "identifiable": true
+      },
+      "q_triple": {
+        "train_pos": 7,
+        "train_neg": 49,
+        "identifiable": true
+      },
+      "q_dnf": {
+        "train_pos": 16,
+        "train_neg": 40,
+        "identifiable": true
+      }
+    },
+    "world_2": {
+      "q_mono": {
+        "train_pos": 14,
+        "train_neg": 42,
+        "identifiable": true
+      },
+      "q_signed": {
+        "train_pos": 8,
+        "train_neg": 48,
+        "identifiable": true
+      },
+      "q_triple": {
+        "train_pos": 7,
+        "train_neg": 49,
+        "identifiable": true
+      },
+      "q_dnf": {
+        "train_pos": 16,
+        "train_neg": 40,
+        "identifiable": true
+      }
+    }
+  },
+  "models_3world_3seed": {
+    "HierarchicalConcept": {
+      "params": 17187,
+      "train_mean": 1.0,
+      "iid_mean": 0.9604,
+      "ood_mean": 0.9931,
+      "ood_std": 0.0091
+    },
+    "FactorizedCausal": {
+      "params": 6086,
+      "train_mean": 0.9522,
+      "iid_mean": 0.9417,
+      "ood_mean": 0.9451,
+      "ood_std": 0.0614
+    },
+    "RuleSlots_monotonic": {
+      "params": 225,
+      "train_mean": 0.985,
+      "iid_mean": 0.9861,
+      "ood_mean": 1.0,
+      "ood_std": 0.0
+    },
+    "RuleSlots_signed": {
+      "params": 657,
+      "train_mean": 1.0,
+      "iid_mean": 1.0,
+      "ood_mean": 1.0,
+      "ood_std": 0.0
+    },
+    "RuleSlots_dnf2": {
+      "params": 1309,
+      "train_mean": 1.0,
+      "iid_mean": 1.0,
+      "ood_mean": 1.0,
+      "ood_std": 0.0
+    },
+    "RuleSlots_ctx2": {
+      "params": 1741,
+      "train_mean": 1.0,
+      "iid_mean": 1.0,
+      "ood_mean": 1.0,
+      "ood_std": 0.0
+    }
+  }
+}

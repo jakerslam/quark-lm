@@ -1,0 +1,26 @@
+{
+  "static_degree_random": {
+    "train_mse": 0.70722,
+    "held_out_mse": 1.09502,
+    "edges_executed": 10,
+    "edges_total": 10
+  },
+  "trainable_degree_random": {
+    "train_mse": 0.67337,
+    "held_out_mse": 1.19088,
+    "edges_executed": 10,
+    "edges_total": 10
+  },
+  "trainable_semantic_all": {
+    "train_mse": 0.3421,
+    "held_out_mse": 0.55024,
+    "edges_executed": 10,
+    "edges_total": 10
+  },
+  "contextual_semantic_topk4": {
+    "train_mse": 0.0,
+    "held_out_mse": 0.0,
+    "edges_executed": 4,
+    "edges_total": 10
+  }
+}

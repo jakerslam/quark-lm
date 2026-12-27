@@ -193,6 +193,108 @@ class TestQuarkConcept(unittest.TestCase):
         g.reactivate_all()
         self.assertEqual(g.edges[2].lifecycle, EdgeLifecycle.CANDIDATE)
 
+    def test_genesis_iii_constructive_balance_and_masking(self) -> None:
+        from concept.architecture.factorized import VALID_AGGREGATORS, GeneralizedFactorizedConceptModel
+        from concept.environments.fortified import EXTENDED_ROLES, compute_dataset_stats, exact_binding_oracle, generate_fortified_binding
+
+        reg = build_genesis_registry()
+        prims = reg.primitives.all_primitives()
+        uid_to_idx = {p.uid: i for i, p in enumerate(prims)}
+
+        # Constructive 50/50 balance even at E=16 and E=128
+        for n_ent in (2, 16, 128):
+            ds, stats = generate_fortified_binding(n_entities=n_ent, query_arity=2, n_samples=40, seed=7 + n_ent, return_stats=True)
+            self.assertEqual(stats["pos_ratio"], 0.5)
+            self.assertEqual(stats["unique_samples"], len(ds))
+            for s in ds:
+                self.assertEqual(exact_binding_oracle(s.entities, s.query_prims), s.label)
+
+        # Extended 8-role arity stress generation
+        ds8, st8 = generate_fortified_binding(n_entities=4, query_arity=8, n_samples=20, seed=99, roles=EXTENDED_ROLES, return_stats=True)
+        self.assertEqual(st8["pos_ratio"], 0.5)
+        self.assertTrue(all(exact_binding_oracle(s.entities, s.query_prims) == s.label for s in ds8))
+
+        # Entity mask, prop mask, query mask, empty query, negated predicate
+        for agg in VALID_AGGREGATORS:
+            m = GeneralizedFactorizedConceptModel(reg.primitives, uid_to_idx, dim=16, aggregator=agg)
+            m.eval()
+            ent = torch.randint(0, len(uid_to_idx), (2, 4, 4))
+            qry = torch.randint(0, len(uid_to_idx), (2, 3))
+            q_mask = torch.tensor([[1, 1, 0], [0, 0, 0]], dtype=torch.float32)  # row 1 is empty query
+            e_mask = torch.tensor([[1, 1, 0, 0], [1, 1, 1, 1]], dtype=torch.float32)
+            p_mask = torch.ones((2, 4, 4), dtype=torch.float32)
+            p_mask[0, 0, 3] = 0.0
+            with torch.no_grad():
+                logits = m(ent, qry, query_mask=q_mask, entity_mask=e_mask, prop_mask=p_mask)
+            self.assertEqual(logits.shape, (2, 2))
+            self.assertEqual(logits[1].argmax(-1).item(), 0)  # empty query returns False
+
+    def test_genesis_iii_rules_contextual_sparse_and_unified(self) -> None:
+        from concept.architecture.rule_slots import DifferentiableRuleSlots, rule_recovery_metrics
+        from concept.architecture.unified import UnifiedQuarkConceptModel
+        from concept.connectivity.contextual_graph import ContextualSparseGraph, degree_matched_random_edges
+        from concept.connectivity.edges import TypedEdge
+        from concept.environments.causal_world import build_procedural_causal_world, check_rule_identifiability
+        from concept.environments.multihop import LABEL_UNPROVABLE, generate_multihop_dataset
+        from concept.ontology.schema import RelationType
+
+        reg = build_genesis_registry()
+        prims = reg.primitives.all_primitives()
+        uid_to_idx = {p.uid: i for i, p in enumerate(prims)}
+        idx_to_uid = [p.uid for p in prims]
+
+        # Identifiable procedural causal world + rule slot extraction & gradients
+        world = build_procedural_causal_world(0)
+        ident = check_rule_identifiability(world)
+        self.assertTrue(all(v["identifiable"] for v in ident.values()))
+
+        rs = DifferentiableRuleSlots(len(uid_to_idx), len(world.rules), num_clauses=2, mode="dnf")
+        out = rs(torch.randint(0, len(uid_to_idx), (4, 6)), torch.ones(4, 6), torch.randint(0, len(world.rules), (4,)))
+        (out.sum() + 0.01 * rs.sparsity_loss()).backward()
+        self.assertIsNotNone(rs.tri_logits.grad)
+        ext = rs.extract_rules(idx_to_uid, threshold=0.5)
+        rm = rule_recovery_metrics(ext, {qid: list(r.clauses) for qid, r in enumerate(world.rules)})
+        self.assertIn("f1", rm)
+
+        # Vectorized vs loop oracle exact numerical equivalence
+        edges = [
+            TypedEdge(0, 2, RelationType.CAUSES),
+            TypedEdge(1, 2, RelationType.ENABLES),
+            TypedEdge(2, 3, RelationType.CAUSES),
+            TypedEdge(3, 4, RelationType.RELATED_TO),
+        ]
+        deg_rand = degree_matched_random_edges(edges, 6, seed=3)
+        self.assertEqual(len(deg_rand), len(edges))
+
+        g = ContextualSparseGraph(6, 8, edges, context_dim=4)
+        x = torch.randn(3, 6, 8)
+        with torch.no_grad():
+            y_loop = g.propagate_loop_oracle(x)
+            y_vec = g.propagate_vectorized(x)
+        self.assertTrue(torch.allclose(y_loop, y_vec, atol=1e-5))
+
+        y_ctx, gates = g.propagate_contextual(x, torch.randn(3, 4), top_k=2, straight_through=True)
+        self.assertEqual(gates.shape, (3, len(edges)))
+        y_ctx.sum().backward()
+        self.assertIsNotNone(g.edge_key_emb.grad)
+
+        # Multihop distinguishes UNPROVABLE from FALSE
+        mh = generate_multihop_dataset(n_samples=30, min_depth=1, max_depth=3, seed=5)
+        self.assertIn(LABEL_UNPROVABLE, {s.label for s in mh})
+
+        # Unified model executes end-to-end with zero Core transformer dependency
+        u = UnifiedQuarkConceptModel(reg.primitives, uid_to_idx, len(world.rules), edges, num_nodes=6, dim=16)
+        self.assertGreater(u.parameter_breakdown()["total"], 0)
+        b_out = u.forward_binding(torch.randint(0, len(uid_to_idx), (2, 3, 4)), torch.randint(0, len(uid_to_idx), (2, 2)))
+        r_out = u.forward_rules(torch.randint(0, len(uid_to_idx), (2, 6)), torch.ones(2, 6), torch.zeros(2, dtype=torch.long))
+        x_u = torch.randn(3, 6, 16)
+        p_out, _, hops = u.forward_propagate(x_u, torch.zeros(3, dtype=torch.long), top_k=2)
+        self.assertEqual(b_out.shape, (2, 2))
+        self.assertEqual(r_out.shape, (2, 2))
+        self.assertEqual(p_out.shape, (3, 6, 16))
+        self.assertEqual(u.graph.last_edges_executed, 2)
+        self.assertGreaterEqual(hops, 1)
+
 
 if __name__ == "__main__":
     unittest.main()
