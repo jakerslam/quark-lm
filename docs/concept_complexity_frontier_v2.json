@@ -1,0 +1,46 @@
+{
+  "budget": 250,
+  "unseen_colors": [
+    7,
+    8,
+    9
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "fresh_solved": 3,
+      "fresh_total": 3,
+      "fresh_mean_cands": 19.0,
+      "experienced_solved": 3,
+      "experienced_total": 3,
+      "experienced_mean_cands": 8.0
+    },
+    {
+      "level": 2,
+      "fresh_solved": 0,
+      "fresh_total": 3,
+      "fresh_mean_cands": 250.0,
+      "experienced_solved": 3,
+      "experienced_total": 3,
+      "experienced_mean_cands": 10.7
+    },
+    {
+      "level": 3,
+      "fresh_solved": 0,
+      "fresh_total": 3,
+      "fresh_mean_cands": 250.0,
+      "experienced_solved": 3,
+      "experienced_total": 3,
+      "experienced_mean_cands": 6.7
+    },
+    {
+      "level": 4,
+      "fresh_solved": 0,
+      "fresh_total": 3,
+      "fresh_mean_cands": 250.0,
+      "experienced_solved": 3,
+      "experienced_total": 3,
+      "experienced_mean_cands": 2.7
+    }
+  ]
+}

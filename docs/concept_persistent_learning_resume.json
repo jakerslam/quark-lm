@@ -1,0 +1,11 @@
+{
+  "mid_checkpoint_bytes": 3027,
+  "resumed_subprocess": {
+    "ok": true,
+    "cands": 2,
+    "tokens": 4,
+    "max_depth": 4,
+    "prog": "CALL('tok:g4_3', 8)",
+    "torch": false
+  }
+}

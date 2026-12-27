@@ -1037,6 +1037,32 @@ class TestQuarkConcept(unittest.TestCase):
         r_int = synthesize_compositional([(g_gl, o_gl)], g_gl, token_lib=lib_t, interleave_tokens=True, max_depth=1, budget=SearchBudget(25))
         self.assertEqual(r_int.predicted, o_gl)
 
+    def test_autoresearch_cycle20_continuous_learner_and_resume(self) -> None:
+        import tempfile
+        from pathlib import Path
+        from concept.benchmarks.autoresearch_cycle20 import _make_demos
+        from concept.tokens.continuous_learner import ContinuousLearner
+
+        teacher = ContinuousLearner()
+        l1a, _, _ = _make_demos(1, 1, 10)
+        l1b, _, _ = _make_demos(1, 2, 20)
+        l2a, _, _ = _make_demos(2, 3, 30)
+        l2b, _, _ = _make_demos(2, 4, 40)
+        promoted = teacher.teach([l1a, l1b, l2a, l2b], max_depth=2, budget_n=500)
+        self.assertEqual(len(promoted), 2)
+
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "learner.json"
+            self.assertGreater(teacher.save(p), 0)
+            student = ContinuousLearner.load(p)
+            hd, hti, hto = _make_demos(2, 5, 55)
+            pred, prog, cands = student.solve(hd, hti, max_depth=2, budget_n=250)
+            self.assertEqual(pred, hto)
+            self.assertLessEqual(cands, 5)
+            exp = student.explain(prog, hti)
+            self.assertTrue(exp["valid"])
+            self.assertEqual(exp["expanded_prim_cost"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()

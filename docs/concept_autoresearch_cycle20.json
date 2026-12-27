@@ -1,0 +1,158 @@
+{
+  "cycle": "autoresearch_cycle_20",
+  "gate_a_continuous_4gen": {
+    "episodes_total": 8,
+    "total_acq_candidates": 508,
+    "tokens_acquired": 4,
+    "max_dependency_depth": 4,
+    "max_expanded_prim_cost": 4,
+    "lineage": [
+      {
+        "token_id": "tok:g1_0",
+        "episode": 2,
+        "template": "APPLY(PRIM('rot90'), SELECT_COLOR(?v0))",
+        "params": [
+          "v0"
+        ],
+        "dependencies": [
+          "prim:rot90"
+        ],
+        "depth": 1,
+        "expanded_cost": 1
+      },
+      {
+        "token_id": "tok:g2_1",
+        "episode": 4,
+        "template": "SEQ(CALL('tok:g1_0', ?v0), PRIM('shift_right_1'))",
+        "params": [
+          "v0"
+        ],
+        "dependencies": [
+          "tok:g1_0",
+          "prim:shift_right_1"
+        ],
+        "depth": 2,
+        "expanded_cost": 2
+      },
+      {
+        "token_id": "tok:g3_2",
+        "episode": 6,
+        "template": "SEQ(CALL('tok:g2_1', ?v0), PRIM('flip_v'))",
+        "params": [
+          "v0"
+        ],
+        "dependencies": [
+          "tok:g2_1",
+          "prim:flip_v"
+        ],
+        "depth": 3,
+        "expanded_cost": 3
+      },
+      {
+        "token_id": "tok:g4_3",
+        "episode": 8,
+        "template": "SEQ(CALL('tok:g3_2', ?v0), PRIM('flip_h'))",
+        "params": [
+          "v0"
+        ],
+        "dependencies": [
+          "tok:g3_2",
+          "prim:flip_h"
+        ],
+        "depth": 4,
+        "expanded_cost": 4
+      }
+    ]
+  },
+  "gate_a_resume": {
+    "mid_checkpoint_bytes": 3027,
+    "resumed_subprocess": {
+      "ok": true,
+      "cands": 2,
+      "tokens": 4,
+      "max_depth": 4,
+      "prog": "CALL('tok:g4_3', 8)",
+      "torch": false
+    }
+  },
+  "gate_b_complexity_frontier": {
+    "budget": 250,
+    "unseen_colors": [
+      7,
+      8,
+      9
+    ],
+    "levels": [
+      {
+        "level": 1,
+        "fresh_solved": 3,
+        "fresh_total": 3,
+        "fresh_mean_cands": 19.0,
+        "experienced_solved": 3,
+        "experienced_total": 3,
+        "experienced_mean_cands": 8.0
+      },
+      {
+        "level": 2,
+        "fresh_solved": 0,
+        "fresh_total": 3,
+        "fresh_mean_cands": 250.0,
+        "experienced_solved": 3,
+        "experienced_total": 3,
+        "experienced_mean_cands": 10.7
+      },
+      {
+        "level": 3,
+        "fresh_solved": 0,
+        "fresh_total": 3,
+        "fresh_mean_cands": 250.0,
+        "experienced_solved": 3,
+        "experienced_total": 3,
+        "experienced_mean_cands": 6.7
+      },
+      {
+        "level": 4,
+        "fresh_solved": 0,
+        "fresh_total": 3,
+        "fresh_mean_cands": 250.0,
+        "experienced_solved": 3,
+        "experienced_total": 3,
+        "experienced_mean_cands": 2.7
+      }
+    ]
+  },
+  "gate_c_practical_pilot": {
+    "promoted_during_teach": [
+      "tok:taught_0",
+      "tok:taught_1"
+    ],
+    "saved_bytes": 3067,
+    "unseen_color5_solved": true,
+    "unseen_color5_candidates": 2,
+    "explanation": {
+      "program": "CALL('tok:taught_1', 5)",
+      "expanded_prim_cost": 2,
+      "trace": [
+        [
+          "CALL",
+          "tok:taught_1"
+        ],
+        [
+          "CALL",
+          "tok:taught_0"
+        ],
+        [
+          "APPLY",
+          "rot90:c=5"
+        ],
+        [
+          "PRIM",
+          "shift_right_1"
+        ]
+      ],
+      "valid": true
+    }
+  },
+  "machine": "arm64",
+  "cpu_count": 11
+}

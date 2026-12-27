@@ -1,0 +1,32 @@
+{
+  "promoted_during_teach": [
+    "tok:taught_0",
+    "tok:taught_1"
+  ],
+  "saved_bytes": 3067,
+  "unseen_color5_solved": true,
+  "unseen_color5_candidates": 2,
+  "explanation": {
+    "program": "CALL('tok:taught_1', 5)",
+    "expanded_prim_cost": 2,
+    "trace": [
+      [
+        "CALL",
+        "tok:taught_1"
+      ],
+      [
+        "CALL",
+        "tok:taught_0"
+      ],
+      [
+        "APPLY",
+        "rot90:c=5"
+      ],
+      [
+        "PRIM",
+        "shift_right_1"
+      ]
+    ],
+    "valid": true
+  }
+}
