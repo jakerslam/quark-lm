@@ -1,0 +1,28 @@
+{
+  "split": "held_out_cycle13_frozen",
+  "manifest": "docs/arc_heldout_manifest_v1.json",
+  "disjoint_from_dev": true,
+  "budget_1000": {
+    "tasks_evaluated": 50,
+    "budget_max_candidates": 1000,
+    "solved": 1,
+    "solve_rate": 0.02,
+    "dim_change_tasks": 12,
+    "dim_change_solved": 0,
+    "solved_task_ids": [
+      "ed36ccf7"
+    ],
+    "solved_programs": {
+      "ed36ccf7": "global:rot270"
+    },
+    "total_candidates_evaluated": 2479,
+    "total_primitive_ops_executed": 8136,
+    "budget_exhausted_tasks": 0,
+    "failure_taxonomy": {
+      "missing_primitive_or_composition": 37,
+      "unsupported_dim_change_composition": 11,
+      "demo_consistent_but_test_mismatch": 1
+    },
+    "elapsed_seconds": 0.194
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "split": "development_visible_cycle12",
+  "manifest": "docs/arc_dev_manifest_v1.json",
+  "cycle12_baseline_solved": 3,
+  "budget_100": {
+    "tasks_evaluated": 50,
+    "budget_max_candidates": 100,
+    "solved": 7,
+    "solve_rate": 0.14,
+    "dim_change_tasks": 20,
+    "dim_change_solved": 2,
+    "solved_task_ids": [
+      "00d62c1b",
+      "0520fde7",
+      "25ff71a9",
+      "67a3c6ac",
+      "6d0aefbc",
+      "74dd1130",
+      "b1948b0a"
+    ],
+    "solved_programs": {
+      "00d62c1b": "fill_holes:4",
+      "0520fde7": "split_and_overlay:sep=5,out=2",
+      "25ff71a9": "global:shift_down_1",
+      "67a3c6ac": "global:flip_h",
+      "6d0aefbc": "global:concat_h_flip",
+      "74dd1130": "global:transpose",
+      "b1948b0a": "color_swap:2<->6"
+    },
+    "total_candidates_evaluated": 1866,
+    "total_primitive_ops_executed": 5769,
+    "budget_exhausted_tasks": 2,
+    "failure_taxonomy": {
+      "missing_primitive_or_composition": 23,
+      "unsupported_dim_change_composition": 18,
+      "search_budget_exhausted": 2
+    },
+    "elapsed_seconds": 0.117
+  },
+  "budget_1000": {
+    "tasks_evaluated": 50,
+    "budget_max_candidates": 1000,
+    "solved": 7,
+    "solve_rate": 0.14,
+    "dim_change_tasks": 20,
+    "dim_change_solved": 2,
+    "solved_task_ids": [
+      "00d62c1b",
+      "0520fde7",
+      "25ff71a9",
+      "67a3c6ac",
+      "6d0aefbc",
+      "74dd1130",
+      "b1948b0a"
+    ],
+    "solved_programs": {
+      "00d62c1b": "fill_holes:4",
+      "0520fde7": "split_and_overlay:sep=5,out=2",
+      "25ff71a9": "global:shift_down_1",
+      "67a3c6ac": "global:flip_h",
+      "6d0aefbc": "global:concat_h_flip",
+      "74dd1130": "global:transpose",
+      "b1948b0a": "color_swap:2<->6"
+    },
+    "total_candidates_evaluated": 1888,
+    "total_primitive_ops_executed": 5846,
+    "budget_exhausted_tasks": 0,
+    "failure_taxonomy": {
+      "missing_primitive_or_composition": 25,
+      "unsupported_dim_change_composition": 18
+    },
+    "elapsed_seconds": 0.113
+  }
+}

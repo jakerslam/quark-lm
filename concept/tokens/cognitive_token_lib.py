@@ -52,10 +52,33 @@ class CognitiveTokenLibrary:
         self.tokens[token.immutable_id] = token
 
     def invalidate_dependency(self, dep_id: str) -> list[str]:
-        removed = [tid for tid, tok in self.tokens.items() if dep_id in tok.dependencies]
-        for tid in removed:
-            self.tokens.pop(tid, None)
+        """Transitive cascade invalidation (A -> B -> C), cycle-safe."""
+        queue = [dep_id]
+        seen_deps = {dep_id}
+        removed: list[str] = []
+        while queue:
+            cur_dep = queue.pop(0)
+            direct = [tid for tid, tok in self.tokens.items() if cur_dep in tok.dependencies]
+            for tid in direct:
+                self.tokens.pop(tid, None)
+                removed.append(tid)
+                if tid not in seen_deps:
+                    seen_deps.add(tid)
+                    queue.append(tid)
         return removed
+
+    def retrieve_by_op(self, op_name: str | None = None, param_type: str | None = None) -> list[CognitiveToken]:
+        """Contextual token retrieval without hidden oracle IDs."""
+        out = []
+        for tok in self.tokens.values():
+            if op_name is not None and tok.template.op != op_name:
+                continue
+            if param_type is not None:
+                vtypes = {t for _, t in tok.template.variables_typed()}
+                if param_type not in vtypes:
+                    continue
+            out.append(tok)
+        return sorted(out, key=lambda t: (-t.uses, t.immutable_id))
 
     def save_json(self, path: str | Path) -> int:
         p = Path(path)

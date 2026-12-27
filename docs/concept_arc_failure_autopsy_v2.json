@@ -1,0 +1,13 @@
+{
+  "dev_failure_taxonomy": {
+    "missing_primitive_or_composition": 25,
+    "unsupported_dim_change_composition": 18
+  },
+  "heldout_failure_taxonomy": {
+    "missing_primitive_or_composition": 37,
+    "unsupported_dim_change_composition": 11,
+    "demo_consistent_but_test_mismatch": 1
+  },
+  "dev_dim_change_solved_of_total": "2/20",
+  "heldout_dim_change_solved_of_total": "0/12"
+}

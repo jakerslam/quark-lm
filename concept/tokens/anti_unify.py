@@ -58,12 +58,42 @@ class ExprNode:
         _walk(self)
         return tuple(seen)
 
-    def substitute(self, env: dict[str, Any]) -> "ExprNode":
+    def variables_typed(self) -> list[tuple[str, str]]:
+        seen: dict[str, str] = {}
+        def _walk(x: Any) -> None:
+            if isinstance(x, ParamVar):
+                if x.name not in seen:
+                    seen[x.name] = x.param_type
+            elif isinstance(x, ExprNode):
+                for a in x.args:
+                    _walk(a)
+        _walk(self)
+        return list(seen.items())
+
+    def skeleton(self) -> str:
+        """Structural signature for fast O(1) clustering (replaces leaves with '_')."""
+        parts = []
+        for a in self.args:
+            if isinstance(a, ExprNode):
+                parts.append(a.skeleton())
+            else:
+                parts.append("_")
+        return f"{self.op}({','.join(parts)})"
+
+    def substitute(self, env: dict[str, Any], *, check_types: bool = False) -> "ExprNode":
         def _sub(x: Any) -> Any:
             if isinstance(x, ParamVar):
-                return env.get(x.name, x)
+                if x.name in env:
+                    val = env[x.name]
+                    if check_types:
+                        if x.param_type == "color" and not (isinstance(val, int) and 0 <= val <= 9):
+                            raise TypeError(f"Expected color 0..9 for ?{x.name}, got {val!r}")
+                        if x.param_type == "op" and not isinstance(val, str):
+                            raise TypeError(f"Expected op name str for ?{x.name}, got {val!r}")
+                    return val
+                return x
             if isinstance(x, ExprNode):
-                return x.substitute(env)
+                return x.substitute(env, check_types=check_types)
             return x
         return ExprNode(self.op, tuple(_sub(a) for a in self.args))
 
@@ -79,25 +109,54 @@ class ExprNode:
         return f"{self.op}({', '.join(parts)})"
 
 
-def anti_unify(a: Any, b: Any, _memo: dict[tuple, ParamVar] | None = None) -> Any:
-    """Plotkin's least general generalization (structural anti-unification) over typed ExprNodes."""
+def _infer_arg_type(parent_op: str | None, arg_idx: int, a: Any, b: Any) -> str:
+    if parent_op in ("SELECT_COLOR", "FILL_HOLES", "COLOR_SWAP", "RECOLOR") and isinstance(a, int) and isinstance(b, int):
+        return "color"
+    if parent_op == "PRIM" and isinstance(a, str) and isinstance(b, str):
+        return "op"
+    if parent_op == "SHIFT" and isinstance(a, int) and isinstance(b, int):
+        return "coord"
+    return type(a).__name__ if type(a) is type(b) else "any"
+
+
+def anti_unify(
+    a: Any,
+    b: Any,
+    _memo: dict[tuple, ParamVar] | None = None,
+    _parent_op: str | None = None,
+    _arg_idx: int = 0,
+) -> Any:
+    """Plotkin's least general generalization (typed structural anti-unification) over ExprNodes."""
     memo = _memo if _memo is not None else {}
     if a == b:
         return a
     if isinstance(a, ExprNode) and isinstance(b, ExprNode) and a.op == b.op and len(a.args) == len(b.args):
-        new_args = tuple(anti_unify(x, y, memo) for x, y in zip(a.args, b.args))
+        new_args = tuple(
+            anti_unify(x, y, memo, _parent_op=a.op, _arg_idx=i)
+            for i, (x, y) in enumerate(zip(a.args, b.args))
+        )
         return ExprNode(a.op, new_args)
     # Differing subterms collapse to a shared variable keyed by the exact (a, b) pair!
     # (Preserves equality constraints when the same pair repeats in multiple positions!)
     key = (repr(a), repr(b))
     if key not in memo:
-        inferred_type = type(a).__name__ if type(a) is type(b) else "any"
+        inferred_type = _infer_arg_type(_parent_op, _arg_idx, a, b)
         memo[key] = ParamVar(f"v{len(memo)}", inferred_type)
     return memo[key]
 
 
-def execute_expr(expr: ExprNode, grid: Any, prim_ops: dict[str, Any], apply_masked_fn: Any) -> Any:
-    """Safe allowlisted AST interpreter (never uses eval/exec!)."""
+def execute_expr(
+    expr: ExprNode,
+    grid: Any,
+    prim_ops: dict[str, Any],
+    apply_masked_fn: Any,
+    token_lib: Any = None,
+    _depth: int = 0,
+    _max_depth: int = 8,
+) -> Any:
+    """Safe allowlisted AST interpreter with recursive CALL(token_id, ...) support (never uses eval/exec!)."""
+    if _depth > _max_depth:
+        raise RecursionError(f"CognitiveToken call depth exceeded {_max_depth}")
     if expr.op == "APPLY":
         inner_op_node, sel_node = expr.args
         assert isinstance(inner_op_node, ExprNode) and inner_op_node.op == "PRIM"
@@ -105,10 +164,21 @@ def execute_expr(expr: ExprNode, grid: Any, prim_ops: dict[str, Any], apply_mask
         op_name = str(inner_op_node.args[0])
         color = int(sel_node.args[0])
         return apply_masked_fn(grid, color, prim_ops[op_name])
+    if expr.op == "CALL":
+        if token_lib is None:
+            raise ValueError("CALL requires token_lib")
+        tid = str(expr.args[0])
+        if tid not in token_lib.tokens:
+            raise KeyError(f"Missing CognitiveToken dependency: {tid!r}")
+        tok = token_lib.tokens[tid]
+        vals = expr.args[1:]
+        env = dict(zip(tok.param_names, vals))
+        instantiated = tok.template.substitute(env, check_types=True)
+        return execute_expr(instantiated, grid, prim_ops, apply_masked_fn, token_lib, _depth + 1, _max_depth)
     if expr.op == "SEQ":
         cur = grid
         for step in expr.args:
-            cur = execute_expr(step, cur, prim_ops, apply_masked_fn)
+            cur = execute_expr(step, cur, prim_ops, apply_masked_fn, token_lib, _depth + 1, _max_depth)
         return cur
     if expr.op == "PRIM":
         return prim_ops[str(expr.args[0])](grid)

@@ -1,0 +1,24 @@
+{
+  "machine": "arm64",
+  "cpu_count": 11,
+  "runs": [
+    {
+      "startup_ms": 21.46,
+      "peak_rss_mb": 20.14,
+      "torch_imported": false
+    },
+    {
+      "startup_ms": 20.86,
+      "peak_rss_mb": 20.08,
+      "torch_imported": false
+    },
+    {
+      "startup_ms": 17.13,
+      "peak_rss_mb": 20.09,
+      "torch_imported": false
+    }
+  ],
+  "median_startup_ms": 20.86,
+  "median_peak_rss_mb": 20.09,
+  "torch_imported": false
+}

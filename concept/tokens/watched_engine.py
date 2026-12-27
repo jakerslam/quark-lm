@@ -43,6 +43,24 @@ class WatchedStats:
     nodes_visited: int = 0
 
 
+@dataclass
+class ClosureResult:
+    """Production return value of WatchedRuleEngine.closure()."""
+    derived_facts: frozenset[str]
+    stats: WatchedStats
+    completed: bool
+    budget_exhausted: bool
+    proofs: dict[str, tuple[str, tuple[str, ...]]] | None = None
+
+    def status_for(self, target: str) -> str:
+        """Distinguishes proven ('true') from unproven ('unknown') and incomplete ('budget_exhausted')."""
+        if target in self.derived_facts:
+            return "true"
+        if self.budget_exhausted:
+            return "budget_exhausted"
+        return "unknown"
+
+
 def reference_fixpoint_horn(
     rules: list[HornRule],
     initial_facts: set[str],
@@ -152,3 +170,84 @@ class WatchedRuleEngine:
                     stats.watch_reassignments += 1
 
         return (target in facts), stats
+
+    def closure(
+        self,
+        initial_facts: set[str] | list[str],
+        *,
+        max_rules_examined: int | None = None,
+        record_proofs: bool = False,
+    ) -> ClosureResult:
+        """Compute full positive Horn fixpoint closure using the production watch engine.
+
+        Unlike deduce(), never stops early on a target fact. Distinguishes complete closure
+        (completed=True, budget_exhausted=False) from budget exhaustion.
+        """
+        stats = WatchedStats(rules_stored=len(self.rules))
+        facts = set(initial_facts)
+        proofs: dict[str, tuple[str, tuple[str, ...]]] | None = (
+            {f: ("__FACT__", ()) for f in facts} if record_proofs else None
+        )
+        dyn_watch: dict[str, list[str]] = {}
+        fired: set[str] = set()
+        agenda: deque[str] = deque(sorted(facts))
+        budget_exhausted = False
+
+        # Fire empty-premise rules immediately
+        for rid in self.anchor_index.get("__EMPTY__", ()):
+            if max_rules_examined is not None and stats.rules_examined >= max_rules_examined:
+                budget_exhausted = True
+                break
+            r = self.rules[rid]
+            stats.rules_examined += 1
+            if r.conclusion not in facts:
+                facts.add(r.conclusion)
+                agenda.append(r.conclusion)
+                fired.add(rid)
+                stats.rules_fired += 1
+                if proofs is not None:
+                    proofs[r.conclusion] = (rid, ())
+
+        while agenda and not budget_exhausted:
+            fact = agenda.popleft()
+            stats.nodes_visited += 1
+            to_check = []
+            if fact in self.anchor_index:
+                to_check.extend(self.anchor_index[fact])
+            if fact in dyn_watch:
+                to_check.extend(dyn_watch.pop(fact))
+
+            for rid in to_check:
+                if rid in fired:
+                    continue
+                if max_rules_examined is not None and stats.rules_examined >= max_rules_examined:
+                    budget_exhausted = True
+                    break
+                r = self.rules[rid]
+                stats.rules_examined += 1
+                if r.conclusion in facts:
+                    fired.add(rid)
+                    continue
+                missing = None
+                for p in sorted(r.premises):
+                    if p not in facts:
+                        missing = p
+                        break
+                if missing is None:
+                    fired.add(rid)
+                    facts.add(r.conclusion)
+                    agenda.append(r.conclusion)
+                    stats.rules_fired += 1
+                    if proofs is not None:
+                        proofs[r.conclusion] = (rid, tuple(sorted(r.premises)))
+                else:
+                    dyn_watch.setdefault(missing, []).append(rid)
+                    stats.watch_reassignments += 1
+
+        return ClosureResult(
+            derived_facts=frozenset(facts),
+            stats=stats,
+            completed=not budget_exhausted,
+            budget_exhausted=budget_exhausted,
+            proofs=proofs,
+        )

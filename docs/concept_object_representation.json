@@ -1,0 +1,13 @@
+{
+  "objects_detected": 4,
+  "frame_holes_detected": 1,
+  "encloses_relation_count": 1,
+  "left_of_relation_count": 4,
+  "same_shape_with_rot_ref_ignore_color": true,
+  "same_shape_strict_exact": false,
+  "nonzero_background_objects_extracted": 1,
+  "multicolor_4conn_count": 2,
+  "multicolor_8conn_count": 1,
+  "canonical_uri_sample": "geometry.shape",
+  "distinct_local_ids": true
+}

@@ -1,0 +1,11 @@
+{
+  "rect_rot90_shape": [
+    3,
+    2
+  ],
+  "rect_rot90_valid": true,
+  "masked_rect_rot90_returns_invalid_op": true,
+  "invalid_op_reason": "dimension_mismatch_in_masked_apply",
+  "invalid_scale_returns_invalid_op": true,
+  "n_spatial_primitives": 19
+}

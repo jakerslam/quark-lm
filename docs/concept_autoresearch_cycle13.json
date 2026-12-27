@@ -1,0 +1,214 @@
+{
+  "cycle": "autoresearch_cycle_13",
+  "production_closure_audit": {
+    "n_worlds": 1000,
+    "exact_production_closure_matches": 1000,
+    "equivalence_rate": 1.0,
+    "proof_audits_passed": 100,
+    "budget_exhausted_status_distinguished": false,
+    "elapsed_ms": 66.48
+  },
+  "object_representation": {
+    "objects_detected": 4,
+    "frame_holes_detected": 1,
+    "encloses_relation_count": 1,
+    "left_of_relation_count": 4,
+    "same_shape_with_rot_ref_ignore_color": true,
+    "same_shape_strict_exact": false,
+    "nonzero_background_objects_extracted": 1,
+    "multicolor_4conn_count": 2,
+    "multicolor_8conn_count": 1,
+    "canonical_uri_sample": "geometry.shape",
+    "distinct_local_ids": true
+  },
+  "spatial_primitive_validation": {
+    "rect_rot90_shape": [
+      3,
+      2
+    ],
+    "rect_rot90_valid": true,
+    "masked_rect_rot90_returns_invalid_op": true,
+    "invalid_op_reason": "dimension_mismatch_in_masked_apply",
+    "invalid_scale_returns_invalid_op": true,
+    "n_spatial_primitives": 19
+  },
+  "autonomous_acquisition": {
+    "discovered_programs": [
+      "APPLY(PRIM('rot90'), SELECT_COLOR(1))",
+      "APPLY(PRIM('rot90'), SELECT_COLOR(2))",
+      "APPLY(PRIM('flip_h'), SELECT_COLOR(7))"
+    ],
+    "clusters_formed": 1,
+    "pairs_considered": 1,
+    "promoted_tokens": [
+      "tok:auto_apply_0"
+    ],
+    "rejected": [],
+    "serialized_json_bytes": 664,
+    "cross_process_restore": {
+      "ok": true,
+      "binds": 1,
+      "expr": "APPLY(PRIM('rot90'), SELECT_COLOR(4))",
+      "torch": false
+    },
+    "transitive_invalidation_removed": [
+      "tok:A",
+      "tok:B",
+      "tok:C"
+    ]
+  },
+  "parameter_binding_tournament": {
+    "unseen_colors": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "fresh_primitive_solved": 4,
+    "fresh_primitive_candidates": 36,
+    "fixed_macro_solved": 0,
+    "token_exhaustive_solved": 4,
+    "token_exhaustive_bindings": 12,
+    "token_property_diff_solved": 4,
+    "token_property_diff_bindings": 8
+  },
+  "arc_development": {
+    "split": "development_visible_cycle12",
+    "manifest": "docs/arc_dev_manifest_v1.json",
+    "cycle12_baseline_solved": 3,
+    "budget_100": {
+      "tasks_evaluated": 50,
+      "budget_max_candidates": 100,
+      "solved": 7,
+      "solve_rate": 0.14,
+      "dim_change_tasks": 20,
+      "dim_change_solved": 2,
+      "solved_task_ids": [
+        "00d62c1b",
+        "0520fde7",
+        "25ff71a9",
+        "67a3c6ac",
+        "6d0aefbc",
+        "74dd1130",
+        "b1948b0a"
+      ],
+      "solved_programs": {
+        "00d62c1b": "fill_holes:4",
+        "0520fde7": "split_and_overlay:sep=5,out=2",
+        "25ff71a9": "global:shift_down_1",
+        "67a3c6ac": "global:flip_h",
+        "6d0aefbc": "global:concat_h_flip",
+        "74dd1130": "global:transpose",
+        "b1948b0a": "color_swap:2<->6"
+      },
+      "total_candidates_evaluated": 1866,
+      "total_primitive_ops_executed": 5769,
+      "budget_exhausted_tasks": 2,
+      "failure_taxonomy": {
+        "missing_primitive_or_composition": 23,
+        "unsupported_dim_change_composition": 18,
+        "search_budget_exhausted": 2
+      },
+      "elapsed_seconds": 0.117
+    },
+    "budget_1000": {
+      "tasks_evaluated": 50,
+      "budget_max_candidates": 1000,
+      "solved": 7,
+      "solve_rate": 0.14,
+      "dim_change_tasks": 20,
+      "dim_change_solved": 2,
+      "solved_task_ids": [
+        "00d62c1b",
+        "0520fde7",
+        "25ff71a9",
+        "67a3c6ac",
+        "6d0aefbc",
+        "74dd1130",
+        "b1948b0a"
+      ],
+      "solved_programs": {
+        "00d62c1b": "fill_holes:4",
+        "0520fde7": "split_and_overlay:sep=5,out=2",
+        "25ff71a9": "global:shift_down_1",
+        "67a3c6ac": "global:flip_h",
+        "6d0aefbc": "global:concat_h_flip",
+        "74dd1130": "global:transpose",
+        "b1948b0a": "color_swap:2<->6"
+      },
+      "total_candidates_evaluated": 1888,
+      "total_primitive_ops_executed": 5846,
+      "budget_exhausted_tasks": 0,
+      "failure_taxonomy": {
+        "missing_primitive_or_composition": 25,
+        "unsupported_dim_change_composition": 18
+      },
+      "elapsed_seconds": 0.113
+    }
+  },
+  "arc_heldout": {
+    "split": "held_out_cycle13_frozen",
+    "manifest": "docs/arc_heldout_manifest_v1.json",
+    "disjoint_from_dev": true,
+    "budget_1000": {
+      "tasks_evaluated": 50,
+      "budget_max_candidates": 1000,
+      "solved": 1,
+      "solve_rate": 0.02,
+      "dim_change_tasks": 12,
+      "dim_change_solved": 0,
+      "solved_task_ids": [
+        "ed36ccf7"
+      ],
+      "solved_programs": {
+        "ed36ccf7": "global:rot270"
+      },
+      "total_candidates_evaluated": 2479,
+      "total_primitive_ops_executed": 8136,
+      "budget_exhausted_tasks": 0,
+      "failure_taxonomy": {
+        "missing_primitive_or_composition": 37,
+        "unsupported_dim_change_composition": 11,
+        "demo_consistent_but_test_mismatch": 1
+      },
+      "elapsed_seconds": 0.194
+    }
+  },
+  "arc_failure_autopsy": {
+    "dev_failure_taxonomy": {
+      "missing_primitive_or_composition": 25,
+      "unsupported_dim_change_composition": 18
+    },
+    "heldout_failure_taxonomy": {
+      "missing_primitive_or_composition": 37,
+      "unsupported_dim_change_composition": 11,
+      "demo_consistent_but_test_mismatch": 1
+    },
+    "dev_dim_change_solved_of_total": "2/20",
+    "heldout_dim_change_solved_of_total": "0/12"
+  },
+  "macbook_profile_v5": {
+    "machine": "arm64",
+    "cpu_count": 11,
+    "runs": [
+      {
+        "startup_ms": 21.46,
+        "peak_rss_mb": 20.14,
+        "torch_imported": false
+      },
+      {
+        "startup_ms": 20.86,
+        "peak_rss_mb": 20.08,
+        "torch_imported": false
+      },
+      {
+        "startup_ms": 17.13,
+        "peak_rss_mb": 20.09,
+        "torch_imported": false
+      }
+    ],
+    "median_startup_ms": 20.86,
+    "median_peak_rss_mb": 20.09,
+    "torch_imported": false
+  }
+}

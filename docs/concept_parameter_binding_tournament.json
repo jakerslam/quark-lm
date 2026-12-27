@@ -1,0 +1,15 @@
+{
+  "unseen_colors": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "fresh_primitive_solved": 4,
+  "fresh_primitive_candidates": 36,
+  "fixed_macro_solved": 0,
+  "token_exhaustive_solved": 4,
+  "token_exhaustive_bindings": 12,
+  "token_property_diff_solved": 4,
+  "token_property_diff_bindings": 8
+}

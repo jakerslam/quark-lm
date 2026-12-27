@@ -678,6 +678,72 @@ class TestQuarkConcept(unittest.TestCase):
         rect = ((1, 0, 2), (0, 1, 0))
         self.assertEqual(apply_masked(rect, 1, PRIMITIVE_OPS["rot90"]), rect)
 
+    def test_autoresearch_cycle13_objects_acquisition_and_closure(self) -> None:
+        from concept.perception.objects import CONCEPT_URIS, analyze_scene, extract_objects, same_shape
+        from concept.perception.spatial_ops import InvalidOperation, apply_object_masked, rot90_rect
+        from concept.tokens.acquisition_loop import discover_and_promote_abstractions, solve_with_cognitive_tokens
+        from concept.tokens.anti_unify import ExprNode
+        from concept.tokens.cognitive_token_lib import CognitiveToken, CognitiveTokenLibrary
+        from concept.tokens.watched_engine import HornRule, WatchedRuleEngine, reference_fixpoint_horn
+
+        # 1. Production closure() matches textbook oracle & distinguishes budget exhaustion
+        rules = [
+            HornRule("r0", frozenset(), "a"),
+            HornRule("r1", frozenset({"a", "b"}), "c"),
+            HornRule("r2", frozenset({"c"}), "a"),  # cycle
+        ]
+        eng = WatchedRuleEngine(rules)
+        res = eng.closure({"b"}, record_proofs=True)
+        _, ref = reference_fixpoint_horn(rules, {"b"}, "c")
+        self.assertTrue(res.completed)
+        self.assertEqual(res.derived_facts, ref)
+        self.assertEqual(res.status_for("c"), "true")
+        self.assertEqual(res.status_for("missing"), "unknown")
+        bres = eng.closure({"b"}, max_rules_examined=1)
+        self.assertTrue(bres.budget_exhausted)
+        self.assertEqual(bres.status_for("missing"), "budget_exhausted")
+
+        # 2. Object perception: enclosed hole, strict enclosure, non-zero bg, rotation equiv
+        g = (
+            (2, 2, 2, 0, 3, 0),
+            (2, 4, 2, 0, 3, 3),
+            (2, 2, 2, 0, 0, 0),
+        )
+        rep = analyze_scene(g, scene_id="t13", background=0)
+        by_c = {o.primary_color: o for o in rep.objects}
+        self.assertEqual(by_c[2].holes, 1)
+        self.assertTrue(any(r.predicate == CONCEPT_URIS["encloses"] for r in rep.relations))
+        self.assertIsInstance(apply_object_masked(((1, 2, 3), (4, 5, 6)), 1, rot90_rect), InvalidOperation)
+        # Same shape ignores rotation & color when requested, strict rejects
+        l1 = extract_objects(((3, 0), (3, 3)))[0]
+        l2 = extract_objects(((5, 5), (0, 5)))[0]
+        self.assertTrue(same_shape(l1, l2, ignore_rotation=True, ignore_reflection=True, ignore_color=True))
+        self.assertFalse(same_shape(l1, l2, ignore_rotation=False, ignore_color=False))
+
+        # 3. Typed anti-unification + transitive cascade invalidation
+        p1 = ExprNode("APPLY", (ExprNode("PRIM", ("rot90",)), ExprNode("SELECT_COLOR", (1,))))
+        p2 = ExprNode("APPLY", (ExprNode("PRIM", ("rot90",)), ExprNode("SELECT_COLOR", (2,))))
+        lib = CognitiveTokenLibrary()
+        promo = discover_and_promote_abstractions([p1, p2], lib, min_support=2, max_vars=1)
+        self.assertEqual(len(promo.promoted), 1)
+        tok = lib.tokens[promo.promoted[0]]
+        self.assertEqual(tok.template.variables_typed(), [("v0", "color")])
+
+        # Cascade A -> B -> C
+        lib2 = CognitiveTokenLibrary()
+        lib2.register(CognitiveToken("A", ExprNode("PRIM", ("rot90",)), (), dependencies=("prim:rot90",)))
+        lib2.register(CognitiveToken("B", ExprNode("CALL", ("A",)), (), dependencies=("A",)))
+        lib2.register(CognitiveToken("C", ExprNode("CALL", ("B",)), (), dependencies=("B",)))
+        self.assertEqual(lib2.invalidate_dependency("prim:rot90"), ["A", "B", "C"])
+
+        # 4. Autonomous property_diff binding on unseen color=5
+        demo_in = ((5, 0, 0), (5, 5, 0), (0, 0, 9))
+        demo_out = apply_object_masked(demo_in, 5, rot90_rect)
+        pred, bound, binds = solve_with_cognitive_tokens([(demo_in, demo_out)], demo_in, lib, binding_strategy="property_diff")
+        self.assertEqual(pred, demo_out)
+        self.assertEqual(binds, 1)
+        self.assertIn("5", bound.pretty())
+
 
 if __name__ == "__main__":
     unittest.main()

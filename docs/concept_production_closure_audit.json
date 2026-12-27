@@ -1,0 +1,8 @@
+{
+  "n_worlds": 1000,
+  "exact_production_closure_matches": 1000,
+  "equivalence_rate": 1.0,
+  "proof_audits_passed": 100,
+  "budget_exhausted_status_distinguished": false,
+  "elapsed_ms": 66.48
+}

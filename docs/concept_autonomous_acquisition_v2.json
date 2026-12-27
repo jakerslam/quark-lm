@@ -1,0 +1,25 @@
+{
+  "discovered_programs": [
+    "APPLY(PRIM('rot90'), SELECT_COLOR(1))",
+    "APPLY(PRIM('rot90'), SELECT_COLOR(2))",
+    "APPLY(PRIM('flip_h'), SELECT_COLOR(7))"
+  ],
+  "clusters_formed": 1,
+  "pairs_considered": 1,
+  "promoted_tokens": [
+    "tok:auto_apply_0"
+  ],
+  "rejected": [],
+  "serialized_json_bytes": 664,
+  "cross_process_restore": {
+    "ok": true,
+    "binds": 1,
+    "expr": "APPLY(PRIM('rot90'), SELECT_COLOR(4))",
+    "torch": false
+  },
+  "transitive_invalidation_removed": [
+    "tok:A",
+    "tok:B",
+    "tok:C"
+  ]
+}
