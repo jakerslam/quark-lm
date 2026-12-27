@@ -95,7 +95,8 @@ def _call_candidates(ids: list[str], entries: list[Entry], lib: CognitiveTokenLi
 def search(demos: list[tuple[dict, Any]], names: tuple[str, ...], lib: CognitiveTokenLibrary,
            ids: list[str], budget: Budget, *, depth: int = 2, bank_limit: int = 40,
            schedule: str = "progressive", initial: int = 4,
-           constants: tuple[int, ...] = (1, 2, 3), allow_unverified: bool = False) -> ExprNode | None:
+           constants: tuple[int, ...] = (1, 2, 3), allow_unverified: bool = False,
+           rejected: frozenset = frozenset(), accept=None) -> ExprNode | None:
     """Explore depth before widening. All stages share one budget.
 
     Finite signatures are observational evidence. Keep two representatives and
@@ -169,7 +170,7 @@ def search(demos: list[tuple[dict, Any]], names: tuple[str, ...], lib: Cognitive
             constants_iter = (ExprNode("CONST", (c,)) for c in constants)
             for expr in construct(chain(leaves, constants_iter)):
                 entry, hit = evaluate(expr, 0)
-                if hit:
+                if hit and expr not in rejected and (accept is None or accept(expr)):
                     return expr
                 if entry:
                     insert(entry)
@@ -188,7 +189,7 @@ def search(demos: list[tuple[dict, Any]], names: tuple[str, ...], lib: Cognitive
                     stream = _interleave(calls, prims)
                 for expr in construct(stream):
                     entry, hit = evaluate(expr, d)
-                    if hit:
+                    if hit and expr not in rejected and (accept is None or accept(expr)):
                         return expr
                     if entry:
                         insert(entry)
@@ -269,6 +270,121 @@ def shallow_composition_search(demos, names, lib, ids, budget, constants=(1, 2, 
     except BudgetExceeded:
         return None
     return None
+
+
+def goal_directed_search(demos, names, lib, ids, budget, max_bank=64, rejected=frozenset()):
+    """Build a small forward bank and invert binary goals against its signatures.
+
+    Inversion is limited to uniquely determined values. Ambiguous zero products
+    remain available to ordinary search. All arithmetic probes are charged.
+    """
+    target = tuple(Fraction(y) for _, y in demos)
+    envs = [e for e, _ in demos]
+    bank = {}
+    ids = [t for t in ids if t in lib.tokens and lib.tokens[t].epistemic_status == "validated"
+           and len(lib.tokens[t].param_names) in (1, 2)]
+
+    def add(expr, sig, cost):
+        if sig == target and expr not in rejected:
+            return expr
+        if sig not in bank and len(bank) < max_bank:
+            bank[sig] = Entry(expr, sig, cost, cost)
+            budget.peak_bank = max(budget.peak_bank, len(bank))
+        return None
+
+    def charge():
+        budget.check()
+        if budget.constructed >= budget.candidates:
+            raise BudgetExceeded("candidate")
+        budget.constructed += 1
+        budget.evaluated += 1
+
+    def evaluate(expr):
+        return tuple(eval_math_expr(expr, e, lib, _on_op=budget.operation) for e in envs)
+
+    def primitive(op, a, b):
+        return tuple(eval_math_expr(ExprNode(op, (x, y)), {}, lib, _on_op=budget.operation)
+                     for x, y in zip(a, b))
+
+    def probe():
+        for a in sorted(bank.values(), key=lambda e: e.cost):
+            for op in ("ADD", "SUB", "MUL", "DIV"):
+                try:
+                    if op == "ADD":
+                        wanted = primitive("SUB", target, a.signature)
+                    elif op == "SUB":
+                        wanted = primitive("SUB", a.signature, target)
+                    elif op == "MUL":
+                        if any(v == 0 for v in a.signature):
+                            continue
+                        wanted = primitive("DIV", target, a.signature)
+                    else:
+                        if any(v == 0 for v in target):
+                            continue
+                        wanted = primitive("DIV", a.signature, target)
+                    budget.bindings += 1
+                    b = bank.get(wanted)
+                    if b is None:
+                        continue
+                    expr = ExprNode(op, (a.expr, b.expr))
+                    if expr in rejected:
+                        continue
+                    charge()
+                    if evaluate(expr) == target:
+                        return expr
+                except (ZeroDivisionError, TypeError):
+                    continue
+        return None
+
+    try:
+        for expr in [*(ExprNode("VAR", (n,)) for n in names),
+                     *(ExprNode("CONST", (c,)) for c in (1, 2, 3))]:
+            charge()
+            found = add(expr, evaluate(expr), 0)
+            if found:
+                return found
+        leaves = list(bank.values())
+        for op in BINARY_OPS:
+            for i, a in enumerate(leaves):
+                for b in leaves[i:] if op.commutative else leaves:
+                    charge()
+                    sig = primitive(op.name, a.signature, b.signature)
+                    if any(isinstance(v, MathError) for v in sig):
+                        continue
+                    found = add(ExprNode(op.name, (a.expr, b.expr)), sig, 1)
+                    if found:
+                        return found
+        for tid in ids:
+            arity = len(lib.tokens[tid].param_names)
+            for a in leaves:
+                for b in ([None] if arity == 1 else leaves):
+                    charge()
+                    expr = ExprNode("CALL", (tid, a.expr, *((b.expr,) if b else ())))
+                    sig = evaluate(expr)
+                    if not any(isinstance(v, MathError) for v in sig):
+                        found = add(expr, sig, 1)
+                        if found:
+                            return found
+        found = probe()
+        if found:
+            return found
+        # Expand promising low-cost intermediates, then refine the goal again.
+        entries = sorted(bank.values(), key=lambda e: e.cost)[:24]
+        for op in BINARY_OPS:
+            for i, a in enumerate(entries):
+                for b in entries[i:] if op.commutative else entries:
+                    if budget.constructed >= min(budget.candidates, 600):
+                        return probe()
+                    charge()
+                    sig = primitive(op.name, a.signature, b.signature)
+                    if any(isinstance(v, MathError) for v in sig):
+                        continue
+                    found = add(ExprNode(op.name, (a.expr, b.expr)), sig, a.cost + b.cost + 1)
+                    if found:
+                        return found
+        return probe()
+    except BudgetExceeded:
+        return None
 
 
 def _cost_order(entries: list[Entry], ids: list[str], lib: CognitiveTokenLibrary,

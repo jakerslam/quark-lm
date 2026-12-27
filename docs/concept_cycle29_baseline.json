@@ -1,0 +1,72 @@
+{
+  "baseline": "6f4c34b",
+  "matches": {
+    "cumulative": true,
+    "families": true,
+    "historical_100": true
+  },
+  "observed": {
+    "checkpoint_100": [
+      {
+        "frozen": {
+          "flat": 0,
+          "fresh": 0,
+          "hierarchical": 1,
+          "isolated": 0,
+          "selective": 0
+        },
+        "seed": 2801,
+        "unique": {
+          "flat": 20,
+          "fresh": 23,
+          "hierarchical": 39,
+          "isolated": 23,
+          "selective": 25
+        }
+      },
+      {
+        "frozen": {
+          "flat": 0,
+          "fresh": 0,
+          "hierarchical": 1,
+          "isolated": 0,
+          "selective": 0
+        },
+        "seed": 2802,
+        "unique": {
+          "flat": 21,
+          "fresh": 23,
+          "hierarchical": 39,
+          "isolated": 23,
+          "selective": 27
+        }
+      },
+      {
+        "frozen": {
+          "flat": 0,
+          "fresh": 0,
+          "hierarchical": 1,
+          "isolated": 0,
+          "selective": 0
+        },
+        "seed": 2803,
+        "unique": {
+          "flat": 23,
+          "fresh": 23,
+          "hierarchical": 39,
+          "isolated": 23,
+          "selective": 26
+        }
+      }
+    ],
+    "families": 3,
+    "historical_100": {
+      "A_foundational": true,
+      "B_flat": true,
+      "C_cycle27": false,
+      "D_lazy": true,
+      "E_hierarchical": true
+    },
+    "unseen_correct": 6
+  }
+}

@@ -1,0 +1,2391 @@
+{
+  "artifacts": [
+    "docs/concept_cycle29_autopsy.json",
+    "docs/concept_cycle29_baseline.json",
+    "docs/concept_cycle29_domains.json",
+    "docs/concept_cycle29_environment.json",
+    "docs/concept_cycle29_exploratory_reuse_ablation.json",
+    "docs/concept_cycle29_grounded_transfer.json",
+    "docs/concept_cycle29_inspector.json",
+    "docs/concept_cycle29_learned_graph.json",
+    "docs/concept_cycle29_learner_state.json",
+    "docs/concept_cycle29_operation_parameters.json",
+    "docs/concept_cycle29_recursive_audit.json",
+    "docs/concept_cycle29_regressions.json",
+    "docs/concept_cycle29_tournament.json"
+  ],
+  "baseline": "6f4c34b",
+  "baseline_matches": {
+    "cumulative": true,
+    "families": true,
+    "historical_100": true
+  },
+  "exploratory_ablation": {
+    "D_autonomous": {
+      "accuracy_gains": 1,
+      "fewer_candidates": 3,
+      "fewer_primitives": 7,
+      "unfamiliar_trials": 10
+    },
+    "E_guided": {
+      "accuracy_gains": 1,
+      "fewer_candidates": 3,
+      "fewer_primitives": 7,
+      "unfamiliar_trials": 10
+    }
+  },
+  "gates": [
+    {
+      "evidence": "Cycle 28 family, interference and cumulative results compared with committed evidence.",
+      "requirement": "Baseline reproduction",
+      "status": "Passed"
+    },
+    {
+      "evidence": "Ordinary warmup produced the recorded graph. Held-out execution and reversal were checked.",
+      "requirement": "Recursive execution and restoration",
+      "status": "Passed"
+    },
+    {
+      "evidence": "Compare serialized graph including evidence and journal with source-only records.",
+      "requirement": "Actual storage reduction",
+      "status": "Failed"
+    },
+    {
+      "evidence": "Counts verified ordinary episodes that executed a previously learned definition. Contribution is tested separately.",
+      "requirement": "Ordinary acquisition and execution",
+      "status": "Passed"
+    },
+    {
+      "evidence": "Requires a newly linked definition to execute and improve correctness or candidate count over the fork control.",
+      "requirement": "Controlled marginal contribution",
+      "status": "Failed"
+    },
+    {
+      "evidence": "Compare held-out structures without algebraic overlap with the warmup or training pool.",
+      "requirement": "Novel reasoning improvement",
+      "status": "Passed"
+    },
+    {
+      "evidence": "An independently rejected candidate is avoided only for the same problem and observations.",
+      "requirement": "Scoped failure recovery",
+      "status": "Passed"
+    },
+    {
+      "evidence": "The proposed query is answered by an external benchmark oracle.",
+      "requirement": "External gap verification",
+      "status": "Passed"
+    },
+    {
+      "evidence": "Logical and spatial source programs are supplied fixtures.",
+      "requirement": "Cross-domain factoring",
+      "status": "Passed"
+    },
+    {
+      "evidence": "A learned recursive definition executes in two supplied semantic roles. Transfer efficiency remains unmeasured.",
+      "requirement": "Grounded recursive transfer",
+      "status": "Passed"
+    },
+    {
+      "evidence": "Synthesized call compositions were generalized to callable parameters and tested with a new binding.",
+      "requirement": "Operation parameters",
+      "status": "Passed"
+    },
+    {
+      "evidence": "The ordinary learner currently synthesizes numeric programs only.",
+      "requirement": "Autonomous cross-domain learning",
+      "status": "Deferred"
+    },
+    {
+      "evidence": "Arithmetic execution records contain nested calls, bindings and primitive operations.",
+      "requirement": "Inspectable execution",
+      "status": "Passed"
+    },
+    {
+      "evidence": "A privileged witness is an upper bound. Exact stream reachability does not prove ranking is the sole bottleneck.",
+      "requirement": "Neural ranking necessity",
+      "status": "Blocked"
+    },
+    {
+      "evidence": "Both suites ran without Core changes.",
+      "requirement": "Concept and Core regressions",
+      "status": "Passed"
+    }
+  ],
+  "hypotheses": {
+    "H304": "Supporting",
+    "H305": "Contradictory",
+    "H306": "Mixed",
+    "H307": "Supporting",
+    "H308": "Supporting",
+    "H309": "Inconclusive",
+    "H310": "Supporting",
+    "H311": "Supporting",
+    "H312": "Inconclusive",
+    "H313": "Mixed"
+  },
+  "identical_recursive_warm_graphs": [
+    true,
+    true,
+    true
+  ],
+  "novel_tasks": [
+    "branching",
+    "deep",
+    "difference_product",
+    "nested_affine",
+    "ratio_product",
+    "shift_product",
+    "shift_square",
+    "unseen_affine"
+  ],
+  "summaries": {
+    "A_foundational": {
+      "0": {
+        "abstractions_by_seed": [
+          0,
+          0,
+          0
+        ],
+        "frozen_solved_by_seed": [
+          6,
+          5,
+          6
+        ],
+        "marginal_contributions": 0,
+        "marginal_new_calls": 0,
+        "marginal_trials": 9,
+        "max_frozen_depth": 3,
+        "max_level_by_seed": [
+          0,
+          0,
+          0
+        ],
+        "mean_verified_per_second": 304.61154275899344,
+        "novel_solved_by_seed": [
+          6,
+          5,
+          6
+        ],
+        "novel_total": 8,
+        "seconds_by_seed": [
+          0.10491966290283017,
+          0.06643137001083232,
+          0.06601658297586255
+        ],
+        "source_records_by_seed": [
+          0,
+          0,
+          0
+        ],
+        "state_metrics": [
+          {
+            "abstractions": 0,
+            "call_execs": 0,
+            "constructed": 4424,
+            "downstream_calls": 0,
+            "evaluated": 4424,
+            "factoring_seconds": 7.909839041531086e-07,
+            "failures": 0,
+            "graph_storage_bytes": 73,
+            "index_seconds": 0.0,
+            "max_level": 0,
+            "plain_storage_bytes": 73,
+            "primitive_execs": 26926,
+            "seconds": 0.10491966290283017,
+            "sources": 0,
+            "storage_bytes": 896,
+            "unfactored_source_bytes": 2,
+            "validated": 23,
+            "verification_failures": 0,
+            "verified": 23
+          },
+          {
+            "abstractions": 0,
+            "call_execs": 0,
+            "constructed": 4424,
+            "downstream_calls": 0,
+            "evaluated": 4424,
+            "factoring_seconds": 7.920025382190943e-07,
+            "failures": 0,
+            "graph_storage_bytes": 73,
+            "index_seconds": 0.0,
+            "max_level": 0,
+            "plain_storage_bytes": 73,
+            "primitive_execs": 26946,
+            "seconds": 0.06643137001083232,
+            "sources": 0,
+            "storage_bytes": 896,
+            "unfactored_source_bytes": 2,
+            "validated": 23,
+            "verification_failures": 0,
+            "verified": 23
+          },
+          {
+            "abstractions": 0,
+            "call_execs": 0,
+            "constructed": 4424,
+            "downstream_calls": 0,
+            "evaluated": 4424,
+            "factoring_seconds": 7.920025382190943e-07,
+            "failures": 0,
+            "graph_storage_bytes": 73,
+            "index_seconds": 0.0,
+            "max_level": 0,
+            "plain_storage_bytes": 73,
+            "primitive_execs": 26921,
+            "seconds": 0.06601658297586255,
+            "sources": 0,
+            "storage_bytes": 896,
+            "unfactored_source_bytes": 2,
+            "validated": 23,
+            "verification_failures": 0,
+            "verified": 23
+          }
+        ],
+        "storage_bytes_by_seed": [
+          896,
+          896,
+          896
+        ],
+        "verified_distinct_by_seed": [
+          23,
+          23,
+          23
+        ]
+      },
+      "10": {
+        "abstractions_by_seed": [
+          0,
+          0,
+          0
+        ],
+        "frozen_solved_by_seed": [
+          6,
+          5,
+          6
+        ],
+        "marginal_contributions": 0,
+        "marginal_new_calls": 0,
+        "marginal_trials": 9,
+        "max_frozen_depth": 3,
+        "max_level_by_seed": [
+          0,
+          0,
+          0
+        ],
+        "mean_verified_per_second": 195.708712770025,
+        "novel_solved_by_seed": [
+          6,
+          5,
+          6
+        ],
+        "novel_total": 8,
+        "seconds_by_seed": [
+          0.2118398709280882,
+          0.13914136899984442,
+          0.16088504189974628
+        ],
+        "source_records_by_seed": [
+          0,
+          0,
+          0
+        ],
+        "state_metrics": [
+          {
+            "abstractions": 0,
+            "call_execs": 0,
+            "constructed": 9946,
+            "downstream_calls": 0,
+            "evaluated": 9946,
+            "factoring_seconds": 7.909839041531086e-07,
+            "failures": 1,
+            "graph_storage_bytes": 73,
+            "index_seconds": 0.0,
+            "max_level": 0,
+            "plain_storage_bytes": 73,
+            "primitive_execs": 67777,
+            "seconds": 0.2118398709280882,
+            "sources": 0,
+            "storage_bytes": 1229,
+            "unfactored_source_bytes": 2,
+            "validated": 32,
+            "verification_failures": 0,
+            "verified": 32
+          },
+          {
+            "abstractions": 0,
+            "call_execs": 0,
+            "constructed": 8804,
+            "downstream_calls": 0,
+            "evaluated": 8804,
+            "factoring_seconds": 7.920025382190943e-07,
+            "failures": 0,
+            "graph_storage_bytes": 73,
+            "index_seconds": 0.0,
+            "max_level": 0,
+            "plain_storage_bytes": 73,
+            "primitive_execs": 57371,
+            "seconds": 0.13914136899984442,
+            "sources": 0,
+            "storage_bytes": 1043,
+            "unfactored_source_bytes": 2,
+            "validated": 33,
+            "verification_failures": 0,
+            "verified": 33
+          },
+          {
+            "abstractions": 0,
+            "call_execs": 0,
+            "constructed": 9403,
+            "downstream_calls": 0,
+            "evaluated": 9403,
+            "factoring_seconds": 7.920025382190943e-07,
+            "failures": 1,
+            "graph_storage_bytes": 73,
+            "index_seconds": 0.0,
+            "max_level": 0,
+            "plain_storage_bytes": 73,
+            "primitive_execs": 63625,
+            "seconds": 0.16088504189974628,
+            "sources": 0,
+            "storage_bytes": 1232,
+            "unfactored_source_bytes": 2,
+            "validated": 32,
+            "verification_failures": 0,
+            "verified": 32
+          }
+        ],
+        "storage_bytes_by_seed": [
+          1229,
+          1043,
+          1232
+        ],
+        "verified_distinct_by_seed": [
+          32,
+          33,
+          32
+        ]
+      },
+      "100": {
+        "abstractions_by_seed": [
+          0,
+          0,
+          0
+        ],
+        "frozen_solved_by_seed": [
+          6,
+          5,
+          6
+        ],
+        "marginal_contributions": 0,
+        "marginal_new_calls": 0,
+        "marginal_trials": 9,
+        "max_frozen_depth": 3,
+        "max_level_by_seed": [
+          0,
+          0,
+          0
+        ],
+        "mean_verified_per_second": 45.29395081244601,
+        "novel_solved_by_seed": [
+          6,
+          5,
+          6
+        ],
+        "novel_total": 8,
+        "ordinary_prior_call_episodes_by_seed": [
+          0,
+          0,
+          0
+        ],
+        "seconds_by_seed": [
+          1.1622235767717939,
+          1.1625548649171833,
+          1.1859379560919479
+        ],
+        "source_records_by_seed": [
+          0,
+          0,
+          0
+        ],
+        "state_metrics": [
+          {
+            "abstractions": 0,
+            "call_execs": 0,
+            "constructed": 56990,
+            "downstream_calls": 0,
+            "evaluated": 56990,
+            "factoring_seconds": 7.909839041531086e-07,
+            "failures": 11,
+            "graph_storage_bytes": 73,
+            "index_seconds": 0.0,
+            "max_level": 0,
+            "plain_storage_bytes": 73,
+            "primitive_execs": 427949,
+            "seconds": 1.1622235767717939,
+            "sources": 0,
+            "storage_bytes": 3564,
+            "unfactored_source_bytes": 2,
+            "validated": 53,
+            "verification_failures": 0,
+            "verified": 112
+          },
+          {
+            "abstractions": 0,
+            "call_execs": 0,
+            "constructed": 57044,
+            "downstream_calls": 0,
+            "evaluated": 57044,
+            "factoring_seconds": 7.920025382190943e-07,
+            "failures": 12,
+            "graph_storage_bytes": 73,
+            "index_seconds": 0.0,
+            "max_level": 0,
+            "plain_storage_bytes": 73,
+            "primitive_execs": 432371,
+            "seconds": 1.1625548649171833,
+            "sources": 0,
+            "storage_bytes": 3763,
+            "unfactored_source_bytes": 2,
+            "validated": 53,
+            "verification_failures": 0,
+            "verified": 111
+          },
+          {
+            "abstractions": 0,
+            "call_execs": 0,
+            "constructed": 57044,
+            "downstream_calls": 0,
+            "evaluated": 57044,
+            "factoring_seconds": 7.920025382190943e-07,
+            "failures": 12,
+            "graph_storage_bytes": 73,
+            "index_seconds": 0.0,
+            "max_level": 0,
+            "plain_storage_bytes": 73,
+            "primitive_execs": 432657,
+            "seconds": 1.1859379560919479,
+            "sources": 0,
+            "storage_bytes": 3766,
+            "unfactored_source_bytes": 2,
+            "validated": 53,
+            "verification_failures": 0,
+            "verified": 111
+          }
+        ],
+        "storage_bytes_by_seed": [
+          3564,
+          3763,
+          3766
+        ],
+        "verified_distinct_by_seed": [
+          53,
+          53,
+          53
+        ]
+      },
+      "30": {
+        "abstractions_by_seed": [
+          0,
+          0,
+          0
+        ],
+        "frozen_solved_by_seed": [
+          6,
+          5,
+          6
+        ],
+        "marginal_contributions": 0,
+        "marginal_new_calls": 0,
+        "marginal_trials": 9,
+        "max_frozen_depth": 3,
+        "max_level_by_seed": [
+          0,
+          0,
+          0
+        ],
+        "mean_verified_per_second": 118.58229600936878,
+        "novel_solved_by_seed": [
+          6,
+          5,
+          6
+        ],
+        "novel_total": 8,
+        "seconds_by_seed": [
+          0.4536412068991922,
+          0.39849436897202395,
+          0.40078612393699586
+        ],
+        "source_records_by_seed": [
+          0,
+          0,
+          0
+        ],
+        "state_metrics": [
+          {
+            "abstractions": 0,
+            "call_execs": 0,
+            "constructed": 21049,
+            "downstream_calls": 0,
+            "evaluated": 21049,
+            "factoring_seconds": 7.909839041531086e-07,
+            "failures": 4,
+            "graph_storage_bytes": 73,
+            "index_seconds": 0.0,
+            "max_level": 0,
+            "plain_storage_bytes": 73,
+            "primitive_execs": 155931,
+            "seconds": 0.4536412068991922,
+            "sources": 0,
+            "storage_bytes": 2090,
+            "unfactored_source_bytes": 2,
+            "validated": 49,
+            "verification_failures": 0,
+            "verified": 49
+          },
+          {
+            "abstractions": 0,
+            "call_execs": 0,
+            "constructed": 20450,
+            "downstream_calls": 0,
+            "evaluated": 20450,
+            "factoring_seconds": 7.920025382190943e-07,
+            "failures": 3,
+            "graph_storage_bytes": 73,
+            "index_seconds": 0.0,
+            "max_level": 0,
+            "plain_storage_bytes": 73,
+            "primitive_execs": 148163,
+            "seconds": 0.39849436897202395,
+            "sources": 0,
+            "storage_bytes": 1903,
+            "unfactored_source_bytes": 2,
+            "validated": 50,
+            "verification_failures": 0,
+            "verified": 50
+          },
+          {
+            "abstractions": 0,
+            "call_execs": 0,
+            "constructed": 21049,
+            "downstream_calls": 0,
+            "evaluated": 21049,
+            "factoring_seconds": 7.920025382190943e-07,
+            "failures": 4,
+            "graph_storage_bytes": 73,
+            "index_seconds": 0.0,
+            "max_level": 0,
+            "plain_storage_bytes": 73,
+            "primitive_execs": 155012,
+            "seconds": 0.40078612393699586,
+            "sources": 0,
+            "storage_bytes": 2092,
+            "unfactored_source_bytes": 2,
+            "validated": 49,
+            "verification_failures": 0,
+            "verified": 49
+          }
+        ],
+        "storage_bytes_by_seed": [
+          2090,
+          1903,
+          2092
+        ],
+        "verified_distinct_by_seed": [
+          49,
+          50,
+          49
+        ]
+      }
+    },
+    "B_cycle28": {
+      "0": {
+        "abstractions_by_seed": [
+          3,
+          3,
+          3
+        ],
+        "frozen_solved_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "marginal_contributions": 0,
+        "marginal_new_calls": 0,
+        "marginal_trials": 9,
+        "max_frozen_depth": 3,
+        "max_level_by_seed": [
+          3,
+          3,
+          3
+        ],
+        "mean_verified_per_second": 346.5195806240943,
+        "novel_solved_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "novel_total": 8,
+        "seconds_by_seed": [
+          0.07863358495524153,
+          0.06131887706578709,
+          0.06183220399543643
+        ],
+        "source_records_by_seed": [
+          23,
+          23,
+          23
+        ],
+        "state_metrics": [
+          {
+            "abstractions": 3,
+            "call_execs": 1123,
+            "constructed": 667,
+            "downstream_calls": 22,
+            "evaluated": 667,
+            "factoring_seconds": 0.034985790960490704,
+            "index_seconds": 0.0038070420850999653,
+            "max_level": 3,
+            "primitive_execs": 7088,
+            "seconds": 0.07863358495524153,
+            "sources": 23,
+            "storage_bytes": 13302,
+            "validated": 23,
+            "verification_failures": 0,
+            "verified": 23
+          },
+          {
+            "abstractions": 3,
+            "call_execs": 1123,
+            "constructed": 667,
+            "downstream_calls": 22,
+            "evaluated": 667,
+            "factoring_seconds": 0.027875416912138462,
+            "index_seconds": 0.003073121974011883,
+            "max_level": 3,
+            "primitive_execs": 7088,
+            "seconds": 0.06131887706578709,
+            "sources": 23,
+            "storage_bytes": 13302,
+            "validated": 23,
+            "verification_failures": 0,
+            "verified": 23
+          },
+          {
+            "abstractions": 3,
+            "call_execs": 1123,
+            "constructed": 667,
+            "downstream_calls": 22,
+            "evaluated": 667,
+            "factoring_seconds": 0.027541541028767824,
+            "index_seconds": 0.0030299969657789916,
+            "max_level": 3,
+            "primitive_execs": 7088,
+            "seconds": 0.06183220399543643,
+            "sources": 23,
+            "storage_bytes": 13302,
+            "validated": 23,
+            "verification_failures": 0,
+            "verified": 23
+          }
+        ],
+        "storage_bytes_by_seed": [
+          13302,
+          13302,
+          13302
+        ],
+        "verified_distinct_by_seed": [
+          23,
+          23,
+          23
+        ]
+      },
+      "10": {
+        "abstractions_by_seed": [
+          3,
+          3,
+          3
+        ],
+        "frozen_solved_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "marginal_contributions": 0,
+        "marginal_new_calls": 0,
+        "marginal_trials": 9,
+        "max_frozen_depth": 3,
+        "max_level_by_seed": [
+          3,
+          3,
+          3
+        ],
+        "mean_verified_per_second": 152.0086768344924,
+        "novel_solved_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "novel_total": 8,
+        "seconds_by_seed": [
+          0.27697725291363895,
+          0.22567350303870626,
+          0.15817645500646904
+        ],
+        "source_records_by_seed": [
+          31,
+          32,
+          32
+        ],
+        "state_metrics": [
+          {
+            "abstractions": 3,
+            "call_execs": 12894,
+            "constructed": 3415,
+            "downstream_calls": 30,
+            "evaluated": 3415,
+            "factoring_seconds": 0.05751370795769617,
+            "index_seconds": 0.006054832047084346,
+            "max_level": 3,
+            "primitive_execs": 45177,
+            "seconds": 0.27697725291363895,
+            "sources": 31,
+            "storage_bytes": 16935,
+            "validated": 31,
+            "verification_failures": 0,
+            "verified": 31
+          },
+          {
+            "abstractions": 3,
+            "call_execs": 12116,
+            "constructed": 2680,
+            "downstream_calls": 31,
+            "evaluated": 2680,
+            "factoring_seconds": 0.0530721259128768,
+            "index_seconds": 0.005489914008649066,
+            "max_level": 3,
+            "primitive_execs": 35459,
+            "seconds": 0.22567350303870626,
+            "sources": 32,
+            "storage_bytes": 17389,
+            "validated": 32,
+            "verification_failures": 0,
+            "verified": 32
+          },
+          {
+            "abstractions": 3,
+            "call_execs": 4496,
+            "constructed": 1876,
+            "downstream_calls": 31,
+            "evaluated": 1876,
+            "factoring_seconds": 0.05289695903775282,
+            "index_seconds": 0.0055809119658079,
+            "max_level": 3,
+            "primitive_execs": 23822,
+            "seconds": 0.15817645500646904,
+            "sources": 32,
+            "storage_bytes": 17395,
+            "validated": 32,
+            "verification_failures": 0,
+            "verified": 32
+          }
+        ],
+        "storage_bytes_by_seed": [
+          16935,
+          17389,
+          17395
+        ],
+        "verified_distinct_by_seed": [
+          31,
+          32,
+          32
+        ]
+      },
+      "100": {
+        "abstractions_by_seed": [
+          4,
+          4,
+          4
+        ],
+        "frozen_solved_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "marginal_contributions": 0,
+        "marginal_new_calls": 0,
+        "marginal_trials": 9,
+        "max_frozen_depth": 3,
+        "max_level_by_seed": [
+          3,
+          3,
+          3
+        ],
+        "mean_verified_per_second": 26.65126487772064,
+        "novel_solved_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "novel_total": 8,
+        "ordinary_prior_call_episodes_by_seed": [
+          80,
+          79,
+          79
+        ],
+        "seconds_by_seed": [
+          1.861475449783029,
+          1.8392191660532262,
+          1.9299109110434074
+        ],
+        "source_records_by_seed": [
+          50,
+          50,
+          50
+        ],
+        "state_metrics": [
+          {
+            "abstractions": 4,
+            "call_execs": 111994,
+            "constructed": 25941,
+            "downstream_calls": 102,
+            "evaluated": 25941,
+            "factoring_seconds": 0.1374720389721915,
+            "index_seconds": 0.013612208014819771,
+            "max_level": 3,
+            "primitive_execs": 362421,
+            "seconds": 1.861475449783029,
+            "sources": 50,
+            "storage_bytes": 26430,
+            "validated": 50,
+            "verification_failures": 0,
+            "verified": 103
+          },
+          {
+            "abstractions": 4,
+            "call_execs": 112471,
+            "constructed": 25941,
+            "downstream_calls": 102,
+            "evaluated": 25941,
+            "factoring_seconds": 0.13079370689229108,
+            "index_seconds": 0.012385243986500427,
+            "max_level": 3,
+            "primitive_execs": 363165,
+            "seconds": 1.8392191660532262,
+            "sources": 50,
+            "storage_bytes": 26430,
+            "validated": 50,
+            "verification_failures": 1,
+            "verified": 102
+          },
+          {
+            "abstractions": 4,
+            "call_execs": 110495,
+            "constructed": 27140,
+            "downstream_calls": 101,
+            "evaluated": 27140,
+            "factoring_seconds": 0.12846245907712728,
+            "index_seconds": 0.012716869969153777,
+            "max_level": 3,
+            "primitive_execs": 378643,
+            "seconds": 1.9299109110434074,
+            "sources": 50,
+            "storage_bytes": 26430,
+            "validated": 50,
+            "verification_failures": 0,
+            "verified": 102
+          }
+        ],
+        "storage_bytes_by_seed": [
+          26430,
+          26430,
+          26430
+        ],
+        "verified_distinct_by_seed": [
+          50,
+          50,
+          50
+        ]
+      },
+      "30": {
+        "abstractions_by_seed": [
+          3,
+          4,
+          3
+        ],
+        "frozen_solved_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "marginal_contributions": 0,
+        "marginal_new_calls": 0,
+        "marginal_trials": 9,
+        "max_frozen_depth": 3,
+        "max_level_by_seed": [
+          3,
+          3,
+          3
+        ],
+        "mean_verified_per_second": 67.12940406146976,
+        "novel_solved_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "novel_total": 8,
+        "seconds_by_seed": [
+          0.7494512918055989,
+          0.7007458760635927,
+          0.6443777430686168
+        ],
+        "source_records_by_seed": [
+          46,
+          47,
+          47
+        ],
+        "state_metrics": [
+          {
+            "abstractions": 3,
+            "call_execs": 38554,
+            "constructed": 9798,
+            "downstream_calls": 45,
+            "evaluated": 9798,
+            "factoring_seconds": 0.11730003997217864,
+            "index_seconds": 0.011801458022091538,
+            "max_level": 3,
+            "primitive_execs": 134343,
+            "seconds": 0.7494512918055989,
+            "sources": 46,
+            "storage_bytes": 23768,
+            "validated": 46,
+            "verification_failures": 0,
+            "verified": 46
+          },
+          {
+            "abstractions": 4,
+            "call_execs": 38466,
+            "constructed": 9085,
+            "downstream_calls": 46,
+            "evaluated": 9085,
+            "factoring_seconds": 0.11509524891152978,
+            "index_seconds": 0.010979536978993565,
+            "max_level": 3,
+            "primitive_execs": 125935,
+            "seconds": 0.7007458760635927,
+            "sources": 47,
+            "storage_bytes": 25063,
+            "validated": 47,
+            "verification_failures": 0,
+            "verified": 47
+          },
+          {
+            "abstractions": 3,
+            "call_execs": 32091,
+            "constructed": 8695,
+            "downstream_calls": 46,
+            "evaluated": 8695,
+            "factoring_seconds": 0.11323891807114705,
+            "index_seconds": 0.01135949496529065,
+            "max_level": 3,
+            "primitive_execs": 117894,
+            "seconds": 0.6443777430686168,
+            "sources": 47,
+            "storage_bytes": 24228,
+            "validated": 47,
+            "verification_failures": 0,
+            "verified": 47
+          }
+        ],
+        "storage_bytes_by_seed": [
+          23768,
+          25063,
+          24228
+        ],
+        "verified_distinct_by_seed": [
+          46,
+          47,
+          47
+        ]
+      }
+    },
+    "C_recursive": {
+      "0": {
+        "abstractions_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "frozen_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "marginal_contributions": 0,
+        "marginal_new_calls": 0,
+        "marginal_trials": 9,
+        "max_frozen_depth": 6,
+        "max_level_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "mean_verified_per_second": 429.22598695685423,
+        "novel_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "novel_total": 8,
+        "seconds_by_seed": [
+          0.05849554110318422,
+          0.0514600419846829,
+          0.051392413035500795
+        ],
+        "source_records_by_seed": [
+          23,
+          23,
+          23
+        ],
+        "state_metrics": [
+          {
+            "abstractions": 2,
+            "call_execs": 1499,
+            "constructed": 2480,
+            "downstream_calls": 11,
+            "evaluated": 2480,
+            "factoring_seconds": 0.0011406670091673732,
+            "failures": 0,
+            "graph_storage_bytes": 18174,
+            "index_seconds": 4.708010237663984e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 15937,
+            "primitive_execs": 15919,
+            "seconds": 0.05849554110318422,
+            "sources": 23,
+            "storage_bytes": 19019,
+            "unfactored_source_bytes": 9482,
+            "validated": 23,
+            "verification_failures": 0,
+            "verified": 23
+          },
+          {
+            "abstractions": 2,
+            "call_execs": 1499,
+            "constructed": 2480,
+            "downstream_calls": 11,
+            "evaluated": 2480,
+            "factoring_seconds": 0.0009385419834870845,
+            "failures": 0,
+            "graph_storage_bytes": 18088,
+            "index_seconds": 4.417990567162633e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 15851,
+            "primitive_execs": 15924,
+            "seconds": 0.0514600419846829,
+            "sources": 23,
+            "storage_bytes": 18932,
+            "unfactored_source_bytes": 9396,
+            "validated": 23,
+            "verification_failures": 0,
+            "verified": 23
+          },
+          {
+            "abstractions": 2,
+            "call_execs": 1499,
+            "constructed": 2480,
+            "downstream_calls": 11,
+            "evaluated": 2480,
+            "factoring_seconds": 0.0009294580086134374,
+            "failures": 0,
+            "graph_storage_bytes": 18160,
+            "index_seconds": 4.3339969124644995e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 15923,
+            "primitive_execs": 15924,
+            "seconds": 0.051392413035500795,
+            "sources": 23,
+            "storage_bytes": 19007,
+            "unfactored_source_bytes": 9468,
+            "validated": 23,
+            "verification_failures": 0,
+            "verified": 23
+          }
+        ],
+        "storage_bytes_by_seed": [
+          19019,
+          18932,
+          19007
+        ],
+        "verified_distinct_by_seed": [
+          23,
+          23,
+          23
+        ]
+      },
+      "10": {
+        "abstractions_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "frozen_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "marginal_contributions": 0,
+        "marginal_new_calls": 0,
+        "marginal_trials": 9,
+        "max_frozen_depth": 6,
+        "max_level_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "mean_verified_per_second": 306.26157389498553,
+        "novel_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "novel_total": 8,
+        "seconds_by_seed": [
+          0.10408012408879586,
+          0.08978212394868024,
+          0.13665587102877907
+        ],
+        "source_records_by_seed": [
+          23,
+          23,
+          23
+        ],
+        "state_metrics": [
+          {
+            "abstractions": 2,
+            "call_execs": 4286,
+            "constructed": 3977,
+            "downstream_calls": 24,
+            "evaluated": 3977,
+            "factoring_seconds": 0.0011406670091673732,
+            "failures": 0,
+            "graph_storage_bytes": 18174,
+            "index_seconds": 4.708010237663984e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 15937,
+            "primitive_execs": 28915,
+            "seconds": 0.10408012408879586,
+            "sources": 23,
+            "storage_bytes": 19163,
+            "unfactored_source_bytes": 9482,
+            "validated": 33,
+            "verification_failures": 0,
+            "verified": 33
+          },
+          {
+            "abstractions": 2,
+            "call_execs": 4412,
+            "constructed": 3512,
+            "downstream_calls": 23,
+            "evaluated": 3512,
+            "factoring_seconds": 0.0009385419834870845,
+            "failures": 0,
+            "graph_storage_bytes": 18088,
+            "index_seconds": 4.417990567162633e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 15851,
+            "primitive_execs": 25665,
+            "seconds": 0.08978212394868024,
+            "sources": 23,
+            "storage_bytes": 19080,
+            "unfactored_source_bytes": 9396,
+            "validated": 33,
+            "verification_failures": 0,
+            "verified": 33
+          },
+          {
+            "abstractions": 2,
+            "call_execs": 6662,
+            "constructed": 4468,
+            "downstream_calls": 23,
+            "evaluated": 4468,
+            "factoring_seconds": 0.0009294580086134374,
+            "failures": 1,
+            "graph_storage_bytes": 18160,
+            "index_seconds": 4.3339969124644995e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 15923,
+            "primitive_execs": 38645,
+            "seconds": 0.13665587102877907,
+            "sources": 23,
+            "storage_bytes": 19403,
+            "unfactored_source_bytes": 9468,
+            "validated": 32,
+            "verification_failures": 0,
+            "verified": 32
+          }
+        ],
+        "storage_bytes_by_seed": [
+          19163,
+          19080,
+          19403
+        ],
+        "verified_distinct_by_seed": [
+          33,
+          33,
+          32
+        ]
+      },
+      "100": {
+        "abstractions_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "frozen_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "marginal_contributions": 0,
+        "marginal_new_calls": 0,
+        "marginal_trials": 9,
+        "max_frozen_depth": 6,
+        "max_level_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "mean_verified_per_second": 70.08011376314407,
+        "novel_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "novel_total": 8,
+        "ordinary_prior_call_episodes_by_seed": [
+          80,
+          79,
+          79
+        ],
+        "seconds_by_seed": [
+          0.7835520431108307,
+          0.7743030339479446,
+          0.7969218290236313
+        ],
+        "source_records_by_seed": [
+          23,
+          23,
+          23
+        ],
+        "state_metrics": [
+          {
+            "abstractions": 2,
+            "call_execs": 45422,
+            "constructed": 20400,
+            "downstream_calls": 135,
+            "evaluated": 20400,
+            "factoring_seconds": 0.0011406670091673732,
+            "failures": 6,
+            "graph_storage_bytes": 18174,
+            "index_seconds": 4.708010237663984e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 15937,
+            "primitive_execs": 208095,
+            "seconds": 0.7835520431108307,
+            "sources": 23,
+            "storage_bytes": 21067,
+            "unfactored_source_bytes": 9482,
+            "validated": 55,
+            "verification_failures": 0,
+            "verified": 117
+          },
+          {
+            "abstractions": 2,
+            "call_execs": 45404,
+            "constructed": 20401,
+            "downstream_calls": 133,
+            "evaluated": 20401,
+            "factoring_seconds": 0.0009385419834870845,
+            "failures": 6,
+            "graph_storage_bytes": 18088,
+            "index_seconds": 4.417990567162633e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 15851,
+            "primitive_execs": 208862,
+            "seconds": 0.7743030339479446,
+            "sources": 23,
+            "storage_bytes": 20978,
+            "unfactored_source_bytes": 9396,
+            "validated": 55,
+            "verification_failures": 0,
+            "verified": 117
+          },
+          {
+            "abstractions": 2,
+            "call_execs": 45404,
+            "constructed": 20399,
+            "downstream_calls": 134,
+            "evaluated": 20399,
+            "factoring_seconds": 0.0009294580086134374,
+            "failures": 6,
+            "graph_storage_bytes": 18160,
+            "index_seconds": 4.3339969124644995e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 15923,
+            "primitive_execs": 208113,
+            "seconds": 0.7969218290236313,
+            "sources": 23,
+            "storage_bytes": 21054,
+            "unfactored_source_bytes": 9468,
+            "validated": 55,
+            "verification_failures": 0,
+            "verified": 117
+          }
+        ],
+        "storage_bytes_by_seed": [
+          21067,
+          20978,
+          21054
+        ],
+        "verified_distinct_by_seed": [
+          55,
+          55,
+          55
+        ]
+      },
+      "30": {
+        "abstractions_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "frozen_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "marginal_contributions": 0,
+        "marginal_new_calls": 0,
+        "marginal_trials": 9,
+        "max_frozen_depth": 6,
+        "max_level_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "mean_verified_per_second": 183.99717984133025,
+        "novel_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "novel_total": 8,
+        "seconds_by_seed": [
+          0.29133316507795826,
+          0.2668348719889764,
+          0.2744816229096614
+        ],
+        "source_records_by_seed": [
+          23,
+          23,
+          23
+        ],
+        "state_metrics": [
+          {
+            "abstractions": 2,
+            "call_execs": 15306,
+            "constructed": 8124,
+            "downstream_calls": 48,
+            "evaluated": 8124,
+            "factoring_seconds": 0.0011406670091673732,
+            "failures": 2,
+            "graph_storage_bytes": 18174,
+            "index_seconds": 4.708010237663984e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 15937,
+            "primitive_execs": 77251,
+            "seconds": 0.29133316507795826,
+            "sources": 23,
+            "storage_bytes": 19952,
+            "unfactored_source_bytes": 9482,
+            "validated": 51,
+            "verification_failures": 0,
+            "verified": 51
+          },
+          {
+            "abstractions": 2,
+            "call_execs": 15283,
+            "constructed": 7644,
+            "downstream_calls": 46,
+            "evaluated": 7644,
+            "factoring_seconds": 0.0009385419834870845,
+            "failures": 2,
+            "graph_storage_bytes": 18088,
+            "index_seconds": 4.417990567162633e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 15851,
+            "primitive_execs": 73125,
+            "seconds": 0.2668348719889764,
+            "sources": 23,
+            "storage_bytes": 19868,
+            "unfactored_source_bytes": 9396,
+            "validated": 51,
+            "verification_failures": 0,
+            "verified": 51
+          },
+          {
+            "abstractions": 2,
+            "call_execs": 15058,
+            "constructed": 8063,
+            "downstream_calls": 51,
+            "evaluated": 8063,
+            "factoring_seconds": 0.0009294580086134374,
+            "failures": 2,
+            "graph_storage_bytes": 18160,
+            "index_seconds": 4.3339969124644995e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 15923,
+            "primitive_execs": 76386,
+            "seconds": 0.2744816229096614,
+            "sources": 23,
+            "storage_bytes": 19939,
+            "unfactored_source_bytes": 9468,
+            "validated": 51,
+            "verification_failures": 0,
+            "verified": 51
+          }
+        ],
+        "storage_bytes_by_seed": [
+          19952,
+          19868,
+          19939
+        ],
+        "verified_distinct_by_seed": [
+          51,
+          51,
+          51
+        ]
+      }
+    },
+    "D_autonomous": {
+      "0": {
+        "abstractions_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "frozen_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "marginal_contributions": 0,
+        "marginal_new_calls": 0,
+        "marginal_trials": 9,
+        "max_frozen_depth": 6,
+        "max_level_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "mean_verified_per_second": 426.62779644309353,
+        "novel_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "novel_total": 8,
+        "seconds_by_seed": [
+          0.06186216700007208,
+          0.05092607997357845,
+          0.0503884170029778
+        ],
+        "source_records_by_seed": [
+          23,
+          23,
+          23
+        ],
+        "state_metrics": [
+          {
+            "abstractions": 2,
+            "call_execs": 1499,
+            "constructed": 2480,
+            "downstream_calls": 11,
+            "evaluated": 2480,
+            "factoring_seconds": 0.0017668750369921327,
+            "failures": 0,
+            "graph_storage_bytes": 18174,
+            "index_seconds": 7.0410314947366714e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 15937,
+            "primitive_execs": 15919,
+            "seconds": 0.06186216700007208,
+            "sources": 23,
+            "storage_bytes": 19019,
+            "unfactored_source_bytes": 9482,
+            "validated": 23,
+            "verification_failures": 0,
+            "verified": 23
+          },
+          {
+            "abstractions": 2,
+            "call_execs": 1499,
+            "constructed": 2480,
+            "downstream_calls": 11,
+            "evaluated": 2480,
+            "factoring_seconds": 0.0009098750015255064,
+            "failures": 0,
+            "graph_storage_bytes": 18088,
+            "index_seconds": 3.6249984987080097e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 15851,
+            "primitive_execs": 15924,
+            "seconds": 0.05092607997357845,
+            "sources": 23,
+            "storage_bytes": 18933,
+            "unfactored_source_bytes": 9396,
+            "validated": 23,
+            "verification_failures": 0,
+            "verified": 23
+          },
+          {
+            "abstractions": 2,
+            "call_execs": 1499,
+            "constructed": 2480,
+            "downstream_calls": 11,
+            "evaluated": 2480,
+            "factoring_seconds": 0.0008964159933384508,
+            "failures": 0,
+            "graph_storage_bytes": 18160,
+            "index_seconds": 3.7510180845856667e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 15923,
+            "primitive_execs": 15924,
+            "seconds": 0.0503884170029778,
+            "sources": 23,
+            "storage_bytes": 19004,
+            "unfactored_source_bytes": 9468,
+            "validated": 23,
+            "verification_failures": 0,
+            "verified": 23
+          }
+        ],
+        "storage_bytes_by_seed": [
+          19019,
+          18933,
+          19004
+        ],
+        "verified_distinct_by_seed": [
+          23,
+          23,
+          23
+        ]
+      },
+      "10": {
+        "abstractions_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "frozen_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "marginal_contributions": 0,
+        "marginal_new_calls": 0,
+        "marginal_trials": 9,
+        "max_frozen_depth": 6,
+        "max_level_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "mean_verified_per_second": 298.4639462824481,
+        "novel_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "novel_total": 8,
+        "seconds_by_seed": [
+          0.10891920808353461,
+          0.09027324902126566,
+          0.1410572920285631
+        ],
+        "source_records_by_seed": [
+          33,
+          33,
+          32
+        ],
+        "state_metrics": [
+          {
+            "abstractions": 2,
+            "call_execs": 4286,
+            "constructed": 3977,
+            "downstream_calls": 24,
+            "evaluated": 3977,
+            "factoring_seconds": 0.002054416050668806,
+            "failures": 0,
+            "graph_storage_bytes": 24719,
+            "index_seconds": 7.0410314947366714e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 22629,
+            "primitive_execs": 28915,
+            "seconds": 0.10891920808353461,
+            "sources": 33,
+            "storage_bytes": 25707,
+            "unfactored_source_bytes": 14153,
+            "validated": 33,
+            "verification_failures": 0,
+            "verified": 33
+          },
+          {
+            "abstractions": 2,
+            "call_execs": 4412,
+            "constructed": 3512,
+            "downstream_calls": 23,
+            "evaluated": 3512,
+            "factoring_seconds": 0.0012117089936509728,
+            "failures": 0,
+            "graph_storage_bytes": 24774,
+            "index_seconds": 3.6249984987080097e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 22639,
+            "primitive_execs": 25665,
+            "seconds": 0.09027324902126566,
+            "sources": 33,
+            "storage_bytes": 25766,
+            "unfactored_source_bytes": 14098,
+            "validated": 33,
+            "verification_failures": 0,
+            "verified": 33
+          },
+          {
+            "abstractions": 2,
+            "call_execs": 6662,
+            "constructed": 4468,
+            "downstream_calls": 23,
+            "evaluated": 4468,
+            "factoring_seconds": 0.0012023329909425229,
+            "failures": 1,
+            "graph_storage_bytes": 24128,
+            "index_seconds": 3.7510180845856667e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 21409,
+            "primitive_execs": 38645,
+            "seconds": 0.1410572920285631,
+            "sources": 32,
+            "storage_bytes": 25369,
+            "unfactored_source_bytes": 13338,
+            "validated": 32,
+            "verification_failures": 0,
+            "verified": 32
+          }
+        ],
+        "storage_bytes_by_seed": [
+          25707,
+          25766,
+          25369
+        ],
+        "verified_distinct_by_seed": [
+          33,
+          33,
+          32
+        ]
+      },
+      "100": {
+        "abstractions_by_seed": [
+          5,
+          5,
+          4
+        ],
+        "frozen_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "marginal_contributions": 0,
+        "marginal_new_calls": 0,
+        "marginal_trials": 9,
+        "max_frozen_depth": 8,
+        "max_level_by_seed": [
+          3,
+          3,
+          3
+        ],
+        "mean_verified_per_second": 69.6529910715225,
+        "novel_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "novel_total": 8,
+        "ordinary_prior_call_episodes_by_seed": [
+          82,
+          81,
+          82
+        ],
+        "seconds_by_seed": [
+          0.8207909581833519,
+          0.7869696641282644,
+          0.8049091621360276
+        ],
+        "source_records_by_seed": [
+          56,
+          56,
+          56
+        ],
+        "state_metrics": [
+          {
+            "abstractions": 5,
+            "call_execs": 60076,
+            "constructed": 18407,
+            "downstream_calls": 161,
+            "evaluated": 18407,
+            "factoring_seconds": 0.007114583073416725,
+            "failures": 4,
+            "graph_storage_bytes": 43568,
+            "index_seconds": 1.6873993445187807e-05,
+            "max_level": 3,
+            "plain_storage_bytes": 41160,
+            "primitive_execs": 196017,
+            "seconds": 0.8207909581833519,
+            "sources": 56,
+            "storage_bytes": 46038,
+            "unfactored_source_bytes": 24850,
+            "validated": 56,
+            "verification_failures": 0,
+            "verified": 119
+          },
+          {
+            "abstractions": 5,
+            "call_execs": 58314,
+            "constructed": 17808,
+            "downstream_calls": 158,
+            "evaluated": 17808,
+            "factoring_seconds": 0.006015582999680191,
+            "failures": 4,
+            "graph_storage_bytes": 43311,
+            "index_seconds": 1.3499986380338669e-05,
+            "max_level": 3,
+            "plain_storage_bytes": 40890,
+            "primitive_execs": 190926,
+            "seconds": 0.7869696641282644,
+            "sources": 56,
+            "storage_bytes": 45747,
+            "unfactored_source_bytes": 24604,
+            "validated": 56,
+            "verification_failures": 0,
+            "verified": 119
+          },
+          {
+            "abstractions": 4,
+            "call_execs": 58981,
+            "constructed": 16925,
+            "downstream_calls": 162,
+            "evaluated": 16925,
+            "factoring_seconds": 0.005374499975005165,
+            "failures": 3,
+            "graph_storage_bytes": 42084,
+            "index_seconds": 1.0001007467508316e-05,
+            "max_level": 3,
+            "plain_storage_bytes": 39853,
+            "primitive_execs": 180476,
+            "seconds": 0.8049091621360276,
+            "sources": 56,
+            "storage_bytes": 44260,
+            "unfactored_source_bytes": 24680,
+            "validated": 56,
+            "verification_failures": 0,
+            "verified": 120
+          }
+        ],
+        "storage_bytes_by_seed": [
+          46038,
+          45747,
+          44260
+        ],
+        "verified_distinct_by_seed": [
+          56,
+          56,
+          56
+        ]
+      },
+      "30": {
+        "abstractions_by_seed": [
+          4,
+          4,
+          3
+        ],
+        "frozen_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "marginal_contributions": 0,
+        "marginal_new_calls": 0,
+        "marginal_trials": 9,
+        "max_frozen_depth": 8,
+        "max_level_by_seed": [
+          3,
+          3,
+          3
+        ],
+        "mean_verified_per_second": 180.90984626472894,
+        "novel_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "novel_total": 8,
+        "seconds_by_seed": [
+          0.3277120401326101,
+          0.2810061660129577,
+          0.25290054103243165
+        ],
+        "source_records_by_seed": [
+          51,
+          51,
+          52
+        ],
+        "state_metrics": [
+          {
+            "abstractions": 4,
+            "call_execs": 18268,
+            "constructed": 8292,
+            "downstream_calls": 51,
+            "evaluated": 8292,
+            "factoring_seconds": 0.005437624058686197,
+            "failures": 2,
+            "graph_storage_bytes": 39432,
+            "index_seconds": 1.316601992584765e-05,
+            "max_level": 3,
+            "plain_storage_bytes": 36795,
+            "primitive_execs": 80674,
+            "seconds": 0.3277120401326101,
+            "sources": 51,
+            "storage_bytes": 41238,
+            "unfactored_source_bytes": 22505,
+            "validated": 51,
+            "verification_failures": 0,
+            "verified": 51
+          },
+          {
+            "abstractions": 4,
+            "call_execs": 16378,
+            "constructed": 7717,
+            "downstream_calls": 46,
+            "evaluated": 7717,
+            "factoring_seconds": 0.004414583003381267,
+            "failures": 2,
+            "graph_storage_bytes": 39121,
+            "index_seconds": 9.99998883344233e-06,
+            "max_level": 3,
+            "plain_storage_bytes": 36529,
+            "primitive_execs": 74585,
+            "seconds": 0.2810061660129577,
+            "sources": 51,
+            "storage_bytes": 40898,
+            "unfactored_source_bytes": 22256,
+            "validated": 51,
+            "verification_failures": 0,
+            "verified": 51
+          },
+          {
+            "abstractions": 3,
+            "call_execs": 16367,
+            "constructed": 6711,
+            "downstream_calls": 57,
+            "evaluated": 6711,
+            "factoring_seconds": 0.00345874996855855,
+            "failures": 1,
+            "graph_storage_bytes": 37959,
+            "index_seconds": 6.918009603396058e-06,
+            "max_level": 3,
+            "plain_storage_bytes": 35978,
+            "primitive_execs": 63390,
+            "seconds": 0.25290054103243165,
+            "sources": 52,
+            "storage_bytes": 39483,
+            "unfactored_source_bytes": 22755,
+            "validated": 52,
+            "verification_failures": 0,
+            "verified": 52
+          }
+        ],
+        "storage_bytes_by_seed": [
+          41238,
+          40898,
+          39483
+        ],
+        "verified_distinct_by_seed": [
+          51,
+          51,
+          52
+        ]
+      }
+    },
+    "E_guided": {
+      "0": {
+        "abstractions_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "frozen_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "marginal_contributions": 0,
+        "marginal_new_calls": 0,
+        "marginal_trials": 9,
+        "max_frozen_depth": 6,
+        "max_level_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "mean_verified_per_second": 417.9016833659949,
+        "novel_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "novel_total": 8,
+        "seconds_by_seed": [
+          0.05953616710030474,
+          0.050717167992843315,
+          0.055570334050571546
+        ],
+        "source_records_by_seed": [
+          23,
+          23,
+          23
+        ],
+        "state_metrics": [
+          {
+            "abstractions": 2,
+            "call_execs": 1499,
+            "constructed": 2480,
+            "downstream_calls": 11,
+            "evaluated": 2480,
+            "factoring_seconds": 0.0010816669964697212,
+            "failures": 0,
+            "graph_storage_bytes": 18174,
+            "index_seconds": 7.248978363350034e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 15937,
+            "primitive_execs": 15919,
+            "seconds": 0.05953616710030474,
+            "sources": 23,
+            "storage_bytes": 19117,
+            "unfactored_source_bytes": 9482,
+            "validated": 23,
+            "verification_failures": 0,
+            "verified": 23
+          },
+          {
+            "abstractions": 2,
+            "call_execs": 1499,
+            "constructed": 2480,
+            "downstream_calls": 11,
+            "evaluated": 2480,
+            "factoring_seconds": 0.000899500009836629,
+            "failures": 0,
+            "graph_storage_bytes": 18088,
+            "index_seconds": 3.4989789128303528e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 15851,
+            "primitive_execs": 15924,
+            "seconds": 0.050717167992843315,
+            "sources": 23,
+            "storage_bytes": 19032,
+            "unfactored_source_bytes": 9396,
+            "validated": 23,
+            "verification_failures": 0,
+            "verified": 23
+          },
+          {
+            "abstractions": 2,
+            "call_execs": 1499,
+            "constructed": 2480,
+            "downstream_calls": 11,
+            "evaluated": 2480,
+            "factoring_seconds": 0.0008859579975251108,
+            "failures": 0,
+            "graph_storage_bytes": 18160,
+            "index_seconds": 3.917026333510876e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 15923,
+            "primitive_execs": 15924,
+            "seconds": 0.055570334050571546,
+            "sources": 23,
+            "storage_bytes": 19104,
+            "unfactored_source_bytes": 9468,
+            "validated": 23,
+            "verification_failures": 0,
+            "verified": 23
+          }
+        ],
+        "storage_bytes_by_seed": [
+          19117,
+          19032,
+          19104
+        ],
+        "verified_distinct_by_seed": [
+          23,
+          23,
+          23
+        ]
+      },
+      "10": {
+        "abstractions_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "frozen_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "marginal_contributions": 0,
+        "marginal_new_calls": 0,
+        "marginal_trials": 9,
+        "max_frozen_depth": 6,
+        "max_level_by_seed": [
+          2,
+          2,
+          2
+        ],
+        "mean_verified_per_second": 297.533048276809,
+        "novel_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "novel_total": 8,
+        "seconds_by_seed": [
+          0.10873933311086148,
+          0.09053129196399823,
+          0.14247154403710738
+        ],
+        "source_records_by_seed": [
+          33,
+          33,
+          32
+        ],
+        "state_metrics": [
+          {
+            "abstractions": 2,
+            "call_execs": 4286,
+            "constructed": 3977,
+            "downstream_calls": 24,
+            "evaluated": 3977,
+            "factoring_seconds": 0.0013662090059369802,
+            "failures": 0,
+            "graph_storage_bytes": 24719,
+            "index_seconds": 7.248978363350034e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 22629,
+            "primitive_execs": 28915,
+            "seconds": 0.10873933311086148,
+            "sources": 33,
+            "storage_bytes": 25957,
+            "unfactored_source_bytes": 14153,
+            "validated": 33,
+            "verification_failures": 0,
+            "verified": 33
+          },
+          {
+            "abstractions": 2,
+            "call_execs": 4412,
+            "constructed": 3512,
+            "downstream_calls": 23,
+            "evaluated": 3512,
+            "factoring_seconds": 0.0011982920113950968,
+            "failures": 0,
+            "graph_storage_bytes": 24774,
+            "index_seconds": 3.4989789128303528e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 22639,
+            "primitive_execs": 25665,
+            "seconds": 0.09053129196399823,
+            "sources": 33,
+            "storage_bytes": 25910,
+            "unfactored_source_bytes": 14098,
+            "validated": 33,
+            "verification_failures": 0,
+            "verified": 33
+          },
+          {
+            "abstractions": 2,
+            "call_execs": 6662,
+            "constructed": 4468,
+            "downstream_calls": 23,
+            "evaluated": 4468,
+            "factoring_seconds": 0.001193040981888771,
+            "failures": 1,
+            "graph_storage_bytes": 24128,
+            "index_seconds": 3.917026333510876e-06,
+            "max_level": 2,
+            "plain_storage_bytes": 21409,
+            "primitive_execs": 38645,
+            "seconds": 0.14247154403710738,
+            "sources": 32,
+            "storage_bytes": 25467,
+            "unfactored_source_bytes": 13338,
+            "validated": 32,
+            "verification_failures": 0,
+            "verified": 32
+          }
+        ],
+        "storage_bytes_by_seed": [
+          25957,
+          25910,
+          25467
+        ],
+        "verified_distinct_by_seed": [
+          33,
+          33,
+          32
+        ]
+      },
+      "100": {
+        "abstractions_by_seed": [
+          5,
+          5,
+          4
+        ],
+        "frozen_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "marginal_contributions": 0,
+        "marginal_new_calls": 0,
+        "marginal_trials": 9,
+        "max_frozen_depth": 8,
+        "max_level_by_seed": [
+          3,
+          3,
+          3
+        ],
+        "mean_verified_per_second": 70.52563985936915,
+        "novel_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "novel_total": 8,
+        "ordinary_prior_call_episodes_by_seed": [
+          82,
+          81,
+          82
+        ],
+        "seconds_by_seed": [
+          0.8126968320284504,
+          0.788464790006401,
+          0.7816159658250399
+        ],
+        "source_records_by_seed": [
+          56,
+          56,
+          56
+        ],
+        "state_metrics": [
+          {
+            "abstractions": 5,
+            "call_execs": 60076,
+            "constructed": 18407,
+            "downstream_calls": 161,
+            "evaluated": 18407,
+            "factoring_seconds": 0.006589168013306335,
+            "failures": 4,
+            "graph_storage_bytes": 43568,
+            "index_seconds": 1.4874007320031524e-05,
+            "max_level": 3,
+            "plain_storage_bytes": 41160,
+            "primitive_execs": 196017,
+            "seconds": 0.8126968320284504,
+            "sources": 56,
+            "storage_bytes": 46394,
+            "unfactored_source_bytes": 24850,
+            "validated": 56,
+            "verification_failures": 0,
+            "verified": 119
+          },
+          {
+            "abstractions": 5,
+            "call_execs": 58314,
+            "constructed": 17808,
+            "downstream_calls": 158,
+            "evaluated": 17808,
+            "factoring_seconds": 0.005808208981761709,
+            "failures": 4,
+            "graph_storage_bytes": 43311,
+            "index_seconds": 1.1706957593560219e-05,
+            "max_level": 3,
+            "plain_storage_bytes": 40890,
+            "primitive_execs": 190926,
+            "seconds": 0.788464790006401,
+            "sources": 56,
+            "storage_bytes": 46102,
+            "unfactored_source_bytes": 24604,
+            "validated": 56,
+            "verification_failures": 0,
+            "verified": 119
+          },
+          {
+            "abstractions": 4,
+            "call_execs": 58981,
+            "constructed": 16925,
+            "downstream_calls": 162,
+            "evaluated": 16925,
+            "factoring_seconds": 0.004851499979849905,
+            "failures": 3,
+            "graph_storage_bytes": 42084,
+            "index_seconds": 9.250041330233216e-06,
+            "max_level": 3,
+            "plain_storage_bytes": 39853,
+            "primitive_execs": 180476,
+            "seconds": 0.7816159658250399,
+            "sources": 56,
+            "storage_bytes": 44615,
+            "unfactored_source_bytes": 24680,
+            "validated": 56,
+            "verification_failures": 0,
+            "verified": 120
+          }
+        ],
+        "storage_bytes_by_seed": [
+          46394,
+          46102,
+          44615
+        ],
+        "verified_distinct_by_seed": [
+          56,
+          56,
+          56
+        ]
+      },
+      "30": {
+        "abstractions_by_seed": [
+          4,
+          4,
+          3
+        ],
+        "frozen_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "marginal_contributions": 0,
+        "marginal_new_calls": 0,
+        "marginal_trials": 9,
+        "max_frozen_depth": 8,
+        "max_level_by_seed": [
+          3,
+          3,
+          3
+        ],
+        "mean_verified_per_second": 180.42673380105379,
+        "novel_solved_by_seed": [
+          7,
+          6,
+          7
+        ],
+        "novel_total": 8,
+        "seconds_by_seed": [
+          0.3211529550317209,
+          0.2820965020218864,
+          0.25782374991104007
+        ],
+        "source_records_by_seed": [
+          51,
+          51,
+          52
+        ],
+        "state_metrics": [
+          {
+            "abstractions": 4,
+            "call_execs": 18268,
+            "constructed": 8292,
+            "downstream_calls": 51,
+            "evaluated": 8292,
+            "factoring_seconds": 0.004700334015069529,
+            "failures": 2,
+            "graph_storage_bytes": 39432,
+            "index_seconds": 1.1956988601014018e-05,
+            "max_level": 3,
+            "plain_storage_bytes": 36795,
+            "primitive_execs": 80674,
+            "seconds": 0.3211529550317209,
+            "sources": 51,
+            "storage_bytes": 41540,
+            "unfactored_source_bytes": 22505,
+            "validated": 51,
+            "verification_failures": 0,
+            "verified": 51
+          },
+          {
+            "abstractions": 4,
+            "call_execs": 16378,
+            "constructed": 7717,
+            "downstream_calls": 46,
+            "evaluated": 7717,
+            "factoring_seconds": 0.0042341669904999435,
+            "failures": 2,
+            "graph_storage_bytes": 39121,
+            "index_seconds": 8.873961633071303e-06,
+            "max_level": 3,
+            "plain_storage_bytes": 36529,
+            "primitive_execs": 74585,
+            "seconds": 0.2820965020218864,
+            "sources": 51,
+            "storage_bytes": 41151,
+            "unfactored_source_bytes": 22256,
+            "validated": 51,
+            "verification_failures": 0,
+            "verified": 51
+          },
+          {
+            "abstractions": 3,
+            "call_execs": 16367,
+            "constructed": 6711,
+            "downstream_calls": 57,
+            "evaluated": 6711,
+            "factoring_seconds": 0.003178999962983653,
+            "failures": 1,
+            "graph_storage_bytes": 37959,
+            "index_seconds": 6.584043148905039e-06,
+            "max_level": 3,
+            "plain_storage_bytes": 35978,
+            "primitive_execs": 63390,
+            "seconds": 0.25782374991104007,
+            "sources": 52,
+            "storage_bytes": 39838,
+            "unfactored_source_bytes": 22755,
+            "validated": 52,
+            "verification_failures": 0,
+            "verified": 52
+          }
+        ],
+        "storage_bytes_by_seed": [
+          41540,
+          41151,
+          39838
+        ],
+        "verified_distinct_by_seed": [
+          51,
+          51,
+          52
+        ]
+      }
+    }
+  },
+  "workload_hash": "3bf18f2f393622771ce3f88a4a5ee19b549ea1717333ef5990a4d85ba85e3ebb"
+}

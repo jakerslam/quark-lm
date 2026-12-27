@@ -1,0 +1,23 @@
+{
+  "baseline": "6f4c34b",
+  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.1 (v3.13.1:06714517797, Dec  3 2024, 14:00:22) [Clang 15.0.0 (clang-1500.3.9.4)]",
+  "source_sha256": {
+    "concept/benchmarks/autoresearch_cycle29.py": "9a1941474e96cb845f55cb87f35607125c6d18fb3ad5810c3841516e2f8ebc38",
+    "concept/benchmarks/cycle29_baseline.py": "1f01265174d4cfad97580231915c7ad73418cbc0049ca885fa73790291a117e0",
+    "concept/benchmarks/cycle29_campaign.py": "a450eef470801fc3f2375d8455cc411eb5b8f777cecb1423fee88dce17aa9834",
+    "concept/benchmarks/cycle29_diagnostics.py": "555691894797d2efd97f0546c2906b76708644e1eb4b32421b47559051288d22",
+    "concept/benchmarks/cycle29_report.py": "78ffa86565d6a859b1130e04c7decec07b4127235df683aad340f83a9c53c022",
+    "concept/benchmarks/cycle29_tasks.py": "3ce630bf31a6795a6dc37e7419d36072828f9d6a89856a8407b4834222c2684d",
+    "concept/quantitative/bottom_up_synth.py": "97430e9f197c709a4d01e06ae0d12050ee5da682e5174a0b5960dcbca604439a",
+    "concept/quantitative/engine.py": "b60d3220bf9652fb088d36038db086ac6b5e8dcdfe9009260e886735c78aee61",
+    "concept/quantitative/lazy_search.py": "d6808e4c8463e08e25ca81ccbf470bf7af01c0e0d47d894c976bfa68bcf46410",
+    "concept/tokens/abstraction.py": "791ace0367af719ea2dd56629d6cdc06f14188319a815ebf736a018867323128",
+    "concept/tokens/anti_unify.py": "6967ef454e2110f6017f391d5eed20b3f1924ffed7192eae84308b06e814f72d",
+    "concept/tokens/autonomous_reasoner.py": "910da28bbb2256ea7d10f4b9172999315563fc194fe6d4bcc3943a6bdefa9787",
+    "concept/tokens/cognitive_inspector.py": "1617c28aaf4c1e29768f5b3bf578c76e592a8af8469ff22048db8ff48f43a14d",
+    "concept/tokens/cognitive_token_lib.py": "d22797617e3d2da8188ef28a9cc37c01dd7f67e52c4a341f56639554da85ad79",
+    "concept/tokens/recursive_library.py": "9a73b9426583ca3530dec6be7a1d37cee8d64e9b9a5e62a6ceb65f17716d1f48",
+    "concept/world/knowledge_engine.py": "419d6dcc1fc7d12d15cf43909086bb0256fc2a8f8b343e14f03231ed2aabc2e6"
+  }
+}

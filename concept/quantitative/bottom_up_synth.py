@@ -128,7 +128,7 @@ def synthesize_bottom_up(
     callable_toks: list[tuple[str, int]] = []
     if token_lib is not None:
         for tid, tok in sorted(token_lib.tokens.items()):
-            if len(tok.param_names) == 1 and tok.template.op in ("ADD", "SUB", "MUL", "DIV"):
+            if len(tok.param_names) == 1 and tok.template.op in ("ADD", "SUB", "MUL", "DIV", "CALL", "INVOKE"):
                 callable_toks.append((tid, len(tok.param_names)))
 
     # Levels 1..max_depth

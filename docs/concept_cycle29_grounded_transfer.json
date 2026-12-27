@@ -1,0 +1,76 @@
+{
+  "assumptions": [
+    "Each package contains two items and incurs a fixed 3 USD fee.",
+    "Each run has two equal energy phases and a fixed 3 Wh startup cost.",
+    "Package and run counts are supplied nonnegative integers."
+  ],
+  "definition": "tok:rec:5e3bf6bf9ef238c0701e",
+  "note": "Role and unit bindings are supplied. The knowledge engine checks input units and nonnegative guards. The fixed constants carry domain-specific units by assumption. Automatic semantic binding and a matched transfer-efficiency comparison remain unproven.",
+  "records": [
+    {
+      "calls": [
+        "tok:rec:5e3bf6bf9ef238c0701e",
+        "tok:rec:e797d2c5af9f7ded622a"
+      ],
+      "correct": true,
+      "domain": "packaging",
+      "expected": "40",
+      "roles": [
+        "item_price",
+        "packages"
+      ],
+      "status": "derived",
+      "trace": [
+        {
+          "domain": "packaging",
+          "entity": "packaging",
+          "epistemic": "acquired_validated",
+          "output": "total",
+          "principle": "pr:c29:packaging",
+          "token_id": null,
+          "unit": "USD",
+          "value": "40"
+        }
+      ],
+      "units": [
+        "USD/item",
+        "package",
+        "USD"
+      ],
+      "value": "40"
+    },
+    {
+      "calls": [
+        "tok:rec:5e3bf6bf9ef238c0701e",
+        "tok:rec:e797d2c5af9f7ded622a"
+      ],
+      "correct": true,
+      "domain": "energy",
+      "expected": "42",
+      "roles": [
+        "phase_energy",
+        "runs"
+      ],
+      "status": "derived",
+      "trace": [
+        {
+          "domain": "energy",
+          "entity": "energy",
+          "epistemic": "acquired_validated",
+          "output": "total",
+          "principle": "pr:c29:energy",
+          "token_id": null,
+          "unit": "Wh",
+          "value": "42"
+        }
+      ],
+      "units": [
+        "Wh/phase",
+        "run",
+        "Wh"
+      ],
+      "value": "42"
+    }
+  ],
+  "status": "completed"
+}

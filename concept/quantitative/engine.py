@@ -45,6 +45,7 @@ def eval_math_expr(
     _trace: list[tuple[str, str]] | None = None,
     _on_op=None,
     _on_call=None,
+    _on_event=None,
     _call_depth: int = 0,
 ) -> Fraction | bool | MathError:
     """Evaluate a quantitative `ExprNode` with exact Fraction arithmetic and live CALL tracing."""
@@ -62,7 +63,8 @@ def eval_math_expr(
     op = expr.op
     def evaluate(node, scope=env, call_depth=_call_depth):
         return eval_math_expr(node, scope, token_lib, _depth=_depth + 1, _max_depth=_max_depth,
-                              _trace=_trace, _on_op=_on_op, _on_call=_on_call, _call_depth=call_depth)
+                              _trace=_trace, _on_op=_on_op, _on_call=_on_call, _on_event=_on_event,
+                              _call_depth=call_depth)
 
     arities = {"VAR": 1, "CONST": 1, "ADD": 2, "SUB": 2, "MUL": 2, "DIV": 2, "IF_GT": 4}
     if op in arities and len(expr.args) != arities[op] or op in ("CALL", "INVOKE") and not expr.args:
@@ -148,7 +150,12 @@ def eval_math_expr(
         inst = tok.template.substitute(sub_env)
         # Legacy tokens can refer to variables in the caller. New family
         # registration checks that all variables are explicitly bound.
-        return evaluate(inst, {**env, **sub_env}, _call_depth + 1)
+        if _on_event is not None:
+            _on_event("enter", tid, sub_env)
+        result = evaluate(inst, {**env, **sub_env}, _call_depth + 1)
+        if _on_event is not None:
+            _on_event("exit", tid, result)
+        return result
     return MathError(f"unknown_math_op:{op}")
 
 

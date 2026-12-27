@@ -1,0 +1,57 @@
+{
+  "domains": {
+    "logic": {
+      "sources": 12,
+      "tokens": [
+        "tok:rec:28eae2ad295a147c227f"
+      ]
+    },
+    "spatial": {
+      "sources": 7,
+      "tokens": [
+        "tok:rec:a368117d1d9ca3f93bfe"
+      ]
+    }
+  },
+  "events": [
+    {
+      "dependencies": [],
+      "kind": "factored",
+      "level": 1,
+      "sources": [
+        "spatial:rot180",
+        "spatial:rot270",
+        "spatial:flip_v",
+        "spatial:transpose",
+        "spatial:shift_down_1",
+        "spatial:shift_up_1",
+        "spatial:shift_left_1"
+      ],
+      "support": 7,
+      "token": "tok:rec:a368117d1d9ca3f93bfe"
+    },
+    {
+      "dependencies": [],
+      "kind": "factored",
+      "level": 1,
+      "sources": [
+        "logic:0",
+        "logic:1",
+        "logic:2",
+        "logic:3",
+        "logic:4",
+        "logic:5",
+        "logic:6",
+        "logic:7",
+        "logic:8",
+        "logic:9",
+        "logic:10",
+        "logic:11"
+      ],
+      "support": 11,
+      "token": "tok:rec:28eae2ad295a147c227f"
+    }
+  ],
+  "invalid_rejected": true,
+  "note": "Typed logical and spatial source fixtures are supplied. Autonomous source synthesis is numeric only."
+}

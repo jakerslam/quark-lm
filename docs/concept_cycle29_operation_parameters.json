@@ -1,0 +1,102 @@
+{
+  "bindings": [
+    [
+      "tok:bound:three",
+      "tok:bound:three"
+    ]
+  ],
+  "correct": true,
+  "definition": "tok:composition:c45058db6505c31b",
+  "note": "Bound unary wrappers expose verified learned definitions. Composition programs are synthesized from calls.",
+  "outputs": [
+    "11",
+    "-3",
+    "53"
+  ],
+  "restored": true,
+  "status": "unique",
+  "template": {
+    "args": [
+      {
+        "__var__": "operation_0",
+        "type": "callable"
+      },
+      {
+        "args": [
+          {
+            "__var__": "operation_1",
+            "type": "callable"
+          },
+          {
+            "__var__": "x",
+            "type": "number"
+          }
+        ],
+        "op": "INVOKE"
+      }
+    ],
+    "op": "INVOKE"
+  },
+  "trace": [
+    [
+      "CALL",
+      "tok:composition:c45058db6505c31b(1/2,tok:bound:three,tok:bound:three)"
+    ],
+    [
+      "CALL",
+      "tok:bound:three(ExprNode(op='INVOKE', args=('tok:bound:three', Fraction(1, 2))))"
+    ],
+    [
+      "CALL",
+      "tok:bound:three(1/2)"
+    ],
+    [
+      "CALL",
+      "tok:rec:e797d2c5af9f7ded622a(1/2,3)"
+    ],
+    [
+      "CALL",
+      "tok:rec:e797d2c5af9f7ded622a(4,3)"
+    ],
+    [
+      "CALL",
+      "tok:composition:c45058db6505c31b(-3,tok:bound:three,tok:bound:three)"
+    ],
+    [
+      "CALL",
+      "tok:bound:three(ExprNode(op='INVOKE', args=('tok:bound:three', Fraction(-3, 1))))"
+    ],
+    [
+      "CALL",
+      "tok:bound:three(-3)"
+    ],
+    [
+      "CALL",
+      "tok:rec:e797d2c5af9f7ded622a(-3,3)"
+    ],
+    [
+      "CALL",
+      "tok:rec:e797d2c5af9f7ded622a(-3,3)"
+    ],
+    [
+      "CALL",
+      "tok:composition:c45058db6505c31b(11,tok:bound:three,tok:bound:three)"
+    ],
+    [
+      "CALL",
+      "tok:bound:three(ExprNode(op='INVOKE', args=('tok:bound:three', Fraction(11, 1))))"
+    ],
+    [
+      "CALL",
+      "tok:bound:three(11)"
+    ],
+    [
+      "CALL",
+      "tok:rec:e797d2c5af9f7ded622a(11,3)"
+    ],
+    [
+      "CALL",
+      "tok:rec:e797d2c5af9f7ded622a(25,3)"
+    ]
+  ]
+}

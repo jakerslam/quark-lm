@@ -1,0 +1,213 @@
+{
+  "checks": [
+    {
+      "correct": true,
+      "dependencies": [
+        "tok:rec:e797d2c5af9f7ded622a"
+      ],
+      "source": "warm_affine_ADD_1"
+    },
+    {
+      "correct": true,
+      "dependencies": [
+        "tok:rec:e797d2c5af9f7ded622a"
+      ],
+      "source": "warm_affine_ADD_2"
+    },
+    {
+      "correct": true,
+      "dependencies": [
+        "tok:rec:e797d2c5af9f7ded622a"
+      ],
+      "source": "warm_affine_ADD_3"
+    },
+    {
+      "correct": true,
+      "dependencies": [
+        "tok:rec:e797d2c5af9f7ded622a"
+      ],
+      "source": "warm_affine_ADD_4"
+    },
+    {
+      "correct": true,
+      "dependencies": [
+        "tok:rec:e797d2c5af9f7ded622a"
+      ],
+      "source": "warm_affine_ADD_5"
+    },
+    {
+      "correct": true,
+      "dependencies": [
+        "tok:rec:e797d2c5af9f7ded622a"
+      ],
+      "source": "warm_affine_MUL_1"
+    },
+    {
+      "correct": true,
+      "dependencies": [
+        "tok:rec:5e3bf6bf9ef238c0701e"
+      ],
+      "source": "warm_affine_MUL_2"
+    },
+    {
+      "correct": true,
+      "dependencies": [
+        "tok:rec:5e3bf6bf9ef238c0701e"
+      ],
+      "source": "warm_affine_MUL_3"
+    },
+    {
+      "correct": true,
+      "dependencies": [
+        "tok:rec:5e3bf6bf9ef238c0701e"
+      ],
+      "source": "warm_affine_MUL_4"
+    },
+    {
+      "correct": true,
+      "dependencies": [
+        "tok:rec:5e3bf6bf9ef238c0701e"
+      ],
+      "source": "warm_affine_MUL_5"
+    },
+    {
+      "correct": true,
+      "dependencies": [
+        "tok:rec:e797d2c5af9f7ded622a"
+      ],
+      "source": "warm_affine_SUB_1"
+    },
+    {
+      "correct": true,
+      "dependencies": [
+        "tok:rec:e797d2c5af9f7ded622a"
+      ],
+      "source": "warm_affine_SUB_2"
+    },
+    {
+      "correct": true,
+      "dependencies": [],
+      "source": "warm_affine_SUB_3"
+    },
+    {
+      "correct": true,
+      "dependencies": [
+        "tok:rec:e797d2c5af9f7ded622a"
+      ],
+      "source": "warm_affine_SUB_4"
+    },
+    {
+      "correct": true,
+      "dependencies": [
+        "tok:rec:e797d2c5af9f7ded622a"
+      ],
+      "source": "warm_affine_SUB_5"
+    },
+    {
+      "correct": true,
+      "dependencies": [],
+      "source": "warm_shift_ADD_1"
+    },
+    {
+      "correct": true,
+      "dependencies": [
+        "tok:rec:e797d2c5af9f7ded622a"
+      ],
+      "source": "warm_shift_ADD_2"
+    },
+    {
+      "correct": true,
+      "dependencies": [],
+      "source": "warm_shift_ADD_3"
+    },
+    {
+      "correct": true,
+      "dependencies": [
+        "tok:rec:e797d2c5af9f7ded622a"
+      ],
+      "source": "warm_shift_ADD_4"
+    },
+    {
+      "correct": true,
+      "dependencies": [],
+      "source": "warm_shift_MUL_1"
+    },
+    {
+      "correct": true,
+      "dependencies": [
+        "tok:rec:e797d2c5af9f7ded622a"
+      ],
+      "source": "warm_shift_MUL_2"
+    },
+    {
+      "correct": true,
+      "dependencies": [],
+      "source": "warm_shift_MUL_3"
+    },
+    {
+      "correct": true,
+      "dependencies": [
+        "tok:rec:5e3bf6bf9ef238c0701e"
+      ],
+      "source": "warm_shift_MUL_4"
+    }
+  ],
+  "events": [
+    {
+      "dependencies": [],
+      "kind": "factored",
+      "level": 1,
+      "sources": [
+        "warm_affine_ADD_1",
+        "warm_affine_ADD_2",
+        "warm_affine_ADD_3",
+        "warm_affine_ADD_4",
+        "warm_affine_ADD_5",
+        "warm_affine_SUB_1"
+      ],
+      "support": 6,
+      "token": "tok:rec:e797d2c5af9f7ded622a"
+    },
+    {
+      "dependencies": [
+        "tok:rec:e797d2c5af9f7ded622a"
+      ],
+      "kind": "factored",
+      "level": 2,
+      "sources": [
+        "warm_affine_MUL_2",
+        "warm_affine_MUL_3",
+        "warm_affine_MUL_4",
+        "warm_affine_MUL_5"
+      ],
+      "support": 4,
+      "token": "tok:rec:5e3bf6bf9ef238c0701e"
+    }
+  ],
+  "note": "The graph includes source identities, original programs, evidence and reversible history.",
+  "remaining_tokens_after_undo": 0,
+  "restored_correct": true,
+  "reverted": 2,
+  "state": {
+    "abstractions": 2,
+    "call_execs": 1499,
+    "constructed": 2480,
+    "downstream_calls": 11,
+    "evaluated": 2480,
+    "factoring_seconds": 0.0009449170320294797,
+    "failures": 0,
+    "graph_storage_bytes": 18174,
+    "index_seconds": 4.5409833546727896e-06,
+    "max_level": 2,
+    "plain_storage_bytes": 15937,
+    "primitive_execs": 15919,
+    "seconds": 0.04987750205327757,
+    "sources": 23,
+    "storage_bytes": 19019,
+    "unfactored_source_bytes": 9482,
+    "validated": 23,
+    "verification_failures": 0,
+    "verified": 23
+  },
+  "storage_bytes_on_disk": 18175
+}

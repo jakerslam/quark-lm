@@ -1,0 +1,791 @@
+{
+  "method": "Cycle 28 seed 2801 checkpoint 100. Oracle ranking uses held-out answers to accept a generated candidate. A separate privileged witness supplies the known path directly. The exact-stream test checks syntax reachability. Ranking alone is established only when a valid path is reachable.",
+  "rows": [
+    {
+      "classification": "bounded_search_exhaustion",
+      "cycle28_correct": false,
+      "exact_stream_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 1200,
+        "descriptors": 0,
+        "elapsed_seconds": 0.15737274999264628,
+        "evaluated": 1200,
+        "evaluation_seconds": 0.044718751101754606,
+        "generation_seconds": 0.00042554346146062016,
+        "peak_bank": 633,
+        "primitive_execs": 15460,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 777,
+        "recursive_calls": 0,
+        "replacements": 34,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "found_exact_in_bounded_stream": false,
+      "normal_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 1200,
+        "descriptors": 0,
+        "elapsed_seconds": 0.10366570801124908,
+        "evaluated": 1200,
+        "evaluation_seconds": 0.043233743170276284,
+        "generation_seconds": 0.0003818332334049046,
+        "peak_bank": 633,
+        "primitive_execs": 15460,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 777,
+        "recursive_calls": 0,
+        "replacements": 34,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "normal_correct": false,
+      "note": "Exact syntax reachability is a lower bound. Equivalent paths may exist.",
+      "oracle_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 1200,
+        "descriptors": 0,
+        "elapsed_seconds": 0.05199124998762272,
+        "evaluated": 1200,
+        "evaluation_seconds": 0.04355820931959897,
+        "generation_seconds": 0.00038035912439227104,
+        "peak_bank": 633,
+        "primitive_execs": 15460,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 777,
+        "recursive_calls": 0,
+        "replacements": 34,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "oracle_ranked_correct": false,
+      "oracle_supplied_path_candidates": 1,
+      "task": "square_shift",
+      "witness": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  "x"
+                ],
+                "op": "VAR"
+              },
+              4
+            ],
+            "op": "ADD"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  "x"
+                ],
+                "op": "VAR"
+              },
+              4
+            ],
+            "op": "ADD"
+          }
+        ],
+        "op": "MUL"
+      },
+      "witness_valid": true
+    },
+    {
+      "classification": "bounded_search_exhaustion",
+      "cycle28_correct": false,
+      "exact_stream_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 1200,
+        "descriptors": 0,
+        "elapsed_seconds": 0.1353082919958979,
+        "evaluated": 1200,
+        "evaluation_seconds": 0.04196976849925704,
+        "generation_seconds": 0.0003796498931478709,
+        "peak_bank": 641,
+        "primitive_execs": 14675,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 762,
+        "recursive_calls": 0,
+        "replacements": 25,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "found_exact_in_bounded_stream": false,
+      "normal_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 1063,
+        "descriptors": 0,
+        "elapsed_seconds": 0.08515283299493603,
+        "evaluated": 1063,
+        "evaluation_seconds": 0.035587001184467226,
+        "generation_seconds": 0.00033298382186330855,
+        "peak_bank": 548,
+        "primitive_execs": 12660,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 693,
+        "recursive_calls": 0,
+        "replacements": 24,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "normal_correct": true,
+      "note": "Exact syntax reachability is a lower bound. Equivalent paths may exist.",
+      "oracle_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 1063,
+        "descriptors": 0,
+        "elapsed_seconds": 0.04260229101055302,
+        "evaluated": 1063,
+        "evaluation_seconds": 0.03565534684457816,
+        "generation_seconds": 0.00032792394631542265,
+        "peak_bank": 548,
+        "primitive_execs": 12668,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 693,
+        "recursive_calls": 0,
+        "replacements": 24,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "oracle_ranked_correct": true,
+      "oracle_supplied_path_candidates": 1,
+      "task": "shift_product",
+      "witness": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  "x"
+                ],
+                "op": "VAR"
+              },
+              3
+            ],
+            "op": "ADD"
+          },
+          {
+            "args": [
+              "y"
+            ],
+            "op": "VAR"
+          }
+        ],
+        "op": "MUL"
+      },
+      "witness_valid": true
+    },
+    {
+      "classification": "bounded_search_exhaustion",
+      "cycle28_correct": false,
+      "exact_stream_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 1200,
+        "descriptors": 0,
+        "elapsed_seconds": 0.21534654198330827,
+        "evaluated": 1200,
+        "evaluation_seconds": 0.04139194643357769,
+        "generation_seconds": 0.0003785311128012836,
+        "peak_bank": 641,
+        "primitive_execs": 14675,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 762,
+        "recursive_calls": 0,
+        "replacements": 25,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "found_exact_in_bounded_stream": false,
+      "normal_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 1200,
+        "descriptors": 0,
+        "elapsed_seconds": 0.16571412500343286,
+        "evaluated": 1200,
+        "evaluation_seconds": 0.041343708464410156,
+        "generation_seconds": 0.00037743657594546676,
+        "peak_bank": 641,
+        "primitive_execs": 14675,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 762,
+        "recursive_calls": 0,
+        "replacements": 25,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "normal_correct": false,
+      "note": "Exact syntax reachability is a lower bound. Equivalent paths may exist.",
+      "oracle_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 1200,
+        "descriptors": 0,
+        "elapsed_seconds": 0.11623337501077913,
+        "evaluated": 1200,
+        "evaluation_seconds": 0.09433363907737657,
+        "generation_seconds": 0.0009981284674722701,
+        "peak_bank": 641,
+        "primitive_execs": 14675,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 762,
+        "recursive_calls": 0,
+        "replacements": 25,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "oracle_ranked_correct": false,
+      "oracle_supplied_path_candidates": 1,
+      "task": "ratio_shift",
+      "witness": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  "x"
+                ],
+                "op": "VAR"
+              },
+              4
+            ],
+            "op": "ADD"
+          },
+          {
+            "args": [
+              "y"
+            ],
+            "op": "VAR"
+          }
+        ],
+        "op": "DIV"
+      },
+      "witness_valid": true
+    },
+    {
+      "classification": "bounded_search_exhaustion",
+      "cycle28_correct": false,
+      "exact_stream_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 1200,
+        "descriptors": 0,
+        "elapsed_seconds": 0.14785583299817517,
+        "evaluated": 1200,
+        "evaluation_seconds": 0.0933614223904442,
+        "generation_seconds": 0.0010494779562577605,
+        "peak_bank": 641,
+        "primitive_execs": 14675,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 762,
+        "recursive_calls": 0,
+        "replacements": 25,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "found_exact_in_bounded_stream": false,
+      "normal_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 359,
+        "descriptors": 0,
+        "elapsed_seconds": 0.03301508299773559,
+        "evaluated": 359,
+        "evaluation_seconds": 0.016020998766180128,
+        "generation_seconds": 0.0002262942143715918,
+        "peak_bank": 217,
+        "primitive_execs": 3885,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 211,
+        "recursive_calls": 0,
+        "replacements": 4,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "normal_correct": true,
+      "note": "Exact syntax reachability is a lower bound. Equivalent paths may exist.",
+      "oracle_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 359,
+        "descriptors": 0,
+        "elapsed_seconds": 0.013030458998400718,
+        "evaluated": 359,
+        "evaluation_seconds": 0.011089159524999559,
+        "generation_seconds": 0.00011597381671890616,
+        "peak_bank": 217,
+        "primitive_execs": 3897,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 211,
+        "recursive_calls": 0,
+        "replacements": 4,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "oracle_ranked_correct": true,
+      "oracle_supplied_path_candidates": 1,
+      "task": "affine_two",
+      "witness": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  "x"
+                ],
+                "op": "VAR"
+              },
+              3
+            ],
+            "op": "MUL"
+          },
+          {
+            "args": [
+              "y"
+            ],
+            "op": "VAR"
+          }
+        ],
+        "op": "ADD"
+      },
+      "witness_valid": true
+    },
+    {
+      "classification": "bounded_search_exhaustion",
+      "cycle28_correct": false,
+      "exact_stream_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 1200,
+        "descriptors": 0,
+        "elapsed_seconds": 0.1476939159911126,
+        "evaluated": 1200,
+        "evaluation_seconds": 0.041128771961666644,
+        "generation_seconds": 0.0003826986358035356,
+        "peak_bank": 641,
+        "primitive_execs": 14675,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 762,
+        "recursive_calls": 0,
+        "replacements": 25,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "found_exact_in_bounded_stream": false,
+      "normal_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 1200,
+        "descriptors": 0,
+        "elapsed_seconds": 0.09840545800398104,
+        "evaluated": 1200,
+        "evaluation_seconds": 0.04111069912323728,
+        "generation_seconds": 0.00037628223071806133,
+        "peak_bank": 641,
+        "primitive_execs": 14675,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 762,
+        "recursive_calls": 0,
+        "replacements": 25,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "normal_correct": false,
+      "note": "Exact syntax reachability is a lower bound. Equivalent paths may exist.",
+      "oracle_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 1200,
+        "descriptors": 0,
+        "elapsed_seconds": 0.04914654200547375,
+        "evaluated": 1200,
+        "evaluation_seconds": 0.04100733093218878,
+        "generation_seconds": 0.0003791163908317685,
+        "peak_bank": 641,
+        "primitive_execs": 14675,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 762,
+        "recursive_calls": 0,
+        "replacements": 25,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "oracle_ranked_correct": false,
+      "oracle_supplied_path_candidates": 1,
+      "task": "difference_product",
+      "witness": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  "x"
+                ],
+                "op": "VAR"
+              },
+              {
+                "args": [
+                  "y"
+                ],
+                "op": "VAR"
+              }
+            ],
+            "op": "SUB"
+          },
+          {
+            "args": [
+              "y"
+            ],
+            "op": "VAR"
+          }
+        ],
+        "op": "MUL"
+      },
+      "witness_valid": true
+    },
+    {
+      "classification": "previously_solved",
+      "cycle28_correct": true,
+      "exact_stream_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 1200,
+        "descriptors": 0,
+        "elapsed_seconds": 0.17124558400246315,
+        "evaluated": 1200,
+        "evaluation_seconds": 0.05461563789867796,
+        "generation_seconds": 0.0004967139102518559,
+        "peak_bank": 633,
+        "primitive_execs": 15460,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 777,
+        "recursive_calls": 0,
+        "replacements": 34,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "found_exact_in_bounded_stream": false,
+      "normal_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 1200,
+        "descriptors": 0,
+        "elapsed_seconds": 0.10560775001067668,
+        "evaluated": 1200,
+        "evaluation_seconds": 0.04312173940706998,
+        "generation_seconds": 0.0003914880217052996,
+        "peak_bank": 633,
+        "primitive_execs": 15460,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 777,
+        "recursive_calls": 0,
+        "replacements": 34,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "normal_correct": false,
+      "note": "Exact syntax reachability is a lower bound. Equivalent paths may exist.",
+      "oracle_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 1200,
+        "descriptors": 0,
+        "elapsed_seconds": 0.05402758298441768,
+        "evaluated": 1200,
+        "evaluation_seconds": 0.04497409868054092,
+        "generation_seconds": 0.0004242482827976346,
+        "peak_bank": 633,
+        "primitive_execs": 15460,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 777,
+        "recursive_calls": 0,
+        "replacements": 34,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "oracle_ranked_correct": false,
+      "oracle_supplied_path_candidates": 1,
+      "task": "nested_affine",
+      "witness": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [
+                      "x"
+                    ],
+                    "op": "VAR"
+                  },
+                  4
+                ],
+                "op": "ADD"
+              },
+              3
+            ],
+            "op": "MUL"
+          },
+          2
+        ],
+        "op": "ADD"
+      },
+      "witness_valid": true
+    },
+    {
+      "classification": "bounded_search_exhaustion",
+      "cycle28_correct": false,
+      "exact_stream_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 1200,
+        "descriptors": 0,
+        "elapsed_seconds": 0.15384058401104994,
+        "evaluated": 1200,
+        "evaluation_seconds": 0.04557432231376879,
+        "generation_seconds": 0.0003880499571096152,
+        "peak_bank": 641,
+        "primitive_execs": 14675,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 762,
+        "recursive_calls": 0,
+        "replacements": 25,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "found_exact_in_bounded_stream": false,
+      "normal_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 1200,
+        "descriptors": 0,
+        "elapsed_seconds": 0.09995716699631885,
+        "evaluated": 1200,
+        "evaluation_seconds": 0.041837798577034846,
+        "generation_seconds": 0.00038747902726754546,
+        "peak_bank": 641,
+        "primitive_execs": 14675,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 762,
+        "recursive_calls": 0,
+        "replacements": 25,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "normal_correct": false,
+      "note": "Exact syntax reachability is a lower bound. Equivalent paths may exist.",
+      "oracle_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 1200,
+        "descriptors": 0,
+        "elapsed_seconds": 0.0498997499817051,
+        "evaluated": 1200,
+        "evaluation_seconds": 0.041647665144409984,
+        "generation_seconds": 0.0003856204857584089,
+        "peak_bank": 641,
+        "primitive_execs": 14675,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 762,
+        "recursive_calls": 0,
+        "replacements": 25,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "oracle_ranked_correct": false,
+      "oracle_supplied_path_candidates": 1,
+      "task": "ratio_product",
+      "witness": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  "x"
+                ],
+                "op": "VAR"
+              },
+              {
+                "args": [
+                  "y"
+                ],
+                "op": "VAR"
+              }
+            ],
+            "op": "MUL"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  "y"
+                ],
+                "op": "VAR"
+              },
+              2
+            ],
+            "op": "ADD"
+          }
+        ],
+        "op": "DIV"
+      },
+      "witness_valid": true
+    },
+    {
+      "classification": "bounded_search_exhaustion",
+      "cycle28_correct": false,
+      "exact_stream_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 1200,
+        "descriptors": 0,
+        "elapsed_seconds": 0.14958979201037437,
+        "evaluated": 1200,
+        "evaluation_seconds": 0.04170777925173752,
+        "generation_seconds": 0.0003892135282512754,
+        "peak_bank": 641,
+        "primitive_execs": 14675,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 762,
+        "recursive_calls": 0,
+        "replacements": 25,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "found_exact_in_bounded_stream": false,
+      "normal_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 1200,
+        "descriptors": 0,
+        "elapsed_seconds": 0.09951383297448047,
+        "evaluated": 1200,
+        "evaluation_seconds": 0.041678924404550344,
+        "generation_seconds": 0.00038906201370991766,
+        "peak_bank": 641,
+        "primitive_execs": 14675,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 762,
+        "recursive_calls": 0,
+        "replacements": 25,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "normal_correct": false,
+      "note": "Exact syntax reachability is a lower bound. Equivalent paths may exist.",
+      "oracle_budget": {
+        "bindings": 0,
+        "call_execs": 0,
+        "candidates": 1200,
+        "constructed": 1200,
+        "descriptors": 0,
+        "elapsed_seconds": 0.049617790995398536,
+        "evaluated": 1200,
+        "evaluation_seconds": 0.04141380585497245,
+        "generation_seconds": 0.0003854927490465343,
+        "peak_bank": 641,
+        "primitive_execs": 14675,
+        "primitives": 100000,
+        "promotions": 0,
+        "pruned": 762,
+        "recursive_calls": 0,
+        "replacements": 25,
+        "retrievals": 1,
+        "validations": 0
+      },
+      "oracle_ranked_correct": false,
+      "oracle_supplied_path_candidates": 1,
+      "task": "branching",
+      "witness": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  "x"
+                ],
+                "op": "VAR"
+              },
+              {
+                "args": [
+                  "x"
+                ],
+                "op": "VAR"
+              }
+            ],
+            "op": "MUL"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  "y"
+                ],
+                "op": "VAR"
+              },
+              3
+            ],
+            "op": "MUL"
+          }
+        ],
+        "op": "ADD"
+      },
+      "witness_valid": true
+    }
+  ]
+}
