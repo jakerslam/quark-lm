@@ -1,0 +1,50 @@
+{
+  "L1": {
+    "flat_bloated_16ops_solve": 1,
+    "selective_adaptive_solve": 1,
+    "mean_active_ops": 8,
+    "stored_ops": 16,
+    "stages_used": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "L2": {
+    "flat_bloated_16ops_solve": 1,
+    "selective_adaptive_solve": 1,
+    "mean_active_ops": 8,
+    "stored_ops": 16,
+    "stages_used": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "L3": {
+    "flat_bloated_16ops_solve": 0.75,
+    "selective_adaptive_solve": 1,
+    "mean_active_ops": 8,
+    "stored_ops": 16,
+    "stages_used": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "L6": {
+    "flat_bloated_16ops_solve": 0.75,
+    "selective_adaptive_solve": 0.5,
+    "mean_active_ops": 16,
+    "stored_ops": 16,
+    "stages_used": [
+      2,
+      2,
+      3,
+      3
+    ]
+  }
+}

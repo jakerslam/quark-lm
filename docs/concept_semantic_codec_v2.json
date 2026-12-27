@@ -1,0 +1,10 @@
+{
+  "en_parse_status": "ok",
+  "es_parse_status": "ok",
+  "en_es_canonical_equiv": true,
+  "disjunction_rejected_status": "unsupported",
+  "unknown_vocab_rejected_status": "unknown_vocab",
+  "taught_in_es_answered_en": "Yes, rebound is true (1 step(s)).",
+  "taught_in_es_answered_es": "S\u00ed, rebote es verdadero (1 paso(s)).",
+  "es_has_no_untranslated_en_id": true
+}

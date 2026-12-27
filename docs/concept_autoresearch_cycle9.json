@@ -1,0 +1,125 @@
+{
+  "cycle": "autoresearch_cycle_9",
+  "restore_l3_regression": {
+    "L1": {
+      "flat_bloated_16ops_solve": 1,
+      "selective_adaptive_solve": 1,
+      "mean_active_ops": 8,
+      "stored_ops": 16,
+      "stages_used": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "L2": {
+      "flat_bloated_16ops_solve": 1,
+      "selective_adaptive_solve": 1,
+      "mean_active_ops": 8,
+      "stored_ops": 16,
+      "stages_used": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "L3": {
+      "flat_bloated_16ops_solve": 0.75,
+      "selective_adaptive_solve": 1,
+      "mean_active_ops": 8,
+      "stored_ops": 16,
+      "stages_used": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "L6": {
+      "flat_bloated_16ops_solve": 0.75,
+      "selective_adaptive_solve": 0.5,
+      "mean_active_ops": 16,
+      "stored_ops": 16,
+      "stages_used": [
+        2,
+        2,
+        3,
+        3
+      ]
+    }
+  },
+  "knowledge_scaling": {
+    "O8": {
+      "stored_ops": 8,
+      "active_ops": 8,
+      "solve_ok": true,
+      "median_ms": 0.058,
+      "p95_ms": 0.181
+    },
+    "O32": {
+      "stored_ops": 32,
+      "active_ops": 8,
+      "solve_ok": true,
+      "median_ms": 0.054,
+      "p95_ms": 0.055
+    },
+    "O128": {
+      "stored_ops": 128,
+      "active_ops": 8,
+      "solve_ok": true,
+      "median_ms": 0.054,
+      "p95_ms": 0.12
+    },
+    "O512": {
+      "stored_ops": 512,
+      "active_ops": 8,
+      "solve_ok": true,
+      "median_ms": 0.144,
+      "p95_ms": 0.147
+    },
+    "O2048": {
+      "stored_ops": 2048,
+      "active_ops": 8,
+      "solve_ok": true,
+      "median_ms": 0.054,
+      "p95_ms": 0.076
+    },
+    "O10000": {
+      "stored_ops": 10000,
+      "active_ops": 8,
+      "solve_ok": true,
+      "median_ms": 0.054,
+      "p95_ms": 0.06
+    }
+  },
+  "knowledge_banks": {
+    "total_banks": 3,
+    "banks_loaded_selective": 1,
+    "monolithic_status": "true",
+    "selective_status": "true",
+    "exact_match": true,
+    "selective_rules_loaded": 1,
+    "monolithic_rules_loaded": 3
+  },
+  "semantic_codec_v2": {
+    "en_parse_status": "ok",
+    "es_parse_status": "ok",
+    "en_es_canonical_equiv": true,
+    "disjunction_rejected_status": "unsupported",
+    "unknown_vocab_rejected_status": "unknown_vocab",
+    "taught_in_es_answered_en": "Yes, rebound is true (1 step(s)).",
+    "taught_in_es_answered_es": "S\u00ed, rebote es verdadero (1 paso(s)).",
+    "es_has_no_untranslated_en_id": true
+  },
+  "macbook_profile": {
+    "os": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 11,
+    "python": "3.13.1",
+    "torch": "2.10.0",
+    "mps_available_in_this_env": true,
+    "peak_rss_mb": 201.2
+  }
+}

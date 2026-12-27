@@ -542,6 +542,44 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertEqual(parse_relation_v1("BoxA contains BoxB."), parse_relation_v1("BoxB is inside BoxA."))
         self.assertIsNone(parse_rule_v1("Not a valid rule sentence.", "bad"))
 
+    def test_autoresearch_cycle9_selective_library_and_codec_v2(self) -> None:
+        from concept.benchmarks.intelligence.arc_ceiling import generate_ceiling_tasks
+        from concept.benchmarks.intelligence.arc_procedural import PRIMITIVE_OPS, _compose
+        from concept.benchmarks.intelligence.selective_library import (
+            OperatorDescriptor,
+            SelectiveOperatorLibrary,
+            build_base_descriptors,
+        )
+        from concept.codec.semantic_codec_v2 import parse_rule_bilingual, render_result_bilingual
+        from concept.architecture.nano import QuarkNano
+
+        # 1. Selective activation restores L3 even with 500 distractor operators stored!
+        lib = SelectiveOperatorLibrary(build_base_descriptors())
+        for j in range(500):
+            lib.add(OperatorDescriptor(f"d:{j}", f"D_{j}", j % 2 == 0, True, is_primitive=False, expanded_depth=2, fn=lambda g: g))
+        tasks = generate_ceiling_tasks(seed=77)
+        for t in [x for x in tasks if x.level == 3]:
+            pred, _, _, meta = lib.solve_adaptive(t.demos, t.test_in, max_depth=3, max_evals=700)
+            self.assertEqual(pred, t.test_out)
+            self.assertEqual(meta["active_ops"], 8)
+
+        # 2. Semantic Codec V2: EN == ES canonical equivalence & zero untranslated English in ES
+        r_en, st_en = parse_rule_bilingual("If elastic and collision then rebound unless frozen.", "r1", "en")
+        r_es, st_es = parse_rule_bilingual("Si elástico y colisión entonces rebote a menos que congelado.", "r1", "es")
+        self.assertEqual((st_en, st_es), ("ok", "ok"))
+        self.assertEqual(r_en.pos_preconditions, r_es.pos_preconditions)
+        self.assertEqual(r_en.exception_conditions, r_es.exception_conditions)
+        self.assertEqual(r_en.consequence, r_es.consequence)
+        self.assertEqual(parse_rule_bilingual("If elastic or rigid then rebound.", "b", "en")[1], "unsupported")
+        self.assertEqual(parse_rule_bilingual("If plasma then rebound.", "b", "en")[1], "unknown_vocab")
+
+        reg = build_genesis_registry()
+        nano = QuarkNano(reg.primitives, {p.uid: i for i, p in enumerate(reg.primitives.all_primitives())}, dim=4)
+        nano.register_rule(r_es)
+        es_txt = render_result_bilingual("motion.rebound", nano.query_deduce({"mat.elastic", "state.collision"}, "motion.rebound"), "es")
+        self.assertIn("rebote", es_txt)
+        self.assertNotIn("rebound", es_txt)
+
 
 if __name__ == "__main__":
     unittest.main()

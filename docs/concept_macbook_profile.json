@@ -1,0 +1,9 @@
+{
+  "os": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "cpu_count": 11,
+  "python": "3.13.1",
+  "torch": "2.10.0",
+  "mps_available_in_this_env": true,
+  "peak_rss_mb": 201.2
+}

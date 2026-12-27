@@ -1,0 +1,9 @@
+{
+  "total_banks": 3,
+  "banks_loaded_selective": 1,
+  "monolithic_status": "true",
+  "selective_status": "true",
+  "exact_match": true,
+  "selective_rules_loaded": 1,
+  "monolithic_rules_loaded": 3
+}

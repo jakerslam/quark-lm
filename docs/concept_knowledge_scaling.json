@@ -1,0 +1,44 @@
+{
+  "O8": {
+    "stored_ops": 8,
+    "active_ops": 8,
+    "solve_ok": true,
+    "median_ms": 0.058,
+    "p95_ms": 0.181
+  },
+  "O32": {
+    "stored_ops": 32,
+    "active_ops": 8,
+    "solve_ok": true,
+    "median_ms": 0.054,
+    "p95_ms": 0.055
+  },
+  "O128": {
+    "stored_ops": 128,
+    "active_ops": 8,
+    "solve_ok": true,
+    "median_ms": 0.054,
+    "p95_ms": 0.12
+  },
+  "O512": {
+    "stored_ops": 512,
+    "active_ops": 8,
+    "solve_ok": true,
+    "median_ms": 0.144,
+    "p95_ms": 0.147
+  },
+  "O2048": {
+    "stored_ops": 2048,
+    "active_ops": 8,
+    "solve_ok": true,
+    "median_ms": 0.054,
+    "p95_ms": 0.076
+  },
+  "O10000": {
+    "stored_ops": 10000,
+    "active_ops": 8,
+    "solve_ok": true,
+    "median_ms": 0.054,
+    "p95_ms": 0.06
+  }
+}
