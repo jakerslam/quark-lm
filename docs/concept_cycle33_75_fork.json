@@ -1,0 +1,41 @@
+{
+  "benchmark": "cycle33_75_fork_unified_scheduler",
+  "results": {
+    "fixed_interleave": {
+      "contributions": 19,
+      "forks": 75,
+      "rate": 0.2533,
+      "mean_fork_ms": 123.644,
+      "diagnoses": {
+        "contribution": 19,
+        "no_new_implementation": 5,
+        "retrieved_without_execution": 48,
+        "initial_failed": 3
+      }
+    },
+    "cost_guided": {
+      "contributions": 21,
+      "forks": 75,
+      "rate": 0.28,
+      "mean_fork_ms": 78.074,
+      "diagnoses": {
+        "contribution": 21,
+        "no_new_implementation": 3,
+        "retrieved_without_execution": 43,
+        "initial_failed": 8
+      }
+    },
+    "constraint_guided": {
+      "contributions": 21,
+      "forks": 75,
+      "rate": 0.28,
+      "mean_fork_ms": 72.502,
+      "diagnoses": {
+        "contribution": 21,
+        "no_new_implementation": 3,
+        "retrieved_without_execution": 42,
+        "initial_failed": 9
+      }
+    }
+  }
+}

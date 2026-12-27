@@ -1,0 +1,85 @@
+{
+  "cycle": 33,
+  "baseline": "80a4f96",
+  "title": "Unified Cognitive Scheduling and Selective Composition",
+  "composition_and_boolean": {
+    "A_prim_only": {
+      "solved": 5,
+      "total": 8,
+      "solved_using_acquired": 0,
+      "acquired_to_acquired": 0,
+      "total_evaluated": 595,
+      "total_ms": 22.6
+    },
+    "B_C32_fwd_bwd": {
+      "solved": 6,
+      "total": 8,
+      "solved_using_acquired": 5,
+      "acquired_to_acquired": 4,
+      "total_evaluated": 997,
+      "total_ms": 41.42
+    },
+    "C_C33_fixed_interleave": {
+      "solved": 5,
+      "total": 8,
+      "solved_using_acquired": 4,
+      "acquired_to_acquired": 3,
+      "total_evaluated": 2059,
+      "total_ms": 136.81
+    },
+    "D_C33_cost_guided": {
+      "solved": 3,
+      "total": 8,
+      "solved_using_acquired": 2,
+      "acquired_to_acquired": 1,
+      "total_evaluated": 3079,
+      "total_ms": 201.03
+    },
+    "E_C33_constraint_guided": {
+      "solved": 3,
+      "total": 8,
+      "solved_using_acquired": 2,
+      "acquired_to_acquired": 1,
+      "total_evaluated": 3091,
+      "total_ms": 209.23
+    }
+  },
+  "fork_75_regression": {
+    "fixed_interleave": {
+      "contributions": 19,
+      "forks": 75,
+      "rate": 0.2533,
+      "mean_fork_ms": 123.644,
+      "diagnoses": {
+        "contribution": 19,
+        "no_new_implementation": 5,
+        "retrieved_without_execution": 48,
+        "initial_failed": 3
+      }
+    },
+    "cost_guided": {
+      "contributions": 21,
+      "forks": 75,
+      "rate": 0.28,
+      "mean_fork_ms": 78.074,
+      "diagnoses": {
+        "contribution": 21,
+        "no_new_implementation": 3,
+        "retrieved_without_execution": 43,
+        "initial_failed": 8
+      }
+    },
+    "constraint_guided": {
+      "contributions": 21,
+      "forks": 75,
+      "rate": 0.28,
+      "mean_fork_ms": 72.502,
+      "diagnoses": {
+        "contribution": 21,
+        "no_new_implementation": 3,
+        "retrieved_without_execution": 42,
+        "initial_failed": 9
+      }
+    }
+  }
+}

@@ -1567,6 +1567,37 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertTrue(rest.undo())
         self.assertEqual(rest.execute("s_0", {"x": Fraction(5)}), Fraction(171))
 
+    def test_autoresearch_cycle33_unified_scheduler(self) -> None:
+        from fractions import Fraction
+        from concept.benchmarks.cycle29_tasks import X, Y, op
+        from concept.quantitative.engine import eval_math_expr
+        from concept.tokens.cognitive_token_lib import CognitiveToken
+        from concept.tokens.constructive_reasoner import Work
+        from concept.tokens.recursive_library import RecursiveLibrary, scope_math
+        from concept.tokens.unified_scheduler import UnifiedScheduler, expanded_op_cost
+
+        lib = RecursiveLibrary()
+        f_tpl = lib.intern(scope_math(op("ADD", op("MUL", X, 2), 3)))
+        g_tpl = lib.intern(scope_math(op("MUL", X, X)))
+        lib.lib.register(CognitiveToken("tok:f", f_tpl, ("x",), "acquired", dependencies=("prim:math.add", "prim:math.mul"), epistemic_status="validated", validation_count=3))
+        lib.lib.register(CognitiveToken("tok:g", g_tpl, ("x",), "acquired", dependencies=("prim:math.mul",), epistemic_status="validated", validation_count=3))
+        for tid in ("tok:f", "tok:g"):
+            lib.domains[tid] = "number"
+            lib.record_acquisition(tid)
+
+        # Expanded cost accurately charges nested CALL bodies
+        self.assertGreater(expanded_op_cost(op("CALL", "tok:f", X), lib.lib), 1)
+
+        # Fixed-interleave scheduler discovers true acquired-to-acquired g(f(x)) and f(g(x))!
+        demos_fg = [({"x": Fraction(v)}, Fraction(2 * (v ** 2) + 3)) for v in (1, 2, 3, 4)]
+        sched = UnifiedScheduler(lib.lib, lib.domains, policy="fixed_interleave", acquisition_order=lib.acquisition_order)
+        expr, m = sched.solve(demos_fg, ("x",), "number", Work(300, 50000))
+        self.assertIsNotNone(expr)
+        self.assertTrue(m.solved)
+        self.assertTrue(m.acquired_to_acquired)
+        self.assertGreater(m.queue_peak, 0)
+        self.assertEqual(eval_math_expr(expr, {"x": Fraction(6)}, lib.lib), Fraction(75))
+
 
 if __name__ == "__main__":
     unittest.main()
