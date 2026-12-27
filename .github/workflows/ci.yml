@@ -17,4 +17,4 @@ jobs:
       - name: Install PyTorch (CPU)
         run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - name: Run regression tests
-        run: python3 -m unittest discover -s tests -v
+        run: python3 -m unittest discover -s tests -v && python3 -m unittest discover -s concept/tests -v

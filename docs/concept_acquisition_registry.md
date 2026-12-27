@@ -1,0 +1,13 @@
+# Quark Concept — Acquisition Registry (`docs/concept_acquisition_registry.md`)
+
+Documents external research foundations vs original Quark Concept hypotheses.
+
+| Topic / Work | Source / Reference | License / Access | Mathematical Mechanism | Fidelity & Relevance to Quark Concept | Status |
+| --- | --- | --- | --- | --- | --- |
+| **Formal Concept Analysis (FCA)** | Ganter & Wille (1999), *Formal Concept Analysis* | Open academic literature | Formal context `(G, M, I)`, extent/intent Galois closure `(A', B')`, minimal generators | **Faithful core primitives** in `concept/operators/sets.py` (`minimal_description`, intent/extent filtering) without full exponential lattice materialization. | Implemented |
+| **Description Logics (ALC / EL)** | Baader et al., *The Description Logic Handbook* | Open academic literature | Typed concept hierarchies, roles, explicit Open-World Assumption (`UNKNOWN != FALSE`) | **Inspired semantic contract** in `concept/ontology/schema.py` (`TruthStatus` distinguishing `TRUE`, `FALSE`, `UNKNOWN`, `DISPUTED`). | Implemented |
+| **Vector Symbolic Architectures (VSA / HRR)** | Plate (1995), *Holographic Reduced Representations*; Kanerva (2009) | Open academic literature | Circular convolution / elementwise binding `a * b` + approximate unbinding `a * inv(b)` in `R^d` | **Faithful HRR reference + explicit slot binding** in `concept/representations/binding.py`. | Implemented |
+| **Neuro-Symbolic Concept Learner (NS-CL)** | Mao et al. (ICLR 2019) | MIT / academic paper | Disentangled object-centric embeddings + quasi-symbolic attribute/program execution | **Inspired separation** between neural representation routing and exact deterministic operators. | Adapted |
+| **Neural Logic Machines (NLM)** | Dong et al. (ICLR 2019) | MIT / academic paper | Multi-arity predicate tensors + inductive relational rules generalizing to unseen entity counts | **Informs Environment B/D** (`geometry_logic.py`) depth/entity-count OOD generalization tests. | Adapted |
+| **Large Concept Models (LCM)** | Meta FAIR (2024) | MIT / academic paper | Reasoning over higher-level semantic concept embeddings rather than raw tokens | **Conceptual alignment**; Quark Concept specifically tests primitive decomposition + adaptive resolution (`H4`) rather than sentence-level SONAR embeddings. | Reference only |
+| **Quark Adaptive Resolution & Composite Reasoning** | Original Quark Hypothesis | Original research | `Identity -> Minimal -> Expanded -> Active` query-conditioned expansion + compositional binding | **Original hypothesis** tested experimentally against matched Transformer controls (`concept/evaluation/tournament.py`). | Experimental |

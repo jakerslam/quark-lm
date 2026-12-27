@@ -1,0 +1,120 @@
+{
+  "symbolic_objects": {
+    "train": 1.0,
+    "iid": 1.0,
+    "ood": 1.0
+  },
+  "objects": {
+    "QuarkCoreTransformer": [
+      {
+        "params": 69408,
+        "seconds": 3.36,
+        "train": 0.7438,
+        "iid": 0.5859,
+        "ood": 0.5375
+      },
+      {
+        "params": 69408,
+        "seconds": 3.66,
+        "train": 0.5781,
+        "iid": 0.4766,
+        "ood": 0.5312
+      },
+      {
+        "params": 69408,
+        "seconds": 3.27,
+        "train": 0.6312,
+        "iid": 0.5781,
+        "ood": 0.4062
+      }
+    ],
+    "FlatConcept": [
+      {
+        "params": 16451,
+        "seconds": 0.26,
+        "train": 0.9,
+        "iid": 0.8906,
+        "ood": 0.7125
+      },
+      {
+        "params": 16451,
+        "seconds": 0.37,
+        "train": 0.8813,
+        "iid": 0.8438,
+        "ood": 0.4437
+      },
+      {
+        "params": 16451,
+        "seconds": 0.21,
+        "train": 0.9,
+        "iid": 0.8984,
+        "ood": 0.5312
+      }
+    ],
+    "HierarchicalConcept": [
+      {
+        "params": 29123,
+        "seconds": 0.54,
+        "train": 0.9688,
+        "iid": 0.9688,
+        "ood": 0.5875
+      },
+      {
+        "params": 29123,
+        "seconds": 0.42,
+        "train": 0.9906,
+        "iid": 0.9688,
+        "ood": 0.5813
+      },
+      {
+        "params": 29123,
+        "seconds": 0.36,
+        "train": 1.0,
+        "iid": 1.0,
+        "ood": 0.5938
+      }
+    ]
+  },
+  "binding": {
+    "QuarkCoreTransformer": [
+      {
+        "params": 66816,
+        "seconds": 2.05,
+        "train": 0.5,
+        "ood": 0.5
+      },
+      {
+        "params": 66816,
+        "seconds": 2.16,
+        "train": 0.5,
+        "ood": 0.5
+      },
+      {
+        "params": 66816,
+        "seconds": 2.15,
+        "train": 0.5,
+        "ood": 0.5
+      }
+    ],
+    "BoundConcept": [
+      {
+        "params": 49410,
+        "seconds": 0.83,
+        "train": 0.8042,
+        "ood": 0.4917
+      },
+      {
+        "params": 49410,
+        "seconds": 0.89,
+        "train": 0.8625,
+        "ood": 0.55
+      },
+      {
+        "params": 49410,
+        "seconds": 0.67,
+        "train": 1.0,
+        "ood": 0.425
+      }
+    ]
+  }
+}
