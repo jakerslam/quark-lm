@@ -1,0 +1,7 @@
+{
+  "law_expr": "DIV(VAR('m'), VAR('V'))",
+  "cands": 42,
+  "status": "promoted_validated",
+  "unseen_15_3": "5",
+  "unseen_7_2": "7/2"
+}

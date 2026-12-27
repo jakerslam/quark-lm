@@ -1,0 +1,16 @@
+{
+  "ball_x_revision": {
+    "prior_e": 0.8,
+    "prior_prediction_m": 1.28,
+    "observed_rebound_m": 0.5,
+    "prediction_error_m": 0.78,
+    "inferred_restitution": 0.5,
+    "new_status": "observed"
+  },
+  "ball_x_new_4m_drop_m": 1.0,
+  "ball_x_new_4m_exact_match": true,
+  "discovered_density_law": "DIV(VAR('m'), VAR('V'))",
+  "discovered_density_cands": 42,
+  "density_law_status": "promoted_validated",
+  "density_law_unseen_7_2": "7/2"
+}

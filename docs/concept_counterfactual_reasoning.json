@@ -1,0 +1,23 @@
+{
+  "lower_e": {
+    "before_outcome": "rebounds",
+    "before_value": 1.28,
+    "after_outcome": "rebounds",
+    "after_value": 0.18,
+    "changed": true
+  },
+  "soft_surface": {
+    "before_outcome": "rebounds",
+    "before_value": 1.28,
+    "after_outcome": "no_rebound",
+    "after_value": 0.0,
+    "changed": true
+  },
+  "irrelevant_color_owner": {
+    "before_outcome": "rebounds",
+    "before_value": 1.28,
+    "after_outcome": "rebounds",
+    "after_value": 1.28,
+    "changed": false
+  }
+}

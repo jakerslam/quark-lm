@@ -1151,6 +1151,45 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertIn("tok:p3", extract_actual_dependencies(rb.expr))
         self.assertEqual(eval_math_expr(rb.expr, {"x": Fraction(5, 2), "y": Fraction(7, 2)}, lib), Fraction(23, 2))
 
+    def test_autoresearch_cycle23_world_causal_and_law_discovery(self) -> None:
+        from fractions import Fraction
+        from concept.quantitative.bottom_up_synth import synthesize_bottom_up, validate_and_register_token
+        from concept.quantitative.engine import eval_math_expr
+        from concept.tokens.cognitive_token_lib import CognitiveTokenLibrary
+        from concept.world.causal_world import DimensionError, Observation, PhysicalWorld, Quantity, WorldEntity
+
+        # 1. Dimension check
+        with self.assertRaises(DimensionError):
+            Quantity(1.0, "kg").add(Quantity(2.0, "m"))
+
+        # 2. Unfamiliar object, counterfactuals, irrelevant props & explicit unknown
+        w = PhysicalWorld()
+        w.add_entity(WorldEntity(
+            "ZORB_001", "concept:entity/unfamiliar", "unknown",
+            properties={"mass": Quantity(0.6, "kg"), "volume": Quantity(0.002, "m^3"),
+                        "restitution": Quantity(0.8, "1", "observed"), "surface_rigid": True},
+            irrelevant_meta={"color": "orange", "owner": "Alex"},
+        ))
+        w.add_entity(WorldEntity("MYSTERY", "concept:entity/unknown", "unknown", properties={}))
+        self.assertEqual(w.predict_rebound("ZORB_001", 2.0).value, 1.28)
+        self.assertEqual(w.predict_buoyancy("ZORB_001").outcome, "floats")
+        self.assertEqual(w.predict_rebound("MYSTERY", 2.0).status, "unknown")
+        self.assertTrue(w.counterfactual("ZORB_001", "rebound", {"restitution": Quantity(0.3, "1")}, drop_height_m=2.0)["changed"])
+        self.assertFalse(w.counterfactual("ZORB_001", "rebound", {"color": "blue", "owner": "Sam"}, drop_height_m=2.0)["changed"])
+
+        # 3. Observation-driven revision -> new 4m drop
+        rev = w.observe_and_revise_restitution(Observation("ZORB_001", "drop", {"drop_height_m": 2.0, "surface_rigid": True}, 0.5, "m"))
+        self.assertEqual(rev["inferred_restitution"], 0.5)
+        self.assertEqual(w.predict_rebound("ZORB_001", 4.0).value, 1.0)
+
+        # 4. Autonomous discovery of density law rho = m / V
+        demos = [({"m": 6, "V": 2}, 3), ({"m": 10, "V": 5}, 2), ({"m": 12, "V": 3}, 4)]
+        law = synthesize_bottom_up(demos, var_names=("m", "V"), const_pool=(1, 2), max_depth=1, max_candidates=200)
+        self.assertIsNotNone(law.expr)
+        self.assertEqual(eval_math_expr(law.expr, {"m": 7, "V": 2}), Fraction(7, 2))
+        lib = CognitiveTokenLibrary()
+        self.assertEqual(validate_and_register_token(lib, "tok:rho", law.expr, (), [({"m": 15, "V": 3}, 5)]), "promoted_validated")
+
 
 if __name__ == "__main__":
     unittest.main()
