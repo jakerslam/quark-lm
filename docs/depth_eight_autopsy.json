@@ -1,0 +1,1244 @@
+[
+  {
+    "family": [
+      2,
+      3
+    ],
+    "residual": false,
+    "legacy": true,
+    "stages": [
+      {
+        "stage": "s0_affine",
+        "solved": true,
+        "evals": 43,
+        "ops": 168,
+        "calls": [],
+        "program": "ADD(ADD(VAR('x'), VAR('x')), CONST(3))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:72d75dd4f13effd14e70",
+        "extra_checks": true
+      },
+      {
+        "stage": "s1_sq",
+        "solved": true,
+        "evals": 319,
+        "ops": 2608,
+        "calls": [
+          "tok:learn:72d75dd4f13effd14e70"
+        ],
+        "program": "CALL('tok:learn:72d75dd4f13effd14e70', CALL('tok:learn:72d75dd4f13effd14e70', MUL(ADD(CONST(3), VAR('x')), VAR('x'))))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:bb03bf72ce2e689f59bf",
+        "extra_checks": true
+      },
+      {
+        "stage": "s2_add",
+        "solved": true,
+        "evals": 64,
+        "ops": 516,
+        "calls": [
+          "tok:learn:bb03bf72ce2e689f59bf",
+          "tok:learn:72d75dd4f13effd14e70"
+        ],
+        "program": "ADD(CALL('tok:learn:bb03bf72ce2e689f59bf', VAR('x')), CONST(3))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:921b3653b333e13d824e",
+        "extra_checks": true
+      },
+      {
+        "stage": "s3_dbl",
+        "solved": true,
+        "evals": 87,
+        "ops": 1196,
+        "calls": [
+          "tok:learn:921b3653b333e13d824e",
+          "tok:learn:bb03bf72ce2e689f59bf",
+          "tok:learn:72d75dd4f13effd14e70"
+        ],
+        "program": "MUL(CALL('tok:learn:921b3653b333e13d824e', VAR('x')), CONST(2))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:6468cbda52c589d2d643",
+        "extra_checks": true
+      },
+      {
+        "stage": "s4_sq",
+        "witness_queued": true,
+        "witness_popped": false,
+        "witness_verified": true,
+        "solved": false,
+        "evals": 400,
+        "ops": 6276,
+        "calls": []
+      }
+    ],
+    "validation": {
+      "validation_primitive_ops": 184,
+      "validation_calls": 80
+    }
+  },
+  {
+    "family": [
+      3,
+      1
+    ],
+    "residual": false,
+    "legacy": true,
+    "stages": [
+      {
+        "stage": "s0_affine",
+        "solved": true,
+        "evals": 316,
+        "ops": 2568,
+        "calls": [],
+        "program": "ADD(ADD(CONST(1), VAR('x')), ADD(VAR('x'), VAR('x')))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:56b12459a32910e08993",
+        "extra_checks": true
+      },
+      {
+        "stage": "s1_sq",
+        "solved": true,
+        "evals": 320,
+        "ops": 2860,
+        "calls": [
+          "tok:learn:56b12459a32910e08993"
+        ],
+        "program": "MUL(CALL('tok:learn:56b12459a32910e08993', VAR('x')), CALL('tok:learn:56b12459a32910e08993', VAR('x')))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:722754ee47d81128a334",
+        "extra_checks": true
+      },
+      {
+        "stage": "s2_add",
+        "solved": true,
+        "evals": 64,
+        "ops": 612,
+        "calls": [
+          "tok:learn:722754ee47d81128a334",
+          "tok:learn:56b12459a32910e08993"
+        ],
+        "program": "ADD(CALL('tok:learn:722754ee47d81128a334', VAR('x')), CONST(3))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:90d3c1c06c9e3e136fcc",
+        "extra_checks": true
+      },
+      {
+        "stage": "s3_dbl",
+        "solved": true,
+        "evals": 87,
+        "ops": 1384,
+        "calls": [
+          "tok:learn:90d3c1c06c9e3e136fcc",
+          "tok:learn:722754ee47d81128a334",
+          "tok:learn:56b12459a32910e08993"
+        ],
+        "program": "MUL(CALL('tok:learn:90d3c1c06c9e3e136fcc', VAR('x')), CONST(2))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:87e37d24858b75c1c51c",
+        "extra_checks": true
+      },
+      {
+        "stage": "s4_sq",
+        "witness_queued": true,
+        "witness_popped": false,
+        "witness_verified": true,
+        "solved": false,
+        "evals": 400,
+        "ops": 7008,
+        "calls": []
+      }
+    ],
+    "validation": {
+      "validation_primitive_ops": 214,
+      "validation_calls": 80
+    }
+  },
+  {
+    "family": [
+      2,
+      1
+    ],
+    "residual": false,
+    "legacy": true,
+    "stages": [
+      {
+        "stage": "s0_affine",
+        "solved": true,
+        "evals": 41,
+        "ops": 152,
+        "calls": [],
+        "program": "ADD(ADD(VAR('x'), VAR('x')), CONST(1))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:0e2ae866aa2d2a47c1fb",
+        "extra_checks": true
+      },
+      {
+        "stage": "s1_sq",
+        "solved": true,
+        "evals": 307,
+        "ops": 2468,
+        "calls": [
+          "tok:learn:0e2ae866aa2d2a47c1fb"
+        ],
+        "program": "MUL(CALL('tok:learn:0e2ae866aa2d2a47c1fb', VAR('x')), CALL('tok:learn:0e2ae866aa2d2a47c1fb', VAR('x')))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:98734734ce5e67ee8e32",
+        "extra_checks": true
+      },
+      {
+        "stage": "s2_add",
+        "solved": true,
+        "evals": 64,
+        "ops": 488,
+        "calls": [
+          "tok:learn:98734734ce5e67ee8e32",
+          "tok:learn:0e2ae866aa2d2a47c1fb"
+        ],
+        "program": "ADD(CALL('tok:learn:98734734ce5e67ee8e32', VAR('x')), CONST(3))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:e1810e8c1c737b1b3517",
+        "extra_checks": true
+      },
+      {
+        "stage": "s3_dbl",
+        "solved": true,
+        "evals": 87,
+        "ops": 1076,
+        "calls": [
+          "tok:learn:e1810e8c1c737b1b3517",
+          "tok:learn:98734734ce5e67ee8e32",
+          "tok:learn:0e2ae866aa2d2a47c1fb"
+        ],
+        "program": "MUL(CALL('tok:learn:e1810e8c1c737b1b3517', VAR('x')), CONST(2))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:cc2e83bcaa2a12e4e7a8",
+        "extra_checks": true
+      },
+      {
+        "stage": "s4_sq",
+        "witness_queued": true,
+        "witness_popped": false,
+        "witness_verified": true,
+        "solved": false,
+        "evals": 400,
+        "ops": 5892,
+        "calls": []
+      }
+    ],
+    "validation": {
+      "validation_primitive_ops": 160,
+      "validation_calls": 80
+    }
+  },
+  {
+    "family": [
+      2,
+      3
+    ],
+    "residual": false,
+    "legacy": false,
+    "stages": [
+      {
+        "stage": "s0_affine",
+        "solved": true,
+        "evals": 43,
+        "ops": 168,
+        "calls": [],
+        "program": "ADD(ADD(VAR('x'), VAR('x')), CONST(3))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:72d75dd4f13effd14e70",
+        "extra_checks": true
+      },
+      {
+        "stage": "s1_sq",
+        "solved": true,
+        "evals": 319,
+        "ops": 2608,
+        "calls": [
+          "tok:learn:72d75dd4f13effd14e70"
+        ],
+        "program": "CALL('tok:learn:72d75dd4f13effd14e70', CALL('tok:learn:72d75dd4f13effd14e70', MUL(ADD(CONST(3), VAR('x')), VAR('x'))))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:bb03bf72ce2e689f59bf",
+        "extra_checks": true
+      },
+      {
+        "stage": "s2_add",
+        "solved": true,
+        "evals": 64,
+        "ops": 516,
+        "calls": [
+          "tok:learn:bb03bf72ce2e689f59bf",
+          "tok:learn:72d75dd4f13effd14e70"
+        ],
+        "program": "ADD(CALL('tok:learn:bb03bf72ce2e689f59bf', VAR('x')), CONST(3))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:921b3653b333e13d824e",
+        "extra_checks": true
+      },
+      {
+        "stage": "s3_dbl",
+        "solved": true,
+        "evals": 87,
+        "ops": 1196,
+        "calls": [
+          "tok:learn:921b3653b333e13d824e",
+          "tok:learn:bb03bf72ce2e689f59bf",
+          "tok:learn:72d75dd4f13effd14e70"
+        ],
+        "program": "MUL(CALL('tok:learn:921b3653b333e13d824e', VAR('x')), CONST(2))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:6468cbda52c589d2d643",
+        "extra_checks": true
+      },
+      {
+        "stage": "s4_sq",
+        "witness_queued": true,
+        "witness_popped": false,
+        "witness_verified": true,
+        "solved": false,
+        "evals": 400,
+        "ops": 6276,
+        "calls": []
+      }
+    ],
+    "validation": {
+      "validation_primitive_ops": 184,
+      "validation_calls": 80
+    }
+  },
+  {
+    "family": [
+      3,
+      1
+    ],
+    "residual": false,
+    "legacy": false,
+    "stages": [
+      {
+        "stage": "s0_affine",
+        "solved": true,
+        "evals": 316,
+        "ops": 2568,
+        "calls": [],
+        "program": "ADD(ADD(CONST(1), VAR('x')), ADD(VAR('x'), VAR('x')))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:56b12459a32910e08993",
+        "extra_checks": true
+      },
+      {
+        "stage": "s1_sq",
+        "solved": true,
+        "evals": 320,
+        "ops": 2860,
+        "calls": [
+          "tok:learn:56b12459a32910e08993"
+        ],
+        "program": "MUL(CALL('tok:learn:56b12459a32910e08993', VAR('x')), CALL('tok:learn:56b12459a32910e08993', VAR('x')))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:722754ee47d81128a334",
+        "extra_checks": true
+      },
+      {
+        "stage": "s2_add",
+        "solved": true,
+        "evals": 64,
+        "ops": 612,
+        "calls": [
+          "tok:learn:722754ee47d81128a334",
+          "tok:learn:56b12459a32910e08993"
+        ],
+        "program": "ADD(CALL('tok:learn:722754ee47d81128a334', VAR('x')), CONST(3))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:90d3c1c06c9e3e136fcc",
+        "extra_checks": true
+      },
+      {
+        "stage": "s3_dbl",
+        "solved": true,
+        "evals": 87,
+        "ops": 1384,
+        "calls": [
+          "tok:learn:90d3c1c06c9e3e136fcc",
+          "tok:learn:722754ee47d81128a334",
+          "tok:learn:56b12459a32910e08993"
+        ],
+        "program": "MUL(CALL('tok:learn:90d3c1c06c9e3e136fcc', VAR('x')), CONST(2))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:87e37d24858b75c1c51c",
+        "extra_checks": true
+      },
+      {
+        "stage": "s4_sq",
+        "witness_queued": true,
+        "witness_popped": false,
+        "witness_verified": true,
+        "solved": false,
+        "evals": 400,
+        "ops": 7008,
+        "calls": []
+      }
+    ],
+    "validation": {
+      "validation_primitive_ops": 214,
+      "validation_calls": 80
+    }
+  },
+  {
+    "family": [
+      2,
+      1
+    ],
+    "residual": false,
+    "legacy": false,
+    "stages": [
+      {
+        "stage": "s0_affine",
+        "solved": true,
+        "evals": 41,
+        "ops": 152,
+        "calls": [],
+        "program": "ADD(ADD(VAR('x'), VAR('x')), CONST(1))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:0e2ae866aa2d2a47c1fb",
+        "extra_checks": true
+      },
+      {
+        "stage": "s1_sq",
+        "solved": true,
+        "evals": 307,
+        "ops": 2468,
+        "calls": [
+          "tok:learn:0e2ae866aa2d2a47c1fb"
+        ],
+        "program": "MUL(CALL('tok:learn:0e2ae866aa2d2a47c1fb', VAR('x')), CALL('tok:learn:0e2ae866aa2d2a47c1fb', VAR('x')))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:98734734ce5e67ee8e32",
+        "extra_checks": true
+      },
+      {
+        "stage": "s2_add",
+        "solved": true,
+        "evals": 64,
+        "ops": 488,
+        "calls": [
+          "tok:learn:98734734ce5e67ee8e32",
+          "tok:learn:0e2ae866aa2d2a47c1fb"
+        ],
+        "program": "ADD(CALL('tok:learn:98734734ce5e67ee8e32', VAR('x')), CONST(3))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:e1810e8c1c737b1b3517",
+        "extra_checks": true
+      },
+      {
+        "stage": "s3_dbl",
+        "solved": true,
+        "evals": 87,
+        "ops": 1076,
+        "calls": [
+          "tok:learn:e1810e8c1c737b1b3517",
+          "tok:learn:98734734ce5e67ee8e32",
+          "tok:learn:0e2ae866aa2d2a47c1fb"
+        ],
+        "program": "MUL(CALL('tok:learn:e1810e8c1c737b1b3517', VAR('x')), CONST(2))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:cc2e83bcaa2a12e4e7a8",
+        "extra_checks": true
+      },
+      {
+        "stage": "s4_sq",
+        "witness_queued": true,
+        "witness_popped": false,
+        "witness_verified": true,
+        "solved": false,
+        "evals": 400,
+        "ops": 5892,
+        "calls": []
+      }
+    ],
+    "validation": {
+      "validation_primitive_ops": 160,
+      "validation_calls": 80
+    }
+  },
+  {
+    "family": [
+      2,
+      3
+    ],
+    "residual": true,
+    "legacy": true,
+    "stages": [
+      {
+        "stage": "s0_affine",
+        "solved": true,
+        "evals": 6,
+        "ops": 16,
+        "calls": [],
+        "program": "ADD(ADD(VAR('x'), VAR('x')), CONST(3))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:72d75dd4f13effd14e70",
+        "extra_checks": true
+      },
+      {
+        "stage": "s1_sq",
+        "solved": true,
+        "evals": 6,
+        "ops": 48,
+        "calls": [
+          "tok:learn:72d75dd4f13effd14e70"
+        ],
+        "program": "MUL(CALL('tok:learn:72d75dd4f13effd14e70', VAR('x')), CALL('tok:learn:72d75dd4f13effd14e70', VAR('x')))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:d132860f9830b06e72e0",
+        "extra_checks": true
+      },
+      {
+        "stage": "s2_add",
+        "solved": true,
+        "evals": 7,
+        "ops": 108,
+        "calls": [
+          "tok:learn:d132860f9830b06e72e0",
+          "tok:learn:72d75dd4f13effd14e70"
+        ],
+        "program": "ADD(CALL('tok:learn:d132860f9830b06e72e0', VAR('x')), CONST(3))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:c7d221b8c3f21d57bfcf",
+        "extra_checks": true
+      },
+      {
+        "stage": "s3_dbl",
+        "solved": true,
+        "evals": 8,
+        "ops": 208,
+        "calls": [
+          "tok:learn:c7d221b8c3f21d57bfcf",
+          "tok:learn:d132860f9830b06e72e0",
+          "tok:learn:72d75dd4f13effd14e70"
+        ],
+        "program": "ADD(CALL('tok:learn:c7d221b8c3f21d57bfcf', VAR('x')), CALL('tok:learn:c7d221b8c3f21d57bfcf', VAR('x')))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:ec6b32458f79501286f7",
+        "extra_checks": true
+      },
+      {
+        "stage": "s4_sq",
+        "witness_queued": false,
+        "witness_popped": false,
+        "witness_verified": true,
+        "solved": true,
+        "evals": 9,
+        "ops": 376,
+        "calls": [
+          "tok:learn:ec6b32458f79501286f7",
+          "tok:learn:c7d221b8c3f21d57bfcf",
+          "tok:learn:d132860f9830b06e72e0",
+          "tok:learn:72d75dd4f13effd14e70"
+        ],
+        "program": "MUL(CALL('tok:learn:ec6b32458f79501286f7', VAR('x')), CALL('tok:learn:ec6b32458f79501286f7', VAR('x')))",
+        "registration_limit": 10,
+        "error": "recursion_depth_exceeded",
+        "same_call_at_64": "28224",
+        "status": "validation_failed",
+        "token": null
+      },
+      {
+        "stage": "s5_add",
+        "solved": true,
+        "evals": 10,
+        "ops": 460,
+        "calls": [
+          "tok:learn:72d75dd4f13effd14e70",
+          "tok:learn:ec6b32458f79501286f7",
+          "tok:learn:c7d221b8c3f21d57bfcf",
+          "tok:learn:d132860f9830b06e72e0"
+        ],
+        "program": "CALL('tok:learn:72d75dd4f13effd14e70', MUL(CALL('tok:learn:ec6b32458f79501286f7', VAR('x')), CALL('tok:learn:c7d221b8c3f21d57bfcf', VAR('x'))))",
+        "registration_limit": 10,
+        "error": "recursion_depth_exceeded",
+        "same_call_at_64": "28227",
+        "status": "validation_failed",
+        "token": null
+      },
+      {
+        "stage": "s6_dbl",
+        "solved": false,
+        "evals": 400,
+        "ops": 18408,
+        "calls": []
+      }
+    ],
+    "validation": {
+      "validation_primitive_ops": 317,
+      "validation_calls": 187
+    }
+  },
+  {
+    "family": [
+      3,
+      1
+    ],
+    "residual": true,
+    "legacy": true,
+    "stages": [
+      {
+        "stage": "s0_affine",
+        "solved": true,
+        "evals": 16,
+        "ops": 252,
+        "calls": [],
+        "program": "ADD(ADD(CONST(1), VAR('x')), ADD(VAR('x'), VAR('x')))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:56b12459a32910e08993",
+        "extra_checks": true
+      },
+      {
+        "stage": "s1_sq",
+        "solved": true,
+        "evals": 6,
+        "ops": 60,
+        "calls": [
+          "tok:learn:56b12459a32910e08993"
+        ],
+        "program": "MUL(CALL('tok:learn:56b12459a32910e08993', VAR('x')), CALL('tok:learn:56b12459a32910e08993', VAR('x')))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:722754ee47d81128a334",
+        "extra_checks": true
+      },
+      {
+        "stage": "s2_add",
+        "solved": true,
+        "evals": 7,
+        "ops": 128,
+        "calls": [
+          "tok:learn:722754ee47d81128a334",
+          "tok:learn:56b12459a32910e08993"
+        ],
+        "program": "ADD(CALL('tok:learn:722754ee47d81128a334', VAR('x')), CONST(3))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:90d3c1c06c9e3e136fcc",
+        "extra_checks": true
+      },
+      {
+        "stage": "s3_dbl",
+        "solved": true,
+        "evals": 8,
+        "ops": 244,
+        "calls": [
+          "tok:learn:90d3c1c06c9e3e136fcc",
+          "tok:learn:722754ee47d81128a334",
+          "tok:learn:56b12459a32910e08993"
+        ],
+        "program": "ADD(CALL('tok:learn:90d3c1c06c9e3e136fcc', VAR('x')), CALL('tok:learn:90d3c1c06c9e3e136fcc', VAR('x')))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:84c901ab3e5b7ac0520c",
+        "extra_checks": true
+      },
+      {
+        "stage": "s4_sq",
+        "witness_queued": false,
+        "witness_popped": false,
+        "witness_verified": true,
+        "solved": true,
+        "evals": 9,
+        "ops": 444,
+        "calls": [
+          "tok:learn:84c901ab3e5b7ac0520c",
+          "tok:learn:90d3c1c06c9e3e136fcc",
+          "tok:learn:722754ee47d81128a334",
+          "tok:learn:56b12459a32910e08993"
+        ],
+        "program": "MUL(CALL('tok:learn:84c901ab3e5b7ac0520c', VAR('x')), CALL('tok:learn:84c901ab3e5b7ac0520c', VAR('x')))",
+        "registration_limit": 10,
+        "error": "recursion_depth_exceeded",
+        "same_call_at_64": "42436",
+        "status": "validation_failed",
+        "token": null
+      },
+      {
+        "stage": "s5_add",
+        "solved": false,
+        "evals": 400,
+        "ops": 20240,
+        "calls": []
+      }
+    ],
+    "validation": {
+      "validation_primitive_ops": 354,
+      "validation_calls": 153
+    }
+  },
+  {
+    "family": [
+      2,
+      1
+    ],
+    "residual": true,
+    "legacy": true,
+    "stages": [
+      {
+        "stage": "s0_affine",
+        "solved": true,
+        "evals": 6,
+        "ops": 16,
+        "calls": [],
+        "program": "ADD(ADD(VAR('x'), VAR('x')), CONST(1))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:0e2ae866aa2d2a47c1fb",
+        "extra_checks": true
+      },
+      {
+        "stage": "s1_sq",
+        "solved": true,
+        "evals": 6,
+        "ops": 48,
+        "calls": [
+          "tok:learn:0e2ae866aa2d2a47c1fb"
+        ],
+        "program": "MUL(CALL('tok:learn:0e2ae866aa2d2a47c1fb', VAR('x')), CALL('tok:learn:0e2ae866aa2d2a47c1fb', VAR('x')))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:98734734ce5e67ee8e32",
+        "extra_checks": true
+      },
+      {
+        "stage": "s2_add",
+        "solved": true,
+        "evals": 7,
+        "ops": 108,
+        "calls": [
+          "tok:learn:98734734ce5e67ee8e32",
+          "tok:learn:0e2ae866aa2d2a47c1fb"
+        ],
+        "program": "ADD(CALL('tok:learn:98734734ce5e67ee8e32', VAR('x')), CONST(3))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:e1810e8c1c737b1b3517",
+        "extra_checks": true
+      },
+      {
+        "stage": "s3_dbl",
+        "solved": true,
+        "evals": 8,
+        "ops": 208,
+        "calls": [
+          "tok:learn:e1810e8c1c737b1b3517",
+          "tok:learn:98734734ce5e67ee8e32",
+          "tok:learn:0e2ae866aa2d2a47c1fb"
+        ],
+        "program": "ADD(CALL('tok:learn:e1810e8c1c737b1b3517', VAR('x')), CALL('tok:learn:e1810e8c1c737b1b3517', VAR('x')))",
+        "registration_limit": 10,
+        "status": "promoted_validated",
+        "token": "tok:learn:4466decd13ff2844cb25",
+        "extra_checks": true
+      },
+      {
+        "stage": "s4_sq",
+        "witness_queued": false,
+        "witness_popped": false,
+        "witness_verified": true,
+        "solved": true,
+        "evals": 9,
+        "ops": 376,
+        "calls": [
+          "tok:learn:4466decd13ff2844cb25",
+          "tok:learn:e1810e8c1c737b1b3517",
+          "tok:learn:98734734ce5e67ee8e32",
+          "tok:learn:0e2ae866aa2d2a47c1fb"
+        ],
+        "program": "MUL(CALL('tok:learn:4466decd13ff2844cb25', VAR('x')), CALL('tok:learn:4466decd13ff2844cb25', VAR('x')))",
+        "registration_limit": 10,
+        "error": "recursion_depth_exceeded",
+        "same_call_at_64": "10816",
+        "status": "validation_failed",
+        "token": null
+      },
+      {
+        "stage": "s5_add",
+        "solved": false,
+        "evals": 400,
+        "ops": 17964,
+        "calls": []
+      }
+    ],
+    "validation": {
+      "validation_primitive_ops": 268,
+      "validation_calls": 153
+    }
+  },
+  {
+    "family": [
+      2,
+      3
+    ],
+    "residual": true,
+    "legacy": false,
+    "stages": [
+      {
+        "stage": "s0_affine",
+        "solved": true,
+        "evals": 6,
+        "ops": 16,
+        "calls": [],
+        "program": "ADD(ADD(VAR('x'), VAR('x')), CONST(3))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:72d75dd4f13effd14e70",
+        "extra_checks": true
+      },
+      {
+        "stage": "s1_sq",
+        "solved": true,
+        "evals": 6,
+        "ops": 48,
+        "calls": [
+          "tok:learn:72d75dd4f13effd14e70"
+        ],
+        "program": "MUL(CALL('tok:learn:72d75dd4f13effd14e70', VAR('x')), CALL('tok:learn:72d75dd4f13effd14e70', VAR('x')))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:d132860f9830b06e72e0",
+        "extra_checks": true
+      },
+      {
+        "stage": "s2_add",
+        "solved": true,
+        "evals": 7,
+        "ops": 108,
+        "calls": [
+          "tok:learn:d132860f9830b06e72e0",
+          "tok:learn:72d75dd4f13effd14e70"
+        ],
+        "program": "ADD(CALL('tok:learn:d132860f9830b06e72e0', VAR('x')), CONST(3))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:c7d221b8c3f21d57bfcf",
+        "extra_checks": true
+      },
+      {
+        "stage": "s3_dbl",
+        "solved": true,
+        "evals": 8,
+        "ops": 208,
+        "calls": [
+          "tok:learn:c7d221b8c3f21d57bfcf",
+          "tok:learn:d132860f9830b06e72e0",
+          "tok:learn:72d75dd4f13effd14e70"
+        ],
+        "program": "ADD(CALL('tok:learn:c7d221b8c3f21d57bfcf', VAR('x')), CALL('tok:learn:c7d221b8c3f21d57bfcf', VAR('x')))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:ec6b32458f79501286f7",
+        "extra_checks": true
+      },
+      {
+        "stage": "s4_sq",
+        "witness_queued": false,
+        "witness_popped": false,
+        "witness_verified": true,
+        "solved": true,
+        "evals": 9,
+        "ops": 376,
+        "calls": [
+          "tok:learn:ec6b32458f79501286f7",
+          "tok:learn:c7d221b8c3f21d57bfcf",
+          "tok:learn:d132860f9830b06e72e0",
+          "tok:learn:72d75dd4f13effd14e70"
+        ],
+        "program": "MUL(CALL('tok:learn:ec6b32458f79501286f7', VAR('x')), CALL('tok:learn:ec6b32458f79501286f7', VAR('x')))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:56015e95f7bd74b3c8d5",
+        "extra_checks": true
+      },
+      {
+        "stage": "s5_add",
+        "solved": true,
+        "evals": 10,
+        "ops": 460,
+        "calls": [
+          "tok:learn:72d75dd4f13effd14e70",
+          "tok:learn:ec6b32458f79501286f7",
+          "tok:learn:c7d221b8c3f21d57bfcf",
+          "tok:learn:d132860f9830b06e72e0"
+        ],
+        "program": "CALL('tok:learn:72d75dd4f13effd14e70', MUL(CALL('tok:learn:ec6b32458f79501286f7', VAR('x')), CALL('tok:learn:c7d221b8c3f21d57bfcf', VAR('x'))))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:cdddd177fa2bc1f7f721",
+        "extra_checks": true
+      },
+      {
+        "stage": "s6_dbl",
+        "solved": true,
+        "evals": 10,
+        "ops": 572,
+        "calls": [
+          "tok:learn:cdddd177fa2bc1f7f721",
+          "tok:learn:72d75dd4f13effd14e70",
+          "tok:learn:ec6b32458f79501286f7",
+          "tok:learn:c7d221b8c3f21d57bfcf",
+          "tok:learn:d132860f9830b06e72e0"
+        ],
+        "program": "ADD(CALL('tok:learn:cdddd177fa2bc1f7f721', VAR('x')), CALL('tok:learn:cdddd177fa2bc1f7f721', VAR('x')))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:d847ade591dc589a2468",
+        "extra_checks": true
+      },
+      {
+        "stage": "s7_sq",
+        "solved": true,
+        "evals": 12,
+        "ops": 1152,
+        "calls": [
+          "tok:learn:d847ade591dc589a2468",
+          "tok:learn:cdddd177fa2bc1f7f721",
+          "tok:learn:72d75dd4f13effd14e70",
+          "tok:learn:ec6b32458f79501286f7",
+          "tok:learn:c7d221b8c3f21d57bfcf",
+          "tok:learn:d132860f9830b06e72e0"
+        ],
+        "program": "MUL(CALL('tok:learn:d847ade591dc589a2468', VAR('x')), CALL('tok:learn:d847ade591dc589a2468', VAR('x')))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:f946877ef25f0819f4c2",
+        "extra_checks": true
+      }
+    ],
+    "validation": {
+      "validation_primitive_ops": 1688,
+      "validation_calls": 1112
+    }
+  },
+  {
+    "family": [
+      3,
+      1
+    ],
+    "residual": true,
+    "legacy": false,
+    "stages": [
+      {
+        "stage": "s0_affine",
+        "solved": true,
+        "evals": 16,
+        "ops": 252,
+        "calls": [],
+        "program": "ADD(ADD(CONST(1), VAR('x')), ADD(VAR('x'), VAR('x')))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:56b12459a32910e08993",
+        "extra_checks": true
+      },
+      {
+        "stage": "s1_sq",
+        "solved": true,
+        "evals": 6,
+        "ops": 60,
+        "calls": [
+          "tok:learn:56b12459a32910e08993"
+        ],
+        "program": "MUL(CALL('tok:learn:56b12459a32910e08993', VAR('x')), CALL('tok:learn:56b12459a32910e08993', VAR('x')))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:722754ee47d81128a334",
+        "extra_checks": true
+      },
+      {
+        "stage": "s2_add",
+        "solved": true,
+        "evals": 7,
+        "ops": 128,
+        "calls": [
+          "tok:learn:722754ee47d81128a334",
+          "tok:learn:56b12459a32910e08993"
+        ],
+        "program": "ADD(CALL('tok:learn:722754ee47d81128a334', VAR('x')), CONST(3))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:90d3c1c06c9e3e136fcc",
+        "extra_checks": true
+      },
+      {
+        "stage": "s3_dbl",
+        "solved": true,
+        "evals": 8,
+        "ops": 244,
+        "calls": [
+          "tok:learn:90d3c1c06c9e3e136fcc",
+          "tok:learn:722754ee47d81128a334",
+          "tok:learn:56b12459a32910e08993"
+        ],
+        "program": "ADD(CALL('tok:learn:90d3c1c06c9e3e136fcc', VAR('x')), CALL('tok:learn:90d3c1c06c9e3e136fcc', VAR('x')))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:84c901ab3e5b7ac0520c",
+        "extra_checks": true
+      },
+      {
+        "stage": "s4_sq",
+        "witness_queued": false,
+        "witness_popped": false,
+        "witness_verified": true,
+        "solved": true,
+        "evals": 9,
+        "ops": 444,
+        "calls": [
+          "tok:learn:84c901ab3e5b7ac0520c",
+          "tok:learn:90d3c1c06c9e3e136fcc",
+          "tok:learn:722754ee47d81128a334",
+          "tok:learn:56b12459a32910e08993"
+        ],
+        "program": "MUL(CALL('tok:learn:84c901ab3e5b7ac0520c', VAR('x')), CALL('tok:learn:84c901ab3e5b7ac0520c', VAR('x')))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:2285be85a627ceab89a0",
+        "extra_checks": true
+      },
+      {
+        "stage": "s5_add",
+        "solved": true,
+        "evals": 10,
+        "ops": 624,
+        "calls": [
+          "tok:learn:2285be85a627ceab89a0",
+          "tok:learn:84c901ab3e5b7ac0520c",
+          "tok:learn:90d3c1c06c9e3e136fcc",
+          "tok:learn:722754ee47d81128a334",
+          "tok:learn:56b12459a32910e08993"
+        ],
+        "program": "ADD(CALL('tok:learn:2285be85a627ceab89a0', VAR('x')), CONST(3))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:bc8af898e2a51815f8b3",
+        "extra_checks": true
+      },
+      {
+        "stage": "s6_dbl",
+        "solved": true,
+        "evals": 11,
+        "ops": 964,
+        "calls": [
+          "tok:learn:bc8af898e2a51815f8b3",
+          "tok:learn:2285be85a627ceab89a0",
+          "tok:learn:84c901ab3e5b7ac0520c",
+          "tok:learn:90d3c1c06c9e3e136fcc",
+          "tok:learn:722754ee47d81128a334",
+          "tok:learn:56b12459a32910e08993"
+        ],
+        "program": "ADD(CALL('tok:learn:bc8af898e2a51815f8b3', VAR('x')), CALL('tok:learn:bc8af898e2a51815f8b3', VAR('x')))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:077f183fe239883168f7",
+        "extra_checks": true
+      },
+      {
+        "stage": "s7_sq",
+        "solved": true,
+        "evals": 12,
+        "ops": 1612,
+        "calls": [
+          "tok:learn:077f183fe239883168f7",
+          "tok:learn:bc8af898e2a51815f8b3",
+          "tok:learn:2285be85a627ceab89a0",
+          "tok:learn:84c901ab3e5b7ac0520c",
+          "tok:learn:90d3c1c06c9e3e136fcc",
+          "tok:learn:722754ee47d81128a334",
+          "tok:learn:56b12459a32910e08993"
+        ],
+        "program": "MUL(CALL('tok:learn:077f183fe239883168f7', VAR('x')), CALL('tok:learn:077f183fe239883168f7', VAR('x')))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:94c16ae9b70f5c3f8493",
+        "extra_checks": true
+      }
+    ],
+    "validation": {
+      "validation_primitive_ops": 2606,
+      "validation_calls": 1392
+    }
+  },
+  {
+    "family": [
+      2,
+      1
+    ],
+    "residual": true,
+    "legacy": false,
+    "stages": [
+      {
+        "stage": "s0_affine",
+        "solved": true,
+        "evals": 6,
+        "ops": 16,
+        "calls": [],
+        "program": "ADD(ADD(VAR('x'), VAR('x')), CONST(1))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:0e2ae866aa2d2a47c1fb",
+        "extra_checks": true
+      },
+      {
+        "stage": "s1_sq",
+        "solved": true,
+        "evals": 6,
+        "ops": 48,
+        "calls": [
+          "tok:learn:0e2ae866aa2d2a47c1fb"
+        ],
+        "program": "MUL(CALL('tok:learn:0e2ae866aa2d2a47c1fb', VAR('x')), CALL('tok:learn:0e2ae866aa2d2a47c1fb', VAR('x')))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:98734734ce5e67ee8e32",
+        "extra_checks": true
+      },
+      {
+        "stage": "s2_add",
+        "solved": true,
+        "evals": 7,
+        "ops": 108,
+        "calls": [
+          "tok:learn:98734734ce5e67ee8e32",
+          "tok:learn:0e2ae866aa2d2a47c1fb"
+        ],
+        "program": "ADD(CALL('tok:learn:98734734ce5e67ee8e32', VAR('x')), CONST(3))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:e1810e8c1c737b1b3517",
+        "extra_checks": true
+      },
+      {
+        "stage": "s3_dbl",
+        "solved": true,
+        "evals": 8,
+        "ops": 208,
+        "calls": [
+          "tok:learn:e1810e8c1c737b1b3517",
+          "tok:learn:98734734ce5e67ee8e32",
+          "tok:learn:0e2ae866aa2d2a47c1fb"
+        ],
+        "program": "ADD(CALL('tok:learn:e1810e8c1c737b1b3517', VAR('x')), CALL('tok:learn:e1810e8c1c737b1b3517', VAR('x')))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:4466decd13ff2844cb25",
+        "extra_checks": true
+      },
+      {
+        "stage": "s4_sq",
+        "witness_queued": false,
+        "witness_popped": false,
+        "witness_verified": true,
+        "solved": true,
+        "evals": 9,
+        "ops": 376,
+        "calls": [
+          "tok:learn:4466decd13ff2844cb25",
+          "tok:learn:e1810e8c1c737b1b3517",
+          "tok:learn:98734734ce5e67ee8e32",
+          "tok:learn:0e2ae866aa2d2a47c1fb"
+        ],
+        "program": "MUL(CALL('tok:learn:4466decd13ff2844cb25', VAR('x')), CALL('tok:learn:4466decd13ff2844cb25', VAR('x')))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:e89388c8599d2a65dbf5",
+        "extra_checks": true
+      },
+      {
+        "stage": "s5_add",
+        "solved": true,
+        "evals": 10,
+        "ops": 524,
+        "calls": [
+          "tok:learn:e89388c8599d2a65dbf5",
+          "tok:learn:4466decd13ff2844cb25",
+          "tok:learn:e1810e8c1c737b1b3517",
+          "tok:learn:98734734ce5e67ee8e32",
+          "tok:learn:0e2ae866aa2d2a47c1fb"
+        ],
+        "program": "ADD(CALL('tok:learn:e89388c8599d2a65dbf5', VAR('x')), CONST(3))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:ac075c1854ab119aed58",
+        "extra_checks": true
+      },
+      {
+        "stage": "s6_dbl",
+        "solved": true,
+        "evals": 11,
+        "ops": 800,
+        "calls": [
+          "tok:learn:ac075c1854ab119aed58",
+          "tok:learn:e89388c8599d2a65dbf5",
+          "tok:learn:4466decd13ff2844cb25",
+          "tok:learn:e1810e8c1c737b1b3517",
+          "tok:learn:98734734ce5e67ee8e32",
+          "tok:learn:0e2ae866aa2d2a47c1fb"
+        ],
+        "program": "ADD(CALL('tok:learn:ac075c1854ab119aed58', VAR('x')), CALL('tok:learn:ac075c1854ab119aed58', VAR('x')))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:8de08119e1a1ce180a90",
+        "extra_checks": true
+      },
+      {
+        "stage": "s7_sq",
+        "solved": true,
+        "evals": 12,
+        "ops": 1320,
+        "calls": [
+          "tok:learn:8de08119e1a1ce180a90",
+          "tok:learn:ac075c1854ab119aed58",
+          "tok:learn:e89388c8599d2a65dbf5",
+          "tok:learn:4466decd13ff2844cb25",
+          "tok:learn:e1810e8c1c737b1b3517",
+          "tok:learn:98734734ce5e67ee8e32",
+          "tok:learn:0e2ae866aa2d2a47c1fb"
+        ],
+        "program": "MUL(CALL('tok:learn:8de08119e1a1ce180a90', VAR('x')), CALL('tok:learn:8de08119e1a1ce180a90', VAR('x')))",
+        "registration_limit": 64,
+        "status": "promoted_validated",
+        "token": "tok:learn:d742feedb6573851aa6c",
+        "extra_checks": true
+      }
+    ],
+    "validation": {
+      "validation_primitive_ops": 2024,
+      "validation_calls": 1392
+    }
+  }
+]

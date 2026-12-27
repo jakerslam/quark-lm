@@ -581,7 +581,7 @@ class ConsolidatingLearner:
         body = self.graph.intern(body)
         self.graph.validate_tree(body,domain,set(names))
         status = validate_and_register_token(self.graph.lib,ident,body,names,held,
-                                            provenance="verified_reasoning:"+identity,strict=True,on_op=charge) if domain == "number" else None
+                                            provenance="verified_reasoning:"+identity,strict=True,on_op=charge,max_depth=64) if domain == "number" else None
         if domain == "logic":
             from concept.tokens.cognitive_token_lib import CognitiveToken
             from concept.tokens.recursive_library import references
