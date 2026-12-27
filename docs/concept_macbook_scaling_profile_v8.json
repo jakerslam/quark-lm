@@ -1,0 +1,32 @@
+{
+  "machine": "arm64",
+  "cpu_count": 11,
+  "library_json_bytes": 1959,
+  "all_succeeded": true,
+  "runs": [
+    {
+      "solved": true,
+      "cands": 1,
+      "solve_ms": 0.74,
+      "peak_rss_mib": 20.75,
+      "torch": false
+    },
+    {
+      "solved": true,
+      "cands": 1,
+      "solve_ms": 13.11,
+      "peak_rss_mib": 21.06,
+      "torch": false
+    },
+    {
+      "solved": true,
+      "cands": 1,
+      "solve_ms": 1.94,
+      "peak_rss_mib": 20.86,
+      "torch": false
+    }
+  ],
+  "median_success_solve_ms": 1.94,
+  "median_peak_rss_mib": 20.86,
+  "torch_imported": false
+}

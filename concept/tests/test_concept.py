@@ -836,6 +836,48 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertFalse(used_fb)
         self.assertEqual(len(extract_demo_features([(g, o)])), 16)
 
+    def test_autoresearch_cycle16_leak_free_and_selective_activation(self) -> None:
+        from concept.perception.spatial_ops import SearchBudget
+        from concept.tokens.anti_unify import ExprNode, anti_unify
+        from concept.tokens.cognitive_token_lib import CognitiveToken, CognitiveTokenLibrary
+        from concept.tokens.compositional_solver import eval_expr_strict, synthesize_compositional
+        from concept.tokens.selective_activation import (
+            SelectiveCognitiveIndex,
+            solve_arc_task_leak_free,
+            solve_selective,
+        )
+
+        # 1. Mandatory hidden-answer independence test: solver CANNOT receive test outputs
+        demos = [(((1, 2), (0, 3)), ((2, 1), (3, 0)))]  # unambiguously flip_h
+        test_inputs = [((3, 0), (0, 4)), ((5, 6), (0, 0))]
+        tp1 = solve_arc_task_leak_free(demos, test_inputs, max_candidates=100, max_depth=1)
+        tp2 = solve_arc_task_leak_free(demos, test_inputs, max_candidates=100, max_depth=1)
+        self.assertEqual(tp1.program_str, tp2.program_str)
+        self.assertEqual(tp1.predictions, tp2.predictions)
+        self.assertEqual(tp1.budget.candidates_evaluated, tp2.budget.candidates_evaluated)
+        # Single committed program applied consistently across BOTH test inputs
+        self.assertEqual(tp1.predictions, [((0, 3), (4, 0)), ((6, 5), (0, 0))])
+
+        # 2. CALL argument type inference regression guard (root cause of Cycle 15 Gen-3 break)
+        c1 = ExprNode("SEQ", (ExprNode("CALL", ("tok:g1_0", 4)), ExprNode("PRIM", ("shift_right_1",))))
+        c2 = ExprNode("SEQ", (ExprNode("CALL", ("tok:g1_0", 5)), ExprNode("PRIM", ("shift_right_1",))))
+        lgg = anti_unify(c1, c2)
+        self.assertEqual(lgg.variables_typed(), [("v0", "color")])
+
+        # 3. Selective activation resists 40 unrelated executable distractor tokens at b=25
+        dlib = CognitiveTokenLibrary()
+        for i in range(40):
+            op = ("tile_2x2", "concat_h_flip", "concat_v_flip", "crop_nonzero", "scale_2x")[i % 5]
+            dlib.register(CognitiveToken(f"dist:{i}", ExprNode("PRIM", (op,)), (), provenance="distractor"))
+        idx = SelectiveCognitiveIndex(dlib)
+        g = ((1, 2, 0), (0, 3, 0), (0, 0, 0))
+        o = eval_expr_strict(ExprNode("PRIM", ("flip_h",)), g)
+        ru = synthesize_compositional([(g, o)], g, token_lib=dlib, max_depth=1, budget=SearchBudget(25))
+        rs, _, n_ret = solve_selective([(g, o)], g, idx, max_depth=1, budget=SearchBudget(25))
+        self.assertNotEqual(ru.predicted, o)  # unindexed collapses under clutter!
+        self.assertEqual(rs.predicted, o)     # selective stays immune!
+        self.assertEqual(n_ret, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

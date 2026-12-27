@@ -112,6 +112,8 @@ class ExprNode:
 def _infer_arg_type(parent_op: str | None, arg_idx: int, a: Any, b: Any) -> str:
     if parent_op in ("SELECT_COLOR", "FILL_HOLES", "COLOR_SWAP", "RECOLOR") and isinstance(a, int) and isinstance(b, int):
         return "color"
+    if parent_op == "CALL" and arg_idx >= 1 and isinstance(a, int) and isinstance(b, int):
+        return "color"
     if parent_op == "PRIM" and isinstance(a, str) and isinstance(b, str):
         return "op"
     if parent_op == "SHIFT" and isinstance(a, int) and isinstance(b, int):

@@ -1,0 +1,45 @@
+{
+  "note": "Supplied executable distractor stress test (NOT autonomous acquisition)",
+  "rows": [
+    {
+      "distractors_supplied": 0,
+      "unindexed_acc_b25": 1.0,
+      "unindexed_cands": 45,
+      "selective_acc_b25": 1.0,
+      "selective_cands": 15,
+      "selective_mean_retrieved": 0.33
+    },
+    {
+      "distractors_supplied": 3,
+      "unindexed_acc_b25": 1.0,
+      "unindexed_cands": 63,
+      "selective_acc_b25": 1.0,
+      "selective_cands": 15,
+      "selective_mean_retrieved": 0.33
+    },
+    {
+      "distractors_supplied": 10,
+      "unindexed_acc_b25": 1.0,
+      "unindexed_cands": 105,
+      "selective_acc_b25": 1.0,
+      "selective_cands": 21,
+      "selective_mean_retrieved": 1.33
+    },
+    {
+      "distractors_supplied": 30,
+      "unindexed_acc_b25": 0.0,
+      "unindexed_cands": 150,
+      "selective_acc_b25": 1.0,
+      "selective_cands": 30,
+      "selective_mean_retrieved": 3.0
+    },
+    {
+      "distractors_supplied": 100,
+      "unindexed_acc_b25": 0.0,
+      "unindexed_cands": 150,
+      "selective_acc_b25": 1.0,
+      "selective_cands": 30,
+      "selective_mean_retrieved": 3.0
+    }
+  ]
+}

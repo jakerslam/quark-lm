@@ -1,0 +1,36 @@
+{
+  "gen1_promoted": [
+    "tok:g1_0"
+  ],
+  "gen2_promoted": [
+    "tok:g2_1"
+  ],
+  "gen3_promoted": [
+    "tok:g3_2"
+  ],
+  "gen3_template": "SEQ(CALL('tok:g2_1', ?v0), PRIM('flip_v'))",
+  "gen3_dependency_depth": 3,
+  "gen3_expanded_prim_cost": 3,
+  "total_acquisition_candidates": 237,
+  "unseen_c8_recursive_solved": true,
+  "unseen_c8_recursive_cands": 1,
+  "unseen_c8_fresh_depth3_solved": false,
+  "unseen_c8_fresh_depth3_cands": 500,
+  "break_even_status": "fresh_failed_within_budget_lower_bound",
+  "break_even_reuses": null,
+  "serialized_json_bytes": 1959,
+  "cross_process_restore": {
+    "ok": true,
+    "issues": [],
+    "used": [
+      "tok:g3_2"
+    ],
+    "cands": 1,
+    "cascade": [
+      "tok:g1_0",
+      "tok:g2_1",
+      "tok:g3_2"
+    ],
+    "torch": false
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "blind": {
+    "solved": 39,
+    "total": 40,
+    "candidates": 4739,
+    "elapsed_ms": 214.43
+  },
+  "effect_guided": {
+    "solved": 39,
+    "total": 40,
+    "candidates": 2871,
+    "elapsed_ms": 62.14
+  },
+  "neural_ranker": {
+    "solved": 38,
+    "total": 40,
+    "candidates": 1839,
+    "elapsed_ms": 84.35
+  }
+}

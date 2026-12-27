@@ -1,0 +1,23 @@
+{
+  "empty": {
+    "global_acc_b25": 1.0,
+    "global_cands": 42,
+    "relevant_acc_b25": 1.0,
+    "relevant_cands": 76,
+    "relevant_tokens_used": 0
+  },
+  "unindexed": {
+    "global_acc_b25": 1.0,
+    "global_cands": 120,
+    "relevant_acc_b25": 1.0,
+    "relevant_cands": 12,
+    "relevant_tokens_used": 4
+  },
+  "selective": {
+    "global_acc_b25": 1.0,
+    "global_cands": 77,
+    "relevant_acc_b25": 1.0,
+    "relevant_cands": 12,
+    "relevant_tokens_used": 4
+  }
+}
