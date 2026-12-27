@@ -1,0 +1,11 @@
+{
+  "serialized_bytes": 9759,
+  "restored_subprocess": {
+    "cost": "12/25",
+    "cost_toks": [
+      "tok:elec_power"
+    ],
+    "conc": "1/2",
+    "torch": false
+  }
+}

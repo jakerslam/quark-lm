@@ -1,0 +1,6 @@
+{
+  "cup_status": "derived",
+  "cup_mass_kg": "1/2",
+  "zero_cup_status": "inapplicable",
+  "zero_cup_failed_condition": "capacity>0 (got 0)"
+}

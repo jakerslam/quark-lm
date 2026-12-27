@@ -1,0 +1,28 @@
+{
+  "rows": [
+    {
+      "unrelated_principles": 0,
+      "principles_examined": 4,
+      "latency_ms": 0.223,
+      "value": "12/25"
+    },
+    {
+      "unrelated_principles": 10,
+      "principles_examined": 4,
+      "latency_ms": 0.072,
+      "value": "12/25"
+    },
+    {
+      "unrelated_principles": 100,
+      "principles_examined": 4,
+      "latency_ms": 0.075,
+      "value": "12/25"
+    },
+    {
+      "unrelated_principles": 1000,
+      "principles_examined": 4,
+      "latency_ms": 0.1,
+      "value": "12/25"
+    }
+  ]
+}

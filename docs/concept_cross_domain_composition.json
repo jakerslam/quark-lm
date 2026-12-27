@@ -1,0 +1,54 @@
+{
+  "operating_cost_exact": "12/25",
+  "operating_cost_usd": 0.48,
+  "domains_chained": [
+    "electricity",
+    "cross_domain"
+  ],
+  "tokens_called": [
+    "tok:elec_power"
+  ],
+  "ablated_status": "unknown",
+  "trace": [
+    {
+      "domain": "electricity",
+      "principle": "pr:elec_power",
+      "epistemic": "acquired_validated",
+      "entity": "HEATER_01",
+      "output": "power",
+      "value": "600",
+      "unit": "W",
+      "token_id": "tok:elec_power"
+    },
+    {
+      "domain": "electricity",
+      "principle": "pr:elec_energy_wh",
+      "epistemic": "supplied_principle",
+      "entity": "HEATER_01",
+      "output": "energy_wh",
+      "value": "2400",
+      "unit": "Wh",
+      "token_id": null
+    },
+    {
+      "domain": "electricity",
+      "principle": "pr:unit_wh_to_kwh",
+      "epistemic": "supplied_principle",
+      "entity": "HEATER_01",
+      "output": "energy_kwh",
+      "value": "12/5",
+      "unit": "kWh",
+      "token_id": null
+    },
+    {
+      "domain": "cross_domain",
+      "principle": "pr:cross_operating_cost",
+      "epistemic": "supplied_principle",
+      "entity": "HEATER_01",
+      "output": "operating_cost",
+      "value": "12/25",
+      "unit": "$",
+      "token_id": null
+    }
+  ]
+}

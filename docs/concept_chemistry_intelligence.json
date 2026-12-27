@@ -1,0 +1,9 @@
+{
+  "moles_status": "promoted_validated",
+  "moles_cands": 42,
+  "conc_status": "derived",
+  "conc_mol_L": "1/2",
+  "tokens_called": [
+    "tok:chem_moles"
+  ]
+}

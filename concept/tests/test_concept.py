@@ -1244,6 +1244,76 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertEqual(r.remove_principle_for_token("tok:rho"), 1)
         self.assertEqual(r.query("ZORB", "buoyancy", env_props=env).status, "unknown")
 
+    def test_autoresearch_cycle25_multidomain_crossdomain_and_scaling(self) -> None:
+        from fractions import Fraction
+        import tempfile
+        from pathlib import Path
+        from concept.tokens.anti_unify import ExprNode
+        from concept.world.knowledge_engine import (
+            ExactQty, MultiDomainKnowledgeEngine, PrincipleInput, PrincipleSpec,
+        )
+
+        e = MultiDomainKnowledgeEngine()
+        # 1. Multi-entity relation + enforced condition
+        e.add_entity("CUP", {"capacity": ExactQty(Fraction(1, 2000), "m^3")})
+        e.add_entity("BAD_CUP", {"capacity": ExactQty(Fraction(0), "m^3")})
+        e.add_entity("WATER", {"density": ExactQty(Fraction(1000), "kg/m^3")})
+        e.add_relation("CUP", "contains", "WATER")
+        e.add_relation("BAD_CUP", "contains", "WATER")
+        e.register_principle(PrincipleSpec(
+            "pr:cm", "everyday", "contained_mass", "kg",
+            (PrincipleInput("capacity", "m^3"), PrincipleInput("density", "kg/m^3", rel_via="contains")),
+            expr=ExprNode("MUL", (ExprNode("VAR", ("capacity",)), ExprNode("VAR", ("density",)))),
+            conditions=(("capacity", ">0"),),
+        ))
+        self.assertEqual(e.query("CUP", "contained_mass").value.value, Fraction(1, 2))
+        self.assertEqual(e.query("BAD_CUP", "contained_mass").status, "inapplicable")
+
+        # 2. Autonomous discovery in Electricity + cross-domain Economics cost
+        sp_p, st_p, _ = e.teach_relationship(
+            [({"voltage": 10, "current": 2}, 20), ({"voltage": 5, "current": 3}, 15)],
+            [({"voltage": 120, "current": 5}, 600)],
+            domain="electricity", var_names=("voltage", "current"), input_units=("V", "A"),
+            output_name="power", output_unit="W", token_id="tok:p", principle_id="pr:p",
+        )
+        self.assertEqual(st_p, "promoted_validated")
+        e.register_principle(PrincipleSpec(
+            "pr:ewh", "electricity", "energy_wh", "Wh",
+            (PrincipleInput("power", "W"), PrincipleInput("duration", "h")),
+            expr=ExprNode("MUL", (ExprNode("VAR", ("power",)), ExprNode("VAR", ("duration",)))),
+        ))
+        e.register_principle(PrincipleSpec(
+            "pr:ekwh", "electricity", "energy_kwh", "kWh",
+            (PrincipleInput("energy_wh", "Wh"),),
+            expr=ExprNode("DIV", (ExprNode("VAR", ("energy_wh",)), ExprNode("CONST", (1000,)))),
+        ))
+        e.register_principle(PrincipleSpec(
+            "pr:cost", "cross_domain", "operating_cost", "$",
+            (PrincipleInput("energy_kwh", "kWh"), PrincipleInput("energy_price", "$/kWh")),
+            expr=ExprNode("MUL", (ExprNode("VAR", ("energy_kwh",)), ExprNode("VAR", ("energy_price",)))),
+        ))
+        e.add_entity("H1", {
+            "voltage": ExactQty(Fraction(120), "V"), "current": ExactQty(Fraction(5), "A"),
+            "duration": ExactQty(Fraction(4), "h"), "energy_price": ExactQty(Fraction(1, 5), "$/kWh"),
+        })
+
+        # 3. Full JSON persistence with ZERO manual principle reconstruction!
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "pkg.json"
+            self.assertGreater(e.save_package(p), 0)
+            reloaded = MultiDomainKnowledgeEngine.load_package(p)
+            qr = reloaded.query("H1", "operating_cost")
+            self.assertEqual(qr.value.value, Fraction(12, 25))
+            self.assertEqual(qr.tokens_called, ["tok:p"])
+            # Ablation
+            self.assertEqual(reloaded.remove_principle_for_token("tok:p"), 1)
+            self.assertEqual(reloaded.query("H1", "operating_cost").status, "unknown")
+
+        # 4. O(1) lookup with 200 unrelated principles
+        for i in range(200):
+            e.register_principle(PrincipleSpec(f"u:{i}", "unrelated", f"d_{i}", "1", (PrincipleInput(f"x_{i}", "1"),), expr=ExprNode("VAR", (f"x_{i}",))))
+        self.assertEqual(e.query("H1", "operating_cost").principles_examined, 4)
+
 
 if __name__ == "__main__":
     unittest.main()

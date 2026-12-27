@@ -1,0 +1,13 @@
+{
+  "rev_status": "promoted_validated",
+  "rev_cands": 32,
+  "profit": "25",
+  "cf_lower_price": {
+    "before": "25",
+    "after": "-10",
+    "changed": true
+  },
+  "tokens_called": [
+    "tok:econ_revenue"
+  ]
+}
