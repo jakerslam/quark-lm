@@ -1,0 +1,2612 @@
+{
+  "(64, (2, 3))": [
+    {
+      "stage": 0,
+      "candidates": 6,
+      "spent": 16,
+      "status": "promoted_validated",
+      "validation": 4,
+      "program": "ADD(ADD(VAR('x'), VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 1,
+      "candidates": 6,
+      "spent": 40,
+      "status": "promoted_validated",
+      "validation": 6,
+      "program": "MUL(CALL('tok:probe:0', VAR('x')), CALL('tok:probe:0', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 2,
+      "candidates": 6,
+      "spent": 36,
+      "status": "promoted_validated",
+      "validation": 8,
+      "program": "ADD(CALL('tok:probe:1', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 3,
+      "candidates": 6,
+      "spent": 44,
+      "status": "promoted_validated",
+      "validation": 10,
+      "program": "ADD(CALL('tok:probe:2', VAR('x')), CALL('tok:probe:2', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 4,
+      "candidates": 6,
+      "spent": 64,
+      "status": "promoted_validated",
+      "validation": 12,
+      "program": "MUL(CALL('tok:probe:3', VAR('x')), CALL('tok:probe:3', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 5,
+      "candidates": 6,
+      "spent": 60,
+      "status": "promoted_validated",
+      "validation": 14,
+      "program": "ADD(CALL('tok:probe:4', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 6,
+      "candidates": 6,
+      "spent": 68,
+      "status": "promoted_validated",
+      "validation": 16,
+      "program": "ADD(CALL('tok:probe:5', VAR('x')), CALL('tok:probe:5', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 7,
+      "candidates": 6,
+      "spent": 88,
+      "status": "promoted_validated",
+      "validation": 18,
+      "program": "MUL(CALL('tok:probe:6', VAR('x')), CALL('tok:probe:6', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 8,
+      "candidates": 6,
+      "spent": 84,
+      "status": "promoted_validated",
+      "validation": 20,
+      "program": "ADD(CALL('tok:probe:7', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 9,
+      "candidates": 6,
+      "spent": 92,
+      "status": "promoted_validated",
+      "validation": 22,
+      "program": "ADD(CALL('tok:probe:8', VAR('x')), CALL('tok:probe:8', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 10,
+      "candidates": 6,
+      "spent": 112,
+      "status": "promoted_validated",
+      "validation": 24,
+      "program": "MUL(CALL('tok:probe:9', VAR('x')), CALL('tok:probe:9', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 11,
+      "candidates": 6,
+      "spent": 108,
+      "status": "promoted_validated",
+      "validation": 26,
+      "program": "ADD(CALL('tok:probe:10', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 12,
+      "candidates": 6,
+      "spent": 116,
+      "status": "promoted_validated",
+      "validation": 28,
+      "program": "ADD(CALL('tok:probe:11', VAR('x')), CALL('tok:probe:11', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 13,
+      "candidates": 6,
+      "spent": 132,
+      "status": "promoted_validated",
+      "validation": 30,
+      "program": "MUL(CALL('tok:probe:12', VAR('x')), CALL('tok:probe:12', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 14,
+      "candidates": 6,
+      "spent": 128,
+      "status": "promoted_validated",
+      "validation": 32,
+      "program": "ADD(CALL('tok:probe:13', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 15,
+      "candidates": 6,
+      "spent": 136,
+      "status": "promoted_validated",
+      "validation": 34,
+      "program": "ADD(CALL('tok:probe:14', VAR('x')), CALL('tok:probe:14', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 16,
+      "candidates": 6,
+      "spent": 156,
+      "status": "promoted_validated",
+      "validation": 36,
+      "program": "MUL(CALL('tok:probe:15', VAR('x')), CALL('tok:probe:15', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 17,
+      "candidates": 6,
+      "spent": 152,
+      "status": "promoted_validated",
+      "validation": 38,
+      "program": "ADD(CALL('tok:probe:16', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 18,
+      "candidates": 6,
+      "spent": 160,
+      "status": "promoted_validated",
+      "validation": 40,
+      "program": "ADD(CALL('tok:probe:17', VAR('x')), CALL('tok:probe:17', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 19,
+      "candidates": 6,
+      "spent": 180,
+      "status": "promoted_validated",
+      "validation": 42,
+      "program": "MUL(CALL('tok:probe:18', VAR('x')), CALL('tok:probe:18', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 20,
+      "candidates": 6,
+      "spent": 176,
+      "status": "promoted_validated",
+      "validation": 44,
+      "program": "ADD(CALL('tok:probe:19', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 21,
+      "candidates": 6,
+      "spent": 184,
+      "status": "promoted_validated",
+      "validation": 46,
+      "program": "ADD(CALL('tok:probe:20', VAR('x')), CALL('tok:probe:20', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 22,
+      "candidates": 6,
+      "spent": 204,
+      "status": "promoted_validated",
+      "validation": 48,
+      "program": "MUL(CALL('tok:probe:21', VAR('x')), CALL('tok:probe:21', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 23,
+      "candidates": 6,
+      "spent": 200,
+      "status": "promoted_validated",
+      "validation": 50,
+      "program": "ADD(CALL('tok:probe:22', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 24,
+      "candidates": 6,
+      "spent": 208,
+      "status": "promoted_validated",
+      "validation": 52,
+      "program": "ADD(CALL('tok:probe:23', VAR('x')), CALL('tok:probe:23', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 25,
+      "candidates": 6,
+      "spent": 228,
+      "status": "promoted_validated",
+      "validation": 54,
+      "program": "MUL(CALL('tok:probe:24', VAR('x')), CALL('tok:probe:24', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 26,
+      "candidates": 6,
+      "spent": 224,
+      "status": "promoted_validated",
+      "validation": 56,
+      "program": "ADD(CALL('tok:probe:25', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 27,
+      "candidates": 6,
+      "spent": 232,
+      "status": "promoted_validated",
+      "validation": 58,
+      "program": "ADD(CALL('tok:probe:26', VAR('x')), CALL('tok:probe:26', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 28,
+      "candidates": 6,
+      "spent": 252,
+      "status": "promoted_validated",
+      "validation": 60,
+      "program": "MUL(CALL('tok:probe:27', VAR('x')), CALL('tok:probe:27', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 29,
+      "candidates": 6,
+      "spent": 248,
+      "status": "promoted_validated",
+      "validation": 62,
+      "program": "ADD(CALL('tok:probe:28', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 30,
+      "candidates": 6,
+      "spent": 256,
+      "status": "promoted_validated",
+      "validation": 64,
+      "program": "ADD(CALL('tok:probe:29', VAR('x')), CALL('tok:probe:29', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 31,
+      "candidates": 6,
+      "spent": 276,
+      "status": "validation_failed",
+      "error": "recursion_depth_exceeded",
+      "validation": 33,
+      "program": "MUL(CALL('tok:probe:30', VAR('x')), CALL('tok:probe:30', VAR('x')))"
+    }
+  ],
+  "(64, (3, 1))": [
+    {
+      "stage": 0,
+      "candidates": 16,
+      "spent": 252,
+      "status": "promoted_validated",
+      "validation": 6,
+      "program": "ADD(ADD(CONST(1), VAR('x')), ADD(VAR('x'), VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 1,
+      "candidates": 6,
+      "spent": 48,
+      "status": "promoted_validated",
+      "validation": 8,
+      "program": "MUL(CALL('tok:probe:0', VAR('x')), CALL('tok:probe:0', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 2,
+      "candidates": 6,
+      "spent": 44,
+      "status": "promoted_validated",
+      "validation": 10,
+      "program": "ADD(CALL('tok:probe:1', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 3,
+      "candidates": 6,
+      "spent": 52,
+      "status": "promoted_validated",
+      "validation": 12,
+      "program": "ADD(CALL('tok:probe:2', VAR('x')), CALL('tok:probe:2', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 4,
+      "candidates": 6,
+      "spent": 72,
+      "status": "promoted_validated",
+      "validation": 14,
+      "program": "MUL(CALL('tok:probe:3', VAR('x')), CALL('tok:probe:3', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 5,
+      "candidates": 6,
+      "spent": 68,
+      "status": "promoted_validated",
+      "validation": 16,
+      "program": "ADD(CALL('tok:probe:4', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 6,
+      "candidates": 6,
+      "spent": 76,
+      "status": "promoted_validated",
+      "validation": 18,
+      "program": "ADD(CALL('tok:probe:5', VAR('x')), CALL('tok:probe:5', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 7,
+      "candidates": 6,
+      "spent": 96,
+      "status": "promoted_validated",
+      "validation": 20,
+      "program": "MUL(CALL('tok:probe:6', VAR('x')), CALL('tok:probe:6', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 8,
+      "candidates": 6,
+      "spent": 92,
+      "status": "promoted_validated",
+      "validation": 22,
+      "program": "ADD(CALL('tok:probe:7', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 9,
+      "candidates": 6,
+      "spent": 100,
+      "status": "promoted_validated",
+      "validation": 24,
+      "program": "ADD(CALL('tok:probe:8', VAR('x')), CALL('tok:probe:8', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 10,
+      "candidates": 6,
+      "spent": 120,
+      "status": "promoted_validated",
+      "validation": 26,
+      "program": "MUL(CALL('tok:probe:9', VAR('x')), CALL('tok:probe:9', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 11,
+      "candidates": 6,
+      "spent": 116,
+      "status": "promoted_validated",
+      "validation": 28,
+      "program": "ADD(CALL('tok:probe:10', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 12,
+      "candidates": 6,
+      "spent": 124,
+      "status": "promoted_validated",
+      "validation": 30,
+      "program": "ADD(CALL('tok:probe:11', VAR('x')), CALL('tok:probe:11', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 13,
+      "candidates": 6,
+      "spent": 140,
+      "status": "promoted_validated",
+      "validation": 32,
+      "program": "MUL(CALL('tok:probe:12', VAR('x')), CALL('tok:probe:12', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 14,
+      "candidates": 6,
+      "spent": 136,
+      "status": "promoted_validated",
+      "validation": 34,
+      "program": "ADD(CALL('tok:probe:13', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 15,
+      "candidates": 6,
+      "spent": 144,
+      "status": "promoted_validated",
+      "validation": 36,
+      "program": "ADD(CALL('tok:probe:14', VAR('x')), CALL('tok:probe:14', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 16,
+      "candidates": 6,
+      "spent": 164,
+      "status": "promoted_validated",
+      "validation": 38,
+      "program": "MUL(CALL('tok:probe:15', VAR('x')), CALL('tok:probe:15', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 17,
+      "candidates": 6,
+      "spent": 160,
+      "status": "promoted_validated",
+      "validation": 40,
+      "program": "ADD(CALL('tok:probe:16', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 18,
+      "candidates": 6,
+      "spent": 168,
+      "status": "promoted_validated",
+      "validation": 42,
+      "program": "ADD(CALL('tok:probe:17', VAR('x')), CALL('tok:probe:17', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 19,
+      "candidates": 6,
+      "spent": 188,
+      "status": "promoted_validated",
+      "validation": 44,
+      "program": "MUL(CALL('tok:probe:18', VAR('x')), CALL('tok:probe:18', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 20,
+      "candidates": 6,
+      "spent": 184,
+      "status": "promoted_validated",
+      "validation": 46,
+      "program": "ADD(CALL('tok:probe:19', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 21,
+      "candidates": 6,
+      "spent": 192,
+      "status": "promoted_validated",
+      "validation": 48,
+      "program": "ADD(CALL('tok:probe:20', VAR('x')), CALL('tok:probe:20', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 22,
+      "candidates": 6,
+      "spent": 212,
+      "status": "promoted_validated",
+      "validation": 50,
+      "program": "MUL(CALL('tok:probe:21', VAR('x')), CALL('tok:probe:21', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 23,
+      "candidates": 6,
+      "spent": 208,
+      "status": "promoted_validated",
+      "validation": 52,
+      "program": "ADD(CALL('tok:probe:22', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 24,
+      "candidates": 6,
+      "spent": 216,
+      "status": "promoted_validated",
+      "validation": 54,
+      "program": "ADD(CALL('tok:probe:23', VAR('x')), CALL('tok:probe:23', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 25,
+      "candidates": 6,
+      "spent": 236,
+      "status": "promoted_validated",
+      "validation": 56,
+      "program": "MUL(CALL('tok:probe:24', VAR('x')), CALL('tok:probe:24', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 26,
+      "candidates": 6,
+      "spent": 232,
+      "status": "promoted_validated",
+      "validation": 58,
+      "program": "ADD(CALL('tok:probe:25', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 27,
+      "candidates": 6,
+      "spent": 240,
+      "status": "promoted_validated",
+      "validation": 60,
+      "program": "ADD(CALL('tok:probe:26', VAR('x')), CALL('tok:probe:26', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 28,
+      "candidates": 6,
+      "spent": 260,
+      "status": "promoted_validated",
+      "validation": 62,
+      "program": "MUL(CALL('tok:probe:27', VAR('x')), CALL('tok:probe:27', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 29,
+      "candidates": 6,
+      "spent": 256,
+      "status": "promoted_validated",
+      "validation": 64,
+      "program": "ADD(CALL('tok:probe:28', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 30,
+      "candidates": 6,
+      "spent": 264,
+      "status": "promoted_validated",
+      "validation": 66,
+      "program": "ADD(CALL('tok:probe:29', VAR('x')), CALL('tok:probe:29', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 31,
+      "candidates": 6,
+      "spent": 284,
+      "status": "validation_failed",
+      "error": "recursion_depth_exceeded",
+      "validation": 33,
+      "program": "MUL(CALL('tok:probe:30', VAR('x')), CALL('tok:probe:30', VAR('x')))"
+    }
+  ],
+  "(64, (2, 1))": [
+    {
+      "stage": 0,
+      "candidates": 6,
+      "spent": 16,
+      "status": "promoted_validated",
+      "validation": 4,
+      "program": "ADD(ADD(VAR('x'), VAR('x')), CONST(1))",
+      "extra": true
+    },
+    {
+      "stage": 1,
+      "candidates": 6,
+      "spent": 40,
+      "status": "promoted_validated",
+      "validation": 6,
+      "program": "MUL(CALL('tok:probe:0', VAR('x')), CALL('tok:probe:0', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 2,
+      "candidates": 6,
+      "spent": 36,
+      "status": "promoted_validated",
+      "validation": 8,
+      "program": "ADD(CALL('tok:probe:1', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 3,
+      "candidates": 6,
+      "spent": 44,
+      "status": "promoted_validated",
+      "validation": 10,
+      "program": "ADD(CALL('tok:probe:2', VAR('x')), CALL('tok:probe:2', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 4,
+      "candidates": 6,
+      "spent": 64,
+      "status": "promoted_validated",
+      "validation": 12,
+      "program": "MUL(CALL('tok:probe:3', VAR('x')), CALL('tok:probe:3', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 5,
+      "candidates": 6,
+      "spent": 60,
+      "status": "promoted_validated",
+      "validation": 14,
+      "program": "ADD(CALL('tok:probe:4', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 6,
+      "candidates": 6,
+      "spent": 68,
+      "status": "promoted_validated",
+      "validation": 16,
+      "program": "ADD(CALL('tok:probe:5', VAR('x')), CALL('tok:probe:5', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 7,
+      "candidates": 6,
+      "spent": 88,
+      "status": "promoted_validated",
+      "validation": 18,
+      "program": "MUL(CALL('tok:probe:6', VAR('x')), CALL('tok:probe:6', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 8,
+      "candidates": 6,
+      "spent": 84,
+      "status": "promoted_validated",
+      "validation": 20,
+      "program": "ADD(CALL('tok:probe:7', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 9,
+      "candidates": 6,
+      "spent": 92,
+      "status": "promoted_validated",
+      "validation": 22,
+      "program": "ADD(CALL('tok:probe:8', VAR('x')), CALL('tok:probe:8', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 10,
+      "candidates": 6,
+      "spent": 112,
+      "status": "promoted_validated",
+      "validation": 24,
+      "program": "MUL(CALL('tok:probe:9', VAR('x')), CALL('tok:probe:9', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 11,
+      "candidates": 6,
+      "spent": 108,
+      "status": "promoted_validated",
+      "validation": 26,
+      "program": "ADD(CALL('tok:probe:10', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 12,
+      "candidates": 6,
+      "spent": 116,
+      "status": "promoted_validated",
+      "validation": 28,
+      "program": "ADD(CALL('tok:probe:11', VAR('x')), CALL('tok:probe:11', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 13,
+      "candidates": 6,
+      "spent": 132,
+      "status": "promoted_validated",
+      "validation": 30,
+      "program": "MUL(CALL('tok:probe:12', VAR('x')), CALL('tok:probe:12', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 14,
+      "candidates": 6,
+      "spent": 128,
+      "status": "promoted_validated",
+      "validation": 32,
+      "program": "ADD(CALL('tok:probe:13', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 15,
+      "candidates": 6,
+      "spent": 136,
+      "status": "promoted_validated",
+      "validation": 34,
+      "program": "ADD(CALL('tok:probe:14', VAR('x')), CALL('tok:probe:14', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 16,
+      "candidates": 6,
+      "spent": 156,
+      "status": "promoted_validated",
+      "validation": 36,
+      "program": "MUL(CALL('tok:probe:15', VAR('x')), CALL('tok:probe:15', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 17,
+      "candidates": 6,
+      "spent": 152,
+      "status": "promoted_validated",
+      "validation": 38,
+      "program": "ADD(CALL('tok:probe:16', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 18,
+      "candidates": 6,
+      "spent": 160,
+      "status": "promoted_validated",
+      "validation": 40,
+      "program": "ADD(CALL('tok:probe:17', VAR('x')), CALL('tok:probe:17', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 19,
+      "candidates": 6,
+      "spent": 180,
+      "status": "promoted_validated",
+      "validation": 42,
+      "program": "MUL(CALL('tok:probe:18', VAR('x')), CALL('tok:probe:18', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 20,
+      "candidates": 6,
+      "spent": 176,
+      "status": "promoted_validated",
+      "validation": 44,
+      "program": "ADD(CALL('tok:probe:19', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 21,
+      "candidates": 6,
+      "spent": 184,
+      "status": "promoted_validated",
+      "validation": 46,
+      "program": "ADD(CALL('tok:probe:20', VAR('x')), CALL('tok:probe:20', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 22,
+      "candidates": 6,
+      "spent": 204,
+      "status": "promoted_validated",
+      "validation": 48,
+      "program": "MUL(CALL('tok:probe:21', VAR('x')), CALL('tok:probe:21', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 23,
+      "candidates": 6,
+      "spent": 200,
+      "status": "promoted_validated",
+      "validation": 50,
+      "program": "ADD(CALL('tok:probe:22', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 24,
+      "candidates": 6,
+      "spent": 208,
+      "status": "promoted_validated",
+      "validation": 52,
+      "program": "ADD(CALL('tok:probe:23', VAR('x')), CALL('tok:probe:23', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 25,
+      "candidates": 6,
+      "spent": 228,
+      "status": "promoted_validated",
+      "validation": 54,
+      "program": "MUL(CALL('tok:probe:24', VAR('x')), CALL('tok:probe:24', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 26,
+      "candidates": 6,
+      "spent": 224,
+      "status": "promoted_validated",
+      "validation": 56,
+      "program": "ADD(CALL('tok:probe:25', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 27,
+      "candidates": 6,
+      "spent": 232,
+      "status": "promoted_validated",
+      "validation": 58,
+      "program": "ADD(CALL('tok:probe:26', VAR('x')), CALL('tok:probe:26', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 28,
+      "candidates": 6,
+      "spent": 252,
+      "status": "promoted_validated",
+      "validation": 60,
+      "program": "MUL(CALL('tok:probe:27', VAR('x')), CALL('tok:probe:27', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 29,
+      "candidates": 6,
+      "spent": 248,
+      "status": "promoted_validated",
+      "validation": 62,
+      "program": "ADD(CALL('tok:probe:28', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 30,
+      "candidates": 6,
+      "spent": 256,
+      "status": "promoted_validated",
+      "validation": 64,
+      "program": "ADD(CALL('tok:probe:29', VAR('x')), CALL('tok:probe:29', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 31,
+      "candidates": 6,
+      "spent": 276,
+      "status": "validation_failed",
+      "error": "recursion_depth_exceeded",
+      "validation": 33,
+      "program": "MUL(CALL('tok:probe:30', VAR('x')), CALL('tok:probe:30', VAR('x')))"
+    }
+  ],
+  "(65, (2, 3))": [
+    {
+      "stage": 0,
+      "candidates": 6,
+      "spent": 16,
+      "status": "promoted_validated",
+      "validation": 4,
+      "program": "ADD(ADD(VAR('x'), VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 1,
+      "candidates": 6,
+      "spent": 40,
+      "status": "promoted_validated",
+      "validation": 6,
+      "program": "MUL(CALL('tok:probe:0', VAR('x')), CALL('tok:probe:0', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 2,
+      "candidates": 6,
+      "spent": 36,
+      "status": "promoted_validated",
+      "validation": 8,
+      "program": "ADD(CALL('tok:probe:1', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 3,
+      "candidates": 6,
+      "spent": 44,
+      "status": "promoted_validated",
+      "validation": 10,
+      "program": "ADD(CALL('tok:probe:2', VAR('x')), CALL('tok:probe:2', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 4,
+      "candidates": 6,
+      "spent": 64,
+      "status": "promoted_validated",
+      "validation": 12,
+      "program": "MUL(CALL('tok:probe:3', VAR('x')), CALL('tok:probe:3', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 5,
+      "candidates": 6,
+      "spent": 60,
+      "status": "promoted_validated",
+      "validation": 14,
+      "program": "ADD(CALL('tok:probe:4', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 6,
+      "candidates": 6,
+      "spent": 68,
+      "status": "promoted_validated",
+      "validation": 16,
+      "program": "ADD(CALL('tok:probe:5', VAR('x')), CALL('tok:probe:5', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 7,
+      "candidates": 6,
+      "spent": 88,
+      "status": "promoted_validated",
+      "validation": 18,
+      "program": "MUL(CALL('tok:probe:6', VAR('x')), CALL('tok:probe:6', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 8,
+      "candidates": 6,
+      "spent": 84,
+      "status": "promoted_validated",
+      "validation": 20,
+      "program": "ADD(CALL('tok:probe:7', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 9,
+      "candidates": 6,
+      "spent": 92,
+      "status": "promoted_validated",
+      "validation": 22,
+      "program": "ADD(CALL('tok:probe:8', VAR('x')), CALL('tok:probe:8', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 10,
+      "candidates": 6,
+      "spent": 112,
+      "status": "promoted_validated",
+      "validation": 24,
+      "program": "MUL(CALL('tok:probe:9', VAR('x')), CALL('tok:probe:9', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 11,
+      "candidates": 6,
+      "spent": 108,
+      "status": "promoted_validated",
+      "validation": 26,
+      "program": "ADD(CALL('tok:probe:10', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 12,
+      "candidates": 6,
+      "spent": 116,
+      "status": "promoted_validated",
+      "validation": 28,
+      "program": "ADD(CALL('tok:probe:11', VAR('x')), CALL('tok:probe:11', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 13,
+      "candidates": 6,
+      "spent": 132,
+      "status": "promoted_validated",
+      "validation": 30,
+      "program": "MUL(CALL('tok:probe:12', VAR('x')), CALL('tok:probe:12', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 14,
+      "candidates": 6,
+      "spent": 128,
+      "status": "promoted_validated",
+      "validation": 32,
+      "program": "ADD(CALL('tok:probe:13', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 15,
+      "candidates": 6,
+      "spent": 136,
+      "status": "promoted_validated",
+      "validation": 34,
+      "program": "ADD(CALL('tok:probe:14', VAR('x')), CALL('tok:probe:14', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 16,
+      "candidates": 6,
+      "spent": 156,
+      "status": "promoted_validated",
+      "validation": 36,
+      "program": "MUL(CALL('tok:probe:15', VAR('x')), CALL('tok:probe:15', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 17,
+      "candidates": 6,
+      "spent": 152,
+      "status": "promoted_validated",
+      "validation": 38,
+      "program": "ADD(CALL('tok:probe:16', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 18,
+      "candidates": 6,
+      "spent": 160,
+      "status": "promoted_validated",
+      "validation": 40,
+      "program": "ADD(CALL('tok:probe:17', VAR('x')), CALL('tok:probe:17', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 19,
+      "candidates": 6,
+      "spent": 180,
+      "status": "promoted_validated",
+      "validation": 42,
+      "program": "MUL(CALL('tok:probe:18', VAR('x')), CALL('tok:probe:18', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 20,
+      "candidates": 6,
+      "spent": 176,
+      "status": "promoted_validated",
+      "validation": 44,
+      "program": "ADD(CALL('tok:probe:19', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 21,
+      "candidates": 6,
+      "spent": 184,
+      "status": "promoted_validated",
+      "validation": 46,
+      "program": "ADD(CALL('tok:probe:20', VAR('x')), CALL('tok:probe:20', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 22,
+      "candidates": 6,
+      "spent": 204,
+      "status": "promoted_validated",
+      "validation": 48,
+      "program": "MUL(CALL('tok:probe:21', VAR('x')), CALL('tok:probe:21', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 23,
+      "candidates": 6,
+      "spent": 200,
+      "status": "promoted_validated",
+      "validation": 50,
+      "program": "ADD(CALL('tok:probe:22', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 24,
+      "candidates": 6,
+      "spent": 208,
+      "status": "promoted_validated",
+      "validation": 52,
+      "program": "ADD(CALL('tok:probe:23', VAR('x')), CALL('tok:probe:23', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 25,
+      "candidates": 6,
+      "spent": 228,
+      "status": "promoted_validated",
+      "validation": 54,
+      "program": "MUL(CALL('tok:probe:24', VAR('x')), CALL('tok:probe:24', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 26,
+      "candidates": 6,
+      "spent": 224,
+      "status": "promoted_validated",
+      "validation": 56,
+      "program": "ADD(CALL('tok:probe:25', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 27,
+      "candidates": 6,
+      "spent": 232,
+      "status": "promoted_validated",
+      "validation": 58,
+      "program": "ADD(CALL('tok:probe:26', VAR('x')), CALL('tok:probe:26', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 28,
+      "candidates": 6,
+      "spent": 252,
+      "status": "promoted_validated",
+      "validation": 60,
+      "program": "MUL(CALL('tok:probe:27', VAR('x')), CALL('tok:probe:27', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 29,
+      "candidates": 6,
+      "spent": 248,
+      "status": "promoted_validated",
+      "validation": 62,
+      "program": "ADD(CALL('tok:probe:28', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 30,
+      "candidates": 6,
+      "spent": 256,
+      "status": "promoted_validated",
+      "validation": 64,
+      "program": "ADD(CALL('tok:probe:29', VAR('x')), CALL('tok:probe:29', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 31,
+      "candidates": 6,
+      "spent": 276,
+      "status": "promoted_validated",
+      "validation": 66,
+      "program": "MUL(CALL('tok:probe:30', VAR('x')), CALL('tok:probe:30', VAR('x')))",
+      "extra": true
+    }
+  ],
+  "(65, (3, 1))": [
+    {
+      "stage": 0,
+      "candidates": 16,
+      "spent": 252,
+      "status": "promoted_validated",
+      "validation": 6,
+      "program": "ADD(ADD(CONST(1), VAR('x')), ADD(VAR('x'), VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 1,
+      "candidates": 6,
+      "spent": 48,
+      "status": "promoted_validated",
+      "validation": 8,
+      "program": "MUL(CALL('tok:probe:0', VAR('x')), CALL('tok:probe:0', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 2,
+      "candidates": 6,
+      "spent": 44,
+      "status": "promoted_validated",
+      "validation": 10,
+      "program": "ADD(CALL('tok:probe:1', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 3,
+      "candidates": 6,
+      "spent": 52,
+      "status": "promoted_validated",
+      "validation": 12,
+      "program": "ADD(CALL('tok:probe:2', VAR('x')), CALL('tok:probe:2', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 4,
+      "candidates": 6,
+      "spent": 72,
+      "status": "promoted_validated",
+      "validation": 14,
+      "program": "MUL(CALL('tok:probe:3', VAR('x')), CALL('tok:probe:3', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 5,
+      "candidates": 6,
+      "spent": 68,
+      "status": "promoted_validated",
+      "validation": 16,
+      "program": "ADD(CALL('tok:probe:4', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 6,
+      "candidates": 6,
+      "spent": 76,
+      "status": "promoted_validated",
+      "validation": 18,
+      "program": "ADD(CALL('tok:probe:5', VAR('x')), CALL('tok:probe:5', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 7,
+      "candidates": 6,
+      "spent": 96,
+      "status": "promoted_validated",
+      "validation": 20,
+      "program": "MUL(CALL('tok:probe:6', VAR('x')), CALL('tok:probe:6', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 8,
+      "candidates": 6,
+      "spent": 92,
+      "status": "promoted_validated",
+      "validation": 22,
+      "program": "ADD(CALL('tok:probe:7', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 9,
+      "candidates": 6,
+      "spent": 100,
+      "status": "promoted_validated",
+      "validation": 24,
+      "program": "ADD(CALL('tok:probe:8', VAR('x')), CALL('tok:probe:8', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 10,
+      "candidates": 6,
+      "spent": 120,
+      "status": "promoted_validated",
+      "validation": 26,
+      "program": "MUL(CALL('tok:probe:9', VAR('x')), CALL('tok:probe:9', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 11,
+      "candidates": 6,
+      "spent": 116,
+      "status": "promoted_validated",
+      "validation": 28,
+      "program": "ADD(CALL('tok:probe:10', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 12,
+      "candidates": 6,
+      "spent": 124,
+      "status": "promoted_validated",
+      "validation": 30,
+      "program": "ADD(CALL('tok:probe:11', VAR('x')), CALL('tok:probe:11', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 13,
+      "candidates": 6,
+      "spent": 140,
+      "status": "promoted_validated",
+      "validation": 32,
+      "program": "MUL(CALL('tok:probe:12', VAR('x')), CALL('tok:probe:12', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 14,
+      "candidates": 6,
+      "spent": 136,
+      "status": "promoted_validated",
+      "validation": 34,
+      "program": "ADD(CALL('tok:probe:13', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 15,
+      "candidates": 6,
+      "spent": 144,
+      "status": "promoted_validated",
+      "validation": 36,
+      "program": "ADD(CALL('tok:probe:14', VAR('x')), CALL('tok:probe:14', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 16,
+      "candidates": 6,
+      "spent": 164,
+      "status": "promoted_validated",
+      "validation": 38,
+      "program": "MUL(CALL('tok:probe:15', VAR('x')), CALL('tok:probe:15', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 17,
+      "candidates": 6,
+      "spent": 160,
+      "status": "promoted_validated",
+      "validation": 40,
+      "program": "ADD(CALL('tok:probe:16', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 18,
+      "candidates": 6,
+      "spent": 168,
+      "status": "promoted_validated",
+      "validation": 42,
+      "program": "ADD(CALL('tok:probe:17', VAR('x')), CALL('tok:probe:17', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 19,
+      "candidates": 6,
+      "spent": 188,
+      "status": "promoted_validated",
+      "validation": 44,
+      "program": "MUL(CALL('tok:probe:18', VAR('x')), CALL('tok:probe:18', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 20,
+      "candidates": 6,
+      "spent": 184,
+      "status": "promoted_validated",
+      "validation": 46,
+      "program": "ADD(CALL('tok:probe:19', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 21,
+      "candidates": 6,
+      "spent": 192,
+      "status": "promoted_validated",
+      "validation": 48,
+      "program": "ADD(CALL('tok:probe:20', VAR('x')), CALL('tok:probe:20', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 22,
+      "candidates": 6,
+      "spent": 212,
+      "status": "promoted_validated",
+      "validation": 50,
+      "program": "MUL(CALL('tok:probe:21', VAR('x')), CALL('tok:probe:21', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 23,
+      "candidates": 6,
+      "spent": 208,
+      "status": "promoted_validated",
+      "validation": 52,
+      "program": "ADD(CALL('tok:probe:22', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 24,
+      "candidates": 6,
+      "spent": 216,
+      "status": "promoted_validated",
+      "validation": 54,
+      "program": "ADD(CALL('tok:probe:23', VAR('x')), CALL('tok:probe:23', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 25,
+      "candidates": 6,
+      "spent": 236,
+      "status": "promoted_validated",
+      "validation": 56,
+      "program": "MUL(CALL('tok:probe:24', VAR('x')), CALL('tok:probe:24', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 26,
+      "candidates": 6,
+      "spent": 232,
+      "status": "promoted_validated",
+      "validation": 58,
+      "program": "ADD(CALL('tok:probe:25', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 27,
+      "candidates": 6,
+      "spent": 240,
+      "status": "promoted_validated",
+      "validation": 60,
+      "program": "ADD(CALL('tok:probe:26', VAR('x')), CALL('tok:probe:26', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 28,
+      "candidates": 6,
+      "spent": 260,
+      "status": "promoted_validated",
+      "validation": 62,
+      "program": "MUL(CALL('tok:probe:27', VAR('x')), CALL('tok:probe:27', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 29,
+      "candidates": 6,
+      "spent": 256,
+      "status": "promoted_validated",
+      "validation": 64,
+      "program": "ADD(CALL('tok:probe:28', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 30,
+      "candidates": 6,
+      "spent": 264,
+      "status": "promoted_validated",
+      "validation": 66,
+      "program": "ADD(CALL('tok:probe:29', VAR('x')), CALL('tok:probe:29', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 31,
+      "candidates": 6,
+      "spent": 284,
+      "status": "promoted_validated",
+      "validation": 68,
+      "program": "MUL(CALL('tok:probe:30', VAR('x')), CALL('tok:probe:30', VAR('x')))",
+      "extra": true
+    }
+  ],
+  "(65, (2, 1))": [
+    {
+      "stage": 0,
+      "candidates": 6,
+      "spent": 16,
+      "status": "promoted_validated",
+      "validation": 4,
+      "program": "ADD(ADD(VAR('x'), VAR('x')), CONST(1))",
+      "extra": true
+    },
+    {
+      "stage": 1,
+      "candidates": 6,
+      "spent": 40,
+      "status": "promoted_validated",
+      "validation": 6,
+      "program": "MUL(CALL('tok:probe:0', VAR('x')), CALL('tok:probe:0', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 2,
+      "candidates": 6,
+      "spent": 36,
+      "status": "promoted_validated",
+      "validation": 8,
+      "program": "ADD(CALL('tok:probe:1', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 3,
+      "candidates": 6,
+      "spent": 44,
+      "status": "promoted_validated",
+      "validation": 10,
+      "program": "ADD(CALL('tok:probe:2', VAR('x')), CALL('tok:probe:2', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 4,
+      "candidates": 6,
+      "spent": 64,
+      "status": "promoted_validated",
+      "validation": 12,
+      "program": "MUL(CALL('tok:probe:3', VAR('x')), CALL('tok:probe:3', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 5,
+      "candidates": 6,
+      "spent": 60,
+      "status": "promoted_validated",
+      "validation": 14,
+      "program": "ADD(CALL('tok:probe:4', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 6,
+      "candidates": 6,
+      "spent": 68,
+      "status": "promoted_validated",
+      "validation": 16,
+      "program": "ADD(CALL('tok:probe:5', VAR('x')), CALL('tok:probe:5', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 7,
+      "candidates": 6,
+      "spent": 88,
+      "status": "promoted_validated",
+      "validation": 18,
+      "program": "MUL(CALL('tok:probe:6', VAR('x')), CALL('tok:probe:6', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 8,
+      "candidates": 6,
+      "spent": 84,
+      "status": "promoted_validated",
+      "validation": 20,
+      "program": "ADD(CALL('tok:probe:7', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 9,
+      "candidates": 6,
+      "spent": 92,
+      "status": "promoted_validated",
+      "validation": 22,
+      "program": "ADD(CALL('tok:probe:8', VAR('x')), CALL('tok:probe:8', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 10,
+      "candidates": 6,
+      "spent": 112,
+      "status": "promoted_validated",
+      "validation": 24,
+      "program": "MUL(CALL('tok:probe:9', VAR('x')), CALL('tok:probe:9', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 11,
+      "candidates": 6,
+      "spent": 108,
+      "status": "promoted_validated",
+      "validation": 26,
+      "program": "ADD(CALL('tok:probe:10', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 12,
+      "candidates": 6,
+      "spent": 116,
+      "status": "promoted_validated",
+      "validation": 28,
+      "program": "ADD(CALL('tok:probe:11', VAR('x')), CALL('tok:probe:11', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 13,
+      "candidates": 6,
+      "spent": 132,
+      "status": "promoted_validated",
+      "validation": 30,
+      "program": "MUL(CALL('tok:probe:12', VAR('x')), CALL('tok:probe:12', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 14,
+      "candidates": 6,
+      "spent": 128,
+      "status": "promoted_validated",
+      "validation": 32,
+      "program": "ADD(CALL('tok:probe:13', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 15,
+      "candidates": 6,
+      "spent": 136,
+      "status": "promoted_validated",
+      "validation": 34,
+      "program": "ADD(CALL('tok:probe:14', VAR('x')), CALL('tok:probe:14', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 16,
+      "candidates": 6,
+      "spent": 156,
+      "status": "promoted_validated",
+      "validation": 36,
+      "program": "MUL(CALL('tok:probe:15', VAR('x')), CALL('tok:probe:15', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 17,
+      "candidates": 6,
+      "spent": 152,
+      "status": "promoted_validated",
+      "validation": 38,
+      "program": "ADD(CALL('tok:probe:16', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 18,
+      "candidates": 6,
+      "spent": 160,
+      "status": "promoted_validated",
+      "validation": 40,
+      "program": "ADD(CALL('tok:probe:17', VAR('x')), CALL('tok:probe:17', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 19,
+      "candidates": 6,
+      "spent": 180,
+      "status": "promoted_validated",
+      "validation": 42,
+      "program": "MUL(CALL('tok:probe:18', VAR('x')), CALL('tok:probe:18', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 20,
+      "candidates": 6,
+      "spent": 176,
+      "status": "promoted_validated",
+      "validation": 44,
+      "program": "ADD(CALL('tok:probe:19', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 21,
+      "candidates": 6,
+      "spent": 184,
+      "status": "promoted_validated",
+      "validation": 46,
+      "program": "ADD(CALL('tok:probe:20', VAR('x')), CALL('tok:probe:20', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 22,
+      "candidates": 6,
+      "spent": 204,
+      "status": "promoted_validated",
+      "validation": 48,
+      "program": "MUL(CALL('tok:probe:21', VAR('x')), CALL('tok:probe:21', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 23,
+      "candidates": 6,
+      "spent": 200,
+      "status": "promoted_validated",
+      "validation": 50,
+      "program": "ADD(CALL('tok:probe:22', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 24,
+      "candidates": 6,
+      "spent": 208,
+      "status": "promoted_validated",
+      "validation": 52,
+      "program": "ADD(CALL('tok:probe:23', VAR('x')), CALL('tok:probe:23', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 25,
+      "candidates": 6,
+      "spent": 228,
+      "status": "promoted_validated",
+      "validation": 54,
+      "program": "MUL(CALL('tok:probe:24', VAR('x')), CALL('tok:probe:24', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 26,
+      "candidates": 6,
+      "spent": 224,
+      "status": "promoted_validated",
+      "validation": 56,
+      "program": "ADD(CALL('tok:probe:25', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 27,
+      "candidates": 6,
+      "spent": 232,
+      "status": "promoted_validated",
+      "validation": 58,
+      "program": "ADD(CALL('tok:probe:26', VAR('x')), CALL('tok:probe:26', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 28,
+      "candidates": 6,
+      "spent": 252,
+      "status": "promoted_validated",
+      "validation": 60,
+      "program": "MUL(CALL('tok:probe:27', VAR('x')), CALL('tok:probe:27', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 29,
+      "candidates": 6,
+      "spent": 248,
+      "status": "promoted_validated",
+      "validation": 62,
+      "program": "ADD(CALL('tok:probe:28', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 30,
+      "candidates": 6,
+      "spent": 256,
+      "status": "promoted_validated",
+      "validation": 64,
+      "program": "ADD(CALL('tok:probe:29', VAR('x')), CALL('tok:probe:29', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 31,
+      "candidates": 6,
+      "spent": 276,
+      "status": "promoted_validated",
+      "validation": 66,
+      "program": "MUL(CALL('tok:probe:30', VAR('x')), CALL('tok:probe:30', VAR('x')))",
+      "extra": true
+    }
+  ],
+  "(66, (2, 3))": [
+    {
+      "stage": 0,
+      "candidates": 6,
+      "spent": 16,
+      "status": "promoted_validated",
+      "validation": 4,
+      "program": "ADD(ADD(VAR('x'), VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 1,
+      "candidates": 6,
+      "spent": 40,
+      "status": "promoted_validated",
+      "validation": 6,
+      "program": "MUL(CALL('tok:probe:0', VAR('x')), CALL('tok:probe:0', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 2,
+      "candidates": 6,
+      "spent": 36,
+      "status": "promoted_validated",
+      "validation": 8,
+      "program": "ADD(CALL('tok:probe:1', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 3,
+      "candidates": 6,
+      "spent": 44,
+      "status": "promoted_validated",
+      "validation": 10,
+      "program": "ADD(CALL('tok:probe:2', VAR('x')), CALL('tok:probe:2', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 4,
+      "candidates": 6,
+      "spent": 64,
+      "status": "promoted_validated",
+      "validation": 12,
+      "program": "MUL(CALL('tok:probe:3', VAR('x')), CALL('tok:probe:3', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 5,
+      "candidates": 6,
+      "spent": 60,
+      "status": "promoted_validated",
+      "validation": 14,
+      "program": "ADD(CALL('tok:probe:4', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 6,
+      "candidates": 6,
+      "spent": 68,
+      "status": "promoted_validated",
+      "validation": 16,
+      "program": "ADD(CALL('tok:probe:5', VAR('x')), CALL('tok:probe:5', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 7,
+      "candidates": 6,
+      "spent": 88,
+      "status": "promoted_validated",
+      "validation": 18,
+      "program": "MUL(CALL('tok:probe:6', VAR('x')), CALL('tok:probe:6', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 8,
+      "candidates": 6,
+      "spent": 84,
+      "status": "promoted_validated",
+      "validation": 20,
+      "program": "ADD(CALL('tok:probe:7', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 9,
+      "candidates": 6,
+      "spent": 92,
+      "status": "promoted_validated",
+      "validation": 22,
+      "program": "ADD(CALL('tok:probe:8', VAR('x')), CALL('tok:probe:8', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 10,
+      "candidates": 6,
+      "spent": 112,
+      "status": "promoted_validated",
+      "validation": 24,
+      "program": "MUL(CALL('tok:probe:9', VAR('x')), CALL('tok:probe:9', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 11,
+      "candidates": 6,
+      "spent": 108,
+      "status": "promoted_validated",
+      "validation": 26,
+      "program": "ADD(CALL('tok:probe:10', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 12,
+      "candidates": 6,
+      "spent": 116,
+      "status": "promoted_validated",
+      "validation": 28,
+      "program": "ADD(CALL('tok:probe:11', VAR('x')), CALL('tok:probe:11', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 13,
+      "candidates": 6,
+      "spent": 132,
+      "status": "promoted_validated",
+      "validation": 30,
+      "program": "MUL(CALL('tok:probe:12', VAR('x')), CALL('tok:probe:12', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 14,
+      "candidates": 6,
+      "spent": 128,
+      "status": "promoted_validated",
+      "validation": 32,
+      "program": "ADD(CALL('tok:probe:13', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 15,
+      "candidates": 6,
+      "spent": 136,
+      "status": "promoted_validated",
+      "validation": 34,
+      "program": "ADD(CALL('tok:probe:14', VAR('x')), CALL('tok:probe:14', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 16,
+      "candidates": 6,
+      "spent": 156,
+      "status": "promoted_validated",
+      "validation": 36,
+      "program": "MUL(CALL('tok:probe:15', VAR('x')), CALL('tok:probe:15', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 17,
+      "candidates": 6,
+      "spent": 152,
+      "status": "promoted_validated",
+      "validation": 38,
+      "program": "ADD(CALL('tok:probe:16', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 18,
+      "candidates": 6,
+      "spent": 160,
+      "status": "promoted_validated",
+      "validation": 40,
+      "program": "ADD(CALL('tok:probe:17', VAR('x')), CALL('tok:probe:17', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 19,
+      "candidates": 6,
+      "spent": 180,
+      "status": "promoted_validated",
+      "validation": 42,
+      "program": "MUL(CALL('tok:probe:18', VAR('x')), CALL('tok:probe:18', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 20,
+      "candidates": 6,
+      "spent": 176,
+      "status": "promoted_validated",
+      "validation": 44,
+      "program": "ADD(CALL('tok:probe:19', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 21,
+      "candidates": 6,
+      "spent": 184,
+      "status": "promoted_validated",
+      "validation": 46,
+      "program": "ADD(CALL('tok:probe:20', VAR('x')), CALL('tok:probe:20', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 22,
+      "candidates": 6,
+      "spent": 204,
+      "status": "promoted_validated",
+      "validation": 48,
+      "program": "MUL(CALL('tok:probe:21', VAR('x')), CALL('tok:probe:21', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 23,
+      "candidates": 6,
+      "spent": 200,
+      "status": "promoted_validated",
+      "validation": 50,
+      "program": "ADD(CALL('tok:probe:22', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 24,
+      "candidates": 6,
+      "spent": 208,
+      "status": "promoted_validated",
+      "validation": 52,
+      "program": "ADD(CALL('tok:probe:23', VAR('x')), CALL('tok:probe:23', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 25,
+      "candidates": 6,
+      "spent": 228,
+      "status": "promoted_validated",
+      "validation": 54,
+      "program": "MUL(CALL('tok:probe:24', VAR('x')), CALL('tok:probe:24', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 26,
+      "candidates": 6,
+      "spent": 224,
+      "status": "promoted_validated",
+      "validation": 56,
+      "program": "ADD(CALL('tok:probe:25', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 27,
+      "candidates": 6,
+      "spent": 232,
+      "status": "promoted_validated",
+      "validation": 58,
+      "program": "ADD(CALL('tok:probe:26', VAR('x')), CALL('tok:probe:26', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 28,
+      "candidates": 6,
+      "spent": 252,
+      "status": "promoted_validated",
+      "validation": 60,
+      "program": "MUL(CALL('tok:probe:27', VAR('x')), CALL('tok:probe:27', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 29,
+      "candidates": 6,
+      "spent": 248,
+      "status": "promoted_validated",
+      "validation": 62,
+      "program": "ADD(CALL('tok:probe:28', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 30,
+      "candidates": 6,
+      "spent": 256,
+      "status": "promoted_validated",
+      "validation": 64,
+      "program": "ADD(CALL('tok:probe:29', VAR('x')), CALL('tok:probe:29', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 31,
+      "candidates": 6,
+      "spent": 276,
+      "status": "promoted_validated",
+      "validation": 66,
+      "program": "MUL(CALL('tok:probe:30', VAR('x')), CALL('tok:probe:30', VAR('x')))",
+      "extra": true
+    }
+  ],
+  "(66, (3, 1))": [
+    {
+      "stage": 0,
+      "candidates": 16,
+      "spent": 252,
+      "status": "promoted_validated",
+      "validation": 6,
+      "program": "ADD(ADD(CONST(1), VAR('x')), ADD(VAR('x'), VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 1,
+      "candidates": 6,
+      "spent": 48,
+      "status": "promoted_validated",
+      "validation": 8,
+      "program": "MUL(CALL('tok:probe:0', VAR('x')), CALL('tok:probe:0', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 2,
+      "candidates": 6,
+      "spent": 44,
+      "status": "promoted_validated",
+      "validation": 10,
+      "program": "ADD(CALL('tok:probe:1', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 3,
+      "candidates": 6,
+      "spent": 52,
+      "status": "promoted_validated",
+      "validation": 12,
+      "program": "ADD(CALL('tok:probe:2', VAR('x')), CALL('tok:probe:2', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 4,
+      "candidates": 6,
+      "spent": 72,
+      "status": "promoted_validated",
+      "validation": 14,
+      "program": "MUL(CALL('tok:probe:3', VAR('x')), CALL('tok:probe:3', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 5,
+      "candidates": 6,
+      "spent": 68,
+      "status": "promoted_validated",
+      "validation": 16,
+      "program": "ADD(CALL('tok:probe:4', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 6,
+      "candidates": 6,
+      "spent": 76,
+      "status": "promoted_validated",
+      "validation": 18,
+      "program": "ADD(CALL('tok:probe:5', VAR('x')), CALL('tok:probe:5', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 7,
+      "candidates": 6,
+      "spent": 96,
+      "status": "promoted_validated",
+      "validation": 20,
+      "program": "MUL(CALL('tok:probe:6', VAR('x')), CALL('tok:probe:6', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 8,
+      "candidates": 6,
+      "spent": 92,
+      "status": "promoted_validated",
+      "validation": 22,
+      "program": "ADD(CALL('tok:probe:7', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 9,
+      "candidates": 6,
+      "spent": 100,
+      "status": "promoted_validated",
+      "validation": 24,
+      "program": "ADD(CALL('tok:probe:8', VAR('x')), CALL('tok:probe:8', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 10,
+      "candidates": 6,
+      "spent": 120,
+      "status": "promoted_validated",
+      "validation": 26,
+      "program": "MUL(CALL('tok:probe:9', VAR('x')), CALL('tok:probe:9', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 11,
+      "candidates": 6,
+      "spent": 116,
+      "status": "promoted_validated",
+      "validation": 28,
+      "program": "ADD(CALL('tok:probe:10', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 12,
+      "candidates": 6,
+      "spent": 124,
+      "status": "promoted_validated",
+      "validation": 30,
+      "program": "ADD(CALL('tok:probe:11', VAR('x')), CALL('tok:probe:11', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 13,
+      "candidates": 6,
+      "spent": 140,
+      "status": "promoted_validated",
+      "validation": 32,
+      "program": "MUL(CALL('tok:probe:12', VAR('x')), CALL('tok:probe:12', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 14,
+      "candidates": 6,
+      "spent": 136,
+      "status": "promoted_validated",
+      "validation": 34,
+      "program": "ADD(CALL('tok:probe:13', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 15,
+      "candidates": 6,
+      "spent": 144,
+      "status": "promoted_validated",
+      "validation": 36,
+      "program": "ADD(CALL('tok:probe:14', VAR('x')), CALL('tok:probe:14', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 16,
+      "candidates": 6,
+      "spent": 164,
+      "status": "promoted_validated",
+      "validation": 38,
+      "program": "MUL(CALL('tok:probe:15', VAR('x')), CALL('tok:probe:15', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 17,
+      "candidates": 6,
+      "spent": 160,
+      "status": "promoted_validated",
+      "validation": 40,
+      "program": "ADD(CALL('tok:probe:16', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 18,
+      "candidates": 6,
+      "spent": 168,
+      "status": "promoted_validated",
+      "validation": 42,
+      "program": "ADD(CALL('tok:probe:17', VAR('x')), CALL('tok:probe:17', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 19,
+      "candidates": 6,
+      "spent": 188,
+      "status": "promoted_validated",
+      "validation": 44,
+      "program": "MUL(CALL('tok:probe:18', VAR('x')), CALL('tok:probe:18', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 20,
+      "candidates": 6,
+      "spent": 184,
+      "status": "promoted_validated",
+      "validation": 46,
+      "program": "ADD(CALL('tok:probe:19', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 21,
+      "candidates": 6,
+      "spent": 192,
+      "status": "promoted_validated",
+      "validation": 48,
+      "program": "ADD(CALL('tok:probe:20', VAR('x')), CALL('tok:probe:20', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 22,
+      "candidates": 6,
+      "spent": 212,
+      "status": "promoted_validated",
+      "validation": 50,
+      "program": "MUL(CALL('tok:probe:21', VAR('x')), CALL('tok:probe:21', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 23,
+      "candidates": 6,
+      "spent": 208,
+      "status": "promoted_validated",
+      "validation": 52,
+      "program": "ADD(CALL('tok:probe:22', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 24,
+      "candidates": 6,
+      "spent": 216,
+      "status": "promoted_validated",
+      "validation": 54,
+      "program": "ADD(CALL('tok:probe:23', VAR('x')), CALL('tok:probe:23', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 25,
+      "candidates": 6,
+      "spent": 236,
+      "status": "promoted_validated",
+      "validation": 56,
+      "program": "MUL(CALL('tok:probe:24', VAR('x')), CALL('tok:probe:24', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 26,
+      "candidates": 6,
+      "spent": 232,
+      "status": "promoted_validated",
+      "validation": 58,
+      "program": "ADD(CALL('tok:probe:25', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 27,
+      "candidates": 6,
+      "spent": 240,
+      "status": "promoted_validated",
+      "validation": 60,
+      "program": "ADD(CALL('tok:probe:26', VAR('x')), CALL('tok:probe:26', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 28,
+      "candidates": 6,
+      "spent": 260,
+      "status": "promoted_validated",
+      "validation": 62,
+      "program": "MUL(CALL('tok:probe:27', VAR('x')), CALL('tok:probe:27', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 29,
+      "candidates": 6,
+      "spent": 256,
+      "status": "promoted_validated",
+      "validation": 64,
+      "program": "ADD(CALL('tok:probe:28', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 30,
+      "candidates": 6,
+      "spent": 264,
+      "status": "promoted_validated",
+      "validation": 66,
+      "program": "ADD(CALL('tok:probe:29', VAR('x')), CALL('tok:probe:29', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 31,
+      "candidates": 6,
+      "spent": 284,
+      "status": "promoted_validated",
+      "validation": 68,
+      "program": "MUL(CALL('tok:probe:30', VAR('x')), CALL('tok:probe:30', VAR('x')))",
+      "extra": true
+    }
+  ],
+  "(66, (2, 1))": [
+    {
+      "stage": 0,
+      "candidates": 6,
+      "spent": 16,
+      "status": "promoted_validated",
+      "validation": 4,
+      "program": "ADD(ADD(VAR('x'), VAR('x')), CONST(1))",
+      "extra": true
+    },
+    {
+      "stage": 1,
+      "candidates": 6,
+      "spent": 40,
+      "status": "promoted_validated",
+      "validation": 6,
+      "program": "MUL(CALL('tok:probe:0', VAR('x')), CALL('tok:probe:0', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 2,
+      "candidates": 6,
+      "spent": 36,
+      "status": "promoted_validated",
+      "validation": 8,
+      "program": "ADD(CALL('tok:probe:1', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 3,
+      "candidates": 6,
+      "spent": 44,
+      "status": "promoted_validated",
+      "validation": 10,
+      "program": "ADD(CALL('tok:probe:2', VAR('x')), CALL('tok:probe:2', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 4,
+      "candidates": 6,
+      "spent": 64,
+      "status": "promoted_validated",
+      "validation": 12,
+      "program": "MUL(CALL('tok:probe:3', VAR('x')), CALL('tok:probe:3', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 5,
+      "candidates": 6,
+      "spent": 60,
+      "status": "promoted_validated",
+      "validation": 14,
+      "program": "ADD(CALL('tok:probe:4', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 6,
+      "candidates": 6,
+      "spent": 68,
+      "status": "promoted_validated",
+      "validation": 16,
+      "program": "ADD(CALL('tok:probe:5', VAR('x')), CALL('tok:probe:5', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 7,
+      "candidates": 6,
+      "spent": 88,
+      "status": "promoted_validated",
+      "validation": 18,
+      "program": "MUL(CALL('tok:probe:6', VAR('x')), CALL('tok:probe:6', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 8,
+      "candidates": 6,
+      "spent": 84,
+      "status": "promoted_validated",
+      "validation": 20,
+      "program": "ADD(CALL('tok:probe:7', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 9,
+      "candidates": 6,
+      "spent": 92,
+      "status": "promoted_validated",
+      "validation": 22,
+      "program": "ADD(CALL('tok:probe:8', VAR('x')), CALL('tok:probe:8', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 10,
+      "candidates": 6,
+      "spent": 112,
+      "status": "promoted_validated",
+      "validation": 24,
+      "program": "MUL(CALL('tok:probe:9', VAR('x')), CALL('tok:probe:9', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 11,
+      "candidates": 6,
+      "spent": 108,
+      "status": "promoted_validated",
+      "validation": 26,
+      "program": "ADD(CALL('tok:probe:10', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 12,
+      "candidates": 6,
+      "spent": 116,
+      "status": "promoted_validated",
+      "validation": 28,
+      "program": "ADD(CALL('tok:probe:11', VAR('x')), CALL('tok:probe:11', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 13,
+      "candidates": 6,
+      "spent": 132,
+      "status": "promoted_validated",
+      "validation": 30,
+      "program": "MUL(CALL('tok:probe:12', VAR('x')), CALL('tok:probe:12', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 14,
+      "candidates": 6,
+      "spent": 128,
+      "status": "promoted_validated",
+      "validation": 32,
+      "program": "ADD(CALL('tok:probe:13', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 15,
+      "candidates": 6,
+      "spent": 136,
+      "status": "promoted_validated",
+      "validation": 34,
+      "program": "ADD(CALL('tok:probe:14', VAR('x')), CALL('tok:probe:14', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 16,
+      "candidates": 6,
+      "spent": 156,
+      "status": "promoted_validated",
+      "validation": 36,
+      "program": "MUL(CALL('tok:probe:15', VAR('x')), CALL('tok:probe:15', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 17,
+      "candidates": 6,
+      "spent": 152,
+      "status": "promoted_validated",
+      "validation": 38,
+      "program": "ADD(CALL('tok:probe:16', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 18,
+      "candidates": 6,
+      "spent": 160,
+      "status": "promoted_validated",
+      "validation": 40,
+      "program": "ADD(CALL('tok:probe:17', VAR('x')), CALL('tok:probe:17', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 19,
+      "candidates": 6,
+      "spent": 180,
+      "status": "promoted_validated",
+      "validation": 42,
+      "program": "MUL(CALL('tok:probe:18', VAR('x')), CALL('tok:probe:18', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 20,
+      "candidates": 6,
+      "spent": 176,
+      "status": "promoted_validated",
+      "validation": 44,
+      "program": "ADD(CALL('tok:probe:19', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 21,
+      "candidates": 6,
+      "spent": 184,
+      "status": "promoted_validated",
+      "validation": 46,
+      "program": "ADD(CALL('tok:probe:20', VAR('x')), CALL('tok:probe:20', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 22,
+      "candidates": 6,
+      "spent": 204,
+      "status": "promoted_validated",
+      "validation": 48,
+      "program": "MUL(CALL('tok:probe:21', VAR('x')), CALL('tok:probe:21', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 23,
+      "candidates": 6,
+      "spent": 200,
+      "status": "promoted_validated",
+      "validation": 50,
+      "program": "ADD(CALL('tok:probe:22', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 24,
+      "candidates": 6,
+      "spent": 208,
+      "status": "promoted_validated",
+      "validation": 52,
+      "program": "ADD(CALL('tok:probe:23', VAR('x')), CALL('tok:probe:23', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 25,
+      "candidates": 6,
+      "spent": 228,
+      "status": "promoted_validated",
+      "validation": 54,
+      "program": "MUL(CALL('tok:probe:24', VAR('x')), CALL('tok:probe:24', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 26,
+      "candidates": 6,
+      "spent": 224,
+      "status": "promoted_validated",
+      "validation": 56,
+      "program": "ADD(CALL('tok:probe:25', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 27,
+      "candidates": 6,
+      "spent": 232,
+      "status": "promoted_validated",
+      "validation": 58,
+      "program": "ADD(CALL('tok:probe:26', VAR('x')), CALL('tok:probe:26', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 28,
+      "candidates": 6,
+      "spent": 252,
+      "status": "promoted_validated",
+      "validation": 60,
+      "program": "MUL(CALL('tok:probe:27', VAR('x')), CALL('tok:probe:27', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 29,
+      "candidates": 6,
+      "spent": 248,
+      "status": "promoted_validated",
+      "validation": 62,
+      "program": "ADD(CALL('tok:probe:28', VAR('x')), CONST(3))",
+      "extra": true
+    },
+    {
+      "stage": 30,
+      "candidates": 6,
+      "spent": 256,
+      "status": "promoted_validated",
+      "validation": 64,
+      "program": "ADD(CALL('tok:probe:29', VAR('x')), CALL('tok:probe:29', VAR('x')))",
+      "extra": true
+    },
+    {
+      "stage": 31,
+      "candidates": 6,
+      "spent": 276,
+      "status": "promoted_validated",
+      "validation": 66,
+      "program": "MUL(CALL('tok:probe:30', VAR('x')), CALL('tok:probe:30', VAR('x')))",
+      "extra": true
+    }
+  ]
+}

@@ -47,6 +47,8 @@ def eval_math_expr(
     _on_call=None,
     _on_event=None,
     _call_depth: int = 0,
+    _memo=None,
+    _observe=None,
 ) -> Fraction | bool | MathError:
     """Evaluate a quantitative `ExprNode` with exact Fraction arithmetic and live CALL tracing."""
     if _depth > _max_depth:
@@ -64,13 +66,15 @@ def eval_math_expr(
     def evaluate(node, scope=env, call_depth=_call_depth):
         return eval_math_expr(node, scope, token_lib, _depth=_depth + 1, _max_depth=_max_depth,
                               _trace=_trace, _on_op=_on_op, _on_call=_on_call, _on_event=_on_event,
-                              _call_depth=call_depth)
+                              _call_depth=call_depth, _memo=_memo, _observe=_observe)
 
     arities = {"VAR": 1, "CONST": 1, "ADD": 2, "SUB": 2, "MUL": 2, "DIV": 2, "IF_GT": 4}
     if op in arities and len(expr.args) != arities[op] or op in ("CALL", "INVOKE") and not expr.args:
         return MathError(f"invalid_arity:{op}")
     if _on_op is not None and op in ("ADD", "SUB", "MUL", "DIV", "IF_GT", "CALL"):
         _on_op(op, _call_depth)
+        if _observe is not None and op != "CALL":
+            _observe(op, expr, env, _depth)
     if op == "VAR":
         name = str(expr.args[0])
         if name not in env:
@@ -147,12 +151,25 @@ def eval_math_expr(
             if isinstance(ev, MathError):
                 return ev
             sub_env[pname] = ev
+        scope = {**env, **sub_env}
+        if _observe is not None:
+            _observe("CALL", tid, scope, _depth)
+        # Private to one search over a frozen library. Preserve full execution
+        # for provenance hooks, including nested calls. Never cache errors.
+        key = None
+        if _memo is not None and _trace is None and _on_event is None and _on_call is None:
+            key = (tid, _max_depth - _depth,
+                   tuple(sorted((k, type(v), v) for k, v in scope.items())))
+            if key in _memo:
+                return _memo[key]
         inst = tok.template.substitute(sub_env)
         # Legacy tokens can refer to variables in the caller. New family
         # registration checks that all variables are explicitly bound.
         if _on_event is not None:
             _on_event("enter", tid, sub_env)
-        result = evaluate(inst, {**env, **sub_env}, _call_depth + 1)
+        result = evaluate(inst, scope, _call_depth + 1)
+        if key is not None and isinstance(result, Fraction):
+            _memo[key] = result
         if _on_event is not None:
             _on_event("exit", tid, result)
         return result
