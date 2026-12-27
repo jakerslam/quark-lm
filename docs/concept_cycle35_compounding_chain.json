@@ -1,0 +1,270 @@
+{
+  "experiment": "cycle35_causal_compounding_chain",
+  "budget": 400,
+  "compounding_chain_verified": true,
+  "max_lineage_chain_depth": 3,
+  "stage_checks": {
+    "stage1_A_acquired": true,
+    "stage1_B_acquired": true,
+    "stage2_C_enabled_by_AB": true,
+    "stage3_D_enabled_by_C": true,
+    "stage3_M_enabled_by_C": true,
+    "stage4_2D_enabled_by_D": true
+  },
+  "stages": {
+    "stage1_A": {
+      "solved": true,
+      "expr_str": "ADD(ADD(VAR('x'), VAR('x')), CONST(3))",
+      "evaluated": 43,
+      "prim_execs": 168,
+      "call_execs": 0,
+      "ms": 5.1302,
+      "mim_hits": 0,
+      "runtime_calls": [],
+      "a2a": false
+    },
+    "stage1_B": {
+      "solved": true,
+      "expr_str": "MUL(VAR('x'), VAR('x'))",
+      "evaluated": 10,
+      "prim_execs": 28,
+      "call_execs": 4,
+      "ms": 0.4934,
+      "mim_hits": 0,
+      "runtime_calls": [],
+      "a2a": false
+    },
+    "stage2_C": {
+      "full": {
+        "solved": true,
+        "expr_str": "CALL('tok:learn:72d75dd4f13effd14e70', CALL('tok:learn:72d75dd4f13effd14e70', MUL(ADD(CONST(3), VAR('x')), VAR('x'))))",
+        "evaluated": 360,
+        "prim_execs": 2860,
+        "call_execs": 396,
+        "ms": 22.5608,
+        "mim_hits": 1,
+        "runtime_calls": [
+          "tok:learn:72d75dd4f13effd14e70"
+        ],
+        "a2a": true
+      },
+      "fresh": {
+        "solved": false,
+        "expr_str": null,
+        "evaluated": 400,
+        "prim_execs": 3576,
+        "call_execs": 0,
+        "ms": 22.3525,
+        "mim_hits": 0,
+        "runtime_calls": [],
+        "a2a": false
+      },
+      "no_A": {
+        "solved": false,
+        "expr_str": null,
+        "evaluated": 400,
+        "prim_execs": 3340,
+        "call_execs": 260,
+        "ms": 22.0078,
+        "mim_hits": 0,
+        "runtime_calls": [],
+        "a2a": false
+      },
+      "no_B": {
+        "solved": true,
+        "expr_str": "CALL('tok:learn:72d75dd4f13effd14e70', CALL('tok:learn:72d75dd4f13effd14e70', MUL(ADD(CONST(3), VAR('x')), VAR('x'))))",
+        "evaluated": 319,
+        "prim_execs": 2600,
+        "call_execs": 232,
+        "ms": 17.4622,
+        "mim_hits": 1,
+        "runtime_calls": [
+          "tok:learn:72d75dd4f13effd14e70"
+        ],
+        "a2a": true
+      }
+    },
+    "stage3_D": {
+      "full": {
+        "solved": true,
+        "expr_str": "ADD(CALL('tok:learn:bb03bf72ce2e689f59bf', VAR('x')), CONST(2))",
+        "evaluated": 80,
+        "prim_execs": 604,
+        "call_execs": 208,
+        "ms": 8.1749,
+        "mim_hits": 0,
+        "runtime_calls": [
+          "tok:learn:bb03bf72ce2e689f59bf",
+          "tok:learn:72d75dd4f13effd14e70"
+        ],
+        "a2a": false
+      },
+      "no_C": {
+        "solved": false,
+        "expr_str": null,
+        "evaluated": 400,
+        "prim_execs": 3384,
+        "call_execs": 524,
+        "ms": 22.6341,
+        "mim_hits": 0,
+        "runtime_calls": [],
+        "a2a": false
+      },
+      "fresh": {
+        "solved": false,
+        "expr_str": null,
+        "evaluated": 400,
+        "prim_execs": 3576,
+        "call_execs": 0,
+        "ms": 20.242,
+        "mim_hits": 0,
+        "runtime_calls": [],
+        "a2a": false
+      }
+    },
+    "stage3_M": {
+      "full": {
+        "solved": true,
+        "expr_str": "ADD(CALL('tok:learn:bb03bf72ce2e689f59bf', VAR('x')), VAR('y'))",
+        "evaluated": 124,
+        "prim_execs": 1040,
+        "call_execs": 376,
+        "ms": 10.3955,
+        "mim_hits": 0,
+        "runtime_calls": [
+          "tok:learn:bb03bf72ce2e689f59bf",
+          "tok:learn:72d75dd4f13effd14e70"
+        ],
+        "a2a": false
+      },
+      "no_C": {
+        "solved": false,
+        "expr_str": null,
+        "evaluated": 400,
+        "prim_execs": 3036,
+        "call_execs": 388,
+        "ms": 20.4026,
+        "mim_hits": 0,
+        "runtime_calls": [],
+        "a2a": false
+      },
+      "fresh": {
+        "solved": false,
+        "expr_str": null,
+        "evaluated": 400,
+        "prim_execs": 2920,
+        "call_execs": 0,
+        "ms": 17.8892,
+        "mim_hits": 0,
+        "runtime_calls": [],
+        "a2a": false
+      }
+    },
+    "stage4_2D": {
+      "full": {
+        "solved": true,
+        "expr_str": "MUL(CALL('tok:learn:240930a928bc9c35987f', VAR('x')), CONST(2))",
+        "evaluated": 104,
+        "prim_execs": 1312,
+        "call_execs": 548,
+        "ms": 11.6138,
+        "mim_hits": 0,
+        "runtime_calls": [
+          "tok:learn:240930a928bc9c35987f",
+          "tok:learn:bb03bf72ce2e689f59bf",
+          "tok:learn:72d75dd4f13effd14e70"
+        ],
+        "a2a": false
+      },
+      "no_D": {
+        "solved": false,
+        "expr_str": null,
+        "evaluated": 400,
+        "prim_execs": 4268,
+        "call_execs": 1056,
+        "ms": 27.7612,
+        "mim_hits": 0,
+        "runtime_calls": [],
+        "a2a": false
+      },
+      "fresh": {
+        "solved": false,
+        "expr_str": null,
+        "evaluated": 400,
+        "prim_execs": 3576,
+        "call_execs": 0,
+        "ms": 23.1835,
+        "mim_hits": 0,
+        "runtime_calls": [],
+        "a2a": false
+      }
+    }
+  },
+  "lineage": {
+    "tok:learn:72d75dd4f13effd14e70": {
+      "token_id": "tok:learn:72d75dd4f13effd14e70",
+      "task_name": "stage1_A_affine",
+      "stage": 1,
+      "acq_evals": 43,
+      "acq_ms": 5.13,
+      "execution_deps": [],
+      "causal_parents": [],
+      "downstream_uses": [
+        "stage4_2D"
+      ],
+      "enabled_acquisitions": [
+        "tok:learn:bb03bf72ce2e689f59bf",
+        "tok:learn:240930a928bc9c35987f"
+      ]
+    },
+    "tok:learn:a5cf7c106a1f756bdc9d": {
+      "token_id": "tok:learn:a5cf7c106a1f756bdc9d",
+      "task_name": "stage1_B_square",
+      "stage": 1,
+      "acq_evals": 10,
+      "acq_ms": 0.493,
+      "execution_deps": [],
+      "causal_parents": [],
+      "downstream_uses": [],
+      "enabled_acquisitions": []
+    },
+    "tok:learn:bb03bf72ce2e689f59bf": {
+      "token_id": "tok:learn:bb03bf72ce2e689f59bf",
+      "task_name": "stage2_C_sq_affine",
+      "stage": 2,
+      "acq_evals": 360,
+      "acq_ms": 22.561,
+      "execution_deps": [
+        "tok:learn:72d75dd4f13effd14e70"
+      ],
+      "causal_parents": [
+        "tok:learn:72d75dd4f13effd14e70"
+      ],
+      "downstream_uses": [
+        "stage4_2D"
+      ],
+      "enabled_acquisitions": [
+        "tok:learn:240930a928bc9c35987f"
+      ]
+    },
+    "tok:learn:240930a928bc9c35987f": {
+      "token_id": "tok:learn:240930a928bc9c35987f",
+      "task_name": "stage3_D_C_plus2",
+      "stage": 3,
+      "acq_evals": 80,
+      "acq_ms": 8.175,
+      "execution_deps": [
+        "tok:learn:bb03bf72ce2e689f59bf",
+        "tok:learn:72d75dd4f13effd14e70"
+      ],
+      "causal_parents": [
+        "tok:learn:bb03bf72ce2e689f59bf",
+        "tok:learn:72d75dd4f13effd14e70"
+      ],
+      "downstream_uses": [
+        "stage4_2D"
+      ],
+      "enabled_acquisitions": []
+    }
+  }
+}

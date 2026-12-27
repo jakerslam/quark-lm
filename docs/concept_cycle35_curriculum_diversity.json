@@ -1,0 +1,202 @@
+{
+  "tournament": "cycle35_curriculum_diversity",
+  "seeds": [
+    3501,
+    3502,
+    3503
+  ],
+  "checkpoints": [
+    0,
+    10,
+    30
+  ],
+  "budget": 350,
+  "curricula": {
+    "A_saturated": {
+      "per_seed": [
+        {
+          "seed": 3501,
+          "checkpoints": {
+            "0": {
+              "accuracy": 0.0,
+              "evaluated": 2100,
+              "used_acquired": 0,
+              "tokens_stored": 0
+            },
+            "10": {
+              "accuracy": 0.1667,
+              "evaluated": 1592,
+              "used_acquired": 1,
+              "tokens_stored": 6
+            },
+            "30": {
+              "accuracy": 0.1667,
+              "evaluated": 1592,
+              "used_acquired": 1,
+              "tokens_stored": 6
+            }
+          }
+        },
+        {
+          "seed": 3502,
+          "checkpoints": {
+            "0": {
+              "accuracy": 0.0,
+              "evaluated": 2100,
+              "used_acquired": 0,
+              "tokens_stored": 0
+            },
+            "10": {
+              "accuracy": 0.1667,
+              "evaluated": 1839,
+              "used_acquired": 1,
+              "tokens_stored": 6
+            },
+            "30": {
+              "accuracy": 0.1667,
+              "evaluated": 1839,
+              "used_acquired": 1,
+              "tokens_stored": 6
+            }
+          }
+        },
+        {
+          "seed": 3503,
+          "checkpoints": {
+            "0": {
+              "accuracy": 0.0,
+              "evaluated": 1774,
+              "used_acquired": 0,
+              "tokens_stored": 0
+            },
+            "10": {
+              "accuracy": 0.0,
+              "evaluated": 1755,
+              "used_acquired": 0,
+              "tokens_stored": 6
+            },
+            "30": {
+              "accuracy": 0.0,
+              "evaluated": 1755,
+              "used_acquired": 0,
+              "tokens_stored": 6
+            }
+          }
+        }
+      ],
+      "summary_means": {
+        "0": {
+          "mean_accuracy": 0.0,
+          "mean_evaluated": 1991.3,
+          "mean_used_acquired": 0,
+          "mean_tokens": 0
+        },
+        "10": {
+          "mean_accuracy": 0.1111,
+          "mean_evaluated": 1728.7,
+          "mean_used_acquired": 0.67,
+          "mean_tokens": 6
+        },
+        "30": {
+          "mean_accuracy": 0.1111,
+          "mean_evaluated": 1728.7,
+          "mean_used_acquired": 0.67,
+          "mean_tokens": 6
+        }
+      }
+    },
+    "B_progressive": {
+      "per_seed": [
+        {
+          "seed": 3501,
+          "checkpoints": {
+            "0": {
+              "accuracy": 0.0,
+              "evaluated": 2100,
+              "used_acquired": 0,
+              "tokens_stored": 0
+            },
+            "10": {
+              "accuracy": 0.1667,
+              "evaluated": 1379,
+              "used_acquired": 1,
+              "tokens_stored": 6
+            },
+            "30": {
+              "accuracy": 0.1667,
+              "evaluated": 1419,
+              "used_acquired": 1,
+              "tokens_stored": 7
+            }
+          }
+        },
+        {
+          "seed": 3502,
+          "checkpoints": {
+            "0": {
+              "accuracy": 0.0,
+              "evaluated": 2100,
+              "used_acquired": 0,
+              "tokens_stored": 0
+            },
+            "10": {
+              "accuracy": 0.1667,
+              "evaluated": 1621,
+              "used_acquired": 1,
+              "tokens_stored": 6
+            },
+            "30": {
+              "accuracy": 0.1667,
+              "evaluated": 1629,
+              "used_acquired": 1,
+              "tokens_stored": 7
+            }
+          }
+        },
+        {
+          "seed": 3503,
+          "checkpoints": {
+            "0": {
+              "accuracy": 0.0,
+              "evaluated": 1774,
+              "used_acquired": 0,
+              "tokens_stored": 0
+            },
+            "10": {
+              "accuracy": 0.0,
+              "evaluated": 1755,
+              "used_acquired": 0,
+              "tokens_stored": 7
+            },
+            "30": {
+              "accuracy": 0.0,
+              "evaluated": 1755,
+              "used_acquired": 0,
+              "tokens_stored": 7
+            }
+          }
+        }
+      ],
+      "summary_means": {
+        "0": {
+          "mean_accuracy": 0.0,
+          "mean_evaluated": 1991.3,
+          "mean_used_acquired": 0,
+          "mean_tokens": 0
+        },
+        "10": {
+          "mean_accuracy": 0.1111,
+          "mean_evaluated": 1585,
+          "mean_used_acquired": 0.67,
+          "mean_tokens": 6.3
+        },
+        "30": {
+          "mean_accuracy": 0.1111,
+          "mean_evaluated": 1601,
+          "mean_used_acquired": 0.67,
+          "mean_tokens": 7
+        }
+      }
+    }
+  }
+}

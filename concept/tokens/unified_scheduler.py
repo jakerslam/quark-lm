@@ -335,21 +335,28 @@ class UnifiedScheduler:
 
         def _select_peers(limit: int) -> list[Term]:
             """Finding B: cost- & deterministic-signature-ranked peer selection (not raw insertion slice!)."""
-            return sorted(terms_list, key=lambda t: (t.cost, t.depth, _expr_signature(t.expr)))[:limit]
+            return sorted(terms_list, key=lambda t: (t.depth, t.cost, _expr_signature(t.expr)))[:limit]
 
         def _expand_term_opportunities(t: Term) -> None:
             if t.depth >= self.max_depth:
                 return
             t_sig = _expr_signature(t.expr)
-            # Unary acquired calls
-            for tid, ec in sorted(unary_toks, key=lambda x: (x[1], x[0]))[:8]:
-                p = ec + t.cost if self.policy != "fixed_interleave" else t.depth + 1
+            # Unary acquired calls (direct CALL over a leaf gets shallow priority so high-value
+            # acquired abstractions like C(x) aren't starved behind every raw primitive!)
+            for tid, ec in sorted(unary_toks, key=lambda x: (x[1], x[0]))[:12]:
+                if t.depth == 0:
+                    p = 1
+                else:
+                    p = ec + t.cost if self.policy != "fixed_interleave" else t.depth + 1
                 _push("acquired_call", p, t.depth + 1, (tid, (t,)))
             # Binary acquired calls with deterministic cost-ranked peers
             peers = _select_peers(6)
-            for tid, ec in sorted(binary_toks, key=lambda x: (x[1], x[0]))[:4]:
+            for tid, ec in sorted(binary_toks, key=lambda x: (x[1], x[0]))[:6]:
                 for other in peers:
-                    p = ec + t.cost + other.cost if self.policy != "fixed_interleave" else t.depth + other.depth + 1
+                    if t.depth == 0 and other.depth == 0:
+                        p = 1
+                    else:
+                        p = ec + t.cost + other.cost if self.policy != "fixed_interleave" else t.depth + other.depth + 1
                     _push("acquired_call", p, 1 + max(t.depth, other.depth), (tid, (t, other)))
                     if _expr_signature(other.expr) != t_sig:
                         _push("acquired_call", p, 1 + max(t.depth, other.depth), (tid, (other, t)))
@@ -364,7 +371,14 @@ class UnifiedScheduler:
                     for other in p_peers:
                         if opname in ("ADD", "MUL", "AND", "OR") and _expr_signature(other.expr) < t_sig:
                             continue
-                        p = 1 + t.cost + other.cost if self.policy != "fixed_interleave" else t.depth + other.depth + 1
+                        is_shallow_call = (
+                            (isinstance(t.expr, E) and t.expr.op == "CALL" and t.depth <= 1)
+                            or (isinstance(other.expr, E) and other.expr.op == "CALL" and other.depth <= 1)
+                        )
+                        if self.policy == "fixed_interleave" or is_shallow_call:
+                            p = t.depth + other.depth + 1
+                        else:
+                            p = 1 + t.cost + other.cost
                         _push("primitive", p, 1 + max(t.depth, other.depth), (opname, (t, other)))
 
         t0_s = time.perf_counter()

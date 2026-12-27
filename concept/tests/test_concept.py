@@ -1626,6 +1626,27 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertGreater(m1.constraints_pruned, 0)
         self.assertEqual(eval_math_expr(e1, {"x": Fraction(6)}, lib.lib), Fraction(225))
 
+    def test_autoresearch_cycle35_compounding_and_boolean_chain(self) -> None:
+        from concept.benchmarks.autoresearch_cycle35 import run_compounding_chain
+        from concept.tokens.lineage import LineageRecord, LineageTracker
+
+        # 1. Lineage tracker computes accurate causal chain depth
+        tr = LineageTracker()
+        tr.record(LineageRecord("tok:a", "t_a", 1, 10, 0.1, [], []))
+        tr.record(LineageRecord("tok:b", "t_b", 2, 20, 0.2, ["tok:a"], ["tok:a"]))
+        tr.record(LineageRecord("tok:c", "t_c", 3, 15, 0.1, ["tok:b"], ["tok:b"]))
+        self.assertEqual(tr.chain_depth("tok:c"), 3)
+        self.assertEqual(tr.records["tok:a"].enabled_acquisitions, ["tok:b"])
+
+        # 2. Full 4-stage compounding chain (A,B -> C -> D,M -> 2D) verifies end-to-end!
+        res = run_compounding_chain()
+        self.assertTrue(res["compounding_chain_verified"])
+        self.assertGreaterEqual(res["max_lineage_chain_depth"], 3)
+        self.assertTrue(res["stage_checks"]["stage2_C_enabled_by_AB"])
+        self.assertTrue(res["stage_checks"]["stage3_D_enabled_by_C"])
+        self.assertTrue(res["stage_checks"]["stage3_M_enabled_by_C"])
+        self.assertTrue(res["stage_checks"]["stage4_2D_enabled_by_D"])
+
 
 if __name__ == "__main__":
     unittest.main()

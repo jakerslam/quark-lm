@@ -1,0 +1,90 @@
+{
+  "experiment": "cycle35_boolean_chain_and_autopsy",
+  "xor_discovered": true,
+  "xor_token": "tok:learn:e79b638a1d3248d98fed",
+  "xor_expr": "AND(NOT(AND(VAR('a'), VAR('b'))), OR(VAR('a'), VAR('b')))",
+  "budgets": [
+    {
+      "budget": 400,
+      "xor_and_not_with": {
+        "solved": false,
+        "evals": 400,
+        "calls": [],
+        "expr": null
+      },
+      "xor_and_not_abl": {
+        "solved": false,
+        "evals": 400,
+        "expr": null
+      },
+      "parity3_with": {
+        "solved": false,
+        "evals": 400,
+        "calls": [],
+        "expr": null
+      },
+      "parity3_abl": {
+        "solved": false,
+        "evals": 400,
+        "expr": null
+      }
+    },
+    {
+      "budget": 800,
+      "xor_and_not_with": {
+        "solved": false,
+        "evals": 800,
+        "calls": [],
+        "expr": null
+      },
+      "xor_and_not_abl": {
+        "solved": false,
+        "evals": 434,
+        "expr": null
+      },
+      "parity3_with": {
+        "solved": true,
+        "evals": 773,
+        "calls": [
+          "tok:learn:e79b638a1d3248d98fed"
+        ],
+        "expr": "CALL('tok:learn:e79b638a1d3248d98fed', CALL('tok:learn:e79b638a1d3248d98fed', VAR('a'), VAR('b')), VAR('c'))"
+      },
+      "parity3_abl": {
+        "solved": false,
+        "evals": 434,
+        "expr": null
+      }
+    },
+    {
+      "budget": 1500,
+      "xor_and_not_with": {
+        "solved": true,
+        "evals": 889,
+        "calls": [
+          "tok:learn:e79b638a1d3248d98fed"
+        ],
+        "expr": "CALL('tok:learn:e79b638a1d3248d98fed', OR(CALL('tok:learn:e79b638a1d3248d98fed', VAR('a'), VAR('b')), VAR('c')), VAR('c'))"
+      },
+      "xor_and_not_abl": {
+        "solved": false,
+        "evals": 434,
+        "expr": null
+      },
+      "parity3_with": {
+        "solved": true,
+        "evals": 773,
+        "calls": [
+          "tok:learn:e79b638a1d3248d98fed"
+        ],
+        "expr": "CALL('tok:learn:e79b638a1d3248d98fed', CALL('tok:learn:e79b638a1d3248d98fed', VAR('a'), VAR('b')), VAR('c'))"
+      },
+      "parity3_abl": {
+        "solved": false,
+        "evals": 434,
+        "expr": null
+      }
+    }
+  ],
+  "xor_enabled_downstream": true
+}

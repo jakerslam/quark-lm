@@ -1,0 +1,31 @@
+{
+  "cycle": 35,
+  "baseline": "e60770a",
+  "title": "Intellectual Compounding and Progressive Intelligence Acquisition",
+  "compounding_chain_verified": true,
+  "max_lineage_chain_depth": 3,
+  "stage_checks": {
+    "stage1_A_acquired": true,
+    "stage1_B_acquired": true,
+    "stage2_C_enabled_by_AB": true,
+    "stage3_D_enabled_by_C": true,
+    "stage3_M_enabled_by_C": true,
+    "stage4_2D_enabled_by_D": true
+  },
+  "curriculum_diversity_at_30": {
+    "A_saturated": {
+      "mean_accuracy": 0.1111,
+      "mean_evaluated": 1728.7,
+      "mean_used_acquired": 0.67,
+      "mean_tokens": 6
+    },
+    "B_progressive": {
+      "mean_accuracy": 0.1111,
+      "mean_evaluated": 1601,
+      "mean_used_acquired": 0.67,
+      "mean_tokens": 7
+    }
+  },
+  "boolean_xor_discovered": true,
+  "boolean_xor_enabled_downstream": true
+}
