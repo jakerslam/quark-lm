@@ -1,0 +1,65 @@
+{
+  "n_problems": 500,
+  "leak_free_demo_only": true,
+  "macros_learned": 10,
+  "overall_fresh_solve": 1,
+  "overall_cum_solve": 0.996,
+  "overall_fresh_mean_evals": 163.6,
+  "overall_cum_mean_evals": 88.6,
+  "overall_eval_speedup": 1.85,
+  "overall_fresh_mean_prim_ops": 434.4,
+  "overall_cum_mean_prim_ops": 231.9,
+  "overall_prim_op_speedup": 1.87,
+  "buckets": {
+    "1-100": {
+      "fresh_solve": 1,
+      "cum_solve": 0.98,
+      "fresh_mean_evals": 161.4,
+      "cum_mean_evals": 108.4,
+      "eval_speedup": 1.49,
+      "fresh_mean_prim_ops": 426.7,
+      "cum_mean_prim_ops": 298.1,
+      "prim_op_speedup": 1.43
+    },
+    "101-200": {
+      "fresh_solve": 1,
+      "cum_solve": 1,
+      "fresh_mean_evals": 168.7,
+      "cum_mean_evals": 76.9,
+      "eval_speedup": 2.19,
+      "fresh_mean_prim_ops": 450.1,
+      "cum_mean_prim_ops": 195.4,
+      "prim_op_speedup": 2.3
+    },
+    "201-300": {
+      "fresh_solve": 1,
+      "cum_solve": 1,
+      "fresh_mean_evals": 154.8,
+      "cum_mean_evals": 81.9,
+      "eval_speedup": 1.89,
+      "fresh_mean_prim_ops": 408.1,
+      "cum_mean_prim_ops": 208.0,
+      "prim_op_speedup": 1.96
+    },
+    "301-400": {
+      "fresh_solve": 1,
+      "cum_solve": 1,
+      "fresh_mean_evals": 169.4,
+      "cum_mean_evals": 99.4,
+      "eval_speedup": 1.7,
+      "fresh_mean_prim_ops": 450.5,
+      "cum_mean_prim_ops": 261.8,
+      "prim_op_speedup": 1.72
+    },
+    "401-500": {
+      "fresh_solve": 1,
+      "cum_solve": 1,
+      "fresh_mean_evals": 163.5,
+      "cum_mean_evals": 76.6,
+      "eval_speedup": 2.13,
+      "fresh_mean_prim_ops": 436.7,
+      "cum_mean_prim_ops": 196.0,
+      "prim_op_speedup": 2.23
+    }
+  }
+}

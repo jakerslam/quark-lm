@@ -1,0 +1,123 @@
+{
+  "cycle": "autoresearch_cycle_8",
+  "ceiling_v2": {
+    "L1_single_op": {
+      "flat_bfs_solve_rate": 1,
+      "cognitive_v2_solve_rate": 1,
+      "cognitive_v2_mean_evals": 3.2,
+      "cognitive_v2_mean_prim_ops": 7.2,
+      "example_ast": "seq(rot90)"
+    },
+    "L2_two_op": {
+      "flat_bfs_solve_rate": 1,
+      "cognitive_v2_solve_rate": 1,
+      "cognitive_v2_mean_evals": 10.5,
+      "cognitive_v2_mean_prim_ops": 21,
+      "example_ast": "seq(M_rot90_flip_h)"
+    },
+    "L3_three_op": {
+      "flat_bfs_solve_rate": 1,
+      "cognitive_v2_solve_rate": 0.75,
+      "cognitive_v2_mean_evals": 248.5,
+      "cognitive_v2_mean_prim_ops": 793,
+      "example_ast": "seq(swap_12,M_rot90_flip_h)"
+    },
+    "L4_object_specific": {
+      "flat_bfs_solve_rate": 0,
+      "cognitive_v2_solve_rate": 1,
+      "cognitive_v2_mean_evals": 706.2,
+      "cognitive_v2_mean_prim_ops": 2493.2,
+      "example_ast": "APPLY(rot90, SELECT(color==1))"
+    },
+    "L5_conditional": {
+      "flat_bfs_solve_rate": 0,
+      "cognitive_v2_solve_rate": 1,
+      "cognitive_v2_mean_evals": 719,
+      "cognitive_v2_mean_prim_ops": 2547,
+      "example_ast": "IF(present(3), rot90, flip_h)"
+    },
+    "L6_depth4_comp": {
+      "flat_bfs_solve_rate": 0,
+      "cognitive_v2_solve_rate": 0.75,
+      "cognitive_v2_mean_evals": 403.5,
+      "cognitive_v2_mean_prim_ops": 1328.5,
+      "example_ast": "seq(M_rot90_shift_r,M_swap_12_gravity)"
+    }
+  },
+  "cumulative_500": {
+    "n_problems": 500,
+    "leak_free_demo_only": true,
+    "macros_learned": 10,
+    "overall_fresh_solve": 1,
+    "overall_cum_solve": 0.996,
+    "overall_fresh_mean_evals": 163.6,
+    "overall_cum_mean_evals": 88.6,
+    "overall_eval_speedup": 1.85,
+    "overall_fresh_mean_prim_ops": 434.4,
+    "overall_cum_mean_prim_ops": 231.9,
+    "overall_prim_op_speedup": 1.87,
+    "buckets": {
+      "1-100": {
+        "fresh_solve": 1,
+        "cum_solve": 0.98,
+        "fresh_mean_evals": 161.4,
+        "cum_mean_evals": 108.4,
+        "eval_speedup": 1.49,
+        "fresh_mean_prim_ops": 426.7,
+        "cum_mean_prim_ops": 298.1,
+        "prim_op_speedup": 1.43
+      },
+      "101-200": {
+        "fresh_solve": 1,
+        "cum_solve": 1,
+        "fresh_mean_evals": 168.7,
+        "cum_mean_evals": 76.9,
+        "eval_speedup": 2.19,
+        "fresh_mean_prim_ops": 450.1,
+        "cum_mean_prim_ops": 195.4,
+        "prim_op_speedup": 2.3
+      },
+      "201-300": {
+        "fresh_solve": 1,
+        "cum_solve": 1,
+        "fresh_mean_evals": 154.8,
+        "cum_mean_evals": 81.9,
+        "eval_speedup": 1.89,
+        "fresh_mean_prim_ops": 408.1,
+        "cum_mean_prim_ops": 208.0,
+        "prim_op_speedup": 1.96
+      },
+      "301-400": {
+        "fresh_solve": 1,
+        "cum_solve": 1,
+        "fresh_mean_evals": 169.4,
+        "cum_mean_evals": 99.4,
+        "eval_speedup": 1.7,
+        "fresh_mean_prim_ops": 450.5,
+        "cum_mean_prim_ops": 261.8,
+        "prim_op_speedup": 1.72
+      },
+      "401-500": {
+        "fresh_solve": 1,
+        "cum_solve": 1,
+        "fresh_mean_evals": 163.5,
+        "cum_mean_evals": 76.6,
+        "eval_speedup": 2.13,
+        "fresh_mean_prim_ops": 436.7,
+        "cum_mean_prim_ops": 196.0,
+        "prim_op_speedup": 2.23
+      }
+    }
+  },
+  "semantic_codec_v1": {
+    "exception_round_trip_ok": true,
+    "paraphrase_inversion_ok": true,
+    "unsupported_rejected_ok": true,
+    "en_true": "Yes, rebound is true (1 step(s)).",
+    "es_true": "S\u00ed, rebound es verdadero (1 paso(s)).",
+    "en_exception_unknown": "Unknown: insufficient evidence to determine rebound.",
+    "es_exception_unknown": "Desconocido: evidencia insuficiente para determinar rebound.",
+    "en_disputed": "Disputed: rebound is both derived and explicitly negated.",
+    "es_disputed": "En disputa: rebound se deriva y tambi\u00e9n est\u00e1 negado."
+  }
+}

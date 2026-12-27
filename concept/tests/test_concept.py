@@ -516,6 +516,32 @@ class TestQuarkConcept(unittest.TestCase):
         ceiling_tasks = generate_ceiling_tasks(seed=77)
         self.assertEqual(len({t.level for t in ceiling_tasks}), 6)
 
+    def test_autoresearch_cycle8_cognitive_primitives_and_codec_v1(self) -> None:
+        from concept.benchmarks.intelligence.arc_ceiling import generate_ceiling_tasks
+        from concept.benchmarks.intelligence.arc_procedural import PRIMITIVE_OPS
+        from concept.benchmarks.intelligence.cognitive_dsl import solve_cognitive_staged
+        from concept.codec.semantic_codec_v1 import parse_relation_v1, parse_rule_v1, render_rule_en_v1
+
+        base_lib = {n: (f, 1) for n, f in PRIMITIVE_OPS.items()}
+        tasks = generate_ceiling_tasks(seed=77)
+        t_l4 = [t for t in tasks if t.level == 4][0]
+        t_l5 = [t for t in tasks if t.level == 5][0]
+        p4, ast4, c4 = solve_cognitive_staged(t_l4.demos, t_l4.test_in, base_lib, colors=(1, 2, 3))
+        self.assertEqual(p4, t_l4.test_out)
+        self.assertIn("APPLY(", ast4)
+        self.assertGreater(c4.primitive_ops_executed, 0)
+
+        p5, ast5, _ = solve_cognitive_staged(t_l5.demos, t_l5.test_in, base_lib, colors=(1, 2, 3))
+        self.assertEqual(p5, t_l5.test_out)
+        self.assertIn("IF(", ast5)
+
+        # Semantic Codec V1: exceptions, paraphrase inversion, explicit UNSUPPORTED
+        r = parse_rule_v1("If elastic and collision then rebound unless frozen.", "r_exc")
+        self.assertIsNotNone(r)
+        self.assertEqual(render_rule_en_v1(r), "If collision and elastic then rebound unless frozen.")
+        self.assertEqual(parse_relation_v1("BoxA contains BoxB."), parse_relation_v1("BoxB is inside BoxA."))
+        self.assertIsNone(parse_rule_v1("Not a valid rule sentence.", "bad"))
+
 
 if __name__ == "__main__":
     unittest.main()

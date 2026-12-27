@@ -1,0 +1,44 @@
+{
+  "L1_single_op": {
+    "flat_bfs_solve_rate": 1,
+    "cognitive_v2_solve_rate": 1,
+    "cognitive_v2_mean_evals": 3.2,
+    "cognitive_v2_mean_prim_ops": 7.2,
+    "example_ast": "seq(rot90)"
+  },
+  "L2_two_op": {
+    "flat_bfs_solve_rate": 1,
+    "cognitive_v2_solve_rate": 1,
+    "cognitive_v2_mean_evals": 10.5,
+    "cognitive_v2_mean_prim_ops": 21,
+    "example_ast": "seq(M_rot90_flip_h)"
+  },
+  "L3_three_op": {
+    "flat_bfs_solve_rate": 1,
+    "cognitive_v2_solve_rate": 0.75,
+    "cognitive_v2_mean_evals": 248.5,
+    "cognitive_v2_mean_prim_ops": 793,
+    "example_ast": "seq(swap_12,M_rot90_flip_h)"
+  },
+  "L4_object_specific": {
+    "flat_bfs_solve_rate": 0,
+    "cognitive_v2_solve_rate": 1,
+    "cognitive_v2_mean_evals": 706.2,
+    "cognitive_v2_mean_prim_ops": 2493.2,
+    "example_ast": "APPLY(rot90, SELECT(color==1))"
+  },
+  "L5_conditional": {
+    "flat_bfs_solve_rate": 0,
+    "cognitive_v2_solve_rate": 1,
+    "cognitive_v2_mean_evals": 719,
+    "cognitive_v2_mean_prim_ops": 2547,
+    "example_ast": "IF(present(3), rot90, flip_h)"
+  },
+  "L6_depth4_comp": {
+    "flat_bfs_solve_rate": 0,
+    "cognitive_v2_solve_rate": 0.75,
+    "cognitive_v2_mean_evals": 403.5,
+    "cognitive_v2_mean_prim_ops": 1328.5,
+    "example_ast": "seq(M_rot90_shift_r,M_swap_12_gravity)"
+  }
+}

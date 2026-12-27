@@ -1,0 +1,11 @@
+{
+  "exception_round_trip_ok": true,
+  "paraphrase_inversion_ok": true,
+  "unsupported_rejected_ok": true,
+  "en_true": "Yes, rebound is true (1 step(s)).",
+  "es_true": "S\u00ed, rebound es verdadero (1 paso(s)).",
+  "en_exception_unknown": "Unknown: insufficient evidence to determine rebound.",
+  "es_exception_unknown": "Desconocido: evidencia insuficiente para determinar rebound.",
+  "en_disputed": "Disputed: rebound is both derived and explicitly negated.",
+  "es_disputed": "En disputa: rebound se deriva y tambi\u00e9n est\u00e1 negado."
+}
