@@ -1,0 +1,11 @@
+{
+  "discovered_pair": [
+    0,
+    1
+  ],
+  "matches_true_hidden_pair": true,
+  "positive_support": 48,
+  "task2_unobs_acc_no_abstraction": 1.0,
+  "task2_unobs_acc_random_abstraction": 1.0,
+  "task2_unobs_acc_discovered_abstraction": 1.0
+}

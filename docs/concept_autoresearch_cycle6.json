@@ -1,0 +1,79 @@
+{
+  "cycle": "autoresearch_cycle_6",
+  "symbolic_noise_robustness": {
+    "noise=0.00": {
+      "exact_consistent_sym": 1.0,
+      "min_disagreement_sym": 1.0,
+      "diff_rule_slots": 1.0
+    },
+    "noise=0.05": {
+      "exact_consistent_sym": 0.6,
+      "min_disagreement_sym": 0.9792,
+      "diff_rule_slots": 0.9458
+    },
+    "noise=0.10": {
+      "exact_consistent_sym": 0.5333,
+      "min_disagreement_sym": 0.9812,
+      "diff_rule_slots": 0.9292
+    },
+    "noise=0.15": {
+      "exact_consistent_sym": 0.5333,
+      "min_disagreement_sym": 0.9625,
+      "diff_rule_slots": 0.9271
+    },
+    "noise=0.20": {
+      "exact_consistent_sym": 0.5,
+      "min_disagreement_sym": 0.9125,
+      "diff_rule_slots": 0.8646
+    }
+  },
+  "arc_procedural": {
+    "n_tasks_by_split": {
+      "1op": 8,
+      "2op": 16,
+      "3op_ood": 12
+    },
+    "fresh_library": {
+      "1op": {
+        "exact_grid_solve_rate": 1,
+        "mean_programs_evaluated": 4.5
+      },
+      "2op": {
+        "exact_grid_solve_rate": 1,
+        "mean_programs_evaluated": 31.9
+      },
+      "3op_ood": {
+        "exact_grid_solve_rate": 1,
+        "mean_programs_evaluated": 204
+      }
+    },
+    "discovered_2op_macros": 15,
+    "library_reuse_3op_ood": {
+      "exact_grid_solve_rate": 1,
+      "mean_programs_evaluated": 136.2
+    }
+  },
+  "abstraction_utility": {
+    "discovered_pair": [
+      0,
+      1
+    ],
+    "matches_true_hidden_pair": true,
+    "positive_support": 48,
+    "task2_unobs_acc_no_abstraction": 1.0,
+    "task2_unobs_acc_random_abstraction": 1.0,
+    "task2_unobs_acc_discovered_abstraction": 1.0
+  },
+  "active_learning_v3": {
+    "random": {
+      "mean_queries_to_identify": 10.87,
+      "median_queries_to_identify": 10.0,
+      "identified_within_8_rate": 0.1333
+    },
+    "version_space_info_gain": {
+      "mean_queries_to_identify": 6.67,
+      "median_queries_to_identify": 7.0,
+      "identified_within_8_rate": 1.0
+    }
+  }
+}

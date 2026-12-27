@@ -1,0 +1,12 @@
+{
+  "random": {
+    "mean_queries_to_identify": 10.87,
+    "median_queries_to_identify": 10.0,
+    "identified_within_8_rate": 0.1333
+  },
+  "version_space_info_gain": {
+    "mean_queries_to_identify": 6.67,
+    "median_queries_to_identify": 7.0,
+    "identified_within_8_rate": 1.0
+  }
+}

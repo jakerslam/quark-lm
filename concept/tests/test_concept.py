@@ -472,6 +472,23 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertNotIn("macro_AB_W", eng.rules)
         self.assertEqual(eng.query_indexed({"A", "Z"}, "W").status, "unknown")
 
+    def test_autoresearch_cycle6_arc_procedural_synthesis(self) -> None:
+        from concept.benchmarks.intelligence.arc_procedural import (
+            PRIMITIVE_OPS,
+            generate_arc_procedural_tasks,
+            solve_program_bfs,
+        )
+
+        tasks = generate_arc_procedural_tasks(seed=42)
+        t_1op = [t for t in tasks if t.split == "1op"][0]
+        t_3op = [t for t in tasks if t.split == "3op_ood"][0]
+        pred1, prog1, _ = solve_program_bfs(t_1op, PRIMITIVE_OPS, max_depth=2, max_evals=100)
+        self.assertEqual(pred1, t_1op.test_out)
+        self.assertEqual(len(prog1), 1)
+        pred3, prog3, _ = solve_program_bfs(t_3op, PRIMITIVE_OPS, max_depth=3, max_evals=700)
+        self.assertEqual(pred3, t_3op.test_out)
+        self.assertIsNotNone(prog3)
+
 
 if __name__ == "__main__":
     unittest.main()

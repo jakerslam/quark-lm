@@ -1,0 +1,26 @@
+{
+  "n_tasks_by_split": {
+    "1op": 8,
+    "2op": 16,
+    "3op_ood": 12
+  },
+  "fresh_library": {
+    "1op": {
+      "exact_grid_solve_rate": 1,
+      "mean_programs_evaluated": 4.5
+    },
+    "2op": {
+      "exact_grid_solve_rate": 1,
+      "mean_programs_evaluated": 31.9
+    },
+    "3op_ood": {
+      "exact_grid_solve_rate": 1,
+      "mean_programs_evaluated": 204
+    }
+  },
+  "discovered_2op_macros": 15,
+  "library_reuse_3op_ood": {
+    "exact_grid_solve_rate": 1,
+    "mean_programs_evaluated": 136.2
+  }
+}

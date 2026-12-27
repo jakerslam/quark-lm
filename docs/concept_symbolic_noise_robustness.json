@@ -1,0 +1,27 @@
+{
+  "noise=0.00": {
+    "exact_consistent_sym": 1.0,
+    "min_disagreement_sym": 1.0,
+    "diff_rule_slots": 1.0
+  },
+  "noise=0.05": {
+    "exact_consistent_sym": 0.6,
+    "min_disagreement_sym": 0.9792,
+    "diff_rule_slots": 0.9458
+  },
+  "noise=0.10": {
+    "exact_consistent_sym": 0.5333,
+    "min_disagreement_sym": 0.9812,
+    "diff_rule_slots": 0.9292
+  },
+  "noise=0.15": {
+    "exact_consistent_sym": 0.5333,
+    "min_disagreement_sym": 0.9625,
+    "diff_rule_slots": 0.9271
+  },
+  "noise=0.20": {
+    "exact_consistent_sym": 0.5,
+    "min_disagreement_sym": 0.9125,
+    "diff_rule_slots": 0.8646
+  }
+}
