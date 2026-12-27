@@ -1,0 +1,8 @@
+{
+  "status_no_val_demos": "discovered_unvalidated",
+  "status_bad_val_demos": "validation_failed",
+  "status_good_val_demos": "promoted_validated",
+  "mixed_lib_tokens": 3,
+  "visual_solved_of_4": 4,
+  "false_quant_retrievals": 0
+}

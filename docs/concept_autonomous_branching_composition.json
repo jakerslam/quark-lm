@@ -1,0 +1,65 @@
+{
+  "cap_A_status": "promoted_validated",
+  "cap_B_status": "promoted_validated",
+  "fresh_solved": true,
+  "fresh_cands": 364,
+  "experienced_solved": true,
+  "experienced_expr": "ADD(CALL('tok:bu_double', VAR('x')), CALL('tok:bu_plus3', VAR('y')))",
+  "experienced_cands": 483,
+  "used_tokens": [
+    "tok:bu_double",
+    "tok:bu_plus3"
+  ],
+  "actual_ast_dependencies": [
+    "prim:math.add",
+    "tok:bu_double",
+    "tok:bu_plus3"
+  ],
+  "live_trace_unseen_fraction": [
+    [
+      "CALL",
+      "tok:bu_double(ExprNode(op='VAR', args=('x',)))"
+    ],
+    [
+      "VAR",
+      "x=5/2"
+    ],
+    [
+      "CALL",
+      "tok:bu_plus3(ExprNode(op='VAR', args=('y',)))"
+    ],
+    [
+      "VAR",
+      "y=7/2"
+    ]
+  ],
+  "cross_process_restore": {
+    "ok": true,
+    "result": "23/2",
+    "trace": [
+      [
+        "CALL",
+        "tok:bu_branch_AB()"
+      ],
+      [
+        "CALL",
+        "tok:bu_double(ExprNode(op='VAR', args=('x',)))"
+      ],
+      [
+        "VAR",
+        "x=5/2"
+      ],
+      [
+        "CALL",
+        "tok:bu_plus3(ExprNode(op='VAR', args=('y',)))"
+      ],
+      [
+        "VAR",
+        "y=7/2"
+      ]
+    ],
+    "torch": false,
+    "serialized_bytes": 1878,
+    "status": "promoted_validated"
+  }
+}

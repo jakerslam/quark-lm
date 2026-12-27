@@ -1,0 +1,129 @@
+{
+  "cycle": "autoresearch_cycle_22",
+  "gate_a_generalized_synthesis": {
+    "cycle21_solved": 0,
+    "bottom_up_solved": 3,
+    "total": 4,
+    "tasks": [
+      {
+        "task": "nested_multivar",
+        "target": "MUL(ADD(VAR('x'), CONST(2)), VAR('y'))",
+        "cycle21_solved": false,
+        "cycle21_cands": 529,
+        "bottom_up_solved": true,
+        "bottom_up_found": "ADD(ADD(VAR('y'), VAR('y')), MUL(VAR('x'), VAR('y')))",
+        "bottom_up_cands": 626,
+        "bottom_up_pruned_equiv": 271,
+        "unseen_expected": "44"
+      },
+      {
+        "task": "rational_div",
+        "target": "DIV(SUB(VAR('x'), VAR('y')), CONST(2))",
+        "cycle21_solved": false,
+        "cycle21_cands": 529,
+        "bottom_up_solved": false,
+        "bottom_up_found": null,
+        "bottom_up_cands": 4000,
+        "bottom_up_pruned_equiv": 1996,
+        "unseen_expected": "5/2"
+      },
+      {
+        "task": "nonlinear_xy_x",
+        "target": "ADD(MUL(VAR('x'), VAR('y')), VAR('x'))",
+        "cycle21_solved": false,
+        "cycle21_cands": 529,
+        "bottom_up_solved": true,
+        "bottom_up_found": "ADD(VAR('x'), MUL(VAR('x'), VAR('y')))",
+        "bottom_up_cands": 121,
+        "bottom_up_pruned_equiv": 42,
+        "unseen_expected": "45"
+      },
+      {
+        "task": "quadratic_x2_y",
+        "target": "SUB(MUL(VAR('x'), VAR('x')), VAR('y'))",
+        "cycle21_solved": false,
+        "cycle21_cands": 529,
+        "bottom_up_solved": true,
+        "bottom_up_found": "SUB(MUL(VAR('x'), VAR('x')), VAR('y'))",
+        "bottom_up_cands": 3587,
+        "bottom_up_pruned_equiv": 1812,
+        "unseen_expected": "77"
+      }
+    ]
+  },
+  "gate_b_autonomous_branching": {
+    "cap_A_status": "promoted_validated",
+    "cap_B_status": "promoted_validated",
+    "fresh_solved": true,
+    "fresh_cands": 364,
+    "experienced_solved": true,
+    "experienced_expr": "ADD(CALL('tok:bu_double', VAR('x')), CALL('tok:bu_plus3', VAR('y')))",
+    "experienced_cands": 483,
+    "used_tokens": [
+      "tok:bu_double",
+      "tok:bu_plus3"
+    ],
+    "actual_ast_dependencies": [
+      "prim:math.add",
+      "tok:bu_double",
+      "tok:bu_plus3"
+    ],
+    "live_trace_unseen_fraction": [
+      [
+        "CALL",
+        "tok:bu_double(ExprNode(op='VAR', args=('x',)))"
+      ],
+      [
+        "VAR",
+        "x=5/2"
+      ],
+      [
+        "CALL",
+        "tok:bu_plus3(ExprNode(op='VAR', args=('y',)))"
+      ],
+      [
+        "VAR",
+        "y=7/2"
+      ]
+    ],
+    "cross_process_restore": {
+      "ok": true,
+      "result": "23/2",
+      "trace": [
+        [
+          "CALL",
+          "tok:bu_branch_AB()"
+        ],
+        [
+          "CALL",
+          "tok:bu_double(ExprNode(op='VAR', args=('x',)))"
+        ],
+        [
+          "VAR",
+          "x=5/2"
+        ],
+        [
+          "CALL",
+          "tok:bu_plus3(ExprNode(op='VAR', args=('y',)))"
+        ],
+        [
+          "VAR",
+          "y=7/2"
+        ]
+      ],
+      "torch": false,
+      "serialized_bytes": 1878,
+      "status": "promoted_validated"
+    }
+  },
+  "gate_c_validation_and_stability": {
+    "status_no_val_demos": "discovered_unvalidated",
+    "status_bad_val_demos": "validation_failed",
+    "status_good_val_demos": "promoted_validated",
+    "mixed_lib_tokens": 3,
+    "visual_solved_of_4": 4,
+    "false_quant_retrievals": 0
+  },
+  "machine": "arm64",
+  "cpu_count": 11
+}

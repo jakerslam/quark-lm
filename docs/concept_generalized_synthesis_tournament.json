@@ -1,0 +1,51 @@
+{
+  "cycle21_solved": 0,
+  "bottom_up_solved": 3,
+  "total": 4,
+  "tasks": [
+    {
+      "task": "nested_multivar",
+      "target": "MUL(ADD(VAR('x'), CONST(2)), VAR('y'))",
+      "cycle21_solved": false,
+      "cycle21_cands": 529,
+      "bottom_up_solved": true,
+      "bottom_up_found": "ADD(ADD(VAR('y'), VAR('y')), MUL(VAR('x'), VAR('y')))",
+      "bottom_up_cands": 626,
+      "bottom_up_pruned_equiv": 271,
+      "unseen_expected": "44"
+    },
+    {
+      "task": "rational_div",
+      "target": "DIV(SUB(VAR('x'), VAR('y')), CONST(2))",
+      "cycle21_solved": false,
+      "cycle21_cands": 529,
+      "bottom_up_solved": false,
+      "bottom_up_found": null,
+      "bottom_up_cands": 4000,
+      "bottom_up_pruned_equiv": 1996,
+      "unseen_expected": "5/2"
+    },
+    {
+      "task": "nonlinear_xy_x",
+      "target": "ADD(MUL(VAR('x'), VAR('y')), VAR('x'))",
+      "cycle21_solved": false,
+      "cycle21_cands": 529,
+      "bottom_up_solved": true,
+      "bottom_up_found": "ADD(VAR('x'), MUL(VAR('x'), VAR('y')))",
+      "bottom_up_cands": 121,
+      "bottom_up_pruned_equiv": 42,
+      "unseen_expected": "45"
+    },
+    {
+      "task": "quadratic_x2_y",
+      "target": "SUB(MUL(VAR('x'), VAR('x')), VAR('y'))",
+      "cycle21_solved": false,
+      "cycle21_cands": 529,
+      "bottom_up_solved": true,
+      "bottom_up_found": "SUB(MUL(VAR('x'), VAR('x')), VAR('y'))",
+      "bottom_up_cands": 3587,
+      "bottom_up_pruned_equiv": 1812,
+      "unseen_expected": "77"
+    }
+  ]
+}

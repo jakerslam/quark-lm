@@ -1115,6 +1115,42 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertEqual(ret, 0)
         self.assertEqual(res.predicted, o)
 
+    def test_autoresearch_cycle22_bottom_up_and_branching(self) -> None:
+        from fractions import Fraction
+        from concept.quantitative.bottom_up_synth import (
+            extract_actual_dependencies,
+            synthesize_bottom_up,
+            validate_and_register_token,
+        )
+        from concept.quantitative.engine import eval_math_expr
+        from concept.tokens.anti_unify import ExprNode, ParamVar
+        from concept.tokens.cognitive_token_lib import CognitiveTokenLibrary
+
+        # 1. Generalized bottom-up synthesis discovers non-linear x*y + x (impossible in Cycle 21!)
+        envs = [{"x": 2, "y": 3}, {"x": 5, "y": 1}, {"x": 4, "y": 2}]
+        target = ExprNode("ADD", (ExprNode("MUL", (ExprNode("VAR", ("x",)), ExprNode("VAR", ("y",)))), ExprNode("VAR", ("x",))))
+        demos = [(e, eval_math_expr(target, e)) for e in envs]
+        res = synthesize_bottom_up(demos, var_names=("x", "y"), const_pool=(1, 2, 3), max_depth=2, max_candidates=1000)
+        self.assertIsNotNone(res.expr)
+        self.assertEqual(eval_math_expr(res.expr, {"x": 9, "y": 4}), Fraction(45))
+
+        # 2. Explicit validation statuses
+        lib = CognitiveTokenLibrary()
+        self.assertEqual(validate_and_register_token(lib, "tok:u", ExprNode("ADD", (ParamVar("v"), 1)), ("v",), None), "discovered_unvalidated")
+        self.assertEqual(validate_and_register_token(lib, "tok:f", ExprNode("ADD", (ParamVar("v"), 1)), ("v",), [({"v": 2}, 99)]), "validation_failed")
+        self.assertEqual(validate_and_register_token(lib, "tok:dbl", ExprNode("MUL", (ParamVar("v"), ExprNode("CONST", (2,)))), ("v",), [({"v": 3}, 6)]), "promoted_validated")
+        self.assertEqual(validate_and_register_token(lib, "tok:p3", ExprNode("ADD", (ParamVar("v"), ExprNode("CONST", (3,)))), ("v",), [({"v": 4}, 7)]), "promoted_validated")
+
+        # 3. Autonomous branching composition ADD(CALL(dbl, x), CALL(p3, y)) with exact derived deps
+        tgt_b = ExprNode("ADD", (ExprNode("MUL", (ExprNode("VAR", ("x",)), 2)), ExprNode("ADD", (ExprNode("VAR", ("y",)), 3))))
+        db = [(e, eval_math_expr(tgt_b, e)) for e in [{"x": 1, "y": 2}, {"x": 3, "y": 4}, {"x": 5, "y": 1}, {"x": 2, "y": 6}]]
+        rb = synthesize_bottom_up(db, var_names=("x", "y"), const_pool=(1, 2, 3), token_lib=lib, max_depth=2, max_candidates=2000)
+        self.assertIsNotNone(rb.expr)
+        self.assertEqual(set(rb.used_tokens), {"tok:dbl", "tok:p3"})
+        self.assertIn("tok:dbl", extract_actual_dependencies(rb.expr))
+        self.assertIn("tok:p3", extract_actual_dependencies(rb.expr))
+        self.assertEqual(eval_math_expr(rb.expr, {"x": Fraction(5, 2), "y": Fraction(7, 2)}, lib), Fraction(23, 2))
+
 
 if __name__ == "__main__":
     unittest.main()
