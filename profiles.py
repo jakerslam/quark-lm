@@ -66,6 +66,18 @@ QUARK_PROFILES: dict[str, dict[str, Any]] = {
             "engram_dim": 64,
         },
     },
+    "v5": {
+        "description": "Campaign VI Pareto-optimal V5 winner: Parallel Residual + XSA + Hashed N-gram + Engram (6.58M unique params).",
+        "overrides": {
+            "use_parallel_resid": True,
+            "use_xsa": True,
+            "use_ngram_emb": True,
+            "use_engram": True,
+            "ngram_buckets": 2053,
+            "engram_slots": 4099,
+            "engram_dim": 64,
+        },
+    },
     "golf": {
         "description": "Parameter Golf candidate: SmearGate + XSA + Gated Attn + QK-Gain + Partial RoPE + BigramHash + Engram.",
         "overrides": {

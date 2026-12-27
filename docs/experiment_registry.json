@@ -1,6 +1,26 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "leaderboards": ["parameter_golf", "compute_golf", "data_golf", "intelligence_golf"],
+  "corrections": [
+    {
+      "date": "2026-12-26",
+      "campaign": "Core Campaign VI",
+      "field": "total_params / active_params",
+      "affected_ids": ["quark-micro-v3-step5000", "quark-micro-v4-edu-step15000"],
+      "previous_value": 7442060,
+      "corrected_value": 6393484,
+      "reason": "Previous script summed state_dict tensors, double-counting tied token_embedding.weight and language_model_head.weight (+4096 * 256 = 1,048,576)."
+    },
+    {
+      "date": "2026-12-26",
+      "campaign": "Core Campaign VI",
+      "field": "val_bpb / step",
+      "affected_ids": ["quark-micro-v4-edu-step15000"],
+      "previous_value": {"step": 13400, "val_loss": 2.3387, "val_bpb": 1.486},
+      "corrected_value": {"best_step": 13400, "best_val_loss": 2.3387, "best_val_bpb": 1.474, "final_step": 15000, "final_val_loss": 2.357, "final_val_bpb": 1.486},
+      "reason": "Separated best saved checkpoint metrics (step 13400) from final training step metrics (step 15000)."
+    }
+  ],
   "experiments": [
     {
       "id": "quark-wiki103-v2-step5000",
@@ -26,10 +46,14 @@
       "active_params": 3147712,
       "step": 5000,
       "planned_steps": 5000,
+      "best_step": 5000,
+      "final_step": 5000,
       "optimizer": "adamw",
       "train_loss": 2.290,
-      "val_loss": 2.276,
-      "val_bpb": 1.486,
+      "best_val_loss": 2.276,
+      "best_val_bpb": 1.486,
+      "final_val_loss": 2.276,
+      "final_val_bpb": 1.486,
       "notes": "Completed 5000 steps (resumed cleanly from step 3400 crash checkpoint). Zero overfitting."
     },
     {
@@ -55,15 +79,20 @@
         "use_value_emb": true,
         "dropout": 0.1
       },
-      "total_params": 7442060,
-      "active_params": 7442060,
+      "total_params": 6393484,
+      "active_params": 6393484,
+      "legacy_reported_params_double_counted": 7442060,
       "step": 5000,
       "planned_steps": 5000,
+      "best_step": 5000,
+      "final_step": 5000,
       "optimizer": "muon",
       "train_loss": 2.228,
-      "val_loss": 2.193,
-      "val_bpb": 1.443,
-      "notes": "MuonAdamW + Gated Attention + Value Embeddings + Residual Scaling. -0.083 val loss and -0.043 bpb vs v2 baseline."
+      "best_val_loss": 2.193,
+      "best_val_bpb": 1.443,
+      "final_val_loss": 2.193,
+      "final_val_bpb": 1.443,
+      "notes": "MuonAdamW + Gated Attention + Value Embeddings + Residual Scaling. Unique parameter count corrected from 7,442,060 to 6,393,484."
     },
     {
       "id": "quark-micro-v4-edu-step15000",
@@ -88,15 +117,20 @@
         "use_value_emb": true,
         "dropout": 0.1
       },
-      "total_params": 7442060,
-      "active_params": 7442060,
+      "total_params": 6393484,
+      "active_params": 6393484,
+      "legacy_reported_params_double_counted": 7442060,
       "step": 13400,
       "planned_steps": 15000,
+      "best_step": 13400,
+      "final_step": 15000,
       "optimizer": "muon",
       "train_loss": 2.304,
-      "val_loss": 2.3387,
-      "val_bpb": 1.486,
-      "notes": "Completed 15k steps (~123M tokens) on FineWeb-Edu; best saved checkpoint at step 13400 (val_loss 2.3387), final step 15000 val_loss 2.357 (bpb 1.486)."
+      "best_val_loss": 2.3387,
+      "best_val_bpb": 1.474,
+      "final_val_loss": 2.357,
+      "final_val_bpb": 1.486,
+      "notes": "Completed 15k steps (~122.88M processed tokens) on FineWeb-Edu. Best checkpoint saved at step 13400 (val_loss 2.3387, bpb 1.474); final step 15000 val_loss 2.357 (bpb 1.486). Unique params corrected from 7,442,060 to 6,393,484."
     }
   ]
 }

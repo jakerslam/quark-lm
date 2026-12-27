@@ -1,0 +1,26 @@
+{
+  "checkpoint": "artifacts/quark-micro-v4-edu.pt",
+  "unique_params": 6393484,
+  "serialized_bytes": 61843271,
+  "best_step": 13400,
+  "val_blocks_evaluated": 64,
+  "val_loss_64blk": 2.3634,
+  "val_bpb_64blk": 1.4897,
+  "perplexity_64blk": 10.63,
+  "prefill_128_ms": 9.3,
+  "decode_tok_per_s": 17.4,
+  "zero_shot_reasoning": {
+    "associative_recall:ood": 0.0,
+    "associative_recall:train": 0.0,
+    "contradiction:ood": 0.0,
+    "contradiction:train": 0.0,
+    "copy:ood": 0.0,
+    "copy:train": 0.0,
+    "mod_add:ood": 0.0,
+    "mod_add:train": 0.0,
+    "multihop:ood": 0.0,
+    "multihop:train": 0.0,
+    "var_bind:ood": 0.0,
+    "var_bind:train": 0.0
+  }
+}
