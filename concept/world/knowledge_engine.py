@@ -445,21 +445,23 @@ class MultiDomainKnowledgeEngine:
                 failed_cond_seen = inapplicable_here[0]
                 continue
 
-            # Enforce applicability conditions (FAIL CLOSED on unknown operators!)
+            # Enforce applicability conditions (FAIL CLOSED on unknown operators OR missing operands!)
             cond_bad = None
             cond_unsupported = None
             for cname, cop in p.conditions:
-                if cname in env_vals:
-                    ok, err = self._check_condition(env_vals[cname], cop, env_vals)
-                    if err is not None:
-                        if err.startswith("unsupported_condition"):
-                            cond_unsupported = f"{cname}:{err}"
-                        else:
-                            cond_bad = f"{cname} {cop} ({err})"
-                        break
-                    if not ok:
-                        cond_bad = f"{cname}{cop} (got {env_vals[cname]})"
-                        break
+                if cname not in env_vals:
+                    cond_unsupported = f"missing_condition_operand:{cname}"
+                    break
+                ok, err = self._check_condition(env_vals[cname], cop, env_vals)
+                if err is not None:
+                    if err.startswith("unsupported_condition"):
+                        cond_unsupported = f"{cname}:{err}"
+                    else:
+                        cond_bad = f"{cname} {cop} ({err})"
+                    break
+                if not ok:
+                    cond_bad = f"{cname}{cop} (got {env_vals[cname]})"
+                    break
             if cond_unsupported is not None:
                 unsupported_cond_seen = cond_unsupported
                 failed_cond_seen = cond_unsupported
@@ -585,6 +587,92 @@ class MultiDomainKnowledgeEngine:
         if failed_cond_seen and not missing_all:
             return KnowledgeQueryResult(entity_id, goal, "inapplicable", None, None, [], failed_cond_seen, examined, [], [])
         return KnowledgeQueryResult(entity_id, goal, "unknown", None, None, sorted(set(missing_all)), failed_cond_seen, examined, [], [])
+
+    def query_related_agg(
+        self,
+        entity_id: str,
+        rel_pred: str,
+        prop_name: str,
+        agg: str,
+        *,
+        expected: ValueT | None = None,
+        unit: str | None = None,
+    ) -> dict[str, Any]:
+        """Generic multi-entity aggregation over canonical `multi_relations`.
+
+        Supports: 'any_eq', 'all_eq', 'count', 'sum'.
+        Explicitly distinguishes incomplete information ('unknown') from a proven negative ('derived' False)!
+        """
+        targets = self.get_relations(entity_id, rel_pred)
+        if not targets:
+            return {"status": "unknown", "value": None, "targets": [], "missing": [f"rel:{entity_id}--{rel_pred}-->?"]}
+        if agg == "count":
+            return {"status": "derived", "value": len(targets), "targets": targets, "missing": []}
+
+        vals: list[ValueT] = []
+        missing: list[str] = []
+        for tid in targets:
+            qr = self.query(tid, prop_name)
+            if qr.status in ("fact", "derived", "conditional") and qr.value is not None:
+                if unit is not None and qr.value.unit != unit:
+                    missing.append(f"unit_mismatch:{tid}.{prop_name}:{qr.value.unit}!={unit}")
+                else:
+                    vals.append(qr.value.value)
+            else:
+                missing.append(f"{tid}.{prop_name}")
+
+        if agg == "sum":
+            if missing:
+                return {"status": "unknown", "value": None, "targets": targets, "missing": missing}
+            if not all(isinstance(v, Fraction) for v in vals):
+                return {"status": "unsupported_condition", "value": None, "targets": targets, "missing": ["non_numeric_sum"]}
+            total = sum((v for v in vals if isinstance(v, Fraction)), Fraction(0))
+            return {"status": "derived", "value": str(total), "unit": unit, "targets": targets, "missing": []}
+
+        if agg == "any_eq":
+            if any(v == expected for v in vals):
+                return {"status": "derived", "value": True, "targets": targets, "missing": missing}
+            if missing:
+                return {"status": "unknown", "value": None, "targets": targets, "missing": missing}
+            return {"status": "derived", "value": False, "targets": targets, "missing": []}
+
+        if agg == "all_eq":
+            if any(v != expected for v in vals):
+                return {"status": "derived", "value": False, "targets": targets, "missing": missing}
+            if missing:
+                return {"status": "unknown", "value": None, "targets": targets, "missing": missing}
+            return {"status": "derived", "value": True, "targets": targets, "missing": []}
+
+        return {"status": "unsupported_condition", "value": None, "targets": targets, "missing": [f"unknown_agg:{agg}"]}
+
+    def query_strict_contradictions(self, entity_id: str, goal: str) -> dict[str, Any]:
+        """Evaluate ALL applicable principles across ALL cost tiers (cost != truth!)."""
+        pids = self.principles_by_output.get(goal, [])
+        derived: list[dict[str, Any]] = []
+        rejected: list[dict[str, Any]] = []
+        for pid in sorted(pids):
+            p = self.principles[pid]
+            tmp = MultiDomainKnowledgeEngine(self.lib)
+            tmp.entities = self.entities
+            tmp.relations = self.relations
+            tmp.multi_relations = self.multi_relations
+            tmp.register_principle(p)
+            r = tmp.query(entity_id, goal, detect_contradictions=False)
+            if r.status in ("derived", "conditional") and r.value is not None:
+                derived.append({"principle_id": pid, "cost": p.cost, "value": str(r.value.value), "unit": r.value.unit})
+            else:
+                rejected.append({"principle_id": pid, "cost": p.cost, "status": r.status, "reason": r.failed_condition or r.missing})
+        distinct = sorted({d["value"] for d in derived})
+        return {
+            "entity_id": entity_id,
+            "goal": goal,
+            "applicable_count": len(derived),
+            "rejected_count": len(rejected),
+            "distinct_values": distinct,
+            "contradicted": len(distinct) > 1,
+            "applicable": derived,
+            "rejected": rejected,
+        }
 
     def apply_event(
         self,

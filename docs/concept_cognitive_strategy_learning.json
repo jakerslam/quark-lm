@@ -1,0 +1,56 @@
+{
+  "gate": "B_cognitive_strategy_learning",
+  "episodes_recorded": 18,
+  "strategy_json_bytes": 1660,
+  "top_intermediates": [
+    [
+      "CALL(tok:dbl:ADD(C(1),P(v0)))",
+      3
+    ],
+    [
+      "ADD(C(1),P(v0))",
+      3
+    ],
+    [
+      "CALL(tok:dbl:P(v0))",
+      3
+    ],
+    [
+      "CALL(tok:dbl:ADD(C(2),P(v0)))",
+      3
+    ],
+    [
+      "ADD(C(2),P(v0))",
+      3
+    ],
+    [
+      "MUL(P(v0),P(v0))",
+      3
+    ]
+  ],
+  "comparison": {
+    "fixed_signature": {
+      "solved": 2,
+      "total": 6,
+      "solve_rate": 0.3333,
+      "candidates": 1384,
+      "prim_executions": 7464
+    },
+    "deterministic_behavior": {
+      "solved": 3,
+      "total": 6,
+      "solve_rate": 0.5,
+      "candidates": 1278,
+      "prim_executions": 6372
+    },
+    "learned_contextual": {
+      "solved": 3,
+      "total": 6,
+      "solve_rate": 0.5,
+      "candidates": 1278,
+      "prim_executions": 6372
+    }
+  },
+  "learned_beats_fixed": true,
+  "learned_beats_deterministic": false
+}

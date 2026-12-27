@@ -1,46 +1,52 @@
 {
+  "benchmark": "complexity_frontier_v2",
   "budget": 250,
-  "unseen_colors": [
-    7,
-    8,
-    9
-  ],
   "levels": [
     {
-      "level": 1,
-      "fresh_solved": 3,
-      "fresh_total": 3,
-      "fresh_mean_cands": 19.0,
-      "experienced_solved": 3,
-      "experienced_total": 3,
-      "experienced_mean_cands": 8.0
+      "level": "L1_foundational",
+      "fresh_solved": true,
+      "fresh_cands": 4,
+      "selective_solved": true,
+      "selective_cands": 4,
+      "selective_used_tokens": [
+        "tok:dbl"
+      ]
     },
     {
-      "level": 2,
-      "fresh_solved": 0,
-      "fresh_total": 3,
-      "fresh_mean_cands": 250.0,
-      "experienced_solved": 3,
-      "experienced_total": 3,
-      "experienced_mean_cands": 10.7
+      "level": "L2_two_op",
+      "fresh_solved": true,
+      "fresh_cands": 39,
+      "selective_solved": true,
+      "selective_cands": 111,
+      "selective_used_tokens": [
+        "tok:dbl"
+      ]
     },
     {
-      "level": 3,
-      "fresh_solved": 0,
-      "fresh_total": 3,
-      "fresh_mean_cands": 250.0,
-      "experienced_solved": 3,
-      "experienced_total": 3,
-      "experienced_mean_cands": 6.7
+      "level": "L3_multivar",
+      "fresh_solved": true,
+      "fresh_cands": 62,
+      "selective_solved": true,
+      "selective_cands": 176,
+      "selective_used_tokens": []
     },
     {
-      "level": 4,
-      "fresh_solved": 0,
-      "fresh_total": 3,
-      "fresh_mean_cands": 250.0,
-      "experienced_solved": 3,
-      "experienced_total": 3,
-      "experienced_mean_cands": 2.7
+      "level": "L4_acquired_comp",
+      "fresh_solved": false,
+      "fresh_cands": 250,
+      "selective_solved": true,
+      "selective_cands": 209,
+      "selective_used_tokens": [
+        "tok:ratio"
+      ]
+    },
+    {
+      "level": "L5_deep_comp",
+      "fresh_solved": false,
+      "fresh_cands": 250,
+      "selective_solved": false,
+      "selective_cands": 250,
+      "selective_used_tokens": []
     }
   ]
 }

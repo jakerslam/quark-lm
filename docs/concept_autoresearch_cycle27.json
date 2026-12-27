@@ -1,0 +1,104 @@
+{
+  "cycle": 27,
+  "title": "Selective Cognitive Activation & Learning Productivity",
+  "c26_reproduced_c_acq": 30,
+  "gate_a_selective_activation": {
+    "passed": true,
+    "unrestricted": {
+      "solved": 4,
+      "total": 8,
+      "solve_rate": 0.5,
+      "candidates": 1642,
+      "prim_executions": 8796,
+      "call_executions": 7168,
+      "recursive_call_executions": 1900,
+      "mean_active_tokens": 24.0,
+      "solved_using_tokens": 2,
+      "rank_time_ms": 0.1204,
+      "total_time_ms": 151.6482
+    },
+    "adaptive_selective": {
+      "solved": 7,
+      "total": 8,
+      "solve_rate": 0.875,
+      "candidates": 1130,
+      "prim_executions": 5344,
+      "call_executions": 3328,
+      "recursive_call_executions": 560,
+      "mean_active_tokens": 23.62,
+      "solved_using_tokens": 4,
+      "rank_time_ms": 0.5927,
+      "total_time_ms": 276.5886
+    }
+  },
+  "gate_b_strategy_learning": {
+    "learned_beats_fixed": true,
+    "learned_beats_deterministic": false
+  },
+  "gate_c_cumulative_v2": {
+    "d_selective_beats_c_unrestricted": true,
+    "d_selective_beats_a_fresh": true,
+    "summary_30": {
+      "A_fresh": {
+        "mean_validated_acq": 24,
+        "mean_frozen_acc": 0.5,
+        "mean_frozen_cands": 1228,
+        "mean_frozen_prim_execs": 9228,
+        "mean_frozen_call_execs": 0,
+        "mean_frozen_used_tokens": 0,
+        "mean_acq_per_sec": 204.1,
+        "marginal_acq_rate": 1.0,
+        "mean_marginal_acq_cands": 92
+      },
+      "B_isolated": {
+        "mean_validated_acq": 24,
+        "mean_frozen_acc": 0.8333,
+        "mean_frozen_cands": 1053.3,
+        "mean_frozen_prim_execs": 5641.3,
+        "mean_frozen_call_execs": 2702.7,
+        "mean_frozen_used_tokens": 5.33,
+        "mean_acq_per_sec": 192.6,
+        "marginal_acq_rate": 1.0,
+        "mean_marginal_acq_cands": 70
+      },
+      "C_unrestricted": {
+        "mean_validated_acq": 29,
+        "mean_frozen_acc": 0.75,
+        "mean_frozen_cands": 1009,
+        "mean_frozen_prim_execs": 5632,
+        "mean_frozen_call_execs": 3364,
+        "mean_frozen_used_tokens": 4,
+        "mean_acq_per_sec": 161.0,
+        "marginal_acq_rate": 1.0,
+        "mean_marginal_acq_cands": 56
+      },
+      "D_selective": {
+        "mean_validated_acq": 28,
+        "mean_frozen_acc": 0.8333,
+        "mean_frozen_cands": 986.3,
+        "mean_frozen_prim_execs": 4924,
+        "mean_frozen_call_execs": 4120,
+        "mean_frozen_used_tokens": 5.67,
+        "mean_acq_per_sec": 132.2,
+        "marginal_acq_rate": 1.0,
+        "mean_marginal_acq_cands": 92
+      },
+      "E_selective_learned": {
+        "mean_validated_acq": 28,
+        "mean_frozen_acc": 0.7917,
+        "mean_frozen_cands": 987.3,
+        "mean_frozen_prim_execs": 5397.3,
+        "mean_frozen_call_execs": 4217.3,
+        "mean_frozen_used_tokens": 5,
+        "mean_acq_per_sec": 138.1,
+        "marginal_acq_rate": 1.0,
+        "mean_marginal_acq_cands": 186
+      }
+    }
+  },
+  "gate_d_grounded_expansion": {
+    "passed": true,
+    "interference_v2_passed": true
+  },
+  "consolidation_passed": true
+}

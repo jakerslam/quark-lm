@@ -1390,6 +1390,64 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertEqual(st1, "promoted_validated")
         self.assertIn("tok:dbl", el.lib.tokens)
 
+    def test_autoresearch_cycle27_selective_consolidation_and_multi_entity(self) -> None:
+        from fractions import Fraction
+        from concept.quantitative.engine import eval_math_expr
+        from concept.quantitative.selective_synth import (
+            ContextualStrategyStore,
+            build_descriptor_index,
+            consolidate_library,
+            synthesize_selective,
+        )
+        from concept.tokens.anti_unify import ExprNode, ParamVar
+        from concept.tokens.cognitive_token_lib import CognitiveToken, CognitiveTokenLibrary
+        from concept.world.knowledge_engine import ExactQty, MultiDomainKnowledgeEngine, PrincipleInput, PrincipleSpec
+
+        # 1. Consolidation collapses proven alpha/commutative duplicates while keeping distinct semantic roles
+        lib = CognitiveTokenLibrary()
+        lib.register(CognitiveToken("tok:a1", ExprNode("ADD", (ParamVar("x", "number"), ParamVar("y", "number"))), ("x", "y"), provenance="math", dependencies=("prim:math.add",)))
+        lib.register(CognitiveToken("tok:a2", ExprNode("ADD", (ParamVar("b", "number"), ParamVar("a", "number"))), ("a", "b"), provenance="math", dependencies=("prim:math.add",)))
+        lib.register(CognitiveToken("tok:pwr", ExprNode("MUL", (ParamVar("v", "number"), ParamVar("i", "number"))), ("v", "i"), provenance="electricity", dependencies=("prim:math.mul",)))
+        lib.register(CognitiveToken("tok:area", ExprNode("MUL", (ParamVar("w", "number"), ParamVar("h", "number"))), ("w", "h"), provenance="geometry", dependencies=("prim:math.mul",)))
+        lib.register(CognitiveToken("tok:call", ExprNode("CALL", ("tok:a2", ParamVar("x", "number"), ParamVar("y", "number"))), ("x", "y"), provenance="math", dependencies=("tok:a2",)))
+        canon, rep = consolidate_library(lib, preserve_distinct_roles=True)
+        self.assertEqual(len(rep.removed_duplicates), 1)
+        self.assertEqual(len(rep.preserved_semantic_roles), 1)
+        self.assertEqual(rep.integrity_issues, [])
+        self.assertEqual(eval_math_expr(ExprNode("CALL", ("tok:call", Fraction(3), Fraction(4))), {}, canon), Fraction(7))
+
+        # 2. Selective synthesis tracks runtime prim/CALL executions & respects single budget
+        slib = CognitiveTokenLibrary()
+        slib.register(CognitiveToken("tok:ratio", ExprNode("DIV", (ParamVar("a", "number"), ParamVar("b", "number"))), ("a", "b"), provenance="math", dependencies=("prim:math.div",)))
+        descs, _ = build_descriptor_index(slib)
+        demos = [({"x": 4, "y": 2}, 4), ({"x": 6, "y": 3}, 4), ({"x": 5, "y": 2}, 5)]
+        res = synthesize_selective(demos, var_names=("x", "y"), token_lib=slib, descriptors=descs, mode="adaptive_selective", max_depth=2, max_candidates=250)
+        self.assertIsNotNone(res.expr)
+        self.assertGreater(res.prim_executions, 0)
+        self.assertLessEqual(res.candidates_evaluated, 250)
+        strat = ContextualStrategyStore()
+        strat.record_outcome(res.problem_descriptor.context_tag, res.active_tokens, res.used_tokens, True, res.expr)
+        self.assertEqual(strat.episodes_recorded, 1)
+
+        # 3. Multi-entity agg distinguishes incomplete ('unknown') from proven negative ('derived' False)
+        eng = MultiDomainKnowledgeEngine()
+        eng.add_entity("P1", {"ok": ExactQty(True, "bool")})
+        eng.add_entity("P2", {"ok": ExactQty(False, "bool", status="unknown")})
+        eng.add_entity("ASM", {})
+        eng.add_relation("ASM", "part", "P1")
+        eng.add_relation("ASM", "part", "P2")
+        self.assertEqual(eng.query_related_agg("ASM", "part", "ok", "all_eq", expected=True)["status"], "unknown")
+        self.assertEqual(eng.query_related_agg("ASM", "part", "ok", "count")["value"], 2)
+
+        # 4. Missing condition operand fails closed (no silent bypass!)
+        eng.register_principle(PrincipleSpec(
+            "pr:miss", "audit", "miss_out", "bool",
+            (PrincipleInput("ok", "bool"),),
+            conditions=(("never_provided", "==true"),),
+            kind="qualitative", qual_output_value=True,
+        ))
+        self.assertEqual(eng.query("P1", "miss_out").status, "unsupported_condition")
+
 
 if __name__ == "__main__":
     unittest.main()

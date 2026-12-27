@@ -1,0 +1,18 @@
+{
+  "benchmark": "relevant_interference_v2",
+  "true_principle_cost": 5,
+  "distractor_count": 25,
+  "distractor_costs": "1..5 (equal or lower than true principle)",
+  "normal_query_status": "derived",
+  "normal_query_value": "60",
+  "normal_query_examined": 26,
+  "normal_query_ms": 0.4242,
+  "strict_contradiction_detected": true,
+  "strict_distinct_values": [
+    "17",
+    "60"
+  ],
+  "strict_applicable_count": 2,
+  "strict_rejected_count": 25,
+  "passed": true
+}

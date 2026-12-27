@@ -1,0 +1,66 @@
+{
+  "version": "v7",
+  "checkpoint_30": {
+    "A_fresh": {
+      "mean_validated_acq": 24,
+      "mean_frozen_acc": 0.5,
+      "mean_frozen_cands": 1228,
+      "mean_frozen_prim_execs": 9228,
+      "mean_frozen_call_execs": 0,
+      "mean_frozen_used_tokens": 0,
+      "mean_acq_per_sec": 204.1,
+      "marginal_acq_rate": 1.0,
+      "mean_marginal_acq_cands": 92
+    },
+    "B_isolated": {
+      "mean_validated_acq": 24,
+      "mean_frozen_acc": 0.8333,
+      "mean_frozen_cands": 1053.3,
+      "mean_frozen_prim_execs": 5641.3,
+      "mean_frozen_call_execs": 2702.7,
+      "mean_frozen_used_tokens": 5.33,
+      "mean_acq_per_sec": 192.6,
+      "marginal_acq_rate": 1.0,
+      "mean_marginal_acq_cands": 70
+    },
+    "C_unrestricted": {
+      "mean_validated_acq": 29,
+      "mean_frozen_acc": 0.75,
+      "mean_frozen_cands": 1009,
+      "mean_frozen_prim_execs": 5632,
+      "mean_frozen_call_execs": 3364,
+      "mean_frozen_used_tokens": 4,
+      "mean_acq_per_sec": 161.0,
+      "marginal_acq_rate": 1.0,
+      "mean_marginal_acq_cands": 56
+    },
+    "D_selective": {
+      "mean_validated_acq": 28,
+      "mean_frozen_acc": 0.8333,
+      "mean_frozen_cands": 986.3,
+      "mean_frozen_prim_execs": 4924,
+      "mean_frozen_call_execs": 4120,
+      "mean_frozen_used_tokens": 5.67,
+      "mean_acq_per_sec": 132.2,
+      "marginal_acq_rate": 1.0,
+      "mean_marginal_acq_cands": 92
+    },
+    "E_selective_learned": {
+      "mean_validated_acq": 28,
+      "mean_frozen_acc": 0.7917,
+      "mean_frozen_cands": 987.3,
+      "mean_frozen_prim_execs": 5397.3,
+      "mean_frozen_call_execs": 4217.3,
+      "mean_frozen_used_tokens": 5,
+      "mean_acq_per_sec": 138.1,
+      "marginal_acq_rate": 1.0,
+      "mean_marginal_acq_cands": 186
+    }
+  },
+  "d_vs_c_delta_cands": -22.7,
+  "d_vs_a_delta_cands": -241.7,
+  "d_vs_c_delta_acc": 0.0833,
+  "d_vs_a_delta_acc": 0.3333,
+  "d_beats_c": true,
+  "d_beats_a": true
+}

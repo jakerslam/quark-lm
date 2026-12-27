@@ -1,0 +1,81 @@
+{
+  "gate": "D_grounded_intelligence_expansion",
+  "package_domain": "thermal_materials",
+  "package_bytes": 3490,
+  "engine_sha256_unchanged": true,
+  "checks": {
+    "engine_hash_unchanged": true,
+    "heat_law_acquired": true,
+    "copper_derived_exact_150W_via_call": true,
+    "foam_blocked_by_qual_condition": true,
+    "multi_entity_count_2": true,
+    "multi_entity_sum_exact": true,
+    "multi_entity_all_intact_true": true,
+    "multi_entity_unknown_distinct_from_false": true,
+    "multi_entity_any_conductive_true": true
+  },
+  "passed": true,
+  "samples": {
+    "copper_heat_rate": {
+      "status": "derived",
+      "value": "150",
+      "tokens_called": [
+        "tok:heat_rate"
+      ]
+    },
+    "foam_heat_rate": {
+      "status": "inapplicable",
+      "reason": "is_conductive==true (got False)"
+    },
+    "multi_entity": {
+      "count": {
+        "status": "derived",
+        "value": 2,
+        "targets": [
+          "COPPER_BAR",
+          "FOAM_PAD"
+        ],
+        "missing": []
+      },
+      "sum": {
+        "status": "derived",
+        "value": "11/2",
+        "unit": "W/K",
+        "targets": [
+          "COPPER_BAR",
+          "FOAM_PAD"
+        ],
+        "missing": []
+      },
+      "all_ok": {
+        "status": "derived",
+        "value": true,
+        "targets": [
+          "COPPER_BAR",
+          "FOAM_PAD"
+        ],
+        "missing": []
+      },
+      "all_unk": {
+        "status": "unknown",
+        "value": null,
+        "targets": [
+          "COPPER_BAR",
+          "UNKNOWN_SEAL"
+        ],
+        "missing": [
+          "UNKNOWN_SEAL.intact"
+        ]
+      },
+      "any_cond": {
+        "status": "derived",
+        "value": true,
+        "targets": [
+          "COPPER_BAR",
+          "FOAM_PAD"
+        ],
+        "missing": []
+      }
+    }
+  }
+}

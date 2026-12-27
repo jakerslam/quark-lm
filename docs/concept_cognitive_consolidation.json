@@ -1,0 +1,31 @@
+{
+  "original_count": 7,
+  "canonical_count": 5,
+  "removed_duplicates": [
+    {
+      "duplicate_id": "tok:add_b",
+      "canonical_id": "tok:add_a",
+      "reason": "proven_structural_alpha_commutative_equiv",
+      "canonical_key": "ADD(P(p0),P(p1))"
+    },
+    {
+      "duplicate_id": "tok:mul2_b",
+      "canonical_id": "tok:mul2_a",
+      "reason": "proven_structural_alpha_commutative_equiv",
+      "canonical_key": "MUL(C(2),P(p0))"
+    }
+  ],
+  "preserved_semantic_roles": [
+    {
+      "kept_id": "tok:power_law",
+      "same_math_as": "tok:area_law",
+      "role": "grounded_electricity"
+    }
+  ],
+  "caller_rewritten_deps": [
+    "tok:add_a"
+  ],
+  "caller_exec_ok": true,
+  "integrity_issues": [],
+  "passed": true
+}

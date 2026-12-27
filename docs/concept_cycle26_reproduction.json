@@ -1,0 +1,429 @@
+{
+  "gate": "C_cumulative_learning_tournament",
+  "seeds": [
+    2601,
+    2602,
+    2603
+  ],
+  "checkpoints": [
+    0,
+    10,
+    30
+  ],
+  "budget_max_candidates": 250,
+  "frozen_suite_size": 8,
+  "per_seed": [
+    {
+      "seed": 2601,
+      "checkpoints": {
+        "0": {
+          "A_fresh": {
+            "validated_acquisitions": 0,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1081,
+            "frozen_used_acquired_token": 0,
+            "stream_candidates": 0,
+            "elapsed_sec": 0.0,
+            "serialized_bytes": 0
+          },
+          "B_isolated": {
+            "validated_acquisitions": 0,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1081,
+            "frozen_used_acquired_token": 0,
+            "stream_candidates": 0,
+            "elapsed_sec": 0.0,
+            "serialized_bytes": 115
+          },
+          "C_assisted": {
+            "validated_acquisitions": 0,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1081,
+            "frozen_used_acquired_token": 0,
+            "stream_candidates": 0,
+            "elapsed_sec": 0.0,
+            "serialized_bytes": 115
+          }
+        },
+        "10": {
+          "A_fresh": {
+            "validated_acquisitions": 9,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1081,
+            "frozen_used_acquired_token": 0,
+            "stream_candidates": 397,
+            "elapsed_sec": 0.0416,
+            "serialized_bytes": 0
+          },
+          "B_isolated": {
+            "validated_acquisitions": 9,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1081,
+            "frozen_used_acquired_token": 0,
+            "stream_candidates": 397,
+            "elapsed_sec": 0.0431,
+            "serialized_bytes": 9459
+          },
+          "C_assisted": {
+            "validated_acquisitions": 10,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1264,
+            "frozen_used_acquired_token": 5,
+            "stream_candidates": 364,
+            "elapsed_sec": 0.3128,
+            "serialized_bytes": 10291
+          }
+        },
+        "30": {
+          "A_fresh": {
+            "validated_acquisitions": 27,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1081,
+            "frozen_used_acquired_token": 0,
+            "stream_candidates": 1282,
+            "elapsed_sec": 0.1608,
+            "serialized_bytes": 0
+          },
+          "B_isolated": {
+            "validated_acquisitions": 27,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1081,
+            "frozen_used_acquired_token": 0,
+            "stream_candidates": 1282,
+            "elapsed_sec": 0.0779,
+            "serialized_bytes": 28988
+          },
+          "C_assisted": {
+            "validated_acquisitions": 30,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1264,
+            "frozen_used_acquired_token": 5,
+            "stream_candidates": 1279,
+            "elapsed_sec": 0.5448,
+            "serialized_bytes": 30557
+          }
+        }
+      }
+    },
+    {
+      "seed": 2602,
+      "checkpoints": {
+        "0": {
+          "A_fresh": {
+            "validated_acquisitions": 0,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1081,
+            "frozen_used_acquired_token": 0,
+            "stream_candidates": 0,
+            "elapsed_sec": 0.0,
+            "serialized_bytes": 0
+          },
+          "B_isolated": {
+            "validated_acquisitions": 0,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1081,
+            "frozen_used_acquired_token": 0,
+            "stream_candidates": 0,
+            "elapsed_sec": 0.0,
+            "serialized_bytes": 115
+          },
+          "C_assisted": {
+            "validated_acquisitions": 0,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1081,
+            "frozen_used_acquired_token": 0,
+            "stream_candidates": 0,
+            "elapsed_sec": 0.0,
+            "serialized_bytes": 115
+          }
+        },
+        "10": {
+          "A_fresh": {
+            "validated_acquisitions": 9,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1081,
+            "frozen_used_acquired_token": 0,
+            "stream_candidates": 382,
+            "elapsed_sec": 0.0609,
+            "serialized_bytes": 0
+          },
+          "B_isolated": {
+            "validated_acquisitions": 9,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1081,
+            "frozen_used_acquired_token": 0,
+            "stream_candidates": 382,
+            "elapsed_sec": 0.0297,
+            "serialized_bytes": 9375
+          },
+          "C_assisted": {
+            "validated_acquisitions": 10,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1264,
+            "frozen_used_acquired_token": 5,
+            "stream_candidates": 353,
+            "elapsed_sec": 0.0184,
+            "serialized_bytes": 10121
+          }
+        },
+        "30": {
+          "A_fresh": {
+            "validated_acquisitions": 26,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1081,
+            "frozen_used_acquired_token": 0,
+            "stream_candidates": 1566,
+            "elapsed_sec": 0.4114,
+            "serialized_bytes": 0
+          },
+          "B_isolated": {
+            "validated_acquisitions": 26,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1081,
+            "frozen_used_acquired_token": 0,
+            "stream_candidates": 1566,
+            "elapsed_sec": 0.1886,
+            "serialized_bytes": 28131
+          },
+          "C_assisted": {
+            "validated_acquisitions": 30,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1264,
+            "frozen_used_acquired_token": 5,
+            "stream_candidates": 1439,
+            "elapsed_sec": 0.1642,
+            "serialized_bytes": 30683
+          }
+        }
+      }
+    },
+    {
+      "seed": 2603,
+      "checkpoints": {
+        "0": {
+          "A_fresh": {
+            "validated_acquisitions": 0,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1081,
+            "frozen_used_acquired_token": 0,
+            "stream_candidates": 0,
+            "elapsed_sec": 0.0,
+            "serialized_bytes": 0
+          },
+          "B_isolated": {
+            "validated_acquisitions": 0,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1081,
+            "frozen_used_acquired_token": 0,
+            "stream_candidates": 0,
+            "elapsed_sec": 0.0,
+            "serialized_bytes": 115
+          },
+          "C_assisted": {
+            "validated_acquisitions": 0,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1081,
+            "frozen_used_acquired_token": 0,
+            "stream_candidates": 0,
+            "elapsed_sec": 0.0,
+            "serialized_bytes": 115
+          }
+        },
+        "10": {
+          "A_fresh": {
+            "validated_acquisitions": 10,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1081,
+            "frozen_used_acquired_token": 0,
+            "stream_candidates": 174,
+            "elapsed_sec": 0.0037,
+            "serialized_bytes": 0
+          },
+          "B_isolated": {
+            "validated_acquisitions": 10,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1081,
+            "frozen_used_acquired_token": 0,
+            "stream_candidates": 174,
+            "elapsed_sec": 0.0061,
+            "serialized_bytes": 10569
+          },
+          "C_assisted": {
+            "validated_acquisitions": 10,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1264,
+            "frozen_used_acquired_token": 5,
+            "stream_candidates": 334,
+            "elapsed_sec": 0.0133,
+            "serialized_bytes": 10313
+          }
+        },
+        "30": {
+          "A_fresh": {
+            "validated_acquisitions": 28,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1081,
+            "frozen_used_acquired_token": 0,
+            "stream_candidates": 1054,
+            "elapsed_sec": 0.0316,
+            "serialized_bytes": 0
+          },
+          "B_isolated": {
+            "validated_acquisitions": 28,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1081,
+            "frozen_used_acquired_token": 0,
+            "stream_candidates": 1054,
+            "elapsed_sec": 0.0355,
+            "serialized_bytes": 30098
+          },
+          "C_assisted": {
+            "validated_acquisitions": 30,
+            "frozen_solved": 5,
+            "frozen_total": 8,
+            "frozen_accuracy": 0.625,
+            "frozen_candidates": 1264,
+            "frozen_used_acquired_token": 5,
+            "stream_candidates": 1227,
+            "elapsed_sec": 0.0525,
+            "serialized_bytes": 30579
+          }
+        }
+      }
+    }
+  ],
+  "summary_means": {
+    "0": {
+      "A_fresh": {
+        "mean_frozen_accuracy": 0.625,
+        "mean_frozen_candidates": 1081,
+        "mean_validated_acquisitions": 0,
+        "mean_frozen_used_token": 0,
+        "mean_serialized_bytes": 0,
+        "mean_elapsed_sec": 0.0
+      },
+      "B_isolated": {
+        "mean_frozen_accuracy": 0.625,
+        "mean_frozen_candidates": 1081,
+        "mean_validated_acquisitions": 0,
+        "mean_frozen_used_token": 0,
+        "mean_serialized_bytes": 115,
+        "mean_elapsed_sec": 0.0
+      },
+      "C_assisted": {
+        "mean_frozen_accuracy": 0.625,
+        "mean_frozen_candidates": 1081,
+        "mean_validated_acquisitions": 0,
+        "mean_frozen_used_token": 0,
+        "mean_serialized_bytes": 115,
+        "mean_elapsed_sec": 0.0
+      }
+    },
+    "10": {
+      "A_fresh": {
+        "mean_frozen_accuracy": 0.625,
+        "mean_frozen_candidates": 1081,
+        "mean_validated_acquisitions": 9.33,
+        "mean_frozen_used_token": 0,
+        "mean_serialized_bytes": 0,
+        "mean_elapsed_sec": 0.0354
+      },
+      "B_isolated": {
+        "mean_frozen_accuracy": 0.625,
+        "mean_frozen_candidates": 1081,
+        "mean_validated_acquisitions": 9.33,
+        "mean_frozen_used_token": 0,
+        "mean_serialized_bytes": 9801,
+        "mean_elapsed_sec": 0.0263
+      },
+      "C_assisted": {
+        "mean_frozen_accuracy": 0.625,
+        "mean_frozen_candidates": 1264,
+        "mean_validated_acquisitions": 10,
+        "mean_frozen_used_token": 5,
+        "mean_serialized_bytes": 10241.7,
+        "mean_elapsed_sec": 0.1148
+      }
+    },
+    "30": {
+      "A_fresh": {
+        "mean_frozen_accuracy": 0.625,
+        "mean_frozen_candidates": 1081,
+        "mean_validated_acquisitions": 27,
+        "mean_frozen_used_token": 0,
+        "mean_serialized_bytes": 0,
+        "mean_elapsed_sec": 0.2013
+      },
+      "B_isolated": {
+        "mean_frozen_accuracy": 0.625,
+        "mean_frozen_candidates": 1081,
+        "mean_validated_acquisitions": 27,
+        "mean_frozen_used_token": 0,
+        "mean_serialized_bytes": 29072.3,
+        "mean_elapsed_sec": 0.1007
+      },
+      "C_assisted": {
+        "mean_frozen_accuracy": 0.625,
+        "mean_frozen_candidates": 1264,
+        "mean_validated_acquisitions": 30,
+        "mean_frozen_used_token": 5,
+        "mean_serialized_bytes": 30606.3,
+        "mean_elapsed_sec": 0.2538
+      }
+    }
+  },
+  "c_beats_fresh_at_30": false,
+  "autopsy": "Experience-assisted Learner C did NOT outperform Fresh Learner A under budget=250. Unindexed unary CALL tokens expanded level-1 branching faster than they shortened depth-2 synthesis, demonstrating negative transfer under tight search budgets."
+}

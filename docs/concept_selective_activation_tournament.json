@@ -1,23 +1,75 @@
 {
-  "empty": {
-    "global_acc_b25": 1.0,
-    "global_cands": 42,
-    "relevant_acc_b25": 1.0,
-    "relevant_cands": 76,
-    "relevant_tokens_used": 0
+  "gate": "A_selective_activation_tournament",
+  "library_size": 25,
+  "descriptor_build_ms": 2.775,
+  "budget_max_candidates": 250,
+  "modes": {
+    "primitive_only": {
+      "solved": 5,
+      "total": 8,
+      "solve_rate": 0.625,
+      "candidates": 1000,
+      "prim_executions": 7384,
+      "call_executions": 0,
+      "recursive_call_executions": 0,
+      "mean_active_tokens": 0.0,
+      "solved_using_tokens": 0,
+      "rank_time_ms": 0.0,
+      "total_time_ms": 65.8946
+    },
+    "unrestricted": {
+      "solved": 4,
+      "total": 8,
+      "solve_rate": 0.5,
+      "candidates": 1642,
+      "prim_executions": 8796,
+      "call_executions": 7168,
+      "recursive_call_executions": 1900,
+      "mean_active_tokens": 24.0,
+      "solved_using_tokens": 2,
+      "rank_time_ms": 0.1204,
+      "total_time_ms": 151.6482
+    },
+    "signature_filtered": {
+      "solved": 4,
+      "total": 8,
+      "solve_rate": 0.5,
+      "candidates": 1597,
+      "prim_executions": 8496,
+      "call_executions": 7232,
+      "recursive_call_executions": 1992,
+      "mean_active_tokens": 23.62,
+      "solved_using_tokens": 3,
+      "rank_time_ms": 0.3612,
+      "total_time_ms": 205.2533
+    },
+    "behavior_ranked": {
+      "solved": 5,
+      "total": 8,
+      "solve_rate": 0.625,
+      "candidates": 1435,
+      "prim_executions": 7444,
+      "call_executions": 6280,
+      "recursive_call_executions": 1688,
+      "mean_active_tokens": 23.62,
+      "solved_using_tokens": 4,
+      "rank_time_ms": 0.7933,
+      "total_time_ms": 344.7121
+    },
+    "adaptive_selective": {
+      "solved": 7,
+      "total": 8,
+      "solve_rate": 0.875,
+      "candidates": 1130,
+      "prim_executions": 5344,
+      "call_executions": 3328,
+      "recursive_call_executions": 560,
+      "mean_active_tokens": 23.62,
+      "solved_using_tokens": 4,
+      "rank_time_ms": 0.5927,
+      "total_time_ms": 276.5886
+    }
   },
-  "unindexed": {
-    "global_acc_b25": 1.0,
-    "global_cands": 120,
-    "relevant_acc_b25": 1.0,
-    "relevant_cands": 12,
-    "relevant_tokens_used": 4
-  },
-  "selective": {
-    "global_acc_b25": 1.0,
-    "global_cands": 77,
-    "relevant_acc_b25": 1.0,
-    "relevant_cands": 12,
-    "relevant_tokens_used": 4
-  }
+  "selective_beats_unrestricted_cands": true,
+  "selective_beats_or_ties_unrestricted_acc": true
 }
