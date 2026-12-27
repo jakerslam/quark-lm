@@ -8,27 +8,29 @@ A decoder-only transformer language model implemented in PyTorch from scratch wi
 | --- | ---: | --- | --- | ---: | ---: |
 | `artifacts/quark-wiki103.pt` (v2) | `3,147,712` (~3.15M) | WikiText-103 | AdamW, `n_embd=192, n_layer=4, block_size=1024` | `2.276` | `1.486` |
 | `artifacts/quark-micro-v3.pt` (v3) | `6,393,484` (~6.39M)* | WikiText-103 | Muon + Gated Attn + Value Emb + Resid Scale, `n_embd=256, n_layer=6, block_size=512` | **`2.193`** | **`1.443`** |
-| `artifacts/quark-micro-v4-edu.pt` (v4) | `6,393,484` (~6.39M)* | FineWeb-Edu | Muon + Gated Attn + Value Emb + Resid Scale + byte-fallback BPE (15k steps; best ckpt step 13.4k `2.339`) | `2.357` | `1.486` |
+| `artifacts/quark-micro-v4-edu.pt` (v4) | `6,393,484` (~6.39M)* | FineWeb-Edu | Muon + Gated Attn + Value Emb + Resid Scale + byte-fallback BPE (15k steps; best ckpt step 13.4k `2.339` / `1.474`) | `2.357` | `1.486` |
 
 _\*Unique parameter count (`model.parameters()`). Earlier `7.44M` counts included the tied `token_embedding.weight` / `language_model_head.weight` pair twice (`+4096×256 = 1,048,576`)._
 
 ### Key Tournament Findings
+- **Campaign VI 9-variant × 2-seed MPS Confirmation (FineWeb-Edu, 400 steps, 64-block val):** **`parallel_xsa_memory` (`v5`, `6,576,129` params)** won at **`2.2607±0.0015` BPB** (`12,821 tok/s`) — beating `v4_efficient` (`6.39M`, `2.3052±0.0037`) by **`-0.0445 BPB`** (`1.93%`) and matching `golf_combined` (`7.04M`, `2.2608`) with **`459K` fewer params**. `parallel_xsa` (`5.48M`, `2.2878±0.0011`) also beat V4 with `918K` fewer params, while `parallel_resid` (`5.48M`, `2.3108`, `17,917 tok/s`) led throughput at 99% of `reference` (`2.3262`). ([`docs/core_campaign_vi_report.md`](docs/core_campaign_vi_report.md))
 - **3-seed matched ~6.58M Memory Ablation (FineWeb-Edu):** `F_memory_recurrent` won at **`2.282±0.002` BPB** vs dense controls `2.307` (`docs/tournament_memory_ablation.json`).
 - **2-seed MPS Golf Tournament (`5.48M`):** **`XSA`** (`2.294±0.005`, `-1.38%`) and **`Parallel Residuals`** (`2.311±0.001`, `-0.64%`, 99% speed) both beat `reference` (`2.326±0.002`) with **0 extra parameters** (`docs/campaign_v_report.md`).
 - **Synthetic Reasoning Tournament (MPS):** All conventional/memory variants memorized `train` (`96.9%–100%`) while struggling on `ood` (`15.6%–30.2%`), motivating **Quark Concept** (`docs/tournament_reasoning.json`).
 
 ## Quark Concept (`concept/`)
 
-An isolated experimental conceptual reasoning package alongside **Quark Core** (tagged `quark-core-v1`):
+An isolated, independently executable concept-native reasoning engine alongside **Quark Core** (`quark-core-v1`, Genesis I–III.1, AutoResearch Cycles 1–2):
 
-- Typed primitive ontology (64 primitives, `TRUE`/`FALSE`/`UNKNOWN`/`DISPUTED`), decoupled hierarchical addressing, cross-branch graph, and rule cache invalidation.
-- Deterministic set engine (FCA intent/extent, minimal distinguishing descriptions), logic/contradiction/reachability, and geometric/topological operators.
-- Adaptive semantic resolution (`IDENTITY → MINIMAL → ACTIVE → EXPANDED`), HRR + `SlotBindingEncoder`, and `FactorizedBoundConceptModel`.
-- **Genesis Tournament (3 seeds, `docs/concept_genesis_report.md`):**
-  - **Task 1 (`ZORB_*` unseen objects):** `SymbolicControl` `1.000` OOD · `HierarchicalConcept` (`29k` params) `0.979±0.015` IID / `0.588±0.005` OOD · `QuarkCoreTransformer` (`69k` params) `0.547±0.050` IID / `0.492±0.060` OOD.
-  - **Task 2 (role-bound anti-bag-of-words):** **`FactorizedBound` (`7,554` params) `1.000±0.000` train / `1.000±0.000` OOD** · `BoundConcept` (`49k`) `0.889` train / `0.489` OOD · `QuarkCoreTransformer` (`67k`) `0.500` train / `0.500` OOD.
+- **Ontology & operators:** Typed primitive ontology (`TRUE`/`FALSE`/`UNKNOWN`/`DISPUTED`), decoupled hierarchical addressing, deterministic set/FCA engine, logic/contradiction/reachability, geometric/topological operators, and adaptive semantic resolution (`IDENTITY → MINIMAL → ACTIVE → EXPANDED`).
+- **Role-bound matching (Intelligence Golf):** **`GeneralizedFactorized` (`dim=4`, `234` params / `936 B`)** scores **`1.000` OOD** (`E=16`, `Q=4`) and `1.000±0.000` at `Q=8` (4× query-length generalization when all 8 roles are seen in `Q=2` training). Repaired `StructuredTransformer` (`20,226` params, entity-ID + role embeddings) fits `1.000` on 32-ex overfit & `0.979` train but stays `0.510–0.567` on held-out splits.
+- **Learnable logical rules:** `DifferentiableRuleSlots` with symmetry-breaking init hits **`20/20 (100%)` exact functional equivalence** across 20 procedurally randomized Boolean rules (equal 2,000-step budget) and **`6/6` (`cex=0`)** across `mono`, `signed`, `triple`, `dnf`, `xor`, and `exception`. Version-space `info_gain` acquisition hits `1.000` identifiability in `k=8` unique observations (vs `k=16` random/balanced).
+- **Genuine sparse contextual execution:** `GenuineSparseGraph` + CSR `AdjacencyIndex` executes **only selected `(batch, edge)` pairs** — forward-hook verified **`40/400` transformed vectors** (`max_diff=2.38e-7`), **`14.86×` CPU speedup** at `N=1,000, E=4,000`, and constant `0.012ms` / `8,192 B` compact active buffer (`625×` smaller than dense delta buffer) at `N=10,000, E=40,000`. (On small MPS graphs, launch overhead dominates at `~17ms`.)
+- **Shortcut-free integrated reasoning:** Exact counterfactual pairs (`0.500` on all 10 superficial shortcuts) prove **binding** and **graph propagation** are strictly necessary (`integrated_full`: `iid=1.000`, `ood=0.867±0.189`; `ablate_binding` and `ablate_graph` both collapse to **`0.500`**).
+- **Abstraction & analogy:** On taxonomic inheritance (unseen descendants), **`semantic_hierarchy` (`16` params)** scores **`1.000±0.000`** vs `flat_one_hot` (`0.500`, `68` params) and `random_hierarchy_ctrl` (`0.438`). On structural analogy (`A:B :: C:?`, unseen shapes), **`factorized_role_analogy` (`12` params)** scores **`1.000`** vs `flat_mlp_analogy` (`0.000`, `3,692` params).
+- **Multi-hop depth & halting:** `frontier_exhausted_16` scores **`1.000`** on `IID (1–3)`, `OOD (4–8)`, and `stress (9–16)` with balanced `TRUE`/`FALSE`/`UNPROVABLE` classes.
 
-Full run metadata is tracked in [`docs/experiment_registry.json`](docs/experiment_registry.json). Mechanism sources and fidelity notes live in [`docs/research_registry.md`](docs/research_registry.md), [`docs/golf_acquisition_registry.md`](docs/golf_acquisition_registry.md), [`docs/campaign_iv_report.md`](docs/campaign_iv_report.md), [`docs/campaign_v_report.md`](docs/campaign_v_report.md), and [`docs/concept_genesis_report.md`](docs/concept_genesis_report.md).
+Full run metadata and reports: [`docs/experiment_registry.json`](docs/experiment_registry.json), [`docs/core_campaign_vi_report.md`](docs/core_campaign_vi_report.md), [`docs/concept_genesis_iii_autopsy.md`](docs/concept_genesis_iii_autopsy.md), [`docs/concept_genesis_iii_1_report.md`](docs/concept_genesis_iii_1_report.md), [`docs/concept_engine_scorecard.md`](docs/concept_engine_scorecard.md), [`docs/concept_engine_scorecard_cycle2.md`](docs/concept_engine_scorecard_cycle2.md), and [`docs/concept_capability_registry.json`](docs/concept_capability_registry.json).
 
 ## Architecture
 
@@ -57,19 +59,20 @@ PyTorch automatically uses Apple MPS when available (or CUDA / CPU).
 # Download clean FineWeb-Edu (150M train chars + 2M val split)
 python3 download_data.py --fineweb-edu --fineweb-chars 150000000
 
-# Train quark-micro-v4 (~7.44M params, Muon + Gated Attn + Value Emb + Resid Scale)
+# Train quark-micro-v5 (6.58M unique params, Parallel Residual + XSA + N-gram + Engram — Campaign VI winner)
 python3 train.py \
   --data data/fineweb-edu-train.txt \
   --val-data data/fineweb-edu-val.txt \
-  --output artifacts/quark-micro-v4-edu.pt \
+  --output artifacts/quark-micro-v5-edu.pt \
   --steps 15000 \
   --batch-size 16 \
   --block-size 512 \
   --n-embd 256 --n-head 8 --n-kv-head 4 --n-layer 6 \
   --optimizer muon \
-  --use-gated-attn \
-  --use-value-emb \
-  --use-resid-scale \
+  --use-parallel-resid \
+  --use-xsa \
+  --use-ngram-emb --ngram-buckets 2053 --ngram-rank 64 \
+  --use-engram --engram-slots 4099 --engram-dim 64 \
   --amp
 ```
 
@@ -113,10 +116,11 @@ python3 -m unittest discover -s tests -v
 python3 -m unittest discover -s concept/tests -v
 ```
 
-Run the Quark Concept Genesis Tournament and CLI registry inspector:
+Run the Quark Concept AutoResearch Cycles 1–2 and CLI registry inspector:
 
 ```sh
-python3 -m concept.evaluation.tournament --steps 300 --seeds 1337 1338 1339
+python3 -m concept.benchmarks.autoresearch_cycle1
+python3 -m concept.benchmarks.autoresearch_cycle2
 python3 -m concept.tools.inspect_registry --intersect prim:orange prim:sphere
 ```
 
@@ -124,7 +128,7 @@ python3 -m concept.tools.inspect_registry --intersect prim:orange prim:sphere
 
 - [`model.py`](model.py): Transformer architecture, attention/residual/MoE/MTP/mHC/XSA/SmearGate/adaptive-recurrence options, and KV-cached generation.
 - [`config.py`](config.py): Validated `QuarkConfig` schema, JSON/YAML loader, architecture fingerprints, and checkpoint migration.
-- [`profiles.py`](profiles.py): Versioned Campaign III–V profiles (`reference`, `efficient`, `deep`, `recurrent`, `memory`, `efficient_memory`, `golf`, `hybrid`, `multistream`, `experimental`) and matched ablation suites.
+- [`profiles.py`](profiles.py): Versioned Campaign III–VI profiles (`reference`, `efficient`, `v5`, `deep`, `recurrent`, `memory`, `efficient_memory`, `golf`, `hybrid`, `multistream`, `experimental`) and matched ablation suites.
 - [`modules.py`](modules.py): Stateful `SmearGate`, compound N-gram embeddings, Engram memory, Attention Residuals, Block Attention Residuals, Sinkhorn mHC, AMP `RMSNorm`, and adaptive halting gates.
 - [`hierarchy.py`](hierarchy.py): Strictly causal `StaticPatchLM` and `DynamicBoundaryCompressor` for latent sequence compression.
 - [`deltanet.py`](deltanet.py): Chunkwise WY & sequential reference Gated DeltaNet recurrent linear-attention module with document-boundary resets.
@@ -142,7 +146,7 @@ python3 -m concept.tools.inspect_registry --intersect prim:orange prim:sphere
 - [`tournament.py`](tournament.py): Controlled empirical LM & synthetic reasoning tournament (`--suite profiles|memory_ablation|golf`, `--mode lm|reasoning`, multi-seed, isolated batch RNG).
 - [`benchmark.py`](benchmark.py): Throughput/stability smoke benchmark harness.
 - [`eval_reasoning.py`](eval_reasoning.py): Deterministic synthetic reasoning & OOD generalization benchmark with greedy model evaluation.
-- [`tests/test_model.py`](tests/test_model.py): 31-test CPU regression and mathematical invariant suite (also run in GitHub Actions CI).
+- [`tests/test_model.py`](tests/test_model.py): 33-test CPU regression and mathematical invariant suite (also run in GitHub Actions CI alongside 11 tests in `concept/tests/test_concept.py`).
 - [`docs/`](docs/): Research registry, Parameter Golf acquisition registry, experiment registry, Campaign IV report, and tournament outputs.
 
 ## Data sources
