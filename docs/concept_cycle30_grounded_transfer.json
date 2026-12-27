@@ -1,0 +1,99 @@
+{
+  "semantic_mapping": "Role kinds, dimensions and target relation are supplied by domain adapters.",
+  "source_expression": {
+    "args": [
+      {
+        "args": [
+          "x"
+        ],
+        "op": "VAR"
+      },
+      {
+        "args": [
+          "y"
+        ],
+        "op": "VAR"
+      }
+    ],
+    "op": "MUL"
+  },
+  "source_token": "tok:learn:2fe66e5089ab59cb96dd",
+  "source_valid": true,
+  "source_work": {
+    "analogies": 0,
+    "bindings": [],
+    "cache_hits": 0,
+    "calls": 0,
+    "constructed": 57,
+    "evaluated": 57,
+    "goals": 0,
+    "inferred_bindings": 0,
+    "inverse_ops": 0,
+    "inversions": 0,
+    "limit": 1200,
+    "peak_bank": 36,
+    "primitive_limit": 100000,
+    "primitives": 312,
+    "rejected_analogies": 0,
+    "retrieved": 0,
+    "retrieved_ids": [],
+    "symbolic_steps": 0,
+    "trace": []
+  },
+  "verified_transfer": {
+    "alignment": {
+      "compatible": true,
+      "differences": [],
+      "literals": {},
+      "variables": {
+        "x": "volume",
+        "y": "density"
+      }
+    },
+    "dimension": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "expression": {
+      "args": [
+        "tok:learn:2fe66e5089ab59cb96dd",
+        {
+          "args": [
+            "volume"
+          ],
+          "op": "VAR"
+        },
+        {
+          "args": [
+            "density"
+          ],
+          "op": "VAR"
+        }
+      ],
+      "op": "CALL"
+    },
+    "mapping": {
+      "x": "volume",
+      "y": "density"
+    },
+    "semantic_roles": "supplied",
+    "source_dimension": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "status": "verified"
+  },
+  "wrong_dimensions": {
+    "status": "incompatible_dimensions"
+  },
+  "wrong_evidence": {
+    "status": "no_verified_correspondence"
+  },
+  "wrong_roles": {
+    "status": "no_verified_correspondence"
+  }
+}

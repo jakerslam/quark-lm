@@ -71,17 +71,9 @@ def generalize(nodes: list[Any], inputs: tuple[str, ...]) -> ExprNode:
 
 
 def match(template: Any, concrete: Any, parameters: set[str], bindings: dict) -> bool:
-    if isinstance(template, ParamVar) and template.name in parameters:
-        if not isinstance(concrete, (int, Fraction)) or isinstance(concrete, bool):
-            return False
-        if template.name in bindings:
-            return bindings[template.name] == concrete
-        bindings[template.name] = Fraction(concrete)
-        return True
-    if isinstance(template, ExprNode) and isinstance(concrete, ExprNode):
-        return (template.op == concrete.op and len(template.args) == len(concrete.args)
-                and all(match(a, b, parameters, bindings) for a, b in zip(template.args, concrete.args)))
-    return template == concrete
+    from concept.tokens.structural_matching import align
+    return align(template, concrete, parameters=parameters, bindings=bindings,
+                 rename=False)["compatible"]
 
 
 @dataclass
@@ -102,8 +94,9 @@ class Linear:
 
 
 def linear_form(node: Any, scope: dict[str, Linear], width: int,
-                lib: CognitiveTokenLibrary, depth: int = 0) -> Linear:
+                lib: CognitiveTokenLibrary, depth: int = 0, on_step=None) -> Linear:
     """Evaluate symbolically in the unknown parameters, for one observed input."""
+    if on_step: on_step(1)
     if depth > 20:
         raise ValueError("recursion_limit")
     if isinstance(node, (int, Fraction)) and not isinstance(node, bool):
@@ -116,21 +109,21 @@ def linear_form(node: Any, scope: dict[str, Linear], width: int,
     if op == "VAR":
         return scope[str(args[0])]
     if op == "CONST":
-        return linear_form(args[0], scope, width, lib, depth + 1)
+        return linear_form(args[0], scope, width, lib, depth + 1, on_step)
     if op == "CALL":
         tok = lib.tokens[str(args[0])]
         if len(args) - 1 != len(tok.param_names):
             raise ValueError("arity")
-        values = [linear_form(a, scope, width, lib, depth + 1) for a in args[1:]]
-        return linear_form(tok.template, dict(zip(tok.param_names, values)), width, lib, depth + 1)
+        values = [linear_form(a, scope, width, lib, depth + 1, on_step) for a in args[1:]]
+        return linear_form(tok.template, dict(zip(tok.param_names, values)), width, lib, depth + 1, on_step)
     if op == "IF_GT":
-        a, b = (linear_form(x, scope, width, lib, depth + 1) for x in args[:2])
+        a, b = (linear_form(x, scope, width, lib, depth + 1, on_step) for x in args[:2])
         if not a.fixed or not b.fixed:
             raise ValueError("nonlinear_condition")
-        return linear_form(args[2] if a.constant > b.constant else args[3], scope, width, lib, depth + 1)
+        return linear_form(args[2] if a.constant > b.constant else args[3], scope, width, lib, depth + 1, on_step)
     if op not in ("ADD", "SUB", "MUL", "DIV") or len(args) != 2:
         raise ValueError("unsupported")
-    a, b = (linear_form(x, scope, width, lib, depth + 1) for x in args)
+    a, b = (linear_form(x, scope, width, lib, depth + 1, on_step) for x in args)
     if op == "ADD":
         return a.add(b)
     if op == "SUB":
@@ -146,7 +139,7 @@ def linear_form(node: Any, scope: dict[str, Linear], width: int,
 
 
 def infer(template: ExprNode, inputs: tuple[str, ...], parameters: tuple[str, ...],
-          observations: list[tuple[dict, Any]], lib: CognitiveTokenLibrary) -> tuple[str, dict]:
+          observations: list[tuple[dict, Any]], lib: CognitiveTokenLibrary, on_step=None) -> tuple[str, dict]:
     """Solve exact linear constraints on parameters using rational elimination."""
     if not observations:
         return "insufficient", {}
@@ -157,7 +150,7 @@ def infer(template: ExprNode, inputs: tuple[str, ...], parameters: tuple[str, ..
             scope = {k: Linear(Fraction(env[k]), (Fraction(0),) * n) for k in inputs}
             for i, p in enumerate(parameters):
                 scope[p] = Linear(Fraction(0), tuple(Fraction(j == i) for j in range(n)))
-            form = linear_form(template, scope, n, lib)
+            form = linear_form(template, scope, n, lib, on_step=on_step)
             rows.append([*form.coefficients, Fraction(output) - form.constant])
     except (KeyError, ValueError, TypeError, ZeroDivisionError):
         return "unsupported", {}
@@ -169,10 +162,12 @@ def infer(template: ExprNode, inputs: tuple[str, ...], parameters: tuple[str, ..
             continue
         rows[rank], rows[pivot] = rows[pivot], rows[rank]
         divisor = rows[rank][col]
+        if on_step: on_step(len(rows[rank]))
         rows[rank] = [v / divisor for v in rows[rank]]
         for i in range(len(rows)):
             if i != rank:
                 factor = rows[i][col]
+                if on_step: on_step(len(rows[i]))
                 rows[i] = [a - factor * b for a, b in zip(rows[i], rows[rank])]
         pivot_cols.append(col)
         rank += 1
@@ -236,7 +231,7 @@ class FamilyIndex:
             self.by_arity.setdefault(len(family.inputs), []).append(fid)
 
     def discover(self, sources: dict[str, tuple[tuple[str, ...], str]],
-                 validation: dict[str, list[tuple[dict, Any]]], min_support: int = 3) -> dict:
+                 validation: dict[str, list[tuple[dict, Any]]], min_support: int = 3, on_op=None) -> dict:
         """Group validated source IDs by executable structure. Keep source identities intact."""
         groups = defaultdict(list)
         for tid, (inputs, role) in sources.items():
@@ -244,7 +239,7 @@ class FamilyIndex:
             if (tok.epistemic_status != "validated" or tuple(tok.param_names) != inputs
                     or not validation.get(tid)):
                 continue
-            if not all(eval_math_expr(ExprNode("CALL", (tid, *(env[p] for p in inputs))), {}, self.lib) == y
+            if not all(eval_math_expr(ExprNode("CALL", (tid, *(env[p] for p in inputs))), {}, self.lib, _on_op=on_op) == y
                        for env, y in validation[tid]):
                 continue
             normalized = normalize_linear(tok.template, inputs, self.lib)
@@ -292,7 +287,7 @@ class FamilyIndex:
                     binding = {k: Fraction(v) for k, v in bindings[tid]["binding"].items()}
                     for env, expected in validation[tid]:
                         call = ExprNode("CALL", (fid, *(env[p] for p in inputs), *(binding[p] for p in parameters)))
-                        if eval_math_expr(call, {}, trial) != expected:
+                        if eval_math_expr(call, {}, trial, _on_op=on_op) != expected:
                             valid = False
                 if not valid or trial.validate_integrity():
                     continue

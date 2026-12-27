@@ -107,10 +107,10 @@ def digest(n):
     return hashlib.sha256(key(n).encode()).hexdigest()[:20]
 
 
-def run_expression(expr, env, lib, domain="number", trace=None):
+def run_expression(expr, env, lib, domain="number", trace=None, on_op=None):
     """Execute supported domains using their existing primitive interpreters."""
     if domain == "number":
-        return eval_math_expr(expr, env, lib, _trace=trace, _max_depth=64)
+        return eval_math_expr(expr, env, lib, _trace=trace, _max_depth=64, _on_op=on_op)
     if domain == "spatial":
         from concept.perception.spatial_ops import SPATIAL_PRIMITIVES, apply_object_masked, InvalidOperation
         return execute_expr(expr, env["grid"], SPATIAL_PRIMITIVES, apply_object_masked, lib,
@@ -125,8 +125,13 @@ def run_expression(expr, env, lib, domain="number", trace=None):
             return n
         if not isinstance(n, E):
             raise ValueError("invalid_logic_node")
+        if n.op == "VAR" and len(n.args) == 1:
+            return scope[n.args[0]]
+        if n.op == "BOOL" and len(n.args) == 1 and type(n.args[0]) is bool:
+            return n.args[0]
         if n.op == "CALL":
             tid = n.args[0]
+            if on_op: on_op("CALL", len(stack))
             if tid in stack or tid not in lib.tokens:
                 raise ValueError("invalid_dependency")
             tok = lib.tokens[tid]
@@ -136,6 +141,7 @@ def run_expression(expr, env, lib, domain="number", trace=None):
             if trace is not None:
                 trace.append(("CALL", tid))
             return walk(tok.template, dict(zip(tok.param_names, vals)), (*stack, tid))
+        if on_op: on_op(n.op, len(stack))
         vals = [walk(a, scope, stack) for a in n.args]
         if any(type(v) is not bool for v in vals):
             raise ValueError("expected_boolean")
@@ -259,14 +265,14 @@ class RecursiveLibrary:
         self.events.append({"kind": "operation_abstraction", "token": tid})
         return tid
 
-    def add_source(self, sid, body, domain, provenance, validation):
+    def add_source(self, sid, body, domain, provenance, validation, on_op=None):
         if sid in self.sources or not validation:
             raise ValueError("duplicate_or_missing_evidence")
         bound = set.intersection(*(set(env) for env, _ in validation))
         self.validate_tree(body, domain, bound)
         original = body
         for env, expected in validation:
-            result = run_expression(body, env, self.lib, domain)
+            result = run_expression(body, env, self.lib, domain, on_op=on_op)
             if isinstance(result, MathError) or result != expected:
                 raise ValueError("validation_failed")
         if any(t not in self.lib.tokens or self.domains[t] != domain for t in references(body)):
@@ -281,12 +287,12 @@ class RecursiveLibrary:
                 if all(t.op in ("ADD", "SUB", "MUL") for t in subtrees(n)):
                     inputs = n.variables()
                     if not inputs:
-                        result = run_expression(n, {}, self.lib, "number")
+                        result = run_expression(n, {}, self.lib, "number", on_op=on_op)
                         return int(result) if isinstance(result, Fraction) and result.denominator == 1 else result
                     return normalize_linear(n, inputs, self.lib)
                 return n
             normalized = normalize(body)
-            if all(run_expression(normalized, env, self.lib, domain) == expected for env, expected in validation):
+            if all(run_expression(normalized, env, self.lib, domain, on_op=on_op) == expected for env, expected in validation):
                 body = normalized
         factored = self.reuse(body, domain)
         if self.expand(factored) != self.expand(body):

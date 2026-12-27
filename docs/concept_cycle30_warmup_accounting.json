@@ -1,0 +1,401 @@
+{
+  "note": "Common Cycle 29 warmup costs are charged to B, D and E in the tournament. This separate replay measures primitive/candidate counts; wall times vary between runs.",
+  "rows": [
+    {
+      "elapsed_seconds": 0.034843542031012475,
+      "families": {
+        "added": [
+          "tok:family:8ba778a725dbad85",
+          "tok:family:23b437c37d188bda",
+          "tok:family:dd60eba7f8ea2b87"
+        ],
+        "costs": {
+          "calls": 180,
+          "primitive_ops": 270
+        },
+        "groups_considered": 3
+      },
+      "family_seconds": 0.001863415993284434,
+      "portable_bytes": 10546,
+      "restore_verified": true,
+      "seed": 3001,
+      "source_checks": 12,
+      "state": {
+        "abstractions": 3,
+        "call_execs": 0,
+        "constructed": 1598,
+        "downstream_calls": 0,
+        "evaluated": 1598,
+        "factoring_seconds": 0.00034154095919802785,
+        "failures": 0,
+        "family_calls": 180,
+        "family_primitive_ops": 270,
+        "graph_storage_bytes": 9965,
+        "index_seconds": 3.208988346159458e-06,
+        "inverse_execs": 1758,
+        "max_level": 1,
+        "plain_storage_bytes": 8667,
+        "primitive_execs": 11296,
+        "seconds": 0.03220987494569272,
+        "sources": 12,
+        "storage_bytes": 10531,
+        "unfactored_source_bytes": 5241,
+        "validated": 12,
+        "verification_failures": 0,
+        "verified": 12
+      }
+    },
+    {
+      "elapsed_seconds": 0.0345327919931151,
+      "families": {
+        "added": [
+          "tok:family:8ba778a725dbad85",
+          "tok:family:23b437c37d188bda",
+          "tok:family:dd60eba7f8ea2b87"
+        ],
+        "costs": {
+          "calls": 180,
+          "primitive_ops": 270
+        },
+        "groups_considered": 3
+      },
+      "family_seconds": 0.001987249997910112,
+      "portable_bytes": 10664,
+      "restore_verified": true,
+      "seed": 3002,
+      "source_checks": 12,
+      "state": {
+        "abstractions": 3,
+        "call_execs": 0,
+        "constructed": 1598,
+        "downstream_calls": 0,
+        "evaluated": 1598,
+        "factoring_seconds": 0.0003135430160909891,
+        "failures": 0,
+        "family_calls": 180,
+        "family_primitive_ops": 270,
+        "graph_storage_bytes": 10083,
+        "index_seconds": 3.832974471151829e-06,
+        "inverse_execs": 1740,
+        "max_level": 1,
+        "plain_storage_bytes": 8785,
+        "primitive_execs": 11278,
+        "seconds": 0.031717624980956316,
+        "sources": 12,
+        "storage_bytes": 10649,
+        "unfactored_source_bytes": 5359,
+        "validated": 12,
+        "verification_failures": 0,
+        "verified": 12
+      }
+    },
+    {
+      "elapsed_seconds": 0.03557504201307893,
+      "families": {
+        "added": [
+          "tok:family:8ba778a725dbad85",
+          "tok:family:23b437c37d188bda",
+          "tok:family:dd60eba7f8ea2b87"
+        ],
+        "costs": {
+          "calls": 180,
+          "primitive_ops": 270
+        },
+        "groups_considered": 3
+      },
+      "family_seconds": 0.0021543329930864275,
+      "portable_bytes": 10411,
+      "restore_verified": true,
+      "seed": 3003,
+      "source_checks": 12,
+      "state": {
+        "abstractions": 3,
+        "call_execs": 0,
+        "constructed": 1598,
+        "downstream_calls": 0,
+        "evaluated": 1598,
+        "factoring_seconds": 0.00040162605000659823,
+        "failures": 0,
+        "family_calls": 180,
+        "family_primitive_ops": 270,
+        "graph_storage_bytes": 9830,
+        "index_seconds": 3.915978595614433e-06,
+        "inverse_execs": 1980,
+        "max_level": 1,
+        "plain_storage_bytes": 8650,
+        "primitive_execs": 11507,
+        "seconds": 0.03267750091617927,
+        "sources": 12,
+        "storage_bytes": 10396,
+        "unfactored_source_bytes": 5224,
+        "validated": 12,
+        "verification_failures": 0,
+        "verified": 12
+      }
+    },
+    {
+      "elapsed_seconds": 0.03432341601001099,
+      "families": {
+        "added": [
+          "tok:family:8ba778a725dbad85",
+          "tok:family:23b437c37d188bda",
+          "tok:family:dd60eba7f8ea2b87"
+        ],
+        "costs": {
+          "calls": 180,
+          "primitive_ops": 270
+        },
+        "groups_considered": 3
+      },
+      "family_seconds": 0.0017949999892152846,
+      "portable_bytes": 10592,
+      "restore_verified": true,
+      "seed": 3101,
+      "source_checks": 12,
+      "state": {
+        "abstractions": 3,
+        "call_execs": 0,
+        "constructed": 1598,
+        "downstream_calls": 0,
+        "evaluated": 1598,
+        "factoring_seconds": 0.00031891599064692855,
+        "failures": 0,
+        "family_calls": 180,
+        "family_primitive_ops": 270,
+        "graph_storage_bytes": 10012,
+        "index_seconds": 2.833025064319372e-06,
+        "inverse_execs": 1734,
+        "max_level": 1,
+        "plain_storage_bytes": 8714,
+        "primitive_execs": 11272,
+        "seconds": 0.031817207927815616,
+        "sources": 12,
+        "storage_bytes": 10579,
+        "unfactored_source_bytes": 5288,
+        "validated": 12,
+        "verification_failures": 0,
+        "verified": 12
+      }
+    },
+    {
+      "elapsed_seconds": 0.03542062500491738,
+      "families": {
+        "added": [
+          "tok:family:8ba778a725dbad85",
+          "tok:family:23b437c37d188bda",
+          "tok:family:dd60eba7f8ea2b87"
+        ],
+        "costs": {
+          "calls": 180,
+          "primitive_ops": 270
+        },
+        "groups_considered": 3
+      },
+      "family_seconds": 0.0022670829785056412,
+      "portable_bytes": 10478,
+      "restore_verified": true,
+      "seed": 3102,
+      "source_checks": 12,
+      "state": {
+        "abstractions": 3,
+        "call_execs": 0,
+        "constructed": 1598,
+        "downstream_calls": 0,
+        "evaluated": 1598,
+        "factoring_seconds": 0.0006207090336829424,
+        "failures": 0,
+        "family_calls": 180,
+        "family_primitive_ops": 270,
+        "graph_storage_bytes": 9899,
+        "index_seconds": 3.3329706639051437e-06,
+        "inverse_execs": 1980,
+        "max_level": 1,
+        "plain_storage_bytes": 8719,
+        "primitive_execs": 11507,
+        "seconds": 0.03200033289613202,
+        "sources": 12,
+        "storage_bytes": 10465,
+        "unfactored_source_bytes": 5293,
+        "validated": 12,
+        "verification_failures": 0,
+        "verified": 12
+      }
+    },
+    {
+      "elapsed_seconds": 0.035094124963507056,
+      "families": {
+        "added": [
+          "tok:family:8ba778a725dbad85",
+          "tok:family:23b437c37d188bda",
+          "tok:family:dd60eba7f8ea2b87"
+        ],
+        "costs": {
+          "calls": 180,
+          "primitive_ops": 270
+        },
+        "groups_considered": 3
+      },
+      "family_seconds": 0.0021094170515425503,
+      "portable_bytes": 10470,
+      "restore_verified": true,
+      "seed": 3103,
+      "source_checks": 12,
+      "state": {
+        "abstractions": 3,
+        "call_execs": 0,
+        "constructed": 1598,
+        "downstream_calls": 0,
+        "evaluated": 1598,
+        "factoring_seconds": 0.00032925099367275834,
+        "failures": 0,
+        "family_calls": 180,
+        "family_primitive_ops": 270,
+        "graph_storage_bytes": 9890,
+        "index_seconds": 7.333990652114153e-06,
+        "inverse_execs": 1860,
+        "max_level": 1,
+        "plain_storage_bytes": 8710,
+        "primitive_execs": 11387,
+        "seconds": 0.0322240010718815,
+        "sources": 12,
+        "storage_bytes": 10455,
+        "unfactored_source_bytes": 5284,
+        "validated": 12,
+        "verification_failures": 0,
+        "verified": 12
+      }
+    },
+    {
+      "elapsed_seconds": 0.035880499985069036,
+      "families": {
+        "added": [
+          "tok:family:8ba778a725dbad85",
+          "tok:family:23b437c37d188bda",
+          "tok:family:dd60eba7f8ea2b87"
+        ],
+        "costs": {
+          "calls": 180,
+          "primitive_ops": 270
+        },
+        "groups_considered": 3
+      },
+      "family_seconds": 0.0022532499860972166,
+      "portable_bytes": 10417,
+      "restore_verified": true,
+      "seed": 3201,
+      "source_checks": 12,
+      "state": {
+        "abstractions": 3,
+        "call_execs": 0,
+        "constructed": 1598,
+        "downstream_calls": 0,
+        "evaluated": 1598,
+        "factoring_seconds": 0.0003337090602144599,
+        "failures": 0,
+        "family_calls": 180,
+        "family_primitive_ops": 270,
+        "graph_storage_bytes": 9838,
+        "index_seconds": 2.6249908842146397e-06,
+        "inverse_execs": 1986,
+        "max_level": 1,
+        "plain_storage_bytes": 8658,
+        "primitive_execs": 11513,
+        "seconds": 0.032918915851041675,
+        "sources": 12,
+        "storage_bytes": 10405,
+        "unfactored_source_bytes": 5232,
+        "validated": 12,
+        "verification_failures": 0,
+        "verified": 12
+      }
+    },
+    {
+      "elapsed_seconds": 0.036297209037002176,
+      "families": {
+        "added": [
+          "tok:family:8ba778a725dbad85",
+          "tok:family:23b437c37d188bda",
+          "tok:family:dd60eba7f8ea2b87"
+        ],
+        "costs": {
+          "calls": 180,
+          "primitive_ops": 270
+        },
+        "groups_considered": 3
+      },
+      "family_seconds": 0.00195237499428913,
+      "portable_bytes": 10508,
+      "restore_verified": true,
+      "seed": 3202,
+      "source_checks": 12,
+      "state": {
+        "abstractions": 3,
+        "call_execs": 0,
+        "constructed": 1598,
+        "downstream_calls": 0,
+        "evaluated": 1598,
+        "factoring_seconds": 0.00044141593389213085,
+        "failures": 0,
+        "family_calls": 180,
+        "family_primitive_ops": 270,
+        "graph_storage_bytes": 9928,
+        "index_seconds": 2.792046871036291e-06,
+        "inverse_execs": 1896,
+        "max_level": 1,
+        "plain_storage_bytes": 8748,
+        "primitive_execs": 11423,
+        "seconds": 0.033486956963315606,
+        "sources": 12,
+        "storage_bytes": 10495,
+        "unfactored_source_bytes": 5322,
+        "validated": 12,
+        "verification_failures": 0,
+        "verified": 12
+      }
+    },
+    {
+      "elapsed_seconds": 0.03529112500837073,
+      "families": {
+        "added": [
+          "tok:family:8ba778a725dbad85",
+          "tok:family:23b437c37d188bda",
+          "tok:family:dd60eba7f8ea2b87"
+        ],
+        "costs": {
+          "calls": 180,
+          "primitive_ops": 270
+        },
+        "groups_considered": 3
+      },
+      "family_seconds": 0.0019883339991793036,
+      "portable_bytes": 10573,
+      "restore_verified": true,
+      "seed": 3203,
+      "source_checks": 12,
+      "state": {
+        "abstractions": 3,
+        "call_execs": 0,
+        "constructed": 1598,
+        "downstream_calls": 0,
+        "evaluated": 1598,
+        "factoring_seconds": 0.0003643750096671283,
+        "failures": 0,
+        "family_calls": 180,
+        "family_primitive_ops": 270,
+        "graph_storage_bytes": 9995,
+        "index_seconds": 2.5830231606960297e-06,
+        "inverse_execs": 1734,
+        "max_level": 1,
+        "plain_storage_bytes": 8697,
+        "primitive_execs": 11272,
+        "seconds": 0.03256712504662573,
+        "sources": 12,
+        "storage_bytes": 10561,
+        "unfactored_source_bytes": 5271,
+        "validated": 12,
+        "verification_failures": 0,
+        "verified": 12
+      }
+    }
+  ]
+}

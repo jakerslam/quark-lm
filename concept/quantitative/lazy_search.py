@@ -28,6 +28,7 @@ class Budget:
     constructed: int = 0
     evaluated: int = 0
     primitive_execs: int = 0
+    inverse_execs: int = 0
     call_execs: int = 0
     recursive_calls: int = 0
     retrievals: int = 0
@@ -54,6 +55,10 @@ class Budget:
             if self.primitives is not None and self.primitive_execs >= self.primitives:
                 raise BudgetExceeded("primitive")
             self.primitive_execs += 1
+
+    def inverse_operation(self, op: str, depth: int) -> None:
+        self.operation(op, depth)
+        self.inverse_execs += 1
 
     def snapshot(self) -> dict:
         return {k: v for k, v in vars(self).items() if k not in ("started", "seconds")} | {
@@ -302,8 +307,8 @@ def goal_directed_search(demos, names, lib, ids, budget, max_bank=64, rejected=f
     def evaluate(expr):
         return tuple(eval_math_expr(expr, e, lib, _on_op=budget.operation) for e in envs)
 
-    def primitive(op, a, b):
-        return tuple(eval_math_expr(ExprNode(op, (x, y)), {}, lib, _on_op=budget.operation)
+    def primitive(op, a, b, inverse_probe=False):
+        return tuple(eval_math_expr(ExprNode(op, (x, y)), {}, lib, _on_op=budget.inverse_operation if inverse_probe else budget.operation)
                      for x, y in zip(a, b))
 
     def probe():
@@ -311,17 +316,17 @@ def goal_directed_search(demos, names, lib, ids, budget, max_bank=64, rejected=f
             for op in ("ADD", "SUB", "MUL", "DIV"):
                 try:
                     if op == "ADD":
-                        wanted = primitive("SUB", target, a.signature)
+                        wanted = primitive("SUB", target, a.signature, True)
                     elif op == "SUB":
-                        wanted = primitive("SUB", a.signature, target)
+                        wanted = primitive("SUB", a.signature, target, True)
                     elif op == "MUL":
                         if any(v == 0 for v in a.signature):
                             continue
-                        wanted = primitive("DIV", target, a.signature)
+                        wanted = primitive("DIV", target, a.signature, True)
                     else:
                         if any(v == 0 for v in target):
                             continue
-                        wanted = primitive("DIV", a.signature, target)
+                        wanted = primitive("DIV", a.signature, target, True)
                     budget.bindings += 1
                     b = bank.get(wanted)
                     if b is None:

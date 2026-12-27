@@ -1,0 +1,3087 @@
+[
+  {
+    "costs": {
+      "validation_calls": 0,
+      "validation_primitive_ops": 0
+    },
+    "initial_expression": {
+      "args": [
+        {
+          "args": [
+            {
+              "args": [
+                "r"
+              ],
+              "op": "VAR"
+            },
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        "q"
+                      ],
+                      "op": "VAR"
+                    },
+                    {
+                      "args": [
+                        "r"
+                      ],
+                      "op": "VAR"
+                    }
+                  ],
+                  "op": "OR"
+                }
+              ],
+              "op": "NOT"
+            }
+          ],
+          "op": "OR"
+        }
+      ],
+      "op": "NOT"
+    },
+    "initial_valid": false,
+    "initial_work": {
+      "analogies": 0,
+      "bindings": [],
+      "cache_hits": 1,
+      "calls": 0,
+      "constructed": 63,
+      "evaluated": 63,
+      "goals": 8,
+      "inferred_bindings": 0,
+      "inverse_ops": 360,
+      "inversions": 33,
+      "limit": 1200,
+      "peak_bank": 15,
+      "primitive_limit": 100000,
+      "primitives": 348,
+      "rejected_analogies": 0,
+      "retrieved": 0,
+      "retrieved_ids": [],
+      "symbolic_steps": 0,
+      "trace": [
+        {
+          "kind": "objective",
+          "remaining_depth": 5,
+          "values": [
+            true,
+            false,
+            false,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 4,
+          "values": [
+            false,
+            true,
+            true,
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 3,
+          "values": [
+            true,
+            false,
+            false,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "OR",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "OR",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 3,
+          "values": [
+            true,
+            false,
+            false,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "OR",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "OR",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 3,
+          "values": [
+            true,
+            false,
+            false,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "OR",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "OR",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 3,
+          "values": [
+            true,
+            false,
+            false,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 3,
+          "values": [
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        }
+      ]
+    },
+    "outcomes": {
+      "ablated": {
+        "correct": false,
+        "expression": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    "r"
+                  ],
+                  "op": "VAR"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                "q"
+                              ],
+                              "op": "VAR"
+                            },
+                            {
+                              "args": [
+                                "s"
+                              ],
+                              "op": "VAR"
+                            }
+                          ],
+                          "op": "AND"
+                        },
+                        {
+                          "args": [
+                            "r"
+                          ],
+                          "op": "VAR"
+                        }
+                      ],
+                      "op": "OR"
+                    }
+                  ],
+                  "op": "NOT"
+                }
+              ],
+              "op": "OR"
+            }
+          ],
+          "op": "NOT"
+        },
+        "trace": [
+          [
+            "PRIM",
+            "AND"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "AND"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "AND"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ]
+        ],
+        "work": {
+          "analogies": 0,
+          "bindings": [],
+          "cache_hits": 4,
+          "calls": 0,
+          "constructed": 88,
+          "evaluated": 88,
+          "goals": 271,
+          "inferred_bindings": 0,
+          "inverse_ops": 9000,
+          "inversions": 416,
+          "limit": 1200,
+          "peak_bank": 26,
+          "primitive_limit": 100000,
+          "primitives": 984,
+          "rejected_analogies": 0,
+          "retrieved": 0,
+          "retrieved_ids": [],
+          "symbolic_steps": 0,
+          "trace": [
+            {
+              "kind": "objective",
+              "remaining_depth": 5,
+              "values": [
+                false,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 4,
+              "values": [
+                true,
+                false,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                false,
+                true,
+                true,
+                true
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                false,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                false,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                false,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                false,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                false,
+                false,
+                true,
+                false,
+                true,
+                false,
+                true,
+                true,
+                false,
+                false,
+                false,
+                true
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            }
+          ]
+        }
+      },
+      "learned": {
+        "correct": false,
+        "expression": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    "r"
+                  ],
+                  "op": "VAR"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                "q"
+                              ],
+                              "op": "VAR"
+                            },
+                            {
+                              "args": [
+                                "s"
+                              ],
+                              "op": "VAR"
+                            }
+                          ],
+                          "op": "AND"
+                        },
+                        {
+                          "args": [
+                            "r"
+                          ],
+                          "op": "VAR"
+                        }
+                      ],
+                      "op": "OR"
+                    }
+                  ],
+                  "op": "NOT"
+                }
+              ],
+              "op": "OR"
+            }
+          ],
+          "op": "NOT"
+        },
+        "trace": [
+          [
+            "PRIM",
+            "AND"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "AND"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "AND"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ]
+        ],
+        "work": {
+          "analogies": 0,
+          "bindings": [],
+          "cache_hits": 4,
+          "calls": 0,
+          "constructed": 88,
+          "evaluated": 88,
+          "goals": 271,
+          "inferred_bindings": 0,
+          "inverse_ops": 9000,
+          "inversions": 416,
+          "limit": 1200,
+          "peak_bank": 26,
+          "primitive_limit": 100000,
+          "primitives": 984,
+          "rejected_analogies": 0,
+          "retrieved": 0,
+          "retrieved_ids": [],
+          "symbolic_steps": 0,
+          "trace": [
+            {
+              "kind": "objective",
+              "remaining_depth": 5,
+              "values": [
+                false,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 4,
+              "values": [
+                true,
+                false,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                false,
+                true,
+                true,
+                true
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                false,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                false,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                false,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                false,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                false,
+                false,
+                true,
+                false,
+                true,
+                false,
+                true,
+                true,
+                false,
+                false,
+                false,
+                true
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            }
+          ]
+        }
+      }
+    },
+    "seed": 3001,
+    "token": null
+  },
+  {
+    "costs": {
+      "validation_calls": 0,
+      "validation_primitive_ops": 28
+    },
+    "initial_expression": {
+      "args": [
+        {
+          "args": [
+            {
+              "args": [
+                "r"
+              ],
+              "op": "VAR"
+            },
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        "p"
+                      ],
+                      "op": "VAR"
+                    },
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                "p"
+                              ],
+                              "op": "VAR"
+                            }
+                          ],
+                          "op": "NOT"
+                        },
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                "q"
+                              ],
+                              "op": "VAR"
+                            },
+                            {
+                              "args": [
+                                "r"
+                              ],
+                              "op": "VAR"
+                            }
+                          ],
+                          "op": "OR"
+                        }
+                      ],
+                      "op": "AND"
+                    }
+                  ],
+                  "op": "OR"
+                }
+              ],
+              "op": "NOT"
+            }
+          ],
+          "op": "OR"
+        }
+      ],
+      "op": "NOT"
+    },
+    "initial_valid": true,
+    "initial_work": {
+      "analogies": 0,
+      "bindings": [],
+      "cache_hits": 1,
+      "calls": 0,
+      "constructed": 65,
+      "evaluated": 65,
+      "goals": 21,
+      "inferred_bindings": 0,
+      "inverse_ops": 894,
+      "inversions": 82,
+      "limit": 1200,
+      "peak_bank": 18,
+      "primitive_limit": 100000,
+      "primitives": 360,
+      "rejected_analogies": 0,
+      "retrieved": 0,
+      "retrieved_ids": [],
+      "symbolic_steps": 0,
+      "trace": [
+        {
+          "kind": "objective",
+          "remaining_depth": 5,
+          "values": [
+            true,
+            false,
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 4,
+          "values": [
+            false,
+            true,
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 3,
+          "values": [
+            true,
+            false,
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "OR",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "OR",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 3,
+          "values": [
+            true,
+            false,
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "OR",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "OR",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 3,
+          "values": [
+            true,
+            false,
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "OR",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "OR",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 3,
+          "values": [
+            true,
+            false,
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 3,
+          "values": [
+            false,
+            false,
+            false,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        }
+      ]
+    },
+    "outcomes": {
+      "ablated": {
+        "correct": false,
+        "expression": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    "r"
+                  ],
+                  "op": "VAR"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                "q"
+                              ],
+                              "op": "VAR"
+                            },
+                            {
+                              "args": [
+                                "s"
+                              ],
+                              "op": "VAR"
+                            }
+                          ],
+                          "op": "AND"
+                        },
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                "p"
+                              ],
+                              "op": "VAR"
+                            },
+                            {
+                              "args": [
+                                "r"
+                              ],
+                              "op": "VAR"
+                            }
+                          ],
+                          "op": "OR"
+                        }
+                      ],
+                      "op": "OR"
+                    }
+                  ],
+                  "op": "NOT"
+                }
+              ],
+              "op": "OR"
+            }
+          ],
+          "op": "NOT"
+        },
+        "trace": [
+          [
+            "PRIM",
+            "AND"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "AND"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ]
+        ],
+        "work": {
+          "analogies": 0,
+          "bindings": [],
+          "cache_hits": 7,
+          "calls": 0,
+          "constructed": 88,
+          "evaluated": 88,
+          "goals": 298,
+          "inferred_bindings": 0,
+          "inverse_ops": 11376,
+          "inversions": 526,
+          "limit": 1200,
+          "peak_bank": 26,
+          "primitive_limit": 100000,
+          "primitives": 984,
+          "rejected_analogies": 0,
+          "retrieved": 0,
+          "retrieved_ids": [
+            "tok:learn:ff0bf2074f4494f7aaf3"
+          ],
+          "symbolic_steps": 0,
+          "trace": [
+            {
+              "kind": "objective",
+              "remaining_depth": 5,
+              "values": [
+                true,
+                false,
+                false,
+                false,
+                false,
+                true,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 4,
+              "values": [
+                false,
+                true,
+                true,
+                true,
+                true,
+                false,
+                false,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                true,
+                false,
+                false,
+                false,
+                false,
+                true,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                true,
+                false,
+                false,
+                false,
+                false,
+                true,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                true,
+                false,
+                false,
+                false,
+                false,
+                true,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                true,
+                false,
+                false,
+                false,
+                false,
+                true,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                false,
+                true,
+                true,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            }
+          ]
+        }
+      },
+      "learned": {
+        "correct": false,
+        "expression": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    "r"
+                  ],
+                  "op": "VAR"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            "p"
+                          ],
+                          "op": "VAR"
+                        },
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                {
+                                  "args": [
+                                    "q"
+                                  ],
+                                  "op": "VAR"
+                                },
+                                {
+                                  "args": [
+                                    "r"
+                                  ],
+                                  "op": "VAR"
+                                }
+                              ],
+                              "op": "OR"
+                            },
+                            {
+                              "args": [
+                                "tok:learn:ff0bf2074f4494f7aaf3",
+                                {
+                                  "args": [
+                                    "r"
+                                  ],
+                                  "op": "VAR"
+                                },
+                                {
+                                  "args": [
+                                    "s"
+                                  ],
+                                  "op": "VAR"
+                                },
+                                {
+                                  "args": [
+                                    "p"
+                                  ],
+                                  "op": "VAR"
+                                }
+                              ],
+                              "op": "CALL"
+                            }
+                          ],
+                          "op": "AND"
+                        }
+                      ],
+                      "op": "OR"
+                    }
+                  ],
+                  "op": "NOT"
+                }
+              ],
+              "op": "OR"
+            }
+          ],
+          "op": "NOT"
+        },
+        "trace": [
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "CALL",
+            "tok:learn:ff0bf2074f4494f7aaf3"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "AND"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "AND"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "CALL",
+            "tok:learn:ff0bf2074f4494f7aaf3"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "AND"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "AND"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ]
+        ],
+        "work": {
+          "analogies": 0,
+          "bindings": [],
+          "cache_hits": 1,
+          "calls": 2592,
+          "constructed": 305,
+          "evaluated": 305,
+          "goals": 45,
+          "inferred_bindings": 0,
+          "inverse_ops": 3084,
+          "inversions": 142,
+          "limit": 1200,
+          "peak_bank": 49,
+          "primitive_limit": 100000,
+          "primitives": 19140,
+          "rejected_analogies": 0,
+          "retrieved": 0,
+          "retrieved_ids": [
+            "tok:learn:ff0bf2074f4494f7aaf3"
+          ],
+          "symbolic_steps": 0,
+          "trace": [
+            {
+              "kind": "objective",
+              "remaining_depth": 5,
+              "values": [
+                true,
+                false,
+                false,
+                false,
+                false,
+                true,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 4,
+              "values": [
+                false,
+                true,
+                true,
+                true,
+                true,
+                false,
+                false,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                true,
+                false,
+                false,
+                false,
+                false,
+                true,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                true,
+                false,
+                false,
+                false,
+                false,
+                true,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                true,
+                false,
+                false,
+                false,
+                false,
+                true,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                true,
+                false,
+                false,
+                false,
+                false,
+                true,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                false,
+                true,
+                true,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            }
+          ]
+        }
+      }
+    },
+    "seed": 3002,
+    "token": "tok:learn:ff0bf2074f4494f7aaf3"
+  },
+  {
+    "costs": {
+      "validation_calls": 0,
+      "validation_primitive_ops": 28
+    },
+    "initial_expression": {
+      "args": [
+        {
+          "args": [
+            {
+              "args": [
+                "r"
+              ],
+              "op": "VAR"
+            },
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        "p"
+                      ],
+                      "op": "VAR"
+                    },
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                "p"
+                              ],
+                              "op": "VAR"
+                            }
+                          ],
+                          "op": "NOT"
+                        },
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                "q"
+                              ],
+                              "op": "VAR"
+                            },
+                            {
+                              "args": [
+                                "r"
+                              ],
+                              "op": "VAR"
+                            }
+                          ],
+                          "op": "OR"
+                        }
+                      ],
+                      "op": "AND"
+                    }
+                  ],
+                  "op": "OR"
+                }
+              ],
+              "op": "NOT"
+            }
+          ],
+          "op": "OR"
+        }
+      ],
+      "op": "NOT"
+    },
+    "initial_valid": true,
+    "initial_work": {
+      "analogies": 0,
+      "bindings": [],
+      "cache_hits": 1,
+      "calls": 0,
+      "constructed": 65,
+      "evaluated": 65,
+      "goals": 28,
+      "inferred_bindings": 0,
+      "inverse_ops": 894,
+      "inversions": 82,
+      "limit": 1200,
+      "peak_bank": 18,
+      "primitive_limit": 100000,
+      "primitives": 360,
+      "rejected_analogies": 0,
+      "retrieved": 0,
+      "retrieved_ids": [],
+      "symbolic_steps": 0,
+      "trace": [
+        {
+          "kind": "objective",
+          "remaining_depth": 5,
+          "values": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 4,
+          "values": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 3,
+          "values": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "OR",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "OR",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 3,
+          "values": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "OR",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "OR",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 3,
+          "values": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "OR",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "OR",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 3,
+          "values": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 1
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 3,
+          "values": [
+            false,
+            false,
+            false,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "kind": "rejected_inverse",
+          "operation": "AND",
+          "reason": "undefined_or_ambiguous",
+          "side": 0
+        }
+      ]
+    },
+    "outcomes": {
+      "ablated": {
+        "correct": false,
+        "expression": null,
+        "trace": [],
+        "work": {
+          "analogies": 0,
+          "bindings": [],
+          "cache_hits": 47,
+          "calls": 0,
+          "constructed": 84,
+          "evaluated": 84,
+          "goals": 539,
+          "inferred_bindings": 0,
+          "inverse_ops": 19008,
+          "inversions": 880,
+          "limit": 1200,
+          "peak_bank": 22,
+          "primitive_limit": 100000,
+          "primitives": 936,
+          "rejected_analogies": 0,
+          "retrieved": 0,
+          "retrieved_ids": [
+            "tok:learn:ff0bf2074f4494f7aaf3"
+          ],
+          "symbolic_steps": 0,
+          "trace": [
+            {
+              "kind": "objective",
+              "remaining_depth": 5,
+              "values": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 4,
+              "values": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                true,
+                true
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                false,
+                true,
+                true,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            }
+          ]
+        }
+      },
+      "learned": {
+        "correct": true,
+        "expression": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    "p"
+                  ],
+                  "op": "VAR"
+                },
+                {
+                  "args": [
+                    "q"
+                  ],
+                  "op": "VAR"
+                }
+              ],
+              "op": "OR"
+            },
+            {
+              "args": [
+                "tok:learn:ff0bf2074f4494f7aaf3",
+                {
+                  "args": [
+                    "r"
+                  ],
+                  "op": "VAR"
+                },
+                {
+                  "args": [
+                    "s"
+                  ],
+                  "op": "VAR"
+                },
+                {
+                  "args": [
+                    "r"
+                  ],
+                  "op": "VAR"
+                }
+              ],
+              "op": "CALL"
+            }
+          ],
+          "op": "AND"
+        },
+        "trace": [
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "CALL",
+            "tok:learn:ff0bf2074f4494f7aaf3"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "AND"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "AND"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "CALL",
+            "tok:learn:ff0bf2074f4494f7aaf3"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "AND"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "AND"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "CALL",
+            "tok:learn:ff0bf2074f4494f7aaf3"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "AND"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "AND"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "CALL",
+            "tok:learn:ff0bf2074f4494f7aaf3"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "AND"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "OR"
+          ],
+          [
+            "PRIM",
+            "NOT"
+          ],
+          [
+            "PRIM",
+            "AND"
+          ]
+        ],
+        "work": {
+          "analogies": 0,
+          "bindings": [],
+          "cache_hits": 44,
+          "calls": 2592,
+          "constructed": 301,
+          "evaluated": 301,
+          "goals": 495,
+          "inferred_bindings": 0,
+          "inverse_ops": 19896,
+          "inversions": 921,
+          "limit": 1200,
+          "peak_bank": 47,
+          "primitive_limit": 100000,
+          "primitives": 19092,
+          "rejected_analogies": 0,
+          "retrieved": 0,
+          "retrieved_ids": [
+            "tok:learn:ff0bf2074f4494f7aaf3"
+          ],
+          "symbolic_steps": 0,
+          "trace": [
+            {
+              "kind": "objective",
+              "remaining_depth": 5,
+              "values": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 4,
+              "values": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                true,
+                true
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "OR",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 1
+            },
+            {
+              "kind": "objective",
+              "remaining_depth": 3,
+              "values": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                false,
+                true,
+                true,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "kind": "rejected_inverse",
+              "operation": "AND",
+              "reason": "undefined_or_ambiguous",
+              "side": 0
+            }
+          ]
+        }
+      }
+    },
+    "seed": 3003,
+    "token": "tok:learn:ff0bf2074f4494f7aaf3"
+  }
+]

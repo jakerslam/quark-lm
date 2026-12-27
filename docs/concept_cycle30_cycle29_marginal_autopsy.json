@@ -1,0 +1,83 @@
+[
+  {
+    "challenge": "m_affine",
+    "control_correct": true,
+    "diagnosis": "no_new_linked_definition",
+    "executed": [],
+    "fork_correct": true,
+    "linked": [],
+    "seed": 2901
+  },
+  {
+    "challenge": "m_square",
+    "control_correct": true,
+    "diagnosis": "initial_discovery_or_validation_failed",
+    "executed": [],
+    "fork_correct": true,
+    "linked": [],
+    "seed": 2901
+  },
+  {
+    "challenge": "m_deep",
+    "control_correct": true,
+    "diagnosis": "no_new_linked_definition",
+    "executed": [],
+    "fork_correct": true,
+    "linked": [],
+    "seed": 2901
+  },
+  {
+    "challenge": "m_affine",
+    "control_correct": true,
+    "diagnosis": "no_new_linked_definition",
+    "executed": [],
+    "fork_correct": true,
+    "linked": [],
+    "seed": 2902
+  },
+  {
+    "challenge": "m_square",
+    "control_correct": true,
+    "diagnosis": "no_new_linked_definition",
+    "executed": [],
+    "fork_correct": true,
+    "linked": [],
+    "seed": 2902
+  },
+  {
+    "challenge": "m_deep",
+    "control_correct": true,
+    "diagnosis": "no_new_linked_definition",
+    "executed": [],
+    "fork_correct": true,
+    "linked": [],
+    "seed": 2902
+  },
+  {
+    "challenge": "m_affine",
+    "control_correct": true,
+    "diagnosis": "no_new_linked_definition",
+    "executed": [],
+    "fork_correct": true,
+    "linked": [],
+    "seed": 2903
+  },
+  {
+    "challenge": "m_square",
+    "control_correct": true,
+    "diagnosis": "initial_discovery_or_validation_failed",
+    "executed": [],
+    "fork_correct": true,
+    "linked": [],
+    "seed": 2903
+  },
+  {
+    "challenge": "m_deep",
+    "control_correct": true,
+    "diagnosis": "no_new_linked_definition",
+    "executed": [],
+    "fork_correct": true,
+    "linked": [],
+    "seed": 2903
+  }
+]

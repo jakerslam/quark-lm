@@ -1,0 +1,195 @@
+{
+  "baseline": "a5ad706",
+  "expected": [
+    {
+      "checkpoint100": {
+        "A_foundational": {
+          "frozen": 6,
+          "level": 0,
+          "verified": 53
+        },
+        "B_cycle28": {
+          "frozen": 2,
+          "level": 3,
+          "verified": 50
+        },
+        "C_recursive": {
+          "frozen": 7,
+          "level": 2,
+          "verified": 55
+        },
+        "D_autonomous": {
+          "frozen": 7,
+          "level": 3,
+          "verified": 56
+        },
+        "E_guided": {
+          "frozen": 7,
+          "level": 3,
+          "verified": 56
+        }
+      },
+      "seed": 2901,
+      "warm_equal": true
+    },
+    {
+      "checkpoint100": {
+        "A_foundational": {
+          "frozen": 5,
+          "level": 0,
+          "verified": 53
+        },
+        "B_cycle28": {
+          "frozen": 2,
+          "level": 3,
+          "verified": 50
+        },
+        "C_recursive": {
+          "frozen": 6,
+          "level": 2,
+          "verified": 55
+        },
+        "D_autonomous": {
+          "frozen": 6,
+          "level": 3,
+          "verified": 56
+        },
+        "E_guided": {
+          "frozen": 6,
+          "level": 3,
+          "verified": 56
+        }
+      },
+      "seed": 2902,
+      "warm_equal": true
+    },
+    {
+      "checkpoint100": {
+        "A_foundational": {
+          "frozen": 6,
+          "level": 0,
+          "verified": 53
+        },
+        "B_cycle28": {
+          "frozen": 2,
+          "level": 3,
+          "verified": 50
+        },
+        "C_recursive": {
+          "frozen": 7,
+          "level": 2,
+          "verified": 55
+        },
+        "D_autonomous": {
+          "frozen": 7,
+          "level": 3,
+          "verified": 56
+        },
+        "E_guided": {
+          "frozen": 7,
+          "level": 3,
+          "verified": 56
+        }
+      },
+      "seed": 2903,
+      "warm_equal": true
+    }
+  ],
+  "matches": true,
+  "method": "Full Cycle 29 campaign, comparing checkpoint 100 validated counts, depth and frozen accuracy.",
+  "observed": [
+    {
+      "checkpoint100": {
+        "A_foundational": {
+          "frozen": 6,
+          "level": 0,
+          "verified": 53
+        },
+        "B_cycle28": {
+          "frozen": 2,
+          "level": 3,
+          "verified": 50
+        },
+        "C_recursive": {
+          "frozen": 7,
+          "level": 2,
+          "verified": 55
+        },
+        "D_autonomous": {
+          "frozen": 7,
+          "level": 3,
+          "verified": 56
+        },
+        "E_guided": {
+          "frozen": 7,
+          "level": 3,
+          "verified": 56
+        }
+      },
+      "seed": 2901,
+      "warm_equal": true
+    },
+    {
+      "checkpoint100": {
+        "A_foundational": {
+          "frozen": 5,
+          "level": 0,
+          "verified": 53
+        },
+        "B_cycle28": {
+          "frozen": 2,
+          "level": 3,
+          "verified": 50
+        },
+        "C_recursive": {
+          "frozen": 6,
+          "level": 2,
+          "verified": 55
+        },
+        "D_autonomous": {
+          "frozen": 6,
+          "level": 3,
+          "verified": 56
+        },
+        "E_guided": {
+          "frozen": 6,
+          "level": 3,
+          "verified": 56
+        }
+      },
+      "seed": 2902,
+      "warm_equal": true
+    },
+    {
+      "checkpoint100": {
+        "A_foundational": {
+          "frozen": 6,
+          "level": 0,
+          "verified": 53
+        },
+        "B_cycle28": {
+          "frozen": 2,
+          "level": 3,
+          "verified": 50
+        },
+        "C_recursive": {
+          "frozen": 7,
+          "level": 2,
+          "verified": 55
+        },
+        "D_autonomous": {
+          "frozen": 7,
+          "level": 3,
+          "verified": 56
+        },
+        "E_guided": {
+          "frozen": 7,
+          "level": 3,
+          "verified": 56
+        }
+      },
+      "seed": 2903,
+      "warm_equal": true
+    }
+  ]
+}

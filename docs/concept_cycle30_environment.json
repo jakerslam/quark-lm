@@ -1,0 +1,28 @@
+{
+  "baseline": "a5ad706",
+  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.1 (v3.13.1:06714517797, Dec  3 2024, 14:00:22) [Clang 15.0.0 (clang-1500.3.9.4)]",
+  "source_sha256": {
+    "concept/benchmarks/autoresearch_cycle30.py": "724720134e94f2dae18f72679c248b6ca0d1fac1123478c91d47199798eb8bb0",
+    "concept/benchmarks/cycle30_accounting.py": "e3ef1fb69123a215a24b3a467da6c048b05b932a33fc2d1208d9b6c599d387a8",
+    "concept/benchmarks/cycle30_campaign.py": "dbe54f2cde5db7a49e1743c0cc80512320ef3c1106eecb26b3ec18b4e2887e9c",
+    "concept/benchmarks/cycle30_diagnostics.py": "8820b35b83fb6fe25652b2f1ca7857e5a88ef292b30b77bcdea06a3b7c5e465b",
+    "concept/benchmarks/cycle30_followthrough.py": "8092fe5daa18725a51284b48c59d4e00847e805c60f1be527560e6bbe1a70bef",
+    "concept/benchmarks/cycle30_report.py": "4cc28375411b27b7f7fba983b21dc403f0d6b5e38babf060bdb137295ac926c9",
+    "concept/benchmarks/cycle30_tasks.py": "d62150cacdce1b270cf68b28bf56ce96501809ad6babbbe63ddfe4606db6b8d9",
+    "concept/quantitative/bottom_up_synth.py": "97430e9f197c709a4d01e06ae0d12050ee5da682e5174a0b5960dcbca604439a",
+    "concept/quantitative/engine.py": "b60d3220bf9652fb088d36038db086ac6b5e8dcdfe9009260e886735c78aee61",
+    "concept/quantitative/lazy_search.py": "7daba59fbca7697150959ff93cc2ae5ea10e50844b28b047bccd22502de99cce",
+    "concept/tests/test_cycle30.py": "df8e089b3c35822e0f7f13b0bd0a2515a48c31831f380e22780118a67cbc148a",
+    "concept/tokens/abstraction.py": "435cd12f48225e7e60817f91c0fc5b7718b4fb8689b561253a368cf6098523ff",
+    "concept/tokens/autonomous_reasoner.py": "795c205b77c7c55ec50410d9211f3f471aec23e26522f5fdcfbb06aa1b0ec855",
+    "concept/tokens/canonical_storage.py": "59378b4e546ecfd42b9a97fafdb7940f3cce570adce121f79f4ddc9322b6eb01",
+    "concept/tokens/cognitive_inspector.py": "ac477dceaa9e3a213d63066f66347cec7f5e77dc72288fe70e9fa1a910375447",
+    "concept/tokens/constructive_inspector.py": "94eee0f1e2e3058950bef9e1b07109114a879ca4932f40e4a8e354348cedc8e7",
+    "concept/tokens/constructive_reasoner.py": "2196ba6503fa42876fbcdb11a1f5f2b87c52a1e7bdc3ebfd8c529e88056e99ae",
+    "concept/tokens/recursive_library.py": "cfa35ad3a0cbdab8d7aad89721496d8517a21440a9eeba106c66b9fd21e749d1",
+    "concept/tokens/structural_families.py": "2a4d3c23b87dac204c38125d18b3a03fadeaf8ada9faab5138cb3b736dcf2853",
+    "concept/tokens/structural_matching.py": "8d9322feba32178bd0e4f9ed7ea1d11f2922ac3c1636c52534c72f8acb8ce091",
+    "concept/tokens/structural_transfer.py": "083f051093b8694c8cbd38da8d561d4aa7dc1290baa1f6128c137f12b01ac8c6"
+  }
+}

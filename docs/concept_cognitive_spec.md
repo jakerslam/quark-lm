@@ -29,3 +29,23 @@ The read-only inspector provides execution records, nested calls, bindings, resu
 ## Current boundaries
 
 Numeric synthesis uses bounded forward search and uniquely invertible binary goals. Logical and spatial factoring currently uses supplied programs. The system has no general theorem prover, unrestricted higher-order inference or autonomous natural-language interface. Search and trace budgets are finite. No neural model is required.
+
+## Constructive reasoning and shared matching (Cycle 30)
+
+A goal is a vector of required results over independently supplied environments. A bounded constructor maintains a bank of evaluated expressions indexed by their observation vectors. A goal can be resolved by a bank entry or by selecting an operation and an anchor, deriving a missing operand and recursively resolving it. Numeric inversions are used only where uniquely defined on every observation. Boolean inversion enumerates a bounded set of compatible vectors. All proposed expressions are checked by execution. Agreement on observations does not establish general equivalence. Depth, candidate and primitive limits bound construction. Shared goals can reuse bank entries. Unresolved goals remain unresolved.
+
+Structural correspondence preserves operator order, arity, typed variables and consistent repeated bindings. It supports explicit operator correspondences and role constraints. The same matcher checks literal parameter bindings during factoring and proposes analogies. Cross-domain execution additionally requires supplied semantic roles, dimension checks and independent observations. Structural agreement alone grants no semantic equivalence.
+
+Verified programs may reuse an existing implementation when exact total linear forms agree or expanded typed structures are identical. Source identities and evidence remain distinct. Factoring is reversible. The experimental persistence envelope separates active nodes and identities from audit evidence and history. The archive binds to the active representation by SHA-256. Both byte counts and the complete envelope are measured. A reader rejoins and validates the original graph before execution.
+
+Search events describe actual bounded exploration. A separately recorded execution expands the selected expression and its calls. Trace limits may omit explored branches. Counterfactuals and privileged diagnostic witnesses must be labeled. The inspector exposes a versioned machine-readable search record. Numeric construction is general across arithmetic operations, and the same bank and refinement mechanism supports a bounded Boolean adapter. Semantic role discovery remains outside the current implementation.
+
+Parameterized family discovery reuses the verified source programs and the
+Cycle 28 family learner. A family is admitted only after exact structural
+binding and independent execution checks. The shared warm library is supplied
+to each library-based comparison. Inference solves linear constraints on the
+family's parameters from observations, records the bindings and executes the
+resulting call. A failed or underdetermined inference supplies no conclusion.
+The portable learner envelope additionally retains learning events and cost
+counters. Restoring it verifies the archive binding and graph evidence before
+rebuilding the retrieval index.

@@ -110,10 +110,17 @@ def main():
     parser.add_argument("--detail", choices=("none", "summary", "full"), default="full")
     args = parser.parse_args()
     raw = json.loads(Path(args.state).read_text())
+    learner_events = raw.get("learner", {}).get("events", [])
+    if "active" in raw and "archive" in raw:
+        from concept.tokens.canonical_storage import join
+        raw = join(raw["active"], raw["archive"])
     graph = RecursiveLibrary.restore(json.dumps(raw.get("graph", raw)))
     inspector = CognitiveInspector(graph)
     if args.mode == "history":
-        result = inspector.history(args.identity)
+        result = inspector.history(args.identity) + [
+            e for e in learner_events if args.identity is None or
+            e.get("source") == args.identity or e.get("token") == args.identity
+        ]
     elif args.mode == "provenance":
         result = inspector.provenance(args.identity)
     elif args.mode == "decomposition":

@@ -1,0 +1,449 @@
+"""Bounded bidirectional construction over the existing typed expression language."""
+from dataclasses import dataclass, field
+from fractions import Fraction
+from itertools import product, islice
+import time
+
+from concept.tokens.anti_unify import ExprNode as E, ParamVar as P
+from concept.tokens.abstraction import infer, linear_form, Linear
+from concept.tokens.recursive_library import encode, scope_math, digest, canonical, RecursiveLibrary
+from concept.quantitative.engine import eval_math_expr, MathError
+from concept.quantitative.bottom_up_synth import validate_and_register_token
+
+
+@dataclass
+class Work:
+    limit: int = 1200
+    primitive_limit: int = 100000
+    constructed: int = 0
+    evaluated: int = 0
+    primitives: int = 0
+    calls: int = 0
+    inverse_ops: int = 0
+    symbolic_steps: int = 0
+    inversions: int = 0
+    goals: int = 0
+    cache_hits: int = 0
+    analogies: int = 0
+    inferred_bindings: int = 0
+    bindings: list = field(default_factory=list)
+    rejected_analogies: int = 0
+    retrieved_ids: list = field(default_factory=list)
+    retrieved: int = 0
+    peak_bank: int = 0
+    trace: list = field(default_factory=list)
+
+    def spent(self):
+        return self.primitives + self.inverse_ops + self.symbolic_steps
+
+    def charge(self, n=0):
+        if self.constructed >= self.limit or self.spent() + n > self.primitive_limit:
+            raise Exhausted()
+        self.constructed += 1
+        self.evaluated += 1
+        self.primitives += n
+
+    def ops(self, n):
+        if self.spent() + n > self.primitive_limit:
+            raise Exhausted()
+        self.primitives += n
+
+    def inverse(self, n):
+        if self.spent() + n > self.primitive_limit: raise Exhausted()
+        self.inverse_ops += n
+
+    def symbolic(self, n):
+        if self.spent() + n > self.primitive_limit: raise Exhausted()
+        self.symbolic_steps += n
+
+    def operation(self, op, depth=0):
+        if op == "CALL": self.calls += 1
+        else: self.ops(1)
+
+    def event(self, **event):
+        if len(self.trace) < 24:
+            self.trace.append(event)
+
+    def snapshot(self):
+        return vars(self).copy()
+
+
+class Exhausted(Exception):
+    pass
+
+
+@dataclass(frozen=True)
+class Term:
+    expr: E
+    values: tuple
+    cost: int
+    depth: int
+
+
+NUMBER = ("ADD", "SUB", "MUL", "DIV")
+LOGIC = ("AND", "OR", "NOT")
+
+
+def apply(op, a, b=None):
+    if op == "ADD": return a + b
+    if op == "SUB": return a - b
+    if op == "MUL": return a * b
+    if op == "DIV": return a / b
+    if op == "AND": return a and b
+    if op == "OR": return a or b
+    if op == "NOT": return not a
+    raise ValueError(op)
+
+
+def inverse(op, target, anchor, side, domain):
+    """Return possible missing signatures. Undefined or nonunique numeric inverses are skipped."""
+    if domain == "logic":
+        choices = []
+        for t, a in zip(target, anchor):
+            choices.append(tuple(v for v in (False, True)
+                                 if (apply(op, a, v) if side == 0 else apply(op, v, a)) == t))
+        if any(not c for c in choices):
+            return ()
+        # Bound the number of ambiguous assignments without asserting uniqueness.
+        from itertools import islice
+        return tuple(islice(product(*choices), 8))
+    try:
+        if op == "ADD": return (tuple(t-a for t,a in zip(target, anchor)),)
+        if op == "SUB": return (tuple(a-t if side == 0 else t+a for t,a in zip(target, anchor)),)
+        if op == "MUL":
+            if any(a == 0 for a in anchor): return ()
+            return (tuple(t/a for t,a in zip(target, anchor)),)
+        if op == "DIV":
+            if side == 0:
+                if any(t == 0 for t in target): return ()
+                return (tuple(a/t for t,a in zip(target, anchor)),)
+            if any(a == 0 for a in anchor): return ()
+            return (tuple(t*a for t,a in zip(target, anchor)),)
+    except ZeroDivisionError:
+        return ()
+    return ()
+
+
+from concept.tokens.structural_matching import align
+
+
+class Constructor:
+    def __init__(self, lib=None, domains=None, *, forward=True, analogy=True, max_depth=5, index=None):
+        self.index = index
+        self.lib = lib
+        self.domains = domains or {}
+        self.forward = forward
+        self.analogy = analogy
+        self.max_depth = max_depth
+
+    def blocked(self, tid, excluded, seen=frozenset()):
+        if tid in excluded or tid in seen: return True
+        return bool(self.lib and any(self.blocked(d, excluded, seen | {tid})
+                    for d in self.lib.tokens[tid].dependencies if d in self.lib.tokens))
+
+    def solve(self, demos, names, domain="number", work=None, excluded=frozenset()):
+        w = work or Work()
+        if not demos:
+            w.event(kind="unresolved", reason="insufficient_observations")
+            return None, w
+        seen = {}
+        for env,y in demos:
+            k = tuple(sorted(env.items()))
+            if k in seen and seen[k] != y:
+                w.event(kind="unresolved", reason="inconsistent_observations")
+                return None, w
+            seen[k] = y
+        target = tuple(y for _,y in demos)
+        envs = [e for e,_ in demos]
+        ops = NUMBER if domain == "number" else LOGIC
+        bank, memo, visiting = {}, {}, set()
+        def insert(term):
+            old = bank.get(term.values)
+            if old is None or (term.cost, term.depth) < (old.cost, old.depth):
+                bank[term.values] = term
+                w.peak_bank = max(w.peak_bank, len(bank))
+            return term.values == target
+        def combine(op, a, b=None):
+            w.charge(len(demos))
+            expression = E(op, (a.expr, b.expr) if b else (a.expr,))
+            if op == "NOT" and a.expr.op == "NOT":
+                inner = a.expr.args[0]
+                return Term(inner, tuple(not v for v in a.values), max(0,a.cost-1), max(0,a.depth-1))
+            try:
+                vals = tuple(apply(op, x, y) for x,y in zip(a.values, b.values)) if b else tuple(apply(op,x) for x in a.values)
+            except ZeroDivisionError:
+                return None
+            return Term(expression, vals,
+                        1+a.cost+(b.cost if b else 0), 1+max(a.depth,b.depth if b else 0))
+        def anchors():
+            return sorted(bank.values(), key=lambda t: (t.cost, t.depth, t.expr.pretty()))[:24]
+        def descend(goal, depth):
+            w.goals += 1
+            w.event(kind="objective", values=goal, remaining_depth=depth)
+            if goal in bank:
+                w.cache_hits += 1
+                return bank[goal]
+            key = (goal, depth)
+            if key in memo:
+                w.cache_hits += 1
+                return memo[key]
+            if depth == 0 or goal in visiting or w.goals > 180:
+                return None
+            visiting.add(goal)
+            try:
+                for a in anchors():
+                    for op in ops:
+                        if op == "NOT":
+                            w.inversions += 1
+                            w.inverse(len(demos))
+                            sub = tuple(not v for v in goal)
+                            b = descend(sub, depth-1)
+                            if b:
+                                out = combine(op,b)
+                                if out and out.values == goal:
+                                    insert(out)
+                                    w.event(kind="refinement", operation=op, goal=goal)
+                                    return out
+                            continue
+                        for side in (0, 1):
+                            w.inversions += 1
+                            w.inverse(len(demos) * (2 if domain == "logic" else 1))
+                            possibilities = inverse(op, goal, a.values, side, domain)
+                            if not possibilities:
+                                w.event(kind="rejected_inverse", operation=op, side=side, reason="undefined_or_ambiguous")
+                            for sub in possibilities:
+                                if sub == goal: continue
+                                b = descend(sub, depth-1)
+                                if b is None: continue
+                                out = combine(op,a,b) if side == 0 else combine(op,b,a)
+                                if out and out.values == goal:
+                                    insert(out)
+                                    w.event(kind="refinement", operation=op, goal=goal,
+                                            anchor=encode(a.expr), intermediate=sub)
+                                    return out
+                memo[key] = None
+                return None
+            finally:
+                visiting.discard(goal)
+        try:
+            ids = list(self.lib.tokens) if self.lib else []
+            if self.index and domain == "number":
+                ids = []
+                for arity in (1, 2, 3):
+                    found, info = self.index.retrieve(demos, arity, limit=12)
+                    ids.extend(found)
+                    w.retrieved += info["visited"]
+                ids = list(dict.fromkeys(ids))
+            w.retrieved_ids = list(ids)
+            leaves = [Term(E("VAR",(n,)), tuple(e[n] for e in envs), 0, 0) for n in names]
+            if domain == "number":
+                leaves += [Term(E("CONST",(c,)), (Fraction(c),)*len(demos), 0, 0) for c in (1,2,3)]
+            else:
+                leaves += [Term(E("BOOL",(c,)), (c,)*len(demos), 0, 0) for c in (False,True)]
+            for term in leaves:
+                w.charge()
+                if insert(term): return term.expr, w
+            if self.analogy and self.lib and domain == "number":
+                # Reuse typed templates and infer literal parameters with the existing
+                # exact linear constraint solver. No target program is available.
+                for tid in ids:
+                    tok = self.lib.tokens[tid]
+                    if self.domains.get(tid) != domain or self.blocked(tid, excluded): continue
+                    params = tuple(p for p in tok.param_names if p.startswith("parameter_"))
+                    inputs = tuple(p for p in tok.param_names if p not in params)
+                    if len(inputs) != 1 or not params: continue
+                    w.analogies += 1
+                    for name in names:
+                        status, binding = infer(tok.template, inputs, params,
+                                                [({inputs[0]: e[name]}, y) for e,y in demos], self.lib,
+                                                on_step=w.symbolic)
+                        if status != "unique":
+                            w.rejected_analogies += 1
+                            continue
+                        w.inferred_bindings += 1
+                        if len(w.bindings) < 12:
+                            w.bindings.append({"token":tid,"input":name,"parameters":binding})
+                        expr = E("CALL", (tid, E("VAR",(name,)), *(binding[p] for p in params)))
+                        w.charge()
+                        vals = tuple(eval_math_expr(expr, e, self.lib, _max_depth=64,
+                                                   _on_op=w.operation) for e in envs)
+                        if any(isinstance(v, MathError) for v in vals): continue
+                        if insert(Term(expr, vals, 2, 1)): return expr, w
+                # Direct callable reuse supplies forward anchors.
+                for tid in ids:
+                    tok = self.lib.tokens[tid]
+                    if self.domains.get(tid) != domain or self.blocked(tid, excluded) or len(tok.param_names) not in (1, 2): continue
+                    if any(t == "callable" for _,t in tok.template.variables_typed()): continue
+                    for args in product(leaves, repeat=len(tok.param_names)):
+                        expr = E("CALL",(tid,*(a.expr for a in args)))
+                        w.charge()
+                        vals = tuple(eval_math_expr(expr,e,self.lib,_max_depth=64,
+                                                   _on_op=w.operation) for e in envs)
+                        if not any(isinstance(v,MathError) for v in vals):
+                            if insert(Term(expr,vals,2,1)): return expr,w
+            if self.analogy and self.lib and domain == "logic":
+                from concept.tokens.recursive_library import run_expression
+                for tid in ids:
+                    tok = self.lib.tokens[tid]
+                    if self.domains.get(tid) != domain or self.blocked(tid, excluded): continue
+                    if len(tok.param_names) not in (1, 2, 3): continue
+                    for args in product(leaves, repeat=len(tok.param_names)):
+                        expr = E("CALL",(tid,*(a.expr for a in args)))
+                        w.charge()
+                        vals = []
+                        for e in envs:
+                            trace = []
+                            vals.append(run_expression(expr,e,self.lib,"logic",trace=trace))
+                            for kind, op in trace: w.operation("CALL" if kind == "CALL" else op)
+                        vals = tuple(vals)
+                        if insert(Term(expr,vals,2,1)): return expr,w
+            if self.forward:
+                for op in ops:
+                    for i,a in enumerate(leaves):
+                        for b in ([None] if op == "NOT" else leaves):
+                            term = combine(op,a,b)
+                            if term and insert(term): return term.expr,w
+            term = descend(target,self.max_depth)
+            return (term.expr if term else None), w
+        except Exhausted:
+            w.event(kind="unresolved", reason="budget")
+            return None,w
+
+
+class ConsolidatingLearner:
+    """Promote independently verified, distinct programs into the shared token graph."""
+    def __init__(self, graph=None):
+        self.graph = graph or RecursiveLibrary()
+        from concept.quantitative.behavior_index import BehaviorIndex
+        self.index = BehaviorIndex(self.graph.lib)
+        self.index_seconds = self.index.build_seconds
+        self.events = []
+        self.costs = {"validation_primitive_ops": 0, "validation_calls": 0}
+        self.seconds = {"search": 0., "validation": 0., "promotion": 0., "consolidation": 0.}
+
+        self.implementations = {}
+        self.rebuild_implementations()
+
+    def implementation_key(self, body, names, domain):
+        expanded = self.graph.expand(body)
+        def total(n):
+            return not isinstance(n,E) or (n.op in ("ADD","SUB","MUL") and all(total(a) for a in n.args))
+        if domain == "number" and total(expanded):
+            n = len(names)
+            scope = {name:Linear(Fraction(0),tuple(Fraction(i == j) for j in range(n)))
+                     for i,name in enumerate(names)}
+            try:
+                form = linear_form(expanded,scope,n,self.graph.lib)
+                return (domain,n,"linear",form.constant,form.coefficients)
+            except (ValueError,KeyError,TypeError,ZeroDivisionError):
+                pass
+        def rename(n):
+            if isinstance(n,P) and n.name in names:
+                return P("arg"+str(names.index(n.name)),n.param_type)
+            if isinstance(n,E): return E(n.op,tuple(rename(a) for a in n.args))
+            return n
+        return (domain,len(names),"structure",rename(expanded))
+
+    def rebuild_implementations(self):
+        self.implementations = {}
+        for tid,tok in self.graph.lib.tokens.items():
+            if any(t not in ("number","bool") for _,t in tok.template.variables_typed()): continue
+            try:
+                key = self.implementation_key(tok.template,tok.param_names,self.graph.domains[tid])
+                self.implementations.setdefault(key,tid)
+            except (ValueError,KeyError,TypeError):
+                continue
+
+    def serialize(self):
+        import json
+        from concept.tokens.canonical_storage import split, serialize
+        active, archive = split(self.graph)
+        return serialize({"active":active,"archive":archive,"learner":{
+            "events":self.events,"seconds":self.seconds,"costs":self.costs,
+            "index_seconds":self.index_seconds}})
+
+    @classmethod
+    def restore(cls, text):
+        import json
+        from concept.tokens.canonical_storage import join
+        raw = json.loads(text)
+        graph = RecursiveLibrary.restore(json.dumps(join(raw["active"],raw["archive"])))
+        learner = cls(graph)
+        metadata = raw["learner"]
+        learner.events = metadata["events"]
+        learner.seconds = metadata["seconds"]
+        learner.costs = metadata["costs"]
+        learner.index_seconds = metadata["index_seconds"]
+        return learner
+
+    def solve(self, demos, names, domain="number", excluded=frozenset()):
+        t = time.perf_counter()
+        out = Constructor(self.graph.lib,self.graph.domains,index=self.index).solve(demos,names,domain,excluded=excluded)
+        self.seconds["search"] += time.perf_counter()-t
+        return out
+
+    def promote(self, identity, expr, names, held, domain="number"):
+        t = time.perf_counter()
+        def charge(op, depth):
+            self.costs["validation_calls" if op == "CALL" else "validation_primitive_ops"] += 1
+        if not held or identity in self.graph.sources: return None
+        if domain == "number":
+            valid = all(eval_math_expr(expr,e,self.graph.lib,_max_depth=64,_on_op=charge) == y for e,y in held)
+            body = scope_math(expr)
+        else:
+            from concept.tokens.recursive_library import run_expression
+            def logical_scope(n):
+                if isinstance(n, E) and n.op == "VAR": return P(n.args[0], "bool")
+                if isinstance(n, E) and n.op == "BOOL": return n.args[0]
+                if isinstance(n, E): return E(n.op, tuple(logical_scope(a) for a in n.args))
+                return n
+            body = logical_scope(expr)
+            valid = all(run_expression(body,e,self.graph.lib,domain,on_op=charge) == y for e,y in held)
+        self.seconds["validation"] += time.perf_counter()-t
+        if not valid: return None
+        t = time.perf_counter()
+        signature = self.implementation_key(body,tuple(names),domain)
+        existing = self.implementations.get(signature)
+        if existing:
+            args = tuple(P(n,"number" if domain == "number" else "bool") for n in names)
+            self.graph.add_source(identity,E("CALL",(existing,*args)),domain,
+                                  "verified_reuse:"+identity,held,on_op=charge)
+            self.events.append({"kind":"reused","source":identity,"token":existing})
+            self.seconds["promotion"] += time.perf_counter()-t
+            return None
+        expanded = self.graph.expand(body)
+        ident = "tok:learn:" + digest((tuple(names), expanded, domain))
+        if ident in self.graph.lib.tokens:
+            self.seconds["promotion"] += time.perf_counter()-t
+            return None
+        self.graph.validate_tree(body,domain,set(names))
+        status = validate_and_register_token(self.graph.lib,ident,body,names,held,
+                                            provenance="verified_reasoning:"+identity,strict=True,on_op=charge) if domain == "number" else None
+        if domain == "logic":
+            from concept.tokens.cognitive_token_lib import CognitiveToken
+            from concept.tokens.recursive_library import references
+            self.graph.lib.register(CognitiveToken(ident,body,tuple(names),"verified_reasoning:"+identity,
+                dependencies=references(body),epistemic_status="validated",validation_count=len(held)))
+            status = "promoted_validated"
+        if status != "promoted_validated": return None
+        self.graph.domains[ident] = domain
+        self.graph.add_source(identity,body,domain,"verified_reasoning:"+identity,held,on_op=charge)
+        self.implementations[signature] = ident
+        self.refresh()
+        self.events.append({"kind":"promoted","source":identity,"token":ident,"validation":encode(held)})
+        self.seconds["promotion"] += time.perf_counter()-t
+        return ident
+
+    def refresh(self):
+        from concept.quantitative.behavior_index import BehaviorIndex
+        self.index = BehaviorIndex(self.graph.lib)
+        self.index_seconds += self.index.build_seconds
+
+    def consolidate(self):
+        t = time.perf_counter()
+        result = self.graph.factor(max_new=1)
+        if result["promoted"]:
+            self.refresh()
+            self.rebuild_implementations()
+        self.seconds["consolidation"] += time.perf_counter()-t
+        return result

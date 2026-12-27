@@ -122,6 +122,7 @@ class AutonomousReasoner:
                                   "activated": activated, "verification_failed": expr is not None})
         self.metrics.update({"constructed": budget.constructed, "evaluated": budget.evaluated,
                              "primitive_execs": budget.primitive_execs, "call_execs": budget.call_execs,
+                             "inverse_execs": budget.inverse_execs,
                              "verification_failures": int(expr is not None and not valid),
                              "verified": int(valid), "downstream_calls": len(set(calls))})
         self.seconds += time.perf_counter() - start

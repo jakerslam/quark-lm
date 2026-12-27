@@ -1,0 +1,1804 @@
+{
+  "execution": {
+    "counts": {
+      "ADD": 2,
+      "MUL": 1
+    },
+    "detail": "full",
+    "expression": {
+      "args": [
+        {
+          "args": [
+            {
+              "args": [
+                "x"
+              ],
+              "op": "VAR"
+            },
+            {
+              "args": [
+                2
+              ],
+              "op": "CONST"
+            }
+          ],
+          "op": "ADD"
+        },
+        {
+          "args": [
+            {
+              "args": [
+                "y"
+              ],
+              "op": "VAR"
+            },
+            {
+              "args": [
+                3
+              ],
+              "op": "CONST"
+            }
+          ],
+          "op": "ADD"
+        }
+      ],
+      "op": "MUL"
+    },
+    "inputs": {
+      "x": "1/2",
+      "y": "-7/2"
+    },
+    "kind": "recorded_execution",
+    "result": "-5/4",
+    "seconds": 9.416020475327969e-06,
+    "tree": [
+      {
+        "kind": "primitive",
+        "operation": "MUL"
+      },
+      {
+        "kind": "primitive",
+        "operation": "ADD"
+      },
+      {
+        "kind": "primitive",
+        "operation": "ADD"
+      }
+    ]
+  },
+  "expression": {
+    "args": [
+      {
+        "args": [
+          {
+            "args": [
+              "x"
+            ],
+            "op": "VAR"
+          },
+          {
+            "args": [
+              2
+            ],
+            "op": "CONST"
+          }
+        ],
+        "op": "ADD"
+      },
+      {
+        "args": [
+          {
+            "args": [
+              "y"
+            ],
+            "op": "VAR"
+          },
+          {
+            "args": [
+              3
+            ],
+            "op": "CONST"
+          }
+        ],
+        "op": "ADD"
+      }
+    ],
+    "op": "MUL"
+  },
+  "inspection": {
+    "dependencies": {},
+    "execution": {
+      "counts": {
+        "ADD": 2,
+        "MUL": 1
+      },
+      "detail": "full",
+      "expression": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  "x"
+                ],
+                "op": "VAR"
+              },
+              {
+                "args": [
+                  2
+                ],
+                "op": "CONST"
+              }
+            ],
+            "op": "ADD"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  "y"
+                ],
+                "op": "VAR"
+              },
+              {
+                "args": [
+                  3
+                ],
+                "op": "CONST"
+              }
+            ],
+            "op": "ADD"
+          }
+        ],
+        "op": "MUL"
+      },
+      "inputs": {
+        "x": 0,
+        "y": 7
+      },
+      "kind": "recorded_execution",
+      "result": "20",
+      "seconds": 1.6833015251904726e-05,
+      "tree": [
+        {
+          "kind": "primitive",
+          "operation": "MUL"
+        },
+        {
+          "kind": "primitive",
+          "operation": "ADD"
+        },
+        {
+          "kind": "primitive",
+          "operation": "ADD"
+        }
+      ]
+    },
+    "expression": {
+      "args": [
+        {
+          "args": [
+            {
+              "args": [
+                "x"
+              ],
+              "op": "VAR"
+            },
+            {
+              "args": [
+                2
+              ],
+              "op": "CONST"
+            }
+          ],
+          "op": "ADD"
+        },
+        {
+          "args": [
+            {
+              "args": [
+                "y"
+              ],
+              "op": "VAR"
+            },
+            {
+              "args": [
+                3
+              ],
+              "op": "CONST"
+            }
+          ],
+          "op": "ADD"
+        }
+      ],
+      "op": "MUL"
+    },
+    "kind": "recorded_search",
+    "objective": [
+      {
+        "tuple": [
+          {
+            "x": 0,
+            "y": 7
+          },
+          {
+            "fraction": [
+              20,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "tuple": [
+          {
+            "x": -3,
+            "y": 2
+          },
+          {
+            "fraction": [
+              -5,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "tuple": [
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "fraction": [
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "tuple": [
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "fraction": [
+              20,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "tuple": [
+          {
+            "x": 7,
+            "y": 0
+          },
+          {
+            "fraction": [
+              27,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "tuple": [
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "fraction": [
+              30,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "schema": 1,
+    "trace_limit": 24,
+    "work": {
+      "analogies": 3,
+      "bindings": [],
+      "cache_hits": 5,
+      "calls": 300,
+      "constructed": 156,
+      "evaluated": 156,
+      "goals": 852,
+      "inferred_bindings": 0,
+      "inverse_ops": 6222,
+      "inversions": 1037,
+      "limit": 1200,
+      "peak_bank": 49,
+      "primitive_limit": 100000,
+      "primitives": 906,
+      "rejected_analogies": 6,
+      "retrieved": 0,
+      "retrieved_ids": [
+        "tok:family:8ba778a725dbad85",
+        "tok:family:23b437c37d188bda",
+        "tok:family:dd60eba7f8ea2b87"
+      ],
+      "symbolic_steps": 252,
+      "trace": [
+        {
+          "kind": "objective",
+          "remaining_depth": 5,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  20,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -5,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  3,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  20,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  27,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  30,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 4,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  19,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -6,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  2,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  19,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  26,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  29,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 3,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  18,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -7,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  18,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  25,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  28,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 2,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  17,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -8,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  17,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  24,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  27,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 1,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  16,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -9,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -1,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  16,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  23,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  26,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 0,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  15,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -10,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -2,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  15,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  22,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  25,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 0,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  15,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -10,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -2,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  15,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  22,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  25,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 0,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  -15,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  10,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  2,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -15,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -22,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -25,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 0,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  17,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -8,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  17,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  24,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  27,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 0,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  1,
+                  16
+                ]
+              },
+              {
+                "fraction": [
+                  -1,
+                  9
+                ]
+              },
+              {
+                "fraction": [
+                  -1,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  1,
+                  16
+                ]
+              },
+              {
+                "fraction": [
+                  1,
+                  23
+                ]
+              },
+              {
+                "fraction": [
+                  1,
+                  26
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 0,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  14,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -11,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -3,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  14,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  21,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  24,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 0,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  14,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -11,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -3,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  14,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  21,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  24,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 0,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  -14,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  11,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  3,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -14,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -21,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -24,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 0,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  18,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -7,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  18,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  25,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  28,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 0,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  8,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -9,
+                  2
+                ]
+              },
+              {
+                "fraction": [
+                  -1,
+                  2
+                ]
+              },
+              {
+                "fraction": [
+                  8,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  23,
+                  2
+                ]
+              },
+              {
+                "fraction": [
+                  13,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 0,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  8,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -9,
+                  2
+                ]
+              },
+              {
+                "fraction": [
+                  -1,
+                  2
+                ]
+              },
+              {
+                "fraction": [
+                  8,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  23,
+                  2
+                ]
+              },
+              {
+                "fraction": [
+                  13,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 0,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  1,
+                  8
+                ]
+              },
+              {
+                "fraction": [
+                  -2,
+                  9
+                ]
+              },
+              {
+                "fraction": [
+                  -2,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  1,
+                  8
+                ]
+              },
+              {
+                "fraction": [
+                  2,
+                  23
+                ]
+              },
+              {
+                "fraction": [
+                  1,
+                  13
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 0,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  32,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -18,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -2,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  32,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  46,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  52,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 0,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  13,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -12,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -4,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  13,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  20,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  23,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 0,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  13,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -12,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -4,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  13,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  20,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  23,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 0,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  -13,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  12,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -13,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -20,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -23,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 0,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  19,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -6,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  2,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  19,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  26,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  29,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 0,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  16,
+                  3
+                ]
+              },
+              {
+                "fraction": [
+                  -3,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -1,
+                  3
+                ]
+              },
+              {
+                "fraction": [
+                  16,
+                  3
+                ]
+              },
+              {
+                "fraction": [
+                  23,
+                  3
+                ]
+              },
+              {
+                "fraction": [
+                  26,
+                  3
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "objective",
+          "remaining_depth": 0,
+          "values": {
+            "tuple": [
+              {
+                "fraction": [
+                  16,
+                  3
+                ]
+              },
+              {
+                "fraction": [
+                  -3,
+                  1
+                ]
+              },
+              {
+                "fraction": [
+                  -1,
+                  3
+                ]
+              },
+              {
+                "fraction": [
+                  16,
+                  3
+                ]
+              },
+              {
+                "fraction": [
+                  23,
+                  3
+                ]
+              },
+              {
+                "fraction": [
+                  26,
+                  3
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "note": "Search events are recorded during construction. Execution is a separately recorded verification replay.",
+  "objective": "branch_product",
+  "observations": [
+    {
+      "tuple": [
+        {
+          "x": 0,
+          "y": 7
+        },
+        {
+          "fraction": [
+            20,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "tuple": [
+        {
+          "x": -3,
+          "y": 2
+        },
+        {
+          "fraction": [
+            -5,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "tuple": [
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "fraction": [
+            3,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "tuple": [
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "fraction": [
+            20,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "tuple": [
+        {
+          "x": 7,
+          "y": 0
+        },
+        {
+          "fraction": [
+            27,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "tuple": [
+        {
+          "x": 4,
+          "y": 2
+        },
+        {
+          "fraction": [
+            30,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "search": {
+    "analogies": 3,
+    "bindings": [],
+    "cache_hits": 5,
+    "calls": 300,
+    "constructed": 156,
+    "evaluated": 156,
+    "goals": 852,
+    "inferred_bindings": 0,
+    "inverse_ops": 6222,
+    "inversions": 1037,
+    "limit": 1200,
+    "peak_bank": 49,
+    "primitive_limit": 100000,
+    "primitives": 906,
+    "rejected_analogies": 6,
+    "retrieved": 6,
+    "retrieved_ids": [
+      "tok:family:23b437c37d188bda",
+      "tok:family:dd60eba7f8ea2b87",
+      "tok:family:8ba778a725dbad85"
+    ],
+    "symbolic_steps": 252,
+    "trace": [
+      {
+        "kind": "objective",
+        "remaining_depth": 5,
+        "values": [
+          "20",
+          "-5",
+          "3",
+          "20",
+          "27",
+          "30"
+        ]
+      },
+      {
+        "kind": "objective",
+        "remaining_depth": 4,
+        "values": [
+          "19",
+          "-6",
+          "2",
+          "19",
+          "26",
+          "29"
+        ]
+      },
+      {
+        "kind": "objective",
+        "remaining_depth": 3,
+        "values": [
+          "18",
+          "-7",
+          "1",
+          "18",
+          "25",
+          "28"
+        ]
+      },
+      {
+        "kind": "objective",
+        "remaining_depth": 2,
+        "values": [
+          "17",
+          "-8",
+          "0",
+          "17",
+          "24",
+          "27"
+        ]
+      },
+      {
+        "kind": "objective",
+        "remaining_depth": 1,
+        "values": [
+          "16",
+          "-9",
+          "-1",
+          "16",
+          "23",
+          "26"
+        ]
+      },
+      {
+        "kind": "objective",
+        "remaining_depth": 0,
+        "values": [
+          "15",
+          "-10",
+          "-2",
+          "15",
+          "22",
+          "25"
+        ]
+      },
+      {
+        "kind": "objective",
+        "remaining_depth": 0,
+        "values": [
+          "15",
+          "-10",
+          "-2",
+          "15",
+          "22",
+          "25"
+        ]
+      },
+      {
+        "kind": "objective",
+        "remaining_depth": 0,
+        "values": [
+          "-15",
+          "10",
+          "2",
+          "-15",
+          "-22",
+          "-25"
+        ]
+      },
+      {
+        "kind": "objective",
+        "remaining_depth": 0,
+        "values": [
+          "17",
+          "-8",
+          "0",
+          "17",
+          "24",
+          "27"
+        ]
+      },
+      {
+        "kind": "objective",
+        "remaining_depth": 0,
+        "values": [
+          "1/16",
+          "-1/9",
+          "-1",
+          "1/16",
+          "1/23",
+          "1/26"
+        ]
+      },
+      {
+        "kind": "objective",
+        "remaining_depth": 0,
+        "values": [
+          "14",
+          "-11",
+          "-3",
+          "14",
+          "21",
+          "24"
+        ]
+      },
+      {
+        "kind": "objective",
+        "remaining_depth": 0,
+        "values": [
+          "14",
+          "-11",
+          "-3",
+          "14",
+          "21",
+          "24"
+        ]
+      },
+      {
+        "kind": "objective",
+        "remaining_depth": 0,
+        "values": [
+          "-14",
+          "11",
+          "3",
+          "-14",
+          "-21",
+          "-24"
+        ]
+      },
+      {
+        "kind": "objective",
+        "remaining_depth": 0,
+        "values": [
+          "18",
+          "-7",
+          "1",
+          "18",
+          "25",
+          "28"
+        ]
+      },
+      {
+        "kind": "objective",
+        "remaining_depth": 0,
+        "values": [
+          "8",
+          "-9/2",
+          "-1/2",
+          "8",
+          "23/2",
+          "13"
+        ]
+      },
+      {
+        "kind": "objective",
+        "remaining_depth": 0,
+        "values": [
+          "8",
+          "-9/2",
+          "-1/2",
+          "8",
+          "23/2",
+          "13"
+        ]
+      },
+      {
+        "kind": "objective",
+        "remaining_depth": 0,
+        "values": [
+          "1/8",
+          "-2/9",
+          "-2",
+          "1/8",
+          "2/23",
+          "1/13"
+        ]
+      },
+      {
+        "kind": "objective",
+        "remaining_depth": 0,
+        "values": [
+          "32",
+          "-18",
+          "-2",
+          "32",
+          "46",
+          "52"
+        ]
+      },
+      {
+        "kind": "objective",
+        "remaining_depth": 0,
+        "values": [
+          "13",
+          "-12",
+          "-4",
+          "13",
+          "20",
+          "23"
+        ]
+      },
+      {
+        "kind": "objective",
+        "remaining_depth": 0,
+        "values": [
+          "13",
+          "-12",
+          "-4",
+          "13",
+          "20",
+          "23"
+        ]
+      },
+      {
+        "kind": "objective",
+        "remaining_depth": 0,
+        "values": [
+          "-13",
+          "12",
+          "4",
+          "-13",
+          "-20",
+          "-23"
+        ]
+      },
+      {
+        "kind": "objective",
+        "remaining_depth": 0,
+        "values": [
+          "19",
+          "-6",
+          "2",
+          "19",
+          "26",
+          "29"
+        ]
+      },
+      {
+        "kind": "objective",
+        "remaining_depth": 0,
+        "values": [
+          "16/3",
+          "-3",
+          "-1/3",
+          "16/3",
+          "23/3",
+          "26/3"
+        ]
+      },
+      {
+        "kind": "objective",
+        "remaining_depth": 0,
+        "values": [
+          "16/3",
+          "-3",
+          "-1/3",
+          "16/3",
+          "23/3",
+          "26/3"
+        ]
+      }
+    ]
+  },
+  "timings": {
+    "full": {
+      "max_seconds": 1.0204175487160682e-05,
+      "median_seconds": 1.0117724013980477e-05
+    },
+    "none": {
+      "max_seconds": 9.77812596829608e-06,
+      "median_seconds": 9.259374928660691e-06
+    },
+    "summary": {
+      "max_seconds": 1.9326049368828535e-05,
+      "median_seconds": 1.0159375960938632e-05
+    }
+  }
+}
