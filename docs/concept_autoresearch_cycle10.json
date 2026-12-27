@@ -1,0 +1,124 @@
+{
+  "cycle": "autoresearch_cycle_10",
+  "tournament": {
+    "n_knowledge_units": 10000,
+    "chain_length": 4,
+    "n_partitions": 10,
+    "A_flat_full_scan": {
+      "solve_ok": true,
+      "rules_examined": 22852,
+      "median_ms": 3.457
+    },
+    "C_concept_token_network": {
+      "solve_ok": true,
+      "rules_examined": 5,
+      "edges_traversed": 8,
+      "nodes_visited": 8,
+      "median_ms": 0.0046,
+      "speedup_vs_scan": 754.3
+    },
+    "D_partitioned_token_network": {
+      "solve_ok": true,
+      "partitions_loaded": 4,
+      "total_partitions": 10,
+      "rules_examined": 5,
+      "median_ms": 0.0046
+    }
+  },
+  "genuine_scaling": {
+    "U32": {
+      "knowledge_units": 32,
+      "build_ms": 0.03,
+      "rules_examined": 5,
+      "edges_traversed": 8,
+      "median_ms": 0.0076,
+      "p95_ms": 0.0085,
+      "solve_ok": true
+    },
+    "U128": {
+      "knowledge_units": 128,
+      "build_ms": 0.09,
+      "rules_examined": 5,
+      "edges_traversed": 8,
+      "median_ms": 0.0076,
+      "p95_ms": 0.008,
+      "solve_ok": true
+    },
+    "U512": {
+      "knowledge_units": 512,
+      "build_ms": 0.3,
+      "rules_examined": 5,
+      "edges_traversed": 8,
+      "median_ms": 0.0044,
+      "p95_ms": 0.0049,
+      "solve_ok": true
+    },
+    "U2048": {
+      "knowledge_units": 2048,
+      "build_ms": 1.11,
+      "rules_examined": 5,
+      "edges_traversed": 8,
+      "median_ms": 0.0043,
+      "p95_ms": 0.0048,
+      "solve_ok": true
+    },
+    "U10000": {
+      "knowledge_units": 10000,
+      "build_ms": 5.74,
+      "rules_examined": 5,
+      "edges_traversed": 8,
+      "median_ms": 0.0044,
+      "p95_ms": 0.005,
+      "solve_ok": true
+    },
+    "U100000": {
+      "knowledge_units": 100000,
+      "build_ms": 196.49,
+      "rules_examined": 5,
+      "edges_traversed": 8,
+      "median_ms": 0.0043,
+      "p95_ms": 0.0051,
+      "solve_ok": true
+    }
+  },
+  "hub_stress": {
+    "deg_10": {
+      "hub_degree": 10,
+      "rules_examined": 11,
+      "edges_traversed": 11,
+      "median_ms": 0.0038
+    },
+    "deg_100": {
+      "hub_degree": 100,
+      "rules_examined": 101,
+      "edges_traversed": 101,
+      "median_ms": 0.0274
+    },
+    "deg_1000": {
+      "hub_degree": 1000,
+      "rules_examined": 1001,
+      "edges_traversed": 1001,
+      "median_ms": 0.3623
+    },
+    "deg_5000": {
+      "hub_degree": 5000,
+      "rules_examined": 5001,
+      "edges_traversed": 5001,
+      "median_ms": 1.5289
+    }
+  },
+  "macbook_efficiency_v2": {
+    "machine": "arm64",
+    "cpu_count": 11,
+    "pure_python_concept": {
+      "cold_start_ms": 42.9,
+      "peak_rss_mb": 18.7
+    },
+    "with_pytorch_import": {
+      "cold_start_ms": 1640.7,
+      "peak_rss_mb": 194.8
+    },
+    "startup_speedup_no_torch": 38.24,
+    "rss_reduction_factor": 10.42
+  }
+}

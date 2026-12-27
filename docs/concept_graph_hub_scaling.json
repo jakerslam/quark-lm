@@ -1,0 +1,26 @@
+{
+  "deg_10": {
+    "hub_degree": 10,
+    "rules_examined": 11,
+    "edges_traversed": 11,
+    "median_ms": 0.0038
+  },
+  "deg_100": {
+    "hub_degree": 100,
+    "rules_examined": 101,
+    "edges_traversed": 101,
+    "median_ms": 0.0274
+  },
+  "deg_1000": {
+    "hub_degree": 1000,
+    "rules_examined": 1001,
+    "edges_traversed": 1001,
+    "median_ms": 0.3623
+  },
+  "deg_5000": {
+    "hub_degree": 5000,
+    "rules_examined": 5001,
+    "edges_traversed": 5001,
+    "median_ms": 1.5289
+  }
+}

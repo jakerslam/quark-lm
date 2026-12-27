@@ -1,0 +1,14 @@
+{
+  "machine": "arm64",
+  "cpu_count": 11,
+  "pure_python_concept": {
+    "cold_start_ms": 42.9,
+    "peak_rss_mb": 18.7
+  },
+  "with_pytorch_import": {
+    "cold_start_ms": 1640.7,
+    "peak_rss_mb": 194.8
+  },
+  "startup_speedup_no_torch": 38.24,
+  "rss_reduction_factor": 10.42
+}

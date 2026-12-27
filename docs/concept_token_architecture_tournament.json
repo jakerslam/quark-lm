@@ -1,0 +1,25 @@
+{
+  "n_knowledge_units": 10000,
+  "chain_length": 4,
+  "n_partitions": 10,
+  "A_flat_full_scan": {
+    "solve_ok": true,
+    "rules_examined": 22852,
+    "median_ms": 3.457
+  },
+  "C_concept_token_network": {
+    "solve_ok": true,
+    "rules_examined": 5,
+    "edges_traversed": 8,
+    "nodes_visited": 8,
+    "median_ms": 0.0046,
+    "speedup_vs_scan": 754.3
+  },
+  "D_partitioned_token_network": {
+    "solve_ok": true,
+    "partitions_loaded": 4,
+    "total_partitions": 10,
+    "rules_examined": 5,
+    "median_ms": 0.0046
+  }
+}

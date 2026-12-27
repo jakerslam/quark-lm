@@ -1,0 +1,56 @@
+{
+  "U32": {
+    "knowledge_units": 32,
+    "build_ms": 0.03,
+    "rules_examined": 5,
+    "edges_traversed": 8,
+    "median_ms": 0.0076,
+    "p95_ms": 0.0085,
+    "solve_ok": true
+  },
+  "U128": {
+    "knowledge_units": 128,
+    "build_ms": 0.09,
+    "rules_examined": 5,
+    "edges_traversed": 8,
+    "median_ms": 0.0076,
+    "p95_ms": 0.008,
+    "solve_ok": true
+  },
+  "U512": {
+    "knowledge_units": 512,
+    "build_ms": 0.3,
+    "rules_examined": 5,
+    "edges_traversed": 8,
+    "median_ms": 0.0044,
+    "p95_ms": 0.0049,
+    "solve_ok": true
+  },
+  "U2048": {
+    "knowledge_units": 2048,
+    "build_ms": 1.11,
+    "rules_examined": 5,
+    "edges_traversed": 8,
+    "median_ms": 0.0043,
+    "p95_ms": 0.0048,
+    "solve_ok": true
+  },
+  "U10000": {
+    "knowledge_units": 10000,
+    "build_ms": 5.74,
+    "rules_examined": 5,
+    "edges_traversed": 8,
+    "median_ms": 0.0044,
+    "p95_ms": 0.005,
+    "solve_ok": true
+  },
+  "U100000": {
+    "knowledge_units": 100000,
+    "build_ms": 196.49,
+    "rules_examined": 5,
+    "edges_traversed": 8,
+    "median_ms": 0.0043,
+    "p95_ms": 0.0051,
+    "solve_ok": true
+  }
+}

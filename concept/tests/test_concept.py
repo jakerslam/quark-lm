@@ -580,6 +580,30 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertIn("rebote", es_txt)
         self.assertNotIn("rebound", es_txt)
 
+    def test_autoresearch_cycle10_concept_token_network(self) -> None:
+        from concept.tokens.conceptual_token import ConceptToken, ConceptTokenNetwork, HyperRuleNode
+
+        net = ConceptTokenNetwork()
+        net.register_token(ConceptToken("mat.elastic", "material", {"en": "elastic", "es": "elástico"}, partition="materials"))
+        net.register_token(ConceptToken("state.collision", "state", {"en": "collision", "es": "colisión"}, partition="physics"))
+        net.register_token(ConceptToken("motion.rebound", "motion", {"en": "rebound", "es": "rebote"}, partition="physics"))
+        net.connect("mat.elastic", "ENABLES", "motion.rebound")
+        # Higher-order hyperedge MUST require BOTH premises (never fires from elastic alone!)
+        net.add_rule(HyperRuleNode(
+            "r_rebound",
+            premises=frozenset({"mat.elastic", "state.collision"}),
+            exceptions=frozenset({"state.frozen"}),
+            conclusion="motion.rebound",
+            partition="physics",
+        ))
+        self.assertEqual(net.deduce_reachable({"mat.elastic"}, "motion.rebound")[0], "unknown")
+        st_t, stats_t = net.deduce_reachable({"mat.elastic", "state.collision"}, "motion.rebound")
+        self.assertEqual(st_t, "true")
+        self.assertEqual(stats_t.partitions_loaded, 1)
+        self.assertEqual(net.deduce_reachable({"mat.elastic", "state.collision", "state.frozen"}, "motion.rebound")[0], "unknown")
+        self.assertTrue(net.find_path("mat.elastic", "motion.rebound", relation="ENABLES")[0])
+        self.assertFalse(net.find_path("mat.elastic", "motion.rebound", relation="CONTAINS")[0])
+
 
 if __name__ == "__main__":
     unittest.main()
