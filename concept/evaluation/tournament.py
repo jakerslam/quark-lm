@@ -14,7 +14,12 @@ from pathlib import Path
 import torch
 from torch.nn import functional as F
 
-from concept.architecture.concept_model import BoundConceptModel, FlatConceptModel, HierarchicalConceptModel
+from concept.architecture.concept_model import (
+    BoundConceptModel,
+    FactorizedBoundConceptModel,
+    FlatConceptModel,
+    HierarchicalConceptModel,
+)
 from concept.environments.logic_spatial import BoundSceneSample, generate_binding_dataset
 from concept.environments.objects import ObjectReasoningSample, QUERIES, generate_object_dataset
 from concept.ontology.registry import build_genesis_registry
@@ -201,12 +206,16 @@ def _train_eval_bound_scenes(
     steps: int,
     seed: int,
     dim: int = 64,
+    factorized: bool = False,
 ) -> dict:
     torch.manual_seed(seed)
     reg = build_genesis_registry()
     prims = reg.primitives.all_primitives()
     uid_to_idx = {p.uid: i for i, p in enumerate(prims)}
-    model = BoundConceptModel(reg.primitives, uid_to_idx, dim=dim, recur_steps=2)
+    if factorized:
+        model = FactorizedBoundConceptModel(reg.primitives, uid_to_idx, dim=dim)
+    else:
+        model = BoundConceptModel(reg.primitives, uid_to_idx, dim=dim, recur_steps=2)
     opt = torch.optim.AdamW(model.parameters(), lr=2e-3, weight_decay=0.01)
 
     def _pack(samples: list[BoundSceneSample]):
@@ -268,7 +277,7 @@ def run_genesis_tournament(steps: int = 200, seeds: list[int] = [1337, 1338, 133
 
     # 2. Multi-seed neural runs on Unseen-Object Reasoning
     obj_results: dict[str, list[dict]] = {"QuarkCoreTransformer": [], "FlatConcept": [], "HierarchicalConcept": []}
-    bind_results: dict[str, list[dict]] = {"QuarkCoreTransformer": [], "BoundConcept": []}
+    bind_results: dict[str, list[dict]] = {"QuarkCoreTransformer": [], "BoundConcept": [], "FactorizedBound": []}
     for s in seeds:
         obj_results["QuarkCoreTransformer"].append(
             _train_eval_transformer_text(
@@ -287,7 +296,8 @@ def run_genesis_tournament(steps: int = 200, seeds: list[int] = [1337, 1338, 133
                 steps=steps, seed=s,
             )
         )
-        bind_results["BoundConcept"].append(_train_eval_bound_scenes(tr_bind, ood_bind, steps=steps, seed=s))
+        bind_results["BoundConcept"].append(_train_eval_bound_scenes(tr_bind, ood_bind, steps=steps, seed=s, factorized=False))
+        bind_results["FactorizedBound"].append(_train_eval_bound_scenes(tr_bind, ood_bind, steps=steps, seed=s, factorized=True))
 
     def _agg(runs: list[dict], key: str) -> str:
         vals = [r[key] for r in runs]

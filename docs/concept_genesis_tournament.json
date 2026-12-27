@@ -8,14 +8,14 @@
     "QuarkCoreTransformer": [
       {
         "params": 69408,
-        "seconds": 3.36,
+        "seconds": 2.81,
         "train": 0.7438,
         "iid": 0.5859,
         "ood": 0.5375
       },
       {
         "params": 69408,
-        "seconds": 3.66,
+        "seconds": 3.34,
         "train": 0.5781,
         "iid": 0.4766,
         "ood": 0.5312
@@ -31,21 +31,21 @@
     "FlatConcept": [
       {
         "params": 16451,
-        "seconds": 0.26,
+        "seconds": 0.2,
         "train": 0.9,
         "iid": 0.8906,
         "ood": 0.7125
       },
       {
         "params": 16451,
-        "seconds": 0.37,
+        "seconds": 0.2,
         "train": 0.8813,
         "iid": 0.8438,
         "ood": 0.4437
       },
       {
         "params": 16451,
-        "seconds": 0.21,
+        "seconds": 0.26,
         "train": 0.9,
         "iid": 0.8984,
         "ood": 0.5312
@@ -54,21 +54,21 @@
     "HierarchicalConcept": [
       {
         "params": 29123,
-        "seconds": 0.54,
+        "seconds": 0.38,
         "train": 0.9688,
         "iid": 0.9688,
         "ood": 0.5875
       },
       {
         "params": 29123,
-        "seconds": 0.42,
+        "seconds": 0.4,
         "train": 0.9906,
         "iid": 0.9688,
         "ood": 0.5813
       },
       {
         "params": 29123,
-        "seconds": 0.36,
+        "seconds": 0.48,
         "train": 1.0,
         "iid": 1.0,
         "ood": 0.5938
@@ -79,19 +79,19 @@
     "QuarkCoreTransformer": [
       {
         "params": 66816,
-        "seconds": 2.05,
+        "seconds": 1.61,
         "train": 0.5,
         "ood": 0.5
       },
       {
         "params": 66816,
-        "seconds": 2.16,
+        "seconds": 1.61,
         "train": 0.5,
         "ood": 0.5
       },
       {
         "params": 66816,
-        "seconds": 2.15,
+        "seconds": 1.86,
         "train": 0.5,
         "ood": 0.5
       }
@@ -99,21 +99,41 @@
     "BoundConcept": [
       {
         "params": 49410,
-        "seconds": 0.83,
+        "seconds": 0.51,
         "train": 0.8042,
         "ood": 0.4917
       },
       {
         "params": 49410,
-        "seconds": 0.89,
+        "seconds": 0.53,
         "train": 0.8625,
         "ood": 0.55
       },
       {
         "params": 49410,
-        "seconds": 0.67,
+        "seconds": 0.54,
         "train": 1.0,
         "ood": 0.425
+      }
+    ],
+    "FactorizedBound": [
+      {
+        "params": 7554,
+        "seconds": 0.25,
+        "train": 1.0,
+        "ood": 1.0
+      },
+      {
+        "params": 7554,
+        "seconds": 0.28,
+        "train": 1.0,
+        "ood": 1.0
+      },
+      {
+        "params": 7554,
+        "seconds": 0.2,
+        "train": 1.0,
+        "ood": 1.0
       }
     ]
   }

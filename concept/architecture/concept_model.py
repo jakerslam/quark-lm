@@ -119,3 +119,43 @@ class BoundConceptModel(nn.Module):
         # Compare each bound entity slot directly against the bound query representation.
         slot_match = slot_reprs * state.unsqueeze(1)                                     # (B, E, D)
         return self.head(slot_match.max(dim=1).values)
+
+
+class FactorizedBoundConceptModel(nn.Module):
+    """Factorized role-filler concept matcher (no joint pair MLP).
+
+    Computes independent shape and attribute similarities inside each entity slot,
+    combines them with a differentiable soft-AND within each slot, and takes max
+    over entity slots — structurally preventing cross-entity swapping and joint
+    pair memorization.
+    """
+
+    def __init__(self, tree: SemanticAddressTree, uid_to_idx: dict[str, int], dim: int = 64):
+        super().__init__()
+        self.prim_emb = HierarchicalPrimitiveEmbedding(tree, uid_to_idx, dim)
+        self.role_proj = nn.Linear(dim, dim, bias=False)
+        self.scale = nn.Parameter(torch.tensor(8.0))
+        self.bias = nn.Parameter(torch.tensor(-0.5))
+
+    def forward(
+        self,
+        slot_shape_ids: torch.Tensor,   # (B, E)
+        slot_attr_ids: torch.Tensor,    # (B, E, K)
+        slot_attr_mask: torch.Tensor,   # (B, E, K)
+        query_ids: torch.Tensor,        # (B, 2) -> (query_shape, query_color)
+    ) -> torch.Tensor:
+        s_vec = F.normalize(self.role_proj(self.prim_emb(slot_shape_ids)), dim=-1, eps=1e-6)   # (B, E, D)
+        a_vec = F.normalize(self.role_proj(self.prim_emb(slot_attr_ids)), dim=-1, eps=1e-6)    # (B, E, K, D)
+        qs = F.normalize(self.role_proj(self.prim_emb(query_ids[:, 0])), dim=-1, eps=1e-6)     # (B, D)
+        qc = F.normalize(self.role_proj(self.prim_emb(query_ids[:, 1])), dim=-1, eps=1e-6)     # (B, D)
+
+        shape_sim = (s_vec * qs.unsqueeze(1)).sum(dim=-1)                                      # (B, E)
+        attr_sim = (a_vec * qc.unsqueeze(1).unsqueeze(2)).sum(dim=-1)                          # (B, E, K)
+        attr_sim = attr_sim.masked_fill(~slot_attr_mask.bool(), -1e4).max(dim=-1).values       # (B, E)
+
+        # Differentiable soft-AND within each entity slot; max across entity slots.
+        shape_p = torch.sigmoid(self.scale * (shape_sim + self.bias))
+        attr_p = torch.sigmoid(self.scale * (attr_sim + self.bias))
+        scene_p = (shape_p * attr_p).max(dim=1).values.clamp(1e-5, 1.0 - 1e-5)
+        logit = torch.logit(scene_p)
+        return torch.stack((-logit, logit), dim=-1)

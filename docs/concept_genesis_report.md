@@ -31,10 +31,11 @@ Executed on CPU (`steps=300`, `seeds=[1337, 1338, 1339]`):
 
 | Model | Neural Params | `TrainAcc` | `OODAcc` |
 | --- | ---: | ---: | ---: |
-| `BoundConcept` | `49,410` | **`0.889±0.082`** | `0.489±0.051` |
+| `FactorizedBound` | **`7,554`** | **`1.000±0.000`** | **`1.000±0.000`** |
+| `BoundConcept` | `49,410` | `0.889±0.082` | `0.489±0.051` |
 | `QuarkCoreTransformer` | `66,816` | `0.500±0.000` | `0.500±0.000` |
 
 ## Honest Interpretation & Unresolved Problems
 - **Supported preliminary evidence (`H2` & `H3` on IID/in-distribution):** `HierarchicalConcept` (`29k` params — **2.4× smaller** than the `69k` Transformer control) converged to **`97.9%` IID** and **`98.6%` train** in 300 steps, outperforming `FlatConcept` (`87.8%` IID, lower variance `±0.015` vs `±0.024`) and `QuarkCoreTransformer` (`54.7%` IID).
 - **Partially supported / open gap on OOD (`H1`):** `HierarchicalConcept` beat `QuarkCoreTransformer` on `ZORB_*` OOD (`0.588±0.005` vs `0.492±0.060`), **but still dropped from `97.9%` IID to `58.8%` OOD** (vs `100%` symbolic rules). Neural controllers still entangle `(shape, material)` correlations instead of isolating single-attribute rules cleanly.
-- **Open problem on `BoundConcept` OOD:** While symmetric query binding raised `BoundConcept` train accuracy from `50.1%` to **`88.9%`** (beating the `50.0%` Transformer control), its learned `bind_mlp` memorized seen `(shape, color)` pairs and stayed at **`48.9%` OOD** when queried on held-out pairs (`cylinder+orange`, `cube+red`). Factorized unbinding / bilinear role-filler attention (without an opaque MLP over joint pairs) is the clear next step for **H6**.
+- **Breakthrough (with inductive-bias caveat) on `FactorizedBound` (`H6`):** Removing `BoundConcept`'s joint pair MLP and replacing it with independent role cosine similarity + differentiable soft-AND within each entity slot (`FactorizedBoundConceptModel`) jumped Task 2 OOD accuracy from **`0.489±0.051`** to **`1.000±0.000`** across all 3 seeds with only **`7,554` parameters** (8.8× smaller than the `66.8k` Transformer control). Caveat: this architecture carries a strong compositional inductive bias tailored to two-role entity matching; testing it on noisier, multi-hop, and unseen-arity queries is the necessary next validation.

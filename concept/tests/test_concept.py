@@ -4,7 +4,12 @@ import unittest
 
 import torch
 
-from concept.architecture.concept_model import BoundConceptModel, FlatConceptModel, HierarchicalConceptModel
+from concept.architecture.concept_model import (
+    BoundConceptModel,
+    FactorizedBoundConceptModel,
+    FlatConceptModel,
+    HierarchicalConceptModel,
+)
 from concept.environments.logic_spatial import generate_binding_dataset
 from concept.environments.objects import generate_object_dataset
 from concept.ontology.registry import build_genesis_registry
@@ -124,6 +129,12 @@ class TestQuarkConcept(unittest.TestCase):
         q = torch.randint(0, len(uid_to_idx), (4, 2))
         m_bound(sh, at, mk, q).sum().backward()
         self.assertIsNotNone(m_bound.binder.entity_proj.weight.grad)
+
+        m_fact = FactorizedBoundConceptModel(reg.primitives, uid_to_idx, dim=32)
+        logits_f = m_fact(sh, at, mk, q)
+        self.assertEqual(logits_f.shape, (4, 2))
+        logits_f.sum().backward()
+        self.assertIsNotNone(m_fact.role_proj.weight.grad)
 
 
 if __name__ == "__main__":
