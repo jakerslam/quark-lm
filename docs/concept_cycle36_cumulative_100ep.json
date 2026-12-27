@@ -1,0 +1,354 @@
+{
+  "campaign": "cycle36_progressive_100ep",
+  "seeds": [
+    3601,
+    3602,
+    3603
+  ],
+  "checkpoints": [
+    0,
+    10,
+    30,
+    100
+  ],
+  "budget": 350,
+  "per_seed": [
+    {
+      "seed": 3601,
+      "checkpoints": {
+        "0": {
+          "A_fresh": {
+            "accuracy": 0.0,
+            "evaluated": 1825,
+            "used_acquired": 0,
+            "tokens": 0
+          },
+          "B_continual_no_res": {
+            "accuracy": 0.0,
+            "evaluated": 1825,
+            "used_acquired": 0,
+            "tokens": 0
+          },
+          "C_continual_residual": {
+            "accuracy": 0.5,
+            "evaluated": 981,
+            "used_acquired": 0,
+            "tokens": 0
+          }
+        },
+        "10": {
+          "A_fresh": {
+            "accuracy": 0.0,
+            "evaluated": 1825,
+            "used_acquired": 0,
+            "tokens": 0
+          },
+          "B_continual_no_res": {
+            "accuracy": 0.0,
+            "evaluated": 1917,
+            "used_acquired": 0,
+            "tokens": 9
+          },
+          "C_continual_residual": {
+            "accuracy": 0.6667,
+            "evaluated": 367,
+            "used_acquired": 3,
+            "tokens": 9
+          }
+        },
+        "30": {
+          "A_fresh": {
+            "accuracy": 0.0,
+            "evaluated": 1825,
+            "used_acquired": 0,
+            "tokens": 0
+          },
+          "B_continual_no_res": {
+            "accuracy": 0.1667,
+            "evaluated": 1626,
+            "used_acquired": 1,
+            "tokens": 14
+          },
+          "C_continual_residual": {
+            "accuracy": 0.6667,
+            "evaluated": 152,
+            "used_acquired": 3,
+            "tokens": 15
+          }
+        },
+        "100": {
+          "A_fresh": {
+            "accuracy": 0.0,
+            "evaluated": 1825,
+            "used_acquired": 0,
+            "tokens": 0
+          },
+          "B_continual_no_res": {
+            "accuracy": 0.1667,
+            "evaluated": 1706,
+            "used_acquired": 1,
+            "tokens": 19
+          },
+          "C_continual_residual": {
+            "accuracy": 0.8333,
+            "evaluated": 428,
+            "used_acquired": 4,
+            "tokens": 30
+          }
+        }
+      }
+    },
+    {
+      "seed": 3602,
+      "checkpoints": {
+        "0": {
+          "A_fresh": {
+            "accuracy": 0.0,
+            "evaluated": 1751,
+            "used_acquired": 0,
+            "tokens": 0
+          },
+          "B_continual_no_res": {
+            "accuracy": 0.0,
+            "evaluated": 1751,
+            "used_acquired": 0,
+            "tokens": 0
+          },
+          "C_continual_residual": {
+            "accuracy": 0.5,
+            "evaluated": 1001,
+            "used_acquired": 0,
+            "tokens": 0
+          }
+        },
+        "10": {
+          "A_fresh": {
+            "accuracy": 0.0,
+            "evaluated": 1751,
+            "used_acquired": 0,
+            "tokens": 0
+          },
+          "B_continual_no_res": {
+            "accuracy": 0.0,
+            "evaluated": 1751,
+            "used_acquired": 0,
+            "tokens": 9
+          },
+          "C_continual_residual": {
+            "accuracy": 0.8333,
+            "evaluated": 433,
+            "used_acquired": 4,
+            "tokens": 10
+          }
+        },
+        "30": {
+          "A_fresh": {
+            "accuracy": 0.0,
+            "evaluated": 1751,
+            "used_acquired": 0,
+            "tokens": 0
+          },
+          "B_continual_no_res": {
+            "accuracy": 0.1667,
+            "evaluated": 1566,
+            "used_acquired": 1,
+            "tokens": 14
+          },
+          "C_continual_residual": {
+            "accuracy": 0.8333,
+            "evaluated": 467,
+            "used_acquired": 4,
+            "tokens": 15
+          }
+        },
+        "100": {
+          "A_fresh": {
+            "accuracy": 0.0,
+            "evaluated": 1751,
+            "used_acquired": 0,
+            "tokens": 0
+          },
+          "B_continual_no_res": {
+            "accuracy": 0.1667,
+            "evaluated": 1681,
+            "used_acquired": 1,
+            "tokens": 19
+          },
+          "C_continual_residual": {
+            "accuracy": 0.8333,
+            "evaluated": 403,
+            "used_acquired": 5,
+            "tokens": 26
+          }
+        }
+      }
+    },
+    {
+      "seed": 3603,
+      "checkpoints": {
+        "0": {
+          "A_fresh": {
+            "accuracy": 0.0,
+            "evaluated": 1839,
+            "used_acquired": 0,
+            "tokens": 0
+          },
+          "B_continual_no_res": {
+            "accuracy": 0.0,
+            "evaluated": 1839,
+            "used_acquired": 0,
+            "tokens": 0
+          },
+          "C_continual_residual": {
+            "accuracy": 0.3333,
+            "evaluated": 715,
+            "used_acquired": 0,
+            "tokens": 0
+          }
+        },
+        "10": {
+          "A_fresh": {
+            "accuracy": 0.0,
+            "evaluated": 1839,
+            "used_acquired": 0,
+            "tokens": 0
+          },
+          "B_continual_no_res": {
+            "accuracy": 0.0,
+            "evaluated": 1635,
+            "used_acquired": 0,
+            "tokens": 9
+          },
+          "C_continual_residual": {
+            "accuracy": 0.5,
+            "evaluated": 291,
+            "used_acquired": 2,
+            "tokens": 10
+          }
+        },
+        "30": {
+          "A_fresh": {
+            "accuracy": 0.0,
+            "evaluated": 1839,
+            "used_acquired": 0,
+            "tokens": 0
+          },
+          "B_continual_no_res": {
+            "accuracy": 0.1667,
+            "evaluated": 1499,
+            "used_acquired": 1,
+            "tokens": 14
+          },
+          "C_continual_residual": {
+            "accuracy": 0.5,
+            "evaluated": 157,
+            "used_acquired": 2,
+            "tokens": 15
+          }
+        },
+        "100": {
+          "A_fresh": {
+            "accuracy": 0.0,
+            "evaluated": 1839,
+            "used_acquired": 0,
+            "tokens": 0
+          },
+          "B_continual_no_res": {
+            "accuracy": 0.1667,
+            "evaluated": 1567,
+            "used_acquired": 1,
+            "tokens": 18
+          },
+          "C_continual_residual": {
+            "accuracy": 0.5,
+            "evaluated": 221,
+            "used_acquired": 3,
+            "tokens": 31
+          }
+        }
+      }
+    }
+  ],
+  "summary_means": {
+    "0": {
+      "A_fresh": {
+        "mean_accuracy": 0.0,
+        "mean_evaluated": 1805,
+        "mean_used_acquired": 0,
+        "mean_tokens": 0
+      },
+      "B_continual_no_res": {
+        "mean_accuracy": 0.0,
+        "mean_evaluated": 1805,
+        "mean_used_acquired": 0,
+        "mean_tokens": 0
+      },
+      "C_continual_residual": {
+        "mean_accuracy": 0.4444,
+        "mean_evaluated": 899,
+        "mean_used_acquired": 0,
+        "mean_tokens": 0
+      }
+    },
+    "10": {
+      "A_fresh": {
+        "mean_accuracy": 0.0,
+        "mean_evaluated": 1805,
+        "mean_used_acquired": 0,
+        "mean_tokens": 0
+      },
+      "B_continual_no_res": {
+        "mean_accuracy": 0.0,
+        "mean_evaluated": 1767.7,
+        "mean_used_acquired": 0,
+        "mean_tokens": 9
+      },
+      "C_continual_residual": {
+        "mean_accuracy": 0.6667,
+        "mean_evaluated": 363.7,
+        "mean_used_acquired": 3,
+        "mean_tokens": 9.7
+      }
+    },
+    "30": {
+      "A_fresh": {
+        "mean_accuracy": 0.0,
+        "mean_evaluated": 1805,
+        "mean_used_acquired": 0,
+        "mean_tokens": 0
+      },
+      "B_continual_no_res": {
+        "mean_accuracy": 0.1667,
+        "mean_evaluated": 1563.7,
+        "mean_used_acquired": 1,
+        "mean_tokens": 14
+      },
+      "C_continual_residual": {
+        "mean_accuracy": 0.6667,
+        "mean_evaluated": 258.7,
+        "mean_used_acquired": 3,
+        "mean_tokens": 15
+      }
+    },
+    "100": {
+      "A_fresh": {
+        "mean_accuracy": 0.0,
+        "mean_evaluated": 1805,
+        "mean_used_acquired": 0,
+        "mean_tokens": 0
+      },
+      "B_continual_no_res": {
+        "mean_accuracy": 0.1667,
+        "mean_evaluated": 1651.3,
+        "mean_used_acquired": 1,
+        "mean_tokens": 18.7
+      },
+      "C_continual_residual": {
+        "mean_accuracy": 0.7222,
+        "mean_evaluated": 350.7,
+        "mean_used_acquired": 4,
+        "mean_tokens": 29
+      }
+    }
+  }
+}

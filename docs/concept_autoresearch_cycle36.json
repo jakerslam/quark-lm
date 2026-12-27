@@ -1,0 +1,233 @@
+{
+  "cycle": 36,
+  "baseline": "f59fb9d",
+  "title": "Constraint-Directed Intelligence and Combinatorial Search Reduction",
+  "intermediate_goals_72": {
+    "baseline": {
+      "correct": 3,
+      "total": 72,
+      "total_candidates": 28530,
+      "total_operations": 324198,
+      "total_ms": 2596.59
+    },
+    "join": {
+      "correct": 40,
+      "total": 72,
+      "total_candidates": 17503,
+      "total_operations": 580380,
+      "total_ms": 2226.13
+    },
+    "matched": {
+      "correct": 28,
+      "total": 72,
+      "total_candidates": 7304,
+      "total_operations": 238854,
+      "total_ms": 991.38
+    }
+  },
+  "acquisition_chains": [
+    {
+      "depth": 2,
+      "mode": "no_residual",
+      "complete_chains": 3,
+      "total_chains": 3,
+      "completion_rate": 1.0,
+      "first_failed_stages": [],
+      "total_evals": 1346,
+      "total_ops": 10824,
+      "total_ms": 73.55
+    },
+    {
+      "depth": 2,
+      "mode": "residual_join",
+      "complete_chains": 3,
+      "total_chains": 3,
+      "completion_rate": 1.0,
+      "first_failed_stages": [],
+      "total_evals": 46,
+      "total_ops": 440,
+      "total_ms": 2.45
+    },
+    {
+      "depth": 4,
+      "mode": "no_residual",
+      "complete_chains": 3,
+      "total_chains": 3,
+      "completion_rate": 1.0,
+      "first_failed_stages": [],
+      "total_evals": 1799,
+      "total_ops": 16096,
+      "total_ms": 127.94
+    },
+    {
+      "depth": 4,
+      "mode": "residual_join",
+      "complete_chains": 3,
+      "total_chains": 3,
+      "completion_rate": 1.0,
+      "first_failed_stages": [],
+      "total_evals": 91,
+      "total_ops": 1444,
+      "total_ms": 8.46
+    },
+    {
+      "depth": 8,
+      "mode": "no_residual",
+      "complete_chains": 0,
+      "total_chains": 3,
+      "completion_rate": 0.0,
+      "first_failed_stages": [
+        4,
+        4,
+        4
+      ],
+      "total_evals": 2999,
+      "total_ops": 35272,
+      "total_ms": 263.26
+    },
+    {
+      "depth": 8,
+      "mode": "residual_join",
+      "complete_chains": 0,
+      "total_chains": 3,
+      "completion_rate": 0.0,
+      "first_failed_stages": [
+        6,
+        5,
+        5
+      ],
+      "total_evals": 1328,
+      "total_ops": 59712,
+      "total_ms": 215.03
+    }
+  ],
+  "cumulative_100ep_summary_100": {
+    "A_fresh": {
+      "mean_accuracy": 0.0,
+      "mean_evaluated": 1805,
+      "mean_used_acquired": 0,
+      "mean_tokens": 0
+    },
+    "B_continual_no_res": {
+      "mean_accuracy": 0.1667,
+      "mean_evaluated": 1651.3,
+      "mean_used_acquired": 1,
+      "mean_tokens": 18.7
+    },
+    "C_continual_residual": {
+      "mean_accuracy": 0.7222,
+      "mean_evaluated": 350.7,
+      "mean_used_acquired": 4,
+      "mean_tokens": 29
+    }
+  },
+  "boolean_residual": [
+    {
+      "residual_join": false,
+      "budget": 400,
+      "xor_ok": true,
+      "and_not_solved": false,
+      "and_not_evals": 400,
+      "and_not_calls": [],
+      "parity3_solved": false,
+      "parity3_evals": 400,
+      "parity3_calls": []
+    },
+    {
+      "residual_join": false,
+      "budget": 800,
+      "xor_ok": true,
+      "and_not_solved": false,
+      "and_not_evals": 800,
+      "and_not_calls": [],
+      "parity3_solved": true,
+      "parity3_evals": 773,
+      "parity3_calls": [
+        "tok:learn:e79b638a1d3248d98fed"
+      ]
+    },
+    {
+      "residual_join": false,
+      "budget": 1500,
+      "xor_ok": true,
+      "and_not_solved": true,
+      "and_not_evals": 889,
+      "and_not_calls": [
+        "tok:learn:e79b638a1d3248d98fed"
+      ],
+      "parity3_solved": true,
+      "parity3_evals": 773,
+      "parity3_calls": [
+        "tok:learn:e79b638a1d3248d98fed"
+      ]
+    },
+    {
+      "residual_join": true,
+      "budget": 400,
+      "xor_ok": true,
+      "and_not_solved": true,
+      "and_not_evals": 37,
+      "and_not_calls": [
+        "tok:learn:e79b638a1d3248d98fed"
+      ],
+      "parity3_solved": false,
+      "parity3_evals": 400,
+      "parity3_calls": []
+    },
+    {
+      "residual_join": true,
+      "budget": 800,
+      "xor_ok": true,
+      "and_not_solved": true,
+      "and_not_evals": 37,
+      "and_not_calls": [
+        "tok:learn:e79b638a1d3248d98fed"
+      ],
+      "parity3_solved": true,
+      "parity3_evals": 655,
+      "parity3_calls": [
+        "tok:learn:e79b638a1d3248d98fed"
+      ]
+    },
+    {
+      "residual_join": true,
+      "budget": 1500,
+      "xor_ok": true,
+      "and_not_solved": true,
+      "and_not_evals": 37,
+      "and_not_calls": [
+        "tok:learn:e79b638a1d3248d98fed"
+      ],
+      "parity3_solved": true,
+      "parity3_evals": 655,
+      "parity3_calls": [
+        "tok:learn:e79b638a1d3248d98fed"
+      ]
+    }
+  ],
+  "fork_75_regression": {
+    "no_residual": {
+      "contributions": 23,
+      "forks": 75,
+      "mean_ms": 128.96,
+      "diagnoses": {
+        "contribution": 23,
+        "no_new_impl": 6,
+        "rwe": 39,
+        "no_gain": 1,
+        "initial_failed": 6
+      }
+    },
+    "residual_join": {
+      "contributions": 49,
+      "forks": 75,
+      "mean_ms": 18.2,
+      "diagnoses": {
+        "contribution": 49,
+        "no_new_impl": 3,
+        "rwe": 21,
+        "no_gain": 2
+      }
+    }
+  }
+}

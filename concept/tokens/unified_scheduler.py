@@ -484,35 +484,59 @@ class UnifiedScheduler:
                             trace.append({"step": step_idx, "kind": "meet_in_middle_fwd", "expr": cand_expr.pretty(), "hit": True})
                         return self._finish(cand_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace)
 
-            # An admitted term can satisfy either operand of a binary goal.
-            # Look up its exact complement before scheduling more forward work.
-            if (self.residual_join and domain == "number" and demos
-                    and outcome == "admitted" and d_v < self.max_depth):
-                for op in NUMBER:
-                    for side in ((0,) if op in ("ADD", "MUL") else (0, 1)):
-                        if w.evaluated >= w.limit or w.spent() + len(demos) > w.primitive_limit:
-                            break
-                        w.inverse(len(demos))
-                        inv_execs += 1
-                        wanted = inverse(op, target, vals, side, domain)
-                        if not wanted:
-                            continue
-                        matches = bank_by_vals.get(wanted[0])
-                        if not matches or matches[0].depth >= self.max_depth:
-                            continue
-                        other = matches[0]
-                        args = (other, new_t) if side else (new_t, other)
-                        if self._violates_constraint(op, args, domain):
-                            continue
-                        candidate = E(op, tuple(t.expr for t in args))
-                        w.charge()
-                        if self._eval_expr(candidate, envs, domain, w) == target:
-                            trace.append(dict(kind="residual_join", step=step_idx, op=op,
-                                              anchor=expr.pretty(), required=list(map(str, wanted[0])),
-                                              match=other.expr.pretty(), hit=True))
-                            return self._finish(candidate, True, w, dup_rejected, constraints_pruned,
-                                                inv_derivations, inv_execs, goals_expanded,
-                                                mim_hits + 1, queue_peak, t_sched, t_start, trace)
+            # Generalized residual join (Cycle 36): matches exact complements against
+            # `target` AND active intermediate backward subgoals, across BOTH numeric & logic domains!
+            if (self.residual_join and demos and outcome == "admitted" and d_v < self.max_depth):
+                join_goals: list[tuple[Any, ...]] = [target]
+                if goal_parents:
+                    for gv in goal_parents:
+                        if gv != target and len(join_goals) < 4:
+                            join_goals.append(gv)
+                j_ops = NUMBER if domain == "number" else ("AND", "OR")
+                for g_vals in join_goals:
+                    for op in j_ops:
+                        sym = op in ("ADD", "MUL", "AND", "OR")
+                        for side in ((0,) if sym else (0, 1)):
+                            if w.evaluated >= w.limit or w.spent() + len(demos) > w.primitive_limit:
+                                break
+                            w.inverse(len(demos))
+                            inv_execs += 1
+                            wanted_list = inverse(op, g_vals, vals, side, domain)
+                            if not wanted_list:
+                                continue
+                            for wanted_vec in wanted_list:
+                                matches = bank_by_vals.get(wanted_vec)
+                                if not matches or matches[0].depth >= self.max_depth:
+                                    continue
+                                other = matches[0]
+                                args = (other, new_t) if side else (new_t, other)
+                                if self._violates_constraint(op, args, domain):
+                                    continue
+                                candidate = E(op, tuple(t.expr for t in args))
+                                if w.evaluated >= w.limit or w.spent() + len(demos) > w.primitive_limit:
+                                    break
+                                w.charge()
+                                if self._eval_expr(candidate, envs, domain, w) != g_vals:
+                                    continue
+                                if g_vals == target:
+                                    trace.append(dict(kind="residual_join", step=step_idx, op=op,
+                                                      anchor=expr.pretty(), required=list(map(str, wanted_vec)),
+                                                      match=other.expr.pretty(), hit=True))
+                                    return self._finish(candidate, True, w, dup_rejected, constraints_pruned,
+                                                        inv_derivations, inv_execs, goals_expanded,
+                                                        mim_hits + 1, queue_peak, t_sched, t_start, trace)
+                                full_expr = _reconstruct_from_meet(g_vals, candidate)
+                                if full_expr is not None:
+                                    if w.evaluated >= w.limit or w.spent() + len(demos) > w.primitive_limit:
+                                        break
+                                    w.charge()
+                                    if self._eval_expr(full_expr, envs, domain, w) == target:
+                                        trace.append(dict(kind="residual_join_intermediate", step=step_idx, op=op,
+                                                          anchor=expr.pretty(), goal_match=full_expr.pretty(), hit=True))
+                                        return self._finish(full_expr, True, w, dup_rejected, constraints_pruned,
+                                                            inv_derivations, inv_execs, goals_expanded,
+                                                            mim_hits + 1, queue_peak, t_sched, t_start, trace)
+                                break
 
             # Finding C: ONLY expand genuinely admitted/replaced terms!
             if outcome in ("admitted", "replaced") and len(terms_list) <= 44:

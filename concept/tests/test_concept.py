@@ -1647,6 +1647,41 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertTrue(res["stage_checks"]["stage3_M_enabled_by_C"])
         self.assertTrue(res["stage_checks"]["stage4_2D_enabled_by_D"])
 
+    def test_autoresearch_cycle36_generalized_residual_join(self) -> None:
+        from fractions import Fraction
+        from concept.benchmarks.cycle29_tasks import X, op
+        from concept.tokens.cognitive_token_lib import CognitiveToken
+        from concept.tokens.constructive_reasoner import ConsolidatingLearner, Work
+        from concept.tokens.recursive_library import RecursiveLibrary, run_expression, scope_math
+        from concept.tokens.unified_scheduler import UnifiedScheduler
+
+        # 1. Boolean generalized residual join solves (a ^ b) & ~c in <100 evals (was 889!)
+        b2 = [{"a": a, "b": b} for a in (False, True) for b in (False, True)]
+        xor_d = [(e, e["a"] ^ e["b"]) for e in b2]
+        b3 = [{"a": a, "b": b, "c": c} for a in (False, True) for b in (False, True) for c in (False, True)]
+        t_and_not = [(e, (e["a"] ^ e["b"]) and (not e["c"])) for e in b3]
+        lr = ConsolidatingLearner()
+        xe, _ = UnifiedScheduler(lr.graph.lib, lr.graph.domains, policy="bidirectional", residual_join=True).solve(xor_d, ("a", "b"), "logic", Work(400, 100000))
+        self.assertIsNotNone(xe)
+        tid = lr.promote("bool_xor", xe, ("a", "b"), xor_d, "logic")
+        self.assertIsNotNone(tid)
+        re, rm = UnifiedScheduler(lr.graph.lib, lr.graph.domains, policy="bidirectional", residual_join=True, acquisition_order=lr.graph.acquisition_order).solve(t_and_not, ("a", "b", "c"), "logic", Work(200, 100000))
+        self.assertIsNotNone(re)
+        self.assertLess(rm.candidates_evaluated, 100)
+        self.assertIn(tid, rm.acquired_calls_used)
+        self.assertTrue(all(run_expression(re, e, lr.graph.lib, "logic") == y for e, y in t_and_not))
+
+        # 2. Numeric residual join solves intermediate objective under tight budget
+        nl = RecursiveLibrary()
+        f_tpl = nl.intern(scope_math(op("ADD", op("MUL", X, 2), 3)))
+        nl.lib.register(CognitiveToken("tok:f", f_tpl, ("x",), "acquired", dependencies=("prim:math.add", "prim:math.mul"), epistemic_status="validated", validation_count=3))
+        nl.domains["tok:f"] = "number"
+        nl.record_acquisition("tok:f")
+        demos = [({"x": Fraction(v)}, Fraction((2 * v + 3) ** 2 + 2)) for v in (-1, 0, 1, 2)]
+        ne, nm = UnifiedScheduler(nl.lib, nl.domains, policy="bidirectional", residual_join=True, acquisition_order=nl.acquisition_order).solve(demos, ("x",), "number", Work(200, 100000))
+        self.assertIsNotNone(ne)
+        self.assertGreaterEqual(nm.meet_in_middle_hits, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

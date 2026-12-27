@@ -1,0 +1,87 @@
+{
+  "experiment": "cycle36_boolean_residual",
+  "rows": [
+    {
+      "residual_join": false,
+      "budget": 400,
+      "xor_ok": true,
+      "and_not_solved": false,
+      "and_not_evals": 400,
+      "and_not_calls": [],
+      "parity3_solved": false,
+      "parity3_evals": 400,
+      "parity3_calls": []
+    },
+    {
+      "residual_join": false,
+      "budget": 800,
+      "xor_ok": true,
+      "and_not_solved": false,
+      "and_not_evals": 800,
+      "and_not_calls": [],
+      "parity3_solved": true,
+      "parity3_evals": 773,
+      "parity3_calls": [
+        "tok:learn:e79b638a1d3248d98fed"
+      ]
+    },
+    {
+      "residual_join": false,
+      "budget": 1500,
+      "xor_ok": true,
+      "and_not_solved": true,
+      "and_not_evals": 889,
+      "and_not_calls": [
+        "tok:learn:e79b638a1d3248d98fed"
+      ],
+      "parity3_solved": true,
+      "parity3_evals": 773,
+      "parity3_calls": [
+        "tok:learn:e79b638a1d3248d98fed"
+      ]
+    },
+    {
+      "residual_join": true,
+      "budget": 400,
+      "xor_ok": true,
+      "and_not_solved": true,
+      "and_not_evals": 37,
+      "and_not_calls": [
+        "tok:learn:e79b638a1d3248d98fed"
+      ],
+      "parity3_solved": false,
+      "parity3_evals": 400,
+      "parity3_calls": []
+    },
+    {
+      "residual_join": true,
+      "budget": 800,
+      "xor_ok": true,
+      "and_not_solved": true,
+      "and_not_evals": 37,
+      "and_not_calls": [
+        "tok:learn:e79b638a1d3248d98fed"
+      ],
+      "parity3_solved": true,
+      "parity3_evals": 655,
+      "parity3_calls": [
+        "tok:learn:e79b638a1d3248d98fed"
+      ]
+    },
+    {
+      "residual_join": true,
+      "budget": 1500,
+      "xor_ok": true,
+      "and_not_solved": true,
+      "and_not_evals": 37,
+      "and_not_calls": [
+        "tok:learn:e79b638a1d3248d98fed"
+      ],
+      "parity3_solved": true,
+      "parity3_evals": 655,
+      "parity3_calls": [
+        "tok:learn:e79b638a1d3248d98fed"
+      ]
+    }
+  ]
+}

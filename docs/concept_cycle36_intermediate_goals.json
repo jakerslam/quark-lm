@@ -1,0 +1,25 @@
+{
+  "summary": {
+    "baseline": {
+      "correct": 3,
+      "total": 72,
+      "total_candidates": 28530,
+      "total_operations": 324198,
+      "total_ms": 2596.59
+    },
+    "join": {
+      "correct": 40,
+      "total": 72,
+      "total_candidates": 17503,
+      "total_operations": 580380,
+      "total_ms": 2226.13
+    },
+    "matched": {
+      "correct": 28,
+      "total": 72,
+      "total_candidates": 7304,
+      "total_operations": 238854,
+      "total_ms": 991.38
+    }
+  }
+}

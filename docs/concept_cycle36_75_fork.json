@@ -1,0 +1,28 @@
+{
+  "benchmark": "cycle36_75_fork",
+  "results": {
+    "no_residual": {
+      "contributions": 23,
+      "forks": 75,
+      "mean_ms": 128.96,
+      "diagnoses": {
+        "contribution": 23,
+        "no_new_impl": 6,
+        "rwe": 39,
+        "no_gain": 1,
+        "initial_failed": 6
+      }
+    },
+    "residual_join": {
+      "contributions": 49,
+      "forks": 75,
+      "mean_ms": 18.2,
+      "diagnoses": {
+        "contribution": 49,
+        "no_new_impl": 3,
+        "rwe": 21,
+        "no_gain": 2
+      }
+    }
+  }
+}
