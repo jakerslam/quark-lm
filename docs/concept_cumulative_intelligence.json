@@ -1,0 +1,23 @@
+{
+  "ep1_binding_ood_e16_initial": 1.0,
+  "ep2_inheritance_acc": 1.0,
+  "ep3_rule_bounce_before_rev": 1.0,
+  "ep4_transitive_acc": 1.0,
+  "ep5_revision_normal_still_true": 1.0,
+  "ep5_revision_frozen_blocked": 1.0,
+  "ep6_retention": {
+    "ep1_binding_ood_e16": 1.0,
+    "ep2_inheritance": 1.0,
+    "ep4_transitive": 1.0
+  },
+  "revisions_logged": 1,
+  "resources": {
+    "trainable_neural_params": 234,
+    "frozen_neural_params": 0,
+    "neural_fp32_bytes": 936,
+    "persistent_rules_count": 1,
+    "persistent_rules_bytes": 130,
+    "taxonomy_bytes": 128,
+    "total_system_bytes": 1194
+  }
+}

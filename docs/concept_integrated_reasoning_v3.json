@@ -1,0 +1,7 @@
+{
+  "n_scenes": 60,
+  "direct_contains_acc": 1.0,
+  "transitive_contains_acc": 1.0,
+  "distractor_false_acc": 1.0,
+  "valid_proof_rate": 1.0
+}

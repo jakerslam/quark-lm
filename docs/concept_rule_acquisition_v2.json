@@ -1,0 +1,44 @@
+{
+  "k=4": {
+    "train_acc_mean": 1.0,
+    "unobserved_acc_mean": 0.6417,
+    "full_domain_acc_mean": 0.6641,
+    "exact_equiv_count": 0,
+    "exact_equiv_rate": 0.0
+  },
+  "k=8": {
+    "train_acc_mean": 1.0,
+    "unobserved_acc_mean": 0.7738,
+    "full_domain_acc_mean": 0.8021,
+    "exact_equiv_count": 1,
+    "exact_equiv_rate": 0.1667
+  },
+  "k=16": {
+    "train_acc_mean": 1.0,
+    "unobserved_acc_mean": 0.9722,
+    "full_domain_acc_mean": 0.9792,
+    "exact_equiv_count": 4,
+    "exact_equiv_rate": 0.6667
+  },
+  "k=32": {
+    "train_acc_mean": 0.9844,
+    "unobserved_acc_mean": 0.9323,
+    "full_domain_acc_mean": 0.9583,
+    "exact_equiv_count": 5,
+    "exact_equiv_rate": 0.8333
+  },
+  "k=48": {
+    "train_acc_mean": 1.0,
+    "unobserved_acc_mean": 1.0,
+    "full_domain_acc_mean": 1.0,
+    "exact_equiv_count": 6,
+    "exact_equiv_rate": 1.0
+  },
+  "k=64": {
+    "train_acc_mean": 1.0,
+    "unobserved_acc_mean": 1.0,
+    "full_domain_acc_mean": 1.0,
+    "exact_equiv_count": 6,
+    "exact_equiv_rate": 1.0
+  }
+}

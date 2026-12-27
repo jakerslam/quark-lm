@@ -1,0 +1,121 @@
+{
+  "cycle": "autoresearch_cycle_3",
+  "cumulative": {
+    "ep1_binding_ood_e16_initial": 1.0,
+    "ep2_inheritance_acc": 1.0,
+    "ep3_rule_bounce_before_rev": 1.0,
+    "ep4_transitive_acc": 1.0,
+    "ep5_revision_normal_still_true": 1.0,
+    "ep5_revision_frozen_blocked": 1.0,
+    "ep6_retention": {
+      "ep1_binding_ood_e16": 1.0,
+      "ep2_inheritance": 1.0,
+      "ep4_transitive": 1.0
+    },
+    "revisions_logged": 1,
+    "resources": {
+      "trainable_neural_params": 234,
+      "frozen_neural_params": 0,
+      "neural_fp32_bytes": 936,
+      "persistent_rules_count": 1,
+      "persistent_rules_bytes": 130,
+      "taxonomy_bytes": 128,
+      "total_system_bytes": 1194
+    }
+  },
+  "integrated_v3": {
+    "n_scenes": 60,
+    "direct_contains_acc": 1.0,
+    "transitive_contains_acc": 1.0,
+    "distractor_false_acc": 1.0,
+    "valid_proof_rate": 1.0
+  },
+  "rule_acquisition_v2": {
+    "k=4": {
+      "train_acc_mean": 1.0,
+      "unobserved_acc_mean": 0.6417,
+      "full_domain_acc_mean": 0.6641,
+      "exact_equiv_count": 0,
+      "exact_equiv_rate": 0.0
+    },
+    "k=8": {
+      "train_acc_mean": 1.0,
+      "unobserved_acc_mean": 0.7738,
+      "full_domain_acc_mean": 0.8021,
+      "exact_equiv_count": 1,
+      "exact_equiv_rate": 0.1667
+    },
+    "k=16": {
+      "train_acc_mean": 1.0,
+      "unobserved_acc_mean": 0.9722,
+      "full_domain_acc_mean": 0.9792,
+      "exact_equiv_count": 4,
+      "exact_equiv_rate": 0.6667
+    },
+    "k=32": {
+      "train_acc_mean": 0.9844,
+      "unobserved_acc_mean": 0.9323,
+      "full_domain_acc_mean": 0.9583,
+      "exact_equiv_count": 5,
+      "exact_equiv_rate": 0.8333
+    },
+    "k=48": {
+      "train_acc_mean": 1.0,
+      "unobserved_acc_mean": 1.0,
+      "full_domain_acc_mean": 1.0,
+      "exact_equiv_count": 6,
+      "exact_equiv_rate": 1.0
+    },
+    "k=64": {
+      "train_acc_mean": 1.0,
+      "unobserved_acc_mean": 1.0,
+      "full_domain_acc_mean": 1.0,
+      "exact_equiv_count": 6,
+      "exact_equiv_rate": 1.0
+    }
+  },
+  "learned_recursive": {
+    "iid_1_3": {
+      "accuracy": 1.0,
+      "verified_proof_rate": 1.0,
+      "unknown_abstention_rate": 1.0,
+      "mean_steps": 1.95
+    },
+    "ood_4_8": {
+      "accuracy": 1.0,
+      "verified_proof_rate": 1.0,
+      "unknown_abstention_rate": 1.0,
+      "mean_steps": 6
+    },
+    "stress_9_16": {
+      "accuracy": 1.0,
+      "verified_proof_rate": 1.0,
+      "unknown_abstention_rate": 1.0,
+      "mean_steps": 12.1
+    },
+    "ext_stress_17_32": {
+      "accuracy": 1.0,
+      "verified_proof_rate": 1.0,
+      "unknown_abstention_rate": 1.0,
+      "mean_steps": 23.3
+    },
+    "disputed_detected": true
+  },
+  "visual_transfer": {
+    "n_scenes": 60,
+    "image_size": "64x64x3",
+    "reasoning_retrained_on_pixels": false,
+    "condition_a_oracle_acc": 1.0,
+    "condition_b_cv_3obj_detect_acc": 1.0,
+    "condition_b_frozen_visual_transfer_acc": 1.0
+  },
+  "final_resources": {
+    "trainable_neural_params": 234,
+    "frozen_neural_params": 0,
+    "neural_fp32_bytes": 936,
+    "persistent_rules_count": 33,
+    "persistent_rules_bytes": 3954,
+    "taxonomy_bytes": 128,
+    "total_system_bytes": 5018
+  }
+}

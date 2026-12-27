@@ -1,0 +1,9 @@
+{
+  "trainable_neural_params": 234,
+  "frozen_neural_params": 0,
+  "neural_fp32_bytes": 936,
+  "persistent_rules_count": 33,
+  "persistent_rules_bytes": 3954,
+  "taxonomy_bytes": 128,
+  "total_system_bytes": 5018
+}

@@ -376,6 +376,40 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertTrue(all(len(s.edges) == 4 for s in ds))
         self.assertTrue(all(sum(r == RelationType.CAUSES for _, _, r in s.edges) == 1 for s in ds))
 
+    def test_autoresearch_cycle3_quark_nano_and_visual_transfer(self) -> None:
+        from concept.architecture.nano import PersistentRule, QuarkNano, verify_proof
+        from concept.ontology.schema import TruthStatus
+        from concept.visual.scene_renderer import deterministic_cv_extract, generate_nested_containment_scenes
+
+        reg = build_genesis_registry()
+        prims = reg.primitives.all_primitives()
+        uid_to_idx = {p.uid: i for i, p in enumerate(prims)}
+
+        nano = QuarkNano(reg.primitives, uid_to_idx, dim=4)
+        self.assertEqual(nano.resource_report()["trainable_neural_params"], 234)
+        nano.register_rule(PersistentRule("r1", "a_to_b", frozenset({"a"}), consequence="b"))
+        nano.register_rule(PersistentRule("r2", "b_to_c", frozenset({"b"}), consequence="c"))
+
+        # TRUE with verifiable proof, UNKNOWN abstention, and DISPUTED detection
+        r_true = nano.query_deduce({"a"}, "c")
+        self.assertEqual(r_true.status, TruthStatus.TRUE)
+        self.assertTrue(verify_proof({"a"}, r_true.proof, nano.rules, "c"))
+        self.assertEqual(nano.query_deduce({"a"}, "missing").status, TruthStatus.UNKNOWN)
+        self.assertEqual(nano.query_deduce({"a"}, "c", negated_facts={"c"}).status, TruthStatus.DISPUTED)
+
+        # Exception revision does not break unblocked case
+        nano.revise_rule_add_exception("r1", "blocked")
+        self.assertEqual(nano.query_deduce({"a"}, "c").status, TruthStatus.TRUE)
+        self.assertEqual(nano.query_deduce({"a", "blocked"}, "c").status, TruthStatus.UNKNOWN)
+
+        # Visual grounding: pixels -> CV extractor -> frozen QuarkNano transitive containment
+        sc = generate_nested_containment_scenes(1, seed=11)[0]
+        objs, rels = deterministic_cv_extract(sc.image)
+        self.assertEqual(len(objs), 3)
+        by_c = {o.color: o.obj_id for o in objs}
+        rv = nano.query_transitive_relation(rels, "contains", by_c[sc.objects[0].color], by_c[sc.objects[2].color])
+        self.assertEqual(rv.status, TruthStatus.TRUE)
+
 
 if __name__ == "__main__":
     unittest.main()

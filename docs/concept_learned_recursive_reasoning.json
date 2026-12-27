@@ -1,0 +1,27 @@
+{
+  "iid_1_3": {
+    "accuracy": 1.0,
+    "verified_proof_rate": 1.0,
+    "unknown_abstention_rate": 1.0,
+    "mean_steps": 1.95
+  },
+  "ood_4_8": {
+    "accuracy": 1.0,
+    "verified_proof_rate": 1.0,
+    "unknown_abstention_rate": 1.0,
+    "mean_steps": 6
+  },
+  "stress_9_16": {
+    "accuracy": 1.0,
+    "verified_proof_rate": 1.0,
+    "unknown_abstention_rate": 1.0,
+    "mean_steps": 12.1
+  },
+  "ext_stress_17_32": {
+    "accuracy": 1.0,
+    "verified_proof_rate": 1.0,
+    "unknown_abstention_rate": 1.0,
+    "mean_steps": 23.3
+  },
+  "disputed_detected": true
+}

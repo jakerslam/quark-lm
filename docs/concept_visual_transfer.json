@@ -1,0 +1,8 @@
+{
+  "n_scenes": 60,
+  "image_size": "64x64x3",
+  "reasoning_retrained_on_pixels": false,
+  "condition_a_oracle_acc": 1.0,
+  "condition_b_cv_3obj_detect_acc": 1.0,
+  "condition_b_frozen_visual_transfer_acc": 1.0
+}
