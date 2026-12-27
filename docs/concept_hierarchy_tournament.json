@@ -1,0 +1,17 @@
+{
+  "flat_one_hot": {
+    "params": 68,
+    "unseen_descendant_acc_mean": 0.5,
+    "unseen_descendant_acc_std": 0.0
+  },
+  "semantic_hierarchy": {
+    "params": 16,
+    "unseen_descendant_acc_mean": 1.0,
+    "unseen_descendant_acc_std": 0.0
+  },
+  "random_hierarchy_ctrl": {
+    "params": 16,
+    "unseen_descendant_acc_mean": 0.4375,
+    "unseen_descendant_acc_std": 0.0
+  }
+}

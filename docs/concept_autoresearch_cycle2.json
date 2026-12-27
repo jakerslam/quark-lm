@@ -1,0 +1,164 @@
+{
+  "cycle": "autoresearch_cycle_2",
+  "shortcut_audit_v2": {
+    "entity_count": {
+      "held_out_acc": 0.5,
+      "shortcut_detected": false
+    },
+    "edge_count": {
+      "held_out_acc": 0.5,
+      "shortcut_detected": false
+    },
+    "causes_count": {
+      "held_out_acc": 0.5,
+      "shortcut_detected": false
+    },
+    "related_count": {
+      "held_out_acc": 0.5,
+      "shortcut_detected": false
+    },
+    "elastic_count": {
+      "held_out_acc": 0.5,
+      "shortcut_detected": false
+    },
+    "rigid_count": {
+      "held_out_acc": 0.5,
+      "shortcut_detected": false
+    },
+    "brittle_count": {
+      "held_out_acc": 0.5,
+      "shortcut_detected": false
+    },
+    "degree_sig": {
+      "held_out_acc": 0.5,
+      "shortcut_detected": false
+    },
+    "bag_of_prims": {
+      "held_out_acc": 0.5,
+      "shortcut_detected": false
+    },
+    "bag_of_rels": {
+      "held_out_acc": 0.5,
+      "shortcut_detected": false
+    }
+  },
+  "integrated_reasoning_v2": {
+    "integrated_full": {
+      "params": 16514,
+      "iid_mean": 1.0,
+      "ood_mean": 0.8667,
+      "ood_std": 0.1886,
+      "exec_edge_fraction": 0.917
+    },
+    "ablate_binding": {
+      "params": 16514,
+      "iid_mean": 0.5,
+      "ood_mean": 0.5,
+      "ood_std": 0.0,
+      "exec_edge_fraction": 1.0
+    },
+    "ablate_routing": {
+      "params": 16514,
+      "iid_mean": 1.0,
+      "ood_mean": 0.9667,
+      "ood_std": 0.0471,
+      "exec_edge_fraction": 1.0
+    },
+    "ablate_graph": {
+      "params": 16514,
+      "iid_mean": 0.5,
+      "ood_mean": 0.5,
+      "ood_std": 0.0,
+      "exec_edge_fraction": 0.0
+    }
+  },
+  "intelligence_golf": {
+    "dim=4": {
+      "tier": "Nano (<1K)",
+      "neural_params": 234,
+      "param_fp32_bytes": 936,
+      "ood_e16_mean": 1.0,
+      "ood_a4_mean": 1.0
+    },
+    "dim=8": {
+      "tier": "Nano (<1K)",
+      "neural_params": 498,
+      "param_fp32_bytes": 1992,
+      "ood_e16_mean": 1.0,
+      "ood_a4_mean": 1.0
+    },
+    "dim=16": {
+      "tier": "Micro I (<10K)",
+      "neural_params": 1122,
+      "param_fp32_bytes": 4488,
+      "ood_e16_mean": 1.0,
+      "ood_a4_mean": 1.0
+    },
+    "dim=32": {
+      "tier": "Micro I (<10K)",
+      "neural_params": 2754,
+      "param_fp32_bytes": 11016,
+      "ood_e16_mean": 1.0,
+      "ood_a4_mean": 1.0
+    },
+    "dim=64": {
+      "tier": "Micro I (<10K)",
+      "neural_params": 7554,
+      "param_fp32_bytes": 30216,
+      "ood_e16_mean": 1.0,
+      "ood_a4_mean": 1.0
+    }
+  },
+  "rule_generality": {
+    "baseline_1x2000": {
+      "total_steps_budget": 2000,
+      "rules_tested": 20,
+      "exact_equiv_count": 18,
+      "exact_equiv_rate": 0.9,
+      "mean_functional_acc": 0.9828
+    },
+    "symbreak_1x2000": {
+      "total_steps_budget": 2000,
+      "rules_tested": 20,
+      "exact_equiv_count": 20,
+      "exact_equiv_rate": 1.0,
+      "mean_functional_acc": 1.0
+    },
+    "symbreak_4x500": {
+      "total_steps_budget": 2000,
+      "rules_tested": 20,
+      "exact_equiv_count": 19,
+      "exact_equiv_rate": 0.95,
+      "mean_functional_acc": 0.9875
+    }
+  },
+  "hierarchy_tournament": {
+    "flat_one_hot": {
+      "params": 68,
+      "unseen_descendant_acc_mean": 0.5,
+      "unseen_descendant_acc_std": 0.0
+    },
+    "semantic_hierarchy": {
+      "params": 16,
+      "unseen_descendant_acc_mean": 1.0,
+      "unseen_descendant_acc_std": 0.0
+    },
+    "random_hierarchy_ctrl": {
+      "params": 16,
+      "unseen_descendant_acc_mean": 0.4375,
+      "unseen_descendant_acc_std": 0.0
+    }
+  },
+  "analogy_tournament": {
+    "flat_mlp_analogy": {
+      "params": 3692,
+      "train_exact_acc": 1.0,
+      "ood_unseen_shape_acc": 0.0
+    },
+    "factorized_role_analogy": {
+      "params": 12,
+      "train_exact_acc": 1.0,
+      "ood_unseen_shape_acc": 1.0
+    }
+  }
+}

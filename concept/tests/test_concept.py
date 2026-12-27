@@ -354,6 +354,28 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertIsNotNone(m.rule_net[0].weight.grad)
         self.assertEqual(state.total_edges, 4)
 
+    def test_autoresearch_cycle2_counterfactual_no_shortcuts(self) -> None:
+        from collections import Counter
+        from concept.environments.integrated_scene_v2 import generate_counterfactual_integrated_dataset
+        from concept.ontology.schema import RelationType
+
+        ds = generate_counterfactual_integrated_dataset(20, seed=7)
+        pos = [s for s in ds if s.label == 1]
+        neg = [s for s in ds if s.label == 0]
+        self.assertEqual(len(pos), 20)
+        self.assertEqual(len(neg), 20)
+        # Exact identical global primitive & relation-type multisets across pos and neg
+        self.assertEqual(
+            Counter(r for s in pos for _, _, r in s.edges),
+            Counter(r for s in neg for _, _, r in s.edges),
+        )
+        self.assertEqual(
+            Counter(p for s in pos for e in s.entities for p in e),
+            Counter(p for s in neg for e in s.entities for p in e),
+        )
+        self.assertTrue(all(len(s.edges) == 4 for s in ds))
+        self.assertTrue(all(sum(r == RelationType.CAUSES for _, _, r in s.edges) == 1 for s in ds))
+
 
 if __name__ == "__main__":
     unittest.main()

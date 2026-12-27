@@ -1,0 +1,12 @@
+{
+  "flat_mlp_analogy": {
+    "params": 3692,
+    "train_exact_acc": 1.0,
+    "ood_unseen_shape_acc": 0.0
+  },
+  "factorized_role_analogy": {
+    "params": 12,
+    "train_exact_acc": 1.0,
+    "ood_unseen_shape_acc": 1.0
+  }
+}

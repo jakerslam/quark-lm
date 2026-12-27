@@ -1,0 +1,42 @@
+{
+  "entity_count": {
+    "held_out_acc": 0.5,
+    "shortcut_detected": false
+  },
+  "edge_count": {
+    "held_out_acc": 0.5,
+    "shortcut_detected": false
+  },
+  "causes_count": {
+    "held_out_acc": 0.5,
+    "shortcut_detected": false
+  },
+  "related_count": {
+    "held_out_acc": 0.5,
+    "shortcut_detected": false
+  },
+  "elastic_count": {
+    "held_out_acc": 0.5,
+    "shortcut_detected": false
+  },
+  "rigid_count": {
+    "held_out_acc": 0.5,
+    "shortcut_detected": false
+  },
+  "brittle_count": {
+    "held_out_acc": 0.5,
+    "shortcut_detected": false
+  },
+  "degree_sig": {
+    "held_out_acc": 0.5,
+    "shortcut_detected": false
+  },
+  "bag_of_prims": {
+    "held_out_acc": 0.5,
+    "shortcut_detected": false
+  },
+  "bag_of_rels": {
+    "held_out_acc": 0.5,
+    "shortcut_detected": false
+  }
+}

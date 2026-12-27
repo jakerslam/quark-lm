@@ -1,0 +1,23 @@
+{
+  "baseline_1x2000": {
+    "total_steps_budget": 2000,
+    "rules_tested": 20,
+    "exact_equiv_count": 18,
+    "exact_equiv_rate": 0.9,
+    "mean_functional_acc": 0.9828
+  },
+  "symbreak_1x2000": {
+    "total_steps_budget": 2000,
+    "rules_tested": 20,
+    "exact_equiv_count": 20,
+    "exact_equiv_rate": 1.0,
+    "mean_functional_acc": 1.0
+  },
+  "symbreak_4x500": {
+    "total_steps_budget": 2000,
+    "rules_tested": 20,
+    "exact_equiv_count": 19,
+    "exact_equiv_rate": 0.95,
+    "mean_functional_acc": 0.9875
+  }
+}

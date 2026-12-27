@@ -1,0 +1,37 @@
+{
+  "dim=4": {
+    "tier": "Nano (<1K)",
+    "neural_params": 234,
+    "param_fp32_bytes": 936,
+    "ood_e16_mean": 1.0,
+    "ood_a4_mean": 1.0
+  },
+  "dim=8": {
+    "tier": "Nano (<1K)",
+    "neural_params": 498,
+    "param_fp32_bytes": 1992,
+    "ood_e16_mean": 1.0,
+    "ood_a4_mean": 1.0
+  },
+  "dim=16": {
+    "tier": "Micro I (<10K)",
+    "neural_params": 1122,
+    "param_fp32_bytes": 4488,
+    "ood_e16_mean": 1.0,
+    "ood_a4_mean": 1.0
+  },
+  "dim=32": {
+    "tier": "Micro I (<10K)",
+    "neural_params": 2754,
+    "param_fp32_bytes": 11016,
+    "ood_e16_mean": 1.0,
+    "ood_a4_mean": 1.0
+  },
+  "dim=64": {
+    "tier": "Micro I (<10K)",
+    "neural_params": 7554,
+    "param_fp32_bytes": 30216,
+    "ood_e16_mean": 1.0,
+    "ood_a4_mean": 1.0
+  }
+}

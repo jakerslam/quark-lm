@@ -1,0 +1,30 @@
+{
+  "integrated_full": {
+    "params": 16514,
+    "iid_mean": 1.0,
+    "ood_mean": 0.8667,
+    "ood_std": 0.1886,
+    "exec_edge_fraction": 0.917
+  },
+  "ablate_binding": {
+    "params": 16514,
+    "iid_mean": 0.5,
+    "ood_mean": 0.5,
+    "ood_std": 0.0,
+    "exec_edge_fraction": 1.0
+  },
+  "ablate_routing": {
+    "params": 16514,
+    "iid_mean": 1.0,
+    "ood_mean": 0.9667,
+    "ood_std": 0.0471,
+    "exec_edge_fraction": 1.0
+  },
+  "ablate_graph": {
+    "params": 16514,
+    "iid_mean": 0.5,
+    "ood_mean": 0.5,
+    "ood_std": 0.0,
+    "exec_edge_fraction": 0.0
+  }
+}
