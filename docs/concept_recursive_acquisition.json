@@ -1,0 +1,27 @@
+{
+  "gen1_id": "tok:g1_0",
+  "gen1_template": "APPLY(PRIM('rot90'), SELECT_COLOR(?v0))",
+  "gen1_dl_savings": {
+    "tok:g1_0": 4
+  },
+  "gen2_id": "tok:g2_1",
+  "gen2_template": "SEQ(CALL('tok:g1_0', ?v0), PRIM('shift_right_1'))",
+  "gen2_deps": [
+    "tok:g1_0",
+    "prim:shift_right_1"
+  ],
+  "gen2_dl_savings": {
+    "tok:g2_1": 2
+  },
+  "gen3_id": "tok:g3_2",
+  "gen3_template": "SEQ(CALL('tok:g2_1', ?v0), PRIM('flip_v'))",
+  "gen3_deps": [
+    "tok:g2_1",
+    "prim:flip_v"
+  ],
+  "gen3_dl_savings": {
+    "tok:g3_2": 2
+  },
+  "gen3_expanded_prim_cost": 3,
+  "gen3_dependency_depth": 3
+}

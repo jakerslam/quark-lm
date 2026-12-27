@@ -1,0 +1,17 @@
+{
+  "serialized_json_bytes": 1955,
+  "cross_process": {
+    "ok": true,
+    "issues": [],
+    "used": [
+      "tok:g3_2"
+    ],
+    "cands": 1,
+    "cascade": [
+      "tok:g1_0",
+      "tok:g2_1",
+      "tok:g3_2"
+    ],
+    "torch": false
+  }
+}

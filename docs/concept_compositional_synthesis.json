@@ -1,0 +1,12 @@
+{
+  "target_program": "SEQ(PRIM('extract_largest'), PRIM('rot90'))",
+  "with_pruning_solved": true,
+  "with_pruning_found": "SEQ(PRIM('rot90'), PRIM('extract_largest'))",
+  "with_pruning_candidates": 34,
+  "with_pruning_prim_ops": 67,
+  "pruned_duplicates": 5,
+  "no_pruning_solved": true,
+  "no_pruning_candidates": 34,
+  "no_pruning_prim_ops": 67,
+  "invalid_op_propagated_strictly": true
+}

@@ -1,0 +1,32 @@
+{
+  "in_object_count": 3,
+  "out_object_count": 2,
+  "matches": [
+    {
+      "in_id": "in.obj_0",
+      "out_id": "out.obj_0",
+      "cost": 0.1,
+      "same_color": true,
+      "same_shape_rigid": true,
+      "delta_rc": [
+        0.0,
+        2.0
+      ]
+    },
+    {
+      "in_id": "in.obj_1",
+      "out_id": "out.obj_1",
+      "cost": 0.1,
+      "same_color": true,
+      "same_shape_rigid": true,
+      "delta_rc": [
+        2.0,
+        0.0
+      ]
+    }
+  ],
+  "unmatched_in": [
+    "in.obj_2"
+  ],
+  "unmatched_out": []
+}

@@ -1,0 +1,19 @@
+{
+  "tasks": 50,
+  "budget": 1000,
+  "max_depth": 2,
+  "solved": 3,
+  "solve_rate": 0.06,
+  "solved_programs": {
+    "4c4377d9": "SEQ(PRIM('flip_v'), PRIM('concat_v_flip'))",
+    "67e8384a": "SEQ(PRIM('concat_h_flip'), PRIM('concat_v_flip'))",
+    "9dfd6313": "PRIM('transpose')"
+  },
+  "total_candidates": 25955,
+  "failure_taxonomy": {
+    "unsupported_dim_change": 21,
+    "missing_primitive_or_composition": 15,
+    "budget_exhausted": 11
+  },
+  "elapsed_seconds": 3.596
+}

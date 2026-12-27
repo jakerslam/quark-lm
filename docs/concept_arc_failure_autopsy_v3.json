@@ -1,0 +1,18 @@
+{
+  "dev_taxonomy": {
+    "budget_exhausted": 11,
+    "missing_primitive_or_composition": 14,
+    "unsupported_dim_change": 18
+  },
+  "heldout_v1_taxonomy": {
+    "budget_exhausted": 17,
+    "unsupported_dim_change": 11,
+    "missing_primitive_or_composition": 20,
+    "demo_consistent_but_test_mismatch": 1
+  },
+  "heldout_v2_taxonomy": {
+    "unsupported_dim_change": 21,
+    "missing_primitive_or_composition": 15,
+    "budget_exhausted": 11
+  }
+}

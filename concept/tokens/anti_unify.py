@@ -153,10 +153,15 @@ def execute_expr(
     token_lib: Any = None,
     _depth: int = 0,
     _max_depth: int = 8,
+    _invalid_cls: type | None = None,
 ) -> Any:
-    """Safe allowlisted AST interpreter with recursive CALL(token_id, ...) support (never uses eval/exec!)."""
+    """Safe allowlisted AST interpreter with recursive CALL(token_id, ...) and explicit InvalidOperation propagation."""
     if _depth > _max_depth:
         raise RecursionError(f"CognitiveToken call depth exceeded {_max_depth}")
+
+    def _is_invalid(val: Any) -> bool:
+        return _invalid_cls is not None and isinstance(val, _invalid_cls)
+
     if expr.op == "APPLY":
         inner_op_node, sel_node = expr.args
         assert isinstance(inner_op_node, ExprNode) and inner_op_node.op == "PRIM"
@@ -172,14 +177,45 @@ def execute_expr(
             raise KeyError(f"Missing CognitiveToken dependency: {tid!r}")
         tok = token_lib.tokens[tid]
         vals = expr.args[1:]
+        if len(vals) != len(tok.param_names):
+            raise TypeError(f"Token {tid!r} expects {len(tok.param_names)} args, got {len(vals)}")
         env = dict(zip(tok.param_names, vals))
         instantiated = tok.template.substitute(env, check_types=True)
-        return execute_expr(instantiated, grid, prim_ops, apply_masked_fn, token_lib, _depth + 1, _max_depth)
+        return execute_expr(
+            instantiated, grid, prim_ops, apply_masked_fn, token_lib, _depth + 1, _max_depth, _invalid_cls
+        )
     if expr.op == "SEQ":
         cur = grid
         for step in expr.args:
-            cur = execute_expr(step, cur, prim_ops, apply_masked_fn, token_lib, _depth + 1, _max_depth)
+            cur = execute_expr(
+                step, cur, prim_ops, apply_masked_fn, token_lib, _depth + 1, _max_depth, _invalid_cls
+            )
+            if _is_invalid(cur):
+                return cur  # propagate immediately — NEVER mask failure!
         return cur
     if expr.op == "PRIM":
         return prim_ops[str(expr.args[0])](grid)
     raise ValueError(f"Unsupported AST op: {expr.op!r}")
+
+
+def ast_node_count(expr: Any) -> int:
+    """Actual structural node count for real description-length accounting."""
+    if isinstance(expr, ExprNode):
+        return 1 + sum(ast_node_count(a) for a in expr.args)
+    return 1
+
+
+def expanded_prim_cost(expr: ExprNode, token_lib: Any = None, _seen: frozenset[str] = frozenset()) -> int:
+    """Exact expanded primitive execution depth/cost through recursive CALL references."""
+    if expr.op == "PRIM":
+        return 1
+    if expr.op == "APPLY":
+        return 1
+    if expr.op == "SEQ":
+        return sum(expanded_prim_cost(step, token_lib, _seen) for step in expr.args if isinstance(step, ExprNode))
+    if expr.op == "CALL" and token_lib is not None:
+        tid = str(expr.args[0])
+        if tid in _seen or tid not in token_lib.tokens:
+            return 1
+        return expanded_prim_cost(token_lib.tokens[tid].template, token_lib, _seen | {tid})
+    return 1

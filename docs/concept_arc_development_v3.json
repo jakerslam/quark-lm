@@ -1,0 +1,61 @@
+{
+  "budget_100": {
+    "tasks": 50,
+    "budget": 100,
+    "max_depth": 2,
+    "solved": 4,
+    "solve_rate": 0.08,
+    "solved_programs": {
+      "25ff71a9": "PRIM('shift_down_1')",
+      "67a3c6ac": "PRIM('flip_h')",
+      "6d0aefbc": "PRIM('concat_h_flip')",
+      "74dd1130": "PRIM('transpose')"
+    },
+    "total_candidates": 4641,
+    "failure_taxonomy": {
+      "budget_exhausted": 46
+    },
+    "elapsed_seconds": 0.511
+  },
+  "budget_1000": {
+    "tasks": 50,
+    "budget": 1000,
+    "max_depth": 2,
+    "solved": 7,
+    "solve_rate": 0.14,
+    "solved_programs": {
+      "00d62c1b": "fill_holes:4",
+      "0520fde7": "split_and_overlay:sep=5,out=2",
+      "25ff71a9": "PRIM('shift_down_1')",
+      "67a3c6ac": "PRIM('flip_h')",
+      "6d0aefbc": "PRIM('concat_h_flip')",
+      "74dd1130": "PRIM('transpose')",
+      "b1948b0a": "color_swap:2<->6"
+    },
+    "total_candidates": 25540,
+    "failure_taxonomy": {
+      "budget_exhausted": 11,
+      "missing_primitive_or_composition": 14,
+      "unsupported_dim_change": 18
+    },
+    "elapsed_seconds": 3.398
+  },
+  "historical_v1_heldout_1000": {
+    "tasks": 50,
+    "budget": 1000,
+    "max_depth": 2,
+    "solved": 1,
+    "solve_rate": 0.02,
+    "solved_programs": {
+      "ed36ccf7": "PRIM('rot270')"
+    },
+    "total_candidates": 32025,
+    "failure_taxonomy": {
+      "budget_exhausted": 17,
+      "unsupported_dim_change": 11,
+      "missing_primitive_or_composition": 20,
+      "demo_consistent_but_test_mismatch": 1
+    },
+    "elapsed_seconds": 6.268
+  }
+}

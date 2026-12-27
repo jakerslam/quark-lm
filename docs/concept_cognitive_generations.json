@@ -1,0 +1,10 @@
+{
+  "heldout_color8_recursive_solved": true,
+  "heldout_color8_recursive_cands": 1,
+  "heldout_color8_recursive_used_tokens": [
+    "tok:g3_2"
+  ],
+  "heldout_color8_recursive_expanded_depth": 3,
+  "heldout_color8_fresh_depth3_solved": false,
+  "heldout_color8_fresh_depth3_cands": 500
+}

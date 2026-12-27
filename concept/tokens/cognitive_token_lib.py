@@ -67,6 +67,42 @@ class CognitiveTokenLibrary:
                     queue.append(tid)
         return removed
 
+    def validate_integrity(self) -> list[str]:
+        """Validate missing CALL references and detect dependency cycles at load time."""
+        issues: list[str] = []
+        # 1. Missing token dependencies (dependencies starting with 'tok:')
+        for tid, tok in self.tokens.items():
+            for dep in tok.dependencies:
+                if dep.startswith("tok:") and dep not in self.tokens:
+                    issues.append(f"missing_dep:{tid}->{dep}")
+        # 2. Cycle detection via DFS
+        visiting: set[str] = set()
+        visited: set[str] = set()
+        def _dfs(u: str) -> None:
+            visiting.add(u)
+            for dep in self.tokens[u].dependencies:
+                if dep not in self.tokens:
+                    continue
+                if dep in visiting:
+                    issues.append(f"cycle:{u}->{dep}")
+                elif dep not in visited:
+                    _dfs(dep)
+            visiting.remove(u)
+            visited.add(u)
+        for tid in sorted(self.tokens):
+            if tid not in visited:
+                _dfs(tid)
+        return issues
+
+    def dependency_depth(self, token_id: str, _seen: frozenset[str] = frozenset()) -> int:
+        if token_id in _seen or token_id not in self.tokens:
+            return 0
+        tok = self.tokens[token_id]
+        tok_deps = [d for d in tok.dependencies if d in self.tokens]
+        if not tok_deps:
+            return 1
+        return 1 + max(self.dependency_depth(d, _seen | {token_id}) for d in tok_deps)
+
     def retrieve_by_op(self, op_name: str | None = None, param_type: str | None = None) -> list[CognitiveToken]:
         """Contextual token retrieval without hidden oracle IDs."""
         out = []

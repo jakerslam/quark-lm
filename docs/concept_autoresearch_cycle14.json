@@ -1,0 +1,226 @@
+{
+  "cycle": "autoresearch_cycle_14",
+  "compositional_synthesis": {
+    "target_program": "SEQ(PRIM('extract_largest'), PRIM('rot90'))",
+    "with_pruning_solved": true,
+    "with_pruning_found": "SEQ(PRIM('rot90'), PRIM('extract_largest'))",
+    "with_pruning_candidates": 34,
+    "with_pruning_prim_ops": 67,
+    "pruned_duplicates": 5,
+    "no_pruning_solved": true,
+    "no_pruning_candidates": 34,
+    "no_pruning_prim_ops": 67,
+    "invalid_op_propagated_strictly": true
+  },
+  "recursive_acquisition": {
+    "gen1_id": "tok:g1_0",
+    "gen1_template": "APPLY(PRIM('rot90'), SELECT_COLOR(?v0))",
+    "gen1_dl_savings": {
+      "tok:g1_0": 4
+    },
+    "gen2_id": "tok:g2_1",
+    "gen2_template": "SEQ(CALL('tok:g1_0', ?v0), PRIM('shift_right_1'))",
+    "gen2_deps": [
+      "tok:g1_0",
+      "prim:shift_right_1"
+    ],
+    "gen2_dl_savings": {
+      "tok:g2_1": 2
+    },
+    "gen3_id": "tok:g3_2",
+    "gen3_template": "SEQ(CALL('tok:g2_1', ?v0), PRIM('flip_v'))",
+    "gen3_deps": [
+      "tok:g2_1",
+      "prim:flip_v"
+    ],
+    "gen3_dl_savings": {
+      "tok:g3_2": 2
+    },
+    "gen3_expanded_prim_cost": 3,
+    "gen3_dependency_depth": 3
+  },
+  "cognitive_generations": {
+    "heldout_color8_recursive_solved": true,
+    "heldout_color8_recursive_cands": 1,
+    "heldout_color8_recursive_used_tokens": [
+      "tok:g3_2"
+    ],
+    "heldout_color8_recursive_expanded_depth": 3,
+    "heldout_color8_fresh_depth3_solved": false,
+    "heldout_color8_fresh_depth3_cands": 500
+  },
+  "recursive_persistence": {
+    "serialized_json_bytes": 1955,
+    "cross_process": {
+      "ok": true,
+      "issues": [],
+      "used": [
+        "tok:g3_2"
+      ],
+      "cands": 1,
+      "cascade": [
+        "tok:g1_0",
+        "tok:g2_1",
+        "tok:g3_2"
+      ],
+      "torch": false
+    }
+  },
+  "object_correspondence": {
+    "in_object_count": 3,
+    "out_object_count": 2,
+    "matches": [
+      {
+        "in_id": "in.obj_0",
+        "out_id": "out.obj_0",
+        "cost": 0.1,
+        "same_color": true,
+        "same_shape_rigid": true,
+        "delta_rc": [
+          0.0,
+          2.0
+        ]
+      },
+      {
+        "in_id": "in.obj_1",
+        "out_id": "out.obj_1",
+        "cost": 0.1,
+        "same_color": true,
+        "same_shape_rigid": true,
+        "delta_rc": [
+          2.0,
+          0.0
+        ]
+      }
+    ],
+    "unmatched_in": [
+      "in.obj_2"
+    ],
+    "unmatched_out": []
+  },
+  "arc_development_v3": {
+    "budget_100": {
+      "tasks": 50,
+      "budget": 100,
+      "max_depth": 2,
+      "solved": 4,
+      "solve_rate": 0.08,
+      "solved_programs": {
+        "25ff71a9": "PRIM('shift_down_1')",
+        "67a3c6ac": "PRIM('flip_h')",
+        "6d0aefbc": "PRIM('concat_h_flip')",
+        "74dd1130": "PRIM('transpose')"
+      },
+      "total_candidates": 4641,
+      "failure_taxonomy": {
+        "budget_exhausted": 46
+      },
+      "elapsed_seconds": 0.511
+    },
+    "budget_1000": {
+      "tasks": 50,
+      "budget": 1000,
+      "max_depth": 2,
+      "solved": 7,
+      "solve_rate": 0.14,
+      "solved_programs": {
+        "00d62c1b": "fill_holes:4",
+        "0520fde7": "split_and_overlay:sep=5,out=2",
+        "25ff71a9": "PRIM('shift_down_1')",
+        "67a3c6ac": "PRIM('flip_h')",
+        "6d0aefbc": "PRIM('concat_h_flip')",
+        "74dd1130": "PRIM('transpose')",
+        "b1948b0a": "color_swap:2<->6"
+      },
+      "total_candidates": 25540,
+      "failure_taxonomy": {
+        "budget_exhausted": 11,
+        "missing_primitive_or_composition": 14,
+        "unsupported_dim_change": 18
+      },
+      "elapsed_seconds": 3.398
+    },
+    "historical_v1_heldout_1000": {
+      "tasks": 50,
+      "budget": 1000,
+      "max_depth": 2,
+      "solved": 1,
+      "solve_rate": 0.02,
+      "solved_programs": {
+        "ed36ccf7": "PRIM('rot270')"
+      },
+      "total_candidates": 32025,
+      "failure_taxonomy": {
+        "budget_exhausted": 17,
+        "unsupported_dim_change": 11,
+        "missing_primitive_or_composition": 20,
+        "demo_consistent_but_test_mismatch": 1
+      },
+      "elapsed_seconds": 6.268
+    }
+  },
+  "arc_heldout_v2": {
+    "tasks": 50,
+    "budget": 1000,
+    "max_depth": 2,
+    "solved": 3,
+    "solve_rate": 0.06,
+    "solved_programs": {
+      "4c4377d9": "SEQ(PRIM('flip_v'), PRIM('concat_v_flip'))",
+      "67e8384a": "SEQ(PRIM('concat_h_flip'), PRIM('concat_v_flip'))",
+      "9dfd6313": "PRIM('transpose')"
+    },
+    "total_candidates": 25955,
+    "failure_taxonomy": {
+      "unsupported_dim_change": 21,
+      "missing_primitive_or_composition": 15,
+      "budget_exhausted": 11
+    },
+    "elapsed_seconds": 3.596
+  },
+  "arc_failure_autopsy_v3": {
+    "dev_taxonomy": {
+      "budget_exhausted": 11,
+      "missing_primitive_or_composition": 14,
+      "unsupported_dim_change": 18
+    },
+    "heldout_v1_taxonomy": {
+      "budget_exhausted": 17,
+      "unsupported_dim_change": 11,
+      "missing_primitive_or_composition": 20,
+      "demo_consistent_but_test_mismatch": 1
+    },
+    "heldout_v2_taxonomy": {
+      "unsupported_dim_change": 21,
+      "missing_primitive_or_composition": 15,
+      "budget_exhausted": 11
+    }
+  },
+  "macbook_profile_v6": {
+    "machine": "arm64",
+    "cpu_count": 11,
+    "runs": [
+      {
+        "active_solve_ms": 18.89,
+        "peak_rss_mb": 20.45,
+        "solved": true,
+        "torch": false
+      },
+      {
+        "active_solve_ms": 15.15,
+        "peak_rss_mb": 20.41,
+        "solved": true,
+        "torch": false
+      },
+      {
+        "active_solve_ms": 16.53,
+        "peak_rss_mb": 20.53,
+        "solved": true,
+        "torch": false
+      }
+    ],
+    "median_active_solve_ms": 16.53,
+    "median_peak_rss_mb": 20.45,
+    "torch_imported": false
+  }
+}

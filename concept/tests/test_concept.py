@@ -744,6 +744,69 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertEqual(binds, 1)
         self.assertIn("5", bound.pretty())
 
+    def test_autoresearch_cycle14_recursive_acquisition_and_strict_invalid_op(self) -> None:
+        from concept.perception.objects import extract_objects
+        from concept.perception.relational_ops import match_objects_correspondence
+        from concept.perception.spatial_ops import InvalidOperation, SearchBudget
+        from concept.tokens.anti_unify import ExprNode, expanded_prim_cost
+        from concept.tokens.cognitive_token_lib import CognitiveTokenLibrary
+        from concept.tokens.compositional_solver import (
+            eval_expr_strict,
+            promote_fortified,
+            synthesize_compositional,
+        )
+
+        # 1. Strict InvalidOperation propagation through SEQ (never masks failure as identity!)
+        bad = ExprNode("SEQ", (
+            ExprNode("APPLY", (ExprNode("PRIM", ("rot90",)), ExprNode("SELECT_COLOR", (1,)))),
+            ExprNode("PRIM", ("flip_h",)),
+        ))
+        self.assertIsInstance(eval_expr_strict(bad, ((1, 2, 3), (4, 5, 6))), InvalidOperation)
+
+        # 2. Genuine Gen1 -> Gen2 recursive acquisition & MDL check
+        lib = CognitiveTokenLibrary()
+        g1_progs = []
+        for col in (1, 2):
+            e = ExprNode("APPLY", (ExprNode("PRIM", ("rot90",)), ExprNode("SELECT_COLOR", (col,))))
+            g = ((col, 0, 0, 0), (col, col, 0, 0), (0, 0, 0, 9), (0, 0, 0, 0))
+            o = eval_expr_strict(e, g)
+            r = synthesize_compositional([(g, o)], g, max_depth=1, budget=SearchBudget(max_candidates=200))
+            self.assertIsNotNone(r.program)
+            g1_progs.append(r.program)
+        p1 = promote_fortified(g1_progs, lib, prefix="tok:g1")
+        self.assertEqual(len(p1.promoted), 1)
+        g1_id = p1.promoted[0]
+        self.assertGreater(p1.dl_savings_nodes[g1_id], 0)
+
+        g2_progs = []
+        for col in (3, 4):
+            e = ExprNode("SEQ", (
+                ExprNode("APPLY", (ExprNode("PRIM", ("rot90",)), ExprNode("SELECT_COLOR", (col,)))),
+                ExprNode("PRIM", ("shift_right_1",)),
+            ))
+            g = ((col, 0, 0, 0), (col, col, 0, 0), (0, 0, 0, 9), (0, 0, 0, 0))
+            o = eval_expr_strict(e, g)
+            r = synthesize_compositional([(g, o)], g, token_lib=lib, max_depth=2, budget=SearchBudget(max_candidates=400))
+            self.assertIn(g1_id, r.used_tokens)
+            g2_progs.append(r.program)
+        p2 = promote_fortified(g2_progs, lib, prefix="tok:g2")
+        self.assertEqual(len(p2.promoted), 1)
+        g2_id = p2.promoted[0]
+        self.assertIn(g1_id, lib.tokens[g2_id].dependencies)
+        self.assertEqual(expanded_prim_cost(lib.tokens[g2_id].template, lib), 2)
+        self.assertEqual(lib.validate_integrity(), [])
+
+        # Transitive invalidation removes BOTH g1 and g2
+        removed = lib.invalidate_dependency("prim:rot90")
+        self.assertEqual(removed, [g1_id, g2_id])
+
+        # 3. Object correspondence separates disconnected same-color objects
+        in_o = extract_objects(((2, 2, 0, 2), (2, 0, 0, 2), (0, 0, 0, 0)), scene_id="in")
+        out_o = extract_objects(((0, 2, 2, 0), (0, 2, 0, 0), (0, 0, 0, 5)), scene_id="out")
+        matches, um_in, _ = match_objects_correspondence(in_o, out_o, max_cost=2.0)
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(len(um_in), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
