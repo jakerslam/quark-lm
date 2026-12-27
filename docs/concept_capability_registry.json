@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-27",
+  "evidence_scale": [
+    "1_hypothesized",
+    "2_implemented",
+    "3_correctness_tested",
+    "4_empirically_supported",
+    "5_reproduced_across_seeds",
+    "6_supported_across_task_families",
+    "7_independently_reproduced",
+    "8_publication_candidate"
+  ],
+  "capabilities": [
+    {
+      "id": "role_bound_matching",
+      "evidence_level": 5,
+      "benchmark_id": "tier1.binding_fortified",
+      "best_result": "1.000 IID / 1.000 ood_combo / 1.000 ood_e128 / 1.000 ood_a8 (when all 8 roles seen in Q=2 train)",
+      "baseline": "RepairedStructuredTransformer 20,226 params: 1.000 overfit / 0.510-0.567 held-out",
+      "neural_params": 7554,
+      "known_limitations": "Unseen role embeddings degrade Q=8 accuracy to 0.737; exact symbolic oracle solves task with 0 params.",
+      "artifact": "docs/concept_autoresearch_cycle1.json"
+    },
+    {
+      "id": "learnable_logical_rules",
+      "evidence_level": 6,
+      "benchmark_id": "tier1.rule_functional",
+      "best_result": "6/6 rule families (mono, signed, triple, dnf, xor, exception) hit 1.000 exact functional equivalence (cex=0 over 64-state domain) with symmetry-breaking + 4 restarts",
+      "baseline": "Unrestarted sparse init: xor_AB=0.500, exception=0.562",
+      "neural_params": 1309,
+      "known_limitations": "Requires training-loss-selected restarts for symmetric XOR/exception rules; closed-world mutual exclusion causes syntactic mismatch.",
+      "artifact": "docs/concept_autoresearch_cycle1.json"
+    },
+    {
+      "id": "genuine_sparse_contextual_execution",
+      "evidence_level": 5,
+      "benchmark_id": "tier3.sparse_execution",
+      "best_result": "Hook-verified 40/400 transformed vectors (2.38e-7 diff vs ref); compact active-node buffer gives constant 0.012ms & 625x smaller buffer at N=10,000, E=40,000",
+      "baseline": "Dense delta buffer 5,120,000B / 0.335ms at N=10,000; MPS small-graph launch overhead ~17ms",
+      "neural_params": 0,
+      "known_limitations": "MPS shows limited speedup at small graph sizes due to dispatch overhead.",
+      "artifact": "docs/concept_autoresearch_cycle1.json"
+    },
+    {
+      "id": "active_information_gain_acquisition",
+      "evidence_level": 4,
+      "benchmark_id": "tier5.targeted_learning",
+      "best_result": "info_gain hits 1.000 full-domain acc & 1.00 version-space identifiability in k=8 unique observations (vs random/balanced k=16)",
+      "baseline": "Naive 1-bit counterfactual: 0.750 (id=0.00)",
+      "neural_params": 0,
+      "known_limitations": "Tested on bounded 2-literal version space over 6-bit domain.",
+      "artifact": "docs/concept_targeted_learning.json"
+    },
+    {
+      "id": "integrated_scene_cooperation",
+      "evidence_level": 4,
+      "benchmark_id": "tier2.integrated_scene",
+      "best_result": "integrated_full: iid=0.992, ood=0.983; ablate_routing=-33.3pts, ablate_graph=-20.8pts, ablate_binding=-4.1pts",
+      "baseline": "Shortcut audit discovered edge_count=0.975, brittle_count=0.933, elastic_count=0.779, rigid_count=0.733",
+      "neural_params": 0,
+      "known_limitations": "SUPERFICIAL SHORTCUTS DETECTED in Cycle 1 Audit — integrated_scene.py negatives must be matched on edge count and material composition in Cycle 2.",
+      "artifact": "docs/concept_autoresearch_cycle1.json"
+    },
+    {
+      "id": "hierarchical_primitive_advantage",
+      "evidence_level": 3,
+      "benchmark_id": "tier1.primitive_repr",
+      "best_result": "All 4 representations (learned_dense, fixed_random_ortho, hierarchical_semantic, hierarchical_random_ctrl) tie at 1.000 IID & 1.000 ood_combo",
+      "baseline": "fixed_random_ortho (frozen): 1.000",
+      "neural_params": 7554,
+      "known_limitations": "No measurable advantage for hierarchical addressing on exact role-matching; taxonomic transfer benchmark needed.",
+      "artifact": "docs/concept_autoresearch_cycle1.json"
+    }
+  ]
+}
