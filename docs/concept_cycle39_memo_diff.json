@@ -1,0 +1,9 @@
+{
+  "experiment": "cycle39_memo_differential",
+  "checks": 72,
+  "error_cases": 34,
+  "mismatches": 0,
+  "memo_entries_populated": 47,
+  "fresh_memo_isolation_verified": true,
+  "ok": true
+}

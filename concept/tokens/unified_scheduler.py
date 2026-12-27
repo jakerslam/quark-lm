@@ -31,19 +31,32 @@ from concept.tokens.constructive_reasoner import NUMBER, LOGIC, Term, Work, inve
 from concept.tokens.recursive_library import run_expression
 
 
-def expanded_op_cost(expr: Any, lib: Any, _seen: frozenset[str] = frozenset()) -> int:
+def expanded_op_cost(
+    expr: Any,
+    lib: Any,
+    _seen: frozenset[str] = frozenset(),
+    _memo: dict[Any, int] | None = None,
+) -> int:
     """Actual expanded primitive execution cost (distinct from AST node count)."""
     if not isinstance(expr, E):
         return 0
     if expr.op in ("VAR", "CONST", "BOOL"):
         return 0
+    key = (expr, _seen) if _memo is not None else None
+    if _memo is not None and key in _memo:
+        return _memo[key]
     if expr.op == "CALL" and lib is not None and expr.args:
         tid = str(expr.args[0])
-        arg_c = sum(expanded_op_cost(a, lib, _seen) for a in expr.args[1:])
+        arg_c = sum(expanded_op_cost(a, lib, _seen, _memo) for a in expr.args[1:])
         if tid not in lib.tokens or tid in _seen:
-            return 1 + arg_c
-        return 1 + expanded_op_cost(lib.tokens[tid].template, lib, _seen | {tid}) + arg_c
-    return 1 + sum(expanded_op_cost(a, lib, _seen) for a in expr.args)
+            val = 1 + arg_c
+        else:
+            val = 1 + expanded_op_cost(lib.tokens[tid].template, lib, _seen | {tid}, _memo) + arg_c
+    else:
+        val = 1 + sum(expanded_op_cost(a, lib, _seen, _memo) for a in expr.args)
+    if _memo is not None:
+        _memo[key] = val
+    return val
 
 
 def _derive_linear_inverse(tid: str, lib: Any) -> tuple[Fraction, Fraction] | None:
@@ -133,6 +146,8 @@ class UnifiedScheduler:
         residual_join: bool = False,
         op_stats: dict[str, list[int]] | None = None,
         diversity_activation: bool = False,
+        memoize_calls: bool = False,
+        eval_max_depth: int = 64,
     ) -> None:
         self.lib = lib
         self.domains = domains or {}
@@ -147,6 +162,10 @@ class UnifiedScheduler:
         # Optional statistical guidance table: op_or_tok -> [successes, failures]
         self.op_stats: dict[str, list[int]] = op_stats if op_stats is not None else {}
         self.diversity_activation = diversity_activation
+        self.memoize_calls = memoize_calls
+        self.eval_max_depth = eval_max_depth
+        self._memo: dict[Any, Any] | None = None
+        self._cost_memo: dict[Any, int] | None = None
 
     def _stat_bonus(self, key: str) -> int:
         if self.policy not in ("statistical_guided", "hybrid_guided"):
@@ -189,7 +208,7 @@ class UnifiedScheduler:
         if domain == "number":
             vals = []
             for e in envs:
-                r = eval_math_expr(expr, e, self.lib, _max_depth=64, _on_op=w.operation)
+                r = eval_math_expr(expr, e, self.lib, _max_depth=self.eval_max_depth, _on_op=w.operation, _memo=self._memo)
                 if isinstance(r, MathError):
                     return None
                 vals.append(r)
@@ -238,6 +257,9 @@ class UnifiedScheduler:
     ) -> tuple[E | None, SchedulerMetrics]:
         t_start = time.perf_counter()
         t_sched = 0.0
+        # Fresh private memo dictionary per solve() over frozen library (never shared across mutations!)
+        self._memo = {} if self.memoize_calls else None
+        self._cost_memo = {} if self.memoize_calls else None
         w = work or Work()
         envs = [e for e, _ in demos]
         target = tuple(y for _, y in demos)
@@ -285,7 +307,7 @@ class UnifiedScheduler:
                 tok = self.lib.tokens[tid]
                 if any(t == "callable" for _, t in tok.template.variables_typed()):
                     continue
-                ec = expanded_op_cost(tok.template, self.lib)
+                ec = expanded_op_cost(tok.template, self.lib, _memo=self._cost_memo)
                 if len(tok.param_names) == 1:
                     unary_toks.append((tid, ec))
                     if domain == "number":
@@ -491,7 +513,7 @@ class UnifiedScheduler:
             if kind == "acquired_call":
                 tid, arg_terms = payload
                 expr = E("CALL", (tid, *(a.expr for a in arg_terms)))
-                intrinsic_cost = expanded_op_cost(expr, self.lib)
+                intrinsic_cost = expanded_op_cost(expr, self.lib, _memo=self._cost_memo)
             else:
                 opname, arg_terms = payload
                 if self._violates_constraint(opname, arg_terms, domain):

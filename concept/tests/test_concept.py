@@ -1743,6 +1743,34 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertLess(m.candidates_evaluated, 20)
         self.assertIn("tok:rel_sq_aff", m.acquired_calls_used)
 
+    def test_autoresearch_cycle39_incremental_depth32_and_memo(self) -> None:
+        from concept.benchmarks.autoresearch_cycle39 import _run_persistent_chain, run_memo_differential
+        from concept.tokens.canonical_dag import SCHEMA_VERSION
+
+        # 1. Differential parity & fresh-memo mutation isolation across arithmetic/fractions/errors
+        diff = run_memo_differential()
+        self.assertTrue(diff["ok"])
+        self.assertEqual(diff["mismatches"], 0)
+        self.assertTrue(diff["fresh_memo_isolation_verified"])
+
+        # 2. Full persistent depth-24 acquisition + schema v32 restore + continued learning
+        #    (previously timed out at depth 21 due to O(2^depth) expand() calls!)
+        res = _run_persistent_chain(
+            2, 3, 24,
+            memoize_calls=True,
+            incremental=True,
+            eval_max_depth=128,
+            stage_timeout_s=5,
+            recent_first=True,
+        )
+        self.assertTrue(res["completed"])
+        self.assertEqual(res["stages_registered"], 24)
+        self.assertEqual(res["schema_version"], SCHEMA_VERSION)
+        self.assertTrue(res["restored_ok"])
+        self.assertEqual(res["restored_verified"], 24)
+        self.assertTrue(res["continued_learning_ok"])
+        self.assertLess(res["total_promo_ms"], 500.0)
+
 
 if __name__ == "__main__":
     unittest.main()

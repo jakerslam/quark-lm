@@ -434,7 +434,7 @@ class Constructor:
 
 class ConsolidatingLearner:
     """Promote independently verified, distinct programs into the shared token graph."""
-    def __init__(self, graph=None):
+    def __init__(self, graph=None, *, incremental=False):
         self.graph = graph or RecursiveLibrary()
         from concept.quantitative.behavior_index import BehaviorIndex
         self.index = BehaviorIndex(self.graph.lib)
@@ -444,7 +444,18 @@ class ConsolidatingLearner:
         self.seconds = {"search": 0., "validation": 0., "promotion": 0., "consolidation": 0.}
 
         self.implementations = {}
-        self.rebuild_implementations()
+        self.rebuild_implementations(incremental=incremental)
+
+    @staticmethod
+    def _canonical_dag_key(body, names, domain):
+        # Cycle 39: O(|body|) canonical signature — NEVER expands O(2^depth) trees!
+        def _canon_rename(n):
+            if isinstance(n, P) and n.name in names:
+                return P("arg" + str(names.index(n.name)), n.param_type)
+            if isinstance(n, E):
+                return E(n.op, tuple(_canon_rename(a) for a in n.args))
+            return n
+        return (domain, len(names), "canonical_dag", _canon_rename(body))
 
     def implementation_key(self, body, names, domain):
         expanded = self.graph.expand(body)
@@ -466,12 +477,15 @@ class ConsolidatingLearner:
             return n
         return (domain,len(names),"structure",rename(expanded))
 
-    def rebuild_implementations(self):
+    def rebuild_implementations(self, *, incremental=False):
         self.implementations = {}
         for tid,tok in self.graph.lib.tokens.items():
             if any(t not in ("number","bool") for _,t in tok.template.variables_typed()): continue
             try:
-                key = self.implementation_key(tok.template,tok.param_names,self.graph.domains[tid])
+                if incremental:
+                    key = self._canonical_dag_key(tok.template,tok.param_names,self.graph.domains[tid])
+                else:
+                    key = self.implementation_key(tok.template,tok.param_names,self.graph.domains[tid])
                 self.implementations.setdefault(key,tid)
             except (ValueError,KeyError,TypeError):
                 continue
@@ -493,20 +507,22 @@ class ConsolidatingLearner:
         ).to_json()
 
     @classmethod
-    def restore(cls, text):
+    def restore(cls, text, *, incremental=False, eval_max_depth=64):
         """Restore schema v32 canonical DAG packages OR explicitly migrate legacy Cycle 30 packages."""
         import json
         from concept.tokens.canonical_dag import SCHEMA_VERSION, unpack_recursive_library
         raw = json.loads(text)
         if raw.get("v") == SCHEMA_VERSION:
-            graph, metadata = unpack_recursive_library(raw, return_metadata=True)
+            graph, metadata = unpack_recursive_library(
+                raw, return_metadata=True, incremental=incremental, eval_max_depth=eval_max_depth
+            )
             # Re-intern runtime AST nodes so restored graph shares Python objects too!
             for sid, s in graph.sources.items():
                 s.body = graph.intern(s.body)
                 s.original = graph.intern(s.original)
             for tid, tok in graph.lib.tokens.items():
                 tok.template = graph.intern(tok.template)
-            learner = cls(graph)
+            learner = cls(graph, incremental=incremental)
             if metadata is not None:
                 learner.events = metadata["events"]
                 learner.seconds = metadata["seconds"]
@@ -522,7 +538,7 @@ class ConsolidatingLearner:
                 s.original = graph.intern(s.original)
             for tid, tok in graph.lib.tokens.items():
                 tok.template = graph.intern(tok.template)
-            learner = cls(graph)
+            learner = cls(graph, incremental=incremental)
             metadata = raw["learner"]
             learner.events = metadata["events"]
             learner.seconds = metadata["seconds"]
@@ -544,13 +560,15 @@ class ConsolidatingLearner:
         self.seconds["search"] += time.perf_counter()-t
         return out
 
-    def promote(self, identity, expr, names, held, domain="number"):
+    def promote(self, identity, expr, names, held, domain="number", *,
+                incremental=False, eval_max_depth=64, memoize=False):
         t = time.perf_counter()
         def charge(op, depth):
             self.costs["validation_calls" if op == "CALL" else "validation_primitive_ops"] += 1
         if not held or identity in self.graph.sources: return None
+        memo = {} if memoize else None
         if domain == "number":
-            valid = all(eval_math_expr(expr,e,self.graph.lib,_max_depth=64,_on_op=charge) == y for e,y in held)
+            valid = all(eval_math_expr(expr,e,self.graph.lib,_max_depth=eval_max_depth,_on_op=charge,_memo=memo) == y for e,y in held)
             body = scope_math(expr)
         else:
             from concept.tokens.recursive_library import run_expression
@@ -564,24 +582,33 @@ class ConsolidatingLearner:
         self.seconds["validation"] += time.perf_counter()-t
         if not valid: return None
         t = time.perf_counter()
-        signature = self.implementation_key(body,tuple(names),domain)
+        if incremental:
+            signature = self._canonical_dag_key(body, tuple(names), domain)
+        else:
+            signature = self.implementation_key(body,tuple(names),domain)
         existing = self.implementations.get(signature)
         if existing:
             args = tuple(P(n,"number" if domain == "number" else "bool") for n in names)
             self.graph.add_source(identity,E("CALL",(existing,*args)),domain,
-                                  "verified_reuse:"+identity,held,on_op=charge)
+                                  "verified_reuse:"+identity,held,on_op=charge,
+                                  skip_expand_check=incremental,eval_max_depth=eval_max_depth,memo=memo)
             self.events.append({"kind":"reused","source":identity,"token":existing})
             self.seconds["promotion"] += time.perf_counter()-t
             return None
-        expanded = self.graph.expand(body)
-        ident = "tok:learn:" + digest((tuple(names), expanded, domain))
+        if incremental:
+            ident = "tok:learn:" + digest((tuple(names), body, domain))
+        else:
+            expanded = self.graph.expand(body)
+            ident = "tok:learn:" + digest((tuple(names), expanded, domain))
         if ident in self.graph.lib.tokens:
             self.seconds["promotion"] += time.perf_counter()-t
             return None
         body = self.graph.intern(body)
         self.graph.validate_tree(body,domain,set(names))
+        val_memo = {} if memoize else None
         status = validate_and_register_token(self.graph.lib,ident,body,names,held,
-                                            provenance="verified_reasoning:"+identity,strict=True,on_op=charge,max_depth=64) if domain == "number" else None
+                                            provenance="verified_reasoning:"+identity,strict=True,on_op=charge,
+                                            max_depth=eval_max_depth,memo=val_memo) if domain == "number" else None
         if domain == "logic":
             from concept.tokens.cognitive_token_lib import CognitiveToken
             from concept.tokens.recursive_library import references
@@ -591,7 +618,8 @@ class ConsolidatingLearner:
         if status != "promoted_validated": return None
         self.graph.domains[ident] = domain
         self.graph.record_acquisition(ident)
-        self.graph.add_source(identity,body,domain,"verified_reasoning:"+identity,held,on_op=charge)
+        self.graph.add_source(identity,body,domain,"verified_reasoning:"+identity,held,on_op=charge,
+                              skip_expand_check=incremental,eval_max_depth=eval_max_depth,memo=memo)
         self.implementations[signature] = ident
         self.refresh()
         self.events.append({"kind":"promoted","source":identity,"token":ident,"validation":encode(held)})

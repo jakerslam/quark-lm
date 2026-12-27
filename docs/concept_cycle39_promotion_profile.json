@@ -1,0 +1,82 @@
+{
+  "experiment": "cycle39_promotion_profile",
+  "family": [
+    2,
+    3
+  ],
+  "stage_timeout_s": 5,
+  "rows": [
+    {
+      "depth": 8,
+      "incremental": false,
+      "stages_registered": 8,
+      "completed": true,
+      "last_status": "registered",
+      "total_promo_ms": 11.39,
+      "total_search_ms": 5.9,
+      "total_ms": 18.15,
+      "serialized_bytes": 4687,
+      "restored_ok": true
+    },
+    {
+      "depth": 8,
+      "incremental": true,
+      "stages_registered": 8,
+      "completed": true,
+      "last_status": "registered",
+      "total_promo_ms": 3.43,
+      "total_search_ms": 6.1,
+      "total_ms": 10.29,
+      "serialized_bytes": 4658,
+      "restored_ok": true
+    },
+    {
+      "depth": 16,
+      "incremental": false,
+      "stages_registered": 16,
+      "completed": true,
+      "last_status": "registered",
+      "total_promo_ms": 319.84,
+      "total_search_ms": 23.16,
+      "total_ms": 346.45,
+      "serialized_bytes": 9546,
+      "restored_ok": true
+    },
+    {
+      "depth": 16,
+      "incremental": true,
+      "stages_registered": 16,
+      "completed": true,
+      "last_status": "registered",
+      "total_promo_ms": 13.21,
+      "total_search_ms": 23.56,
+      "total_ms": 40.21,
+      "serialized_bytes": 9525,
+      "restored_ok": true
+    },
+    {
+      "depth": 20,
+      "incremental": false,
+      "stages_registered": 20,
+      "completed": true,
+      "last_status": "registered",
+      "total_promo_ms": 2224.08,
+      "total_search_ms": 38.4,
+      "total_ms": 2267.94,
+      "serialized_bytes": 13234,
+      "restored_ok": true
+    },
+    {
+      "depth": 20,
+      "incremental": true,
+      "stages_registered": 20,
+      "completed": true,
+      "last_status": "registered",
+      "total_promo_ms": 21.11,
+      "total_search_ms": 40.21,
+      "total_ms": 66.2,
+      "serialized_bytes": 13223,
+      "restored_ok": true
+    }
+  ]
+}

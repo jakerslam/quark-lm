@@ -262,6 +262,8 @@ def unpack_recursive_library(
     *,
     return_metadata: bool = False,
     verify_evidence: bool = True,
+    incremental: bool = False,
+    eval_max_depth: int = 64,
 ) -> RecursiveLibrary | tuple[RecursiveLibrary, dict[str, Any] | None]:
     """Losslessly restore a schema v32 `RecursiveLibrary` with strict integrity validation."""
     ver = payload.get("v")
@@ -415,9 +417,37 @@ def unpack_recursive_library(
         bound = set.intersection(*(set(env) for env, _ in val_dec))
         graph.validate_tree(body, domain, bound)
         graph.validate_tree(orig, domain, bound)
-        graph.expand(body)
+        if incremental:
+            # Cycle 39: O(|body| + |tokens|) DAG acyclicity + arity check without O(2^depth) expansion!
+            checked_toks: set[str] = set()
+            def _check_dag_acyclic(node: Any, stack: frozenset[str] = frozenset()) -> None:
+                if not isinstance(node, E):
+                    return
+                if node.op in ("CALL", "INVOKE") and node.args and isinstance(node.args[0], str):
+                    tid = node.args[0]
+                    if tid in stack or tid not in graph.lib.tokens:
+                        raise ValueError("cycle_or_missing_dependency")
+                    tok = graph.lib.tokens[tid]
+                    if len(node.args) - 1 != len(tok.param_names):
+                        raise ValueError("arity")
+                    for arg in node.args[1:]:
+                        _check_dag_acyclic(arg, stack)
+                    if tid not in checked_toks:
+                        _check_dag_acyclic(tok.template, stack | {tid})
+                        checked_toks.add(tid)
+                    return
+                for arg in node.args:
+                    _check_dag_acyclic(arg, stack)
+            _check_dag_acyclic(body)
+        else:
+            graph.expand(body)
         if verify_evidence:
-            if any(run_expression(body, env, graph.lib, domain) != expected for env, expected in val_dec):
+            if incremental and domain == "number":
+                from concept.quantitative.engine import eval_math_expr
+                ev_memo: dict[Any, Any] = {}
+                if any(eval_math_expr(body, env, graph.lib, _max_depth=eval_max_depth, _memo=ev_memo) != expected for env, expected in val_dec):
+                    raise ValueError(f"invalid_source_evidence:{sid}")
+            elif any(run_expression(body, env, graph.lib, domain) != expected for env, expected in val_dec):
                 raise ValueError(f"invalid_source_evidence:{sid}")
 
         graph.sources[sid] = Source(

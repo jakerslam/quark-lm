@@ -1,0 +1,334 @@
+{
+  "cycle": 39,
+  "depth_scaling_summary": [
+    {
+      "config": "diversity_memo_inc",
+      "depth": 2,
+      "completed": "3/3",
+      "mean_stages": 2.0,
+      "seq_reuse_links": 3,
+      "total_evals": 46,
+      "total_ops": 412,
+      "total_search_ms": 2.46,
+      "total_promo_ms": 1.53,
+      "total_ms": 4.18,
+      "mean_serialized_bytes": 1533.0,
+      "restored_all_ok": true,
+      "continued_ok": "3/3",
+      "statuses": [
+        "registered",
+        "registered",
+        "registered"
+      ]
+    },
+    {
+      "config": "diversity_memo_inc",
+      "depth": 4,
+      "completed": "3/3",
+      "mean_stages": 4.0,
+      "seq_reuse_links": 9,
+      "total_evals": 91,
+      "total_ops": 1196,
+      "total_search_ms": 6.82,
+      "total_promo_ms": 3.29,
+      "total_ms": 10.73,
+      "mean_serialized_bytes": 2558.3,
+      "restored_all_ok": true,
+      "continued_ok": "3/3",
+      "statuses": [
+        "registered",
+        "registered",
+        "registered"
+      ]
+    },
+    {
+      "config": "diversity_memo_inc",
+      "depth": 8,
+      "completed": "3/3",
+      "mean_stages": 8.0,
+      "seq_reuse_links": 20,
+      "total_evals": 216,
+      "total_ops": 5592,
+      "total_search_ms": 34.32,
+      "total_promo_ms": 13.46,
+      "total_ms": 50.29,
+      "mean_serialized_bytes": 4665.7,
+      "restored_all_ok": true,
+      "continued_ok": "3/3",
+      "statuses": [
+        "registered",
+        "registered",
+        "registered"
+      ]
+    },
+    {
+      "config": "diversity_memo_inc",
+      "depth": 16,
+      "completed": "3/3",
+      "mean_stages": 16.0,
+      "seq_reuse_links": 36,
+      "total_evals": 1818,
+      "total_ops": 83040,
+      "total_search_ms": 583.8,
+      "total_promo_ms": 53.74,
+      "total_ms": 652.23,
+      "mean_serialized_bytes": 9526.7,
+      "restored_all_ok": true,
+      "continued_ok": "2/3",
+      "statuses": [
+        "registered",
+        "registered",
+        "registered"
+      ]
+    },
+    {
+      "config": "diversity_memo_inc",
+      "depth": 32,
+      "completed": "0/3",
+      "mean_stages": 17.0,
+      "seq_reuse_links": 37,
+      "total_evals": 2308,
+      "total_ops": 106752,
+      "total_search_ms": 776.62,
+      "total_promo_ms": 68.84,
+      "total_ms": 865.49,
+      "mean_serialized_bytes": 0.0,
+      "restored_all_ok": false,
+      "continued_ok": "0/3",
+      "statuses": [
+        "search_failed",
+        "search_failed",
+        "search_failed"
+      ]
+    },
+    {
+      "config": "recent_first_memo_inc",
+      "depth": 2,
+      "completed": "3/3",
+      "mean_stages": 2.0,
+      "seq_reuse_links": 3,
+      "total_evals": 46,
+      "total_ops": 412,
+      "total_search_ms": 2.26,
+      "total_promo_ms": 1.29,
+      "total_ms": 3.75,
+      "mean_serialized_bytes": 1533.3,
+      "restored_all_ok": true,
+      "continued_ok": "3/3",
+      "statuses": [
+        "registered",
+        "registered",
+        "registered"
+      ]
+    },
+    {
+      "config": "recent_first_memo_inc",
+      "depth": 4,
+      "completed": "3/3",
+      "mean_stages": 4.0,
+      "seq_reuse_links": 9,
+      "total_evals": 82,
+      "total_ops": 668,
+      "total_search_ms": 5.93,
+      "total_promo_ms": 3.15,
+      "total_ms": 9.7,
+      "mean_serialized_bytes": 2558.0,
+      "restored_all_ok": true,
+      "continued_ok": "3/3",
+      "statuses": [
+        "registered",
+        "registered",
+        "registered"
+      ]
+    },
+    {
+      "config": "recent_first_memo_inc",
+      "depth": 8,
+      "completed": "3/3",
+      "mean_stages": 8.0,
+      "seq_reuse_links": 21,
+      "total_evals": 154,
+      "total_ops": 1540,
+      "total_search_ms": 18.16,
+      "total_promo_ms": 11.85,
+      "total_ms": 32.35,
+      "mean_serialized_bytes": 4666.7,
+      "restored_all_ok": true,
+      "continued_ok": "3/3",
+      "statuses": [
+        "registered",
+        "registered",
+        "registered"
+      ]
+    },
+    {
+      "config": "recent_first_memo_inc",
+      "depth": 16,
+      "completed": "3/3",
+      "mean_stages": 16.0,
+      "seq_reuse_links": 45,
+      "total_evals": 298,
+      "total_ops": 4364,
+      "total_search_ms": 87.28,
+      "total_promo_ms": 40.65,
+      "total_ms": 137.54,
+      "mean_serialized_bytes": 9522.7,
+      "restored_all_ok": true,
+      "continued_ok": "3/3",
+      "statuses": [
+        "registered",
+        "registered",
+        "registered"
+      ]
+    },
+    {
+      "config": "recent_first_memo_inc",
+      "depth": 32,
+      "completed": "3/3",
+      "mean_stages": 32.0,
+      "seq_reuse_links": 93,
+      "total_evals": 586,
+      "total_ops": 14692,
+      "total_search_ms": 343.21,
+      "total_promo_ms": 182.59,
+      "total_ms": 568.51,
+      "mean_serialized_bytes": 59492.3,
+      "restored_all_ok": true,
+      "continued_ok": "3/3",
+      "statuses": [
+        "registered",
+        "registered",
+        "registered"
+      ]
+    }
+  ],
+  "promotion_profile": [
+    {
+      "depth": 8,
+      "incremental": false,
+      "stages_registered": 8,
+      "completed": true,
+      "last_status": "registered",
+      "total_promo_ms": 11.39,
+      "total_search_ms": 5.9,
+      "total_ms": 18.15,
+      "serialized_bytes": 4687,
+      "restored_ok": true
+    },
+    {
+      "depth": 8,
+      "incremental": true,
+      "stages_registered": 8,
+      "completed": true,
+      "last_status": "registered",
+      "total_promo_ms": 3.43,
+      "total_search_ms": 6.1,
+      "total_ms": 10.29,
+      "serialized_bytes": 4658,
+      "restored_ok": true
+    },
+    {
+      "depth": 16,
+      "incremental": false,
+      "stages_registered": 16,
+      "completed": true,
+      "last_status": "registered",
+      "total_promo_ms": 319.84,
+      "total_search_ms": 23.16,
+      "total_ms": 346.45,
+      "serialized_bytes": 9546,
+      "restored_ok": true
+    },
+    {
+      "depth": 16,
+      "incremental": true,
+      "stages_registered": 16,
+      "completed": true,
+      "last_status": "registered",
+      "total_promo_ms": 13.21,
+      "total_search_ms": 23.56,
+      "total_ms": 40.21,
+      "serialized_bytes": 9525,
+      "restored_ok": true
+    },
+    {
+      "depth": 20,
+      "incremental": false,
+      "stages_registered": 20,
+      "completed": true,
+      "last_status": "registered",
+      "total_promo_ms": 2224.08,
+      "total_search_ms": 38.4,
+      "total_ms": 2267.94,
+      "serialized_bytes": 13234,
+      "restored_ok": true
+    },
+    {
+      "depth": 20,
+      "incremental": true,
+      "stages_registered": 20,
+      "completed": true,
+      "last_status": "registered",
+      "total_promo_ms": 21.11,
+      "total_search_ms": 40.21,
+      "total_ms": 66.2,
+      "serialized_bytes": 13223,
+      "restored_ok": true
+    }
+  ],
+  "memo_differential": {
+    "experiment": "cycle39_memo_differential",
+    "checks": 72,
+    "error_cases": 34,
+    "mismatches": 0,
+    "memo_entries_populated": 47,
+    "fresh_memo_isolation_verified": true,
+    "ok": true
+  },
+  "diversity_regression": {
+    "experiment": "cycle39_diversity_regression",
+    "rows": [
+      {
+        "library_size": 10,
+        "solved": true,
+        "evals": 15,
+        "ops": 1020,
+        "ms": 4.46,
+        "used_target": true
+      },
+      {
+        "library_size": 30,
+        "solved": true,
+        "evals": 6,
+        "ops": 124,
+        "ms": 1.78,
+        "used_target": true
+      },
+      {
+        "library_size": 100,
+        "solved": true,
+        "evals": 6,
+        "ops": 124,
+        "ms": 1.75,
+        "used_target": true
+      },
+      {
+        "library_size": 300,
+        "solved": true,
+        "evals": 6,
+        "ops": 124,
+        "ms": 1.85,
+        "used_target": true
+      },
+      {
+        "library_size": 1000,
+        "solved": true,
+        "evals": 6,
+        "ops": 124,
+        "ms": 2.17,
+        "used_target": true
+      }
+    ],
+    "all_ok": true
+  }
+}

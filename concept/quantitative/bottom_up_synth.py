@@ -197,6 +197,7 @@ def validate_and_register_token(
     on_op=None,
     strict: bool = False,
     max_depth: int = 10,
+    memo: dict | None = None,
 ) -> str:
     """Explicit validation statuses — NEVER labels unvalidated tokens as validated!"""
     deps = extract_actual_dependencies(template)
@@ -228,7 +229,7 @@ def validate_and_register_token(
             ce = ExprNode("CALL", (token_id,) + tuple(env[p] for p in param_names))
         else:
             ce = template
-        r = eval_math_expr(ce, env, tmp, _on_op=on_op, _max_depth=max_depth)
+        r = eval_math_expr(ce, env, tmp, _on_op=on_op, _max_depth=max_depth, _memo=memo)
         exp_f = Fraction(expected) if isinstance(expected, int) else expected
         if isinstance(r, MathError) or r != exp_f:
             return "validation_failed"

@@ -340,39 +340,45 @@ class RecursiveLibrary:
         self.events.append({"kind": "operation_abstraction", "token": tid})
         return tid
 
-    def add_source(self, sid, body, domain, provenance, validation, on_op=None):
+    def add_source(self, sid, body, domain, provenance, validation, on_op=None, *,
+                   skip_expand_check=False, eval_max_depth=64, memo=None):
         if sid in self.sources or not validation:
             raise ValueError("duplicate_or_missing_evidence")
         bound = set.intersection(*(set(env) for env, _ in validation))
         self.validate_tree(body, domain, bound)
         original = body
         for env, expected in validation:
-            result = run_expression(body, env, self.lib, domain, on_op=on_op)
+            if domain == "number":
+                result = eval_math_expr(body, env, self.lib, _max_depth=eval_max_depth, _on_op=on_op, _memo=memo)
+            else:
+                result = run_expression(body, env, self.lib, domain, on_op=on_op)
             if isinstance(result, MathError) or result != expected:
                 raise ValueError("validation_failed")
         if any(t not in self.lib.tokens or self.domains[t] != domain for t in references(body)):
             raise ValueError("invalid_dependency")
-        if domain == "number":
-            def normalize(n):
-                if not isinstance(n, E) or n.op == "CALL":
+        if not skip_expand_check:
+            if domain == "number":
+                def normalize(n):
+                    if not isinstance(n, E) or n.op == "CALL":
+                        return n
+                    n = E(n.op, tuple(normalize(a) for a in n.args))
+                    # Only total arithmetic is normalized. Calls and division keep
+                    # their original evaluation and error behavior.
+                    if all(t.op in ("ADD", "SUB", "MUL") for t in subtrees(n)):
+                        inputs = n.variables()
+                        if not inputs:
+                            result = run_expression(n, {}, self.lib, "number", on_op=on_op)
+                            return int(result) if isinstance(result, Fraction) and result.denominator == 1 else result
+                        return normalize_linear(n, inputs, self.lib)
                     return n
-                n = E(n.op, tuple(normalize(a) for a in n.args))
-                # Only total arithmetic is normalized. Calls and division keep
-                # their original evaluation and error behavior.
-                if all(t.op in ("ADD", "SUB", "MUL") for t in subtrees(n)):
-                    inputs = n.variables()
-                    if not inputs:
-                        result = run_expression(n, {}, self.lib, "number", on_op=on_op)
-                        return int(result) if isinstance(result, Fraction) and result.denominator == 1 else result
-                    return normalize_linear(n, inputs, self.lib)
-                return n
-            normalized = normalize(body)
-            if all(run_expression(normalized, env, self.lib, domain, on_op=on_op) == expected for env, expected in validation):
-                body = normalized
-        factored = self.reuse(body, domain)
-        if self.expand(factored) != self.expand(body):
-            raise ValueError("reuse_changed_semantics")
-        body = self.intern(factored)
+                normalized = normalize(body)
+                if all(run_expression(normalized, env, self.lib, domain, on_op=on_op) == expected for env, expected in validation):
+                    body = normalized
+            factored = self.reuse(body, domain)
+            if self.expand(factored) != self.expand(body):
+                raise ValueError("reuse_changed_semantics")
+            body = factored
+        body = self.intern(body)
         original = self.intern(original)
         self.sources[sid] = Source(body, domain, provenance, len(validation), original, validation)
         self.events.append({"kind": "source_validated", "source": sid, "evidence": len(validation)})
