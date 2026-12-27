@@ -1,0 +1,2368 @@
+[
+  {
+    "size": 10,
+    "index_slot": false,
+    "activation_slot": false,
+    "fallback": [
+      "tok:rel_sq_aff"
+    ],
+    "queued": 13,
+    "popped": 1,
+    "evaluated": 1,
+    "original_index": [
+      "tok:dist_4",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8"
+    ],
+    "index": [
+      "tok:dist_4",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8"
+    ],
+    "cost_order": [
+      [
+        "tok:dist_0",
+        2
+      ],
+      [
+        "tok:dist_1",
+        2
+      ],
+      [
+        "tok:dist_2",
+        2
+      ],
+      [
+        "tok:dist_3",
+        2
+      ],
+      [
+        "tok:dist_4",
+        2
+      ],
+      [
+        "tok:dist_5",
+        2
+      ],
+      [
+        "tok:dist_6",
+        2
+      ],
+      [
+        "tok:dist_7",
+        2
+      ],
+      [
+        "tok:dist_8",
+        2
+      ],
+      [
+        "tok:rel_sq_aff",
+        5
+      ]
+    ],
+    "activated": [
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_4",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8",
+      "tok:rel_sq_aff"
+    ],
+    "merged": [
+      "tok:dist_4",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8"
+    ],
+    "evals": 15,
+    "ops": 1020,
+    "solved": true,
+    "calls": [
+      "tok:rel_sq_aff"
+    ],
+    "program": "ADD(CALL('tok:rel_sq_aff', VAR('x')), CONST(2))"
+  },
+  {
+    "size": 30,
+    "index_slot": false,
+    "activation_slot": false,
+    "fallback": [
+      "tok:rel_sq_aff"
+    ],
+    "queued": 0,
+    "popped": 0,
+    "evaluated": 0,
+    "original_index": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8",
+      "tok:dist_9"
+    ],
+    "index": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8",
+      "tok:dist_9"
+    ],
+    "cost_order": [
+      [
+        "tok:dist_0",
+        2
+      ],
+      [
+        "tok:dist_1",
+        2
+      ],
+      [
+        "tok:dist_17",
+        2
+      ],
+      [
+        "tok:dist_2",
+        2
+      ],
+      [
+        "tok:dist_21",
+        2
+      ],
+      [
+        "tok:dist_22",
+        2
+      ],
+      [
+        "tok:dist_23",
+        2
+      ],
+      [
+        "tok:dist_24",
+        2
+      ],
+      [
+        "tok:dist_25",
+        2
+      ],
+      [
+        "tok:dist_26",
+        2
+      ],
+      [
+        "tok:dist_27",
+        2
+      ],
+      [
+        "tok:dist_28",
+        2
+      ],
+      [
+        "tok:dist_3",
+        2
+      ],
+      [
+        "tok:dist_4",
+        2
+      ],
+      [
+        "tok:dist_5",
+        2
+      ],
+      [
+        "tok:dist_6",
+        2
+      ],
+      [
+        "tok:dist_7",
+        2
+      ],
+      [
+        "tok:dist_8",
+        2
+      ],
+      [
+        "tok:dist_9",
+        2
+      ],
+      [
+        "tok:rel_sq_aff",
+        5
+      ]
+    ],
+    "activated": [
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_17",
+      "tok:dist_2",
+      "tok:dist_21",
+      "tok:dist_22",
+      "tok:dist_23",
+      "tok:dist_24",
+      "tok:dist_25",
+      "tok:dist_26",
+      "tok:dist_27",
+      "tok:dist_28"
+    ],
+    "merged": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8",
+      "tok:dist_9",
+      "tok:dist_28",
+      "tok:dist_27",
+      "tok:dist_26",
+      "tok:dist_25",
+      "tok:dist_24",
+      "tok:dist_23",
+      "tok:dist_22",
+      "tok:dist_21"
+    ],
+    "evals": 400,
+    "ops": 33960,
+    "solved": false,
+    "calls": [],
+    "program": null
+  },
+  {
+    "size": 100,
+    "index_slot": false,
+    "activation_slot": false,
+    "fallback": [
+      "tok:rel_sq_aff"
+    ],
+    "queued": 0,
+    "popped": 0,
+    "evaluated": 0,
+    "original_index": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2"
+    ],
+    "index": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2"
+    ],
+    "cost_order": [
+      [
+        "tok:dist_0",
+        2
+      ],
+      [
+        "tok:dist_1",
+        2
+      ],
+      [
+        "tok:dist_17",
+        2
+      ],
+      [
+        "tok:dist_2",
+        2
+      ],
+      [
+        "tok:dist_30",
+        2
+      ],
+      [
+        "tok:dist_4",
+        2
+      ],
+      [
+        "tok:dist_43",
+        2
+      ],
+      [
+        "tok:dist_56",
+        2
+      ],
+      [
+        "tok:dist_69",
+        2
+      ],
+      [
+        "tok:dist_82",
+        2
+      ],
+      [
+        "tok:dist_91",
+        2
+      ],
+      [
+        "tok:dist_92",
+        2
+      ],
+      [
+        "tok:dist_93",
+        2
+      ],
+      [
+        "tok:dist_94",
+        2
+      ],
+      [
+        "tok:dist_95",
+        2
+      ],
+      [
+        "tok:dist_96",
+        2
+      ],
+      [
+        "tok:dist_97",
+        2
+      ],
+      [
+        "tok:dist_98",
+        2
+      ],
+      [
+        "tok:rel_sq_aff",
+        5
+      ]
+    ],
+    "activated": [
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_17",
+      "tok:dist_2",
+      "tok:dist_30",
+      "tok:dist_4",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_91",
+      "tok:dist_92"
+    ],
+    "merged": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_98",
+      "tok:dist_97",
+      "tok:dist_96",
+      "tok:dist_94",
+      "tok:dist_93",
+      "tok:dist_92",
+      "tok:dist_91"
+    ],
+    "evals": 400,
+    "ops": 35876,
+    "solved": false,
+    "calls": [],
+    "program": null
+  },
+  {
+    "size": 300,
+    "index_slot": false,
+    "activation_slot": false,
+    "fallback": [
+      "tok:rel_sq_aff"
+    ],
+    "queued": 0,
+    "popped": 0,
+    "evaluated": 0,
+    "original_index": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:dist_108",
+      "tok:dist_121",
+      "tok:dist_134",
+      "tok:dist_147"
+    ],
+    "index": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:dist_108",
+      "tok:dist_121",
+      "tok:dist_134",
+      "tok:dist_147"
+    ],
+    "cost_order": [
+      [
+        "tok:dist_108",
+        2
+      ],
+      [
+        "tok:dist_121",
+        2
+      ],
+      [
+        "tok:dist_134",
+        2
+      ],
+      [
+        "tok:dist_147",
+        2
+      ],
+      [
+        "tok:dist_17",
+        2
+      ],
+      [
+        "tok:dist_291",
+        2
+      ],
+      [
+        "tok:dist_292",
+        2
+      ],
+      [
+        "tok:dist_293",
+        2
+      ],
+      [
+        "tok:dist_294",
+        2
+      ],
+      [
+        "tok:dist_295",
+        2
+      ],
+      [
+        "tok:dist_296",
+        2
+      ],
+      [
+        "tok:dist_297",
+        2
+      ],
+      [
+        "tok:dist_298",
+        2
+      ],
+      [
+        "tok:dist_30",
+        2
+      ],
+      [
+        "tok:dist_4",
+        2
+      ],
+      [
+        "tok:dist_43",
+        2
+      ],
+      [
+        "tok:dist_56",
+        2
+      ],
+      [
+        "tok:dist_69",
+        2
+      ],
+      [
+        "tok:dist_82",
+        2
+      ],
+      [
+        "tok:dist_95",
+        2
+      ]
+    ],
+    "activated": [
+      "tok:dist_108",
+      "tok:dist_121",
+      "tok:dist_134",
+      "tok:dist_147",
+      "tok:dist_17",
+      "tok:dist_291",
+      "tok:dist_292",
+      "tok:dist_293",
+      "tok:dist_294",
+      "tok:dist_295",
+      "tok:dist_296",
+      "tok:dist_297"
+    ],
+    "merged": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:dist_108",
+      "tok:dist_121",
+      "tok:dist_134",
+      "tok:dist_147",
+      "tok:dist_298",
+      "tok:dist_297",
+      "tok:dist_296",
+      "tok:dist_295",
+      "tok:dist_294",
+      "tok:dist_293",
+      "tok:dist_292",
+      "tok:dist_291"
+    ],
+    "evals": 400,
+    "ops": 36652,
+    "solved": false,
+    "calls": [],
+    "program": null
+  },
+  {
+    "size": 10,
+    "index_slot": false,
+    "activation_slot": true,
+    "fallback": [
+      "tok:rel_sq_aff"
+    ],
+    "queued": 4,
+    "popped": 1,
+    "evaluated": 1,
+    "original_index": [
+      "tok:dist_4",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8"
+    ],
+    "index": [
+      "tok:dist_4",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8"
+    ],
+    "cost_order": [
+      [
+        "tok:dist_0",
+        2
+      ],
+      [
+        "tok:dist_1",
+        2
+      ],
+      [
+        "tok:dist_2",
+        2
+      ],
+      [
+        "tok:dist_3",
+        2
+      ],
+      [
+        "tok:dist_4",
+        2
+      ],
+      [
+        "tok:dist_5",
+        2
+      ],
+      [
+        "tok:dist_6",
+        2
+      ],
+      [
+        "tok:dist_7",
+        2
+      ],
+      [
+        "tok:dist_8",
+        2
+      ],
+      [
+        "tok:rel_sq_aff",
+        5
+      ]
+    ],
+    "activated": [
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_4",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8"
+    ],
+    "merged": [
+      "tok:dist_4",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8"
+    ],
+    "evals": 6,
+    "ops": 84,
+    "solved": true,
+    "calls": [
+      "tok:rel_sq_aff"
+    ],
+    "program": "ADD(CALL('tok:rel_sq_aff', VAR('x')), CONST(2))"
+  },
+  {
+    "size": 30,
+    "index_slot": false,
+    "activation_slot": true,
+    "fallback": [
+      "tok:rel_sq_aff"
+    ],
+    "queued": 4,
+    "popped": 1,
+    "evaluated": 1,
+    "original_index": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8",
+      "tok:dist_9"
+    ],
+    "index": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8",
+      "tok:dist_9"
+    ],
+    "cost_order": [
+      [
+        "tok:dist_0",
+        2
+      ],
+      [
+        "tok:dist_1",
+        2
+      ],
+      [
+        "tok:dist_17",
+        2
+      ],
+      [
+        "tok:dist_2",
+        2
+      ],
+      [
+        "tok:dist_21",
+        2
+      ],
+      [
+        "tok:dist_22",
+        2
+      ],
+      [
+        "tok:dist_23",
+        2
+      ],
+      [
+        "tok:dist_24",
+        2
+      ],
+      [
+        "tok:dist_25",
+        2
+      ],
+      [
+        "tok:dist_26",
+        2
+      ],
+      [
+        "tok:dist_27",
+        2
+      ],
+      [
+        "tok:dist_28",
+        2
+      ],
+      [
+        "tok:dist_3",
+        2
+      ],
+      [
+        "tok:dist_4",
+        2
+      ],
+      [
+        "tok:dist_5",
+        2
+      ],
+      [
+        "tok:dist_6",
+        2
+      ],
+      [
+        "tok:dist_7",
+        2
+      ],
+      [
+        "tok:dist_8",
+        2
+      ],
+      [
+        "tok:dist_9",
+        2
+      ],
+      [
+        "tok:rel_sq_aff",
+        5
+      ]
+    ],
+    "activated": [
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_17",
+      "tok:dist_2",
+      "tok:dist_21",
+      "tok:dist_22",
+      "tok:dist_23",
+      "tok:dist_24",
+      "tok:dist_25",
+      "tok:dist_26",
+      "tok:dist_27"
+    ],
+    "merged": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8",
+      "tok:dist_9",
+      "tok:dist_28",
+      "tok:dist_27",
+      "tok:dist_26",
+      "tok:dist_25",
+      "tok:dist_24",
+      "tok:dist_23",
+      "tok:dist_22",
+      "tok:dist_21"
+    ],
+    "evals": 6,
+    "ops": 124,
+    "solved": true,
+    "calls": [
+      "tok:rel_sq_aff"
+    ],
+    "program": "ADD(CALL('tok:rel_sq_aff', VAR('x')), CONST(2))"
+  },
+  {
+    "size": 100,
+    "index_slot": false,
+    "activation_slot": true,
+    "fallback": [
+      "tok:rel_sq_aff"
+    ],
+    "queued": 4,
+    "popped": 1,
+    "evaluated": 1,
+    "original_index": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2"
+    ],
+    "index": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2"
+    ],
+    "cost_order": [
+      [
+        "tok:dist_0",
+        2
+      ],
+      [
+        "tok:dist_1",
+        2
+      ],
+      [
+        "tok:dist_17",
+        2
+      ],
+      [
+        "tok:dist_2",
+        2
+      ],
+      [
+        "tok:dist_30",
+        2
+      ],
+      [
+        "tok:dist_4",
+        2
+      ],
+      [
+        "tok:dist_43",
+        2
+      ],
+      [
+        "tok:dist_56",
+        2
+      ],
+      [
+        "tok:dist_69",
+        2
+      ],
+      [
+        "tok:dist_82",
+        2
+      ],
+      [
+        "tok:dist_91",
+        2
+      ],
+      [
+        "tok:dist_92",
+        2
+      ],
+      [
+        "tok:dist_93",
+        2
+      ],
+      [
+        "tok:dist_94",
+        2
+      ],
+      [
+        "tok:dist_95",
+        2
+      ],
+      [
+        "tok:dist_96",
+        2
+      ],
+      [
+        "tok:dist_97",
+        2
+      ],
+      [
+        "tok:dist_98",
+        2
+      ],
+      [
+        "tok:rel_sq_aff",
+        5
+      ]
+    ],
+    "activated": [
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_17",
+      "tok:dist_2",
+      "tok:dist_30",
+      "tok:dist_4",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_91"
+    ],
+    "merged": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_98",
+      "tok:dist_97",
+      "tok:dist_96",
+      "tok:dist_94",
+      "tok:dist_93",
+      "tok:dist_92",
+      "tok:dist_91"
+    ],
+    "evals": 6,
+    "ops": 120,
+    "solved": true,
+    "calls": [
+      "tok:rel_sq_aff"
+    ],
+    "program": "ADD(CALL('tok:rel_sq_aff', VAR('x')), CONST(2))"
+  },
+  {
+    "size": 300,
+    "index_slot": false,
+    "activation_slot": true,
+    "fallback": [
+      "tok:rel_sq_aff"
+    ],
+    "queued": 0,
+    "popped": 0,
+    "evaluated": 0,
+    "original_index": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:dist_108",
+      "tok:dist_121",
+      "tok:dist_134",
+      "tok:dist_147"
+    ],
+    "index": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:dist_108",
+      "tok:dist_121",
+      "tok:dist_134",
+      "tok:dist_147"
+    ],
+    "cost_order": [
+      [
+        "tok:dist_108",
+        2
+      ],
+      [
+        "tok:dist_121",
+        2
+      ],
+      [
+        "tok:dist_134",
+        2
+      ],
+      [
+        "tok:dist_147",
+        2
+      ],
+      [
+        "tok:dist_17",
+        2
+      ],
+      [
+        "tok:dist_291",
+        2
+      ],
+      [
+        "tok:dist_292",
+        2
+      ],
+      [
+        "tok:dist_293",
+        2
+      ],
+      [
+        "tok:dist_294",
+        2
+      ],
+      [
+        "tok:dist_295",
+        2
+      ],
+      [
+        "tok:dist_296",
+        2
+      ],
+      [
+        "tok:dist_297",
+        2
+      ],
+      [
+        "tok:dist_298",
+        2
+      ],
+      [
+        "tok:dist_30",
+        2
+      ],
+      [
+        "tok:dist_4",
+        2
+      ],
+      [
+        "tok:dist_43",
+        2
+      ],
+      [
+        "tok:dist_56",
+        2
+      ],
+      [
+        "tok:dist_69",
+        2
+      ],
+      [
+        "tok:dist_82",
+        2
+      ],
+      [
+        "tok:dist_95",
+        2
+      ]
+    ],
+    "activated": [
+      "tok:dist_108",
+      "tok:dist_121",
+      "tok:dist_134",
+      "tok:dist_147",
+      "tok:dist_17",
+      "tok:dist_291",
+      "tok:dist_292",
+      "tok:dist_293",
+      "tok:dist_294",
+      "tok:dist_295",
+      "tok:dist_296",
+      "tok:dist_297"
+    ],
+    "merged": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:dist_108",
+      "tok:dist_121",
+      "tok:dist_134",
+      "tok:dist_147",
+      "tok:dist_298",
+      "tok:dist_297",
+      "tok:dist_296",
+      "tok:dist_295",
+      "tok:dist_294",
+      "tok:dist_293",
+      "tok:dist_292",
+      "tok:dist_291"
+    ],
+    "evals": 400,
+    "ops": 36652,
+    "solved": false,
+    "calls": [],
+    "program": null
+  },
+  {
+    "size": 10,
+    "index_slot": true,
+    "activation_slot": false,
+    "fallback": [
+      "tok:rel_sq_aff"
+    ],
+    "queued": 13,
+    "popped": 1,
+    "evaluated": 1,
+    "original_index": [
+      "tok:dist_4",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8"
+    ],
+    "index": [
+      "tok:rel_sq_aff",
+      "tok:dist_4",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8"
+    ],
+    "cost_order": [
+      [
+        "tok:dist_0",
+        2
+      ],
+      [
+        "tok:dist_1",
+        2
+      ],
+      [
+        "tok:dist_2",
+        2
+      ],
+      [
+        "tok:dist_3",
+        2
+      ],
+      [
+        "tok:dist_4",
+        2
+      ],
+      [
+        "tok:dist_5",
+        2
+      ],
+      [
+        "tok:dist_6",
+        2
+      ],
+      [
+        "tok:dist_7",
+        2
+      ],
+      [
+        "tok:dist_8",
+        2
+      ],
+      [
+        "tok:rel_sq_aff",
+        5
+      ]
+    ],
+    "activated": [
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_4",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8",
+      "tok:rel_sq_aff"
+    ],
+    "merged": [
+      "tok:rel_sq_aff",
+      "tok:dist_4",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8"
+    ],
+    "evals": 15,
+    "ops": 1020,
+    "solved": true,
+    "calls": [
+      "tok:rel_sq_aff"
+    ],
+    "program": "ADD(CALL('tok:rel_sq_aff', VAR('x')), CONST(2))"
+  },
+  {
+    "size": 30,
+    "index_slot": true,
+    "activation_slot": false,
+    "fallback": [
+      "tok:rel_sq_aff"
+    ],
+    "queued": 0,
+    "popped": 0,
+    "evaluated": 0,
+    "original_index": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8",
+      "tok:dist_9"
+    ],
+    "index": [
+      "tok:rel_sq_aff",
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8",
+      "tok:dist_9"
+    ],
+    "cost_order": [
+      [
+        "tok:dist_0",
+        2
+      ],
+      [
+        "tok:dist_1",
+        2
+      ],
+      [
+        "tok:dist_17",
+        2
+      ],
+      [
+        "tok:dist_2",
+        2
+      ],
+      [
+        "tok:dist_21",
+        2
+      ],
+      [
+        "tok:dist_22",
+        2
+      ],
+      [
+        "tok:dist_23",
+        2
+      ],
+      [
+        "tok:dist_24",
+        2
+      ],
+      [
+        "tok:dist_25",
+        2
+      ],
+      [
+        "tok:dist_26",
+        2
+      ],
+      [
+        "tok:dist_27",
+        2
+      ],
+      [
+        "tok:dist_28",
+        2
+      ],
+      [
+        "tok:dist_3",
+        2
+      ],
+      [
+        "tok:dist_4",
+        2
+      ],
+      [
+        "tok:dist_5",
+        2
+      ],
+      [
+        "tok:dist_6",
+        2
+      ],
+      [
+        "tok:dist_7",
+        2
+      ],
+      [
+        "tok:dist_8",
+        2
+      ],
+      [
+        "tok:dist_9",
+        2
+      ],
+      [
+        "tok:rel_sq_aff",
+        5
+      ]
+    ],
+    "activated": [
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_17",
+      "tok:dist_2",
+      "tok:dist_21",
+      "tok:dist_22",
+      "tok:dist_23",
+      "tok:dist_24",
+      "tok:dist_25",
+      "tok:dist_26",
+      "tok:dist_27",
+      "tok:dist_28"
+    ],
+    "merged": [
+      "tok:rel_sq_aff",
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8",
+      "tok:dist_9",
+      "tok:dist_28",
+      "tok:dist_27",
+      "tok:dist_26",
+      "tok:dist_25",
+      "tok:dist_24",
+      "tok:dist_23",
+      "tok:dist_22",
+      "tok:dist_21"
+    ],
+    "evals": 400,
+    "ops": 33960,
+    "solved": false,
+    "calls": [],
+    "program": null
+  },
+  {
+    "size": 100,
+    "index_slot": true,
+    "activation_slot": false,
+    "fallback": [
+      "tok:rel_sq_aff"
+    ],
+    "queued": 0,
+    "popped": 0,
+    "evaluated": 0,
+    "original_index": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2"
+    ],
+    "index": [
+      "tok:rel_sq_aff",
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2"
+    ],
+    "cost_order": [
+      [
+        "tok:dist_0",
+        2
+      ],
+      [
+        "tok:dist_1",
+        2
+      ],
+      [
+        "tok:dist_17",
+        2
+      ],
+      [
+        "tok:dist_2",
+        2
+      ],
+      [
+        "tok:dist_30",
+        2
+      ],
+      [
+        "tok:dist_4",
+        2
+      ],
+      [
+        "tok:dist_43",
+        2
+      ],
+      [
+        "tok:dist_56",
+        2
+      ],
+      [
+        "tok:dist_69",
+        2
+      ],
+      [
+        "tok:dist_82",
+        2
+      ],
+      [
+        "tok:dist_91",
+        2
+      ],
+      [
+        "tok:dist_92",
+        2
+      ],
+      [
+        "tok:dist_93",
+        2
+      ],
+      [
+        "tok:dist_94",
+        2
+      ],
+      [
+        "tok:dist_95",
+        2
+      ],
+      [
+        "tok:dist_96",
+        2
+      ],
+      [
+        "tok:dist_97",
+        2
+      ],
+      [
+        "tok:dist_98",
+        2
+      ],
+      [
+        "tok:rel_sq_aff",
+        5
+      ]
+    ],
+    "activated": [
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_17",
+      "tok:dist_2",
+      "tok:dist_30",
+      "tok:dist_4",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_91",
+      "tok:dist_92"
+    ],
+    "merged": [
+      "tok:rel_sq_aff",
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_98",
+      "tok:dist_97",
+      "tok:dist_96",
+      "tok:dist_94",
+      "tok:dist_93",
+      "tok:dist_92",
+      "tok:dist_91"
+    ],
+    "evals": 400,
+    "ops": 35876,
+    "solved": false,
+    "calls": [],
+    "program": null
+  },
+  {
+    "size": 300,
+    "index_slot": true,
+    "activation_slot": false,
+    "fallback": [
+      "tok:rel_sq_aff"
+    ],
+    "queued": 0,
+    "popped": 0,
+    "evaluated": 0,
+    "original_index": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:dist_108",
+      "tok:dist_121",
+      "tok:dist_134",
+      "tok:dist_147"
+    ],
+    "index": [
+      "tok:rel_sq_aff",
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:dist_108",
+      "tok:dist_121",
+      "tok:dist_134"
+    ],
+    "cost_order": [
+      [
+        "tok:dist_108",
+        2
+      ],
+      [
+        "tok:dist_121",
+        2
+      ],
+      [
+        "tok:dist_134",
+        2
+      ],
+      [
+        "tok:dist_17",
+        2
+      ],
+      [
+        "tok:dist_291",
+        2
+      ],
+      [
+        "tok:dist_292",
+        2
+      ],
+      [
+        "tok:dist_293",
+        2
+      ],
+      [
+        "tok:dist_294",
+        2
+      ],
+      [
+        "tok:dist_295",
+        2
+      ],
+      [
+        "tok:dist_296",
+        2
+      ],
+      [
+        "tok:dist_297",
+        2
+      ],
+      [
+        "tok:dist_298",
+        2
+      ],
+      [
+        "tok:dist_30",
+        2
+      ],
+      [
+        "tok:dist_4",
+        2
+      ],
+      [
+        "tok:dist_43",
+        2
+      ],
+      [
+        "tok:dist_56",
+        2
+      ],
+      [
+        "tok:dist_69",
+        2
+      ],
+      [
+        "tok:dist_82",
+        2
+      ],
+      [
+        "tok:dist_95",
+        2
+      ],
+      [
+        "tok:rel_sq_aff",
+        5
+      ]
+    ],
+    "activated": [
+      "tok:dist_108",
+      "tok:dist_121",
+      "tok:dist_134",
+      "tok:dist_17",
+      "tok:dist_291",
+      "tok:dist_292",
+      "tok:dist_293",
+      "tok:dist_294",
+      "tok:dist_295",
+      "tok:dist_296",
+      "tok:dist_297",
+      "tok:dist_298"
+    ],
+    "merged": [
+      "tok:rel_sq_aff",
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:dist_108",
+      "tok:dist_121",
+      "tok:dist_134",
+      "tok:dist_298",
+      "tok:dist_297",
+      "tok:dist_296",
+      "tok:dist_295",
+      "tok:dist_294",
+      "tok:dist_293",
+      "tok:dist_292",
+      "tok:dist_291"
+    ],
+    "evals": 400,
+    "ops": 36072,
+    "solved": false,
+    "calls": [],
+    "program": null
+  },
+  {
+    "size": 10,
+    "index_slot": true,
+    "activation_slot": true,
+    "fallback": [
+      "tok:rel_sq_aff"
+    ],
+    "queued": 4,
+    "popped": 1,
+    "evaluated": 1,
+    "original_index": [
+      "tok:dist_4",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8"
+    ],
+    "index": [
+      "tok:rel_sq_aff",
+      "tok:dist_4",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8"
+    ],
+    "cost_order": [
+      [
+        "tok:dist_0",
+        2
+      ],
+      [
+        "tok:dist_1",
+        2
+      ],
+      [
+        "tok:dist_2",
+        2
+      ],
+      [
+        "tok:dist_3",
+        2
+      ],
+      [
+        "tok:dist_4",
+        2
+      ],
+      [
+        "tok:dist_5",
+        2
+      ],
+      [
+        "tok:dist_6",
+        2
+      ],
+      [
+        "tok:dist_7",
+        2
+      ],
+      [
+        "tok:dist_8",
+        2
+      ],
+      [
+        "tok:rel_sq_aff",
+        5
+      ]
+    ],
+    "activated": [
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_4",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8"
+    ],
+    "merged": [
+      "tok:rel_sq_aff",
+      "tok:dist_4",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8"
+    ],
+    "evals": 6,
+    "ops": 84,
+    "solved": true,
+    "calls": [
+      "tok:rel_sq_aff"
+    ],
+    "program": "ADD(CALL('tok:rel_sq_aff', VAR('x')), CONST(2))"
+  },
+  {
+    "size": 30,
+    "index_slot": true,
+    "activation_slot": true,
+    "fallback": [
+      "tok:rel_sq_aff"
+    ],
+    "queued": 4,
+    "popped": 1,
+    "evaluated": 1,
+    "original_index": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8",
+      "tok:dist_9"
+    ],
+    "index": [
+      "tok:rel_sq_aff",
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8",
+      "tok:dist_9"
+    ],
+    "cost_order": [
+      [
+        "tok:dist_0",
+        2
+      ],
+      [
+        "tok:dist_1",
+        2
+      ],
+      [
+        "tok:dist_17",
+        2
+      ],
+      [
+        "tok:dist_2",
+        2
+      ],
+      [
+        "tok:dist_21",
+        2
+      ],
+      [
+        "tok:dist_22",
+        2
+      ],
+      [
+        "tok:dist_23",
+        2
+      ],
+      [
+        "tok:dist_24",
+        2
+      ],
+      [
+        "tok:dist_25",
+        2
+      ],
+      [
+        "tok:dist_26",
+        2
+      ],
+      [
+        "tok:dist_27",
+        2
+      ],
+      [
+        "tok:dist_28",
+        2
+      ],
+      [
+        "tok:dist_3",
+        2
+      ],
+      [
+        "tok:dist_4",
+        2
+      ],
+      [
+        "tok:dist_5",
+        2
+      ],
+      [
+        "tok:dist_6",
+        2
+      ],
+      [
+        "tok:dist_7",
+        2
+      ],
+      [
+        "tok:dist_8",
+        2
+      ],
+      [
+        "tok:dist_9",
+        2
+      ],
+      [
+        "tok:rel_sq_aff",
+        5
+      ]
+    ],
+    "activated": [
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_17",
+      "tok:dist_2",
+      "tok:dist_21",
+      "tok:dist_22",
+      "tok:dist_23",
+      "tok:dist_24",
+      "tok:dist_25",
+      "tok:dist_26",
+      "tok:dist_27"
+    ],
+    "merged": [
+      "tok:rel_sq_aff",
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_3",
+      "tok:dist_5",
+      "tok:dist_6",
+      "tok:dist_7",
+      "tok:dist_8",
+      "tok:dist_9",
+      "tok:dist_28",
+      "tok:dist_27",
+      "tok:dist_26",
+      "tok:dist_25",
+      "tok:dist_24",
+      "tok:dist_23",
+      "tok:dist_22",
+      "tok:dist_21"
+    ],
+    "evals": 6,
+    "ops": 124,
+    "solved": true,
+    "calls": [
+      "tok:rel_sq_aff"
+    ],
+    "program": "ADD(CALL('tok:rel_sq_aff', VAR('x')), CONST(2))"
+  },
+  {
+    "size": 100,
+    "index_slot": true,
+    "activation_slot": true,
+    "fallback": [
+      "tok:rel_sq_aff"
+    ],
+    "queued": 4,
+    "popped": 1,
+    "evaluated": 1,
+    "original_index": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2"
+    ],
+    "index": [
+      "tok:rel_sq_aff",
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2"
+    ],
+    "cost_order": [
+      [
+        "tok:dist_0",
+        2
+      ],
+      [
+        "tok:dist_1",
+        2
+      ],
+      [
+        "tok:dist_17",
+        2
+      ],
+      [
+        "tok:dist_2",
+        2
+      ],
+      [
+        "tok:dist_30",
+        2
+      ],
+      [
+        "tok:dist_4",
+        2
+      ],
+      [
+        "tok:dist_43",
+        2
+      ],
+      [
+        "tok:dist_56",
+        2
+      ],
+      [
+        "tok:dist_69",
+        2
+      ],
+      [
+        "tok:dist_82",
+        2
+      ],
+      [
+        "tok:dist_91",
+        2
+      ],
+      [
+        "tok:dist_92",
+        2
+      ],
+      [
+        "tok:dist_93",
+        2
+      ],
+      [
+        "tok:dist_94",
+        2
+      ],
+      [
+        "tok:dist_95",
+        2
+      ],
+      [
+        "tok:dist_96",
+        2
+      ],
+      [
+        "tok:dist_97",
+        2
+      ],
+      [
+        "tok:dist_98",
+        2
+      ],
+      [
+        "tok:rel_sq_aff",
+        5
+      ]
+    ],
+    "activated": [
+      "tok:rel_sq_aff",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_17",
+      "tok:dist_2",
+      "tok:dist_30",
+      "tok:dist_4",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_91"
+    ],
+    "merged": [
+      "tok:rel_sq_aff",
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:dist_0",
+      "tok:dist_1",
+      "tok:dist_2",
+      "tok:dist_98",
+      "tok:dist_97",
+      "tok:dist_96",
+      "tok:dist_94",
+      "tok:dist_93",
+      "tok:dist_92",
+      "tok:dist_91"
+    ],
+    "evals": 6,
+    "ops": 120,
+    "solved": true,
+    "calls": [
+      "tok:rel_sq_aff"
+    ],
+    "program": "ADD(CALL('tok:rel_sq_aff', VAR('x')), CONST(2))"
+  },
+  {
+    "size": 300,
+    "index_slot": true,
+    "activation_slot": true,
+    "fallback": [
+      "tok:rel_sq_aff"
+    ],
+    "queued": 4,
+    "popped": 1,
+    "evaluated": 1,
+    "original_index": [
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:dist_108",
+      "tok:dist_121",
+      "tok:dist_134",
+      "tok:dist_147"
+    ],
+    "index": [
+      "tok:rel_sq_aff",
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:dist_108",
+      "tok:dist_121",
+      "tok:dist_134"
+    ],
+    "cost_order": [
+      [
+        "tok:dist_108",
+        2
+      ],
+      [
+        "tok:dist_121",
+        2
+      ],
+      [
+        "tok:dist_134",
+        2
+      ],
+      [
+        "tok:dist_17",
+        2
+      ],
+      [
+        "tok:dist_291",
+        2
+      ],
+      [
+        "tok:dist_292",
+        2
+      ],
+      [
+        "tok:dist_293",
+        2
+      ],
+      [
+        "tok:dist_294",
+        2
+      ],
+      [
+        "tok:dist_295",
+        2
+      ],
+      [
+        "tok:dist_296",
+        2
+      ],
+      [
+        "tok:dist_297",
+        2
+      ],
+      [
+        "tok:dist_298",
+        2
+      ],
+      [
+        "tok:dist_30",
+        2
+      ],
+      [
+        "tok:dist_4",
+        2
+      ],
+      [
+        "tok:dist_43",
+        2
+      ],
+      [
+        "tok:dist_56",
+        2
+      ],
+      [
+        "tok:dist_69",
+        2
+      ],
+      [
+        "tok:dist_82",
+        2
+      ],
+      [
+        "tok:dist_95",
+        2
+      ],
+      [
+        "tok:rel_sq_aff",
+        5
+      ]
+    ],
+    "activated": [
+      "tok:rel_sq_aff",
+      "tok:dist_108",
+      "tok:dist_121",
+      "tok:dist_134",
+      "tok:dist_17",
+      "tok:dist_291",
+      "tok:dist_292",
+      "tok:dist_293",
+      "tok:dist_294",
+      "tok:dist_295",
+      "tok:dist_296",
+      "tok:dist_297"
+    ],
+    "merged": [
+      "tok:rel_sq_aff",
+      "tok:dist_4",
+      "tok:dist_17",
+      "tok:dist_30",
+      "tok:dist_43",
+      "tok:dist_56",
+      "tok:dist_69",
+      "tok:dist_82",
+      "tok:dist_95",
+      "tok:dist_108",
+      "tok:dist_121",
+      "tok:dist_134",
+      "tok:dist_298",
+      "tok:dist_297",
+      "tok:dist_296",
+      "tok:dist_295",
+      "tok:dist_294",
+      "tok:dist_293",
+      "tok:dist_292",
+      "tok:dist_291"
+    ],
+    "evals": 6,
+    "ops": 124,
+    "solved": true,
+    "calls": [
+      "tok:rel_sq_aff"
+    ],
+    "program": "ADD(CALL('tok:rel_sq_aff', VAR('x')), CONST(2))"
+  }
+]

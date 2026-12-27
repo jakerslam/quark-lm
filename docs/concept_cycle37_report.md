@@ -44,14 +44,17 @@ Fixes Cycle 36's missing controls by including **both `B_fresh_residual` and `C_
 
 ### 4. Library-Scale Distractor Stress Test (`10..300` Capabilities)
 
-| Library Size | Solved | Evals | Time (ms) | Recalled Relevant |
+| Library Size | Solved | Evals | Time (ms) | Relevant CALL on held-out inputs |
 |---:|---|---:|---:|---|
 | `10` | **`True`** | **`15`** | `3.0` | **`True`** |
 | `30` | `False` | `400` | `64.6` | `False` |
 | `100` | `False` | `400` | `63.6` | `False` |
 | `300` | `False` | `400` | `67.0` | `False` |
 
-**Honest bottleneck for Cycle 38:** When an older useful capability is buried under `29..299` newer distractors, `recent_reserve=8` only sees the 8 newest distractors and misses the older relevant token. Behavioral/semantic retrieval under heavy distraction is the clearest next target.
+**Follow-up correction.** The original recalled_relevant field checks execution during held-out verification. In the [instrumented replay](activation_autopsy.json), the quadratic ranked third and ninth in index retrieval at sizes 30 and 100. After merging recent tokens it ranked 20th and 19th by expanded cost (5 versus 2), outside the twelve activated unary capabilities. No CALL for it entered the queue. At 300, twelve offset matches filled the index result before the non-affine bucket. The first two demonstrations imply an affine intercept of 11, shared by every thirteenth distractor starting at index 4.
+
+Reproduce with `python3 -m concept.benchmarks.activation_autopsy`. Reserving one slot for the first fallback member at activation alone recovered 30 and 100. Reserving it only at retrieval recovered neither. Both interventions together solved all four sizes in six evaluations each under the original caps. The quadratic is the only fallback member here, so these diagnostics do not establish a general ranking policy.
+
 
 ## Core Readiness
 
