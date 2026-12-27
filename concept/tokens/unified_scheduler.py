@@ -27,7 +27,7 @@ from typing import Any
 from concept.quantitative.engine import MathError, eval_math_expr
 from concept.tokens.abstraction import Linear, linear_form
 from concept.tokens.anti_unify import ExprNode as E
-from concept.tokens.constructive_reasoner import NUMBER, LOGIC, Term, Work
+from concept.tokens.constructive_reasoner import NUMBER, LOGIC, Term, Work, inverse
 from concept.tokens.recursive_library import run_expression
 
 
@@ -130,9 +130,11 @@ class UnifiedScheduler:
         max_depth: int = 5,
         max_bwd_depth: int = 2,
         keep_alternatives: int = 1,
+        residual_join: bool = False,
     ) -> None:
         self.lib = lib
         self.domains = domains or {}
+        self.residual_join = residual_join
         self.policy = policy
         self.index = index
         self.recent_reserve = recent_reserve
@@ -481,6 +483,36 @@ class UnifiedScheduler:
                         if len(trace) < 16:
                             trace.append({"step": step_idx, "kind": "meet_in_middle_fwd", "expr": cand_expr.pretty(), "hit": True})
                         return self._finish(cand_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace)
+
+            # An admitted term can satisfy either operand of a binary goal.
+            # Look up its exact complement before scheduling more forward work.
+            if (self.residual_join and domain == "number" and demos
+                    and outcome == "admitted" and d_v < self.max_depth):
+                for op in NUMBER:
+                    for side in ((0,) if op in ("ADD", "MUL") else (0, 1)):
+                        if w.evaluated >= w.limit or w.spent() + len(demos) > w.primitive_limit:
+                            break
+                        w.inverse(len(demos))
+                        inv_execs += 1
+                        wanted = inverse(op, target, vals, side, domain)
+                        if not wanted:
+                            continue
+                        matches = bank_by_vals.get(wanted[0])
+                        if not matches or matches[0].depth >= self.max_depth:
+                            continue
+                        other = matches[0]
+                        args = (other, new_t) if side else (new_t, other)
+                        if self._violates_constraint(op, args, domain):
+                            continue
+                        candidate = E(op, tuple(t.expr for t in args))
+                        w.charge()
+                        if self._eval_expr(candidate, envs, domain, w) == target:
+                            trace.append(dict(kind="residual_join", step=step_idx, op=op,
+                                              anchor=expr.pretty(), required=list(map(str, wanted[0])),
+                                              match=other.expr.pretty(), hit=True))
+                            return self._finish(candidate, True, w, dup_rejected, constraints_pruned,
+                                                inv_derivations, inv_execs, goals_expanded,
+                                                mim_hits + 1, queue_peak, t_sched, t_start, trace)
 
             # Finding C: ONLY expand genuinely admitted/replaced terms!
             if outcome in ("admitted", "replaced") and len(terms_list) <= 44:

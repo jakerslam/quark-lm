@@ -1,0 +1,4002 @@
+[
+  {
+    "task": "shared_square",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 5364,
+    "inverse": 0,
+    "ms": 33.75316603342071,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "shared_square",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "join",
+    "correct": true,
+    "candidates": 229,
+    "operations": 6936,
+    "inverse": 4434,
+    "ms": 20.22412500809878,
+    "expression": "ADD(MUL(ADD(CONST(3), VAR('x')), VAR('x')), MUL(ADD(CONST(3), VAR('x')), CONST(3)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 284,
+        "op": "ADD",
+        "anchor": "MUL(ADD(CONST(3), VAR('x')), VAR('x'))",
+        "required": [
+          "9",
+          "30",
+          "21",
+          "6",
+          "0",
+          "0"
+        ],
+        "match": "MUL(ADD(CONST(3), VAR('x')), CONST(3))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "shared_square",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 172,
+    "operations": 5364,
+    "inverse": 3564,
+    "ms": 15.860082989092916,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "branch_product",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4410,
+    "inverse": 0,
+    "ms": 26.126832992304116,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "branch_product",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "join",
+    "correct": true,
+    "candidates": 52,
+    "operations": 1578,
+    "inverse": 1284,
+    "ms": 5.440375010948628,
+    "expression": "MUL(ADD(CONST(3), VAR('y')), ADD(CONST(2), VAR('x')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 67,
+        "op": "MUL",
+        "anchor": "ADD(CONST(3), VAR('y'))",
+        "required": [
+          "6",
+          "-1",
+          "2",
+          "-3",
+          "-7",
+          "14"
+        ],
+        "match": "ADD(CONST(2), VAR('x'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "branch_product",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 52,
+    "operations": 1578,
+    "inverse": 1284,
+    "ms": 4.992208967451006,
+    "expression": "MUL(ADD(CONST(3), VAR('y')), ADD(CONST(2), VAR('x')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 67,
+        "op": "MUL",
+        "anchor": "ADD(CONST(3), VAR('y'))",
+        "required": [
+          "6",
+          "-1",
+          "2",
+          "-3",
+          "-7",
+          "14"
+        ],
+        "match": "ADD(CONST(2), VAR('x'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "difference_ratio",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4350,
+    "inverse": 0,
+    "ms": 26.07266599079594,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "difference_ratio",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "join",
+    "correct": true,
+    "candidates": 45,
+    "operations": 1476,
+    "inverse": 1224,
+    "ms": 4.727457999251783,
+    "expression": "DIV(SUB(VAR('x'), VAR('y')), ADD(CONST(2), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 50,
+        "op": "DIV",
+        "anchor": "ADD(CONST(2), VAR('y'))",
+        "required": [
+          "0",
+          "7",
+          "8",
+          "-4",
+          "-12",
+          "-2"
+        ],
+        "match": "SUB(VAR('x'), VAR('y'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "difference_ratio",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 45,
+    "operations": 1476,
+    "inverse": 1224,
+    "ms": 5.098541965708137,
+    "expression": "DIV(SUB(VAR('x'), VAR('y')), ADD(CONST(2), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 50,
+        "op": "DIV",
+        "anchor": "ADD(CONST(2), VAR('y'))",
+        "required": [
+          "0",
+          "7",
+          "8",
+          "-4",
+          "-12",
+          "-2"
+        ],
+        "match": "SUB(VAR('x'), VAR('y'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "deep_branch",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4410,
+    "inverse": 0,
+    "ms": 26.387291960418224,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "deep_branch",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13194,
+    "inverse": 8784,
+    "ms": 35.73945799143985,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "deep_branch",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 133,
+    "operations": 4410,
+    "inverse": 3204,
+    "ms": 11.718292022123933,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "nested_shared",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 5364,
+    "inverse": 0,
+    "ms": 28.174542007036507,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "nested_shared",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "join",
+    "correct": true,
+    "candidates": 363,
+    "operations": 12126,
+    "inverse": 7404,
+    "ms": 32.44266600813717,
+    "expression": "MUL(ADD(ADD(CONST(2), CONST(3)), ADD(VAR('x'), VAR('x'))), ADD(ADD(CONST(2), CONST(3)), ADD(VAR('x'), VAR('x'))))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 470,
+        "op": "MUL",
+        "anchor": "ADD(ADD(CONST(2), CONST(3)), ADD(VAR('x'), VAR('x')))",
+        "required": [
+          "19",
+          "13",
+          "13",
+          "3",
+          "5",
+          "-1"
+        ],
+        "match": "ADD(ADD(CONST(2), CONST(3)), ADD(VAR('x'), VAR('x')))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "nested_shared",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 172,
+    "operations": 5364,
+    "inverse": 3564,
+    "ms": 14.915707986801863,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "cross_context",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4350,
+    "inverse": 0,
+    "ms": 24.98837496386841,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "cross_context",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "join",
+    "correct": true,
+    "candidates": 174,
+    "operations": 6120,
+    "inverse": 4470,
+    "ms": 17.089708999264985,
+    "expression": "ADD(ADD(MUL(VAR('x'), VAR('y')), VAR('y')), MUL(CONST(3), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 192,
+        "op": "ADD",
+        "anchor": "ADD(MUL(VAR('x'), VAR('y')), VAR('y'))",
+        "required": [
+          "21",
+          "-3",
+          "-9",
+          "-9",
+          "-9",
+          "-27"
+        ],
+        "match": "MUL(CONST(3), VAR('y'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "cross_context",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 128,
+    "operations": 4350,
+    "inverse": 3264,
+    "ms": 11.611916997935623,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "nonlinear_ratio",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 24.383541953284293,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "nonlinear_ratio",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13308,
+    "inverse": 8928,
+    "ms": 33.65570801543072,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "nonlinear_ratio",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 130,
+    "operations": 4380,
+    "inverse": 3240,
+    "ms": 10.955542034935206,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "inverse_difference",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 23.957833996973932,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "inverse_difference",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13308,
+    "inverse": 8928,
+    "ms": 32.651832967530936,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "inverse_difference",
+    "suite": 0,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 130,
+    "operations": 4380,
+    "inverse": 3240,
+    "ms": 11.508041992783546,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "shared_square",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 5010,
+    "inverse": 0,
+    "ms": 26.519874983932823,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "shared_square",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "join",
+    "correct": true,
+    "candidates": 270,
+    "operations": 8412,
+    "inverse": 5442,
+    "ms": 22.53274997929111,
+    "expression": "ADD(MUL(ADD(CONST(3), VAR('x')), VAR('x')), MUL(ADD(CONST(3), VAR('x')), CONST(3)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 304,
+        "op": "ADD",
+        "anchor": "MUL(ADD(CONST(3), VAR('x')), VAR('x'))",
+        "required": [
+          "15",
+          "45",
+          "-6",
+          "0",
+          "15",
+          "15"
+        ],
+        "match": "MUL(ADD(CONST(3), VAR('x')), CONST(3))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "shared_square",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 163,
+    "operations": 5010,
+    "inverse": 3348,
+    "ms": 13.593291980214417,
+    "expression": null,
+    "trace": [
+      {
+        "kind": "exhausted"
+      }
+    ]
+  },
+  {
+    "task": "branch_product",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 25.252833031117916,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "branch_product",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13308,
+    "inverse": 8928,
+    "ms": 33.800333039835095,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "branch_product",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 130,
+    "operations": 4380,
+    "inverse": 3240,
+    "ms": 11.790999968070537,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "difference_ratio",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 24.920665950048715,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "difference_ratio",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "join",
+    "correct": true,
+    "candidates": 42,
+    "operations": 1386,
+    "inverse": 1152,
+    "ms": 4.655125027056783,
+    "expression": "DIV(SUB(VAR('x'), VAR('y')), ADD(CONST(2), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 50,
+        "op": "DIV",
+        "anchor": "ADD(CONST(2), VAR('y'))",
+        "required": [
+          "17",
+          "-10",
+          "11",
+          "11",
+          "-4",
+          "5"
+        ],
+        "match": "SUB(VAR('x'), VAR('y'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "difference_ratio",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 42,
+    "operations": 1386,
+    "inverse": 1152,
+    "ms": 4.959375015459955,
+    "expression": "DIV(SUB(VAR('x'), VAR('y')), ADD(CONST(2), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 50,
+        "op": "DIV",
+        "anchor": "ADD(CONST(2), VAR('y'))",
+        "required": [
+          "17",
+          "-10",
+          "11",
+          "11",
+          "-4",
+          "5"
+        ],
+        "match": "SUB(VAR('x'), VAR('y'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "deep_branch",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 24.661333009134978,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "deep_branch",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13308,
+    "inverse": 8928,
+    "ms": 33.44416699837893,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "deep_branch",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 130,
+    "operations": 4380,
+    "inverse": 3240,
+    "ms": 12.009583006147295,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "nested_shared",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 5364,
+    "inverse": 0,
+    "ms": 28.494583966676146,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "nested_shared",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "join",
+    "correct": true,
+    "candidates": 369,
+    "operations": 12414,
+    "inverse": 7584,
+    "ms": 34.080165962222964,
+    "expression": "MUL(ADD(ADD(CONST(2), CONST(3)), ADD(VAR('x'), VAR('x'))), ADD(ADD(CONST(2), CONST(3)), ADD(VAR('x'), VAR('x'))))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 470,
+        "op": "MUL",
+        "anchor": "ADD(ADD(CONST(2), CONST(3)), ADD(VAR('x'), VAR('x')))",
+        "required": [
+          "-5",
+          "-1",
+          "5",
+          "5",
+          "19",
+          "13"
+        ],
+        "match": "ADD(ADD(CONST(2), CONST(3)), ADD(VAR('x'), VAR('x')))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "nested_shared",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 172,
+    "operations": 5364,
+    "inverse": 3564,
+    "ms": 15.763417002744973,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "cross_context",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4350,
+    "inverse": 0,
+    "ms": 25.900084001477808,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "cross_context",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "join",
+    "correct": true,
+    "candidates": 174,
+    "operations": 6120,
+    "inverse": 4470,
+    "ms": 17.323624982964247,
+    "expression": "ADD(ADD(MUL(VAR('x'), VAR('y')), VAR('y')), MUL(CONST(3), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 192,
+        "op": "ADD",
+        "anchor": "ADD(MUL(VAR('x'), VAR('y')), VAR('y'))",
+        "required": [
+          "-9",
+          "-3",
+          "6",
+          "12",
+          "12",
+          "36"
+        ],
+        "match": "MUL(CONST(3), VAR('y'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "cross_context",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 128,
+    "operations": 4350,
+    "inverse": 3264,
+    "ms": 12.192333990242332,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "nonlinear_ratio",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 26.89570898655802,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "nonlinear_ratio",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13308,
+    "inverse": 8928,
+    "ms": 33.1686669960618,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "nonlinear_ratio",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 130,
+    "operations": 4380,
+    "inverse": 3240,
+    "ms": 11.934500013012439,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "inverse_difference",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 25.207667029462755,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "inverse_difference",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13308,
+    "inverse": 8928,
+    "ms": 33.47320802276954,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "inverse_difference",
+    "suite": 0,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 130,
+    "operations": 4380,
+    "inverse": 3240,
+    "ms": 11.954540968872607,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "shared_square",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 5010,
+    "inverse": 0,
+    "ms": 28.08045904384926,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "shared_square",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "join",
+    "correct": true,
+    "candidates": 270,
+    "operations": 8412,
+    "inverse": 5442,
+    "ms": 22.013999987393618,
+    "expression": "ADD(MUL(ADD(CONST(3), VAR('x')), VAR('x')), MUL(ADD(CONST(3), VAR('x')), CONST(3)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 304,
+        "op": "ADD",
+        "anchor": "MUL(ADD(CONST(3), VAR('x')), VAR('x'))",
+        "required": [
+          "-6",
+          "6",
+          "0",
+          "-6",
+          "0",
+          "-6"
+        ],
+        "match": "MUL(ADD(CONST(3), VAR('x')), CONST(3))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "shared_square",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 163,
+    "operations": 5010,
+    "inverse": 3348,
+    "ms": 14.477916993200779,
+    "expression": null,
+    "trace": [
+      {
+        "kind": "exhausted"
+      }
+    ]
+  },
+  {
+    "task": "branch_product",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4410,
+    "inverse": 0,
+    "ms": 24.8550419928506,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "branch_product",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13194,
+    "inverse": 8784,
+    "ms": 31.859832990448922,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "branch_product",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 133,
+    "operations": 4410,
+    "inverse": 3204,
+    "ms": 11.476083018351346,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "difference_ratio",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 25.41250002104789,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "difference_ratio",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "join",
+    "correct": true,
+    "candidates": 42,
+    "operations": 1386,
+    "inverse": 1152,
+    "ms": 4.473874985706061,
+    "expression": "DIV(SUB(VAR('x'), VAR('y')), ADD(CONST(2), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 50,
+        "op": "DIV",
+        "anchor": "ADD(CONST(2), VAR('y'))",
+        "required": [
+          "-3",
+          "-5",
+          "-7",
+          "3",
+          "2",
+          "3"
+        ],
+        "match": "SUB(VAR('x'), VAR('y'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "difference_ratio",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 42,
+    "operations": 1386,
+    "inverse": 1152,
+    "ms": 4.32062498293817,
+    "expression": "DIV(SUB(VAR('x'), VAR('y')), ADD(CONST(2), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 50,
+        "op": "DIV",
+        "anchor": "ADD(CONST(2), VAR('y'))",
+        "required": [
+          "-3",
+          "-5",
+          "-7",
+          "3",
+          "2",
+          "3"
+        ],
+        "match": "SUB(VAR('x'), VAR('y'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "deep_branch",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4350,
+    "inverse": 0,
+    "ms": 24.871999979950488,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "deep_branch",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13530,
+    "inverse": 9180,
+    "ms": 34.876208985224366,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "deep_branch",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 128,
+    "operations": 4350,
+    "inverse": 3264,
+    "ms": 11.839999991934747,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "nested_shared",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 5010,
+    "inverse": 0,
+    "ms": 47.21791698830202,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "nested_shared",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13146,
+    "inverse": 8136,
+    "ms": 48.48800000036135,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "nested_shared",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 163,
+    "operations": 5010,
+    "inverse": 3348,
+    "ms": 14.433292031753808,
+    "expression": null,
+    "trace": [
+      {
+        "kind": "exhausted"
+      }
+    ]
+  },
+  {
+    "task": "cross_context",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 24.69345898134634,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "cross_context",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "join",
+    "correct": true,
+    "candidates": 162,
+    "operations": 5682,
+    "inverse": 4146,
+    "ms": 14.144167013000697,
+    "expression": "ADD(ADD(MUL(VAR('x'), VAR('y')), VAR('y')), MUL(CONST(3), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 192,
+        "op": "ADD",
+        "anchor": "ADD(MUL(VAR('x'), VAR('y')), VAR('y'))",
+        "required": [
+          "6",
+          "12",
+          "-3",
+          "-9",
+          "-15",
+          "-15"
+        ],
+        "match": "MUL(CONST(3), VAR('y'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "cross_context",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 130,
+    "operations": 4380,
+    "inverse": 3240,
+    "ms": 11.194417020305991,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "nonlinear_ratio",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4350,
+    "inverse": 0,
+    "ms": 24.78916698601097,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "nonlinear_ratio",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13530,
+    "inverse": 9180,
+    "ms": 36.522666981909424,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "nonlinear_ratio",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 128,
+    "operations": 4350,
+    "inverse": 3264,
+    "ms": 11.678666982334107,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "inverse_difference",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4350,
+    "inverse": 0,
+    "ms": 25.73774999473244,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "inverse_difference",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13530,
+    "inverse": 9180,
+    "ms": 35.26295896153897,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "inverse_difference",
+    "suite": 0,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 128,
+    "operations": 4350,
+    "inverse": 3264,
+    "ms": 11.662582983262837,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_square_difference",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": true,
+    "candidates": 272,
+    "operations": 3060,
+    "inverse": 0,
+    "ms": 18.347500008530915,
+    "expression": "MUL(SUB(VAR('x'), CONST(2)), SUB(VAR('x'), CONST(2)))",
+    "trace": [
+      {
+        "step": 343,
+        "kind": "primitive",
+        "prio": 3,
+        "expr": "MUL(SUB(VAR('x'), CONST(2)), SUB(VAR('x'), CONST(2)))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_square_difference",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "join",
+    "correct": true,
+    "candidates": 8,
+    "operations": 132,
+    "inverse": 96,
+    "ms": 0.41387503733858466,
+    "expression": "MUL(SUB(VAR('x'), CONST(2)), SUB(VAR('x'), CONST(2)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 3,
+        "op": "MUL",
+        "anchor": "SUB(VAR('x'), CONST(2))",
+        "required": [
+          "-2",
+          "5",
+          "2",
+          "-3",
+          "-5",
+          "-5"
+        ],
+        "match": "SUB(VAR('x'), CONST(2))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_square_difference",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 8,
+    "operations": 132,
+    "inverse": 96,
+    "ms": 0.5540829733945429,
+    "expression": "MUL(SUB(VAR('x'), CONST(2)), SUB(VAR('x'), CONST(2)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 3,
+        "op": "MUL",
+        "anchor": "SUB(VAR('x'), CONST(2))",
+        "required": [
+          "-2",
+          "5",
+          "2",
+          "-3",
+          "-5",
+          "-5"
+        ],
+        "match": "SUB(VAR('x'), CONST(2))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_two_factors",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4410,
+    "inverse": 0,
+    "ms": 25.370874966029078,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_two_factors",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13194,
+    "inverse": 8784,
+    "ms": 32.977750001009554,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_two_factors",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 133,
+    "operations": 4410,
+    "inverse": 3204,
+    "ms": 11.909916996955872,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_ratio",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4350,
+    "inverse": 0,
+    "ms": 25.23366699460894,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_ratio",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13530,
+    "inverse": 9180,
+    "ms": 35.31229094369337,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_ratio",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 128,
+    "operations": 4350,
+    "inverse": 3264,
+    "ms": 11.498167004901916,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_shared",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4410,
+    "inverse": 0,
+    "ms": 24.557875003665686,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_shared",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "join",
+    "correct": true,
+    "candidates": 278,
+    "operations": 9678,
+    "inverse": 6720,
+    "ms": 23.780250048730522,
+    "expression": "MUL(ADD(ADD(CONST(1), CONST(3)), VAR('x')), ADD(CONST(3), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 354,
+        "op": "MUL",
+        "anchor": "ADD(ADD(CONST(1), CONST(3)), VAR('x'))",
+        "required": [
+          "3",
+          "10",
+          "5",
+          "-6",
+          "-6",
+          "2"
+        ],
+        "match": "ADD(CONST(3), VAR('y'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_shared",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 133,
+    "operations": 4410,
+    "inverse": 3204,
+    "ms": 11.573499999940395,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_nested",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 25.341791042592376,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_nested",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13308,
+    "inverse": 8928,
+    "ms": 37.17620798852295,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_nested",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 130,
+    "operations": 4380,
+    "inverse": 3240,
+    "ms": 15.10499999858439,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_reciprocal",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 5010,
+    "inverse": 0,
+    "ms": 30.1045419764705,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_reciprocal",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "join",
+    "correct": true,
+    "candidates": 37,
+    "operations": 1002,
+    "inverse": 792,
+    "ms": 3.2850830466486514,
+    "expression": "DIV(SUB(VAR('x'), CONST(2)), ADD(CONST(3), VAR('x')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 42,
+        "op": "DIV",
+        "anchor": "ADD(CONST(3), VAR('x'))",
+        "required": [
+          "-3",
+          "5",
+          "10",
+          "-3",
+          "-11",
+          "5"
+        ],
+        "match": "SUB(VAR('x'), CONST(2))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_reciprocal",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 37,
+    "operations": 1002,
+    "inverse": 792,
+    "ms": 3.275875002145767,
+    "expression": "DIV(SUB(VAR('x'), CONST(2)), ADD(CONST(3), VAR('x')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 42,
+        "op": "DIV",
+        "anchor": "ADD(CONST(3), VAR('x'))",
+        "required": [
+          "-3",
+          "5",
+          "10",
+          "-3",
+          "-11",
+          "5"
+        ],
+        "match": "SUB(VAR('x'), CONST(2))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_branch",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 25.995709002017975,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_branch",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "join",
+    "correct": true,
+    "candidates": 18,
+    "operations": 504,
+    "inverse": 414,
+    "ms": 1.561917015351355,
+    "expression": "SUB(MUL(VAR('x'), VAR('x')), ADD(VAR('y'), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 15,
+        "op": "SUB",
+        "anchor": "ADD(VAR('y'), VAR('y'))",
+        "required": [
+          "49",
+          "144",
+          "1",
+          "0",
+          "144",
+          "1"
+        ],
+        "match": "MUL(VAR('x'), VAR('x'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_branch",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 18,
+    "operations": 504,
+    "inverse": 414,
+    "ms": 1.3416250003501773,
+    "expression": "SUB(MUL(VAR('x'), VAR('x')), ADD(VAR('y'), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 15,
+        "op": "SUB",
+        "anchor": "ADD(VAR('y'), VAR('y'))",
+        "required": [
+          "49",
+          "144",
+          "1",
+          "0",
+          "144",
+          "1"
+        ],
+        "match": "MUL(VAR('x'), VAR('x'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_deep",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 25.55604197550565,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_deep",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13308,
+    "inverse": 8928,
+    "ms": 34.84475001459941,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_deep",
+    "suite": 1,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 130,
+    "operations": 4380,
+    "inverse": 3240,
+    "ms": 12.506166996899992,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_square_difference",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": true,
+    "candidates": 329,
+    "operations": 3732,
+    "inverse": 0,
+    "ms": 21.985292027238756,
+    "expression": "MUL(SUB(VAR('x'), CONST(2)), SUB(VAR('x'), CONST(2)))",
+    "trace": [
+      {
+        "step": 373,
+        "kind": "primitive",
+        "prio": 3,
+        "expr": "MUL(SUB(VAR('x'), CONST(2)), SUB(VAR('x'), CONST(2)))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_square_difference",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "join",
+    "correct": true,
+    "candidates": 83,
+    "operations": 2502,
+    "inverse": 1776,
+    "ms": 8.413333969656378,
+    "expression": "SUB(MUL(SUB(VAR('x'), CONST(3)), VAR('x')), SUB(SUB(VAR('x'), CONST(1)), CONST(3)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 94,
+        "op": "SUB",
+        "anchor": "MUL(SUB(VAR('x'), CONST(3)), VAR('x'))",
+        "required": [
+          "-2",
+          "8",
+          "-9",
+          "-7",
+          "-2",
+          "-2"
+        ],
+        "match": "SUB(SUB(VAR('x'), CONST(1)), CONST(3))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_square_difference",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 83,
+    "operations": 2502,
+    "inverse": 1776,
+    "ms": 8.655292040202767,
+    "expression": "SUB(MUL(SUB(VAR('x'), CONST(3)), VAR('x')), SUB(SUB(VAR('x'), CONST(1)), CONST(3)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 94,
+        "op": "SUB",
+        "anchor": "MUL(SUB(VAR('x'), CONST(3)), VAR('x'))",
+        "required": [
+          "-2",
+          "8",
+          "-9",
+          "-7",
+          "-2",
+          "-2"
+        ],
+        "match": "SUB(SUB(VAR('x'), CONST(1)), CONST(3))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_two_factors",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 26.925040991045535,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_two_factors",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13308,
+    "inverse": 8928,
+    "ms": 42.02304099453613,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_two_factors",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 130,
+    "operations": 4380,
+    "inverse": 3240,
+    "ms": 12.13537500007078,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_ratio",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 26.00200002780184,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_ratio",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13308,
+    "inverse": 8928,
+    "ms": 37.11204195860773,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_ratio",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 130,
+    "operations": 4380,
+    "inverse": 3240,
+    "ms": 12.897917011287063,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_shared",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 27.956749952863902,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_shared",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "join",
+    "correct": true,
+    "candidates": 313,
+    "operations": 10932,
+    "inverse": 7584,
+    "ms": 28.527833987027407,
+    "expression": "MUL(ADD(ADD(CONST(1), CONST(3)), VAR('x')), ADD(CONST(3), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 368,
+        "op": "MUL",
+        "anchor": "ADD(ADD(CONST(1), CONST(3)), VAR('x'))",
+        "required": [
+          "2",
+          "15",
+          "15",
+          "5",
+          "0",
+          "5"
+        ],
+        "match": "ADD(CONST(3), VAR('y'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_shared",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 130,
+    "operations": 4380,
+    "inverse": 3240,
+    "ms": 12.519749987404794,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_nested",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4410,
+    "inverse": 0,
+    "ms": 28.60325004439801,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_nested",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13194,
+    "inverse": 8784,
+    "ms": 38.39895798591897,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_nested",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 133,
+    "operations": 4410,
+    "inverse": 3204,
+    "ms": 11.99112500762567,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_reciprocal",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 5010,
+    "inverse": 0,
+    "ms": 28.453457984142005,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_reciprocal",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "join",
+    "correct": true,
+    "candidates": 37,
+    "operations": 1002,
+    "inverse": 792,
+    "ms": 3.136750019621104,
+    "expression": "DIV(SUB(VAR('x'), CONST(2)), ADD(CONST(3), VAR('x')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 42,
+        "op": "DIV",
+        "anchor": "ADD(CONST(3), VAR('x'))",
+        "required": [
+          "5",
+          "-3",
+          "-3",
+          "10",
+          "0",
+          "0"
+        ],
+        "match": "SUB(VAR('x'), CONST(2))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_reciprocal",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 37,
+    "operations": 1002,
+    "inverse": 792,
+    "ms": 3.061917028389871,
+    "expression": "DIV(SUB(VAR('x'), CONST(2)), ADD(CONST(3), VAR('x')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 42,
+        "op": "DIV",
+        "anchor": "ADD(CONST(3), VAR('x'))",
+        "required": [
+          "5",
+          "-3",
+          "-3",
+          "10",
+          "0",
+          "0"
+        ],
+        "match": "SUB(VAR('x'), CONST(2))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_branch",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 25.793040986172855,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_branch",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "join",
+    "correct": true,
+    "candidates": 18,
+    "operations": 504,
+    "inverse": 414,
+    "ms": 1.5523330075666308,
+    "expression": "SUB(MUL(VAR('x'), VAR('x')), ADD(VAR('y'), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 15,
+        "op": "SUB",
+        "anchor": "ADD(VAR('y'), VAR('y'))",
+        "required": [
+          "25",
+          "1",
+          "0",
+          "1",
+          "81",
+          "144"
+        ],
+        "match": "MUL(VAR('x'), VAR('x'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_branch",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 18,
+    "operations": 504,
+    "inverse": 414,
+    "ms": 1.3967499835416675,
+    "expression": "SUB(MUL(VAR('x'), VAR('x')), ADD(VAR('y'), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 15,
+        "op": "SUB",
+        "anchor": "ADD(VAR('y'), VAR('y'))",
+        "required": [
+          "25",
+          "1",
+          "0",
+          "1",
+          "81",
+          "144"
+        ],
+        "match": "MUL(VAR('x'), VAR('x'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_deep",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 25.693667004816234,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_deep",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13308,
+    "inverse": 8928,
+    "ms": 37.190290982834995,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_deep",
+    "suite": 1,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 130,
+    "operations": 4380,
+    "inverse": 3240,
+    "ms": 12.819957977626473,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_square_difference",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": true,
+    "candidates": 329,
+    "operations": 3732,
+    "inverse": 0,
+    "ms": 24.15899996412918,
+    "expression": "MUL(SUB(VAR('x'), CONST(2)), SUB(VAR('x'), CONST(2)))",
+    "trace": [
+      {
+        "step": 373,
+        "kind": "primitive",
+        "prio": 3,
+        "expr": "MUL(SUB(VAR('x'), CONST(2)), SUB(VAR('x'), CONST(2)))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_square_difference",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "join",
+    "correct": true,
+    "candidates": 8,
+    "operations": 132,
+    "inverse": 96,
+    "ms": 0.44933398021385074,
+    "expression": "MUL(SUB(VAR('x'), CONST(2)), SUB(VAR('x'), CONST(2)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 3,
+        "op": "MUL",
+        "anchor": "SUB(VAR('x'), CONST(2))",
+        "required": [
+          "-7",
+          "-3",
+          "-5",
+          "-7",
+          "-5",
+          "-7"
+        ],
+        "match": "SUB(VAR('x'), CONST(2))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_square_difference",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 8,
+    "operations": 132,
+    "inverse": 96,
+    "ms": 0.41145802242681384,
+    "expression": "MUL(SUB(VAR('x'), CONST(2)), SUB(VAR('x'), CONST(2)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 3,
+        "op": "MUL",
+        "anchor": "SUB(VAR('x'), CONST(2))",
+        "required": [
+          "-7",
+          "-3",
+          "-5",
+          "-7",
+          "-5",
+          "-7"
+        ],
+        "match": "SUB(VAR('x'), CONST(2))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_two_factors",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4410,
+    "inverse": 0,
+    "ms": 27.517666982021183,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_two_factors",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "join",
+    "correct": true,
+    "candidates": 392,
+    "operations": 12918,
+    "inverse": 8592,
+    "ms": 36.433416011277586,
+    "expression": "MUL(ADD(ADD(CONST(2), CONST(3)), VAR('x')), SUB(VAR('y'), CONST(3)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 498,
+        "op": "MUL",
+        "anchor": "ADD(ADD(CONST(2), CONST(3)), VAR('x'))",
+        "required": [
+          "-8",
+          "9",
+          "-12",
+          "-3",
+          "-6",
+          "-1"
+        ],
+        "match": "SUB(VAR('y'), CONST(3))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_two_factors",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 133,
+    "operations": 4410,
+    "inverse": 3204,
+    "ms": 12.49129098141566,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_ratio",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 25.738583004567772,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_ratio",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13308,
+    "inverse": 8928,
+    "ms": 36.88087494811043,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_ratio",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 130,
+    "operations": 4380,
+    "inverse": 3240,
+    "ms": 11.68475003214553,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_shared",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4350,
+    "inverse": 0,
+    "ms": 26.233249984215945,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_shared",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "join",
+    "correct": true,
+    "candidates": 350,
+    "operations": 12210,
+    "inverse": 8448,
+    "ms": 32.61045797262341,
+    "expression": "MUL(ADD(ADD(CONST(1), CONST(3)), VAR('x')), ADD(CONST(3), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 382,
+        "op": "MUL",
+        "anchor": "ADD(ADD(CONST(1), CONST(3)), VAR('x'))",
+        "required": [
+          "2",
+          "0",
+          "7",
+          "2",
+          "-2",
+          "-6"
+        ],
+        "match": "ADD(CONST(3), VAR('y'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_shared",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 128,
+    "operations": 4350,
+    "inverse": 3264,
+    "ms": 12.603624956682324,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_nested",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4350,
+    "inverse": 0,
+    "ms": 27.133415977004915,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_nested",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13530,
+    "inverse": 9180,
+    "ms": 40.20783305168152,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_nested",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 128,
+    "operations": 4350,
+    "inverse": 3264,
+    "ms": 12.745584012009203,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_reciprocal",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 5364,
+    "inverse": 0,
+    "ms": 30.654874979518354,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_reciprocal",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "join",
+    "correct": true,
+    "candidates": 34,
+    "operations": 912,
+    "inverse": 720,
+    "ms": 2.824291994329542,
+    "expression": "DIV(SUB(VAR('x'), CONST(2)), ADD(CONST(3), VAR('x')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 42,
+        "op": "DIV",
+        "anchor": "ADD(CONST(3), VAR('x'))",
+        "required": [
+          "-2",
+          "0",
+          "2",
+          "2",
+          "10",
+          "-3"
+        ],
+        "match": "SUB(VAR('x'), CONST(2))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_reciprocal",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 34,
+    "operations": 912,
+    "inverse": 720,
+    "ms": 2.8936670278199017,
+    "expression": "DIV(SUB(VAR('x'), CONST(2)), ADD(CONST(3), VAR('x')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 42,
+        "op": "DIV",
+        "anchor": "ADD(CONST(3), VAR('x'))",
+        "required": [
+          "-2",
+          "0",
+          "2",
+          "2",
+          "10",
+          "-3"
+        ],
+        "match": "SUB(VAR('x'), CONST(2))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_branch",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4350,
+    "inverse": 0,
+    "ms": 25.491332984529436,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_branch",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "join",
+    "correct": true,
+    "candidates": 19,
+    "operations": 510,
+    "inverse": 414,
+    "ms": 1.558166986797005,
+    "expression": "SUB(MUL(VAR('x'), VAR('x')), ADD(VAR('y'), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 15,
+        "op": "SUB",
+        "anchor": "ADD(VAR('y'), VAR('y'))",
+        "required": [
+          "4",
+          "1",
+          "1",
+          "81",
+          "1",
+          "144"
+        ],
+        "match": "MUL(VAR('x'), VAR('x'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_branch",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 19,
+    "operations": 510,
+    "inverse": 414,
+    "ms": 1.459459017496556,
+    "expression": "SUB(MUL(VAR('x'), VAR('x')), ADD(VAR('y'), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 15,
+        "op": "SUB",
+        "anchor": "ADD(VAR('y'), VAR('y'))",
+        "required": [
+          "4",
+          "1",
+          "1",
+          "81",
+          "1",
+          "144"
+        ],
+        "match": "MUL(VAR('x'), VAR('x'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "confirm_deep",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4350,
+    "inverse": 0,
+    "ms": 24.797625024802983,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_deep",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13530,
+    "inverse": 9180,
+    "ms": 35.88279103860259,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "confirm_deep",
+    "suite": 1,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 128,
+    "operations": 4350,
+    "inverse": 3264,
+    "ms": 11.68641698313877,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_square",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 5364,
+    "inverse": 0,
+    "ms": 29.113583965227008,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_square",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "join",
+    "correct": true,
+    "candidates": 66,
+    "operations": 1938,
+    "inverse": 1392,
+    "ms": 6.724624952767044,
+    "expression": "MUL(SUB(SUB(VAR('x'), CONST(2)), CONST(3)), SUB(SUB(VAR('x'), CONST(2)), CONST(3)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 82,
+        "op": "MUL",
+        "anchor": "SUB(SUB(VAR('x'), CONST(2)), CONST(3))",
+        "required": [
+          "-5",
+          "2",
+          "-1",
+          "-6",
+          "-8",
+          "-8"
+        ],
+        "match": "SUB(SUB(VAR('x'), CONST(2)), CONST(3))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_square",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 66,
+    "operations": 1938,
+    "inverse": 1392,
+    "ms": 6.7722920211963356,
+    "expression": "MUL(SUB(SUB(VAR('x'), CONST(2)), CONST(3)), SUB(SUB(VAR('x'), CONST(2)), CONST(3)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 82,
+        "op": "MUL",
+        "anchor": "SUB(SUB(VAR('x'), CONST(2)), CONST(3))",
+        "required": [
+          "-5",
+          "2",
+          "-1",
+          "-6",
+          "-8",
+          "-8"
+        ],
+        "match": "SUB(SUB(VAR('x'), CONST(2)), CONST(3))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_sum_product",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4410,
+    "inverse": 0,
+    "ms": 25.881958019454032,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_sum_product",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "join",
+    "correct": true,
+    "candidates": 12,
+    "operations": 258,
+    "inverse": 204,
+    "ms": 1.003374985884875,
+    "expression": "MUL(SUB(VAR('x'), VAR('y')), ADD(VAR('x'), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 7,
+        "op": "MUL",
+        "anchor": "SUB(VAR('x'), VAR('y'))",
+        "required": [
+          "16",
+          "-12",
+          "-5",
+          "-5",
+          "-14",
+          "7"
+        ],
+        "match": "ADD(VAR('x'), VAR('y'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_sum_product",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 12,
+    "operations": 258,
+    "inverse": 204,
+    "ms": 0.8353340090252459,
+    "expression": "MUL(SUB(VAR('x'), VAR('y')), ADD(VAR('x'), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 7,
+        "op": "MUL",
+        "anchor": "SUB(VAR('x'), VAR('y'))",
+        "required": [
+          "16",
+          "-12",
+          "-5",
+          "-5",
+          "-14",
+          "7"
+        ],
+        "match": "ADD(VAR('x'), VAR('y'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_ratio",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4350,
+    "inverse": 0,
+    "ms": 26.272582996170968,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_ratio",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13530,
+    "inverse": 9180,
+    "ms": 36.24570794636384,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_ratio",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 128,
+    "operations": 4350,
+    "inverse": 3264,
+    "ms": 11.764083988964558,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_reused",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4410,
+    "inverse": 0,
+    "ms": 25.780374999158084,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_reused",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "join",
+    "correct": true,
+    "candidates": 39,
+    "operations": 1284,
+    "inverse": 1068,
+    "ms": 4.172874963842332,
+    "expression": "MUL(ADD(CONST(2), VAR('y')), SUB(VAR('x'), CONST(3)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 50,
+        "op": "MUL",
+        "anchor": "ADD(CONST(2), VAR('y'))",
+        "required": [
+          "-8",
+          "-6",
+          "-3",
+          "9",
+          "-4",
+          "9"
+        ],
+        "match": "SUB(VAR('x'), CONST(3))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_reused",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 39,
+    "operations": 1284,
+    "inverse": 1068,
+    "ms": 4.292666970286518,
+    "expression": "MUL(ADD(CONST(2), VAR('y')), SUB(VAR('x'), CONST(3)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 50,
+        "op": "MUL",
+        "anchor": "ADD(CONST(2), VAR('y'))",
+        "required": [
+          "-8",
+          "-6",
+          "-3",
+          "9",
+          "-4",
+          "9"
+        ],
+        "match": "SUB(VAR('x'), CONST(3))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_composed",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 26.28487499896437,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_composed",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13308,
+    "inverse": 8928,
+    "ms": 36.60391696030274,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_composed",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 130,
+    "operations": 4380,
+    "inverse": 3240,
+    "ms": 12.72850000532344,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_reciprocal",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 5010,
+    "inverse": 0,
+    "ms": 29.38608400290832,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_reciprocal",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "join",
+    "correct": true,
+    "candidates": 117,
+    "operations": 3750,
+    "inverse": 2622,
+    "ms": 12.671042000874877,
+    "expression": "DIV(ADD(ADD(CONST(1), CONST(3)), VAR('x')), SUB(VAR('x'), CONST(2)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 132,
+        "op": "DIV",
+        "anchor": "ADD(ADD(CONST(1), CONST(3)), VAR('x'))",
+        "required": [
+          "-3",
+          "5",
+          "10",
+          "-3",
+          "-11",
+          "-5"
+        ],
+        "match": "SUB(VAR('x'), CONST(2))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_reciprocal",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 117,
+    "operations": 3750,
+    "inverse": 2622,
+    "ms": 12.047708965837955,
+    "expression": "DIV(ADD(ADD(CONST(1), CONST(3)), VAR('x')), SUB(VAR('x'), CONST(2)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 132,
+        "op": "DIV",
+        "anchor": "ADD(ADD(CONST(1), CONST(3)), VAR('x'))",
+        "required": [
+          "-3",
+          "5",
+          "10",
+          "-3",
+          "-11",
+          "-5"
+        ],
+        "match": "SUB(VAR('x'), CONST(2))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_branch",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 28.14379200572148,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_branch",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "join",
+    "correct": true,
+    "candidates": 63,
+    "operations": 1926,
+    "inverse": 1566,
+    "ms": 6.9666249910369515,
+    "expression": "SUB(MUL(VAR('x'), VAR('x')), MUL(CONST(3), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 75,
+        "op": "SUB",
+        "anchor": "MUL(CONST(3), VAR('y'))",
+        "required": [
+          "49",
+          "144",
+          "1",
+          "0",
+          "144",
+          "1"
+        ],
+        "match": "MUL(VAR('x'), VAR('x'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_branch",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 63,
+    "operations": 1926,
+    "inverse": 1566,
+    "ms": 7.250458002090454,
+    "expression": "SUB(MUL(VAR('x'), VAR('x')), MUL(CONST(3), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 75,
+        "op": "SUB",
+        "anchor": "MUL(CONST(3), VAR('y'))",
+        "required": [
+          "49",
+          "144",
+          "1",
+          "0",
+          "144",
+          "1"
+        ],
+        "match": "MUL(VAR('x'), VAR('x'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_deep",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 24.841542006470263,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_deep",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13308,
+    "inverse": 8928,
+    "ms": 44.240874995011836,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_deep",
+    "suite": 2,
+    "seed": 3601,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 130,
+    "operations": 4380,
+    "inverse": 3240,
+    "ms": 18.745541980024427,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_square",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 5010,
+    "inverse": 0,
+    "ms": 30.37616703659296,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_square",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "join",
+    "correct": true,
+    "candidates": 72,
+    "operations": 2130,
+    "inverse": 1536,
+    "ms": 8.232625026721507,
+    "expression": "MUL(SUB(SUB(VAR('x'), CONST(2)), CONST(3)), SUB(SUB(VAR('x'), CONST(2)), CONST(3)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 82,
+        "op": "MUL",
+        "anchor": "SUB(SUB(VAR('x'), CONST(2)), CONST(3))",
+        "required": [
+          "-3",
+          "7",
+          "-10",
+          "-8",
+          "-3",
+          "-3"
+        ],
+        "match": "SUB(SUB(VAR('x'), CONST(2)), CONST(3))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_square",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 72,
+    "operations": 2130,
+    "inverse": 1536,
+    "ms": 13.055874966084957,
+    "expression": "MUL(SUB(SUB(VAR('x'), CONST(2)), CONST(3)), SUB(SUB(VAR('x'), CONST(2)), CONST(3)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 82,
+        "op": "MUL",
+        "anchor": "SUB(SUB(VAR('x'), CONST(2)), CONST(3))",
+        "required": [
+          "-3",
+          "7",
+          "-10",
+          "-8",
+          "-3",
+          "-3"
+        ],
+        "match": "SUB(SUB(VAR('x'), CONST(2)), CONST(3))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_sum_product",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 44.136084034107625,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_sum_product",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "join",
+    "correct": true,
+    "candidates": 23,
+    "operations": 714,
+    "inverse": 594,
+    "ms": 3.2585409935563803,
+    "expression": "SUB(MUL(VAR('x'), VAR('x')), MUL(VAR('y'), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 21,
+        "op": "SUB",
+        "anchor": "MUL(VAR('y'), VAR('y'))",
+        "required": [
+          "0",
+          "144",
+          "81",
+          "0",
+          "4",
+          "25"
+        ],
+        "match": "MUL(VAR('x'), VAR('x'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_sum_product",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 23,
+    "operations": 714,
+    "inverse": 594,
+    "ms": 3.3543749595992267,
+    "expression": "SUB(MUL(VAR('x'), VAR('x')), MUL(VAR('y'), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 21,
+        "op": "SUB",
+        "anchor": "MUL(VAR('y'), VAR('y'))",
+        "required": [
+          "0",
+          "144",
+          "81",
+          "0",
+          "4",
+          "25"
+        ],
+        "match": "MUL(VAR('x'), VAR('x'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_ratio",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 41.39491595560685,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_ratio",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13308,
+    "inverse": 8928,
+    "ms": 41.38733400031924,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_ratio",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 130,
+    "operations": 4380,
+    "inverse": 3240,
+    "ms": 20.221083017531782,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_reused",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 29.479291988536716,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_reused",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "join",
+    "correct": true,
+    "candidates": 42,
+    "operations": 1374,
+    "inverse": 1140,
+    "ms": 5.477625003550202,
+    "expression": "MUL(ADD(CONST(2), VAR('y')), SUB(VAR('x'), CONST(3)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 50,
+        "op": "MUL",
+        "anchor": "ADD(CONST(2), VAR('y'))",
+        "required": [
+          "-3",
+          "9",
+          "-4",
+          "4",
+          "1",
+          "1"
+        ],
+        "match": "SUB(VAR('x'), CONST(3))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_reused",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 42,
+    "operations": 1374,
+    "inverse": 1140,
+    "ms": 6.364458007737994,
+    "expression": "MUL(ADD(CONST(2), VAR('y')), SUB(VAR('x'), CONST(3)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 50,
+        "op": "MUL",
+        "anchor": "ADD(CONST(2), VAR('y'))",
+        "required": [
+          "-3",
+          "9",
+          "-4",
+          "4",
+          "1",
+          "1"
+        ],
+        "match": "SUB(VAR('x'), CONST(3))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_composed",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4410,
+    "inverse": 0,
+    "ms": 34.30474997730926,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_composed",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13194,
+    "inverse": 8784,
+    "ms": 42.588916956447065,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_composed",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 133,
+    "operations": 4410,
+    "inverse": 3204,
+    "ms": 12.00416701612994,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_reciprocal",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 5010,
+    "inverse": 0,
+    "ms": 29.258166963700205,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_reciprocal",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "join",
+    "correct": true,
+    "candidates": 117,
+    "operations": 3750,
+    "inverse": 2622,
+    "ms": 12.625999981537461,
+    "expression": "DIV(ADD(ADD(CONST(1), CONST(3)), VAR('x')), SUB(VAR('x'), CONST(2)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 132,
+        "op": "DIV",
+        "anchor": "ADD(ADD(CONST(1), CONST(3)), VAR('x'))",
+        "required": [
+          "5",
+          "-5",
+          "-3",
+          "-3",
+          "10",
+          "2"
+        ],
+        "match": "SUB(VAR('x'), CONST(2))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_reciprocal",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 117,
+    "operations": 3750,
+    "inverse": 2622,
+    "ms": 13.113208988215774,
+    "expression": "DIV(ADD(ADD(CONST(1), CONST(3)), VAR('x')), SUB(VAR('x'), CONST(2)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 132,
+        "op": "DIV",
+        "anchor": "ADD(ADD(CONST(1), CONST(3)), VAR('x'))",
+        "required": [
+          "5",
+          "-5",
+          "-3",
+          "-3",
+          "10",
+          "2"
+        ],
+        "match": "SUB(VAR('x'), CONST(2))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_branch",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 26.733208971563727,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_branch",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "join",
+    "correct": true,
+    "candidates": 63,
+    "operations": 1926,
+    "inverse": 1566,
+    "ms": 6.800000031944364,
+    "expression": "SUB(MUL(VAR('x'), VAR('x')), MUL(CONST(3), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 75,
+        "op": "SUB",
+        "anchor": "MUL(CONST(3), VAR('y'))",
+        "required": [
+          "25",
+          "1",
+          "0",
+          "1",
+          "81",
+          "144"
+        ],
+        "match": "MUL(VAR('x'), VAR('x'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_branch",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 63,
+    "operations": 1926,
+    "inverse": 1566,
+    "ms": 6.3809590064920485,
+    "expression": "SUB(MUL(VAR('x'), VAR('x')), MUL(CONST(3), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 75,
+        "op": "SUB",
+        "anchor": "MUL(CONST(3), VAR('y'))",
+        "required": [
+          "25",
+          "1",
+          "0",
+          "1",
+          "81",
+          "144"
+        ],
+        "match": "MUL(VAR('x'), VAR('x'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_deep",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4410,
+    "inverse": 0,
+    "ms": 25.498750037513673,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_deep",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13194,
+    "inverse": 8784,
+    "ms": 33.94654195290059,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_deep",
+    "suite": 2,
+    "seed": 3602,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 133,
+    "operations": 4410,
+    "inverse": 3204,
+    "ms": 12.157124991063029,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_square",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 5010,
+    "inverse": 0,
+    "ms": 27.809249993879348,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_square",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "join",
+    "correct": true,
+    "candidates": 72,
+    "operations": 2130,
+    "inverse": 1536,
+    "ms": 7.882624980993569,
+    "expression": "MUL(SUB(SUB(VAR('x'), CONST(2)), CONST(3)), SUB(SUB(VAR('x'), CONST(2)), CONST(3)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 82,
+        "op": "MUL",
+        "anchor": "SUB(SUB(VAR('x'), CONST(2)), CONST(3))",
+        "required": [
+          "-10",
+          "-6",
+          "-8",
+          "-10",
+          "-8",
+          "-10"
+        ],
+        "match": "SUB(SUB(VAR('x'), CONST(2)), CONST(3))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_square",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 72,
+    "operations": 2130,
+    "inverse": 1536,
+    "ms": 7.907915976829827,
+    "expression": "MUL(SUB(SUB(VAR('x'), CONST(2)), CONST(3)), SUB(SUB(VAR('x'), CONST(2)), CONST(3)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 82,
+        "op": "MUL",
+        "anchor": "SUB(SUB(VAR('x'), CONST(2)), CONST(3))",
+        "required": [
+          "-10",
+          "-6",
+          "-8",
+          "-10",
+          "-8",
+          "-10"
+        ],
+        "match": "SUB(SUB(VAR('x'), CONST(2)), CONST(3))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_sum_product",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4410,
+    "inverse": 0,
+    "ms": 25.31691698823124,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_sum_product",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "join",
+    "correct": true,
+    "candidates": 12,
+    "operations": 258,
+    "inverse": 204,
+    "ms": 0.80204097321257,
+    "expression": "MUL(SUB(VAR('x'), VAR('y')), ADD(VAR('x'), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 7,
+        "op": "MUL",
+        "anchor": "SUB(VAR('x'), VAR('y'))",
+        "required": [
+          "7",
+          "16",
+          "-9",
+          "2",
+          "-1",
+          "9"
+        ],
+        "match": "ADD(VAR('x'), VAR('y'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_sum_product",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 12,
+    "operations": 258,
+    "inverse": 204,
+    "ms": 0.726458034478128,
+    "expression": "MUL(SUB(VAR('x'), VAR('y')), ADD(VAR('x'), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 7,
+        "op": "MUL",
+        "anchor": "SUB(VAR('x'), VAR('y'))",
+        "required": [
+          "7",
+          "16",
+          "-9",
+          "2",
+          "-1",
+          "9"
+        ],
+        "match": "ADD(VAR('x'), VAR('y'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_ratio",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4380,
+    "inverse": 0,
+    "ms": 24.789916002191603,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_ratio",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13308,
+    "inverse": 8928,
+    "ms": 35.455457982607186,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_ratio",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 130,
+    "operations": 4380,
+    "inverse": 3240,
+    "ms": 12.387041002511978,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_reused",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4350,
+    "inverse": 0,
+    "ms": 26.219792023766786,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_reused",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "join",
+    "correct": true,
+    "candidates": 45,
+    "operations": 1464,
+    "inverse": 1212,
+    "ms": 4.92645800113678,
+    "expression": "MUL(ADD(CONST(2), VAR('y')), SUB(VAR('x'), CONST(3)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 50,
+        "op": "MUL",
+        "anchor": "ADD(CONST(2), VAR('y'))",
+        "required": [
+          "-8",
+          "1",
+          "-1",
+          "-1",
+          "4",
+          "-6"
+        ],
+        "match": "SUB(VAR('x'), CONST(3))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_reused",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 45,
+    "operations": 1464,
+    "inverse": 1212,
+    "ms": 4.7554170014336705,
+    "expression": "MUL(ADD(CONST(2), VAR('y')), SUB(VAR('x'), CONST(3)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 50,
+        "op": "MUL",
+        "anchor": "ADD(CONST(2), VAR('y'))",
+        "required": [
+          "-8",
+          "1",
+          "-1",
+          "-1",
+          "4",
+          "-6"
+        ],
+        "match": "SUB(VAR('x'), CONST(3))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_composed",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4350,
+    "inverse": 0,
+    "ms": 26.956209039781243,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_composed",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13530,
+    "inverse": 9180,
+    "ms": 38.89154200442135,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_composed",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 128,
+    "operations": 4350,
+    "inverse": 3264,
+    "ms": 12.56025000475347,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_reciprocal",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 5364,
+    "inverse": 0,
+    "ms": 31.030124984681606,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_reciprocal",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "join",
+    "correct": true,
+    "candidates": 106,
+    "operations": 3426,
+    "inverse": 2406,
+    "ms": 11.347000021487474,
+    "expression": "DIV(ADD(ADD(CONST(1), CONST(3)), VAR('x')), SUB(VAR('x'), CONST(2)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 132,
+        "op": "DIV",
+        "anchor": "ADD(ADD(CONST(1), CONST(3)), VAR('x'))",
+        "required": [
+          "-2",
+          "2",
+          "2",
+          "10",
+          "-3",
+          "-5"
+        ],
+        "match": "SUB(VAR('x'), CONST(2))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_reciprocal",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 106,
+    "operations": 3426,
+    "inverse": 2406,
+    "ms": 11.475207982584834,
+    "expression": "DIV(ADD(ADD(CONST(1), CONST(3)), VAR('x')), SUB(VAR('x'), CONST(2)))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 132,
+        "op": "DIV",
+        "anchor": "ADD(ADD(CONST(1), CONST(3)), VAR('x'))",
+        "required": [
+          "-2",
+          "2",
+          "2",
+          "10",
+          "-3",
+          "-5"
+        ],
+        "match": "SUB(VAR('x'), CONST(2))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_branch",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4350,
+    "inverse": 0,
+    "ms": 26.858625002205372,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_branch",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "join",
+    "correct": true,
+    "candidates": 67,
+    "operations": 2058,
+    "inverse": 1674,
+    "ms": 7.351874955929816,
+    "expression": "SUB(MUL(VAR('x'), VAR('x')), MUL(CONST(3), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 75,
+        "op": "SUB",
+        "anchor": "MUL(CONST(3), VAR('y'))",
+        "required": [
+          "4",
+          "1",
+          "1",
+          "81",
+          "1",
+          "144"
+        ],
+        "match": "MUL(VAR('x'), VAR('x'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_branch",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": true,
+    "candidates": 67,
+    "operations": 2058,
+    "inverse": 1674,
+    "ms": 7.2192500228993595,
+    "expression": "SUB(MUL(VAR('x'), VAR('x')), MUL(CONST(3), VAR('y')))",
+    "trace": [
+      {
+        "kind": "residual_join",
+        "step": 75,
+        "op": "SUB",
+        "anchor": "MUL(CONST(3), VAR('y'))",
+        "required": [
+          "4",
+          "1",
+          "1",
+          "81",
+          "1",
+          "144"
+        ],
+        "match": "MUL(VAR('x'), VAR('x'))",
+        "hit": true
+      }
+    ]
+  },
+  {
+    "task": "v2_deep",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "baseline",
+    "correct": false,
+    "candidates": 400,
+    "operations": 4350,
+    "inverse": 0,
+    "ms": 27.70129102282226,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_deep",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "join",
+    "correct": false,
+    "candidates": 400,
+    "operations": 13530,
+    "inverse": 9180,
+    "ms": 39.49062502942979,
+    "expression": null,
+    "trace": []
+  },
+  {
+    "task": "v2_deep",
+    "suite": 2,
+    "seed": 3603,
+    "mode": "matched",
+    "correct": false,
+    "candidates": 128,
+    "operations": 4350,
+    "inverse": 3264,
+    "ms": 12.265916971955448,
+    "expression": null,
+    "trace": []
+  }
+]

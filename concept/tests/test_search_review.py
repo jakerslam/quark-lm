@@ -34,3 +34,17 @@ class SearchReviewTests(unittest.TestCase):
         _, work = solver.solve([({"x": 1}, 1)], ("x",))
         self.assertEqual(work.retrieved_ids, [998])
         self.assertEqual(solver.blocked.call_count, 2)
+
+    def test_exact_complement_recombines_two_branches(self):
+        from fractions import Fraction
+        from concept.tokens.unified_scheduler import UnifiedScheduler
+        from concept.tokens.constructive_reasoner import Work
+        from concept.quantitative.engine import eval_math_expr
+        demos = [({"x": x, "y": y}, Fraction((x+2)*(y+3)))
+                 for x,y in ((1,2),(3,5),(6,4),(7,8),(9,2))]
+        work = Work(400, 100000)
+        expr, metrics = UnifiedScheduler(residual_join=True).solve(
+            demos, ("x", "y"), "number", work)
+        self.assertEqual(eval_math_expr(expr, {"x": 11, "y": 13}), 208)
+        self.assertEqual(metrics.trace[-1]["kind"], "residual_join")
+        self.assertGreater(work.inverse_ops, 0)
