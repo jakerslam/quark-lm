@@ -1,0 +1,7 @@
+{
+  "total_acquisition_candidates": 1151,
+  "fresh_eval_candidates_per_task": 500,
+  "recursive_eval_candidates_per_task": 32,
+  "savings_per_reuse_candidates": 468,
+  "estimated_break_even_reuses": 2.46
+}

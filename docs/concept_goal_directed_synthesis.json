@@ -1,0 +1,10 @@
+{
+  "tasks_tested": 40,
+  "blind_bfs_solved": 40,
+  "blind_bfs_candidates": 3563,
+  "goal_directed_solved": 40,
+  "goal_directed_candidates": 2093,
+  "candidate_reduction_factor": 1.702,
+  "fallback_count": 33,
+  "excluded_solutions": 0
+}

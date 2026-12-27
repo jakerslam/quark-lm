@@ -1,0 +1,40 @@
+{
+  "C_empty_lib": {
+    "tasks": 50,
+    "budget": 1000,
+    "goal_directed": false,
+    "lib_tokens": 0,
+    "solved": 6,
+    "solve_rate": 0.12,
+    "solved_using_acquired_tokens": 0,
+    "solved_ids": [
+      "1f85a75f",
+      "3af2c5a8",
+      "68b16354",
+      "8be77c9e",
+      "be94b721",
+      "c8f0f002"
+    ],
+    "total_candidates": 31564,
+    "elapsed_seconds": 9.143
+  },
+  "E_recursive_goal_directed": {
+    "tasks": 50,
+    "budget": 1000,
+    "goal_directed": true,
+    "lib_tokens": 2,
+    "solved": 6,
+    "solve_rate": 0.12,
+    "solved_using_acquired_tokens": 0,
+    "solved_ids": [
+      "1f85a75f",
+      "3af2c5a8",
+      "68b16354",
+      "8be77c9e",
+      "be94b721",
+      "c8f0f002"
+    ],
+    "total_candidates": 33006,
+    "elapsed_seconds": 6.01
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "checkpoints": [
+    0,
+    10,
+    30,
+    100
+  ],
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "heldout_tasks": 12,
+  "curve": [
+    {
+      "episodes": 0,
+      "mean_heldout_acc_b25": 1.0,
+      "mean_cands_per_task": 21.5,
+      "mean_acquired_tokens": 0.0,
+      "mean_cumulative_acq_cands": 0.0
+    },
+    {
+      "episodes": 10,
+      "mean_heldout_acc_b25": 0.7222,
+      "mean_cands_per_task": 21.78,
+      "mean_acquired_tokens": 0.67,
+      "mean_cumulative_acq_cands": 226.0
+    },
+    {
+      "episodes": 30,
+      "mean_heldout_acc_b25": 0.7222,
+      "mean_cands_per_task": 21.78,
+      "mean_acquired_tokens": 0.67,
+      "mean_cumulative_acq_cands": 647.7
+    },
+    {
+      "episodes": 100,
+      "mean_heldout_acc_b25": 0.7222,
+      "mean_cands_per_task": 21.78,
+      "mean_acquired_tokens": 0.67,
+      "mean_cumulative_acq_cands": 2147.3
+    }
+  ]
+}

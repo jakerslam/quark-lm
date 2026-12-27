@@ -125,15 +125,28 @@ def synthesize_compositional(
     bind_cols = changed_cols if changed_cols else all_cols
 
     if token_lib is not None:
-        toks = sorted(token_lib.tokens.values(), key=lambda t: (-token_lib.dependency_depth(t.immutable_id), -t.uses, t.immutable_id))
+        def _tok_priority(t: CognitiveToken) -> tuple:
+            vtypes = tuple(vt for _, vt in t.template.variables_typed())
+            # Prefer concrete color-parameterized tokens before broader op-parameterized ones
+            is_op_param = int("op" in vtypes)
+            return (is_op_param, -token_lib.dependency_depth(t.immutable_id), -t.uses, t.immutable_id)
+        toks = sorted(token_lib.tokens.values(), key=_tok_priority)
         b.retrievals += 1
         for tok in toks:
             if len(tok.param_names) == 0:
                 atoms.append(ExprNode("CALL", (tok.immutable_id,)))
             elif len(tok.param_names) == 1:
-                for c in bind_cols:
-                    b.parameter_bindings += 1
-                    atoms.append(ExprNode("CALL", (tok.immutable_id, c)))
+                vtypes = dict(tok.template.variables_typed())
+                ptype = vtypes.get(tok.param_names[0], "any")
+                if ptype == "color":
+                    for c in bind_cols:
+                        b.parameter_bindings += 1
+                        atoms.append(ExprNode("CALL", (tok.immutable_id, c)))
+                elif ptype == "op":
+                    op_pool = ("rot90", "rot180", "rot270", "flip_h", "flip_v", "transpose") if tok.template.op == "APPLY" else prim_names
+                    for op_n in op_pool:
+                        b.parameter_bindings += 1
+                        atoms.append(ExprNode("CALL", (tok.immutable_id, op_n)))
 
     # Global primitive ops
     for op in prim_names:

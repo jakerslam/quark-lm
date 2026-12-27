@@ -1,0 +1,258 @@
+{
+  "cycle": "autoresearch_cycle_15",
+  "goal_directed_synthesis": {
+    "tasks_tested": 40,
+    "blind_bfs_solved": 40,
+    "blind_bfs_candidates": 3563,
+    "goal_directed_solved": 40,
+    "goal_directed_candidates": 2093,
+    "candidate_reduction_factor": 1.702,
+    "fallback_count": 33,
+    "excluded_solutions": 0
+  },
+  "recursive_vs_flat": {
+    "recursive_tokens": 2,
+    "recursive_total_ast_nodes": 11,
+    "recursive_serialized_bytes": 1307,
+    "flattened_total_ast_nodes": 13,
+    "flattened_serialized_bytes": 1517,
+    "ast_node_compression_pct": 15.38,
+    "byte_compression_pct": 13.84,
+    "unseen_c8_recursive_solved": false,
+    "unseen_c8_recursive_cands": 32,
+    "unseen_c8_flat_solved": false,
+    "unseen_c8_flat_cands": 32,
+    "unseen_c8_fresh_depth3_solved": false,
+    "unseen_c8_fresh_depth3_cands": 500
+  },
+  "acquisition_break_even": {
+    "total_acquisition_candidates": 1151,
+    "fresh_eval_candidates_per_task": 500,
+    "recursive_eval_candidates_per_task": 32,
+    "savings_per_reuse_candidates": 468,
+    "estimated_break_even_reuses": 2.46
+  },
+  "cognitive_scaling": {
+    "checkpoints": [
+      0,
+      10,
+      30,
+      100
+    ],
+    "seeds": [
+      11,
+      22,
+      33
+    ],
+    "heldout_tasks": 12,
+    "curve": [
+      {
+        "episodes": 0,
+        "mean_heldout_acc_b25": 1.0,
+        "mean_cands_per_task": 21.5,
+        "mean_acquired_tokens": 0.0,
+        "mean_cumulative_acq_cands": 0.0
+      },
+      {
+        "episodes": 10,
+        "mean_heldout_acc_b25": 0.7222,
+        "mean_cands_per_task": 21.78,
+        "mean_acquired_tokens": 0.67,
+        "mean_cumulative_acq_cands": 226.0
+      },
+      {
+        "episodes": 30,
+        "mean_heldout_acc_b25": 0.7222,
+        "mean_cands_per_task": 21.78,
+        "mean_acquired_tokens": 0.67,
+        "mean_cumulative_acq_cands": 647.7
+      },
+      {
+        "episodes": 100,
+        "mean_heldout_acc_b25": 0.7222,
+        "mean_cands_per_task": 21.78,
+        "mean_acquired_tokens": 0.67,
+        "mean_cumulative_acq_cands": 2147.3
+      }
+    ]
+  },
+  "arc_ablation": {
+    "C_empty_lib": {
+      "tasks": 50,
+      "budget": 1000,
+      "goal_directed": false,
+      "lib_tokens": 0,
+      "solved": 7,
+      "solve_rate": 0.14,
+      "solved_using_acquired_tokens": 0,
+      "solved_ids": [
+        "00d62c1b",
+        "0520fde7",
+        "25ff71a9",
+        "67a3c6ac",
+        "6d0aefbc",
+        "74dd1130",
+        "b1948b0a"
+      ],
+      "total_candidates": 25540,
+      "elapsed_seconds": 11.828
+    },
+    "D_fixed_macro_lib": {
+      "tasks": 50,
+      "budget": 1000,
+      "goal_directed": false,
+      "lib_tokens": 5,
+      "solved": 7,
+      "solve_rate": 0.14,
+      "solved_using_acquired_tokens": 0,
+      "solved_ids": [
+        "00d62c1b",
+        "0520fde7",
+        "25ff71a9",
+        "67a3c6ac",
+        "6d0aefbc",
+        "74dd1130",
+        "b1948b0a"
+      ],
+      "total_candidates": 29265,
+      "elapsed_seconds": 13.328
+    },
+    "E_recursive_lib": {
+      "tasks": 50,
+      "budget": 1000,
+      "goal_directed": false,
+      "lib_tokens": 2,
+      "solved": 7,
+      "solve_rate": 0.14,
+      "solved_using_acquired_tokens": 0,
+      "solved_ids": [
+        "00d62c1b",
+        "0520fde7",
+        "25ff71a9",
+        "67a3c6ac",
+        "6d0aefbc",
+        "74dd1130",
+        "b1948b0a"
+      ],
+      "total_candidates": 27651,
+      "elapsed_seconds": 13.941
+    },
+    "E_goal_directed": {
+      "tasks": 50,
+      "budget": 1000,
+      "goal_directed": true,
+      "lib_tokens": 2,
+      "solved": 7,
+      "solve_rate": 0.14,
+      "solved_using_acquired_tokens": 0,
+      "solved_ids": [
+        "00d62c1b",
+        "0520fde7",
+        "25ff71a9",
+        "67a3c6ac",
+        "6d0aefbc",
+        "74dd1130",
+        "b1948b0a"
+      ],
+      "total_candidates": 27634,
+      "elapsed_seconds": 15.941
+    }
+  },
+  "inference_scaling": {
+    "split": "dev50",
+    "curve": [
+      {
+        "budget": 100,
+        "solved": 4,
+        "solve_rate": 0.08,
+        "total_candidates": 4640
+      },
+      {
+        "budget": 500,
+        "solved": 6,
+        "solve_rate": 0.12,
+        "total_candidates": 20239
+      },
+      {
+        "budget": 1000,
+        "solved": 7,
+        "solve_rate": 0.14,
+        "total_candidates": 27634
+      },
+      {
+        "budget": 5000,
+        "solved": 7,
+        "solve_rate": 0.14,
+        "total_candidates": 43561
+      }
+    ]
+  },
+  "arc_heldout_v3": {
+    "C_empty_lib": {
+      "tasks": 50,
+      "budget": 1000,
+      "goal_directed": false,
+      "lib_tokens": 0,
+      "solved": 6,
+      "solve_rate": 0.12,
+      "solved_using_acquired_tokens": 0,
+      "solved_ids": [
+        "1f85a75f",
+        "3af2c5a8",
+        "68b16354",
+        "8be77c9e",
+        "be94b721",
+        "c8f0f002"
+      ],
+      "total_candidates": 31564,
+      "elapsed_seconds": 9.143
+    },
+    "E_recursive_goal_directed": {
+      "tasks": 50,
+      "budget": 1000,
+      "goal_directed": true,
+      "lib_tokens": 2,
+      "solved": 6,
+      "solve_rate": 0.12,
+      "solved_using_acquired_tokens": 0,
+      "solved_ids": [
+        "1f85a75f",
+        "3af2c5a8",
+        "68b16354",
+        "8be77c9e",
+        "be94b721",
+        "c8f0f002"
+      ],
+      "total_candidates": 33006,
+      "elapsed_seconds": 6.01
+    }
+  },
+  "macbook_profile_v7": {
+    "machine": "arm64",
+    "cpu_count": 11,
+    "library_json_bytes": 1307,
+    "runs": [
+      {
+        "solve_ms": 60.7,
+        "peak_rss_mib": 20.53,
+        "solved": false,
+        "torch": false
+      },
+      {
+        "solve_ms": 39.0,
+        "peak_rss_mib": 20.53,
+        "solved": false,
+        "torch": false
+      },
+      {
+        "solve_ms": 44.06,
+        "peak_rss_mib": 20.73,
+        "solved": false,
+        "torch": false
+      }
+    ],
+    "median_solve_ms": 44.06,
+    "median_peak_rss_mib": 20.53,
+    "torch_imported": false
+  }
+}

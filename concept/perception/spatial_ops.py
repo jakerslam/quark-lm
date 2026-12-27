@@ -221,6 +221,8 @@ def apply_object_masked(
     h, w = len(g), len(g[0])
     extracted = tuple(tuple(v if v == target_color else 0 for v in row) for row in g)
     transformed = fn(extracted)
+    if isinstance(transformed, InvalidOperation):
+        return transformed
     if not transformed or len(transformed) != h or len(transformed[0]) != w:
         return InvalidOperation("dimension_mismatch_in_masked_apply")
     out = []

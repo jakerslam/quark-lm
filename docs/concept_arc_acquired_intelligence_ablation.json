@@ -1,0 +1,82 @@
+{
+  "C_empty_lib": {
+    "tasks": 50,
+    "budget": 1000,
+    "goal_directed": false,
+    "lib_tokens": 0,
+    "solved": 7,
+    "solve_rate": 0.14,
+    "solved_using_acquired_tokens": 0,
+    "solved_ids": [
+      "00d62c1b",
+      "0520fde7",
+      "25ff71a9",
+      "67a3c6ac",
+      "6d0aefbc",
+      "74dd1130",
+      "b1948b0a"
+    ],
+    "total_candidates": 25540,
+    "elapsed_seconds": 11.828
+  },
+  "D_fixed_macro_lib": {
+    "tasks": 50,
+    "budget": 1000,
+    "goal_directed": false,
+    "lib_tokens": 5,
+    "solved": 7,
+    "solve_rate": 0.14,
+    "solved_using_acquired_tokens": 0,
+    "solved_ids": [
+      "00d62c1b",
+      "0520fde7",
+      "25ff71a9",
+      "67a3c6ac",
+      "6d0aefbc",
+      "74dd1130",
+      "b1948b0a"
+    ],
+    "total_candidates": 29265,
+    "elapsed_seconds": 13.328
+  },
+  "E_recursive_lib": {
+    "tasks": 50,
+    "budget": 1000,
+    "goal_directed": false,
+    "lib_tokens": 2,
+    "solved": 7,
+    "solve_rate": 0.14,
+    "solved_using_acquired_tokens": 0,
+    "solved_ids": [
+      "00d62c1b",
+      "0520fde7",
+      "25ff71a9",
+      "67a3c6ac",
+      "6d0aefbc",
+      "74dd1130",
+      "b1948b0a"
+    ],
+    "total_candidates": 27651,
+    "elapsed_seconds": 13.941
+  },
+  "E_goal_directed": {
+    "tasks": 50,
+    "budget": 1000,
+    "goal_directed": true,
+    "lib_tokens": 2,
+    "solved": 7,
+    "solve_rate": 0.14,
+    "solved_using_acquired_tokens": 0,
+    "solved_ids": [
+      "00d62c1b",
+      "0520fde7",
+      "25ff71a9",
+      "67a3c6ac",
+      "6d0aefbc",
+      "74dd1130",
+      "b1948b0a"
+    ],
+    "total_candidates": 27634,
+    "elapsed_seconds": 15.941
+  }
+}

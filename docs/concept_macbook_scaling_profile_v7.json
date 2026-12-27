@@ -1,0 +1,28 @@
+{
+  "machine": "arm64",
+  "cpu_count": 11,
+  "library_json_bytes": 1307,
+  "runs": [
+    {
+      "solve_ms": 60.7,
+      "peak_rss_mib": 20.53,
+      "solved": false,
+      "torch": false
+    },
+    {
+      "solve_ms": 39.0,
+      "peak_rss_mib": 20.53,
+      "solved": false,
+      "torch": false
+    },
+    {
+      "solve_ms": 44.06,
+      "peak_rss_mib": 20.73,
+      "solved": false,
+      "torch": false
+    }
+  ],
+  "median_solve_ms": 44.06,
+  "median_peak_rss_mib": 20.53,
+  "torch_imported": false
+}

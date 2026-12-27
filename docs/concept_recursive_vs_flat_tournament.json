@@ -1,0 +1,15 @@
+{
+  "recursive_tokens": 2,
+  "recursive_total_ast_nodes": 11,
+  "recursive_serialized_bytes": 1307,
+  "flattened_total_ast_nodes": 13,
+  "flattened_serialized_bytes": 1517,
+  "ast_node_compression_pct": 15.38,
+  "byte_compression_pct": 13.84,
+  "unseen_c8_recursive_solved": false,
+  "unseen_c8_recursive_cands": 32,
+  "unseen_c8_flat_solved": false,
+  "unseen_c8_flat_cands": 32,
+  "unseen_c8_fresh_depth3_solved": false,
+  "unseen_c8_fresh_depth3_cands": 500
+}

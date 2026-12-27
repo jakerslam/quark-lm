@@ -807,6 +807,35 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertEqual(len(matches), 1)
         self.assertEqual(len(um_in), 1)
 
+    def test_autoresearch_cycle15_goal_directed_and_ranker(self) -> None:
+        from concept.perception.spatial_ops import SearchBudget
+        from concept.tokens.anti_unify import ExprNode
+        from concept.tokens.compositional_solver import eval_expr_strict
+        from concept.tokens.goal_directed_solver import (
+            derive_effect_signatures,
+            order_ops_goal_directed,
+            solve_goal_directed,
+        )
+        from concept.tokens.neural_ranker import extract_demo_features
+
+        prims = ("rot90", "flip_h", "tile_2x2", "crop_nonzero", "transpose")
+        sigs = derive_effect_signatures(prims, n_probes=8, seed=777)
+        self.assertTrue(sigs["tile_2x2"].expands_h)
+        self.assertTrue(sigs["tile_2x2"].expands_w)
+        self.assertTrue(sigs["rot90"].swaps_hw)
+        self.assertTrue(sigs["flip_h"].preserves_dims)
+
+        g = ((1, 2), (3, 0))
+        o = eval_expr_strict(ExprNode("PRIM", ("tile_2x2",)), g)
+        ordered, n_pri = order_ops_goal_directed([(g, o)], prims, sigs)
+        self.assertEqual(ordered[0], "tile_2x2")
+        self.assertGreaterEqual(n_pri, 1)
+
+        res, used_fb = solve_goal_directed([(g, o)], g, sigs, prim_names=prims, include_masked=False, max_depth=1, budget=SearchBudget(max_candidates=20))
+        self.assertEqual(res.predicted, o)
+        self.assertFalse(used_fb)
+        self.assertEqual(len(extract_demo_features([(g, o)])), 16)
+
 
 if __name__ == "__main__":
     unittest.main()
