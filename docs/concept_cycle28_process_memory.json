@@ -1,0 +1,235 @@
+{
+  "method": "Independent processes, including interpreter, library loading, index construction and one offset query. Cold seconds exclude interpreter startup. Three trials per condition.",
+  "rows": [
+    {
+      "median_cold_seconds": 0.006726541992975399,
+      "median_peak_rss_bytes": 27557888,
+      "mode": "A_foundational",
+      "size": 100,
+      "trials": [
+        {
+          "cold_seconds": 0.009251000010408461,
+          "correct": false,
+          "peak_rss_bytes": 27557888
+        },
+        {
+          "cold_seconds": 0.006602375011425465,
+          "correct": false,
+          "peak_rss_bytes": 27557888
+        },
+        {
+          "cold_seconds": 0.006726541992975399,
+          "correct": false,
+          "peak_rss_bytes": 27705344
+        }
+      ]
+    },
+    {
+      "median_cold_seconds": 0.006991292000748217,
+      "median_peak_rss_bytes": 27672576,
+      "mode": "B_flat",
+      "size": 100,
+      "trials": [
+        {
+          "cold_seconds": 0.006991292000748217,
+          "correct": false,
+          "peak_rss_bytes": 27738112
+        },
+        {
+          "cold_seconds": 0.0068561669904738665,
+          "correct": false,
+          "peak_rss_bytes": 27672576
+        },
+        {
+          "cold_seconds": 0.007035874994471669,
+          "correct": false,
+          "peak_rss_bytes": 27656192
+        }
+      ]
+    },
+    {
+      "median_cold_seconds": 0.010994000011123717,
+      "median_peak_rss_bytes": 27885568,
+      "mode": "C_cycle27",
+      "size": 100,
+      "trials": [
+        {
+          "cold_seconds": 0.011119917005999014,
+          "correct": false,
+          "peak_rss_bytes": 27885568
+        },
+        {
+          "cold_seconds": 0.010968749993480742,
+          "correct": false,
+          "peak_rss_bytes": 27951104
+        },
+        {
+          "cold_seconds": 0.010994000011123717,
+          "correct": false,
+          "peak_rss_bytes": 27885568
+        }
+      ]
+    },
+    {
+      "median_cold_seconds": 0.0075602500000968575,
+      "median_peak_rss_bytes": 27754496,
+      "mode": "D_lazy",
+      "size": 100,
+      "trials": [
+        {
+          "cold_seconds": 0.0075602500000968575,
+          "correct": false,
+          "peak_rss_bytes": 27656192
+        },
+        {
+          "cold_seconds": 0.0076141250028740615,
+          "correct": false,
+          "peak_rss_bytes": 27754496
+        },
+        {
+          "cold_seconds": 0.007556166994618252,
+          "correct": false,
+          "peak_rss_bytes": 27803648
+        }
+      ]
+    },
+    {
+      "median_cold_seconds": 0.0011928750027436763,
+      "median_peak_rss_bytes": 27820032,
+      "mode": "E_hierarchical",
+      "size": 100,
+      "trials": [
+        {
+          "cold_seconds": 0.0011982909927610308,
+          "correct": true,
+          "peak_rss_bytes": 27590656
+        },
+        {
+          "cold_seconds": 0.0011583750019781291,
+          "correct": true,
+          "peak_rss_bytes": 27820032
+        },
+        {
+          "cold_seconds": 0.0011928750027436763,
+          "correct": true,
+          "peak_rss_bytes": 27820032
+        }
+      ]
+    },
+    {
+      "median_cold_seconds": 0.007270875008543953,
+      "median_peak_rss_bytes": 28098560,
+      "mode": "A_foundational",
+      "size": 1000,
+      "trials": [
+        {
+          "cold_seconds": 0.007270875008543953,
+          "correct": false,
+          "peak_rss_bytes": 27951104
+        },
+        {
+          "cold_seconds": 0.0073777500074356794,
+          "correct": false,
+          "peak_rss_bytes": 28098560
+        },
+        {
+          "cold_seconds": 0.007254500000271946,
+          "correct": false,
+          "peak_rss_bytes": 28098560
+        }
+      ]
+    },
+    {
+      "median_cold_seconds": 0.007665459008421749,
+      "median_peak_rss_bytes": 28229632,
+      "mode": "B_flat",
+      "size": 1000,
+      "trials": [
+        {
+          "cold_seconds": 0.007665459008421749,
+          "correct": false,
+          "peak_rss_bytes": 28065792
+        },
+        {
+          "cold_seconds": 0.007878708012867719,
+          "correct": false,
+          "peak_rss_bytes": 28327936
+        },
+        {
+          "cold_seconds": 0.007573417009552941,
+          "correct": false,
+          "peak_rss_bytes": 28229632
+        }
+      ]
+    },
+    {
+      "median_cold_seconds": 0.05046491700340994,
+      "median_peak_rss_bytes": 29310976,
+      "mode": "C_cycle27",
+      "size": 1000,
+      "trials": [
+        {
+          "cold_seconds": 0.05046491700340994,
+          "correct": false,
+          "peak_rss_bytes": 29310976
+        },
+        {
+          "cold_seconds": 0.05034895800054073,
+          "correct": false,
+          "peak_rss_bytes": 29310976
+        },
+        {
+          "cold_seconds": 0.05050287500489503,
+          "correct": false,
+          "peak_rss_bytes": 29392896
+        }
+      ]
+    },
+    {
+      "median_cold_seconds": 0.013482583017321303,
+      "median_peak_rss_bytes": 29032448,
+      "mode": "D_lazy",
+      "size": 1000,
+      "trials": [
+        {
+          "cold_seconds": 0.013482583017321303,
+          "correct": false,
+          "peak_rss_bytes": 29032448
+        },
+        {
+          "cold_seconds": 0.013354415976209566,
+          "correct": false,
+          "peak_rss_bytes": 29048832
+        },
+        {
+          "cold_seconds": 0.013507791009033099,
+          "correct": false,
+          "peak_rss_bytes": 28917760
+        }
+      ]
+    },
+    {
+      "median_cold_seconds": 0.007214458019006997,
+      "median_peak_rss_bytes": 28884992,
+      "mode": "E_hierarchical",
+      "size": 1000,
+      "trials": [
+        {
+          "cold_seconds": 0.01280104200122878,
+          "correct": true,
+          "peak_rss_bytes": 28884992
+        },
+        {
+          "cold_seconds": 0.007214458019006997,
+          "correct": true,
+          "peak_rss_bytes": 28950528
+        },
+        {
+          "cold_seconds": 0.007180540997069329,
+          "correct": true,
+          "peak_rss_bytes": 28819456
+        }
+      ]
+    }
+  ]
+}

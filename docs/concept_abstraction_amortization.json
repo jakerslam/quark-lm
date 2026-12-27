@@ -1,0 +1,197 @@
+{
+  "method": "Full source acquisition and family discovery divided by median warm time saved. Break-even is meaningful only when both methods solve the task.",
+  "rows": [
+    {
+      "both_correct": false,
+      "estimated_break_even_successful_uses": null,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": 0.01014525000937283,
+      "size": 10,
+      "task": "unseen_offset"
+    },
+    {
+      "both_correct": false,
+      "estimated_break_even_successful_uses": null,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": 0.006410541012883186,
+      "size": 10,
+      "task": "unseen_composition"
+    },
+    {
+      "both_correct": false,
+      "estimated_break_even_successful_uses": null,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": -0.0002385420084465295,
+      "size": 10,
+      "task": "nonlinear"
+    },
+    {
+      "both_correct": false,
+      "estimated_break_even_successful_uses": null,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": 0.0064769159944262356,
+      "size": 10,
+      "task": "historical_100_target"
+    },
+    {
+      "both_correct": false,
+      "estimated_break_even_successful_uses": null,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": 0.017240999004570767,
+      "size": 30,
+      "task": "unseen_offset"
+    },
+    {
+      "both_correct": false,
+      "estimated_break_even_successful_uses": null,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": 0.017501999012893066,
+      "size": 30,
+      "task": "unseen_composition"
+    },
+    {
+      "both_correct": false,
+      "estimated_break_even_successful_uses": null,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": -0.0002864989801310003,
+      "size": 30,
+      "task": "nonlinear"
+    },
+    {
+      "both_correct": false,
+      "estimated_break_even_successful_uses": null,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": 0.006524209020426497,
+      "size": 30,
+      "task": "historical_100_target"
+    },
+    {
+      "both_correct": false,
+      "estimated_break_even_successful_uses": null,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": 0.006706083018798381,
+      "size": 100,
+      "task": "unseen_offset"
+    },
+    {
+      "both_correct": false,
+      "estimated_break_even_successful_uses": null,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": 0.006536375003634021,
+      "size": 100,
+      "task": "unseen_composition"
+    },
+    {
+      "both_correct": false,
+      "estimated_break_even_successful_uses": null,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": -0.00014479202218353748,
+      "size": 100,
+      "task": "nonlinear"
+    },
+    {
+      "both_correct": false,
+      "estimated_break_even_successful_uses": null,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": 0.006629084004089236,
+      "size": 100,
+      "task": "historical_100_target"
+    },
+    {
+      "both_correct": false,
+      "estimated_break_even_successful_uses": null,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": 0.006775375019060448,
+      "size": 300,
+      "task": "unseen_offset"
+    },
+    {
+      "both_correct": false,
+      "estimated_break_even_successful_uses": null,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": 0.006558916997164488,
+      "size": 300,
+      "task": "unseen_composition"
+    },
+    {
+      "both_correct": false,
+      "estimated_break_even_successful_uses": null,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": -8.070800686255097e-05,
+      "size": 300,
+      "task": "nonlinear"
+    },
+    {
+      "both_correct": false,
+      "estimated_break_even_successful_uses": null,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": 0.006600833003176376,
+      "size": 300,
+      "task": "historical_100_target"
+    },
+    {
+      "both_correct": false,
+      "estimated_break_even_successful_uses": null,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": 0.0067439590056892484,
+      "size": 1000,
+      "task": "unseen_offset"
+    },
+    {
+      "both_correct": false,
+      "estimated_break_even_successful_uses": null,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": 0.00666929199360311,
+      "size": 1000,
+      "task": "unseen_composition"
+    },
+    {
+      "both_correct": false,
+      "estimated_break_even_successful_uses": null,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": 4.129199078306556e-05,
+      "size": 1000,
+      "task": "nonlinear"
+    },
+    {
+      "both_correct": false,
+      "estimated_break_even_successful_uses": null,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": 0.006693040981190279,
+      "size": 1000,
+      "task": "historical_100_target"
+    },
+    {
+      "both_correct": true,
+      "estimated_break_even_successful_uses": 9255,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": 6.290996680036187e-06,
+      "size": 0,
+      "task": "cycle27_target_D_vs_E"
+    },
+    {
+      "both_correct": true,
+      "estimated_break_even_successful_uses": 17,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": 0.003521041013300419,
+      "size": 10,
+      "task": "cycle27_target_D_vs_E"
+    },
+    {
+      "both_correct": true,
+      "estimated_break_even_successful_uses": 17,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": 0.003527832974214107,
+      "size": 30,
+      "task": "cycle27_target_D_vs_E"
+    },
+    {
+      "both_correct": true,
+      "estimated_break_even_successful_uses": 17,
+      "full_family_acquisition_seconds": 0.058222124993335456,
+      "measured_warm_saving_seconds": 0.003586707985959947,
+      "size": 100,
+      "task": "cycle27_target_D_vs_E"
+    }
+  ]
+}

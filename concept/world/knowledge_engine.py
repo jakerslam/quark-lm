@@ -538,6 +538,7 @@ class MultiDomainKnowledgeEngine:
             if isinstance(out_raw, (MathError, bool)):
                 missing_all.append(f"exec_error:{out_raw}")
                 continue
+            toks_used.extend(value.split("(", 1)[0] for op, value in call_trace if op == "CALL")
 
             out_qty = ExactQty(out_raw, p.output_unit, "derived_conclusion")
             step = {

@@ -1,0 +1,31 @@
+{
+  "acquisition_seconds": 0.058222124993335456,
+  "discovery": {
+    "groups_considered": 3,
+    "promoted": [
+      {
+        "id": "tok:family:23b437c37d188bda",
+        "new_nodes_with_bindings": 6,
+        "old_nodes": 9
+      },
+      {
+        "id": "tok:family:dd60eba7f8ea2b87",
+        "new_nodes_with_bindings": 6,
+        "old_nodes": 9
+      },
+      {
+        "id": "tok:family:8ba778a725dbad85",
+        "new_nodes_with_bindings": 11,
+        "old_nodes": 15
+      }
+    ]
+  },
+  "discovery_seconds": 0.0006482080207206309,
+  "persistent_bytes": 8996,
+  "storage": {
+    "family_library_bytes": 8996,
+    "instance_templates_rewritten": 0,
+    "note": "Specific templates are retained. Node savings are a projected shared encoding, not actual file compression.",
+    "source_library_bytes": 4940
+  }
+}

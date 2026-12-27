@@ -1,0 +1,641 @@
+{
+  "design": "Supplemental controlled family-binding forks. Same downstream search and budgets.",
+  "rows": [
+    {
+      "acquisition_budget": {
+        "bindings": 0,
+        "call_execs": 6,
+        "candidates": 600,
+        "constructed": 0,
+        "descriptors": 0,
+        "elapsed_seconds": 0.057376166980247945,
+        "evaluated": 0,
+        "evaluation_seconds": 0.0,
+        "generation_seconds": 0.0,
+        "peak_bank": 0,
+        "primitive_execs": 3,
+        "primitives": 50000,
+        "promotions": 0,
+        "pruned": 0,
+        "recursive_calls": 3,
+        "replacements": 0,
+        "retrievals": 0,
+        "validations": 0
+      },
+      "acquisition_seconds": 0.00017312500858679414,
+      "binding": {
+        "binding": {
+          "parameter_0": "17"
+        },
+        "family": "tok:family:23b437c37d188bda",
+        "status": "unique"
+      },
+      "comparisons": {
+        "control": {
+          "budget": {
+            "bindings": 40,
+            "call_execs": 760,
+            "candidates": 600,
+            "constructed": 600,
+            "descriptors": 0,
+            "elapsed_seconds": 0.018403416994260624,
+            "evaluated": 600,
+            "evaluation_seconds": 0.014412596181500703,
+            "generation_seconds": 0.0011673848202917725,
+            "peak_bank": 310,
+            "primitive_execs": 3960,
+            "primitives": 50000,
+            "promotions": 0,
+            "pruned": 396,
+            "recursive_calls": 0,
+            "replacements": 13,
+            "retrievals": 1,
+            "validations": 0
+          },
+          "correct": false,
+          "expression": null,
+          "new_token_executed": false,
+          "trace": []
+        },
+        "fork": {
+          "budget": {
+            "bindings": 40,
+            "call_execs": 1120,
+            "candidates": 600,
+            "constructed": 600,
+            "descriptors": 0,
+            "elapsed_seconds": 0.01889716600999236,
+            "evaluated": 600,
+            "evaluation_seconds": 0.015619723300915211,
+            "generation_seconds": 0.00044984262785874307,
+            "peak_bank": 322,
+            "primitive_execs": 3960,
+            "primitives": 50000,
+            "promotions": 0,
+            "pruned": 389,
+            "recursive_calls": 240,
+            "replacements": 11,
+            "retrievals": 1,
+            "validations": 0
+          },
+          "correct": false,
+          "expression": null,
+          "new_token_executed": false,
+          "trace": []
+        }
+      },
+      "exploratory_shallow_followup": {
+        "control": {
+          "budget": {
+            "bindings": 0,
+            "call_execs": 1980,
+            "candidates": 600,
+            "constructed": 600,
+            "descriptors": 0,
+            "elapsed_seconds": 0.01771758301765658,
+            "evaluated": 600,
+            "evaluation_seconds": 0.017224454291863367,
+            "generation_seconds": 0.00020415920880623162,
+            "peak_bank": 0,
+            "primitive_execs": 4296,
+            "primitives": 50000,
+            "promotions": 0,
+            "pruned": 0,
+            "recursive_calls": 0,
+            "replacements": 0,
+            "retrievals": 0,
+            "validations": 0
+          },
+          "correct": false,
+          "expression": null,
+          "new_token_executed": false,
+          "trace": []
+        },
+        "fork": {
+          "budget": {
+            "bindings": 0,
+            "call_execs": 150,
+            "candidates": 600,
+            "constructed": 123,
+            "descriptors": 0,
+            "elapsed_seconds": 0.0022725410235580057,
+            "evaluated": 123,
+            "evaluation_seconds": 0.0021054610842838883,
+            "generation_seconds": 3.682496026158333e-05,
+            "peak_bank": 0,
+            "primitive_execs": 546,
+            "primitives": 50000,
+            "promotions": 0,
+            "pruned": 0,
+            "recursive_calls": 75,
+            "replacements": 0,
+            "retrievals": 0,
+            "validations": 0
+          },
+          "correct": true,
+          "expression": {
+            "args": [
+              {
+                "args": [
+                  "tok:marginal:17",
+                  {
+                    "args": [
+                      "x"
+                    ],
+                    "op": "VAR"
+                  }
+                ],
+                "op": "CALL"
+              },
+              {
+                "args": [
+                  "y"
+                ],
+                "op": "VAR"
+              }
+            ],
+            "op": "MUL"
+          },
+          "new_token_executed": true,
+          "trace": [
+            [
+              "CALL",
+              "tok:marginal:17(ExprNode(op='VAR', args=('x',)))"
+            ],
+            [
+              "VAR",
+              "x=1/2"
+            ],
+            [
+              "CALL",
+              "tok:family:23b437c37d188bda(1/2,17)"
+            ],
+            [
+              "VAR",
+              "y=9"
+            ],
+            [
+              "CALL",
+              "tok:marginal:17(ExprNode(op='VAR', args=('x',)))"
+            ],
+            [
+              "VAR",
+              "x=-7"
+            ],
+            [
+              "CALL",
+              "tok:family:23b437c37d188bda(-7,17)"
+            ],
+            [
+              "VAR",
+              "y=3"
+            ],
+            [
+              "CALL",
+              "tok:marginal:17(ExprNode(op='VAR', args=('x',)))"
+            ],
+            [
+              "VAR",
+              "x=19"
+            ],
+            [
+              "CALL",
+              "tok:family:23b437c37d188bda(19,17)"
+            ],
+            [
+              "VAR",
+              "y=-2"
+            ]
+          ]
+        }
+      },
+      "offset": 17,
+      "status": "promoted_validated",
+      "token": "tok:marginal:17"
+    },
+    {
+      "acquisition_budget": {
+        "bindings": 0,
+        "call_execs": 6,
+        "candidates": 600,
+        "constructed": 0,
+        "descriptors": 0,
+        "elapsed_seconds": 0.05608020900399424,
+        "evaluated": 0,
+        "evaluation_seconds": 0.0,
+        "generation_seconds": 0.0,
+        "peak_bank": 0,
+        "primitive_execs": 3,
+        "primitives": 50000,
+        "promotions": 0,
+        "pruned": 0,
+        "recursive_calls": 3,
+        "replacements": 0,
+        "retrievals": 0,
+        "validations": 0
+      },
+      "acquisition_seconds": 0.0001613329804968089,
+      "binding": {
+        "binding": {
+          "parameter_0": "-4"
+        },
+        "family": "tok:family:23b437c37d188bda",
+        "status": "unique"
+      },
+      "comparisons": {
+        "control": {
+          "budget": {
+            "bindings": 40,
+            "call_execs": 760,
+            "candidates": 600,
+            "constructed": 600,
+            "descriptors": 0,
+            "elapsed_seconds": 0.017445833975216374,
+            "evaluated": 600,
+            "evaluation_seconds": 0.014225828286726028,
+            "generation_seconds": 0.00044117856305092573,
+            "peak_bank": 310,
+            "primitive_execs": 3960,
+            "primitives": 50000,
+            "promotions": 0,
+            "pruned": 396,
+            "recursive_calls": 0,
+            "replacements": 13,
+            "retrievals": 1,
+            "validations": 0
+          },
+          "correct": false,
+          "expression": null,
+          "new_token_executed": false,
+          "trace": []
+        },
+        "fork": {
+          "budget": {
+            "bindings": 40,
+            "call_execs": 1120,
+            "candidates": 600,
+            "constructed": 600,
+            "descriptors": 0,
+            "elapsed_seconds": 0.0186985410109628,
+            "evaluated": 600,
+            "evaluation_seconds": 0.015403138444526121,
+            "generation_seconds": 0.0004439640906639397,
+            "peak_bank": 284,
+            "primitive_execs": 3960,
+            "primitives": 50000,
+            "promotions": 0,
+            "pruned": 416,
+            "recursive_calls": 240,
+            "replacements": 8,
+            "retrievals": 1,
+            "validations": 0
+          },
+          "correct": false,
+          "expression": null,
+          "new_token_executed": false,
+          "trace": []
+        }
+      },
+      "exploratory_shallow_followup": {
+        "control": {
+          "budget": {
+            "bindings": 0,
+            "call_execs": 1980,
+            "candidates": 600,
+            "constructed": 600,
+            "descriptors": 0,
+            "elapsed_seconds": 0.017589082999620587,
+            "evaluated": 600,
+            "evaluation_seconds": 0.01710269445902668,
+            "generation_seconds": 0.00019930637790821493,
+            "peak_bank": 0,
+            "primitive_execs": 4296,
+            "primitives": 50000,
+            "promotions": 0,
+            "pruned": 0,
+            "recursive_calls": 0,
+            "replacements": 0,
+            "retrievals": 0,
+            "validations": 0
+          },
+          "correct": false,
+          "expression": null,
+          "new_token_executed": false,
+          "trace": []
+        },
+        "fork": {
+          "budget": {
+            "bindings": 0,
+            "call_execs": 150,
+            "candidates": 600,
+            "constructed": 123,
+            "descriptors": 0,
+            "elapsed_seconds": 0.0022672920022159815,
+            "evaluated": 123,
+            "evaluation_seconds": 0.0021146278304513544,
+            "generation_seconds": 3.745403955690563e-05,
+            "peak_bank": 0,
+            "primitive_execs": 546,
+            "primitives": 50000,
+            "promotions": 0,
+            "pruned": 0,
+            "recursive_calls": 75,
+            "replacements": 0,
+            "retrievals": 0,
+            "validations": 0
+          },
+          "correct": true,
+          "expression": {
+            "args": [
+              {
+                "args": [
+                  "tok:marginal:-4",
+                  {
+                    "args": [
+                      "x"
+                    ],
+                    "op": "VAR"
+                  }
+                ],
+                "op": "CALL"
+              },
+              {
+                "args": [
+                  "y"
+                ],
+                "op": "VAR"
+              }
+            ],
+            "op": "MUL"
+          },
+          "new_token_executed": true,
+          "trace": [
+            [
+              "CALL",
+              "tok:marginal:-4(ExprNode(op='VAR', args=('x',)))"
+            ],
+            [
+              "VAR",
+              "x=1/2"
+            ],
+            [
+              "CALL",
+              "tok:family:23b437c37d188bda(1/2,-4)"
+            ],
+            [
+              "VAR",
+              "y=9"
+            ],
+            [
+              "CALL",
+              "tok:marginal:-4(ExprNode(op='VAR', args=('x',)))"
+            ],
+            [
+              "VAR",
+              "x=-7"
+            ],
+            [
+              "CALL",
+              "tok:family:23b437c37d188bda(-7,-4)"
+            ],
+            [
+              "VAR",
+              "y=3"
+            ],
+            [
+              "CALL",
+              "tok:marginal:-4(ExprNode(op='VAR', args=('x',)))"
+            ],
+            [
+              "VAR",
+              "x=19"
+            ],
+            [
+              "CALL",
+              "tok:family:23b437c37d188bda(19,-4)"
+            ],
+            [
+              "VAR",
+              "y=-2"
+            ]
+          ]
+        }
+      },
+      "offset": -4,
+      "status": "promoted_validated",
+      "token": "tok:marginal:-4"
+    },
+    {
+      "acquisition_budget": {
+        "bindings": 0,
+        "call_execs": 6,
+        "candidates": 600,
+        "constructed": 0,
+        "descriptors": 0,
+        "elapsed_seconds": 0.05587308399844915,
+        "evaluated": 0,
+        "evaluation_seconds": 0.0,
+        "generation_seconds": 0.0,
+        "peak_bank": 0,
+        "primitive_execs": 3,
+        "primitives": 50000,
+        "promotions": 0,
+        "pruned": 0,
+        "recursive_calls": 3,
+        "replacements": 0,
+        "retrievals": 0,
+        "validations": 0
+      },
+      "acquisition_seconds": 0.0001519579964224249,
+      "binding": {
+        "binding": {
+          "parameter_0": "11"
+        },
+        "family": "tok:family:23b437c37d188bda",
+        "status": "unique"
+      },
+      "comparisons": {
+        "control": {
+          "budget": {
+            "bindings": 40,
+            "call_execs": 760,
+            "candidates": 600,
+            "constructed": 600,
+            "descriptors": 0,
+            "elapsed_seconds": 0.017554082995047793,
+            "evaluated": 600,
+            "evaluation_seconds": 0.014242790290154517,
+            "generation_seconds": 0.0004405204381328076,
+            "peak_bank": 310,
+            "primitive_execs": 3960,
+            "primitives": 50000,
+            "promotions": 0,
+            "pruned": 396,
+            "recursive_calls": 0,
+            "replacements": 13,
+            "retrievals": 1,
+            "validations": 0
+          },
+          "correct": false,
+          "expression": null,
+          "new_token_executed": false,
+          "trace": []
+        },
+        "fork": {
+          "budget": {
+            "bindings": 40,
+            "call_execs": 1120,
+            "candidates": 600,
+            "constructed": 600,
+            "descriptors": 0,
+            "elapsed_seconds": 0.018560957978479564,
+            "evaluated": 600,
+            "evaluation_seconds": 0.015316334960516542,
+            "generation_seconds": 0.0004421721969265491,
+            "peak_bank": 306,
+            "primitive_execs": 3960,
+            "primitives": 50000,
+            "promotions": 0,
+            "pruned": 404,
+            "recursive_calls": 240,
+            "replacements": 11,
+            "retrievals": 1,
+            "validations": 0
+          },
+          "correct": false,
+          "expression": null,
+          "new_token_executed": false,
+          "trace": []
+        }
+      },
+      "exploratory_shallow_followup": {
+        "control": {
+          "budget": {
+            "bindings": 0,
+            "call_execs": 1980,
+            "candidates": 600,
+            "constructed": 600,
+            "descriptors": 0,
+            "elapsed_seconds": 0.017456083005527034,
+            "evaluated": 600,
+            "evaluation_seconds": 0.016976182407233864,
+            "generation_seconds": 0.0001981929235626012,
+            "peak_bank": 0,
+            "primitive_execs": 4296,
+            "primitives": 50000,
+            "promotions": 0,
+            "pruned": 0,
+            "recursive_calls": 0,
+            "replacements": 0,
+            "retrievals": 0,
+            "validations": 0
+          },
+          "correct": false,
+          "expression": null,
+          "new_token_executed": false,
+          "trace": []
+        },
+        "fork": {
+          "budget": {
+            "bindings": 0,
+            "call_execs": 150,
+            "candidates": 600,
+            "constructed": 123,
+            "descriptors": 0,
+            "elapsed_seconds": 0.002230499987490475,
+            "evaluated": 123,
+            "evaluation_seconds": 0.002081862825434655,
+            "generation_seconds": 3.707289579324424e-05,
+            "peak_bank": 0,
+            "primitive_execs": 546,
+            "primitives": 50000,
+            "promotions": 0,
+            "pruned": 0,
+            "recursive_calls": 75,
+            "replacements": 0,
+            "retrievals": 0,
+            "validations": 0
+          },
+          "correct": true,
+          "expression": {
+            "args": [
+              {
+                "args": [
+                  "tok:marginal:11",
+                  {
+                    "args": [
+                      "x"
+                    ],
+                    "op": "VAR"
+                  }
+                ],
+                "op": "CALL"
+              },
+              {
+                "args": [
+                  "y"
+                ],
+                "op": "VAR"
+              }
+            ],
+            "op": "MUL"
+          },
+          "new_token_executed": true,
+          "trace": [
+            [
+              "CALL",
+              "tok:marginal:11(ExprNode(op='VAR', args=('x',)))"
+            ],
+            [
+              "VAR",
+              "x=1/2"
+            ],
+            [
+              "CALL",
+              "tok:family:23b437c37d188bda(1/2,11)"
+            ],
+            [
+              "VAR",
+              "y=9"
+            ],
+            [
+              "CALL",
+              "tok:marginal:11(ExprNode(op='VAR', args=('x',)))"
+            ],
+            [
+              "VAR",
+              "x=-7"
+            ],
+            [
+              "CALL",
+              "tok:family:23b437c37d188bda(-7,11)"
+            ],
+            [
+              "VAR",
+              "y=3"
+            ],
+            [
+              "CALL",
+              "tok:marginal:11(ExprNode(op='VAR', args=('x',)))"
+            ],
+            [
+              "VAR",
+              "x=19"
+            ],
+            [
+              "CALL",
+              "tok:family:23b437c37d188bda(19,11)"
+            ],
+            [
+              "VAR",
+              "y=-2"
+            ]
+          ]
+        }
+      },
+      "offset": 11,
+      "status": "promoted_validated",
+      "token": "tok:marginal:11"
+    }
+  ]
+}

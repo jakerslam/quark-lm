@@ -1,0 +1,592 @@
+{
+  "schema_version": 2,
+  "tokens": [
+    {
+      "immutable_id": "tok:source:stock_adjust",
+      "template": {
+        "op": "ADD",
+        "args": [
+          {
+            "__var__": "x",
+            "type": "number"
+          },
+          2
+        ]
+      },
+      "param_names": [
+        "x"
+      ],
+      "provenance": "grounded:stock_adjust",
+      "version": 1,
+      "uses": 0,
+      "dependencies": [
+        "prim:math.add"
+      ],
+      "epistemic_status": "validated",
+      "validation_count": 3
+    },
+    {
+      "immutable_id": "tok:source:calendar_shift",
+      "template": {
+        "op": "ADD",
+        "args": [
+          {
+            "__var__": "x",
+            "type": "number"
+          },
+          5
+        ]
+      },
+      "param_names": [
+        "x"
+      ],
+      "provenance": "grounded:calendar_shift",
+      "version": 1,
+      "uses": 0,
+      "dependencies": [
+        "prim:math.add"
+      ],
+      "epistemic_status": "validated",
+      "validation_count": 3
+    },
+    {
+      "immutable_id": "tok:source:temperature_offset",
+      "template": {
+        "op": "ADD",
+        "args": [
+          {
+            "__var__": "x",
+            "type": "number"
+          },
+          9
+        ]
+      },
+      "param_names": [
+        "x"
+      ],
+      "provenance": "grounded:temperature_offset",
+      "version": 1,
+      "uses": 0,
+      "dependencies": [
+        "prim:math.add"
+      ],
+      "epistemic_status": "validated",
+      "validation_count": 3
+    },
+    {
+      "immutable_id": "tok:source:length_scale",
+      "template": {
+        "op": "ADD",
+        "args": [
+          {
+            "__var__": "x",
+            "type": "number"
+          },
+          {
+            "__var__": "x",
+            "type": "number"
+          }
+        ]
+      },
+      "param_names": [
+        "x"
+      ],
+      "provenance": "grounded:length_scale",
+      "version": 1,
+      "uses": 0,
+      "dependencies": [
+        "prim:math.add"
+      ],
+      "epistemic_status": "validated",
+      "validation_count": 3
+    },
+    {
+      "immutable_id": "tok:source:cost_scale",
+      "template": {
+        "op": "MUL",
+        "args": [
+          {
+            "__var__": "x",
+            "type": "number"
+          },
+          3
+        ]
+      },
+      "param_names": [
+        "x"
+      ],
+      "provenance": "grounded:cost_scale",
+      "version": 1,
+      "uses": 0,
+      "dependencies": [
+        "prim:math.mul"
+      ],
+      "epistemic_status": "validated",
+      "validation_count": 3
+    },
+    {
+      "immutable_id": "tok:source:volume_scale",
+      "template": {
+        "op": "MUL",
+        "args": [
+          {
+            "__var__": "x",
+            "type": "number"
+          },
+          4
+        ]
+      },
+      "param_names": [
+        "x"
+      ],
+      "provenance": "grounded:volume_scale",
+      "version": 1,
+      "uses": 0,
+      "dependencies": [
+        "prim:math.mul"
+      ],
+      "epistemic_status": "validated",
+      "validation_count": 3
+    },
+    {
+      "immutable_id": "tok:source:sensor_a",
+      "template": {
+        "op": "ADD",
+        "args": [
+          {
+            "__var__": "x",
+            "type": "number"
+          },
+          {
+            "op": "ADD",
+            "args": [
+              {
+                "__var__": "x",
+                "type": "number"
+              },
+              5
+            ]
+          }
+        ]
+      },
+      "param_names": [
+        "x"
+      ],
+      "provenance": "grounded:sensor_a",
+      "version": 1,
+      "uses": 0,
+      "dependencies": [
+        "prim:math.add"
+      ],
+      "epistemic_status": "validated",
+      "validation_count": 3
+    },
+    {
+      "immutable_id": "tok:source:sensor_b",
+      "template": {
+        "op": "ADD",
+        "args": [
+          7,
+          {
+            "op": "MUL",
+            "args": [
+              {
+                "__var__": "x",
+                "type": "number"
+              },
+              3
+            ]
+          }
+        ]
+      },
+      "param_names": [
+        "x"
+      ],
+      "provenance": "grounded:sensor_b",
+      "version": 1,
+      "uses": 0,
+      "dependencies": [
+        "prim:math.add",
+        "prim:math.mul"
+      ],
+      "epistemic_status": "validated",
+      "validation_count": 3
+    },
+    {
+      "immutable_id": "tok:source:sensor_c",
+      "template": {
+        "op": "ADD",
+        "args": [
+          9,
+          {
+            "op": "MUL",
+            "args": [
+              {
+                "__var__": "x",
+                "type": "number"
+              },
+              4
+            ]
+          }
+        ]
+      },
+      "param_names": [
+        "x"
+      ],
+      "provenance": "grounded:sensor_c",
+      "version": 1,
+      "uses": 0,
+      "dependencies": [
+        "prim:math.add",
+        "prim:math.mul"
+      ],
+      "epistemic_status": "validated",
+      "validation_count": 3
+    },
+    {
+      "immutable_id": "tok:family:23b437c37d188bda",
+      "template": {
+        "op": "ADD",
+        "args": [
+          {
+            "__var__": "x",
+            "type": "number"
+          },
+          {
+            "__var__": "parameter_0",
+            "type": "number"
+          }
+        ]
+      },
+      "param_names": [
+        "x",
+        "parameter_0"
+      ],
+      "provenance": "validated_family",
+      "version": 1,
+      "uses": 0,
+      "dependencies": [
+        "prim:math.add"
+      ],
+      "epistemic_status": "validated",
+      "validation_count": 9
+    },
+    {
+      "immutable_id": "tok:family:dd60eba7f8ea2b87",
+      "template": {
+        "op": "MUL",
+        "args": [
+          {
+            "__var__": "x",
+            "type": "number"
+          },
+          {
+            "__var__": "parameter_0",
+            "type": "number"
+          }
+        ]
+      },
+      "param_names": [
+        "x",
+        "parameter_0"
+      ],
+      "provenance": "validated_family",
+      "version": 1,
+      "uses": 0,
+      "dependencies": [
+        "prim:math.mul"
+      ],
+      "epistemic_status": "validated",
+      "validation_count": 9
+    },
+    {
+      "immutable_id": "tok:family:8ba778a725dbad85",
+      "template": {
+        "op": "ADD",
+        "args": [
+          {
+            "op": "MUL",
+            "args": [
+              {
+                "__var__": "x",
+                "type": "number"
+              },
+              {
+                "__var__": "parameter_0",
+                "type": "number"
+              }
+            ]
+          },
+          {
+            "__var__": "parameter_1",
+            "type": "number"
+          }
+        ]
+      },
+      "param_names": [
+        "x",
+        "parameter_0",
+        "parameter_1"
+      ],
+      "provenance": "validated_family",
+      "version": 1,
+      "uses": 0,
+      "dependencies": [
+        "prim:math.add",
+        "prim:math.mul"
+      ],
+      "epistemic_status": "validated",
+      "validation_count": 9
+    },
+    {
+      "immutable_id": "tok:composition:c45058db6505c31b",
+      "template": {
+        "op": "INVOKE",
+        "args": [
+          {
+            "__var__": "operation_0",
+            "type": "callable"
+          },
+          {
+            "op": "INVOKE",
+            "args": [
+              {
+                "__var__": "operation_1",
+                "type": "callable"
+              },
+              {
+                "__var__": "x",
+                "type": "number"
+              }
+            ]
+          }
+        ]
+      },
+      "param_names": [
+        "x",
+        "operation_0",
+        "operation_1"
+      ],
+      "provenance": "validated_operation_composition",
+      "version": 1,
+      "uses": 0,
+      "dependencies": [],
+      "epistemic_status": "validated",
+      "validation_count": 6
+    }
+  ],
+  "principles": [
+    {
+      "principle_id": "pr:household:energy",
+      "domain": "household_energy",
+      "output_name": "energy",
+      "output_unit": "Wh",
+      "inputs": [
+        {
+          "name": "power",
+          "unit": "W",
+          "rel_via": null
+        },
+        {
+          "name": "duration",
+          "unit": "h",
+          "rel_via": null
+        },
+        {
+          "name": "operational",
+          "unit": "bool",
+          "rel_via": null
+        }
+      ],
+      "token_id": null,
+      "expr": {
+        "op": "CALL",
+        "args": [
+          "tok:family:dd60eba7f8ea2b87",
+          {
+            "__var__": "power",
+            "type": "number"
+          },
+          {
+            "__var__": "duration",
+            "type": "number"
+          }
+        ]
+      },
+      "conditions": [
+        [
+          "operational",
+          "==true"
+        ]
+      ],
+      "epistemic_status": "acquired_validated",
+      "cost": 1,
+      "kind": "quantitative",
+      "qual_output_value": null,
+      "qual_rules": [],
+      "default_status": "derived"
+    },
+    {
+      "principle_id": "pr:household:cost",
+      "domain": "household_energy",
+      "output_name": "cost",
+      "output_unit": "USD",
+      "inputs": [
+        {
+          "name": "energy",
+          "unit": "Wh",
+          "rel_via": null
+        },
+        {
+          "name": "tariff",
+          "unit": "USD/Wh",
+          "rel_via": null
+        },
+        {
+          "name": "operational",
+          "unit": "bool",
+          "rel_via": null
+        }
+      ],
+      "token_id": null,
+      "expr": {
+        "op": "CALL",
+        "args": [
+          "tok:family:dd60eba7f8ea2b87",
+          {
+            "__var__": "energy",
+            "type": "number"
+          },
+          {
+            "__var__": "tariff",
+            "type": "number"
+          }
+        ]
+      },
+      "conditions": [
+        [
+          "operational",
+          "==true"
+        ]
+      ],
+      "epistemic_status": "acquired_validated",
+      "cost": 1,
+      "kind": "quantitative",
+      "qual_output_value": null,
+      "qual_rules": [],
+      "default_status": "derived"
+    }
+  ],
+  "entities": {
+    "lamp": {
+      "duration": {
+        "value": "3/1",
+        "unit": "h",
+        "status": "supplied_fact"
+      },
+      "operational": {
+        "type": "bool",
+        "value": true,
+        "unit": "bool",
+        "status": "supplied_fact"
+      },
+      "tariff": {
+        "value": "1/5000",
+        "unit": "USD/Wh",
+        "status": "supplied_fact"
+      },
+      "power": {
+        "value": "20/1",
+        "unit": "W",
+        "status": "supplied_fact"
+      }
+    },
+    "fan": {
+      "duration": {
+        "value": "2/1",
+        "unit": "h",
+        "status": "supplied_fact"
+      },
+      "operational": {
+        "type": "bool",
+        "value": true,
+        "unit": "bool",
+        "status": "supplied_fact"
+      },
+      "tariff": {
+        "value": "1/5000",
+        "unit": "USD/Wh",
+        "status": "supplied_fact"
+      },
+      "power": {
+        "value": "50/1",
+        "unit": "W",
+        "status": "supplied_fact"
+      }
+    },
+    "meter": {
+      "duration": {
+        "value": "2/1",
+        "unit": "h",
+        "status": "supplied_fact"
+      },
+      "operational": {
+        "type": "bool",
+        "value": true,
+        "unit": "bool",
+        "status": "supplied_fact"
+      },
+      "tariff": {
+        "value": "1/5000",
+        "unit": "USD/Wh",
+        "status": "supplied_fact"
+      }
+    },
+    "off_lamp": {
+      "duration": {
+        "value": "3/1",
+        "unit": "h",
+        "status": "supplied_fact"
+      },
+      "operational": {
+        "type": "bool",
+        "value": false,
+        "unit": "bool",
+        "status": "supplied_fact"
+      },
+      "tariff": {
+        "value": "1/5000",
+        "unit": "USD/Wh",
+        "status": "supplied_fact"
+      },
+      "power": {
+        "value": "20/1",
+        "unit": "W",
+        "status": "supplied_fact"
+      }
+    }
+  },
+  "relations": [
+    {
+      "s": "house",
+      "p": "has_device",
+      "o": "lamp"
+    },
+    {
+      "s": "house",
+      "p": "has_device",
+      "o": "fan"
+    },
+    {
+      "s": "house",
+      "p": "has_device",
+      "o": "meter"
+    },
+    {
+      "s": "house",
+      "p": "has_device",
+      "o": "off_lamp"
+    }
+  ],
+  "history": []
+}

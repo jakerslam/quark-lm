@@ -57,122 +57,48 @@ def count_expanded_ops(expr: Any, lib: CognitiveTokenLibrary | None, _seen: froz
 
 
 def eval_math_instrumented(
-    expr: Any,
-    env: dict[str, NumVal],
-    lib: CognitiveTokenLibrary | None = None,
-    *,
-    _depth: int = 0,
-    _max_depth: int = 10,
-    stats: dict[str, Any] | None = None,
+    expr: Any, env: dict[str, NumVal], lib: CognitiveTokenLibrary | None = None,
+    *, _depth: int = 0, _max_depth: int = 10, stats: dict[str, Any] | None = None,
 ) -> Fraction | bool | MathError:
-    """Exact Fraction evaluator counting primitive ops, CALLs & recursive CALLs (even on failures!)."""
-    if _depth > _max_depth:
-        return MathError("recursion_depth_exceeded")
-    if isinstance(expr, Fraction):
-        return expr
-    if isinstance(expr, int) and not isinstance(expr, bool):
-        return Fraction(expr)
-    if isinstance(expr, ParamVar):
-        if expr.name not in env:
-            return MathError(f"missing_var:{expr.name}")
-        v = env[expr.name]
-        return v if isinstance(v, Fraction) else Fraction(v)
-    if not isinstance(expr, ExprNode):
-        return MathError(f"unsupported_node:{expr!r}")
-
-    op = expr.op
-    if op == "VAR":
-        name = str(expr.args[0])
-        if name not in env:
-            return MathError(f"missing_var:{name}")
-        v = env[name]
-        return v if isinstance(v, Fraction) else Fraction(v)
-    if op == "CONST":
-        v = expr.args[0]
-        return v if isinstance(v, Fraction) else Fraction(v)
-    if op in ("ADD", "SUB", "MUL", "DIV"):
-        a = eval_math_instrumented(expr.args[0], env, lib, _depth=_depth + 1, _max_depth=_max_depth, stats=stats)
-        if isinstance(a, MathError):
-            return a
-        b = eval_math_instrumented(expr.args[1], env, lib, _depth=_depth + 1, _max_depth=_max_depth, stats=stats)
-        if isinstance(b, MathError):
-            return b
-        if stats is not None:
-            stats["prim_execs"] = stats.get("prim_execs", 0) + 1
-        af = a if isinstance(a, Fraction) else Fraction(a)
-        bf = b if isinstance(b, Fraction) else Fraction(b)
-        if op == "ADD":
-            return af + bf
-        if op == "SUB":
-            return af - bf
-        if op == "MUL":
-            return af * bf
-        if bf == 0:
-            return MathError("division_by_zero")
-        return af / bf
-    if op == "IF_GT":
-        lhs = eval_math_instrumented(expr.args[0], env, lib, _depth=_depth + 1, _max_depth=_max_depth, stats=stats)
-        rhs = eval_math_instrumented(expr.args[1], env, lib, _depth=_depth + 1, _max_depth=_max_depth, stats=stats)
-        if isinstance(lhs, MathError):
-            return lhs
-        if isinstance(rhs, MathError):
-            return rhs
-        if stats is not None:
-            stats["prim_execs"] = stats.get("prim_execs", 0) + 1
-        branch = expr.args[2] if lhs > rhs else expr.args[3]
-        return eval_math_instrumented(branch, env, lib, _depth=_depth + 1, _max_depth=_max_depth, stats=stats)
-    if op == "CALL":
-        if lib is None:
-            return MathError("missing_token_lib")
-        tid = str(expr.args[0])
-        if tid not in lib.tokens:
-            return MathError(f"missing_dep:{tid}")
-        tok = lib.tokens[tid]
-        vals = expr.args[1:]
-        if len(vals) != len(tok.param_names):
-            return MathError(f"arity_mismatch:{tid}:{len(vals)}!={len(tok.param_names)}")
-        if stats is not None:
+    """Measure the production evaluator through its operation hook."""
+    def record(op: str, call_depth: int) -> None:
+        if stats is None:
+            return
+        if op == "CALL":
             stats["call_execs"] = stats.get("call_execs", 0) + 1
-            if _depth > 0:
+            if call_depth:
                 stats["recursive_call_execs"] = stats.get("recursive_call_execs", 0) + 1
-            ids = stats.setdefault("runtime_call_ids", [])
-            ids.append(tid)
-        sub_env: dict[str, Any] = {}
-        for pname, raw_v in zip(tok.param_names, vals):
-            if isinstance(raw_v, ExprNode):
-                ev = eval_math_instrumented(raw_v, env, lib, _depth=_depth + 1, _max_depth=_max_depth, stats=stats)
-                if isinstance(ev, MathError):
-                    return ev
-                sub_env[pname] = int(ev) if isinstance(ev, Fraction) and ev.denominator == 1 else ev
-            else:
-                sub_env[pname] = raw_v
-        inst = tok.template.substitute(sub_env)
-        return eval_math_instrumented(inst, env, lib, _depth=_depth + 1, _max_depth=_max_depth, stats=stats)
-    return MathError(f"unknown_math_op:{op}")
-
-
-# ---------------------------------------------------------------------------
-# A7. Canonical Structural / Alpha / Commutative Equivalence & Consolidation
-# ---------------------------------------------------------------------------
+        else:
+            stats["prim_execs"] = stats.get("prim_execs", 0) + 1
+    def record_call(tid):
+        if stats is not None:
+            stats.setdefault("runtime_call_ids", []).append(tid)
+    return eval_math_expr(expr, env, lib, _depth=_depth, _max_depth=_max_depth,
+                          _on_op=record, _on_call=record_call)
 
 def canonical_math_key(expr: Any, param_names: tuple[str, ...] = ()) -> str:
     """Compute a proven alpha-equivalent, commutative-canonical key for a math AST."""
-    alpha_map: dict[str, str] = {}
-
     def _alias(vname: str) -> str:
-        if vname in alpha_map:
-            return alpha_map[vname]
         if vname in param_names:
-            idx = param_names.index(vname)
-            a = f"p{idx}"
-        else:
-            a = f"v{len(alpha_map)}"
-        alpha_map[vname] = a
-        return a
+            return f"p{param_names.index(vname)}"
+        return f"free:{vname}"
+
+    def total(n: Any) -> bool:
+        if isinstance(n, (int, Fraction)) and not isinstance(n, bool):
+            return True
+        if isinstance(n, ParamVar):
+            return n.name in param_names and n.param_type in ("number", "int", "any")
+        if isinstance(n, ExprNode):
+            if n.op == "VAR":
+                return len(n.args) == 1 and str(n.args[0]) in param_names
+            if n.op == "CONST":
+                return len(n.args) == 1 and isinstance(n.args[0], (int, Fraction))
+            return n.op in ("ADD", "SUB", "MUL") and len(n.args) == 2 and all(total(a) for a in n.args)
+        return False
 
     def _ser(n: Any) -> str:
         if isinstance(n, ParamVar):
-            return f"P({_alias(n.name)})"
+            return f"P({_alias(n.name)}:{n.param_type})"
         if isinstance(n, Fraction):
             return f"C({n.numerator}/{n.denominator})"
         if isinstance(n, int) and not isinstance(n, bool):
@@ -191,7 +117,7 @@ def canonical_math_key(expr: Any, param_names: tuple[str, ...] = ()) -> str:
             cargs = ",".join(_ser(a) for a in n.args[1:])
             return f"CALL({tid}:{cargs})"
         children = [_ser(a) for a in n.args]
-        if n.op in COMMUTATIVE_OPS:
+        if n.op in COMMUTATIVE_OPS and all(total(a) for a in n.args):
             children.sort()
         return f"{n.op}({','.join(children)})"
 
@@ -226,7 +152,9 @@ def consolidate_library(
 
     for tid in sorted(lib.tokens):
         tok = lib.tokens[tid]
-        ckey = canonical_math_key(tok.template, tok.param_names)
+        types = dict(tok.template.variables_typed())
+        signature = tuple(types.get(p, "number") for p in tok.param_names)
+        ckey = repr((signature, canonical_math_key(tok.template, tok.param_names)))
         role_key = tok.provenance if preserve_distinct_roles else "*"
         full_key = (ckey, role_key)
         if full_key in by_key:
@@ -236,8 +164,7 @@ def consolidate_library(
             continue
         if preserve_distinct_roles and ckey in by_key_any_role:
             preserved_roles.append({"kept_id": tid, "same_math_as": by_key_any_role[ckey], "role": tok.provenance})
-        else:
-            by_key_any_role[ckey] = tid
+        by_key_any_role.setdefault(ckey, tid)
         by_key[full_key] = tid
         alias_map[tid] = tid
         out.register(tok)
@@ -263,12 +190,26 @@ def consolidate_library(
             version=tok.version,
             uses=tok.uses,
             dependencies=new_deps,
+            epistemic_status=tok.epistemic_status,
+            validation_count=tok.validation_count,
         )
 
+    canonical_count = len(out.tokens)
+    # Preserve externally referenced IDs as executable forwarding tokens.
+    for old, canonical in alias_map.items():
+        if old == canonical:
+            continue
+        source = lib.tokens[old]
+        types = dict(source.template.variables_typed())
+        out.register(CognitiveToken(
+            old, ExprNode("CALL", (canonical, *(ParamVar(p, types.get(p, "number")) for p in source.param_names))),
+            source.param_names, source.provenance, source.version, source.uses, (canonical,),
+            source.epistemic_status, source.validation_count,
+        ))
     issues = out.validate_integrity()
     return out, ConsolidationReport(
         original_count=len(lib.tokens),
-        canonical_count=len(out.tokens),
+        canonical_count=canonical_count,
         removed_duplicates=removed,
         preserved_semantic_roles=preserved_roles,
         alias_map=alias_map,
@@ -683,6 +624,9 @@ class SelectiveSynthResult:
     depth_reached: int
     stages_run: int
     problem_descriptor: ProblemDescriptor
+    candidates_constructed: int = 0
+    generation_ms: float = 0.0
+    peak_bank: int = 0
 
 
 def _extract_called_tokens(expr: ExprNode) -> list[str]:
@@ -726,6 +670,11 @@ def synthesize_selective(
     exec_stats: dict[str, Any] = {"prim_execs": 0, "call_execs": 0, "recursive_call_execs": 0, "runtime_call_ids": []}
     cands = 0
     pruned = 0
+    constructed = 0
+    generation_ms = 0.0
+    peak_bank = 0
+    bank_by_depth = []
+    new_lvl = []
     seen_sigs: dict[tuple[Fraction, ...], tuple[ExprNode, int]] = {}  # sig -> (best_expr, expanded_cost)
 
     def _eval_and_check(expr: ExprNode, depth_cur: int, stages: int) -> tuple[str, tuple[Fraction, ...] | None]:
@@ -772,12 +721,17 @@ def synthesize_selective(
             depth_reached=depth_cur,
             stages_run=stages,
             problem_descriptor=prob,
+            candidates_constructed=constructed,
+            generation_ms=generation_ms,
+            peak_bank=max(peak_bank, sum(map(len, bank_by_depth)) + len(new_lvl)),
         )
 
     # Level 0: variables & constants
     t_gen0 = time.perf_counter()
     lvl0: list[ExprNode] = []
-    for node in [ExprNode("VAR", (vn,)) for vn in var_names] + [ExprNode("CONST", (c,)) for c in const_pool]:
+    leaves = [ExprNode("VAR", (vn,)) for vn in var_names] + [ExprNode("CONST", (c,)) for c in const_pool]
+    constructed += len(leaves)
+    for node in leaves:
         st, _ = _eval_and_check(node, 0, 1)
         if st == "hit":
             return _finish(node, 0, 1)
@@ -818,15 +772,19 @@ def synthesize_selective(
         return out_c
 
     bank_by_depth: list[list[ExprNode]] = [lvl0]
+    peak_bank = len(lvl0)
     stages_run = 1
 
     for depth in range(1, max_depth + 1):
         all_prev = [n for lv in bank_by_depth for n in lv]
         new_lvl: list[ExprNode] = []
 
+        gen_start = time.perf_counter()
         prim_cands = _gen_prim_cands(all_prev)
         tok1_cands = _gen_token_cands(stage1_toks, all_prev)
         tok2_cands = _gen_token_cands(stage2_toks, all_prev) if stage2_toks else []
+        constructed += len(prim_cands) + len(tok1_cands) + len(tok2_cands)
+        generation_ms += (time.perf_counter() - gen_start) * 1000
 
         # Competitive ordering!
         if mode in ("adaptive_selective", "learned_guided"):
@@ -871,6 +829,8 @@ def synthesize_selective(
 
         if not new_lvl:
             break
+        peak_bank = max(peak_bank, sum(map(len, bank_by_depth)) + len(new_lvl))
         bank_by_depth.append(new_lvl)
+        new_lvl = []
 
     return _finish(None, max_depth, stages_run)

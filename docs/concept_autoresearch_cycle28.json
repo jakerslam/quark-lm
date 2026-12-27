@@ -1,0 +1,515 @@
+{
+  "artifacts": [
+    "docs/concept_abstraction_amortization.json",
+    "docs/concept_abstraction_compression.json",
+    "docs/concept_autoresearch_cycle28.json",
+    "docs/concept_capability_family_discovery.json",
+    "docs/concept_cumulative_learning_tournament_v3.json",
+    "docs/concept_cycle28_controlled_marginal.json",
+    "docs/concept_cycle28_environment.json",
+    "docs/concept_cycle28_historical_interference.json",
+    "docs/concept_cycle28_historical_reproduction.json",
+    "docs/concept_cycle28_household_package.json",
+    "docs/concept_cycle28_library.json",
+    "docs/concept_cycle28_preregistration.md",
+    "docs/concept_cycle28_process_memory.json",
+    "docs/concept_cycle28_regressions.json",
+    "docs/concept_cycle28_report.md",
+    "docs/concept_cycle28_search_profile.json",
+    "docs/concept_grounded_abstraction_transfer.json",
+    "docs/concept_hierarchical_abstraction.json",
+    "docs/concept_large_library_scaling.json",
+    "docs/concept_lazy_search_tournament.json",
+    "docs/concept_marginal_learning_productivity_v8.json",
+    "docs/concept_runtime_profile_v2.json",
+    "docs/concept_unseen_parameter_inference.json"
+  ],
+  "baseline": "563df0e",
+  "checkpoint_100": {
+    "flat": {
+      "frozen_by_seed": [
+        0,
+        0,
+        0
+      ],
+      "mean_rate": 28.06191473991959,
+      "mean_seconds": 0.7602069696101049,
+      "unique_by_seed": [
+        20,
+        21,
+        23
+      ]
+    },
+    "fresh": {
+      "frozen_by_seed": [
+        0,
+        0,
+        0
+      ],
+      "mean_rate": 45.524434534495036,
+      "mean_seconds": 0.5053471796272788,
+      "unique_by_seed": [
+        23,
+        23,
+        23
+      ]
+    },
+    "hierarchical": {
+      "frozen_by_seed": [
+        1,
+        1,
+        1
+      ],
+      "mean_rate": 149.79216199813308,
+      "mean_seconds": 0.2615529329923447,
+      "unique_by_seed": [
+        39,
+        39,
+        39
+      ]
+    },
+    "isolated": {
+      "frozen_by_seed": [
+        0,
+        0,
+        0
+      ],
+      "mean_rate": 45.67293128081942,
+      "mean_seconds": 0.5037625436574066,
+      "unique_by_seed": [
+        23,
+        23,
+        23
+      ]
+    },
+    "selective": {
+      "frozen_by_seed": [
+        0,
+        0,
+        0
+      ],
+      "mean_rate": 51.91099768708135,
+      "mean_seconds": 0.5016366107447539,
+      "unique_by_seed": [
+        25,
+        27,
+        26
+      ]
+    }
+  },
+  "environment": "docs/concept_cycle28_environment.json",
+  "gates": {
+    "A": [
+      {
+        "evidence": "Distinct source identities, executable templates and parameter bindings are retained.",
+        "requirement": "A1",
+        "status": "Passed"
+      },
+      {
+        "evidence": "Three groups discovered from validated program structure without family labels.",
+        "requirement": "A2",
+        "status": "Passed"
+      },
+      {
+        "evidence": "Typed numeric parameters, scoped signatures, dependency checks and independent execution validation.",
+        "requirement": "A3",
+        "status": "Passed"
+      },
+      {
+        "evidence": "Description length and minimum support are checked. Actual recurring usage and expected search savings are not promotion criteria.",
+        "requirement": "A4",
+        "status": "Failed"
+      },
+      {
+        "evidence": "Original token IDs and roles survive discovery and restoration.",
+        "requirement": "A5",
+        "status": "Passed"
+      },
+      {
+        "evidence": "Family-to-instance links support retrieval. A general multi-level, multi-parent hierarchy is not implemented.",
+        "requirement": "A6",
+        "status": "Failed"
+      },
+      {
+        "evidence": "Family retrieval infers bindings without enumerating family members. Family templates are still scanned by arity.",
+        "requirement": "A7",
+        "status": "Passed"
+      },
+      {
+        "evidence": "Exact linear solving distinguishes unique, underdetermined and inconsistent observations within its supported domain.",
+        "requirement": "A8",
+        "status": "Passed"
+      },
+      {
+        "evidence": "A bounded operation composition was inferred and executed on held-out bindings.",
+        "requirement": "A9",
+        "status": "Passed"
+      },
+      {
+        "evidence": "Composition uses acquired executable operations. General recursive discovery over previously learned families remains unproven.",
+        "requirement": "A10",
+        "status": "Failed"
+      },
+      {
+        "evidence": "Nine synthesized sources, three discovered families, six unseen bindings, execution traces and restored library.",
+        "requirement": "A11",
+        "status": "Passed"
+      }
+    ],
+    "B": [
+      {
+        "evidence": "Lazy candidate streams stop at the shared budget. Python allocation peaks and independent process RSS are recorded.",
+        "requirement": "B1",
+        "status": "Passed"
+      },
+      {
+        "evidence": "Fixed, progressive, joint and cost schedules were compared across four tasks with the same retrieved library.",
+        "requirement": "B2",
+        "status": "Passed"
+      },
+      {
+        "evidence": "Candidate, primitive and optional wall limits are shared. Symbolic inference and index work have wall timings but incomplete operation counters.",
+        "requirement": "B3",
+        "status": "Failed"
+      },
+      {
+        "evidence": "Instrumentation delegates to the production evaluator. Parity tests cover errors, conditionals and nested calls.",
+        "requirement": "B4",
+        "status": "Passed"
+      },
+      {
+        "evidence": "The active bank retains up to two observational representatives ordered by expanded cost.",
+        "requirement": "B5",
+        "status": "Passed"
+      },
+      {
+        "evidence": "Exact unary slope and offset descriptors distinguish numerical variants. Other forms use fallback buckets.",
+        "requirement": "B6",
+        "status": "Passed"
+      },
+      {
+        "evidence": "Indexed coefficient buckets and family retrieval avoid enumerating instances in the measured cases. Index build and storage are reported.",
+        "requirement": "B7",
+        "status": "Passed"
+      },
+      {
+        "evidence": "Bindings are cost ordered and binary calls are supported. Dimension-aware and semantic argument ranking remain incomplete.",
+        "requirement": "B8",
+        "status": "Failed"
+      },
+      {
+        "evidence": "A bounded goal-directed family solver and shallow composition grammar complement bottom-up search.",
+        "requirement": "B9",
+        "status": "Passed"
+      },
+      {
+        "evidence": "Baseline and new search profiles identify evaluator and search overhead. Family inference is the main cost of the supported hierarchical query.",
+        "requirement": "B10",
+        "status": "Passed"
+      }
+    ],
+    "C": [
+      {
+        "evidence": "All five historical artifact comparisons matched on stable fields. Historical timing values remain in the archived artifacts.",
+        "requirement": "C1",
+        "status": "Passed"
+      },
+      {
+        "evidence": "Five modes share tasks and a candidate limit. The legacy mode measures primitive work without enforcing the new primitive limit.",
+        "requirement": "C2",
+        "status": "Failed"
+      },
+      {
+        "evidence": "Synthetic distractors reach 1,000. Acquired libraries reach 39 distinct tasks in this campaign, and large acquired-library scaling remains untested.",
+        "requirement": "C3",
+        "status": "Failed"
+      },
+      {
+        "evidence": "Executable node counts, bindings, preservation, constructed candidates and primitive counts are recorded. Savings vary by task.",
+        "requirement": "C4",
+        "status": "Passed"
+      },
+      {
+        "evidence": "Three families were tested on unseen parameters, including negative and fractional values.",
+        "requirement": "C5",
+        "status": "Passed"
+      },
+      {
+        "evidence": "Eight frozen structures were checked against the acquisition pool using rational polynomial equivalence.",
+        "requirement": "C6",
+        "status": "Passed"
+      },
+      {
+        "evidence": "Three nested trajectories include checkpoints 0, 10, 30 and 100 with five conditions.",
+        "requirement": "C7",
+        "status": "Passed"
+      },
+      {
+        "evidence": "The original marginal challenges did not execute new tokens. A separate exploratory shallow follow-up promoted and executed three new capabilities under matched limits.",
+        "requirement": "C8",
+        "status": "Failed"
+      },
+      {
+        "evidence": "Acquisition wall time includes promotion, validation, discovery and index refresh. Detailed symbolic operation costs and amortization across diverse workloads remain incomplete.",
+        "requirement": "C9",
+        "status": "Failed"
+      },
+      {
+        "evidence": "Search uses warmup and three trials, with separate cold runs and independent process RSS. Tail estimates have only three observations.",
+        "requirement": "C10",
+        "status": "Passed"
+      },
+      {
+        "evidence": "Depth and composition vary in frozen tasks. A systematic frontier matched by measured runtime and dimensional complexity remains incomplete.",
+        "requirement": "C11",
+        "status": "Failed"
+      },
+      {
+        "evidence": "The historical target is recovered at 100, and three of four synthetic stress tasks succeed at 1,000. Results do not establish general scaling.",
+        "requirement": "C12",
+        "status": "Passed"
+      }
+    ],
+    "D": [
+      {
+        "evidence": "A household energy package connects power, duration, tariffs and device operation with EIA and NIST provenance.",
+        "requirement": "D1",
+        "status": "Passed"
+      },
+      {
+        "evidence": "An acquired product family executes for energy and cost with dimensional checks and held-out values. Semantic role mapping is supplied, and a matched end-to-end transfer benefit remains unmeasured.",
+        "requirement": "D2",
+        "status": "Failed"
+      },
+      {
+        "evidence": "Device costs are aggregated with an inapplicable device excluded and a missing measurement retained as unknown.",
+        "requirement": "D3",
+        "status": "Passed"
+      },
+      {
+        "evidence": "The engine source hash is unchanged across package loading and the restored package supports the new queries.",
+        "requirement": "D4",
+        "status": "Passed"
+      }
+    ]
+  },
+  "grounded_checks": {
+    "disabled_blocked": true,
+    "family_executed": true,
+    "known_cost": true,
+    "unknown_preserved": true
+  },
+  "historical_stable_matches": {
+    "concept_acquired_intelligence_scaling.json": true,
+    "concept_complexity_frontier_v2.json": true,
+    "concept_cumulative_learning_tournament_v2.json": true,
+    "concept_grounded_intelligence_expansion.json": true,
+    "concept_selective_activation_tournament.json": true
+  },
+  "hypotheses": [
+    {
+      "evidence": "Three families were automatically grouped from nine synthesized sources.",
+      "evidence_status": "Supporting",
+      "id": "H294"
+    },
+    {
+      "evidence": "Six held-out parameter cases passed. Inconsistent and underdetermined cases were rejected.",
+      "evidence_status": "Supporting",
+      "id": "H295"
+    },
+    {
+      "evidence": "Search construction falls for the supported linear tasks. Nonlinear tasks still fail.",
+      "evidence_status": "Supporting",
+      "id": "H296"
+    },
+    {
+      "evidence": "Family retrieval survived 1,000 synthetic distractors. Large acquired libraries remain untested.",
+      "evidence_status": "Supporting",
+      "id": "H297"
+    },
+    {
+      "evidence": "Lazy generation reduces unused construction. Runtime and memory gains depend on the task and index costs.",
+      "evidence_status": "Mixed",
+      "id": "H298"
+    },
+    {
+      "evidence": "Exploratory shallow forks reused new tokens. The preregistered marginal workload showed no new-token execution.",
+      "evidence_status": "Mixed",
+      "id": "H299"
+    },
+    {
+      "evidence": "The 100-episode curriculum improved measured acquisition throughput. Frozen accuracy and marginal reuse remain limited.",
+      "evidence_status": "Mixed",
+      "id": "H300"
+    },
+    {
+      "evidence": "A learned operation composition executes on held-out bindings. Discovery using previously generalized families remains unproven.",
+      "evidence_status": "Inconclusive",
+      "id": "H301"
+    },
+    {
+      "evidence": "Grounded energy and cost queries execute an acquired product family. Broad transfer and learning speed were not established.",
+      "evidence_status": "Mixed",
+      "id": "H302"
+    },
+    {
+      "evidence": "All changes and measurements use deterministic Concept mechanisms without Core expansion.",
+      "evidence_status": "Supporting",
+      "id": "H303"
+    }
+  ],
+  "mandatory_acceptance": {
+    "A": [
+      {
+        "requirement": "Independently acquired source capabilities",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Automatic capability-family identification",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Automatically constructed executable abstractions",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Independent validation",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Unseen parameter binding",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Preservation of distinct semantic identities",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Persistent restoration",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Actual abstraction execution",
+        "status": "Passed"
+      }
+    ],
+    "B": [
+      {
+        "requirement": "Lazy candidate construction",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Improved activation-depth scheduling",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Correct computational accounting",
+        "status": "Failed"
+      },
+      {
+        "requirement": "Matched callable vocabulary",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Corrected cost-aware equivalence handling",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Independent accuracy evaluation",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Elapsed-time measurements",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Memory measurements",
+        "status": "Passed"
+      }
+    ],
+    "C": [
+      {
+        "requirement": "Historical Cycle 27 reproduction",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Controlled large-library interference testing",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Independent novel compositions",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Three-seed cumulative evaluation",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Real marginal acquisition with promotion",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Subsequent useful execution of newly acquired capabilities across difficulty levels",
+        "status": "Failed"
+      },
+      {
+        "requirement": "End-to-end learning productivity measurements",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Explicit abstraction acquisition and amortization costs",
+        "status": "Passed"
+      }
+    ],
+    "D": [
+      {
+        "requirement": "Coherent grounded knowledge expansion",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Actual acquired abstraction participation",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Appropriate semantic bindings",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Dimensional bindings",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Practical multi-entity reasoning task",
+        "status": "Passed"
+      },
+      {
+        "requirement": "Existing grounded reasoning regressions preserved",
+        "status": "Passed"
+      }
+    ]
+  },
+  "regressions": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "concept/tests"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

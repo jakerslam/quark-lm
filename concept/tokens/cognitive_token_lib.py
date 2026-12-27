@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from concept.tokens.anti_unify import ExprNode
+from concept.tokens.anti_unify import ExprNode, ParamVar
 
 
 @dataclass
@@ -17,6 +17,8 @@ class CognitiveToken:
     version: int = 1
     uses: int = 0
     dependencies: tuple[str, ...] = field(default_factory=tuple)
+    epistemic_status: str = "unverified"
+    validation_count: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -27,6 +29,8 @@ class CognitiveToken:
             "version": self.version,
             "uses": self.uses,
             "dependencies": list(self.dependencies),
+            "epistemic_status": self.epistemic_status,
+            "validation_count": self.validation_count,
         }
 
     @classmethod
@@ -39,6 +43,8 @@ class CognitiveToken:
             version=d.get("version", 1),
             uses=d.get("uses", 0),
             dependencies=tuple(d.get("dependencies", ())),
+            epistemic_status=d.get("epistemic_status", "unverified"),
+            validation_count=int(d.get("validation_count", 0)),
         )
 
 
@@ -131,3 +137,49 @@ class CognitiveTokenLibrary:
         for td in raw.get("tokens", ()):
             lib.register(CognitiveToken.from_dict(td))
         return lib
+
+
+def validate_signature(token: CognitiveToken, lib: CognitiveTokenLibrary) -> list[str]:
+    """Check scoped names, primitive arities and static callable dependencies."""
+    issues = []
+    names = set(token.param_names)
+    if len(names) != len(token.param_names):
+        issues.append("duplicate_parameters")
+    types = {}
+    arities = {"ADD": 2, "SUB": 2, "MUL": 2, "DIV": 2, "IF_GT": 4, "VAR": 1, "CONST": 1}
+
+    def walk(node):
+        if isinstance(node, ParamVar):
+            if node.name not in names:
+                issues.append(f"free_variable:{node.name}")
+            if node.name in types and types[node.name] != node.param_type:
+                issues.append(f"inconsistent_type:{node.name}")
+            types[node.name] = node.param_type
+        elif isinstance(node, ExprNode):
+            if node.op in arities and len(node.args) != arities[node.op]:
+                issues.append(f"arity:{node.op}")
+                return
+            if node.op == "VAR":
+                if str(node.args[0]) not in names:
+                    issues.append(f"free_variable:{node.args[0]}")
+                return
+            if node.op == "CALL":
+                if not node.args or node.args[0] not in lib.tokens:
+                    issues.append("missing_callable")
+                elif lib.tokens[node.args[0]].epistemic_status != "validated":
+                    issues.append(f"unvalidated_callable:{node.args[0]}")
+                elif len(node.args) - 1 != len(lib.tokens[node.args[0]].param_names):
+                    issues.append(f"call_arity:{node.args[0]}")
+                for arg in node.args[1:]:
+                    walk(arg)
+                return
+            if node.op == "INVOKE" and (len(node.args) != 2 or not isinstance(node.args[0], ParamVar)
+                                      or node.args[0].param_type != "callable"):
+                issues.append("invalid_dynamic_callable")
+                return
+            if node.op not in arities and node.op != "INVOKE":
+                issues.append(f"unsupported_op:{node.op}")
+            for arg in node.args:
+                walk(arg)
+    walk(token.template)
+    return issues

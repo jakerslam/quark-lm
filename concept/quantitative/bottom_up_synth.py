@@ -18,7 +18,7 @@ from typing import Any
 
 from concept.quantitative.engine import MathError, NumVal, eval_math_expr
 from concept.tokens.anti_unify import ExprNode
-from concept.tokens.cognitive_token_lib import CognitiveToken, CognitiveTokenLibrary
+from concept.tokens.cognitive_token_lib import CognitiveToken, CognitiveTokenLibrary, validate_signature
 
 
 @dataclass(frozen=True)
@@ -194,6 +194,8 @@ def validate_and_register_token(
     val_demos: list[tuple[dict[str, NumVal], NumVal]] | None,
     *,
     provenance: str = "bottom_up_discovered",
+    on_op=None,
+    strict: bool = False,
 ) -> str:
     """Explicit validation statuses — NEVER labels unvalidated tokens as validated!"""
     deps = extract_actual_dependencies(template)
@@ -204,22 +206,32 @@ def validate_and_register_token(
         provenance=provenance,
         dependencies=deps,
     )
+    if len(set(param_names)) != len(param_names):
+        return "invalid_signature"
+    if strict and validate_signature(tok, lib):
+        return "invalid_signature"
     if val_demos is None:
         lib.register(tok)
         return "discovered_unvalidated"
+    if not val_demos:
+        return "validation_missing"
     tmp = CognitiveTokenLibrary()
     for k, v in lib.tokens.items():
         tmp.register(v)
     tmp.register(tok)
+    if tmp.validate_integrity():
+        return "dependency_invalid"
     for env, expected in val_demos:
         # Handle ANY parameter arity (0, 1, 2, ...) via scoped CALL binding!
         if param_names and all(p in env for p in param_names):
             ce = ExprNode("CALL", (token_id,) + tuple(env[p] for p in param_names))
         else:
             ce = template
-        r = eval_math_expr(ce, env, tmp)
+        r = eval_math_expr(ce, env, tmp, _on_op=on_op)
         exp_f = Fraction(expected) if isinstance(expected, int) else expected
         if isinstance(r, MathError) or r != exp_f:
             return "validation_failed"
+    tok.epistemic_status = "validated"
+    tok.validation_count = len(val_demos)
     lib.register(tok)
     return "promoted_validated"

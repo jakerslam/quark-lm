@@ -1,0 +1,202 @@
+{
+  "edge_cases": {
+    "contradictory": "inconsistent",
+    "insufficient": "insufficient",
+    "single": "unique"
+  },
+  "tasks": [
+    {
+      "compatible_families": 2,
+      "correct": true,
+      "outputs": [
+        "27/2",
+        "17",
+        "36"
+      ],
+      "partition_hash": "36529f460a26fce59b43f729b6be46c0f2d5f36dc8a35dad5c8093fca642df34",
+      "selected": {
+        "binding": {
+          "parameter_0": "17"
+        },
+        "family": "tok:family:23b437c37d188bda",
+        "status": "unique"
+      },
+      "task": "offset_17",
+      "trace": [
+        [
+          "CALL",
+          "tok:family:23b437c37d188bda(-7/2,17)"
+        ],
+        [
+          "CALL",
+          "tok:family:23b437c37d188bda(0,17)"
+        ],
+        [
+          "CALL",
+          "tok:family:23b437c37d188bda(19,17)"
+        ]
+      ]
+    },
+    {
+      "compatible_families": 2,
+      "correct": true,
+      "outputs": [
+        "-15/2",
+        "-4",
+        "15"
+      ],
+      "partition_hash": "9d63abd5771fce5fba2215da76b0ebbb77adc32b06596cdaf098465c71188ed0",
+      "selected": {
+        "binding": {
+          "parameter_0": "-4"
+        },
+        "family": "tok:family:23b437c37d188bda",
+        "status": "unique"
+      },
+      "task": "offset_negative",
+      "trace": [
+        [
+          "CALL",
+          "tok:family:23b437c37d188bda(-7/2,-4)"
+        ],
+        [
+          "CALL",
+          "tok:family:23b437c37d188bda(0,-4)"
+        ],
+        [
+          "CALL",
+          "tok:family:23b437c37d188bda(19,-4)"
+        ]
+      ]
+    },
+    {
+      "compatible_families": 2,
+      "correct": true,
+      "outputs": [
+        "-2",
+        "3/2",
+        "41/2"
+      ],
+      "partition_hash": "07187e48a06bcf27e71780d1a9d51f6a29ecb8dea1a7ec4d8f35fad39760b66a",
+      "selected": {
+        "binding": {
+          "parameter_0": "3/2"
+        },
+        "family": "tok:family:23b437c37d188bda",
+        "status": "unique"
+      },
+      "task": "offset_fraction",
+      "trace": [
+        [
+          "CALL",
+          "tok:family:23b437c37d188bda(-7/2,3/2)"
+        ],
+        [
+          "CALL",
+          "tok:family:23b437c37d188bda(0,3/2)"
+        ],
+        [
+          "CALL",
+          "tok:family:23b437c37d188bda(19,3/2)"
+        ]
+      ]
+    },
+    {
+      "compatible_families": 2,
+      "correct": true,
+      "outputs": [
+        "-77/2",
+        "0",
+        "209"
+      ],
+      "partition_hash": "e0b9ebb60929f43bbe415968dc8e28db38ef55ed13a6c766b207ff7120036ed1",
+      "selected": {
+        "binding": {
+          "parameter_0": "11"
+        },
+        "family": "tok:family:dd60eba7f8ea2b87",
+        "status": "unique"
+      },
+      "task": "scale_11",
+      "trace": [
+        [
+          "CALL",
+          "tok:family:dd60eba7f8ea2b87(-7/2,11)"
+        ],
+        [
+          "CALL",
+          "tok:family:dd60eba7f8ea2b87(0,11)"
+        ],
+        [
+          "CALL",
+          "tok:family:dd60eba7f8ea2b87(19,11)"
+        ]
+      ]
+    },
+    {
+      "compatible_families": 2,
+      "correct": true,
+      "outputs": [
+        "-21/4",
+        "0",
+        "57/2"
+      ],
+      "partition_hash": "51fbeb6e36287b183c1c12318555e5f3da4690a4ac21e72479128c35742f80be",
+      "selected": {
+        "binding": {
+          "parameter_0": "3/2"
+        },
+        "family": "tok:family:dd60eba7f8ea2b87",
+        "status": "unique"
+      },
+      "task": "scale_fraction",
+      "trace": [
+        [
+          "CALL",
+          "tok:family:dd60eba7f8ea2b87(-7/2,3/2)"
+        ],
+        [
+          "CALL",
+          "tok:family:dd60eba7f8ea2b87(0,3/2)"
+        ],
+        [
+          "CALL",
+          "tok:family:dd60eba7f8ea2b87(19,3/2)"
+        ]
+      ]
+    },
+    {
+      "compatible_families": 1,
+      "correct": true,
+      "outputs": [
+        "-57/2",
+        "-4",
+        "129"
+      ],
+      "partition_hash": "3f4614f82e40ad84a869fbfb0e64f7443ebf6c02f2d38bba76549977206acbe7",
+      "selected": {
+        "binding": {
+          "parameter_0": "7",
+          "parameter_1": "-4"
+        },
+        "family": "tok:family:8ba778a725dbad85",
+        "status": "unique"
+      },
+      "task": "affine_new",
+      "trace": [
+        [
+          "CALL",
+          "tok:family:8ba778a725dbad85(-7/2,7,-4)"
+        ],
+        [
+          "CALL",
+          "tok:family:8ba778a725dbad85(0,7,-4)"
+        ],
+        [
+          "CALL",
+          "tok:family:8ba778a725dbad85(19,7,-4)"
+        ]
+      ]
+    }
+  ]
+}

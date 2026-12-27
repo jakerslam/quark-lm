@@ -43,18 +43,32 @@ def eval_math_expr(
     _depth: int = 0,
     _max_depth: int = 10,
     _trace: list[tuple[str, str]] | None = None,
+    _on_op=None,
+    _on_call=None,
+    _call_depth: int = 0,
 ) -> Fraction | bool | MathError:
     """Evaluate a quantitative `ExprNode` with exact Fraction arithmetic and live CALL tracing."""
     if _depth > _max_depth:
         return MathError("recursion_depth_exceeded")
     if isinstance(expr, Fraction):
         return expr
+    if isinstance(expr, ParamVar):
+        return _to_frac(env[expr.name]) if expr.name in env else MathError(f"missing_var:{expr.name}")
     if isinstance(expr, int) and not isinstance(expr, bool):
         return Fraction(expr)
     if not isinstance(expr, ExprNode):
         return MathError(f"unsupported_node:{expr!r}")
 
     op = expr.op
+    def evaluate(node, scope=env, call_depth=_call_depth):
+        return eval_math_expr(node, scope, token_lib, _depth=_depth + 1, _max_depth=_max_depth,
+                              _trace=_trace, _on_op=_on_op, _on_call=_on_call, _call_depth=call_depth)
+
+    arities = {"VAR": 1, "CONST": 1, "ADD": 2, "SUB": 2, "MUL": 2, "DIV": 2, "IF_GT": 4}
+    if op in arities and len(expr.args) != arities[op] or op in ("CALL", "INVOKE") and not expr.args:
+        return MathError(f"invalid_arity:{op}")
+    if _on_op is not None and op in ("ADD", "SUB", "MUL", "DIV", "IF_GT", "CALL"):
+        _on_op(op, _call_depth)
     if op == "VAR":
         name = str(expr.args[0])
         if name not in env:
@@ -66,10 +80,10 @@ def eval_math_expr(
     if op == "CONST":
         return _to_frac(expr.args[0])
     if op in ("ADD", "SUB", "MUL", "DIV"):
-        a = eval_math_expr(expr.args[0], env, token_lib, _depth=_depth + 1, _max_depth=_max_depth, _trace=_trace)
+        a = evaluate(expr.args[0])
         if isinstance(a, MathError):
             return a
-        b = eval_math_expr(expr.args[1], env, token_lib, _depth=_depth + 1, _max_depth=_max_depth, _trace=_trace)
+        b = evaluate(expr.args[1])
         if isinstance(b, MathError):
             return b
         af, bf = _to_frac(a), _to_frac(b)
@@ -88,14 +102,21 @@ def eval_math_expr(
         return af / bf
     if op == "IF_GT":
         # IF_GT(lhs, rhs, then_expr, else_expr)
-        lhs = eval_math_expr(expr.args[0], env, token_lib, _depth=_depth + 1, _max_depth=_max_depth, _trace=_trace)
-        rhs = eval_math_expr(expr.args[1], env, token_lib, _depth=_depth + 1, _max_depth=_max_depth, _trace=_trace)
+        lhs = evaluate(expr.args[0])
+        rhs = evaluate(expr.args[1])
         if isinstance(lhs, MathError):
             return lhs
         if isinstance(rhs, MathError):
             return rhs
         branch = expr.args[2] if lhs > rhs else expr.args[3]
-        return eval_math_expr(branch, env, token_lib, _depth=_depth + 1, _max_depth=_max_depth, _trace=_trace)
+        return evaluate(branch)
+    if op == "INVOKE":
+        target = expr.args[0]
+        tid = env.get(target.name) if isinstance(target, ParamVar) else target
+        if (not isinstance(tid, str) or token_lib is None or tid not in token_lib.tokens
+                or token_lib.tokens[tid].epistemic_status != "validated"):
+            return MathError("invalid_callable")
+        return evaluate(ExprNode("CALL", (tid, *expr.args[1:])))
     if op == "CALL":
         if token_lib is None:
             return MathError("missing_token_lib")
@@ -108,17 +129,26 @@ def eval_math_expr(
             return MathError(f"arity_mismatch:{tid}:{len(vals)}!={len(tok.param_names)}")
         if _trace is not None:
             _trace.append(("CALL", f"{tid}({','.join(str(v) for v in vals)})"))
+        if _on_call is not None:
+            _on_call(tid)
         sub_env = {}
+        types = dict(tok.template.variables_typed())
         for pname, raw_v in zip(tok.param_names, vals):
-            if isinstance(raw_v, ExprNode):
-                ev = eval_math_expr(raw_v, env, token_lib, _depth=_depth + 1, _max_depth=_max_depth, _trace=_trace)
-                if isinstance(ev, MathError):
-                    return ev
-                sub_env[pname] = int(ev) if isinstance(ev, Fraction) and ev.denominator == 1 else ev
-            else:
-                sub_env[pname] = raw_v
+            if types.get(pname) == "callable":
+                value = env.get(raw_v.name) if isinstance(raw_v, ParamVar) else raw_v
+                if (not isinstance(value, str) or value not in token_lib.tokens
+                        or token_lib.tokens[value].epistemic_status != "validated"):
+                    return MathError("invalid_callable")
+                sub_env[pname] = value
+                continue
+            ev = evaluate(raw_v)
+            if isinstance(ev, MathError):
+                return ev
+            sub_env[pname] = ev
         inst = tok.template.substitute(sub_env)
-        return eval_math_expr(inst, env, token_lib, _depth=_depth + 1, _max_depth=_max_depth, _trace=_trace)
+        # Legacy tokens can refer to variables in the caller. New family
+        # registration checks that all variables are explicitly bound.
+        return evaluate(inst, {**env, **sub_env}, _call_depth + 1)
     return MathError(f"unknown_math_op:{op}")
 
 
@@ -254,6 +284,8 @@ def generalize_math_programs(
 
     # Real independent semantic validation (NEVER silently skip!)
     if val_demos is not None:
+        if not val_demos:
+            return None, "validation_missing"
         if val_param_env is None:
             return None, "validation_binding_missing"
         # Validate by actually executing through a temporary library
@@ -266,5 +298,9 @@ def generalize_math_programs(
         if not _fits_demos(call_expr, val_demos, tmp):
             return None, "semantic_validation_failed"
 
+    if val_demos is None:
+        return tok, "discovered_unvalidated"
+    tok.epistemic_status = "validated"
+    tok.validation_count = len(val_demos)
     lib.register(tok)
     return tok, "promoted_validated"

@@ -1,0 +1,1820 @@
+{
+  "method": "Cycle 27 seed, target, demonstrations and synthetic distractor definitions. Hierarchical mode also uses independently acquired families. Held-out inputs differ from Cycle 27.",
+  "partition_hash": "a27dee79ee527f940292bdadf57f9b757373a266a482cc06b180eea297413098",
+  "rows": [
+    {
+      "mode": "A_foundational",
+      "result": {
+        "correct": true,
+        "expression": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    1
+                  ],
+                  "op": "CONST"
+                },
+                {
+                  "args": [
+                    3
+                  ],
+                  "op": "CONST"
+                }
+              ],
+              "op": "ADD"
+            },
+            {
+              "args": [
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                },
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                }
+              ],
+              "op": "ADD"
+            }
+          ],
+          "op": "ADD"
+        },
+        "metrics": {
+          "bindings": 0,
+          "call_execs": 0,
+          "candidates": 250,
+          "constructed": 225,
+          "descriptors": 0,
+          "elapsed_seconds": 0.005451792007079348,
+          "evaluated": 225,
+          "evaluation_seconds": 0.004476190049899742,
+          "generation_seconds": 9.170189150609076e-05,
+          "peak_bank": 95,
+          "primitive_execs": 1436,
+          "primitives": 20000,
+          "promotions": 0,
+          "pruned": 131,
+          "recursive_calls": 0,
+          "replacements": 6,
+          "retrievals": 1,
+          "validations": 0
+        },
+        "retrieval": {},
+        "seconds": 0.005484332999913022,
+        "validation_trace": [
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ]
+        ]
+      },
+      "size": 0,
+      "timing": {
+        "median_seconds": 0.005485625006258488,
+        "p95_seconds": 0.005584124999586493,
+        "peak_python_bytes": 47232,
+        "trials_seconds": [
+          0.005584124999586493,
+          0.005479790997924283,
+          0.005485625006258488
+        ],
+        "warmups": 1
+      }
+    },
+    {
+      "mode": "B_flat",
+      "result": {
+        "correct": true,
+        "expression": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    1
+                  ],
+                  "op": "CONST"
+                },
+                {
+                  "args": [
+                    3
+                  ],
+                  "op": "CONST"
+                }
+              ],
+              "op": "ADD"
+            },
+            {
+              "args": [
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                },
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                }
+              ],
+              "op": "ADD"
+            }
+          ],
+          "op": "ADD"
+        },
+        "metrics": {
+          "bindings": 0,
+          "call_execs": 0,
+          "candidates": 250,
+          "constructed": 225,
+          "descriptors": 0,
+          "elapsed_seconds": 0.0054231669928412884,
+          "evaluated": 225,
+          "evaluation_seconds": 0.004449116298928857,
+          "generation_seconds": 8.961977437138557e-05,
+          "peak_bank": 95,
+          "primitive_execs": 1436,
+          "primitives": 20000,
+          "promotions": 0,
+          "pruned": 131,
+          "recursive_calls": 0,
+          "replacements": 6,
+          "retrievals": 1,
+          "validations": 0
+        },
+        "retrieval": {},
+        "seconds": 0.005454500002088025,
+        "validation_trace": [
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ]
+        ]
+      },
+      "size": 0,
+      "timing": {
+        "median_seconds": 0.005455832986626774,
+        "p95_seconds": 0.005466875009005889,
+        "peak_python_bytes": 47288,
+        "trials_seconds": [
+          0.005466875009005889,
+          0.005435625003883615,
+          0.005455832986626774
+        ],
+        "warmups": 1
+      }
+    },
+    {
+      "mode": "C_cycle27",
+      "result": {
+        "correct": true,
+        "expression": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                },
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                }
+              ],
+              "op": "ADD"
+            },
+            {
+              "args": [
+                {
+                  "args": [
+                    2
+                  ],
+                  "op": "CONST"
+                },
+                {
+                  "args": [
+                    2
+                  ],
+                  "op": "CONST"
+                }
+              ],
+              "op": "ADD"
+            }
+          ],
+          "op": "ADD"
+        },
+        "metrics": {
+          "call_execs": 0,
+          "constructed": 1135,
+          "discarded_without_evaluation": 1043,
+          "evaluated": 92,
+          "generation_seconds": 0.0001974170154426247,
+          "peak_bank": 39,
+          "primitive_execs": 588
+        },
+        "retrieval": {},
+        "seconds": 0.0022735000238753855,
+        "validation_trace": [
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ]
+        ]
+      },
+      "size": 0,
+      "timing": {
+        "median_seconds": 0.002274874976137653,
+        "p95_seconds": 0.0022792500094510615,
+        "peak_python_bytes": 136179,
+        "trials_seconds": [
+          0.0022792500094510615,
+          0.002274250000482425,
+          0.002274874976137653
+        ],
+        "warmups": 1
+      }
+    },
+    {
+      "mode": "D_lazy",
+      "result": {
+        "correct": true,
+        "expression": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    1
+                  ],
+                  "op": "CONST"
+                },
+                {
+                  "args": [
+                    3
+                  ],
+                  "op": "CONST"
+                }
+              ],
+              "op": "ADD"
+            },
+            {
+              "args": [
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                },
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                }
+              ],
+              "op": "ADD"
+            }
+          ],
+          "op": "ADD"
+        },
+        "metrics": {
+          "bindings": 0,
+          "call_execs": 0,
+          "candidates": 250,
+          "constructed": 225,
+          "descriptors": 0,
+          "elapsed_seconds": 0.005399041983764619,
+          "evaluated": 225,
+          "evaluation_seconds": 0.00442010592087172,
+          "generation_seconds": 9.020700235851109e-05,
+          "peak_bank": 95,
+          "primitive_execs": 1436,
+          "primitives": 20000,
+          "promotions": 0,
+          "pruned": 131,
+          "recursive_calls": 0,
+          "replacements": 6,
+          "retrievals": 1,
+          "validations": 0
+        },
+        "retrieval": {
+          "seconds": 4.082976374775171e-06,
+          "visited": 0
+        },
+        "seconds": 0.005430124991107732,
+        "validation_trace": [
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ]
+        ]
+      },
+      "size": 0,
+      "timing": {
+        "median_seconds": 0.005441874993266538,
+        "p95_seconds": 0.005445040995255113,
+        "peak_python_bytes": 47232,
+        "trials_seconds": [
+          0.005445040995255113,
+          0.005441874993266538,
+          0.005431458004750311
+        ],
+        "warmups": 1
+      }
+    },
+    {
+      "mode": "E_hierarchical",
+      "result": {
+        "correct": true,
+        "expression": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    1
+                  ],
+                  "op": "CONST"
+                },
+                {
+                  "args": [
+                    3
+                  ],
+                  "op": "CONST"
+                }
+              ],
+              "op": "ADD"
+            },
+            {
+              "args": [
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                },
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                }
+              ],
+              "op": "ADD"
+            }
+          ],
+          "op": "ADD"
+        },
+        "metrics": {
+          "bindings": 0,
+          "call_execs": 0,
+          "candidates": 250,
+          "constructed": 225,
+          "descriptors": 0,
+          "elapsed_seconds": 0.005415124993305653,
+          "evaluated": 225,
+          "evaluation_seconds": 0.004439359006937593,
+          "generation_seconds": 8.987702312879264e-05,
+          "peak_bank": 95,
+          "primitive_execs": 1436,
+          "primitives": 20000,
+          "promotions": 0,
+          "pruned": 131,
+          "recursive_calls": 0,
+          "replacements": 6,
+          "retrievals": 2,
+          "validations": 0
+        },
+        "retrieval": {
+          "seconds": 4.208995960652828e-06,
+          "visited": 0
+        },
+        "seconds": 0.005446958995889872,
+        "validation_trace": [
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ]
+        ]
+      },
+      "size": 0,
+      "timing": {
+        "median_seconds": 0.005435583996586502,
+        "p95_seconds": 0.0054482500127051026,
+        "peak_python_bytes": 47232,
+        "trials_seconds": [
+          0.0054351669969037175,
+          0.005435583996586502,
+          0.0054482500127051026
+        ],
+        "warmups": 1
+      }
+    },
+    {
+      "mode": "A_foundational",
+      "result": {
+        "correct": true,
+        "expression": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    1
+                  ],
+                  "op": "CONST"
+                },
+                {
+                  "args": [
+                    3
+                  ],
+                  "op": "CONST"
+                }
+              ],
+              "op": "ADD"
+            },
+            {
+              "args": [
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                },
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                }
+              ],
+              "op": "ADD"
+            }
+          ],
+          "op": "ADD"
+        },
+        "metrics": {
+          "bindings": 0,
+          "call_execs": 0,
+          "candidates": 250,
+          "constructed": 225,
+          "descriptors": 0,
+          "elapsed_seconds": 0.005406583979493007,
+          "evaluated": 225,
+          "evaluation_seconds": 0.004433142225025222,
+          "generation_seconds": 8.991587674245238e-05,
+          "peak_bank": 95,
+          "primitive_execs": 1436,
+          "primitives": 20000,
+          "promotions": 0,
+          "pruned": 131,
+          "recursive_calls": 0,
+          "replacements": 6,
+          "retrievals": 1,
+          "validations": 0
+        },
+        "retrieval": {},
+        "seconds": 0.005438166990643367,
+        "validation_trace": [
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ]
+        ]
+      },
+      "size": 10,
+      "timing": {
+        "median_seconds": 0.0054653330007568,
+        "p95_seconds": 0.005626416008453816,
+        "peak_python_bytes": 47232,
+        "trials_seconds": [
+          0.0054653330007568,
+          0.005626416008453816,
+          0.005439375003334135
+        ],
+        "warmups": 1
+      }
+    },
+    {
+      "mode": "B_flat",
+      "result": {
+        "correct": true,
+        "expression": {
+          "args": [
+            "tok:dbl",
+            {
+              "args": [
+                {
+                  "args": [
+                    2
+                  ],
+                  "op": "CONST"
+                },
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                }
+              ],
+              "op": "ADD"
+            }
+          ],
+          "op": "CALL"
+        },
+        "metrics": {
+          "bindings": 43,
+          "call_execs": 172,
+          "candidates": 250,
+          "constructed": 165,
+          "descriptors": 0,
+          "elapsed_seconds": 0.003503750020172447,
+          "evaluated": 165,
+          "evaluation_seconds": 0.002840717264916748,
+          "generation_seconds": 7.053892477415502e-05,
+          "peak_bank": 50,
+          "primitive_execs": 680,
+          "primitives": 20000,
+          "promotions": 0,
+          "pruned": 93,
+          "recursive_calls": 0,
+          "replacements": 10,
+          "retrievals": 1,
+          "validations": 0
+        },
+        "retrieval": {},
+        "seconds": 0.0035414999874774367,
+        "validation_trace": [
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='CONST', args=(2,)), ExprNode(op='VAR', args=('x',)))))"
+          ],
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='CONST', args=(2,)), ExprNode(op='VAR', args=('x',)))))"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='CONST', args=(2,)), ExprNode(op='VAR', args=('x',)))))"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ]
+        ]
+      },
+      "size": 10,
+      "timing": {
+        "median_seconds": 0.0035870410210918635,
+        "p95_seconds": 0.0036881249980069697,
+        "peak_python_bytes": 100110,
+        "trials_seconds": [
+          0.0035870410210918635,
+          0.0036881249980069697,
+          0.0035427080001682043
+        ],
+        "warmups": 1
+      }
+    },
+    {
+      "mode": "C_cycle27",
+      "result": {
+        "correct": true,
+        "expression": {
+          "args": [
+            "tok:dbl",
+            {
+              "args": [
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                },
+                {
+                  "args": [
+                    2
+                  ],
+                  "op": "CONST"
+                }
+              ],
+              "op": "ADD"
+            }
+          ],
+          "op": "CALL"
+        },
+        "metrics": {
+          "call_execs": 164,
+          "constructed": 1903,
+          "discarded_without_evaluation": 1827,
+          "evaluated": 76,
+          "generation_seconds": 0.00046508299419656396,
+          "peak_bank": 27,
+          "primitive_execs": 320
+        },
+        "retrieval": {},
+        "seconds": 0.0022968339908402413,
+        "validation_trace": [
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='VAR', args=('x',)), ExprNode(op='CONST', args=(2,)))))"
+          ],
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='VAR', args=('x',)), ExprNode(op='CONST', args=(2,)))))"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='VAR', args=('x',)), ExprNode(op='CONST', args=(2,)))))"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ]
+        ]
+      },
+      "size": 10,
+      "timing": {
+        "median_seconds": 0.002299582993146032,
+        "p95_seconds": 0.0023773330030962825,
+        "peak_python_bytes": 241187,
+        "trials_seconds": [
+          0.0023773330030962825,
+          0.002299582993146032,
+          0.0022985420073382556
+        ],
+        "warmups": 1
+      }
+    },
+    {
+      "mode": "D_lazy",
+      "result": {
+        "correct": true,
+        "expression": {
+          "args": [
+            "tok:dbl",
+            {
+              "args": [
+                {
+                  "args": [
+                    2
+                  ],
+                  "op": "CONST"
+                },
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                }
+              ],
+              "op": "ADD"
+            }
+          ],
+          "op": "CALL"
+        },
+        "metrics": {
+          "bindings": 43,
+          "call_execs": 172,
+          "candidates": 250,
+          "constructed": 165,
+          "descriptors": 12,
+          "elapsed_seconds": 0.0036955419927835464,
+          "evaluated": 165,
+          "evaluation_seconds": 0.0030147158831823617,
+          "generation_seconds": 7.112123421393335e-05,
+          "peak_bank": 50,
+          "primitive_execs": 680,
+          "primitives": 20000,
+          "promotions": 0,
+          "pruned": 93,
+          "recursive_calls": 0,
+          "replacements": 14,
+          "retrievals": 1,
+          "validations": 0
+        },
+        "retrieval": {
+          "seconds": 6.499991286545992e-06,
+          "visited": 12
+        },
+        "seconds": 0.0037337920221034437,
+        "validation_trace": [
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='CONST', args=(2,)), ExprNode(op='VAR', args=('x',)))))"
+          ],
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='CONST', args=(2,)), ExprNode(op='VAR', args=('x',)))))"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='CONST', args=(2,)), ExprNode(op='VAR', args=('x',)))))"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ]
+        ]
+      },
+      "size": 10,
+      "timing": {
+        "median_seconds": 0.0037282500125002116,
+        "p95_seconds": 0.003735208010766655,
+        "peak_python_bytes": 114832,
+        "trials_seconds": [
+          0.0037282500125002116,
+          0.0035785000072792172,
+          0.003735208010766655
+        ],
+        "warmups": 1
+      }
+    },
+    {
+      "mode": "E_hierarchical",
+      "result": {
+        "correct": true,
+        "expression": {
+          "args": [
+            "tok:family:8ba778a725dbad85",
+            {
+              "args": [
+                "x"
+              ],
+              "op": "VAR"
+            },
+            "2",
+            "4"
+          ],
+          "op": "CALL"
+        },
+        "metrics": {
+          "bindings": 3,
+          "call_execs": 4,
+          "candidates": 250,
+          "constructed": 1,
+          "descriptors": 15,
+          "elapsed_seconds": 0.00016987501294352114,
+          "evaluated": 1,
+          "evaluation_seconds": 0.0,
+          "generation_seconds": 0.00016104200039990246,
+          "peak_bank": 0,
+          "primitive_execs": 8,
+          "primitives": 20000,
+          "promotions": 0,
+          "pruned": 0,
+          "recursive_calls": 0,
+          "replacements": 0,
+          "retrievals": 1,
+          "validations": 0
+        },
+        "retrieval": {
+          "seconds": 6.082991603761911e-06,
+          "visited": 12
+        },
+        "seconds": 0.00020599999697878957,
+        "validation_trace": [
+          [
+            "CALL",
+            "tok:family:8ba778a725dbad85(ExprNode(op='VAR', args=('x',)),2,4)"
+          ],
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "CALL",
+            "tok:family:8ba778a725dbad85(ExprNode(op='VAR', args=('x',)),2,4)"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "CALL",
+            "tok:family:8ba778a725dbad85(ExprNode(op='VAR', args=('x',)),2,4)"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ]
+        ]
+      },
+      "size": 10,
+      "timing": {
+        "median_seconds": 0.00020720899919979274,
+        "p95_seconds": 0.00020920901442877948,
+        "peak_python_bytes": 9140,
+        "trials_seconds": [
+          0.00020920901442877948,
+          0.0002065829758066684,
+          0.00020720899919979274
+        ],
+        "warmups": 1
+      }
+    },
+    {
+      "mode": "A_foundational",
+      "result": {
+        "correct": true,
+        "expression": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    1
+                  ],
+                  "op": "CONST"
+                },
+                {
+                  "args": [
+                    3
+                  ],
+                  "op": "CONST"
+                }
+              ],
+              "op": "ADD"
+            },
+            {
+              "args": [
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                },
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                }
+              ],
+              "op": "ADD"
+            }
+          ],
+          "op": "ADD"
+        },
+        "metrics": {
+          "bindings": 0,
+          "call_execs": 0,
+          "candidates": 250,
+          "constructed": 225,
+          "descriptors": 0,
+          "elapsed_seconds": 0.0054785840038675815,
+          "evaluated": 225,
+          "evaluation_seconds": 0.004499483125982806,
+          "generation_seconds": 9.004335151985288e-05,
+          "peak_bank": 95,
+          "primitive_execs": 1436,
+          "primitives": 20000,
+          "promotions": 0,
+          "pruned": 131,
+          "recursive_calls": 0,
+          "replacements": 6,
+          "retrievals": 1,
+          "validations": 0
+        },
+        "retrieval": {},
+        "seconds": 0.005510250019142404,
+        "validation_trace": [
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ]
+        ]
+      },
+      "size": 30,
+      "timing": {
+        "median_seconds": 0.005468750023283064,
+        "p95_seconds": 0.005511415976798162,
+        "peak_python_bytes": 47232,
+        "trials_seconds": [
+          0.005458417028421536,
+          0.005468750023283064,
+          0.005511415976798162
+        ],
+        "warmups": 1
+      }
+    },
+    {
+      "mode": "B_flat",
+      "result": {
+        "correct": true,
+        "expression": {
+          "args": [
+            "tok:dbl",
+            {
+              "args": [
+                {
+                  "args": [
+                    2
+                  ],
+                  "op": "CONST"
+                },
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                }
+              ],
+              "op": "ADD"
+            }
+          ],
+          "op": "CALL"
+        },
+        "metrics": {
+          "bindings": 43,
+          "call_execs": 172,
+          "candidates": 250,
+          "constructed": 165,
+          "descriptors": 0,
+          "elapsed_seconds": 0.0037197910132817924,
+          "evaluated": 165,
+          "evaluation_seconds": 0.003044931683689356,
+          "generation_seconds": 7.124204421415925e-05,
+          "peak_bank": 50,
+          "primitive_execs": 680,
+          "primitives": 20000,
+          "promotions": 0,
+          "pruned": 93,
+          "recursive_calls": 0,
+          "replacements": 10,
+          "retrievals": 1,
+          "validations": 0
+        },
+        "retrieval": {},
+        "seconds": 0.0037564160011243075,
+        "validation_trace": [
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='CONST', args=(2,)), ExprNode(op='VAR', args=('x',)))))"
+          ],
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='CONST', args=(2,)), ExprNode(op='VAR', args=('x',)))))"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='CONST', args=(2,)), ExprNode(op='VAR', args=('x',)))))"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ]
+        ]
+      },
+      "size": 30,
+      "timing": {
+        "median_seconds": 0.003711583005497232,
+        "p95_seconds": 0.003757749975193292,
+        "peak_python_bytes": 114952,
+        "trials_seconds": [
+          0.003711583005497232,
+          0.0035677090054377913,
+          0.003757749975193292
+        ],
+        "warmups": 1
+      }
+    },
+    {
+      "mode": "C_cycle27",
+      "result": {
+        "correct": true,
+        "expression": {
+          "args": [
+            "tok:dbl",
+            {
+              "args": [
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                },
+                {
+                  "args": [
+                    2
+                  ],
+                  "op": "CONST"
+                }
+              ],
+              "op": "ADD"
+            }
+          ],
+          "op": "CALL"
+        },
+        "metrics": {
+          "call_execs": 404,
+          "constructed": 2423,
+          "discarded_without_evaluation": 2287,
+          "evaluated": 136,
+          "generation_seconds": 0.0005384169926401228,
+          "peak_bank": 27,
+          "primitive_execs": 560
+        },
+        "retrieval": {},
+        "seconds": 0.004048291011713445,
+        "validation_trace": [
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='VAR', args=('x',)), ExprNode(op='CONST', args=(2,)))))"
+          ],
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='VAR', args=('x',)), ExprNode(op='CONST', args=(2,)))))"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='VAR', args=('x',)), ExprNode(op='CONST', args=(2,)))))"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ]
+        ]
+      },
+      "size": 30,
+      "timing": {
+        "median_seconds": 0.004058499995153397,
+        "p95_seconds": 0.0041501669911667705,
+        "peak_python_bytes": 320947,
+        "trials_seconds": [
+          0.0041501669911667705,
+          0.004058499995153397,
+          0.004049958020914346
+        ],
+        "warmups": 1
+      }
+    },
+    {
+      "mode": "D_lazy",
+      "result": {
+        "correct": true,
+        "expression": {
+          "args": [
+            "tok:dbl",
+            {
+              "args": [
+                {
+                  "args": [
+                    2
+                  ],
+                  "op": "CONST"
+                },
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                }
+              ],
+              "op": "ADD"
+            }
+          ],
+          "op": "CALL"
+        },
+        "metrics": {
+          "bindings": 43,
+          "call_execs": 172,
+          "candidates": 250,
+          "constructed": 165,
+          "descriptors": 14,
+          "elapsed_seconds": 0.003696165978908539,
+          "evaluated": 165,
+          "evaluation_seconds": 0.0030143422773107886,
+          "generation_seconds": 7.191984332166612e-05,
+          "peak_bank": 50,
+          "primitive_execs": 680,
+          "primitives": 20000,
+          "promotions": 0,
+          "pruned": 93,
+          "recursive_calls": 0,
+          "replacements": 14,
+          "retrievals": 1,
+          "validations": 0
+        },
+        "retrieval": {
+          "seconds": 6.375019438564777e-06,
+          "visited": 14
+        },
+        "seconds": 0.0037335000233724713,
+        "validation_trace": [
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='CONST', args=(2,)), ExprNode(op='VAR', args=('x',)))))"
+          ],
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='CONST', args=(2,)), ExprNode(op='VAR', args=('x',)))))"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='CONST', args=(2,)), ExprNode(op='VAR', args=('x',)))))"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ]
+        ]
+      },
+      "size": 30,
+      "timing": {
+        "median_seconds": 0.0037349579797592014,
+        "p95_seconds": 0.0037634999898727983,
+        "peak_python_bytes": 114832,
+        "trials_seconds": [
+          0.0037634999898727983,
+          0.0035916670167353004,
+          0.0037349579797592014
+        ],
+        "warmups": 1
+      }
+    },
+    {
+      "mode": "E_hierarchical",
+      "result": {
+        "correct": true,
+        "expression": {
+          "args": [
+            "tok:family:8ba778a725dbad85",
+            {
+              "args": [
+                "x"
+              ],
+              "op": "VAR"
+            },
+            "2",
+            "4"
+          ],
+          "op": "CALL"
+        },
+        "metrics": {
+          "bindings": 3,
+          "call_execs": 4,
+          "candidates": 250,
+          "constructed": 1,
+          "descriptors": 17,
+          "elapsed_seconds": 0.00017041698447428644,
+          "evaluated": 1,
+          "evaluation_seconds": 0.0,
+          "generation_seconds": 0.00016154101467691362,
+          "peak_bank": 0,
+          "primitive_execs": 8,
+          "primitives": 20000,
+          "promotions": 0,
+          "pruned": 0,
+          "recursive_calls": 0,
+          "replacements": 0,
+          "retrievals": 1,
+          "validations": 0
+        },
+        "retrieval": {
+          "seconds": 6.249989382922649e-06,
+          "visited": 14
+        },
+        "seconds": 0.00020599999697878957,
+        "validation_trace": [
+          [
+            "CALL",
+            "tok:family:8ba778a725dbad85(ExprNode(op='VAR', args=('x',)),2,4)"
+          ],
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "CALL",
+            "tok:family:8ba778a725dbad85(ExprNode(op='VAR', args=('x',)),2,4)"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "CALL",
+            "tok:family:8ba778a725dbad85(ExprNode(op='VAR', args=('x',)),2,4)"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ]
+        ]
+      },
+      "size": 30,
+      "timing": {
+        "median_seconds": 0.0002071250055450946,
+        "p95_seconds": 0.00020833400776609778,
+        "peak_python_bytes": 9140,
+        "trials_seconds": [
+          0.00020833400776609778,
+          0.00020533299539238214,
+          0.0002071250055450946
+        ],
+        "warmups": 1
+      }
+    },
+    {
+      "mode": "A_foundational",
+      "result": {
+        "correct": true,
+        "expression": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    1
+                  ],
+                  "op": "CONST"
+                },
+                {
+                  "args": [
+                    3
+                  ],
+                  "op": "CONST"
+                }
+              ],
+              "op": "ADD"
+            },
+            {
+              "args": [
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                },
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                }
+              ],
+              "op": "ADD"
+            }
+          ],
+          "op": "ADD"
+        },
+        "metrics": {
+          "bindings": 0,
+          "call_execs": 0,
+          "candidates": 250,
+          "constructed": 225,
+          "descriptors": 0,
+          "elapsed_seconds": 0.0054254170099738985,
+          "evaluated": 225,
+          "evaluation_seconds": 0.004455077083548531,
+          "generation_seconds": 8.928889292292297e-05,
+          "peak_bank": 95,
+          "primitive_execs": 1436,
+          "primitives": 20000,
+          "promotions": 0,
+          "pruned": 131,
+          "recursive_calls": 0,
+          "replacements": 6,
+          "retrievals": 1,
+          "validations": 0
+        },
+        "retrieval": {},
+        "seconds": 0.0054572499939240515,
+        "validation_trace": [
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ]
+        ]
+      },
+      "size": 100,
+      "timing": {
+        "median_seconds": 0.005458542000269517,
+        "p95_seconds": 0.005481708009028807,
+        "peak_python_bytes": 47232,
+        "trials_seconds": [
+          0.0054550830100197345,
+          0.005481708009028807,
+          0.005458542000269517
+        ],
+        "warmups": 1
+      }
+    },
+    {
+      "mode": "B_flat",
+      "result": {
+        "correct": true,
+        "expression": {
+          "args": [
+            "tok:dbl",
+            {
+              "args": [
+                {
+                  "args": [
+                    2
+                  ],
+                  "op": "CONST"
+                },
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                }
+              ],
+              "op": "ADD"
+            }
+          ],
+          "op": "CALL"
+        },
+        "metrics": {
+          "bindings": 43,
+          "call_execs": 172,
+          "candidates": 250,
+          "constructed": 165,
+          "descriptors": 0,
+          "elapsed_seconds": 0.00376812502508983,
+          "evaluated": 165,
+          "evaluation_seconds": 0.0030879299447406083,
+          "generation_seconds": 7.283501327037811e-05,
+          "peak_bank": 50,
+          "primitive_execs": 680,
+          "primitives": 20000,
+          "promotions": 0,
+          "pruned": 93,
+          "recursive_calls": 0,
+          "replacements": 10,
+          "retrievals": 1,
+          "validations": 0
+        },
+        "retrieval": {},
+        "seconds": 0.0038064159743953496,
+        "validation_trace": [
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='CONST', args=(2,)), ExprNode(op='VAR', args=('x',)))))"
+          ],
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='CONST', args=(2,)), ExprNode(op='VAR', args=('x',)))))"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='CONST', args=(2,)), ExprNode(op='VAR', args=('x',)))))"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ]
+        ]
+      },
+      "size": 100,
+      "timing": {
+        "median_seconds": 0.0037779590056743473,
+        "p95_seconds": 0.0038079579826444387,
+        "peak_python_bytes": 116040,
+        "trials_seconds": [
+          0.0037779590056743473,
+          0.003617917012888938,
+          0.0038079579826444387
+        ],
+        "warmups": 1
+      }
+    },
+    {
+      "mode": "C_cycle27",
+      "result": {
+        "correct": false,
+        "expression": null,
+        "metrics": {
+          "call_execs": 868,
+          "constructed": 333,
+          "discarded_without_evaluation": 83,
+          "evaluated": 250,
+          "generation_seconds": 6.212500738911331e-05,
+          "peak_bank": 23,
+          "primitive_execs": 988
+        },
+        "retrieval": {},
+        "seconds": 0.006498000002466142,
+        "validation_trace": []
+      },
+      "size": 100,
+      "timing": {
+        "median_seconds": 0.0064993750129360706,
+        "p95_seconds": 0.006505417026346549,
+        "peak_python_bytes": 250893,
+        "trials_seconds": [
+          0.006466708000516519,
+          0.006505417026346549,
+          0.0064993750129360706
+        ],
+        "warmups": 1
+      }
+    },
+    {
+      "mode": "D_lazy",
+      "result": {
+        "correct": true,
+        "expression": {
+          "args": [
+            "tok:dbl",
+            {
+              "args": [
+                {
+                  "args": [
+                    2
+                  ],
+                  "op": "CONST"
+                },
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                }
+              ],
+              "op": "ADD"
+            }
+          ],
+          "op": "CALL"
+        },
+        "metrics": {
+          "bindings": 43,
+          "call_execs": 172,
+          "candidates": 250,
+          "constructed": 165,
+          "descriptors": 14,
+          "elapsed_seconds": 0.0037569999985862523,
+          "evaluated": 165,
+          "evaluation_seconds": 0.0030696409521624446,
+          "generation_seconds": 7.216801168397069e-05,
+          "peak_bank": 50,
+          "primitive_execs": 680,
+          "primitives": 20000,
+          "promotions": 0,
+          "pruned": 93,
+          "recursive_calls": 0,
+          "replacements": 14,
+          "retrievals": 1,
+          "validations": 0
+        },
+        "retrieval": {
+          "seconds": 6.582995411008596e-06,
+          "visited": 14
+        },
+        "seconds": 0.0037969580153003335,
+        "validation_trace": [
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='CONST', args=(2,)), ExprNode(op='VAR', args=('x',)))))"
+          ],
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='CONST', args=(2,)), ExprNode(op='VAR', args=('x',)))))"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "CALL",
+            "tok:dbl(ExprNode(op='ADD', args=(ExprNode(op='CONST', args=(2,)), ExprNode(op='VAR', args=('x',)))))"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ]
+        ]
+      },
+      "size": 100,
+      "timing": {
+        "median_seconds": 0.003798499994445592,
+        "p95_seconds": 0.003923874988686293,
+        "peak_python_bytes": 114832,
+        "trials_seconds": [
+          0.003923874988686293,
+          0.0036111249937675893,
+          0.003798499994445592
+        ],
+        "warmups": 1
+      }
+    },
+    {
+      "mode": "E_hierarchical",
+      "result": {
+        "correct": true,
+        "expression": {
+          "args": [
+            "tok:family:8ba778a725dbad85",
+            {
+              "args": [
+                "x"
+              ],
+              "op": "VAR"
+            },
+            "2",
+            "4"
+          ],
+          "op": "CALL"
+        },
+        "metrics": {
+          "bindings": 3,
+          "call_execs": 4,
+          "candidates": 250,
+          "constructed": 1,
+          "descriptors": 17,
+          "elapsed_seconds": 0.0001740420120768249,
+          "evaluated": 1,
+          "evaluation_seconds": 0.0,
+          "generation_seconds": 0.00016504101222380996,
+          "peak_bank": 0,
+          "primitive_execs": 8,
+          "primitives": 20000,
+          "promotions": 0,
+          "pruned": 0,
+          "recursive_calls": 0,
+          "replacements": 0,
+          "retrievals": 1,
+          "validations": 0
+        },
+        "retrieval": {
+          "seconds": 6.374990334734321e-06,
+          "visited": 14
+        },
+        "seconds": 0.00021070800721645355,
+        "validation_trace": [
+          [
+            "CALL",
+            "tok:family:8ba778a725dbad85(ExprNode(op='VAR', args=('x',)),2,4)"
+          ],
+          [
+            "VAR",
+            "x=1/2"
+          ],
+          [
+            "CALL",
+            "tok:family:8ba778a725dbad85(ExprNode(op='VAR', args=('x',)),2,4)"
+          ],
+          [
+            "VAR",
+            "x=-3"
+          ],
+          [
+            "CALL",
+            "tok:family:8ba778a725dbad85(ExprNode(op='VAR', args=('x',)),2,4)"
+          ],
+          [
+            "VAR",
+            "x=19"
+          ]
+        ]
+      },
+      "size": 100,
+      "timing": {
+        "median_seconds": 0.00021179200848564506,
+        "p95_seconds": 0.00021404202561825514,
+        "peak_python_bytes": 9140,
+        "trials_seconds": [
+          0.00021404202561825514,
+          0.0002107079781126231,
+          0.00021179200848564506
+        ],
+        "warmups": 1
+      }
+    }
+  ]
+}

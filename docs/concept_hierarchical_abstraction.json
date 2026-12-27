@@ -1,0 +1,269 @@
+{
+  "families": [
+    {
+      "evidence": 9,
+      "inputs": [
+        "x"
+      ],
+      "members": {
+        "tok:source:calendar_shift": {
+          "binding": {
+            "parameter_0": "5"
+          },
+          "role": "calendar_shift"
+        },
+        "tok:source:stock_adjust": {
+          "binding": {
+            "parameter_0": "2"
+          },
+          "role": "stock_adjust"
+        },
+        "tok:source:temperature_offset": {
+          "binding": {
+            "parameter_0": "9"
+          },
+          "role": "temperature_offset"
+        }
+      },
+      "parameters": [
+        "parameter_0"
+      ],
+      "token_id": "tok:family:23b437c37d188bda"
+    },
+    {
+      "evidence": 9,
+      "inputs": [
+        "x"
+      ],
+      "members": {
+        "tok:source:cost_scale": {
+          "binding": {
+            "parameter_0": "3"
+          },
+          "role": "cost_scale"
+        },
+        "tok:source:length_scale": {
+          "binding": {
+            "parameter_0": "2"
+          },
+          "role": "length_scale"
+        },
+        "tok:source:volume_scale": {
+          "binding": {
+            "parameter_0": "4"
+          },
+          "role": "volume_scale"
+        }
+      },
+      "parameters": [
+        "parameter_0"
+      ],
+      "token_id": "tok:family:dd60eba7f8ea2b87"
+    },
+    {
+      "evidence": 9,
+      "inputs": [
+        "x"
+      ],
+      "members": {
+        "tok:source:sensor_a": {
+          "binding": {
+            "parameter_0": "2",
+            "parameter_1": "5"
+          },
+          "role": "sensor_a"
+        },
+        "tok:source:sensor_b": {
+          "binding": {
+            "parameter_0": "3",
+            "parameter_1": "7"
+          },
+          "role": "sensor_b"
+        },
+        "tok:source:sensor_c": {
+          "binding": {
+            "parameter_0": "4",
+            "parameter_1": "9"
+          },
+          "role": "sensor_c"
+        }
+      },
+      "parameters": [
+        "parameter_0",
+        "parameter_1"
+      ],
+      "token_id": "tok:family:8ba778a725dbad85"
+    }
+  ],
+  "operation_composition": {
+    "bindings": [
+      [
+        "tok:source:volume_scale",
+        "tok:source:stock_adjust"
+      ]
+    ],
+    "correct": true,
+    "outputs": [
+      "6",
+      "8",
+      "84"
+    ],
+    "programs": [
+      {
+        "candidates": 15,
+        "expression": {
+          "args": [
+            "tok:source:calendar_shift",
+            {
+              "args": [
+                "tok:source:sensor_a",
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                }
+              ],
+              "op": "CALL"
+            }
+          ],
+          "op": "CALL"
+        }
+      },
+      {
+        "candidates": 29,
+        "expression": {
+          "args": [
+            "tok:source:cost_scale",
+            {
+              "args": [
+                "tok:source:temperature_offset",
+                {
+                  "args": [
+                    "x"
+                  ],
+                  "op": "VAR"
+                }
+              ],
+              "op": "CALL"
+            }
+          ],
+          "op": "CALL"
+        }
+      }
+    ],
+    "status": "unique",
+    "template": {
+      "args": [
+        {
+          "__var__": "operation_0",
+          "type": "callable"
+        },
+        {
+          "args": [
+            {
+              "__var__": "operation_1",
+              "type": "callable"
+            },
+            {
+              "__var__": "x",
+              "type": "number"
+            }
+          ],
+          "op": "INVOKE"
+        }
+      ],
+      "op": "INVOKE"
+    },
+    "token": "tok:composition:c45058db6505c31b",
+    "trace": [
+      [
+        "CALL",
+        "tok:composition:c45058db6505c31b(-1/2,tok:source:volume_scale,tok:source:stock_adjust)"
+      ],
+      [
+        "CALL",
+        "tok:source:volume_scale(ExprNode(op='INVOKE', args=('tok:source:stock_adjust', Fraction(-1, 2))))"
+      ],
+      [
+        "CALL",
+        "tok:source:stock_adjust(-1/2)"
+      ],
+      [
+        "CALL",
+        "tok:composition:c45058db6505c31b(0,tok:source:volume_scale,tok:source:stock_adjust)"
+      ],
+      [
+        "CALL",
+        "tok:source:volume_scale(ExprNode(op='INVOKE', args=('tok:source:stock_adjust', Fraction(0, 1))))"
+      ],
+      [
+        "CALL",
+        "tok:source:stock_adjust(0)"
+      ],
+      [
+        "CALL",
+        "tok:composition:c45058db6505c31b(19,tok:source:volume_scale,tok:source:stock_adjust)"
+      ],
+      [
+        "CALL",
+        "tok:source:volume_scale(ExprNode(op='INVOKE', args=('tok:source:stock_adjust', Fraction(19, 1))))"
+      ],
+      [
+        "CALL",
+        "tok:source:stock_adjust(19)"
+      ]
+    ]
+  },
+  "persistent_library": "docs/concept_cycle28_library.json",
+  "templates": {
+    "tok:family:23b437c37d188bda": {
+      "args": [
+        {
+          "__var__": "x",
+          "type": "number"
+        },
+        {
+          "__var__": "parameter_0",
+          "type": "number"
+        }
+      ],
+      "op": "ADD"
+    },
+    "tok:family:8ba778a725dbad85": {
+      "args": [
+        {
+          "args": [
+            {
+              "__var__": "x",
+              "type": "number"
+            },
+            {
+              "__var__": "parameter_0",
+              "type": "number"
+            }
+          ],
+          "op": "MUL"
+        },
+        {
+          "__var__": "parameter_1",
+          "type": "number"
+        }
+      ],
+      "op": "ADD"
+    },
+    "tok:family:dd60eba7f8ea2b87": {
+      "args": [
+        {
+          "__var__": "x",
+          "type": "number"
+        },
+        {
+          "__var__": "parameter_0",
+          "type": "number"
+        }
+      ],
+      "op": "MUL"
+    }
+  }
+}

@@ -1,0 +1,1512 @@
+{
+  "baseline": "563df0e",
+  "profile": [
+    {
+      "calls": 1,
+      "cumulative_seconds": 0.11556637500000001,
+      "function": "~:0:<built-in method builtins.exec>",
+      "self_seconds": 1.0458e-05
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 0.11555591700000001,
+      "function": "<string>:1:<module>",
+      "self_seconds": 1.3125e-05
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 0.115542792,
+      "function": "autoresearch_cycle27.py:566:run_acquired_intelligence_scaling",
+      "self_seconds": 0.0011740230000000002
+    },
+    {
+      "calls": 8,
+      "cumulative_seconds": 0.09840937400000001,
+      "function": "selective_synth.py:700:synthesize_selective",
+      "self_seconds": 0.005101699
+    },
+    {
+      "calls": 1094,
+      "cumulative_seconds": 0.062285319000000006,
+      "function": "selective_synth.py:731:_eval_and_check",
+      "self_seconds": 0.0032604170000000003
+    },
+    {
+      "calls": 19976,
+      "cumulative_seconds": 0.050728241,
+      "function": "selective_synth.py:59:eval_math_instrumented",
+      "self_seconds": 0.020668668
+    },
+    {
+      "calls": 14,
+      "cumulative_seconds": 0.021906416,
+      "function": "selective_synth.py:811:_gen_prim_cands",
+      "self_seconds": 0.010650967
+    },
+    {
+      "calls": 160544,
+      "cumulative_seconds": 0.018734685,
+      "function": "~:0:<built-in method builtins.isinstance>",
+      "self_seconds": 0.011927124
+    },
+    {
+      "calls": 4,
+      "cumulative_seconds": 0.013389793,
+      "function": "selective_synth.py:396:build_descriptor_index",
+      "self_seconds": 9.6087e-05
+    },
+    {
+      "calls": 140,
+      "cumulative_seconds": 0.013282038000000001,
+      "function": "selective_synth.py:327:build_capability_descriptor",
+      "self_seconds": 0.0014712750000000002
+    },
+    {
+      "calls": 7200,
+      "cumulative_seconds": 0.007186934000000001,
+      "function": "fractions.py:663:forward",
+      "self_seconds": 0.0018006500000000002
+    },
+    {
+      "calls": 3676,
+      "cumulative_seconds": 0.006908409000000001,
+      "function": "anti_unify.py:83:substitute",
+      "self_seconds": 0.0026877510000000004
+    },
+    {
+      "calls": 33916,
+      "cumulative_seconds": 0.006807561,
+      "function": "<frozen abc>:117:__instancecheck__",
+      "self_seconds": 0.003767316
+    },
+    {
+      "calls": 2800,
+      "cumulative_seconds": 0.006110096000000001,
+      "function": "engine.py:38:eval_math_expr",
+      "self_seconds": 0.002323321
+    },
+    {
+      "calls": 80976,
+      "cumulative_seconds": 0.004591359000000001,
+      "function": "~:0:<method 'append' of 'list' objects>",
+      "self_seconds": 0.004591359000000001
+    },
+    {
+      "calls": 5414,
+      "cumulative_seconds": 0.004522857,
+      "function": "selective_synth.py:42:count_expanded_ops",
+      "self_seconds": 0.0016087030000000002
+    },
+    {
+      "calls": 13844,
+      "cumulative_seconds": 0.004384523,
+      "function": "fractions.py:203:__new__",
+      "self_seconds": 0.0034138700000000003
+    },
+    {
+      "calls": 9231,
+      "cumulative_seconds": 0.0037061330000000003,
+      "function": "~:0:<method 'get' of 'dict' objects>",
+      "self_seconds": 0.0014507230000000001
+    },
+    {
+      "calls": 4432,
+      "cumulative_seconds": 0.0034489200000000003,
+      "function": "fractions.py:962:__eq__",
+      "self_seconds": 0.001579756
+    },
+    {
+      "calls": 11028,
+      "cumulative_seconds": 0.003419903,
+      "function": "anti_unify.py:98:<genexpr>",
+      "self_seconds": 0.001479543
+    }
+  ],
+  "results": {
+    "concept_acquired_intelligence_scaling.json": {
+      "reproduced": {
+        "benchmark": "acquired_intelligence_scaling",
+        "rows": [
+          {
+            "descriptor_build_ms": 0.0006,
+            "library_size": 0,
+            "selective_cands": 92,
+            "selective_rank_ms": 0.0,
+            "selective_solved": true,
+            "selective_time_ms": 1.4005,
+            "serialized_bytes": 41,
+            "unrestricted_cands": 92,
+            "unrestricted_solved": true,
+            "unrestricted_time_ms": 1.3555
+          },
+          {
+            "descriptor_build_ms": 0.2678,
+            "library_size": 10,
+            "selective_cands": 76,
+            "selective_rank_ms": 0.0098,
+            "selective_solved": true,
+            "selective_time_ms": 2.1525,
+            "serialized_bytes": 4020,
+            "unrestricted_cands": 69,
+            "unrestricted_solved": true,
+            "unrestricted_time_ms": 2.0403
+          },
+          {
+            "descriptor_build_ms": 0.7709,
+            "library_size": 30,
+            "selective_cands": 136,
+            "selective_rank_ms": 0.024,
+            "selective_solved": true,
+            "selective_time_ms": 7.8295,
+            "serialized_bytes": 12078,
+            "unrestricted_cands": 129,
+            "unrestricted_solved": true,
+            "unrestricted_time_ms": 6.4814
+          },
+          {
+            "descriptor_build_ms": 2.52,
+            "library_size": 100,
+            "selective_cands": 250,
+            "selective_rank_ms": 0.0728,
+            "selective_solved": false,
+            "selective_time_ms": 3.8977,
+            "serialized_bytes": 40289,
+            "unrestricted_cands": 250,
+            "unrestricted_solved": false,
+            "unrestricted_time_ms": 4.1348
+          }
+        ]
+      },
+      "stable_fields_match": true
+    },
+    "concept_complexity_frontier_v2.json": {
+      "reproduced": {
+        "benchmark": "complexity_frontier_v2",
+        "budget": 250,
+        "levels": [
+          {
+            "fresh_cands": 4,
+            "fresh_solved": true,
+            "level": "L1_foundational",
+            "selective_cands": 4,
+            "selective_solved": true,
+            "selective_used_tokens": [
+              "tok:dbl"
+            ]
+          },
+          {
+            "fresh_cands": 39,
+            "fresh_solved": true,
+            "level": "L2_two_op",
+            "selective_cands": 111,
+            "selective_solved": true,
+            "selective_used_tokens": [
+              "tok:dbl"
+            ]
+          },
+          {
+            "fresh_cands": 62,
+            "fresh_solved": true,
+            "level": "L3_multivar",
+            "selective_cands": 176,
+            "selective_solved": true,
+            "selective_used_tokens": []
+          },
+          {
+            "fresh_cands": 250,
+            "fresh_solved": false,
+            "level": "L4_acquired_comp",
+            "selective_cands": 209,
+            "selective_solved": true,
+            "selective_used_tokens": [
+              "tok:ratio"
+            ]
+          },
+          {
+            "fresh_cands": 250,
+            "fresh_solved": false,
+            "level": "L5_deep_comp",
+            "selective_cands": 250,
+            "selective_solved": false,
+            "selective_used_tokens": []
+          }
+        ]
+      },
+      "stable_fields_match": true
+    },
+    "concept_cumulative_learning_tournament_v2.json": {
+      "reproduced": {
+        "budgets": {
+          "high": 600,
+          "low": 100,
+          "medium": 250
+        },
+        "checkpoints": [
+          0,
+          10,
+          30
+        ],
+        "d_selective_beats_a_fresh": true,
+        "d_selective_beats_c_unrestricted": true,
+        "gate": "C_cumulative_learning_tournament_v2",
+        "per_seed": [
+          {
+            "budget_sweep_at_30": {
+              "high": {
+                "A_fresh": {
+                  "accuracy": 0.625,
+                  "candidates": 2371,
+                  "solved": 5
+                },
+                "C_unrestricted": {
+                  "accuracy": 1.0,
+                  "candidates": 1247,
+                  "solved": 8
+                },
+                "D_selective": {
+                  "accuracy": 0.875,
+                  "candidates": 1350,
+                  "solved": 7
+                }
+              },
+              "low": {
+                "A_fresh": {
+                  "accuracy": 0.5,
+                  "candidates": 628,
+                  "solved": 4
+                },
+                "C_unrestricted": {
+                  "accuracy": 0.375,
+                  "candidates": 670,
+                  "solved": 3
+                },
+                "D_selective": {
+                  "accuracy": 0.5,
+                  "candidates": 581,
+                  "solved": 4
+                }
+              },
+              "medium": {
+                "A_fresh": {
+                  "accuracy": 0.5,
+                  "candidates": 1228,
+                  "solved": 4
+                },
+                "C_unrestricted": {
+                  "accuracy": 0.75,
+                  "candidates": 1009,
+                  "solved": 6
+                },
+                "D_selective": {
+                  "accuracy": 0.875,
+                  "candidates": 1000,
+                  "solved": 7
+                }
+              }
+            },
+            "checkpoints": {
+              "0": {
+                "A_fresh": {
+                  "acq_per_sec": 0.0,
+                  "acq_prim_execs": 0,
+                  "acq_time_sec": 0.0,
+                  "frozen_accuracy": 0.5,
+                  "frozen_call_execs": 0,
+                  "frozen_candidates": 1228,
+                  "frozen_prim_execs": 9228,
+                  "frozen_recursive_calls": 0,
+                  "frozen_solved": 4,
+                  "frozen_solved_using_tokens": 0,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 92,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 0
+                },
+                "B_isolated": {
+                  "acq_per_sec": 0.0,
+                  "acq_prim_execs": 0,
+                  "acq_time_sec": 0.0,
+                  "frozen_accuracy": 0.5,
+                  "frozen_call_execs": 0,
+                  "frozen_candidates": 1228,
+                  "frozen_prim_execs": 9228,
+                  "frozen_recursive_calls": 0,
+                  "frozen_solved": 4,
+                  "frozen_solved_using_tokens": 0,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 92,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 0
+                },
+                "C_unrestricted": {
+                  "acq_per_sec": 0.0,
+                  "acq_prim_execs": 0,
+                  "acq_time_sec": 0.0,
+                  "frozen_accuracy": 0.5,
+                  "frozen_call_execs": 0,
+                  "frozen_candidates": 1228,
+                  "frozen_prim_execs": 9228,
+                  "frozen_recursive_calls": 0,
+                  "frozen_solved": 4,
+                  "frozen_solved_using_tokens": 0,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 92,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 0
+                },
+                "D_selective": {
+                  "acq_per_sec": 0.0,
+                  "acq_prim_execs": 0,
+                  "acq_time_sec": 0.0,
+                  "frozen_accuracy": 0.5,
+                  "frozen_call_execs": 0,
+                  "frozen_candidates": 1228,
+                  "frozen_prim_execs": 9228,
+                  "frozen_recursive_calls": 0,
+                  "frozen_solved": 4,
+                  "frozen_solved_using_tokens": 0,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 92,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 0
+                },
+                "E_selective_learned": {
+                  "acq_per_sec": 0.0,
+                  "acq_prim_execs": 0,
+                  "acq_time_sec": 0.0,
+                  "frozen_accuracy": 0.5,
+                  "frozen_call_execs": 0,
+                  "frozen_candidates": 1228,
+                  "frozen_prim_execs": 9228,
+                  "frozen_recursive_calls": 0,
+                  "frozen_solved": 4,
+                  "frozen_solved_using_tokens": 0,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 92,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 0
+                }
+              },
+              "10": {
+                "A_fresh": {
+                  "acq_per_sec": 2166.71,
+                  "acq_prim_execs": 780,
+                  "acq_time_sec": 0.0046,
+                  "frozen_accuracy": 0.5,
+                  "frozen_call_execs": 0,
+                  "frozen_candidates": 1228,
+                  "frozen_prim_execs": 9228,
+                  "frozen_recursive_calls": 0,
+                  "frozen_solved": 4,
+                  "frozen_solved_using_tokens": 0,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 92,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 10
+                },
+                "B_isolated": {
+                  "acq_per_sec": 2380.78,
+                  "acq_prim_execs": 780,
+                  "acq_time_sec": 0.0042,
+                  "frozen_accuracy": 0.75,
+                  "frozen_call_execs": 2924,
+                  "frozen_candidates": 1141,
+                  "frozen_prim_execs": 6900,
+                  "frozen_recursive_calls": 772,
+                  "frozen_solved": 6,
+                  "frozen_solved_using_tokens": 4,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 70,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 10
+                },
+                "C_unrestricted": {
+                  "acq_per_sec": 936.15,
+                  "acq_prim_execs": 1284,
+                  "acq_time_sec": 0.0107,
+                  "frozen_accuracy": 0.75,
+                  "frozen_call_execs": 3364,
+                  "frozen_candidates": 1009,
+                  "frozen_prim_execs": 5632,
+                  "frozen_recursive_calls": 784,
+                  "frozen_solved": 6,
+                  "frozen_solved_using_tokens": 4,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 56,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 10
+                },
+                "D_selective": {
+                  "acq_per_sec": 1024.52,
+                  "acq_prim_execs": 1284,
+                  "acq_time_sec": 0.0098,
+                  "frozen_accuracy": 0.75,
+                  "frozen_call_execs": 3384,
+                  "frozen_candidates": 1156,
+                  "frozen_prim_execs": 6912,
+                  "frozen_recursive_calls": 1156,
+                  "frozen_solved": 6,
+                  "frozen_solved_using_tokens": 4,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 73,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 10
+                },
+                "E_selective_learned": {
+                  "acq_per_sec": 982.01,
+                  "acq_prim_execs": 1284,
+                  "acq_time_sec": 0.0102,
+                  "frozen_accuracy": 0.75,
+                  "frozen_call_execs": 3384,
+                  "frozen_candidates": 1156,
+                  "frozen_prim_execs": 6912,
+                  "frozen_recursive_calls": 1156,
+                  "frozen_solved": 6,
+                  "frozen_solved_using_tokens": 4,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 73,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 10
+                }
+              },
+              "30": {
+                "A_fresh": {
+                  "acq_per_sec": 650.93,
+                  "acq_prim_execs": 14844,
+                  "acq_time_sec": 0.0369,
+                  "frozen_accuracy": 0.5,
+                  "frozen_call_execs": 0,
+                  "frozen_candidates": 1228,
+                  "frozen_prim_execs": 9228,
+                  "frozen_recursive_calls": 0,
+                  "frozen_solved": 4,
+                  "frozen_solved_using_tokens": 0,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 92,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 24
+                },
+                "B_isolated": {
+                  "acq_per_sec": 674.46,
+                  "acq_prim_execs": 14844,
+                  "acq_time_sec": 0.0356,
+                  "frozen_accuracy": 0.875,
+                  "frozen_call_execs": 2592,
+                  "frozen_candidates": 1022,
+                  "frozen_prim_execs": 5588,
+                  "frozen_recursive_calls": 556,
+                  "frozen_solved": 7,
+                  "frozen_solved_using_tokens": 6,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 70,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 24
+                },
+                "C_unrestricted": {
+                  "acq_per_sec": 553.5,
+                  "acq_prim_execs": 8116,
+                  "acq_time_sec": 0.0524,
+                  "frozen_accuracy": 0.75,
+                  "frozen_call_execs": 3364,
+                  "frozen_candidates": 1009,
+                  "frozen_prim_execs": 5632,
+                  "frozen_recursive_calls": 784,
+                  "frozen_solved": 6,
+                  "frozen_solved_using_tokens": 4,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 56,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 29
+                },
+                "D_selective": {
+                  "acq_per_sec": 535.57,
+                  "acq_prim_execs": 8200,
+                  "acq_time_sec": 0.0523,
+                  "frozen_accuracy": 0.875,
+                  "frozen_call_execs": 4504,
+                  "frozen_candidates": 1000,
+                  "frozen_prim_execs": 4936,
+                  "frozen_recursive_calls": 1888,
+                  "frozen_solved": 7,
+                  "frozen_solved_using_tokens": 6,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 97,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 28
+                },
+                "E_selective_learned": {
+                  "acq_per_sec": 538.41,
+                  "acq_prim_execs": 8172,
+                  "acq_time_sec": 0.052,
+                  "frozen_accuracy": 0.75,
+                  "frozen_call_execs": 4876,
+                  "frozen_candidates": 963,
+                  "frozen_prim_execs": 5368,
+                  "frozen_recursive_calls": 2460,
+                  "frozen_solved": 6,
+                  "frozen_solved_using_tokens": 4,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 191,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 28
+                }
+              }
+            },
+            "seed": 2701
+          },
+          {
+            "budget_sweep_at_30": {
+              "high": {
+                "A_fresh": {
+                  "accuracy": 0.625,
+                  "candidates": 2371,
+                  "solved": 5
+                },
+                "C_unrestricted": {
+                  "accuracy": 1.0,
+                  "candidates": 1247,
+                  "solved": 8
+                },
+                "D_selective": {
+                  "accuracy": 0.875,
+                  "candidates": 1308,
+                  "solved": 7
+                }
+              },
+              "low": {
+                "A_fresh": {
+                  "accuracy": 0.5,
+                  "candidates": 628,
+                  "solved": 4
+                },
+                "C_unrestricted": {
+                  "accuracy": 0.375,
+                  "candidates": 670,
+                  "solved": 3
+                },
+                "D_selective": {
+                  "accuracy": 0.5,
+                  "candidates": 563,
+                  "solved": 4
+                }
+              },
+              "medium": {
+                "A_fresh": {
+                  "accuracy": 0.5,
+                  "candidates": 1228,
+                  "solved": 4
+                },
+                "C_unrestricted": {
+                  "accuracy": 0.75,
+                  "candidates": 1009,
+                  "solved": 6
+                },
+                "D_selective": {
+                  "accuracy": 0.875,
+                  "candidates": 958,
+                  "solved": 7
+                }
+              }
+            },
+            "checkpoints": {
+              "0": {
+                "A_fresh": {
+                  "acq_per_sec": 0.0,
+                  "acq_prim_execs": 0,
+                  "acq_time_sec": 0.0,
+                  "frozen_accuracy": 0.5,
+                  "frozen_call_execs": 0,
+                  "frozen_candidates": 1228,
+                  "frozen_prim_execs": 9228,
+                  "frozen_recursive_calls": 0,
+                  "frozen_solved": 4,
+                  "frozen_solved_using_tokens": 0,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 92,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 0
+                },
+                "B_isolated": {
+                  "acq_per_sec": 0.0,
+                  "acq_prim_execs": 0,
+                  "acq_time_sec": 0.0,
+                  "frozen_accuracy": 0.5,
+                  "frozen_call_execs": 0,
+                  "frozen_candidates": 1228,
+                  "frozen_prim_execs": 9228,
+                  "frozen_recursive_calls": 0,
+                  "frozen_solved": 4,
+                  "frozen_solved_using_tokens": 0,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 92,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 0
+                },
+                "C_unrestricted": {
+                  "acq_per_sec": 0.0,
+                  "acq_prim_execs": 0,
+                  "acq_time_sec": 0.0,
+                  "frozen_accuracy": 0.5,
+                  "frozen_call_execs": 0,
+                  "frozen_candidates": 1228,
+                  "frozen_prim_execs": 9228,
+                  "frozen_recursive_calls": 0,
+                  "frozen_solved": 4,
+                  "frozen_solved_using_tokens": 0,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 92,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 0
+                },
+                "D_selective": {
+                  "acq_per_sec": 0.0,
+                  "acq_prim_execs": 0,
+                  "acq_time_sec": 0.0,
+                  "frozen_accuracy": 0.5,
+                  "frozen_call_execs": 0,
+                  "frozen_candidates": 1228,
+                  "frozen_prim_execs": 9228,
+                  "frozen_recursive_calls": 0,
+                  "frozen_solved": 4,
+                  "frozen_solved_using_tokens": 0,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 92,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 0
+                },
+                "E_selective_learned": {
+                  "acq_per_sec": 0.0,
+                  "acq_prim_execs": 0,
+                  "acq_time_sec": 0.0,
+                  "frozen_accuracy": 0.5,
+                  "frozen_call_execs": 0,
+                  "frozen_candidates": 1228,
+                  "frozen_prim_execs": 9228,
+                  "frozen_recursive_calls": 0,
+                  "frozen_solved": 4,
+                  "frozen_solved_using_tokens": 0,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 92,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 0
+                }
+              },
+              "10": {
+                "A_fresh": {
+                  "acq_per_sec": 1507.44,
+                  "acq_prim_execs": 2840,
+                  "acq_time_sec": 0.006,
+                  "frozen_accuracy": 0.5,
+                  "frozen_call_execs": 0,
+                  "frozen_candidates": 1228,
+                  "frozen_prim_execs": 9228,
+                  "frozen_recursive_calls": 0,
+                  "frozen_solved": 4,
+                  "frozen_solved_using_tokens": 0,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 92,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 9
+                },
+                "B_isolated": {
+                  "acq_per_sec": 1499.08,
+                  "acq_prim_execs": 2840,
+                  "acq_time_sec": 0.006,
+                  "frozen_accuracy": 0.75,
+                  "frozen_call_execs": 2660,
+                  "frozen_candidates": 1111,
+                  "frozen_prim_execs": 6640,
+                  "frozen_recursive_calls": 716,
+                  "frozen_solved": 6,
+                  "frozen_solved_using_tokens": 4,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 64,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 9
+                },
+                "C_unrestricted": {
+                  "acq_per_sec": 1241.39,
+                  "acq_prim_execs": 1660,
+                  "acq_time_sec": 0.0081,
+                  "frozen_accuracy": 0.75,
+                  "frozen_call_execs": 3364,
+                  "frozen_candidates": 1009,
+                  "frozen_prim_execs": 5632,
+                  "frozen_recursive_calls": 784,
+                  "frozen_solved": 6,
+                  "frozen_solved_using_tokens": 4,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 56,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 10
+                },
+                "D_selective": {
+                  "acq_per_sec": 1678.64,
+                  "acq_prim_execs": 1088,
+                  "acq_time_sec": 0.006,
+                  "frozen_accuracy": 0.75,
+                  "frozen_call_execs": 3220,
+                  "frozen_candidates": 1141,
+                  "frozen_prim_execs": 6804,
+                  "frozen_recursive_calls": 1068,
+                  "frozen_solved": 6,
+                  "frozen_solved_using_tokens": 4,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 70,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 10
+                },
+                "E_selective_learned": {
+                  "acq_per_sec": 1679.6,
+                  "acq_prim_execs": 1088,
+                  "acq_time_sec": 0.006,
+                  "frozen_accuracy": 0.75,
+                  "frozen_call_execs": 3220,
+                  "frozen_candidates": 1141,
+                  "frozen_prim_execs": 6804,
+                  "frozen_recursive_calls": 1068,
+                  "frozen_solved": 6,
+                  "frozen_solved_using_tokens": 4,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 70,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 10
+                }
+              },
+              "30": {
+                "A_fresh": {
+                  "acq_per_sec": 628.16,
+                  "acq_prim_execs": 16928,
+                  "acq_time_sec": 0.0366,
+                  "frozen_accuracy": 0.5,
+                  "frozen_call_execs": 0,
+                  "frozen_candidates": 1228,
+                  "frozen_prim_execs": 9228,
+                  "frozen_recursive_calls": 0,
+                  "frozen_solved": 4,
+                  "frozen_solved_using_tokens": 0,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 92,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 23
+                },
+                "B_isolated": {
+                  "acq_per_sec": 641.75,
+                  "acq_prim_execs": 16928,
+                  "acq_time_sec": 0.0358,
+                  "frozen_accuracy": 0.875,
+                  "frozen_call_execs": 2980,
+                  "frozen_candidates": 1112,
+                  "frozen_prim_execs": 6128,
+                  "frozen_recursive_calls": 652,
+                  "frozen_solved": 7,
+                  "frozen_solved_using_tokens": 6,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 70,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 23
+                },
+                "C_unrestricted": {
+                  "acq_per_sec": 578.37,
+                  "acq_prim_execs": 8564,
+                  "acq_time_sec": 0.0501,
+                  "frozen_accuracy": 0.75,
+                  "frozen_call_execs": 3364,
+                  "frozen_candidates": 1009,
+                  "frozen_prim_execs": 5632,
+                  "frozen_recursive_calls": 784,
+                  "frozen_solved": 6,
+                  "frozen_solved_using_tokens": 4,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 56,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 29
+                },
+                "D_selective": {
+                  "acq_per_sec": 578.26,
+                  "acq_prim_execs": 8048,
+                  "acq_time_sec": 0.0484,
+                  "frozen_accuracy": 0.875,
+                  "frozen_call_execs": 3968,
+                  "frozen_candidates": 958,
+                  "frozen_prim_execs": 4820,
+                  "frozen_recursive_calls": 1544,
+                  "frozen_solved": 7,
+                  "frozen_solved_using_tokens": 6,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 88,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 28
+                },
+                "E_selective_learned": {
+                  "acq_per_sec": 580.11,
+                  "acq_prim_execs": 8164,
+                  "acq_time_sec": 0.0483,
+                  "frozen_accuracy": 0.875,
+                  "frozen_call_execs": 3576,
+                  "frozen_candidates": 873,
+                  "frozen_prim_execs": 4480,
+                  "frozen_recursive_calls": 1344,
+                  "frozen_solved": 7,
+                  "frozen_solved_using_tokens": 6,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 144,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 28
+                }
+              }
+            },
+            "seed": 2702
+          },
+          {
+            "budget_sweep_at_30": {
+              "high": {
+                "A_fresh": {
+                  "accuracy": 0.625,
+                  "candidates": 2371,
+                  "solved": 5
+                },
+                "C_unrestricted": {
+                  "accuracy": 1.0,
+                  "candidates": 1247,
+                  "solved": 8
+                },
+                "D_selective": {
+                  "accuracy": 0.875,
+                  "candidates": 1378,
+                  "solved": 7
+                }
+              },
+              "low": {
+                "A_fresh": {
+                  "accuracy": 0.5,
+                  "candidates": 628,
+                  "solved": 4
+                },
+                "C_unrestricted": {
+                  "accuracy": 0.375,
+                  "candidates": 670,
+                  "solved": 3
+                },
+                "D_selective": {
+                  "accuracy": 0.5,
+                  "candidates": 585,
+                  "solved": 4
+                }
+              },
+              "medium": {
+                "A_fresh": {
+                  "accuracy": 0.5,
+                  "candidates": 1228,
+                  "solved": 4
+                },
+                "C_unrestricted": {
+                  "accuracy": 0.75,
+                  "candidates": 1009,
+                  "solved": 6
+                },
+                "D_selective": {
+                  "accuracy": 0.75,
+                  "candidates": 1001,
+                  "solved": 6
+                }
+              }
+            },
+            "checkpoints": {
+              "0": {
+                "A_fresh": {
+                  "acq_per_sec": 0.0,
+                  "acq_prim_execs": 0,
+                  "acq_time_sec": 0.0,
+                  "frozen_accuracy": 0.5,
+                  "frozen_call_execs": 0,
+                  "frozen_candidates": 1228,
+                  "frozen_prim_execs": 9228,
+                  "frozen_recursive_calls": 0,
+                  "frozen_solved": 4,
+                  "frozen_solved_using_tokens": 0,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 92,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 0
+                },
+                "B_isolated": {
+                  "acq_per_sec": 0.0,
+                  "acq_prim_execs": 0,
+                  "acq_time_sec": 0.0,
+                  "frozen_accuracy": 0.5,
+                  "frozen_call_execs": 0,
+                  "frozen_candidates": 1228,
+                  "frozen_prim_execs": 9228,
+                  "frozen_recursive_calls": 0,
+                  "frozen_solved": 4,
+                  "frozen_solved_using_tokens": 0,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 92,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 0
+                },
+                "C_unrestricted": {
+                  "acq_per_sec": 0.0,
+                  "acq_prim_execs": 0,
+                  "acq_time_sec": 0.0,
+                  "frozen_accuracy": 0.5,
+                  "frozen_call_execs": 0,
+                  "frozen_candidates": 1228,
+                  "frozen_prim_execs": 9228,
+                  "frozen_recursive_calls": 0,
+                  "frozen_solved": 4,
+                  "frozen_solved_using_tokens": 0,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 92,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 0
+                },
+                "D_selective": {
+                  "acq_per_sec": 0.0,
+                  "acq_prim_execs": 0,
+                  "acq_time_sec": 0.0,
+                  "frozen_accuracy": 0.5,
+                  "frozen_call_execs": 0,
+                  "frozen_candidates": 1228,
+                  "frozen_prim_execs": 9228,
+                  "frozen_recursive_calls": 0,
+                  "frozen_solved": 4,
+                  "frozen_solved_using_tokens": 0,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 92,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 0
+                },
+                "E_selective_learned": {
+                  "acq_per_sec": 0.0,
+                  "acq_prim_execs": 0,
+                  "acq_time_sec": 0.0,
+                  "frozen_accuracy": 0.5,
+                  "frozen_call_execs": 0,
+                  "frozen_candidates": 1228,
+                  "frozen_prim_execs": 9228,
+                  "frozen_recursive_calls": 0,
+                  "frozen_solved": 4,
+                  "frozen_solved_using_tokens": 0,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 92,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 0
+                }
+              },
+              "10": {
+                "A_fresh": {
+                  "acq_per_sec": 482.9,
+                  "acq_prim_execs": 7060,
+                  "acq_time_sec": 0.0145,
+                  "frozen_accuracy": 0.5,
+                  "frozen_call_execs": 0,
+                  "frozen_candidates": 1228,
+                  "frozen_prim_execs": 9228,
+                  "frozen_recursive_calls": 0,
+                  "frozen_solved": 4,
+                  "frozen_solved_using_tokens": 0,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 92,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 7
+                },
+                "B_isolated": {
+                  "acq_per_sec": 490.43,
+                  "acq_prim_execs": 7060,
+                  "acq_time_sec": 0.0143,
+                  "frozen_accuracy": 0.875,
+                  "frozen_call_execs": 2068,
+                  "frozen_candidates": 923,
+                  "frozen_prim_execs": 4884,
+                  "frozen_recursive_calls": 436,
+                  "frozen_solved": 7,
+                  "frozen_solved_using_tokens": 5,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 64,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 7
+                },
+                "C_unrestricted": {
+                  "acq_per_sec": 784.56,
+                  "acq_prim_execs": 2760,
+                  "acq_time_sec": 0.0127,
+                  "frozen_accuracy": 0.75,
+                  "frozen_call_execs": 3364,
+                  "frozen_candidates": 1009,
+                  "frozen_prim_execs": 5632,
+                  "frozen_recursive_calls": 784,
+                  "frozen_solved": 6,
+                  "frozen_solved_using_tokens": 4,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 56,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 10
+                },
+                "D_selective": {
+                  "acq_per_sec": 609.65,
+                  "acq_prim_execs": 3636,
+                  "acq_time_sec": 0.0148,
+                  "frozen_accuracy": 0.75,
+                  "frozen_call_execs": 2728,
+                  "frozen_candidates": 811,
+                  "frozen_prim_execs": 4772,
+                  "frozen_recursive_calls": 1152,
+                  "frozen_solved": 6,
+                  "frozen_solved_using_tokens": 4,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 67,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 9
+                },
+                "E_selective_learned": {
+                  "acq_per_sec": 608.87,
+                  "acq_prim_execs": 3636,
+                  "acq_time_sec": 0.0148,
+                  "frozen_accuracy": 0.75,
+                  "frozen_call_execs": 3032,
+                  "frozen_candidates": 861,
+                  "frozen_prim_execs": 5308,
+                  "frozen_recursive_calls": 1356,
+                  "frozen_solved": 6,
+                  "frozen_solved_using_tokens": 4,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 117,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 9
+                }
+              },
+              "30": {
+                "A_fresh": {
+                  "acq_per_sec": 854.86,
+                  "acq_prim_execs": 12880,
+                  "acq_time_sec": 0.0292,
+                  "frozen_accuracy": 0.5,
+                  "frozen_call_execs": 0,
+                  "frozen_candidates": 1228,
+                  "frozen_prim_execs": 9228,
+                  "frozen_recursive_calls": 0,
+                  "frozen_solved": 4,
+                  "frozen_solved_using_tokens": 0,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 92,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 25
+                },
+                "B_isolated": {
+                  "acq_per_sec": 879.62,
+                  "acq_prim_execs": 12880,
+                  "acq_time_sec": 0.0284,
+                  "frozen_accuracy": 0.75,
+                  "frozen_call_execs": 2536,
+                  "frozen_candidates": 1026,
+                  "frozen_prim_execs": 5208,
+                  "frozen_recursive_calls": 384,
+                  "frozen_solved": 6,
+                  "frozen_solved_using_tokens": 4,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 70,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 25
+                },
+                "C_unrestricted": {
+                  "acq_per_sec": 615.59,
+                  "acq_prim_execs": 7560,
+                  "acq_time_sec": 0.0471,
+                  "frozen_accuracy": 0.75,
+                  "frozen_call_execs": 3364,
+                  "frozen_candidates": 1009,
+                  "frozen_prim_execs": 5632,
+                  "frozen_recursive_calls": 784,
+                  "frozen_solved": 6,
+                  "frozen_solved_using_tokens": 4,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 56,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 29
+                },
+                "D_selective": {
+                  "acq_per_sec": 613.49,
+                  "acq_prim_execs": 7504,
+                  "acq_time_sec": 0.0456,
+                  "frozen_accuracy": 0.75,
+                  "frozen_call_execs": 3888,
+                  "frozen_candidates": 1001,
+                  "frozen_prim_execs": 5016,
+                  "frozen_recursive_calls": 1452,
+                  "frozen_solved": 6,
+                  "frozen_solved_using_tokens": 5,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 91,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 28
+                },
+                "E_selective_learned": {
+                  "acq_per_sec": 612.42,
+                  "acq_prim_execs": 7536,
+                  "acq_time_sec": 0.0457,
+                  "frozen_accuracy": 0.75,
+                  "frozen_call_execs": 4200,
+                  "frozen_candidates": 1126,
+                  "frozen_prim_execs": 6344,
+                  "frozen_recursive_calls": 1552,
+                  "frozen_solved": 6,
+                  "frozen_solved_using_tokens": 5,
+                  "frozen_total": 8,
+                  "marginal_acq_cands": 223,
+                  "marginal_acq_solved": true,
+                  "validated_acquisitions": 28
+                }
+              }
+            },
+            "seed": 2703
+          }
+        ],
+        "seeds": [
+          2701,
+          2702,
+          2703
+        ],
+        "summary_means": {
+          "0": {
+            "A_fresh": {
+              "marginal_acq_rate": 1.0,
+              "mean_acq_per_sec": 0.0,
+              "mean_frozen_acc": 0.5,
+              "mean_frozen_call_execs": 0,
+              "mean_frozen_cands": 1228,
+              "mean_frozen_prim_execs": 9228,
+              "mean_frozen_used_tokens": 0,
+              "mean_marginal_acq_cands": 92,
+              "mean_validated_acq": 0
+            },
+            "B_isolated": {
+              "marginal_acq_rate": 1.0,
+              "mean_acq_per_sec": 0.0,
+              "mean_frozen_acc": 0.5,
+              "mean_frozen_call_execs": 0,
+              "mean_frozen_cands": 1228,
+              "mean_frozen_prim_execs": 9228,
+              "mean_frozen_used_tokens": 0,
+              "mean_marginal_acq_cands": 92,
+              "mean_validated_acq": 0
+            },
+            "C_unrestricted": {
+              "marginal_acq_rate": 1.0,
+              "mean_acq_per_sec": 0.0,
+              "mean_frozen_acc": 0.5,
+              "mean_frozen_call_execs": 0,
+              "mean_frozen_cands": 1228,
+              "mean_frozen_prim_execs": 9228,
+              "mean_frozen_used_tokens": 0,
+              "mean_marginal_acq_cands": 92,
+              "mean_validated_acq": 0
+            },
+            "D_selective": {
+              "marginal_acq_rate": 1.0,
+              "mean_acq_per_sec": 0.0,
+              "mean_frozen_acc": 0.5,
+              "mean_frozen_call_execs": 0,
+              "mean_frozen_cands": 1228,
+              "mean_frozen_prim_execs": 9228,
+              "mean_frozen_used_tokens": 0,
+              "mean_marginal_acq_cands": 92,
+              "mean_validated_acq": 0
+            },
+            "E_selective_learned": {
+              "marginal_acq_rate": 1.0,
+              "mean_acq_per_sec": 0.0,
+              "mean_frozen_acc": 0.5,
+              "mean_frozen_call_execs": 0,
+              "mean_frozen_cands": 1228,
+              "mean_frozen_prim_execs": 9228,
+              "mean_frozen_used_tokens": 0,
+              "mean_marginal_acq_cands": 92,
+              "mean_validated_acq": 0
+            }
+          },
+          "10": {
+            "A_fresh": {
+              "marginal_acq_rate": 1.0,
+              "mean_acq_per_sec": 1385.7,
+              "mean_frozen_acc": 0.5,
+              "mean_frozen_call_execs": 0,
+              "mean_frozen_cands": 1228,
+              "mean_frozen_prim_execs": 9228,
+              "mean_frozen_used_tokens": 0,
+              "mean_marginal_acq_cands": 92,
+              "mean_validated_acq": 8.67
+            },
+            "B_isolated": {
+              "marginal_acq_rate": 1.0,
+              "mean_acq_per_sec": 1456.8,
+              "mean_frozen_acc": 0.7917,
+              "mean_frozen_call_execs": 2550.7,
+              "mean_frozen_cands": 1058.3,
+              "mean_frozen_prim_execs": 6141.3,
+              "mean_frozen_used_tokens": 4.33,
+              "mean_marginal_acq_cands": 66,
+              "mean_validated_acq": 8.67
+            },
+            "C_unrestricted": {
+              "marginal_acq_rate": 1.0,
+              "mean_acq_per_sec": 987.4,
+              "mean_frozen_acc": 0.75,
+              "mean_frozen_call_execs": 3364,
+              "mean_frozen_cands": 1009,
+              "mean_frozen_prim_execs": 5632,
+              "mean_frozen_used_tokens": 4,
+              "mean_marginal_acq_cands": 56,
+              "mean_validated_acq": 10
+            },
+            "D_selective": {
+              "marginal_acq_rate": 1.0,
+              "mean_acq_per_sec": 1104.3,
+              "mean_frozen_acc": 0.75,
+              "mean_frozen_call_execs": 3110.7,
+              "mean_frozen_cands": 1036,
+              "mean_frozen_prim_execs": 6162.7,
+              "mean_frozen_used_tokens": 4,
+              "mean_marginal_acq_cands": 70,
+              "mean_validated_acq": 9.67
+            },
+            "E_selective_learned": {
+              "marginal_acq_rate": 1.0,
+              "mean_acq_per_sec": 1090.2,
+              "mean_frozen_acc": 0.75,
+              "mean_frozen_call_execs": 3212,
+              "mean_frozen_cands": 1052.7,
+              "mean_frozen_prim_execs": 6341.3,
+              "mean_frozen_used_tokens": 4,
+              "mean_marginal_acq_cands": 86.7,
+              "mean_validated_acq": 9.67
+            }
+          },
+          "30": {
+            "A_fresh": {
+              "marginal_acq_rate": 1.0,
+              "mean_acq_per_sec": 711.3,
+              "mean_frozen_acc": 0.5,
+              "mean_frozen_call_execs": 0,
+              "mean_frozen_cands": 1228,
+              "mean_frozen_prim_execs": 9228,
+              "mean_frozen_used_tokens": 0,
+              "mean_marginal_acq_cands": 92,
+              "mean_validated_acq": 24
+            },
+            "B_isolated": {
+              "marginal_acq_rate": 1.0,
+              "mean_acq_per_sec": 731.9,
+              "mean_frozen_acc": 0.8333,
+              "mean_frozen_call_execs": 2702.7,
+              "mean_frozen_cands": 1053.3,
+              "mean_frozen_prim_execs": 5641.3,
+              "mean_frozen_used_tokens": 5.33,
+              "mean_marginal_acq_cands": 70,
+              "mean_validated_acq": 24
+            },
+            "C_unrestricted": {
+              "marginal_acq_rate": 1.0,
+              "mean_acq_per_sec": 582.5,
+              "mean_frozen_acc": 0.75,
+              "mean_frozen_call_execs": 3364,
+              "mean_frozen_cands": 1009,
+              "mean_frozen_prim_execs": 5632,
+              "mean_frozen_used_tokens": 4,
+              "mean_marginal_acq_cands": 56,
+              "mean_validated_acq": 29
+            },
+            "D_selective": {
+              "marginal_acq_rate": 1.0,
+              "mean_acq_per_sec": 575.8,
+              "mean_frozen_acc": 0.8333,
+              "mean_frozen_call_execs": 4120,
+              "mean_frozen_cands": 986.3,
+              "mean_frozen_prim_execs": 4924,
+              "mean_frozen_used_tokens": 5.67,
+              "mean_marginal_acq_cands": 92,
+              "mean_validated_acq": 28
+            },
+            "E_selective_learned": {
+              "marginal_acq_rate": 1.0,
+              "mean_acq_per_sec": 577.0,
+              "mean_frozen_acc": 0.7917,
+              "mean_frozen_call_execs": 4217.3,
+              "mean_frozen_cands": 987.3,
+              "mean_frozen_prim_execs": 5397.3,
+              "mean_frozen_used_tokens": 5,
+              "mean_marginal_acq_cands": 186,
+              "mean_validated_acq": 28
+            }
+          }
+        }
+      },
+      "stable_fields_match": true
+    },
+    "concept_grounded_intelligence_expansion.json": {
+      "reproduced": {
+        "checks": {
+          "copper_derived_exact_150W_via_call": true,
+          "engine_hash_unchanged": true,
+          "foam_blocked_by_qual_condition": true,
+          "heat_law_acquired": true,
+          "multi_entity_all_intact_true": true,
+          "multi_entity_any_conductive_true": true,
+          "multi_entity_count_2": true,
+          "multi_entity_sum_exact": true,
+          "multi_entity_unknown_distinct_from_false": true
+        },
+        "engine_sha256_unchanged": true,
+        "gate": "D_grounded_intelligence_expansion",
+        "package_bytes": 3490,
+        "package_domain": "thermal_materials",
+        "passed": true,
+        "samples": {
+          "copper_heat_rate": {
+            "status": "derived",
+            "tokens_called": [
+              "tok:heat_rate"
+            ],
+            "value": "150"
+          },
+          "foam_heat_rate": {
+            "reason": "is_conductive==true (got False)",
+            "status": "inapplicable"
+          },
+          "multi_entity": {
+            "all_ok": {
+              "missing": [],
+              "status": "derived",
+              "targets": [
+                "COPPER_BAR",
+                "FOAM_PAD"
+              ],
+              "value": true
+            },
+            "all_unk": {
+              "missing": [
+                "UNKNOWN_SEAL.intact"
+              ],
+              "status": "unknown",
+              "targets": [
+                "COPPER_BAR",
+                "UNKNOWN_SEAL"
+              ],
+              "value": null
+            },
+            "any_cond": {
+              "missing": [],
+              "status": "derived",
+              "targets": [
+                "COPPER_BAR",
+                "FOAM_PAD"
+              ],
+              "value": true
+            },
+            "count": {
+              "missing": [],
+              "status": "derived",
+              "targets": [
+                "COPPER_BAR",
+                "FOAM_PAD"
+              ],
+              "value": 2
+            },
+            "sum": {
+              "missing": [],
+              "status": "derived",
+              "targets": [
+                "COPPER_BAR",
+                "FOAM_PAD"
+              ],
+              "unit": "W/K",
+              "value": "11/2"
+            }
+          }
+        }
+      },
+      "stable_fields_match": true
+    },
+    "concept_selective_activation_tournament.json": {
+      "reproduced": {
+        "budget_max_candidates": 250,
+        "descriptor_build_ms": 0.6636,
+        "gate": "A_selective_activation_tournament",
+        "library_size": 25,
+        "modes": {
+          "adaptive_selective": {
+            "call_executions": 3328,
+            "candidates": 1130,
+            "mean_active_tokens": 23.62,
+            "prim_executions": 5344,
+            "rank_time_ms": 0.152,
+            "recursive_call_executions": 560,
+            "solve_rate": 0.875,
+            "solved": 7,
+            "solved_using_tokens": 4,
+            "total": 8,
+            "total_time_ms": 55.9301
+          },
+          "behavior_ranked": {
+            "call_executions": 6280,
+            "candidates": 1435,
+            "mean_active_tokens": 23.62,
+            "prim_executions": 7444,
+            "rank_time_ms": 0.1564,
+            "recursive_call_executions": 1688,
+            "solve_rate": 0.625,
+            "solved": 5,
+            "solved_using_tokens": 4,
+            "total": 8,
+            "total_time_ms": 57.4265
+          },
+          "primitive_only": {
+            "call_executions": 0,
+            "candidates": 1000,
+            "mean_active_tokens": 0.0,
+            "prim_executions": 7384,
+            "rank_time_ms": 0.0,
+            "recursive_call_executions": 0,
+            "solve_rate": 0.625,
+            "solved": 5,
+            "solved_using_tokens": 0,
+            "total": 8,
+            "total_time_ms": 17.1261
+          },
+          "signature_filtered": {
+            "call_executions": 7232,
+            "candidates": 1597,
+            "mean_active_tokens": 23.62,
+            "prim_executions": 8496,
+            "rank_time_ms": 0.1179,
+            "recursive_call_executions": 1992,
+            "solve_rate": 0.5,
+            "solved": 4,
+            "solved_using_tokens": 3,
+            "total": 8,
+            "total_time_ms": 62.9424
+          },
+          "unrestricted": {
+            "call_executions": 7168,
+            "candidates": 1642,
+            "mean_active_tokens": 24.0,
+            "prim_executions": 8796,
+            "rank_time_ms": 0.0424,
+            "recursive_call_executions": 1900,
+            "solve_rate": 0.5,
+            "solved": 4,
+            "solved_using_tokens": 2,
+            "total": 8,
+            "total_time_ms": 63.7405
+          }
+        },
+        "selective_beats_or_ties_unrestricted_acc": true,
+        "selective_beats_unrestricted_cands": true
+      },
+      "stable_fields_match": true
+    }
+  },
+  "seconds": 4.447451958985766,
+  "summary": "Consolidation (A7):    passed=True (7->5, roles_kept=1)\nActivation (A9):       unrest=1642 cands (0.50) | sel=1130 cands (0.88) | prim=1000 cands (0.62)\nStrategy (B6):         beats_fixed=True | beats_det=False | {'fixed_signature': {'solved': 2, 'total': 6, 'solve_rate': 0.3333, 'candidates': 1384, 'prim_executions': 7464}, 'deterministic_behavior': {'solved': 3, 'total': 6, 'solve_rate': 0.5, 'candidates': 1278, 'prim_executions': 6372}, 'learned_contextual': {'solved': 3, 'total': 6, 'solve_rate': 0.5, 'candidates': 1278, 'prim_executions': 6372}}\nCumulative V2 @ 30:\n  A_fresh             : acc=0.5000 | cands=1228.0 | prims=9228.0 | acq=24.00 | mc=1.00\n  B_isolated          : acc=0.8333 | cands=1053.3 | prims=5641.3 | acq=24.00 | mc=1.00\n  C_unrestricted      : acc=0.7500 | cands=1009.0 | prims=5632.0 | acq=29.00 | mc=1.00\n  D_selective         : acc=0.8333 | cands=986.3 | prims=4924.0 | acq=28.00 | mc=1.00\n  E_selective_learned : acc=0.7917 | cands=987.3 | prims=5397.3 | acq=28.00 | mc=1.00\nInterference V2 (D4):  passed=True | contradicted=True\nGrounded (D1-D5):      passed=True"
+}

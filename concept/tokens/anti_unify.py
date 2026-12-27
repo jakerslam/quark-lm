@@ -90,6 +90,8 @@ class ExprNode:
                             raise TypeError(f"Expected color 0..9 for ?{x.name}, got {val!r}")
                         if x.param_type == "op" and not isinstance(val, str):
                             raise TypeError(f"Expected op name str for ?{x.name}, got {val!r}")
+                        if x.param_type == "callable" and not (isinstance(val, str) and val.startswith("tok:")):
+                            raise TypeError(f"Expected token ID for ?{x.name}, got {val!r}")
                     return val
                 return x
             if isinstance(x, ExprNode):

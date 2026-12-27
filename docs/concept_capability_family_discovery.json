@@ -1,0 +1,629 @@
+{
+  "discovery": {
+    "groups_considered": 3,
+    "promoted": [
+      {
+        "id": "tok:family:23b437c37d188bda",
+        "new_nodes_with_bindings": 6,
+        "old_nodes": 9
+      },
+      {
+        "id": "tok:family:dd60eba7f8ea2b87",
+        "new_nodes_with_bindings": 6,
+        "old_nodes": 9
+      },
+      {
+        "id": "tok:family:8ba778a725dbad85",
+        "new_nodes_with_bindings": 11,
+        "old_nodes": 15
+      }
+    ]
+  },
+  "discovery_seconds": 0.0006482080207206309,
+  "edge_cases": {
+    "contradictory": "inconsistent",
+    "insufficient": "insufficient",
+    "single": "unique"
+  },
+  "families": [
+    {
+      "evidence": 9,
+      "inputs": [
+        "x"
+      ],
+      "members": {
+        "tok:source:calendar_shift": {
+          "binding": {
+            "parameter_0": "5"
+          },
+          "role": "calendar_shift"
+        },
+        "tok:source:stock_adjust": {
+          "binding": {
+            "parameter_0": "2"
+          },
+          "role": "stock_adjust"
+        },
+        "tok:source:temperature_offset": {
+          "binding": {
+            "parameter_0": "9"
+          },
+          "role": "temperature_offset"
+        }
+      },
+      "parameters": [
+        "parameter_0"
+      ],
+      "token_id": "tok:family:23b437c37d188bda"
+    },
+    {
+      "evidence": 9,
+      "inputs": [
+        "x"
+      ],
+      "members": {
+        "tok:source:cost_scale": {
+          "binding": {
+            "parameter_0": "3"
+          },
+          "role": "cost_scale"
+        },
+        "tok:source:length_scale": {
+          "binding": {
+            "parameter_0": "2"
+          },
+          "role": "length_scale"
+        },
+        "tok:source:volume_scale": {
+          "binding": {
+            "parameter_0": "4"
+          },
+          "role": "volume_scale"
+        }
+      },
+      "parameters": [
+        "parameter_0"
+      ],
+      "token_id": "tok:family:dd60eba7f8ea2b87"
+    },
+    {
+      "evidence": 9,
+      "inputs": [
+        "x"
+      ],
+      "members": {
+        "tok:source:sensor_a": {
+          "binding": {
+            "parameter_0": "2",
+            "parameter_1": "5"
+          },
+          "role": "sensor_a"
+        },
+        "tok:source:sensor_b": {
+          "binding": {
+            "parameter_0": "3",
+            "parameter_1": "7"
+          },
+          "role": "sensor_b"
+        },
+        "tok:source:sensor_c": {
+          "binding": {
+            "parameter_0": "4",
+            "parameter_1": "9"
+          },
+          "role": "sensor_c"
+        }
+      },
+      "parameters": [
+        "parameter_0",
+        "parameter_1"
+      ],
+      "token_id": "tok:family:8ba778a725dbad85"
+    }
+  ],
+  "persistent_bytes": 8996,
+  "restored": true,
+  "sources": [
+    {
+      "candidates": 13,
+      "expression": {
+        "args": [
+          {
+            "args": [
+              "x"
+            ],
+            "op": "VAR"
+          },
+          {
+            "args": [
+              2
+            ],
+            "op": "CONST"
+          }
+        ],
+        "op": "ADD"
+      },
+      "id": "tok:source:stock_adjust",
+      "status": "promoted_validated",
+      "training_hash": "c4227bc71c52549cc6d064dc529c7d99b74d7ad803f5b604c473f408c49e9e2c",
+      "validation_hash": "450320edb1e170510e790cf8067da864853295cc97005b9512567ebd2aece9f3"
+    },
+    {
+      "candidates": 16,
+      "expression": {
+        "args": [
+          {
+            "args": [
+              "x"
+            ],
+            "op": "VAR"
+          },
+          {
+            "args": [
+              5
+            ],
+            "op": "CONST"
+          }
+        ],
+        "op": "ADD"
+      },
+      "id": "tok:source:calendar_shift",
+      "status": "promoted_validated",
+      "training_hash": "74839ae48e564942ce41eac6fbc36f38a925f6b57703abdafc48d06988ec71c5",
+      "validation_hash": "f6100e70afc8e02fd9476b2634ad7bafd0468a1652fb7ad220e2aef8294d70e5"
+    },
+    {
+      "candidates": 20,
+      "expression": {
+        "args": [
+          {
+            "args": [
+              "x"
+            ],
+            "op": "VAR"
+          },
+          {
+            "args": [
+              9
+            ],
+            "op": "CONST"
+          }
+        ],
+        "op": "ADD"
+      },
+      "id": "tok:source:temperature_offset",
+      "status": "promoted_validated",
+      "training_hash": "d25a574081410a935a726a4a029e239818c3c6d6e1ce6dc6b5fc53e5fcee9894",
+      "validation_hash": "5a6d3aeb36599c8fb2c4a5e4e53a9f44ee40a5cc626f8417acd23eaff0adc545"
+    },
+    {
+      "candidates": 11,
+      "expression": {
+        "args": [
+          {
+            "args": [
+              "x"
+            ],
+            "op": "VAR"
+          },
+          {
+            "args": [
+              "x"
+            ],
+            "op": "VAR"
+          }
+        ],
+        "op": "ADD"
+      },
+      "id": "tok:source:length_scale",
+      "status": "promoted_validated",
+      "training_hash": "f00661226213ce6e4ad94a51ca95f7694aa25b8181033cf2856ee0e51ac24f3a",
+      "validation_hash": "8c794587747e5151fd22e8037fde68b5988bbcae3a9e5985cfe1cc63c1558c89"
+    },
+    {
+      "candidates": 169,
+      "expression": {
+        "args": [
+          {
+            "args": [
+              "x"
+            ],
+            "op": "VAR"
+          },
+          {
+            "args": [
+              3
+            ],
+            "op": "CONST"
+          }
+        ],
+        "op": "MUL"
+      },
+      "id": "tok:source:cost_scale",
+      "status": "promoted_validated",
+      "training_hash": "a4feb0798908ddd5b0cb5235b415a679fabb62654920cb2ab0acd4f50fd8574e",
+      "validation_hash": "fb9b4a37e5623edb496b4398714dc109232ec421d5a9c16bf890e5523dc57fb5"
+    },
+    {
+      "candidates": 170,
+      "expression": {
+        "args": [
+          {
+            "args": [
+              "x"
+            ],
+            "op": "VAR"
+          },
+          {
+            "args": [
+              4
+            ],
+            "op": "CONST"
+          }
+        ],
+        "op": "MUL"
+      },
+      "id": "tok:source:volume_scale",
+      "status": "promoted_validated",
+      "training_hash": "0b5f91242c7875b77ff01415a9acbc6495b594cb69d965de38a32fb9d1677836",
+      "validation_hash": "bf08070e3e2ec76e2cfff5b416fbdc8b2332bd0b891b42640e294b675d7ed140"
+    },
+    {
+      "candidates": 336,
+      "expression": {
+        "args": [
+          {
+            "args": [
+              "x"
+            ],
+            "op": "VAR"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  "x"
+                ],
+                "op": "VAR"
+              },
+              {
+                "args": [
+                  5
+                ],
+                "op": "CONST"
+              }
+            ],
+            "op": "ADD"
+          }
+        ],
+        "op": "ADD"
+      },
+      "id": "tok:source:sensor_a",
+      "status": "promoted_validated",
+      "training_hash": "e3eabb2e0754632b241efc93b99c3af0de4b0ab246af1766e31d1e75fc6f2901",
+      "validation_hash": "89bf95e70cd42e88e4dd0f98068f676e7433aec82fe21185d08a0f9a60b401ab"
+    },
+    {
+      "candidates": 1120,
+      "expression": {
+        "args": [
+          {
+            "args": [
+              7
+            ],
+            "op": "CONST"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  "x"
+                ],
+                "op": "VAR"
+              },
+              {
+                "args": [
+                  3
+                ],
+                "op": "CONST"
+              }
+            ],
+            "op": "MUL"
+          }
+        ],
+        "op": "ADD"
+      },
+      "id": "tok:source:sensor_b",
+      "status": "promoted_validated",
+      "training_hash": "ba018b51bb8c451a9cb53bf8248afff7b0df20edbc14d1111b2697242a5a2327",
+      "validation_hash": "1a9a5013c842d1175f3716a0daea63728713d6f07a216cf1a6251d6826261f28"
+    },
+    {
+      "candidates": 1324,
+      "expression": {
+        "args": [
+          {
+            "args": [
+              9
+            ],
+            "op": "CONST"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  "x"
+                ],
+                "op": "VAR"
+              },
+              {
+                "args": [
+                  4
+                ],
+                "op": "CONST"
+              }
+            ],
+            "op": "MUL"
+          }
+        ],
+        "op": "ADD"
+      },
+      "id": "tok:source:sensor_c",
+      "status": "promoted_validated",
+      "training_hash": "a313cf5981f1e5bd52ab0f64a8fb8adc88acd8e80e8dca9be0b09bc4590234d2",
+      "validation_hash": "9177f8d78e812d04181665dc1c2532f8cff9b5a3d28af62c107c0a4af3a13d4b"
+    }
+  ],
+  "storage": {
+    "family_library_bytes": 8996,
+    "instance_templates_rewritten": 0,
+    "note": "Specific templates are retained. Node savings are a projected shared encoding, not actual file compression.",
+    "source_library_bytes": 4940
+  },
+  "templates": {
+    "tok:family:23b437c37d188bda": {
+      "args": [
+        {
+          "__var__": "x",
+          "type": "number"
+        },
+        {
+          "__var__": "parameter_0",
+          "type": "number"
+        }
+      ],
+      "op": "ADD"
+    },
+    "tok:family:8ba778a725dbad85": {
+      "args": [
+        {
+          "args": [
+            {
+              "__var__": "x",
+              "type": "number"
+            },
+            {
+              "__var__": "parameter_0",
+              "type": "number"
+            }
+          ],
+          "op": "MUL"
+        },
+        {
+          "__var__": "parameter_1",
+          "type": "number"
+        }
+      ],
+      "op": "ADD"
+    },
+    "tok:family:dd60eba7f8ea2b87": {
+      "args": [
+        {
+          "__var__": "x",
+          "type": "number"
+        },
+        {
+          "__var__": "parameter_0",
+          "type": "number"
+        }
+      ],
+      "op": "MUL"
+    }
+  },
+  "total_seconds": 0.058222124993335456,
+  "unseen": [
+    {
+      "compatible_families": 2,
+      "correct": true,
+      "outputs": [
+        "27/2",
+        "17",
+        "36"
+      ],
+      "partition_hash": "36529f460a26fce59b43f729b6be46c0f2d5f36dc8a35dad5c8093fca642df34",
+      "selected": {
+        "binding": {
+          "parameter_0": "17"
+        },
+        "family": "tok:family:23b437c37d188bda",
+        "status": "unique"
+      },
+      "task": "offset_17",
+      "trace": [
+        [
+          "CALL",
+          "tok:family:23b437c37d188bda(-7/2,17)"
+        ],
+        [
+          "CALL",
+          "tok:family:23b437c37d188bda(0,17)"
+        ],
+        [
+          "CALL",
+          "tok:family:23b437c37d188bda(19,17)"
+        ]
+      ]
+    },
+    {
+      "compatible_families": 2,
+      "correct": true,
+      "outputs": [
+        "-15/2",
+        "-4",
+        "15"
+      ],
+      "partition_hash": "9d63abd5771fce5fba2215da76b0ebbb77adc32b06596cdaf098465c71188ed0",
+      "selected": {
+        "binding": {
+          "parameter_0": "-4"
+        },
+        "family": "tok:family:23b437c37d188bda",
+        "status": "unique"
+      },
+      "task": "offset_negative",
+      "trace": [
+        [
+          "CALL",
+          "tok:family:23b437c37d188bda(-7/2,-4)"
+        ],
+        [
+          "CALL",
+          "tok:family:23b437c37d188bda(0,-4)"
+        ],
+        [
+          "CALL",
+          "tok:family:23b437c37d188bda(19,-4)"
+        ]
+      ]
+    },
+    {
+      "compatible_families": 2,
+      "correct": true,
+      "outputs": [
+        "-2",
+        "3/2",
+        "41/2"
+      ],
+      "partition_hash": "07187e48a06bcf27e71780d1a9d51f6a29ecb8dea1a7ec4d8f35fad39760b66a",
+      "selected": {
+        "binding": {
+          "parameter_0": "3/2"
+        },
+        "family": "tok:family:23b437c37d188bda",
+        "status": "unique"
+      },
+      "task": "offset_fraction",
+      "trace": [
+        [
+          "CALL",
+          "tok:family:23b437c37d188bda(-7/2,3/2)"
+        ],
+        [
+          "CALL",
+          "tok:family:23b437c37d188bda(0,3/2)"
+        ],
+        [
+          "CALL",
+          "tok:family:23b437c37d188bda(19,3/2)"
+        ]
+      ]
+    },
+    {
+      "compatible_families": 2,
+      "correct": true,
+      "outputs": [
+        "-77/2",
+        "0",
+        "209"
+      ],
+      "partition_hash": "e0b9ebb60929f43bbe415968dc8e28db38ef55ed13a6c766b207ff7120036ed1",
+      "selected": {
+        "binding": {
+          "parameter_0": "11"
+        },
+        "family": "tok:family:dd60eba7f8ea2b87",
+        "status": "unique"
+      },
+      "task": "scale_11",
+      "trace": [
+        [
+          "CALL",
+          "tok:family:dd60eba7f8ea2b87(-7/2,11)"
+        ],
+        [
+          "CALL",
+          "tok:family:dd60eba7f8ea2b87(0,11)"
+        ],
+        [
+          "CALL",
+          "tok:family:dd60eba7f8ea2b87(19,11)"
+        ]
+      ]
+    },
+    {
+      "compatible_families": 2,
+      "correct": true,
+      "outputs": [
+        "-21/4",
+        "0",
+        "57/2"
+      ],
+      "partition_hash": "51fbeb6e36287b183c1c12318555e5f3da4690a4ac21e72479128c35742f80be",
+      "selected": {
+        "binding": {
+          "parameter_0": "3/2"
+        },
+        "family": "tok:family:dd60eba7f8ea2b87",
+        "status": "unique"
+      },
+      "task": "scale_fraction",
+      "trace": [
+        [
+          "CALL",
+          "tok:family:dd60eba7f8ea2b87(-7/2,3/2)"
+        ],
+        [
+          "CALL",
+          "tok:family:dd60eba7f8ea2b87(0,3/2)"
+        ],
+        [
+          "CALL",
+          "tok:family:dd60eba7f8ea2b87(19,3/2)"
+        ]
+      ]
+    },
+    {
+      "compatible_families": 1,
+      "correct": true,
+      "outputs": [
+        "-57/2",
+        "-4",
+        "129"
+      ],
+      "partition_hash": "3f4614f82e40ad84a869fbfb0e64f7443ebf6c02f2d38bba76549977206acbe7",
+      "selected": {
+        "binding": {
+          "parameter_0": "7",
+          "parameter_1": "-4"
+        },
+        "family": "tok:family:8ba778a725dbad85",
+        "status": "unique"
+      },
+      "task": "affine_new",
+      "trace": [
+        [
+          "CALL",
+          "tok:family:8ba778a725dbad85(-7/2,7,-4)"
+        ],
+        [
+          "CALL",
+          "tok:family:8ba778a725dbad85(0,7,-4)"
+        ],
+        [
+          "CALL",
+          "tok:family:8ba778a725dbad85(19,7,-4)"
+        ]
+      ]
+    }
+  ]
+}

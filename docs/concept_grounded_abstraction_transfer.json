@@ -1,0 +1,161 @@
+{
+  "bindings": [
+    {
+      "baseline_candidates": 11,
+      "expression": {
+        "args": [
+          "tok:family:dd60eba7f8ea2b87",
+          {
+            "__var__": "power",
+            "type": "number"
+          },
+          {
+            "__var__": "duration",
+            "type": "number"
+          }
+        ],
+        "op": "CALL"
+      },
+      "family": "tok:family:dd60eba7f8ea2b87",
+      "goal": "energy",
+      "heldout": true,
+      "order": [
+        0,
+        1
+      ],
+      "status": "validated",
+      "transfer_bindings_checked": 2
+    },
+    {
+      "baseline_candidates": 11,
+      "expression": {
+        "args": [
+          "tok:family:dd60eba7f8ea2b87",
+          {
+            "__var__": "energy",
+            "type": "number"
+          },
+          {
+            "__var__": "tariff",
+            "type": "number"
+          }
+        ],
+        "op": "CALL"
+      },
+      "family": "tok:family:dd60eba7f8ea2b87",
+      "goal": "cost",
+      "heldout": true,
+      "order": [
+        0,
+        1
+      ],
+      "status": "validated",
+      "transfer_bindings_checked": 2
+    }
+  ],
+  "checks": {
+    "disabled_blocked": true,
+    "family_executed": true,
+    "known_cost": true,
+    "unknown_preserved": true
+  },
+  "complete_total": null,
+  "devices": [
+    {
+      "cost": "3/250",
+      "cost_status": "derived",
+      "energy_status": "derived",
+      "entity": "lamp",
+      "missing": [],
+      "tokens_called": [
+        "tok:family:dd60eba7f8ea2b87"
+      ],
+      "trace": [
+        {
+          "domain": "household_energy",
+          "entity": "lamp",
+          "epistemic": "acquired_validated",
+          "output": "energy",
+          "principle": "pr:household:energy",
+          "token_id": null,
+          "unit": "Wh",
+          "value": "60"
+        },
+        {
+          "domain": "household_energy",
+          "entity": "lamp",
+          "epistemic": "acquired_validated",
+          "output": "cost",
+          "principle": "pr:household:cost",
+          "token_id": null,
+          "unit": "USD",
+          "value": "3/250"
+        }
+      ]
+    },
+    {
+      "cost": "1/50",
+      "cost_status": "derived",
+      "energy_status": "derived",
+      "entity": "fan",
+      "missing": [],
+      "tokens_called": [
+        "tok:family:dd60eba7f8ea2b87"
+      ],
+      "trace": [
+        {
+          "domain": "household_energy",
+          "entity": "fan",
+          "epistemic": "acquired_validated",
+          "output": "energy",
+          "principle": "pr:household:energy",
+          "token_id": null,
+          "unit": "Wh",
+          "value": "100"
+        },
+        {
+          "domain": "household_energy",
+          "entity": "fan",
+          "epistemic": "acquired_validated",
+          "output": "cost",
+          "principle": "pr:household:cost",
+          "token_id": null,
+          "unit": "USD",
+          "value": "1/50"
+        }
+      ]
+    },
+    {
+      "cost": null,
+      "cost_status": "unknown",
+      "energy_status": "unknown",
+      "entity": "meter",
+      "missing": [
+        "power"
+      ],
+      "tokens_called": [],
+      "trace": []
+    },
+    {
+      "cost": null,
+      "cost_status": "inapplicable",
+      "energy_status": "inapplicable",
+      "entity": "off_lamp",
+      "missing": [],
+      "tokens_called": [],
+      "trace": []
+    }
+  ],
+  "engine_hash_after": "419d6dcc1fc7d12d15cf43909086bb0256fc2a8f8b343e14f03231ed2aabc2e6",
+  "engine_hash_before": "419d6dcc1fc7d12d15cf43909086bb0256fc2a8f8b343e14f03231ed2aabc2e6",
+  "known_cost_usd": "4/125",
+  "package_bytes": 12137,
+  "sources": [
+    "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php",
+    "https://www.nist.gov/pml/special-publication-330/sp-330-section-2"
+  ],
+  "status": "completed",
+  "unknown_devices": [
+    "meter"
+  ]
+}

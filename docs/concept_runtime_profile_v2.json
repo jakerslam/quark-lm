@@ -1,0 +1,126 @@
+{
+  "baseline": "563df0e",
+  "functions": [
+    {
+      "calls": 1,
+      "cumulative_seconds": 0.11556637500000001,
+      "function": "~:0:<built-in method builtins.exec>",
+      "self_seconds": 1.0458e-05
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 0.11555591700000001,
+      "function": "<string>:1:<module>",
+      "self_seconds": 1.3125e-05
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 0.115542792,
+      "function": "autoresearch_cycle27.py:566:run_acquired_intelligence_scaling",
+      "self_seconds": 0.0011740230000000002
+    },
+    {
+      "calls": 8,
+      "cumulative_seconds": 0.09840937400000001,
+      "function": "selective_synth.py:700:synthesize_selective",
+      "self_seconds": 0.005101699
+    },
+    {
+      "calls": 1094,
+      "cumulative_seconds": 0.062285319000000006,
+      "function": "selective_synth.py:731:_eval_and_check",
+      "self_seconds": 0.0032604170000000003
+    },
+    {
+      "calls": 19976,
+      "cumulative_seconds": 0.050728241,
+      "function": "selective_synth.py:59:eval_math_instrumented",
+      "self_seconds": 0.020668668
+    },
+    {
+      "calls": 14,
+      "cumulative_seconds": 0.021906416,
+      "function": "selective_synth.py:811:_gen_prim_cands",
+      "self_seconds": 0.010650967
+    },
+    {
+      "calls": 160544,
+      "cumulative_seconds": 0.018734685,
+      "function": "~:0:<built-in method builtins.isinstance>",
+      "self_seconds": 0.011927124
+    },
+    {
+      "calls": 4,
+      "cumulative_seconds": 0.013389793,
+      "function": "selective_synth.py:396:build_descriptor_index",
+      "self_seconds": 9.6087e-05
+    },
+    {
+      "calls": 140,
+      "cumulative_seconds": 0.013282038000000001,
+      "function": "selective_synth.py:327:build_capability_descriptor",
+      "self_seconds": 0.0014712750000000002
+    },
+    {
+      "calls": 7200,
+      "cumulative_seconds": 0.007186934000000001,
+      "function": "fractions.py:663:forward",
+      "self_seconds": 0.0018006500000000002
+    },
+    {
+      "calls": 3676,
+      "cumulative_seconds": 0.006908409000000001,
+      "function": "anti_unify.py:83:substitute",
+      "self_seconds": 0.0026877510000000004
+    },
+    {
+      "calls": 33916,
+      "cumulative_seconds": 0.006807561,
+      "function": "<frozen abc>:117:__instancecheck__",
+      "self_seconds": 0.003767316
+    },
+    {
+      "calls": 2800,
+      "cumulative_seconds": 0.006110096000000001,
+      "function": "engine.py:38:eval_math_expr",
+      "self_seconds": 0.002323321
+    },
+    {
+      "calls": 80976,
+      "cumulative_seconds": 0.004591359000000001,
+      "function": "~:0:<method 'append' of 'list' objects>",
+      "self_seconds": 0.004591359000000001
+    },
+    {
+      "calls": 5414,
+      "cumulative_seconds": 0.004522857,
+      "function": "selective_synth.py:42:count_expanded_ops",
+      "self_seconds": 0.0016087030000000002
+    },
+    {
+      "calls": 13844,
+      "cumulative_seconds": 0.004384523,
+      "function": "fractions.py:203:__new__",
+      "self_seconds": 0.0034138700000000003
+    },
+    {
+      "calls": 9231,
+      "cumulative_seconds": 0.0037061330000000003,
+      "function": "~:0:<method 'get' of 'dict' objects>",
+      "self_seconds": 0.0014507230000000001
+    },
+    {
+      "calls": 4432,
+      "cumulative_seconds": 0.0034489200000000003,
+      "function": "fractions.py:962:__eq__",
+      "self_seconds": 0.001579756
+    },
+    {
+      "calls": 11028,
+      "cumulative_seconds": 0.003419903,
+      "function": "anti_unify.py:98:<genexpr>",
+      "self_seconds": 0.001479543
+    }
+  ],
+  "workload": "Cycle 27 acquired scaling"
+}
