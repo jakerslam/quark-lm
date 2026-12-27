@@ -1,0 +1,10 @@
+{
+  "family1_discovered": [
+    "area_ge_3",
+    8
+  ],
+  "family1_unseen_solved": true,
+  "family1_candidates": 12,
+  "family2_same_shape_cells_recolored": 6,
+  "family2_both_rotated_copies_matched": true
+}

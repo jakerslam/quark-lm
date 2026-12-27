@@ -267,59 +267,60 @@ def promote_fortified(
         if len(uniq) < min_support:
             report.rejected.append((skel, "insufficient_unique_support"))
             continue
-        p0, p1 = uniq[0], uniq[1]
-        report.pairs_considered += 1
-        lgg = anti_unify(p0, p1)
-        vinfo = lgg.variables_typed()
-        pretty = lgg.pretty()
-
-        if len(vinfo) == 0:
-            report.rejected.append((pretty, "no_parameters"))
-            continue
-        if len(vinfo) > max_vars:
-            report.rejected.append((pretty, f"too_many_vars_{len(vinfo)}"))
-            continue
-        if pretty in seen_templates:
-            report.rejected.append((pretty, "duplicate_template"))
-            continue
-
-        # Verify against ALL programs in the cluster (not just the first pair!)
-        supported = [p for p in uniq if _matches_template(p, lgg) is not None]
-        if len(supported) < min_support:
-            report.rejected.append((pretty, "failed_cluster_support_verification"))
+        # Group by best matching pair within the cluster (never stall on first mismatched pair!)
+        candidate_lggs: list[tuple[ExprNode, list[tuple[str, str]], str]] = []
+        seen_lgg_strs: set[str] = set()
+        for i_p in range(min(len(uniq), 12)):
+            for j_p in range(i_p + 1, min(len(uniq), 12)):
+                report.pairs_considered += 1
+                lgg_cand = anti_unify(uniq[i_p], uniq[j_p])
+                vi = lgg_cand.variables_typed()
+                pr = lgg_cand.pretty()
+                if 1 <= len(vi) <= max_vars and pr not in seen_templates and pr not in seen_lgg_strs:
+                    seen_lgg_strs.add(pr)
+                    candidate_lggs.append((lgg_cand, vi, pr))
+        if not candidate_lggs:
+            report.rejected.append((skel, "no_valid_generalization_pair"))
             continue
 
-        # Real description-length delta (AST nodes before vs template + compact call sites)
-        nodes_before = sum(ast_node_count(p) for p in supported)
-        nodes_after = ast_node_count(lgg) + sum(1 + len(vinfo) for _ in supported)
-        dl_savings = nodes_before - nodes_after
-        if dl_savings <= 0:
-            report.rejected.append((pretty, f"no_mdl_savings_{dl_savings}"))
-            continue
+        for lgg, vinfo, pretty in candidate_lggs:
+            # Verify against ALL programs in the cluster (not just the first pair!)
+            supported = [p for p in uniq if _matches_template(p, lgg) is not None]
+            if len(supported) < min_support:
+                report.rejected.append((pretty, "failed_cluster_support_verification"))
+                continue
 
-        # Extract dependencies (both prim:* and recursive tok:*!)
-        deps: list[str] = []
-        def _collect_deps(n: Any) -> None:
-            if isinstance(n, ExprNode):
-                if n.op == "PRIM" and n.args:
-                    deps.append(f"prim:{n.args[0]}")
-                elif n.op == "CALL" and n.args:
-                    deps.append(str(n.args[0]))
-                for a in n.args:
-                    _collect_deps(a)
-        _collect_deps(lgg)
+            # Real description-length delta (AST nodes before vs template + compact call sites)
+            nodes_before = sum(ast_node_count(p) for p in supported)
+            nodes_after = ast_node_count(lgg) + sum(1 + len(vinfo) for _ in supported)
+            dl_savings = nodes_before - nodes_after
+            if dl_savings <= 0:
+                report.rejected.append((pretty, f"no_mdl_savings_{dl_savings}"))
+                continue
 
-        tid = f"{prefix}_{len(library.tokens)}"
-        tok = CognitiveToken(
-            immutable_id=tid,
-            template=lgg,
-            param_names=tuple(v for v, _ in vinfo),
-            provenance="recursive_anti_unification" if any(d.startswith("tok:") for d in deps) else "anti_unification",
-            dependencies=tuple(dict.fromkeys(deps)),
-        )
-        library.register(tok)
-        seen_templates.add(pretty)
-        report.promoted.append(tid)
-        report.dl_savings_nodes[tid] = dl_savings
-        report.supporting_counts[tid] = len(supported)
+            # Extract dependencies (both prim:* and recursive tok:*!)
+            deps: list[str] = []
+            def _collect_deps(n: Any) -> None:
+                if isinstance(n, ExprNode):
+                    if n.op == "PRIM" and n.args:
+                        deps.append(f"prim:{n.args[0]}")
+                    elif n.op == "CALL" and n.args:
+                        deps.append(str(n.args[0]))
+                    for a in n.args:
+                        _collect_deps(a)
+            _collect_deps(lgg)
+
+            tid = f"{prefix}_{len(library.tokens)}"
+            tok = CognitiveToken(
+                immutable_id=tid,
+                template=lgg,
+                param_names=tuple(v for v, _ in vinfo),
+                provenance="recursive_anti_unification" if any(d.startswith("tok:") for d in deps) else "anti_unification",
+                dependencies=tuple(dict.fromkeys(deps)),
+            )
+            library.register(tok)
+            seen_templates.add(pretty)
+            report.promoted.append(tid)
+            report.dl_savings_nodes[tid] = dl_savings
+            report.supporting_counts[tid] = len(supported)
     return report

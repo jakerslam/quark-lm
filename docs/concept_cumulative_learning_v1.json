@@ -1,0 +1,38 @@
+{
+  "checkpoints": [
+    0,
+    10,
+    30
+  ],
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "curve": [
+    {
+      "episodes": 0,
+      "mean_global_acc_b25": 1.0,
+      "mean_relevant_acc_b25": 1.0,
+      "mean_relevant_cands": 19.0,
+      "mean_generalized_tokens": 0.0,
+      "mean_cumulative_acq_cands": 0.0
+    },
+    {
+      "episodes": 10,
+      "mean_global_acc_b25": 1.0,
+      "mean_relevant_acc_b25": 0.0,
+      "mean_relevant_cands": 25.0,
+      "mean_generalized_tokens": 2.33,
+      "mean_cumulative_acq_cands": 123.7
+    },
+    {
+      "episodes": 30,
+      "mean_global_acc_b25": 0.8,
+      "mean_relevant_acc_b25": 1.0,
+      "mean_relevant_cands": 4.33,
+      "mean_generalized_tokens": 8.33,
+      "mean_cumulative_acq_cands": 374.3
+    }
+  ]
+}

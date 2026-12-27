@@ -1,0 +1,21 @@
+{
+  "shared_combinator": "filter_map_collection(items, pred, fn)",
+  "numeric_input": [
+    1,
+    4,
+    2,
+    7,
+    3,
+    6
+  ],
+  "numeric_output": [
+    1,
+    40,
+    2,
+    70,
+    3,
+    60
+  ],
+  "numeric_ok": true,
+  "visual_ok": true
+}

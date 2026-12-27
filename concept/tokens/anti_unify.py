@@ -156,8 +156,10 @@ def execute_expr(
     _depth: int = 0,
     _max_depth: int = 8,
     _invalid_cls: type | None = None,
+    _trace: list[tuple[str, str]] | None = None,
+    _rel_hooks: dict[str, Any] | None = None,
 ) -> Any:
-    """Safe allowlisted AST interpreter with recursive CALL(token_id, ...) and explicit InvalidOperation propagation."""
+    """Safe allowlisted AST interpreter with genuine recursive CALL, execution trace, and unified relational ops."""
     if _depth > _max_depth:
         raise RecursionError(f"CognitiveToken call depth exceeded {_max_depth}")
 
@@ -170,6 +172,8 @@ def execute_expr(
         assert isinstance(sel_node, ExprNode) and sel_node.op == "SELECT_COLOR"
         op_name = str(inner_op_node.args[0])
         color = int(sel_node.args[0])
+        if _trace is not None:
+            _trace.append(("APPLY", f"{op_name}:c={color}"))
         return apply_masked_fn(grid, color, prim_ops[op_name])
     if expr.op == "CALL":
         if token_lib is None:
@@ -181,22 +185,39 @@ def execute_expr(
         vals = expr.args[1:]
         if len(vals) != len(tok.param_names):
             raise TypeError(f"Token {tid!r} expects {len(tok.param_names)} args, got {len(vals)}")
+        if _trace is not None:
+            _trace.append(("CALL", tid))
         env = dict(zip(tok.param_names, vals))
         instantiated = tok.template.substitute(env, check_types=True)
         return execute_expr(
-            instantiated, grid, prim_ops, apply_masked_fn, token_lib, _depth + 1, _max_depth, _invalid_cls
+            instantiated, grid, prim_ops, apply_masked_fn, token_lib,
+            _depth + 1, _max_depth, _invalid_cls, _trace, _rel_hooks,
         )
     if expr.op == "SEQ":
         cur = grid
         for step in expr.args:
             cur = execute_expr(
-                step, cur, prim_ops, apply_masked_fn, token_lib, _depth + 1, _max_depth, _invalid_cls
+                step, cur, prim_ops, apply_masked_fn, token_lib,
+                _depth + 1, _max_depth, _invalid_cls, _trace, _rel_hooks,
             )
             if _is_invalid(cur):
                 return cur  # propagate immediately — NEVER mask failure!
         return cur
     if expr.op == "PRIM":
-        return prim_ops[str(expr.args[0])](grid)
+        op_name = str(expr.args[0])
+        if _trace is not None:
+            _trace.append(("PRIM", op_name))
+        return prim_ops[op_name](grid)
+    if expr.op == "REL_LOCAL" and _rel_hooks is not None:
+        sel_name, local_op = str(expr.args[0]), str(expr.args[1])
+        if _trace is not None:
+            _trace.append(("REL_LOCAL", f"{sel_name}:{local_op}"))
+        return _rel_hooks["rel_local"](grid, sel_name, local_op)
+    if expr.op == "REL_PLACE" and _rel_hooks is not None:
+        tgt_sel, ref_sel, rel_op = str(expr.args[0]), str(expr.args[1]), str(expr.args[2])
+        if _trace is not None:
+            _trace.append(("REL_PLACE", f"{tgt_sel}->{ref_sel}:{rel_op}"))
+        return _rel_hooks["rel_place"](grid, tgt_sel, ref_sel, rel_op)
     raise ValueError(f"Unsupported AST op: {expr.op!r}")
 
 

@@ -933,6 +933,70 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertEqual(p_exp.place_token_id, "rel:B")
         self.assertLess(b_exp.candidates_evaluated, b_fresh.candidates_evaluated)
 
+    def test_autoresearch_cycle18_unified_call_multi_entity_and_promotion(self) -> None:
+        from concept.perception.multi_entity import (
+            NUMERIC_PREDICATES,
+            apply_conditional_recolor,
+            apply_same_shape_as_ref_recolor,
+            filter_map_collection,
+            make_unified_rel_hooks,
+            synthesize_conditional_recolor,
+        )
+        from concept.perception.spatial_ops import InvalidOperation, SPATIAL_PRIMITIVES, apply_object_masked
+        from concept.tokens.anti_unify import ExprNode, execute_expr
+        from concept.tokens.cognitive_token_lib import CognitiveToken, CognitiveTokenLibrary
+        from concept.tokens.compositional_solver import promote_fortified
+
+        # 1. Genuine live executable CALL inside unified CognitiveTokenLibrary
+        lib = CognitiveTokenLibrary()
+        lib.register(CognitiveToken("tok:x", ExprNode("REL_LOCAL", ("largest", "rot90")), (), dependencies=("prim:rel_local",)))
+        lib.register(CognitiveToken("tok:p", ExprNode("REL_PLACE", ("largest", "smallest", "next_to_right")), (), dependencies=("prim:rel_place",)))
+        lib.register(CognitiveToken("tok:hp", ExprNode("SEQ", (ExprNode("CALL", ("tok:x",)), ExprNode("CALL", ("tok:p",)))), (), dependencies=("tok:x", "tok:p")))
+        g = (
+            (2, 0, 0, 0, 5, 0, 0, 0, 0),
+            (2, 2, 0, 0, 0, 0, 0, 0, 0),
+            (2, 0, 0, 0, 0, 0, 0, 0, 0),
+            (0, 0, 0, 0, 0, 0, 0, 2, 2),
+        )
+        trace = []
+        out = execute_expr(
+            ExprNode("CALL", ("tok:hp",)), g, SPATIAL_PRIMITIVES, apply_object_masked,
+            token_lib=lib, _invalid_cls=InvalidOperation, _trace=trace, _rel_hooks=make_unified_rel_hooks(),
+        )
+        self.assertIsInstance(out, tuple)
+        called_ids = [arg for op, arg in trace if op == "CALL"]
+        self.assertEqual(called_ids, ["tok:hp", "tok:x", "tok:p"])
+        # Deleting tok:x MUST raise KeyError (proving CALL is NOT copied metadata!)
+        del lib.tokens["tok:x"]
+        with self.assertRaises(KeyError):
+            execute_expr(
+                ExprNode("CALL", ("tok:hp",)), g, SPATIAL_PRIMITIVES, apply_object_masked,
+                token_lib=lib, _invalid_cls=InvalidOperation, _rel_hooks=make_unified_rel_hooks(),
+            )
+
+        # 2. Multi-entity conditional recolor + same-shape iteration (solid 4-cell distractor disambiguates has_hole!)
+        sc = ((2, 2, 2, 0, 3, 3), (2, 0, 2, 0, 3, 3), (2, 2, 2, 0, 0, 4))
+        so = apply_conditional_recolor(sc, "has_hole", 8)
+        disc, pred, _ = synthesize_conditional_recolor([(sc, so)], sc)
+        self.assertEqual(disc, ("has_hole", 8))
+        self.assertEqual(pred, so)
+        # Same-shape iteration ignores rotation & color
+        sh = ((1, 0, 3, 3), (1, 1, 0, 3), (4, 4, 0, 0))
+        self.assertEqual(sum(1 for r in apply_same_shape_as_ref_recolor(sh, 1, 9) for v in r if v == 9), 3)
+
+        # 3. Cross-domain shared filter_map_collection
+        self.assertEqual(filter_map_collection([1, 4, 2, 7], NUMERIC_PREDICATES["gt_3"], lambda x: x * 10), [1, 40, 2, 70])
+
+        # 4. Multi-pair promote_fortified no longer stalls when first 2 programs have different ops!
+        lib_p = CognitiveTokenLibrary()
+        progs = [
+            ExprNode("APPLY", (ExprNode("PRIM", ("rot90",)), ExprNode("SELECT_COLOR", (1,)))),
+            ExprNode("APPLY", (ExprNode("PRIM", ("flip_h",)), ExprNode("SELECT_COLOR", (2,)))),
+            ExprNode("APPLY", (ExprNode("PRIM", ("rot90",)), ExprNode("SELECT_COLOR", (3,)))),
+        ]
+        rep = promote_fortified(progs, lib_p, min_support=2, max_vars=1, prefix="tok:mp")
+        self.assertGreaterEqual(len(rep.promoted), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

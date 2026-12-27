@@ -1,0 +1,58 @@
+{
+  "single_unified_library_tokens": [
+    "tok:obj_xform",
+    "tok:obj_place",
+    "tok:higher_AB"
+  ],
+  "live_execution_trace": [
+    [
+      "CALL",
+      "tok:higher_AB"
+    ],
+    [
+      "CALL",
+      "tok:obj_xform"
+    ],
+    [
+      "REL_LOCAL",
+      "largest:rot90"
+    ],
+    [
+      "CALL",
+      "tok:obj_place"
+    ],
+    [
+      "REL_PLACE",
+      "largest->smallest:next_to_right"
+    ]
+  ],
+  "serialized_json_bytes": 1301,
+  "cross_process_restore": {
+    "ok": true,
+    "issues": [],
+    "trace": [
+      [
+        "CALL",
+        "tok:higher_AB"
+      ],
+      [
+        "CALL",
+        "tok:obj_xform"
+      ],
+      [
+        "REL_LOCAL",
+        "largest:rot90"
+      ],
+      [
+        "CALL",
+        "tok:obj_place"
+      ],
+      [
+        "REL_PLACE",
+        "largest->smallest:next_to_right"
+      ]
+    ],
+    "missing_dep_raised_keyerror": true,
+    "torch": false
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "cycle": "autoresearch_cycle_18",
+  "gate_a_unified_execution": {
+    "single_unified_library_tokens": [
+      "tok:obj_xform",
+      "tok:obj_place",
+      "tok:higher_AB"
+    ],
+    "live_execution_trace": [
+      [
+        "CALL",
+        "tok:higher_AB"
+      ],
+      [
+        "CALL",
+        "tok:obj_xform"
+      ],
+      [
+        "REL_LOCAL",
+        "largest:rot90"
+      ],
+      [
+        "CALL",
+        "tok:obj_place"
+      ],
+      [
+        "REL_PLACE",
+        "largest->smallest:next_to_right"
+      ]
+    ],
+    "serialized_json_bytes": 1301,
+    "cross_process_restore": {
+      "ok": true,
+      "issues": [],
+      "trace": [
+        [
+          "CALL",
+          "tok:higher_AB"
+        ],
+        [
+          "CALL",
+          "tok:obj_xform"
+        ],
+        [
+          "REL_LOCAL",
+          "largest:rot90"
+        ],
+        [
+          "CALL",
+          "tok:obj_place"
+        ],
+        [
+          "REL_PLACE",
+          "largest->smallest:next_to_right"
+        ]
+      ],
+      "missing_dep_raised_keyerror": true,
+      "torch": false
+    }
+  },
+  "gate_b_multi_entity": {
+    "family1_discovered": [
+      "area_ge_3",
+      8
+    ],
+    "family1_unseen_solved": true,
+    "family1_candidates": 12,
+    "family2_same_shape_cells_recolored": 6,
+    "family2_both_rotated_copies_matched": true
+  },
+  "gate_c_cumulative_learning": {
+    "checkpoints": [
+      0,
+      10,
+      30
+    ],
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "curve": [
+      {
+        "episodes": 0,
+        "mean_global_acc_b25": 1.0,
+        "mean_relevant_acc_b25": 1.0,
+        "mean_relevant_cands": 19.0,
+        "mean_generalized_tokens": 0.0,
+        "mean_cumulative_acq_cands": 0.0
+      },
+      {
+        "episodes": 10,
+        "mean_global_acc_b25": 1.0,
+        "mean_relevant_acc_b25": 0.0,
+        "mean_relevant_cands": 25.0,
+        "mean_generalized_tokens": 2.33,
+        "mean_cumulative_acq_cands": 123.7
+      },
+      {
+        "episodes": 30,
+        "mean_global_acc_b25": 0.8,
+        "mean_relevant_acc_b25": 1.0,
+        "mean_relevant_cands": 4.33,
+        "mean_generalized_tokens": 8.33,
+        "mean_cumulative_acq_cands": 374.3
+      }
+    ]
+  },
+  "gate_d_cross_domain": {
+    "shared_combinator": "filter_map_collection(items, pred, fn)",
+    "numeric_input": [
+      1,
+      4,
+      2,
+      7,
+      3,
+      6
+    ],
+    "numeric_output": [
+      1,
+      40,
+      2,
+      70,
+      3,
+      60
+    ],
+    "numeric_ok": true,
+    "visual_ok": true
+  },
+  "external_arc": {
+    "split": "dev_v1_50",
+    "leak_free": true,
+    "baseline": 7,
+    "with_multi_entity": 7,
+    "new_wins": []
+  },
+  "machine": "arm64",
+  "cpu_count": 11
+}
