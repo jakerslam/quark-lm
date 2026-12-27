@@ -1,0 +1,32 @@
+{
+  "static_random_sparse": {
+    "final_mse": 1.96299,
+    "edges_total": 6,
+    "edges_executed": 6,
+    "seconds": 0.05
+  },
+  "static_semantic_sparse": {
+    "final_mse": 0.73743,
+    "edges_total": 6,
+    "edges_executed": 6,
+    "seconds": 0.04
+  },
+  "trainable_random_sparse": {
+    "final_mse": 1.96299,
+    "edges_total": 6,
+    "edges_executed": 6,
+    "seconds": 0.06
+  },
+  "trainable_semantic_sparse": {
+    "final_mse": 0.73659,
+    "edges_total": 6,
+    "edges_executed": 6,
+    "seconds": 0.06
+  },
+  "trainable_semantic_topk6": {
+    "final_mse": 1.58554,
+    "edges_total": 12,
+    "edges_executed": 6,
+    "seconds": 0.06
+  }
+}

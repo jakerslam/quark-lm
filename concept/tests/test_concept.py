@@ -136,6 +136,63 @@ class TestQuarkConcept(unittest.TestCase):
         logits_f.sum().backward()
         self.assertIsNotNone(m_fact.role_proj.weight.grad)
 
+    def test_genesis_ii_variable_arity_permutation_and_sparse_graph(self) -> None:
+        from concept.architecture.factorized import FactorizedCausalConceptModel, GeneralizedFactorizedConceptModel
+        from concept.connectivity.edges import EdgeLifecycle, TypedEdge
+        from concept.connectivity.sparse_graph import SparseConceptGraph
+        from concept.environments.fortified import generate_fortified_binding
+        from concept.ontology.schema import RelationType
+
+        reg = build_genesis_registry()
+        prims = reg.primitives.all_primitives()
+        uid_to_idx = {p.uid: i for i, p in enumerate(prims)}
+
+        # Fortified generator produces positive targets across multiple entity indices
+        ds = generate_fortified_binding(n_entities=4, query_arity=3, n_samples=40, seed=55)
+        pos_targets = {s.target_entity_idx for s in ds if s.label == 1}
+        self.assertGreater(len(pos_targets), 1)
+
+        # GeneralizedFactorized: variable entity counts & arity + entity permutation invariance
+        gf = GeneralizedFactorizedConceptModel(reg.primitives, uid_to_idx, dim=32)
+        gf.eval()
+        for E in (2, 4, 8, 16):
+            for Q in (1, 2, 3, 4):
+                ent = torch.randint(0, len(uid_to_idx), (2, E, 4))
+                qry = torch.randint(0, len(uid_to_idx), (2, Q))
+                with torch.no_grad():
+                    out1 = gf(ent, qry)
+                    perm = torch.randperm(E)
+                    out2 = gf(ent[:, perm, :], qry)
+                self.assertEqual(out1.shape, (2, 2))
+                self.assertTrue(torch.allclose(out1, out2, atol=1e-5))
+
+        # FactorizedCausal gradient flow
+        fc = FactorizedCausalConceptModel(reg.primitives, uid_to_idx, num_queries=5, dim=16)
+        fc(torch.randint(0, len(uid_to_idx), (3, 5)), torch.ones(3, 5), torch.randint(0, 5, (3,))).sum().backward()
+        self.assertIsNotNone(fc.prim_emb.emb.weight.grad)
+
+        # SparseConceptGraph: actual sparse edge count, gradient flow, prune/reactivate preserves confidence
+        edges = [
+            TypedEdge(0, 1, RelationType.CAUSES, semantic_confidence=0.99),
+            TypedEdge(1, 2, RelationType.ENABLES, semantic_confidence=0.95),
+            TypedEdge(2, 3, RelationType.RELATED_TO, semantic_confidence=0.80),
+        ]
+        g = SparseConceptGraph(num_nodes=4, dim=8, edges=edges)
+        nodes = torch.randn(2, 4, 8)
+        out = g.propagate_sparse(nodes, max_active_edges=2)
+        self.assertEqual(g.last_edges_executed, 2)
+        self.assertEqual(g.last_edges_total, 3)
+        out.sum().backward()
+        self.assertIsNotNone(g.transmission_weight.grad)
+        with torch.no_grad():
+            g.transmission_weight[2] = 0.0
+        pruned = g.prune_below(threshold=0.05)
+        self.assertEqual(pruned, 1)
+        self.assertEqual(g.edges[2].lifecycle, EdgeLifecycle.PRUNED)
+        self.assertEqual(g.edges[2].semantic_confidence, 0.80)
+        g.reactivate_all()
+        self.assertEqual(g.edges[2].lifecycle, EdgeLifecycle.CANDIDATE)
+
 
 if __name__ == "__main__":
     unittest.main()

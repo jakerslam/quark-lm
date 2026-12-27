@@ -38,6 +38,27 @@ Investigate whether a model can acquire, compose, and generalize knowledge more 
 - **Claim:** Resource growth as the conceptual universe expands scales more favorably than enumerative memorization.
 - **Constraint:** Report empirical growth curves directly; never extrapolate asymptotic complexity classes without derivation and measurement.
 
+### H9 — Factorized Structural Generalization (Genesis II)
+- **Claim:** Independent typed role similarities and factorized per-primitive causal contributions improve OOD generalization across unseen entity counts, query arities, and property combinations.
+
+### H10 — Semantic Connectivity Initialization (Genesis II)
+- **Claim:** Initializing sparse conceptual graphs with valid semantic relationships reduces steps/FLOPs to reach target accuracy relative to degree-matched random graphs.
+
+### H11 — Adaptive Pathway Activation (Genesis II)
+- **Claim:** Query-conditioned sparse edge execution reduces actual executed edges without proportionally degrading reasoning accuracy.
+
+### H12 — Local Learning & Synaptic Plasticity (Genesis II)
+- **Claim:** Localized connection-weight updates allow acquiring new facts/rules with reduced compute and limited catastrophic forgetting.
+
+### H13 — Pathway Consolidation (Genesis II)
+- **Claim:** Recurring valid reasoning sequences can be compiled into reusable, precondition-preserving shortcut operations.
+
+### H14 — Independent Knowledge Scaling (Genesis II)
+- **Claim:** Total graph/registry knowledge can grow while active executed subgraph size stays comparatively stable.
+
+### H15 — Structural Learning Efficiency (Genesis II)
+- **Claim:** Appropriate structural inductive biases reduce required training examples for systematic generalization (measured explicitly against untrained random-init controls!).
+
 ## Research Boundaries
 - Preserve `Quark Core` (`model.py`, `train.py`, existing checkpoints) completely intact.
 - Clearly separate **Pure Symbolic Controls** (hand-coded deterministic engine) from **Learned Neural Concept Models**.

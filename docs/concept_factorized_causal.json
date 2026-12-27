@@ -1,0 +1,16 @@
+{
+  "HierarchicalConcept": {
+    "params": 29123,
+    "train_mean": 1.0,
+    "iid_mean": 0.9792,
+    "ood_mean": 0.5938,
+    "ood_std": 0.0204
+  },
+  "FactorizedCausal": {
+    "params": 6119,
+    "train_mean": 0.9021,
+    "iid_mean": 0.849,
+    "ood_mean": 0.5563,
+    "ood_std": 0.1072
+  }
+}

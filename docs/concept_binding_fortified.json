@@ -1,0 +1,41 @@
+{
+  "params": 7554,
+  "exact_symbolic": {
+    "iid": 1.0,
+    "ood_combo": 1.0,
+    "ood_e16": 1.0,
+    "ood_a4": 1.0
+  },
+  "bag_of_primitives": {
+    "iid": 0.5,
+    "ood_combo": 0.5,
+    "ood_e16": 0.9434,
+    "ood_a4": 0.5
+  },
+  "untrained_10seed_mean": {
+    "iid": 0.528,
+    "ood_combo": 0.528,
+    "ood_e16": 0.9434,
+    "ood_a4": 0.542
+  },
+  "untrained_10seed_std": {
+    "iid": 0.0556,
+    "ood_combo": 0.0776,
+    "ood_e16": 0.0,
+    "ood_a4": 0.0655
+  },
+  "trained_3seed_mean": {
+    "train": 1.0,
+    "iid": 1.0,
+    "ood_combo": 1.0,
+    "ood_e16": 1.0,
+    "ood_a4": 1.0
+  },
+  "trained_3seed_std": {
+    "train": 0.0,
+    "iid": 0.0,
+    "ood_combo": 0.0,
+    "ood_e16": 0.0,
+    "ood_a4": 0.0
+  }
+}
