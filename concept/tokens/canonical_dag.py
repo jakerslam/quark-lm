@@ -227,6 +227,8 @@ def pack_recursive_library(
     }
     if meta_packed is not None:
         payload["l"] = meta_packed
+    if getattr(graph, "acquisition_order", None):
+        payload["o"] = [tb.intern_str(tid) for tid in graph.acquisition_order]
 
     active_part = {"s": tb.strings, "n": tb.nodes, "t": tok_rows, "r": [[x[0], x[1], x[2], x[3]] for x in src_rows]}
     ev_hist_part = {"e": tb.evidences, "j": journal_rows, "h": event_rows, "prov": [[x[4], x[5], x[6]] for x in src_rows]}
@@ -451,6 +453,10 @@ def unpack_recursive_library(
         graph.journal.append({"token": tid, "before": before})
 
     graph.events = [unpack_any(ev) for ev in payload["h"]]
+    if "o" in payload and isinstance(payload["o"], list):
+        graph.acquisition_order = [get_str(i) for i in payload["o"]]
+    else:
+        graph.acquisition_order = list(graph.lib.tokens)
     learner_meta = unpack_any(payload["l"]) if "l" in payload else None
 
     if return_metadata:

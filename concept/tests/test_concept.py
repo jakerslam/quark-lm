@@ -1526,6 +1526,47 @@ class TestQuarkConcept(unittest.TestCase):
         with self.assertRaises(ValueError):
             unpack_recursive_library(bad_ev)
 
+    def test_autoresearch_cycle32_recursive_compose_and_inverse(self) -> None:
+        from fractions import Fraction
+        from concept.benchmarks.cycle29_tasks import X, op
+        from concept.quantitative.engine import eval_math_expr
+        from concept.tokens.canonical_dag import pack_recursive_library, unpack_recursive_library, verify_dag_roundtrip
+        from concept.tokens.cognitive_token_lib import CognitiveToken
+        from concept.tokens.constructive_reasoner import Constructor, Work
+        from concept.tokens.recursive_library import RecursiveLibrary, scope_math
+
+        # 1. Derived exact linear inversion solves g(f(x)) = (2x+3)^2 via nested CALL('tok:f', CALL('tok:f', ...))!
+        g = RecursiveLibrary()
+        f_tpl = g.intern(scope_math(op("ADD", op("MUL", X, 2), 3)))
+        g.lib.register(CognitiveToken("tok:f", f_tpl, ("x",), "acquired", dependencies=("prim:math.add", "prim:math.mul"), epistemic_status="validated", validation_count=3))
+        g.domains["tok:f"] = "number"
+        g.record_acquisition("tok:f")
+        demos = [({"x": Fraction(v)}, Fraction((2 * v + 3) ** 2)) for v in (1, 2, 3, 4)]
+        c = Constructor(g.lib, g.domains, acquisition_order=g.acquisition_order, recursive_compose=True, backward_acquired=True)
+        expr, _ = c.solve(demos, ("x",), "number", Work(1200, 100000))
+        self.assertIsNotNone(expr)
+        calls = []
+        for v in (5, 7):
+            self.assertEqual(eval_math_expr(expr, {"x": Fraction(v)}, g.lib, _on_call=calls.append), Fraction((2 * v + 3) ** 2))
+        self.assertIn("tok:f", calls)
+
+        # 2. Nonempty journal + undo + stable acquisition chronology across v32 save/restore
+        gl = RecursiveLibrary()
+        for i in range(6):
+            inner = scope_math(op("MUL", op("ADD", op("MUL", X, 2), 3), op("ADD", op("MUL", X, 2), 3)))
+            body = scope_math(op("ADD", inner, 2 + i))
+            val = [({"x": Fraction(v)}, Fraction((2 * v + 3) ** 2 + 2 + i)) for v in (1, 2, 3)]
+            gl.add_source(f"s_{i}", body, "number", "src:f", val)
+        self.assertEqual(len(gl.factor(min_support=3, max_new=1)["promoted"]), 1)
+        self.assertGreaterEqual(len(gl.journal), 1)
+        self.assertEqual(gl.runtime_sharing_stats()["duplicate_runtime_objects"], 0)
+        pkg = pack_recursive_library(gl)
+        self.assertTrue(verify_dag_roundtrip(gl, pkg)["ok"])
+        rest = unpack_recursive_library(pkg.payload)
+        self.assertEqual(rest.acquisition_order, gl.acquisition_order)
+        self.assertTrue(rest.undo())
+        self.assertEqual(rest.execute("s_0", {"x": Fraction(5)}), Fraction(171))
+
 
 if __name__ == "__main__":
     unittest.main()

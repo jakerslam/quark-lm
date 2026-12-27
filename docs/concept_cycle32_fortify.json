@@ -1,0 +1,12 @@
+{
+  "nonempty_journal_created": true,
+  "factored_tokens": 1,
+  "roundtrip_with_journal_ok": true,
+  "acquisition_order_stable": true,
+  "undo_ok": true,
+  "exec_after_undo_ok": true,
+  "zero_dup_runtime_before_save": true,
+  "pruned_unreachable_pool_entries": 0,
+  "autonomous_discover_promote_save_restore_reuse_ok": true,
+  "passed": true
+}

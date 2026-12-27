@@ -175,6 +175,35 @@ class RecursiveLibrary:
         self.events: list[dict] = []
         # Cycle 31.1: exact content-keyed runtime hash-consing pool (zero truncated hashes)
         self._node_pool: dict[tuple, E] = {}
+        # Cycle 32: explicit acquisition chronology independent of dict serialization order
+        self.acquisition_order: list[str] = []
+
+    def record_acquisition(self, tid: str) -> None:
+        if tid in self.acquisition_order:
+            self.acquisition_order.remove(tid)
+        self.acquisition_order.append(tid)
+
+    def prune_intern_pool(self) -> int:
+        """Drop unreachable AST entries from `_node_pool`; return count pruned."""
+        live: set[int] = set()
+        def _mark(n):
+            if isinstance(n, E):
+                nid = id(n)
+                if nid not in live:
+                    live.add(nid)
+                    for a in n.args:
+                        _mark(a)
+        for s in self.sources.values():
+            _mark(s.body)
+            _mark(s.original)
+        for t in self.lib.tokens.values():
+            _mark(t.template)
+        for j in self.journal:
+            for b in j["before"].values():
+                _mark(b)
+        before = len(self._node_pool)
+        self._node_pool = {k: v for k, v in self._node_pool.items() if id(v) in live}
+        return before - len(self._node_pool)
 
     def intern(self, node):
         """Return the canonical shared Python `ExprNode` instance for an immutable AST subtree."""
@@ -423,10 +452,12 @@ class RecursiveLibrary:
             deps = references(template)
             if any(d not in self.lib.tokens or self.domains[d] != domain for d in deps):
                 raise ValueError("invalid_dependency")
+            template = self.intern(template)
             token = CognitiveToken(tid, template, inputs + parameters, "recursive_factoring",
                                    dependencies=deps, epistemic_status="validated", validation_count=support)
             self.lib.register(token)
             self.domains[tid] = domain
+            self.record_acquisition(tid)
             before = {}
             def rewrite(n):
                 if not isinstance(n, E):
@@ -445,14 +476,16 @@ class RecursiveLibrary:
                     if updated != source.body:
                         if self.expand(updated) != self.expand(source.body):
                             raise ValueError("rewrite_changed_semantics")
-                        before[sid] = source.body
-                        source.body = updated
+                        before[sid] = self.intern(source.body)
+                        source.body = self.intern(updated)
                 if not before or self.lib.validate_integrity():
                     raise ValueError("invalid_rewrite")
             except Exception:
                 for sid, old in before.items():
                     self.sources[sid].body = old
                 del self.lib.tokens[tid], self.domains[tid]
+                if tid in self.acquisition_order:
+                    self.acquisition_order.remove(tid)
                 raise
             self.journal.append({"token": tid, "before": before})
             event = {"kind": "factored", "token": tid, "support": support, "dependencies": list(deps),
@@ -480,9 +513,11 @@ class RecursiveLibrary:
                 return inline(substitute(tok.template, dict(zip(tok.param_names, args))))
             return E(n.op, tuple(inline(a) for a in n.args))
         for source in self.sources.values():
-            source.body = inline(source.body)
-            source.original = inline(source.original)
+            source.body = self.intern(inline(source.body))
+            source.original = self.intern(inline(source.original))
         del self.lib.tokens[entry["token"]], self.domains[entry["token"]]
+        if entry["token"] in self.acquisition_order:
+            self.acquisition_order.remove(entry["token"])
         self.events.append({"kind": "rewrite_reverted", "token": entry["token"]})
         return True
 

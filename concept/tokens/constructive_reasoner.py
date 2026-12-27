@@ -128,7 +128,8 @@ from concept.tokens.structural_matching import align
 
 
 class Constructor:
-    def __init__(self, lib=None, domains=None, *, forward=True, analogy=True, max_depth=5, index=None, recent_reserve=0):
+    def __init__(self, lib=None, domains=None, *, forward=True, analogy=True, max_depth=5, index=None,
+                 recent_reserve=0, acquisition_order=None, recursive_compose=False, backward_acquired=False):
         self.index = index
         self.lib = lib
         self.domains = domains or {}
@@ -136,6 +137,9 @@ class Constructor:
         self.analogy = analogy
         self.max_depth = max_depth
         self.recent_reserve = recent_reserve
+        self.acquisition_order = acquisition_order
+        self.recursive_compose = recursive_compose
+        self.backward_acquired = backward_acquired
 
     def blocked(self, tid, excluded, seen=frozenset()):
         if tid in excluded or tid in seen: return True
@@ -178,6 +182,25 @@ class Constructor:
                         1+a.cost+(b.cost if b else 0), 1+max(a.depth,b.depth if b else 0))
         def anchors():
             return sorted(bank.values(), key=lambda t: (t.cost, t.depth, t.expr.pretty()))[:24]
+        def _derive_linear_inverse(tid):
+            """Derive exact (a, b) for y = a*x + b using existing `linear_form()`. Returns None if non-linear/non-invertible."""
+            if not self.lib or tid not in self.lib.tokens:
+                return None
+            tok = self.lib.tokens[tid]
+            if len(tok.param_names) != 1 or any(t == "callable" for _, t in tok.template.variables_typed()):
+                return None
+            pname = tok.param_names[0]
+            try:
+                form = linear_form(tok.template, {pname: Linear(Fraction(0), (Fraction(1),))}, 1, self.lib)
+                a, b = form.coefficients[0], form.constant
+                if a == 0:
+                    return None
+                return (a, b)
+            except (KeyError, ValueError, TypeError, ZeroDivisionError):
+                return None
+
+        acquired_inverses = []
+
         def descend(goal, depth):
             w.goals += 1
             w.event(kind="objective", values=goal, remaining_depth=depth)
@@ -192,6 +215,25 @@ class Constructor:
                 return None
             visiting.add(goal)
             try:
+                # Cycle 32: Backward reasoning directly through uniquely invertible acquired unary capabilities!
+                if self.backward_acquired and domain == "number" and acquired_inverses:
+                    for tid, a, b in acquired_inverses:
+                        w.inversions += 1
+                        w.inverse(len(demos))
+                        sub = tuple((g - b) / a for g in goal)
+                        if sub == goal:
+                            continue
+                        sub_term = descend(sub, depth - 1)
+                        if sub_term is None:
+                            continue
+                        expr = E("CALL", (tid, sub_term.expr))
+                        w.charge()
+                        vals = tuple(eval_math_expr(expr, e, self.lib, _max_depth=64, _on_op=w.operation) for e in envs)
+                        if not any(isinstance(v, MathError) for v in vals) and vals == goal:
+                            out = Term(expr, vals, 1 + sub_term.cost, 1 + sub_term.depth)
+                            insert(out)
+                            w.event(kind="acquired_inverse_refinement", token=tid, goal=goal, intermediate=sub)
+                            return out
                 for a in anchors():
                     for op in ops:
                         if op == "NOT":
@@ -237,13 +279,21 @@ class Constructor:
                 # Cycle 31 fix: optional recency-protected retrieval slot prevents
                 # newly promoted tokens from being crowded out as the library grows.
                 if self.recent_reserve > 0 and self.lib:
+                    ordered_src = self.acquisition_order if self.acquisition_order else list(self.lib.tokens)
                     recent_all = [
-                        tid for tid in reversed(list(self.lib.tokens))
-                        if self.domains.get(tid) == domain and not self.blocked(tid, excluded)
+                        tid for tid in reversed(ordered_src)
+                        if tid in self.lib.tokens and self.domains.get(tid) == domain and not self.blocked(tid, excluded)
                     ]
                     ids.extend(recent_all[:self.recent_reserve])
                 ids = list(dict.fromkeys(ids))
             w.retrieved_ids = list(ids)
+            if self.backward_acquired and self.lib and domain == "number":
+                for tid in ids:
+                    if self.domains.get(tid) != domain or self.blocked(tid, excluded):
+                        continue
+                    inv = _derive_linear_inverse(tid)
+                    if inv is not None:
+                        acquired_inverses.append((tid, inv[0], inv[1]))
             leaves = [Term(E("VAR",(n,)), tuple(e[n] for e in envs), 0, 0) for n in names]
             if domain == "number":
                 leaves += [Term(E("CONST",(c,)), (Fraction(c),)*len(demos), 0, 0) for c in (1,2,3)]
@@ -312,6 +362,68 @@ class Constructor:
                         for b in ([None] if op == "NOT" else leaves):
                             term = combine(op,a,b)
                             if term and insert(term): return term.expr,w
+            # Cycle 32: Recursive forward composition of acquired capabilities over non-leaf bank terms!
+            if self.recursive_compose and self.lib and ids:
+                cur_anchors = anchors()[:12]
+                non_leaf = [t for t in cur_anchors if t.depth > 0]
+                if non_leaf:
+                    unary_toks = [
+                        tid for tid in ids
+                        if self.domains.get(tid) == domain and not self.blocked(tid, excluded)
+                        and len(self.lib.tokens[tid].param_names) == 1
+                        and not any(t == "callable" for _, t in self.lib.tokens[tid].template.variables_typed())
+                    ][:8]
+                    for tid in unary_toks:
+                        for arg_t in non_leaf:
+                            expr = E("CALL", (tid, arg_t.expr))
+                            w.charge()
+                            if domain == "number":
+                                vals = tuple(eval_math_expr(expr, e, self.lib, _max_depth=64, _on_op=w.operation) for e in envs)
+                                if any(isinstance(v, MathError) for v in vals):
+                                    continue
+                            else:
+                                from concept.tokens.recursive_library import run_expression
+                                vals_l = []
+                                for e in envs:
+                                    tr = []
+                                    vals_l.append(run_expression(expr, e, self.lib, "logic", trace=tr))
+                                    for kind, opname in tr:
+                                        w.operation("CALL" if kind == "CALL" else opname)
+                                vals = tuple(vals_l)
+                            if insert(Term(expr, vals, 1 + arg_t.cost, 1 + arg_t.depth)):
+                                w.event(kind="recursive_forward_compose", token=tid, arg_depth=arg_t.depth)
+                                return expr, w
+                    # Binary acquired capabilities taking at least one non-leaf anchor (bounded!)
+                    bin_toks = [
+                        tid for tid in ids
+                        if self.domains.get(tid) == domain and not self.blocked(tid, excluded)
+                        and len(self.lib.tokens[tid].param_names) == 2
+                        and not any(t == "callable" for _, t in self.lib.tokens[tid].template.variables_typed())
+                    ][:4]
+                    arg_pool = cur_anchors[:6]
+                    for tid in bin_toks:
+                        for a_t in arg_pool:
+                            for b_t in arg_pool:
+                                if a_t.depth == 0 and b_t.depth == 0:
+                                    continue
+                                expr = E("CALL", (tid, a_t.expr, b_t.expr))
+                                w.charge()
+                                if domain == "number":
+                                    vals = tuple(eval_math_expr(expr, e, self.lib, _max_depth=64, _on_op=w.operation) for e in envs)
+                                    if any(isinstance(v, MathError) for v in vals):
+                                        continue
+                                else:
+                                    from concept.tokens.recursive_library import run_expression
+                                    vals_l = []
+                                    for e in envs:
+                                        tr = []
+                                        vals_l.append(run_expression(expr, e, self.lib, "logic", trace=tr))
+                                        for kind, opname in tr:
+                                            w.operation("CALL" if kind == "CALL" else opname)
+                                    vals = tuple(vals_l)
+                                if insert(Term(expr, vals, 1 + a_t.cost + b_t.cost, 1 + max(a_t.depth, b_t.depth))):
+                                    w.event(kind="recursive_forward_compose_bin", token=tid)
+                                    return expr, w
             term = descend(target,self.max_depth)
             return (term.expr if term else None), w
         except Exhausted:
@@ -418,9 +530,16 @@ class ConsolidatingLearner:
             return learner
         raise ValueError(f"unsupported_learner_format:{sorted(raw.keys())}")
 
-    def solve(self, demos, names, domain="number", excluded=frozenset(), recent_reserve=0):
+    def solve(self, demos, names, domain="number", excluded=frozenset(), recent_reserve=0,
+              recursive_compose=False, backward_acquired=False):
         t = time.perf_counter()
-        out = Constructor(self.graph.lib,self.graph.domains,index=self.index,recent_reserve=recent_reserve).solve(demos,names,domain,excluded=excluded)
+        out = Constructor(
+            self.graph.lib, self.graph.domains, index=self.index,
+            recent_reserve=recent_reserve,
+            acquisition_order=getattr(self.graph, "acquisition_order", None),
+            recursive_compose=recursive_compose,
+            backward_acquired=backward_acquired,
+        ).solve(demos, names, domain, excluded=excluded)
         self.seconds["search"] += time.perf_counter()-t
         return out
 
@@ -458,6 +577,7 @@ class ConsolidatingLearner:
         if ident in self.graph.lib.tokens:
             self.seconds["promotion"] += time.perf_counter()-t
             return None
+        body = self.graph.intern(body)
         self.graph.validate_tree(body,domain,set(names))
         status = validate_and_register_token(self.graph.lib,ident,body,names,held,
                                             provenance="verified_reasoning:"+identity,strict=True,on_op=charge) if domain == "number" else None
@@ -469,6 +589,7 @@ class ConsolidatingLearner:
             status = "promoted_validated"
         if status != "promoted_validated": return None
         self.graph.domains[ident] = domain
+        self.graph.record_acquisition(ident)
         self.graph.add_source(identity,body,domain,"verified_reasoning:"+identity,held,on_op=charge)
         self.implementations[signature] = ident
         self.refresh()

@@ -1,0 +1,178 @@
+{
+  "suite": "cycle32_composition_suite",
+  "modes": {
+    "C31_no_compose": {
+      "solved": 4,
+      "total": 6,
+      "solved_using_acquired": 0,
+      "tasks": [
+        {
+          "task": "g_of_f",
+          "domain": "number",
+          "solved": false,
+          "evaluated": 92,
+          "calls_used": [],
+          "expr": null
+        },
+        {
+          "task": "f_of_g",
+          "domain": "number",
+          "solved": true,
+          "evaluated": 96,
+          "calls_used": [],
+          "expr": "ADD(CONST(1), ADD(CONST(1), ADD(CONST(1), MUL(CONST(2), MUL(VAR('x'), VAR('x'))))))"
+        },
+        {
+          "task": "f_of_x_plus_y",
+          "domain": "number",
+          "solved": true,
+          "evaluated": 144,
+          "calls_used": [],
+          "expr": "ADD(CONST(1), ADD(CONST(1), ADD(CONST(1), MUL(CONST(2), ADD(VAR('x'), VAR('y'))))))"
+        },
+        {
+          "task": "f_of_x_mul_y_plus_1",
+          "domain": "number",
+          "solved": false,
+          "evaluated": 140,
+          "calls_used": [],
+          "expr": null
+        },
+        {
+          "task": "h_of_f_g",
+          "domain": "number",
+          "solved": true,
+          "evaluated": 144,
+          "calls_used": [],
+          "expr": "ADD(CONST(1), ADD(CONST(1), ADD(CONST(1), SUB(ADD(VAR('x'), VAR('x')), MUL(VAR('y'), VAR('y'))))))"
+        },
+        {
+          "task": "logic_not_nand",
+          "domain": "logic",
+          "solved": true,
+          "evaluated": 26,
+          "calls_used": [],
+          "expr": "AND(VAR('a'), VAR('b'))"
+        }
+      ]
+    },
+    "C32_forward": {
+      "solved": 4,
+      "total": 6,
+      "solved_using_acquired": 0,
+      "tasks": [
+        {
+          "task": "g_of_f",
+          "domain": "number",
+          "solved": false,
+          "evaluated": 128,
+          "calls_used": [],
+          "expr": null
+        },
+        {
+          "task": "f_of_g",
+          "domain": "number",
+          "solved": true,
+          "evaluated": 132,
+          "calls_used": [],
+          "expr": "ADD(CONST(1), ADD(CONST(1), ADD(CONST(1), MUL(CONST(2), MUL(VAR('x'), VAR('x'))))))"
+        },
+        {
+          "task": "f_of_x_plus_y",
+          "domain": "number",
+          "solved": true,
+          "evaluated": 169,
+          "calls_used": [],
+          "expr": "ADD(CONST(1), ADD(CONST(1), ADD(CONST(1), MUL(CONST(2), ADD(VAR('x'), VAR('y'))))))"
+        },
+        {
+          "task": "f_of_x_mul_y_plus_1",
+          "domain": "number",
+          "solved": false,
+          "evaluated": 165,
+          "calls_used": [],
+          "expr": null
+        },
+        {
+          "task": "h_of_f_g",
+          "domain": "number",
+          "solved": true,
+          "evaluated": 169,
+          "calls_used": [],
+          "expr": "ADD(CONST(1), ADD(CONST(1), ADD(CONST(1), SUB(ADD(VAR('x'), VAR('x')), MUL(VAR('y'), VAR('y'))))))"
+        },
+        {
+          "task": "logic_not_nand",
+          "domain": "logic",
+          "solved": true,
+          "evaluated": 26,
+          "calls_used": [],
+          "expr": "AND(VAR('a'), VAR('b'))"
+        }
+      ]
+    },
+    "C32_fwd_bwd": {
+      "solved": 5,
+      "total": 6,
+      "solved_using_acquired": 4,
+      "tasks": [
+        {
+          "task": "g_of_f",
+          "domain": "number",
+          "solved": true,
+          "evaluated": 131,
+          "calls_used": [
+            "tok:f"
+          ],
+          "expr": "CALL('tok:f', CALL('tok:f', MUL(VAR('x'), ADD(VAR('x'), CONST(3)))))"
+        },
+        {
+          "task": "f_of_g",
+          "domain": "number",
+          "solved": true,
+          "evaluated": 129,
+          "calls_used": [
+            "tok:f"
+          ],
+          "expr": "CALL('tok:f', MUL(VAR('x'), VAR('x')))"
+        },
+        {
+          "task": "f_of_x_plus_y",
+          "domain": "number",
+          "solved": true,
+          "evaluated": 166,
+          "calls_used": [
+            "tok:f"
+          ],
+          "expr": "CALL('tok:f', ADD(VAR('x'), VAR('y')))"
+        },
+        {
+          "task": "f_of_x_mul_y_plus_1",
+          "domain": "number",
+          "solved": true,
+          "evaluated": 167,
+          "calls_used": [
+            "tok:f"
+          ],
+          "expr": "CALL('tok:f', ADD(CONST(1), MUL(VAR('x'), VAR('y'))))"
+        },
+        {
+          "task": "h_of_f_g",
+          "domain": "number",
+          "solved": false,
+          "evaluated": 165,
+          "calls_used": [],
+          "expr": null
+        },
+        {
+          "task": "logic_not_nand",
+          "domain": "logic",
+          "solved": true,
+          "evaluated": 26,
+          "calls_used": [],
+          "expr": "AND(VAR('a'), VAR('b'))"
+        }
+      ]
+    }
+  }
+}

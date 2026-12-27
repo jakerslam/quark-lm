@@ -1,0 +1,186 @@
+{
+  "cycle": 32,
+  "baseline": "9fcef2c",
+  "title": "Recursive Composition of Acquired Intelligence",
+  "causal_campaign_75_forks": {
+    "C30_baseline": {
+      "contributions": 0,
+      "forks": 75,
+      "rate": 0.0,
+      "mean_fork_ms": 33.61,
+      "diagnoses": {
+        "retrieved_without_execution": 25,
+        "no_new_implementation": 3,
+        "new_definition_not_retrieved": 46,
+        "no_measured_gain_over_ablation": 1
+      },
+      "by_suite": {
+        "primary": {
+          "contributions": 0,
+          "forks": 39,
+          "diagnoses": {
+            "retrieved_without_execution": 12,
+            "no_new_implementation": 3,
+            "new_definition_not_retrieved": 24
+          }
+        },
+        "confirmation": {
+          "contributions": 0,
+          "forks": 18,
+          "diagnoses": {
+            "retrieved_without_execution": 7,
+            "new_definition_not_retrieved": 11
+          }
+        },
+        "confirmation_v2": {
+          "contributions": 0,
+          "forks": 18,
+          "diagnoses": {
+            "retrieved_without_execution": 6,
+            "new_definition_not_retrieved": 11,
+            "no_measured_gain_over_ablation": 1
+          }
+        }
+      }
+    },
+    "C31_recency": {
+      "contributions": 6,
+      "forks": 75,
+      "rate": 0.08,
+      "mean_fork_ms": 38.232,
+      "diagnoses": {
+        "retrieved_without_execution": 58,
+        "no_new_implementation": 3,
+        "no_measured_gain_over_ablation": 8,
+        "contribution": 6
+      },
+      "by_suite": {
+        "primary": {
+          "contributions": 0,
+          "forks": 39,
+          "diagnoses": {
+            "retrieved_without_execution": 31,
+            "no_new_implementation": 3,
+            "no_measured_gain_over_ablation": 5
+          }
+        },
+        "confirmation": {
+          "contributions": 3,
+          "forks": 18,
+          "diagnoses": {
+            "retrieved_without_execution": 15,
+            "contribution": 3
+          }
+        },
+        "confirmation_v2": {
+          "contributions": 3,
+          "forks": 18,
+          "diagnoses": {
+            "retrieved_without_execution": 12,
+            "contribution": 3,
+            "no_measured_gain_over_ablation": 3
+          }
+        }
+      }
+    },
+    "C32_forward": {
+      "contributions": 4,
+      "forks": 75,
+      "rate": 0.0533,
+      "mean_fork_ms": 54.018,
+      "diagnoses": {
+        "retrieved_without_execution": 58,
+        "no_new_implementation": 3,
+        "no_measured_gain_over_ablation": 10,
+        "contribution": 4
+      },
+      "by_suite": {
+        "primary": {
+          "contributions": 0,
+          "forks": 39,
+          "diagnoses": {
+            "retrieved_without_execution": 31,
+            "no_new_implementation": 3,
+            "no_measured_gain_over_ablation": 5
+          }
+        },
+        "confirmation": {
+          "contributions": 0,
+          "forks": 18,
+          "diagnoses": {
+            "retrieved_without_execution": 15,
+            "no_measured_gain_over_ablation": 3
+          }
+        },
+        "confirmation_v2": {
+          "contributions": 4,
+          "forks": 18,
+          "diagnoses": {
+            "retrieved_without_execution": 12,
+            "contribution": 4,
+            "no_measured_gain_over_ablation": 2
+          }
+        }
+      }
+    },
+    "C32_fwd_bwd": {
+      "contributions": 5,
+      "forks": 75,
+      "rate": 0.0667,
+      "mean_fork_ms": 58.149,
+      "diagnoses": {
+        "retrieved_without_execution": 53,
+        "no_new_implementation": 3,
+        "no_measured_gain_over_ablation": 14,
+        "contribution": 5
+      },
+      "by_suite": {
+        "primary": {
+          "contributions": 0,
+          "forks": 39,
+          "diagnoses": {
+            "retrieved_without_execution": 29,
+            "no_new_implementation": 3,
+            "no_measured_gain_over_ablation": 7
+          }
+        },
+        "confirmation": {
+          "contributions": 1,
+          "forks": 18,
+          "diagnoses": {
+            "retrieved_without_execution": 12,
+            "no_measured_gain_over_ablation": 5,
+            "contribution": 1
+          }
+        },
+        "confirmation_v2": {
+          "contributions": 4,
+          "forks": 18,
+          "diagnoses": {
+            "retrieved_without_execution": 12,
+            "contribution": 4,
+            "no_measured_gain_over_ablation": 2
+          }
+        }
+      }
+    }
+  },
+  "composition_suite": {
+    "C31_no_compose": {
+      "solved": 4,
+      "total": 6,
+      "solved_using_acquired": 0
+    },
+    "C32_forward": {
+      "solved": 4,
+      "total": 6,
+      "solved_using_acquired": 0
+    },
+    "C32_fwd_bwd": {
+      "solved": 5,
+      "total": 6,
+      "solved_using_acquired": 4
+    }
+  },
+  "fortify_passed": true
+}
