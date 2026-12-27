@@ -1,0 +1,16 @@
+{
+  "discovered_xor": true,
+  "promoted_token": "tok:learn:e79b638a1d3248d98fed",
+  "with_xor": {
+    "solved": false,
+    "evaluated": 400,
+    "calls": [],
+    "expr": null
+  },
+  "ablated_without_xor": {
+    "solved": false,
+    "evaluated": 400,
+    "expr": null
+  },
+  "passed": false
+}

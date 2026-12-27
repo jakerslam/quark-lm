@@ -1,0 +1,31 @@
+{
+  "benchmark": "cycle34_75_fork",
+  "results": {
+    "constraint_guided": {
+      "contributions": 21,
+      "forks": 75,
+      "rate": 0.28,
+      "mean_fork_ms": 75.738,
+      "meet_in_middle_hits": 21,
+      "diagnoses": {
+        "contribution": 21,
+        "no_new_implementation": 3,
+        "retrieved_without_execution": 45,
+        "initial_failed": 6
+      }
+    },
+    "bidirectional": {
+      "contributions": 21,
+      "forks": 75,
+      "rate": 0.28,
+      "mean_fork_ms": 70.609,
+      "meet_in_middle_hits": 21,
+      "diagnoses": {
+        "contribution": 21,
+        "no_new_implementation": 3,
+        "retrieved_without_execution": 45,
+        "initial_failed": 6
+      }
+    }
+  }
+}

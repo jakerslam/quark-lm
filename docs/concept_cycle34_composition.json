@@ -1,0 +1,314 @@
+{
+  "tournament": "cycle34_composition",
+  "budget": 600,
+  "configs": {
+    "A_prim_only": {
+      "solved": 4,
+      "total": 6,
+      "using_acquired": 0,
+      "a2a": 0,
+      "total_evaluated": 470,
+      "mim_hits": 0,
+      "constraints_pruned": 0,
+      "total_ms": 21.62,
+      "tasks": [
+        {
+          "task": "prim_optimal_x_plus_y",
+          "solved": true,
+          "evaluated": 7,
+          "ms": 0.095,
+          "calls": [],
+          "a2a": false,
+          "mim": 0,
+          "expr": "ADD(VAR('x'), VAR('y'))"
+        },
+        {
+          "task": "g_of_f",
+          "solved": false,
+          "evaluated": 68,
+          "ms": 8.752,
+          "calls": [],
+          "a2a": false,
+          "mim": 0,
+          "expr": null
+        },
+        {
+          "task": "f_of_g",
+          "solved": true,
+          "evaluated": 72,
+          "ms": 1.737,
+          "calls": [],
+          "a2a": false,
+          "mim": 0,
+          "expr": "ADD(CONST(1), ADD(CONST(1), ADD(CONST(1), MUL(CONST(2), MUL(VAR('x'), VAR('x'))))))"
+        },
+        {
+          "task": "f_of_x_plus_y",
+          "solved": true,
+          "evaluated": 109,
+          "ms": 2.598,
+          "calls": [],
+          "a2a": false,
+          "mim": 0,
+          "expr": "ADD(CONST(1), ADD(CONST(1), ADD(CONST(1), MUL(CONST(2), ADD(VAR('x'), VAR('y'))))))"
+        },
+        {
+          "task": "f_of_x_mul_y_plus_1",
+          "solved": false,
+          "evaluated": 105,
+          "ms": 5.884,
+          "calls": [],
+          "a2a": false,
+          "mim": 0,
+          "expr": null
+        },
+        {
+          "task": "h_of_f_g",
+          "solved": true,
+          "evaluated": 109,
+          "ms": 2.557,
+          "calls": [],
+          "a2a": false,
+          "mim": 0,
+          "expr": "ADD(CONST(1), ADD(CONST(1), ADD(CONST(1), SUB(ADD(VAR('x'), VAR('x')), MUL(VAR('y'), VAR('y'))))))"
+        }
+      ]
+    },
+    "B_C32_fwd_bwd": {
+      "solved": 5,
+      "total": 6,
+      "using_acquired": 4,
+      "a2a": 0,
+      "total_evaluated": 800,
+      "mim_hits": 0,
+      "constraints_pruned": 0,
+      "total_ms": 31.81,
+      "tasks": [
+        {
+          "task": "prim_optimal_x_plus_y",
+          "solved": true,
+          "evaluated": 42,
+          "ms": 1.459,
+          "calls": [],
+          "a2a": false,
+          "mim": 0,
+          "expr": "ADD(VAR('x'), VAR('y'))"
+        },
+        {
+          "task": "g_of_f",
+          "solved": true,
+          "evaluated": 131,
+          "ms": 6.308,
+          "calls": [
+            "tok:f"
+          ],
+          "a2a": false,
+          "mim": 0,
+          "expr": "CALL('tok:f', CALL('tok:f', MUL(VAR('x'), ADD(VAR('x'), CONST(3)))))"
+        },
+        {
+          "task": "f_of_g",
+          "solved": true,
+          "evaluated": 129,
+          "ms": 3.345,
+          "calls": [
+            "tok:f"
+          ],
+          "a2a": false,
+          "mim": 0,
+          "expr": "CALL('tok:f', MUL(VAR('x'), VAR('x')))"
+        },
+        {
+          "task": "f_of_x_plus_y",
+          "solved": true,
+          "evaluated": 166,
+          "ms": 3.866,
+          "calls": [
+            "tok:f"
+          ],
+          "a2a": false,
+          "mim": 0,
+          "expr": "CALL('tok:f', ADD(VAR('x'), VAR('y')))"
+        },
+        {
+          "task": "f_of_x_mul_y_plus_1",
+          "solved": true,
+          "evaluated": 167,
+          "ms": 6.884,
+          "calls": [
+            "tok:f"
+          ],
+          "a2a": false,
+          "mim": 0,
+          "expr": "CALL('tok:f', ADD(CONST(1), MUL(VAR('x'), VAR('y'))))"
+        },
+        {
+          "task": "h_of_f_g",
+          "solved": false,
+          "evaluated": 165,
+          "ms": 9.945,
+          "calls": [],
+          "a2a": false,
+          "mim": 0,
+          "expr": null
+        }
+      ]
+    },
+    "C_C33_constraint_guided": {
+      "solved": 3,
+      "total": 6,
+      "using_acquired": 2,
+      "a2a": 1,
+      "total_evaluated": 1841,
+      "mim_hits": 2,
+      "constraints_pruned": 121,
+      "total_ms": 95.88,
+      "tasks": [
+        {
+          "task": "prim_optimal_x_plus_y",
+          "solved": true,
+          "evaluated": 17,
+          "ms": 1.256,
+          "calls": [],
+          "a2a": false,
+          "mim": 0,
+          "expr": "ADD(VAR('x'), VAR('y'))"
+        },
+        {
+          "task": "g_of_f",
+          "solved": false,
+          "evaluated": 600,
+          "ms": 32.724,
+          "calls": [],
+          "a2a": false,
+          "mim": 0,
+          "expr": null
+        },
+        {
+          "task": "f_of_g",
+          "solved": true,
+          "evaluated": 6,
+          "ms": 0.296,
+          "calls": [
+            "tok:f",
+            "tok:g"
+          ],
+          "a2a": true,
+          "mim": 1,
+          "expr": "CALL('tok:f', CALL('tok:g', VAR('x')))"
+        },
+        {
+          "task": "f_of_x_plus_y",
+          "solved": true,
+          "evaluated": 18,
+          "ms": 1.18,
+          "calls": [
+            "tok:f"
+          ],
+          "a2a": false,
+          "mim": 1,
+          "expr": "CALL('tok:f', ADD(VAR('x'), VAR('y')))"
+        },
+        {
+          "task": "f_of_x_mul_y_plus_1",
+          "solved": false,
+          "evaluated": 600,
+          "ms": 29.733,
+          "calls": [],
+          "a2a": false,
+          "mim": 0,
+          "expr": null
+        },
+        {
+          "task": "h_of_f_g",
+          "solved": false,
+          "evaluated": 600,
+          "ms": 30.689,
+          "calls": [],
+          "a2a": false,
+          "mim": 0,
+          "expr": null
+        }
+      ]
+    },
+    "D_C34_bidirectional": {
+      "solved": 4,
+      "total": 6,
+      "using_acquired": 3,
+      "a2a": 2,
+      "total_evaluated": 1826,
+      "mim_hits": 3,
+      "constraints_pruned": 121,
+      "total_ms": 96.53,
+      "tasks": [
+        {
+          "task": "prim_optimal_x_plus_y",
+          "solved": true,
+          "evaluated": 17,
+          "ms": 1.144,
+          "calls": [],
+          "a2a": false,
+          "mim": 0,
+          "expr": "ADD(VAR('x'), VAR('y'))"
+        },
+        {
+          "task": "g_of_f",
+          "solved": true,
+          "evaluated": 585,
+          "ms": 32.404,
+          "calls": [
+            "tok:f"
+          ],
+          "a2a": true,
+          "mim": 1,
+          "expr": "CALL('tok:f', CALL('tok:f', MUL(ADD(CONST(3), VAR('x')), VAR('x'))))"
+        },
+        {
+          "task": "f_of_g",
+          "solved": true,
+          "evaluated": 6,
+          "ms": 0.307,
+          "calls": [
+            "tok:f",
+            "tok:g"
+          ],
+          "a2a": true,
+          "mim": 1,
+          "expr": "CALL('tok:f', CALL('tok:g', VAR('x')))"
+        },
+        {
+          "task": "f_of_x_plus_y",
+          "solved": true,
+          "evaluated": 18,
+          "ms": 1.188,
+          "calls": [
+            "tok:f"
+          ],
+          "a2a": false,
+          "mim": 1,
+          "expr": "CALL('tok:f', ADD(VAR('x'), VAR('y')))"
+        },
+        {
+          "task": "f_of_x_mul_y_plus_1",
+          "solved": false,
+          "evaluated": 600,
+          "ms": 30.51,
+          "calls": [],
+          "a2a": false,
+          "mim": 0,
+          "expr": null
+        },
+        {
+          "task": "h_of_f_g",
+          "solved": false,
+          "evaluated": 600,
+          "ms": 30.98,
+          "calls": [],
+          "a2a": false,
+          "mim": 0,
+          "expr": null
+        }
+      ]
+    }
+  }
+}

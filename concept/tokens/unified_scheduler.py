@@ -1,16 +1,18 @@
-"""Unified Cost-Aware Cognitive Agenda Scheduler (Cycle 33).
+"""Unified Bidirectional Cognitive Agenda Scheduler (Cycle 34).
 
-Replaces rigid sequential stages (which caused Cycle 32's greedy acquired inversion to
-starve foundational `ADD` on `h_of_f_g`) with ONE simple, inspectable priority agenda
-over foundational primitives, acquired capabilities, dynamic forward compositions, and
-derived exact linear inverses.
+Resolves Cycle 33 Audit Findings A–G inside ONE general reasoning substrate:
+  - Finding A: Active recursive backward objectives (`goal_table` continuations +
+               meet-in-the-middle closure across arbitrary depth chains!)
+  - Finding B: Cost- & signature-ordered argument selection (no static insertion slices!)
+  - Finding C: Explicit admission outcomes ("admitted" | "replaced" | "duplicate" | "rejected")
+               — rejected/duplicate terms never expand further opportunities!
+  - Finding D: Real algebraic & domain constraint filtering in `constraint_guided`
+               (div-by-zero, identity ops, self-sub zero, etc.)
+  - Finding E: Deterministic structural ordering (zero Python `id()` comparisons!)
+  - Finding F: Separate `intrinsic_cost` from scheduling priority
+  - Finding G: Accurate AST nesting & execution-based `acquired_to_acquired` reporting
 
 Pure Python, zero PyTorch, zero Rust, zero Core changes.
-
-Policies:
-  - "fixed_interleave":   1:1 alternating primitive vs acquired expansion (zero starvation)
-  - "cost_guided":        best-first by `(expanded_cost + call_overhead, depth, seq)`
-  - "constraint_guided":  cost_guided + cheap observable constraint filtering before exec
 """
 
 from __future__ import annotations
@@ -25,12 +27,12 @@ from typing import Any
 from concept.quantitative.engine import MathError, eval_math_expr
 from concept.tokens.abstraction import Linear, linear_form
 from concept.tokens.anti_unify import ExprNode as E
-from concept.tokens.constructive_reasoner import NUMBER, LOGIC, Term, Work, apply, inverse
+from concept.tokens.constructive_reasoner import NUMBER, LOGIC, Term, Work
 from concept.tokens.recursive_library import run_expression
 
 
 def expanded_op_cost(expr: Any, lib: Any, _seen: frozenset[str] = frozenset()) -> int:
-    """Distinguish representational length from actual expanded primitive execution cost."""
+    """Actual expanded primitive execution cost (distinct from AST node count)."""
     if not isinstance(expr, E):
         return 0
     if expr.op in ("VAR", "CONST", "BOOL"):
@@ -65,37 +67,68 @@ def _expr_signature(expr: Any) -> str:
     return expr.pretty() if isinstance(expr, E) else repr(expr)
 
 
+def _call_stats(expr: E | None) -> tuple[list[str], int, bool]:
+    """Return (unique_call_ids, max_call_nesting, is_acquired_to_acquired)."""
+    if expr is None:
+        return [], 0, False
+    ids: list[str] = []
+    max_nest = 0
+
+    def _walk(n: Any, nest: int = 0) -> None:
+        nonlocal max_nest
+        if isinstance(n, E):
+            if n.op == "CALL" and n.args:
+                ids.append(str(n.args[0]))
+                cur = nest + 1
+                if cur > max_nest:
+                    max_nest = cur
+                for a in n.args[1:]:
+                    _walk(a, cur)
+            else:
+                for a in n.args:
+                    _walk(a, nest)
+
+    _walk(expr, 0)
+    return list(dict.fromkeys(ids)), max_nest, (max_nest >= 2)
+
+
 @dataclass
 class SchedulerMetrics:
     policy: str
     solved: bool
     candidates_constructed: int
     candidates_evaluated: int
+    duplicates_rejected: int
+    constraints_pruned: int
     prim_executions: int
     call_executions: int
     inverse_derivations: int
     inverse_executions: int
+    goals_expanded: int
+    meet_in_middle_hits: int
     queue_peak: int
     scheduler_overhead_ms: float
     total_ms: float
     acquired_calls_used: list[str]
+    max_call_nesting: int
     acquired_to_acquired: bool
     trace: list[dict[str, Any]] = field(default_factory=list)
 
 
 class UnifiedScheduler:
-    """Single cost-aware priority agenda unifying forward composition & backward inversion."""
+    """Single deterministic bidirectional agenda unifying forward & backward reasoning."""
 
     def __init__(
         self,
         lib: Any = None,
         domains: dict[str, str] | None = None,
         *,
-        policy: str = "cost_guided",
+        policy: str = "bidirectional",
         index: Any = None,
         recent_reserve: int = 8,
         acquisition_order: list[str] | None = None,
         max_depth: int = 5,
+        max_bwd_depth: int = 2,
         keep_alternatives: int = 1,
     ) -> None:
         self.lib = lib
@@ -105,6 +138,7 @@ class UnifiedScheduler:
         self.recent_reserve = recent_reserve
         self.acquisition_order = acquisition_order
         self.max_depth = max_depth
+        self.max_bwd_depth = max_bwd_depth
         self.keep_alternatives = max(1, keep_alternatives)
 
     def _eval_expr(self, expr: E, envs: list[dict[str, Any]], domain: str, w: Work) -> tuple[Any, ...] | None:
@@ -127,6 +161,29 @@ class UnifiedScheduler:
                 w.operation("CALL" if kind == "CALL" else opname)
         return tuple(vals_l)
 
+    def _violates_constraint(self, opname: str, arg_terms: tuple[Term, ...], domain: str) -> bool:
+        if self.policy not in ("constraint_guided", "bidirectional"):
+            return False
+        if domain != "number":
+            return False
+        if opname == "DIV":
+            if any(v == 0 for v in arg_terms[1].values):
+                return True
+            if all(v == 1 for v in arg_terms[1].values):
+                return True
+        if opname == "MUL":
+            if all(v == 1 for v in arg_terms[0].values) or all(v == 1 for v in arg_terms[1].values):
+                return True
+        if opname == "ADD":
+            if all(v == 0 for v in arg_terms[0].values) or all(v == 0 for v in arg_terms[1].values):
+                return True
+        if opname == "SUB":
+            if all(v == 0 for v in arg_terms[1].values):
+                return True
+            if _expr_signature(arg_terms[0].expr) == _expr_signature(arg_terms[1].expr):
+                return True
+        return False
+
     def solve(
         self,
         demos: list[tuple[dict[str, Any], Any]],
@@ -141,6 +198,7 @@ class UnifiedScheduler:
         envs = [e for e, _ in demos]
         target = tuple(y for _, y in demos)
         ops = NUMBER if domain == "number" else LOGIC
+        use_bwd = self.policy == "bidirectional"
 
         def blocked(tid: str, seen: frozenset[str] = frozenset()) -> bool:
             if tid in excluded or tid in seen:
@@ -149,7 +207,7 @@ class UnifiedScheduler:
                 return True
             return any(blocked(d, seen | {tid}) for d in self.lib.tokens[tid].dependencies if d in self.lib.tokens)
 
-        # 1. Selective retrieval (index + stable recency reserve)
+        # 1. Selective retrieval (index + stable acquisition_order reserve)
         ids: list[str] = []
         if self.lib is not None:
             if self.index and domain == "number":
@@ -166,10 +224,9 @@ class UnifiedScheduler:
                     ids.extend(recent[:self.recent_reserve])
                 ids = list(dict.fromkeys(ids))
             else:
-                ids = [tid for tid in self.lib.tokens if self.domains.get(tid) == domain and not blocked(tid)]
+                ids = [tid for tid in sorted(self.lib.tokens) if self.domains.get(tid) == domain and not blocked(tid)]
         w.retrieved_ids = list(ids)
 
-        # Filter callable unary & binary tokens
         unary_toks: list[tuple[str, int]] = []
         binary_toks: list[tuple[str, int]] = []
         inverses: list[tuple[str, Fraction, Fraction, int]] = []
@@ -192,27 +249,60 @@ class UnifiedScheduler:
                 elif len(tok.param_names) == 2:
                     binary_toks.append((tid, ec))
 
-        # 2. Seed leaves into dynamic forward bank (supports `keep_alternatives` per signature!)
+        # 2. Dynamic forward bank with EXPLICIT admission outcomes (Finding C!)
         bank_by_vals: dict[tuple[Any, ...], list[Term]] = {}
         seen_exprs: set[str] = set()
         terms_list: list[Term] = []
+        dup_rejected = 0
+        constraints_pruned = 0
 
-        def _insert(term: Term) -> bool:
+        def _insert(term: Term) -> str:
+            nonlocal dup_rejected
             es = _expr_signature(term.expr)
             if es in seen_exprs:
-                return False
+                dup_rejected += 1
+                return "duplicate"
             seen_exprs.add(es)
+            if term.values == target:
+                return "solution"
             bucket = bank_by_vals.setdefault(term.values, [])
             if len(bucket) < self.keep_alternatives:
                 bucket.append(term)
                 terms_list.append(term)
-            else:
-                # Replace worst if strictly cheaper
-                worst_i = max(range(len(bucket)), key=lambda i: (bucket[i].cost, bucket[i].depth))
-                if (term.cost, term.depth) < (bucket[worst_i].cost, bucket[worst_i].depth):
-                    bucket[worst_i] = term
-                    terms_list.append(term)
-            return term.values == target
+                return "admitted"
+            worst_i = max(range(len(bucket)), key=lambda i: (bucket[i].cost, bucket[i].depth, _expr_signature(bucket[i].expr)))
+            if (term.cost, term.depth) < (bucket[worst_i].cost, bucket[worst_i].depth):
+                bucket[worst_i] = term
+                terms_list.append(term)
+                return "replaced"
+            dup_rejected += 1
+            return "rejected"
+
+        # 3. Shared backward goal table for true meet-in-the-middle (Finding A!)
+        # Maps sub_goal_vals -> list of (token_id, parent_goal_vals) continuations
+        goal_parents: dict[tuple[Any, ...], list[tuple[str, tuple[Any, ...]]]] = {}
+        goal_seen: set[tuple[Any, ...]] = {target}
+        goals_expanded = 0
+        mim_hits = 0
+
+        def _reconstruct_from_meet(sub_vals: tuple[Any, ...], sub_expr: E) -> E | None:
+            """Walk backward continuation chain from met `sub_vals` all the way to `target`!"""
+            cur_vals = sub_vals
+            cur_expr = sub_expr
+            seen_g: set[tuple[Any, ...]] = {sub_vals}
+            for _ in range(self.max_bwd_depth + 2):
+                if cur_vals == target:
+                    return cur_expr
+                parents = goal_parents.get(cur_vals)
+                if not parents:
+                    return None
+                tid, pvals = parents[0]
+                if pvals in seen_g:
+                    return None
+                seen_g.add(pvals)
+                cur_expr = E("CALL", (tid, cur_expr))
+                cur_vals = pvals
+            return cur_expr if cur_vals == target else None
 
         leaves: list[Term] = [Term(E("VAR", (n,)), tuple(e[n] for e in envs), 0, 0) for n in names]
         if domain == "number":
@@ -220,13 +310,6 @@ class UnifiedScheduler:
         else:
             leaves += [Term(E("BOOL", (c,)), (c,) * len(demos), 0, 0) for c in (False, True)]
 
-        for lf in leaves:
-            w.constructed += 1
-            w.evaluated += 1
-            if _insert(lf):
-                return self._finish(lf.expr, True, w, inv_derivations, 0, 0, t_sched, t_start, [])
-
-        # 3. Unified Priority Agenda (heap of reasoning opportunities!)
         seq = count()
         prim_heap: list[tuple[int, int, int, str, Any]] = []
         acq_heap: list[tuple[int, int, int, str, Any]] = []
@@ -236,7 +319,7 @@ class UnifiedScheduler:
         def _push(kind: str, prio: int, depth_v: int, payload: Any) -> None:
             nonlocal queue_peak
             item = (prio, depth_v, next(seq), kind, payload)
-            if kind in ("acquired_call", "acquired_inverse"):
+            if kind in ("acquired_call", "backward_goal"):
                 heapq.heappush(acq_heap, item)
             else:
                 heapq.heappush(prim_heap, item)
@@ -244,51 +327,54 @@ class UnifiedScheduler:
             if sz > queue_peak:
                 queue_peak = sz
 
+        for lf in leaves:
+            w.constructed += 1
+            w.evaluated += 1
+            if _insert(lf) == "solution":
+                return self._finish(lf.expr, True, w, dup_rejected, constraints_pruned, inv_derivations, 0, goals_expanded, mim_hits, queue_peak, t_sched, t_start, [])
+
+        def _select_peers(limit: int) -> list[Term]:
+            """Finding B: cost- & deterministic-signature-ranked peer selection (not raw insertion slice!)."""
+            return sorted(terms_list, key=lambda t: (t.cost, t.depth, _expr_signature(t.expr)))[:limit]
+
         def _expand_term_opportunities(t: Term) -> None:
             if t.depth >= self.max_depth:
                 return
-            # Acquire unary calls on this term (DYNAMIC: includes newly created non-leaf terms!)
-            for tid, ec in unary_toks[:8]:
+            t_sig = _expr_signature(t.expr)
+            # Unary acquired calls
+            for tid, ec in sorted(unary_toks, key=lambda x: (x[1], x[0]))[:8]:
                 p = ec + t.cost if self.policy != "fixed_interleave" else t.depth + 1
                 _push("acquired_call", p, t.depth + 1, (tid, (t,)))
-            # Acquire binary calls combining `t` with top existing terms (bounded!)
-            for tid, ec in binary_toks[:4]:
-                for other in terms_list[:8]:
+            # Binary acquired calls with deterministic cost-ranked peers
+            peers = _select_peers(6)
+            for tid, ec in sorted(binary_toks, key=lambda x: (x[1], x[0]))[:4]:
+                for other in peers:
                     p = ec + t.cost + other.cost if self.policy != "fixed_interleave" else t.depth + other.depth + 1
                     _push("acquired_call", p, 1 + max(t.depth, other.depth), (tid, (t, other)))
-                    if other is not t:
+                    if _expr_signature(other.expr) != t_sig:
                         _push("acquired_call", p, 1 + max(t.depth, other.depth), (tid, (other, t)))
-            # Foundational primitive combinations with bounded peers
+            # Foundational primitives with deterministic structural commutativity (Finding E!)
+            p_peers = _select_peers(8)
             for opname in ops:
                 if opname == "NOT":
                     if isinstance(t.expr, E) and t.expr.op == "NOT":
                         continue
                     _push("primitive", 1 + t.cost, t.depth + 1, ("NOT", (t,)))
                 else:
-                    for other in terms_list[:10]:
-                        if opname in ("ADD", "MUL", "AND", "OR") and id(other) < id(t):
+                    for other in p_peers:
+                        if opname in ("ADD", "MUL", "AND", "OR") and _expr_signature(other.expr) < t_sig:
                             continue
                         p = 1 + t.cost + other.cost if self.policy != "fixed_interleave" else t.depth + other.depth + 1
                         _push("primitive", p, 1 + max(t.depth, other.depth), (opname, (t, other)))
 
-        # Seed initial agenda from leaves + derived linear inverses (queued, NOT greedy!)
         t0_s = time.perf_counter()
         for lf in leaves:
             _expand_term_opportunities(lf)
-        # Queue single-step derived linear inverse targets as matchable sub-goals!
-        inv_targets: list[tuple[str, tuple[Fraction, ...], int]] = []
-        if domain == "number":
-            for tid, a, b, ec in inverses:
-                sub = tuple((g - b) / a for g in target)
-                if sub != target:
-                    inv_targets.append((tid, sub, ec))
-                    _push("acquired_inverse", ec + 1, 1, (tid, sub))
-        t_sched += (time.perf_counter() - t0_s) * 1000.0
 
-        # Track whether any created term matches a queued inverse sub-goal!
-        inv_by_sub: dict[tuple[Any, ...], list[str]] = {}
-        for tid, sub, _ in inv_targets:
-            inv_by_sub.setdefault(sub, []).append(tid)
+        # Seed active backward goal expansion from `target` (Finding A!)
+        if domain == "number" and inverses:
+            _push("backward_goal", 1, 0, (target, 0))
+        t_sched += (time.perf_counter() - t0_s) * 1000.0
 
         step_idx = 0
         inv_execs = 0
@@ -309,39 +395,51 @@ class UnifiedScheduler:
 
             prio, d_v, _, kind, payload = item
 
-            if kind == "acquired_inverse":
-                tid, sub_goal = payload
-                inv_execs += 1
-                w.inverse(len(demos))
-                # Check if sub_goal is ALREADY in bank!
-                bucket = bank_by_vals.get(sub_goal)
-                if bucket:
-                    arg_t = bucket[0]
-                    expr = E("CALL", (tid, arg_t.expr))
-                    w.constructed += 1
-                    w.evaluated += 1
-                    vals = self._eval_expr(expr, envs, domain, w)
-                    if vals == target:
-                        if len(trace) < 16:
-                            trace.append({"step": step_idx, "kind": kind, "tid": tid, "prio": prio, "hit": True})
-                        return self._finish(expr, True, w, inv_derivations, inv_execs, queue_peak, t_sched, t_start, trace)
+            if kind == "backward_goal":
+                gvals, gdepth = payload
+                goals_expanded += 1
+                if gdepth >= self.max_bwd_depth:
+                    continue
+                for tid, a, b, ec in inverses:
+                    inv_execs += 1
+                    w.inverse(len(demos))
+                    sub = tuple((g - b) / a for g in gvals)
+                    if sub == gvals:
+                        continue
+                    goal_parents.setdefault(sub, []).append((tid, gvals))
+                    # Check meet-in-the-middle against existing forward bank!
+                    bucket = bank_by_vals.get(sub)
+                    if bucket:
+                        cand_expr = _reconstruct_from_meet(sub, bucket[0].expr)
+                        if cand_expr is not None:
+                            w.constructed += 1
+                            w.evaluated += 1
+                            c_vals = self._eval_expr(cand_expr, envs, domain, w)
+                            if c_vals == target:
+                                mim_hits += 1
+                                if len(trace) < 16:
+                                    trace.append({"step": step_idx, "kind": "meet_in_middle_bwd", "tid": tid, "hit": True})
+                                return self._finish(cand_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace)
+                    if use_bwd and sub not in goal_seen:
+                        goal_seen.add(sub)
+                        _push("backward_goal", prio + ec, gdepth + 1, (sub, gdepth + 1))
                 continue
 
             if kind == "acquired_call":
                 tid, arg_terms = payload
                 expr = E("CALL", (tid, *(a.expr for a in arg_terms)))
+                intrinsic_cost = expanded_op_cost(expr, self.lib)
             else:
                 opname, arg_terms = payload
+                if self._violates_constraint(opname, arg_terms, domain):
+                    constraints_pruned += 1
+                    continue
                 expr = E(opname, tuple(a.expr for a in arg_terms))
+                intrinsic_cost = 1 + sum(a.cost for a in arg_terms)
 
             if _expr_signature(expr) in seen_exprs:
+                dup_rejected += 1
                 continue
-
-            # Optional constraint filtering for "constraint_guided"
-            if self.policy == "constraint_guided" and kind == "primitive" and domain == "number":
-                opname, arg_terms = payload
-                if opname == "DIV" and any(v == 0 for v in arg_terms[1].values):
-                    continue
 
             w.constructed += 1
             w.evaluated += 1
@@ -349,73 +447,70 @@ class UnifiedScheduler:
             if vals is None:
                 continue
 
-            new_t = Term(expr, vals, prio, d_v)
-            if vals == target:
+            # Finding F: store INTRINSIC cost on Term, NOT queue priority!
+            new_t = Term(expr, vals, intrinsic_cost, d_v)
+            outcome = _insert(new_t)
+            if outcome == "solution":
                 if len(trace) < 16:
                     trace.append({"step": step_idx, "kind": kind, "prio": prio, "expr": expr.pretty(), "hit": True})
-                return self._finish(expr, True, w, inv_derivations, inv_execs, queue_peak, t_sched, t_start, trace)
+                return self._finish(expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace)
 
-            # Immediate inverse closure: if this newly built term satisfies ANY queued acquired inverse sub-goal!
-            if vals in inv_by_sub:
-                for itid in inv_by_sub[vals]:
+            # Check immediate meet-in-the-middle against ANY active backward goal!
+            if vals in goal_parents:
+                cand_expr = _reconstruct_from_meet(vals, expr)
+                if cand_expr is not None:
                     w.constructed += 1
                     w.evaluated += 1
-                    inv_execs += 1
-                    c_expr = E("CALL", (itid, expr))
-                    c_vals = self._eval_expr(c_expr, envs, domain, w)
+                    c_vals = self._eval_expr(cand_expr, envs, domain, w)
                     if c_vals == target:
+                        mim_hits += 1
                         if len(trace) < 16:
-                            trace.append({"step": step_idx, "kind": "acquired_inverse_hit", "tid": itid, "hit": True})
-                        return self._finish(c_expr, True, w, inv_derivations, inv_execs, queue_peak, t_sched, t_start, trace)
+                            trace.append({"step": step_idx, "kind": "meet_in_middle_fwd", "expr": cand_expr.pretty(), "hit": True})
+                        return self._finish(cand_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace)
 
-            t0_s = time.perf_counter()
-            if _insert(new_t) is False and len(terms_list) <= 40:
+            # Finding C: ONLY expand genuinely admitted/replaced terms!
+            if outcome in ("admitted", "replaced") and len(terms_list) <= 44:
+                t0_s = time.perf_counter()
                 _expand_term_opportunities(new_t)
-            t_sched += (time.perf_counter() - t0_s) * 1000.0
+                t_sched += (time.perf_counter() - t0_s) * 1000.0
 
-        return self._finish(None, False, w, inv_derivations, inv_execs, queue_peak, t_sched, t_start, trace)
+        return self._finish(None, False, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace)
 
     def _finish(
         self,
         expr: E | None,
         solved: bool,
         w: Work,
+        dup_rejected: int,
+        constraints_pruned: int,
         inv_derivations: int,
         inv_execs: int,
+        goals_expanded: int,
+        mim_hits: int,
         queue_peak: int,
         sched_ms: float,
         t_start: float,
         trace: list[dict[str, Any]],
     ) -> tuple[E | None, SchedulerMetrics]:
-        calls: list[str] = []
-        a2a = False
-        if expr is not None:
-            def _walk(n: Any, depth_c: int = 0) -> None:
-                nonlocal a2a
-                if isinstance(n, E):
-                    if n.op == "CALL" and n.args:
-                        calls.append(str(n.args[0]))
-                        if depth_c > 0:
-                            a2a = True
-                        for a in n.args[1:]:
-                            _walk(a, depth_c + 1)
-                    else:
-                        for a in n.args:
-                            _walk(a, depth_c)
-            _walk(expr)
+        calls, max_nest, a2a = _call_stats(expr)
         return expr, SchedulerMetrics(
             policy=self.policy,
             solved=solved,
             candidates_constructed=w.constructed,
             candidates_evaluated=w.evaluated,
+            duplicates_rejected=dup_rejected,
+            constraints_pruned=constraints_pruned,
             prim_executions=w.primitives,
             call_executions=w.calls,
             inverse_derivations=inv_derivations,
             inverse_executions=inv_execs,
+            goals_expanded=goals_expanded,
+            meet_in_middle_hits=mim_hits,
             queue_peak=queue_peak,
             scheduler_overhead_ms=round(sched_ms, 4),
             total_ms=round((time.perf_counter() - t_start) * 1000.0, 4),
-            acquired_calls_used=list(dict.fromkeys(calls)),
+            acquired_calls_used=calls,
+            max_call_nesting=max_nest,
             acquired_to_acquired=a2a,
             trace=trace,
         )

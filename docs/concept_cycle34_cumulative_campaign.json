@@ -1,0 +1,429 @@
+{
+  "campaign": "cycle34_independent_cumulative_0_10_30_100",
+  "seeds": [
+    3401,
+    3402,
+    3403
+  ],
+  "checkpoints": [
+    0,
+    10,
+    30,
+    100
+  ],
+  "budget": 300,
+  "per_seed": [
+    {
+      "seed": 3401,
+      "total_promoted_continual": 10,
+      "checkpoints": {
+        "0": {
+          "A_fresh": {
+            "solved": 1,
+            "total": 6,
+            "accuracy": 0.1667,
+            "total_evaluated": 1653,
+            "used_acquired": 0,
+            "tokens_stored": 0
+          },
+          "B_c34_frozen": {
+            "solved": 1,
+            "total": 6,
+            "accuracy": 0.1667,
+            "total_evaluated": 1653,
+            "used_acquired": 0,
+            "tokens_stored": 0
+          },
+          "C_c34_continual": {
+            "solved": 1,
+            "total": 6,
+            "accuracy": 0.1667,
+            "total_evaluated": 1653,
+            "used_acquired": 0,
+            "tokens_stored": 0
+          }
+        },
+        "10": {
+          "A_fresh": {
+            "solved": 1,
+            "total": 6,
+            "accuracy": 0.1667,
+            "total_evaluated": 1653,
+            "used_acquired": 0,
+            "tokens_stored": 0
+          },
+          "B_c34_frozen": {
+            "solved": 3,
+            "total": 6,
+            "accuracy": 0.5,
+            "total_evaluated": 929,
+            "used_acquired": 3,
+            "tokens_stored": 9
+          },
+          "C_c34_continual": {
+            "solved": 3,
+            "total": 6,
+            "accuracy": 0.5,
+            "total_evaluated": 929,
+            "used_acquired": 3,
+            "tokens_stored": 9
+          }
+        },
+        "30": {
+          "A_fresh": {
+            "solved": 1,
+            "total": 6,
+            "accuracy": 0.1667,
+            "total_evaluated": 1653,
+            "used_acquired": 0,
+            "tokens_stored": 0
+          },
+          "B_c34_frozen": {
+            "solved": 3,
+            "total": 6,
+            "accuracy": 0.5,
+            "total_evaluated": 929,
+            "used_acquired": 3,
+            "tokens_stored": 9
+          },
+          "C_c34_continual": {
+            "solved": 3,
+            "total": 6,
+            "accuracy": 0.5,
+            "total_evaluated": 929,
+            "used_acquired": 3,
+            "tokens_stored": 10
+          }
+        },
+        "100": {
+          "A_fresh": {
+            "solved": 1,
+            "total": 6,
+            "accuracy": 0.1667,
+            "total_evaluated": 1653,
+            "used_acquired": 0,
+            "tokens_stored": 0
+          },
+          "B_c34_frozen": {
+            "solved": 3,
+            "total": 6,
+            "accuracy": 0.5,
+            "total_evaluated": 929,
+            "used_acquired": 3,
+            "tokens_stored": 9
+          },
+          "C_c34_continual": {
+            "solved": 3,
+            "total": 6,
+            "accuracy": 0.5,
+            "total_evaluated": 929,
+            "used_acquired": 3,
+            "tokens_stored": 10
+          }
+        }
+      }
+    },
+    {
+      "seed": 3402,
+      "total_promoted_continual": 10,
+      "checkpoints": {
+        "0": {
+          "A_fresh": {
+            "solved": 1,
+            "total": 6,
+            "accuracy": 0.1667,
+            "total_evaluated": 1653,
+            "used_acquired": 0,
+            "tokens_stored": 0
+          },
+          "B_c34_frozen": {
+            "solved": 1,
+            "total": 6,
+            "accuracy": 0.1667,
+            "total_evaluated": 1653,
+            "used_acquired": 0,
+            "tokens_stored": 0
+          },
+          "C_c34_continual": {
+            "solved": 1,
+            "total": 6,
+            "accuracy": 0.1667,
+            "total_evaluated": 1653,
+            "used_acquired": 0,
+            "tokens_stored": 0
+          }
+        },
+        "10": {
+          "A_fresh": {
+            "solved": 1,
+            "total": 6,
+            "accuracy": 0.1667,
+            "total_evaluated": 1653,
+            "used_acquired": 0,
+            "tokens_stored": 0
+          },
+          "B_c34_frozen": {
+            "solved": 3,
+            "total": 6,
+            "accuracy": 0.5,
+            "total_evaluated": 696,
+            "used_acquired": 3,
+            "tokens_stored": 9
+          },
+          "C_c34_continual": {
+            "solved": 3,
+            "total": 6,
+            "accuracy": 0.5,
+            "total_evaluated": 696,
+            "used_acquired": 3,
+            "tokens_stored": 9
+          }
+        },
+        "30": {
+          "A_fresh": {
+            "solved": 1,
+            "total": 6,
+            "accuracy": 0.1667,
+            "total_evaluated": 1653,
+            "used_acquired": 0,
+            "tokens_stored": 0
+          },
+          "B_c34_frozen": {
+            "solved": 3,
+            "total": 6,
+            "accuracy": 0.5,
+            "total_evaluated": 696,
+            "used_acquired": 3,
+            "tokens_stored": 9
+          },
+          "C_c34_continual": {
+            "solved": 3,
+            "total": 6,
+            "accuracy": 0.5,
+            "total_evaluated": 696,
+            "used_acquired": 3,
+            "tokens_stored": 10
+          }
+        },
+        "100": {
+          "A_fresh": {
+            "solved": 1,
+            "total": 6,
+            "accuracy": 0.1667,
+            "total_evaluated": 1653,
+            "used_acquired": 0,
+            "tokens_stored": 0
+          },
+          "B_c34_frozen": {
+            "solved": 3,
+            "total": 6,
+            "accuracy": 0.5,
+            "total_evaluated": 696,
+            "used_acquired": 3,
+            "tokens_stored": 9
+          },
+          "C_c34_continual": {
+            "solved": 3,
+            "total": 6,
+            "accuracy": 0.5,
+            "total_evaluated": 696,
+            "used_acquired": 3,
+            "tokens_stored": 10
+          }
+        }
+      }
+    },
+    {
+      "seed": 3403,
+      "total_promoted_continual": 10,
+      "checkpoints": {
+        "0": {
+          "A_fresh": {
+            "solved": 1,
+            "total": 6,
+            "accuracy": 0.1667,
+            "total_evaluated": 1653,
+            "used_acquired": 0,
+            "tokens_stored": 0
+          },
+          "B_c34_frozen": {
+            "solved": 1,
+            "total": 6,
+            "accuracy": 0.1667,
+            "total_evaluated": 1653,
+            "used_acquired": 0,
+            "tokens_stored": 0
+          },
+          "C_c34_continual": {
+            "solved": 1,
+            "total": 6,
+            "accuracy": 0.1667,
+            "total_evaluated": 1653,
+            "used_acquired": 0,
+            "tokens_stored": 0
+          }
+        },
+        "10": {
+          "A_fresh": {
+            "solved": 1,
+            "total": 6,
+            "accuracy": 0.1667,
+            "total_evaluated": 1653,
+            "used_acquired": 0,
+            "tokens_stored": 0
+          },
+          "B_c34_frozen": {
+            "solved": 3,
+            "total": 6,
+            "accuracy": 0.5,
+            "total_evaluated": 929,
+            "used_acquired": 3,
+            "tokens_stored": 9
+          },
+          "C_c34_continual": {
+            "solved": 3,
+            "total": 6,
+            "accuracy": 0.5,
+            "total_evaluated": 929,
+            "used_acquired": 3,
+            "tokens_stored": 9
+          }
+        },
+        "30": {
+          "A_fresh": {
+            "solved": 1,
+            "total": 6,
+            "accuracy": 0.1667,
+            "total_evaluated": 1653,
+            "used_acquired": 0,
+            "tokens_stored": 0
+          },
+          "B_c34_frozen": {
+            "solved": 3,
+            "total": 6,
+            "accuracy": 0.5,
+            "total_evaluated": 929,
+            "used_acquired": 3,
+            "tokens_stored": 9
+          },
+          "C_c34_continual": {
+            "solved": 3,
+            "total": 6,
+            "accuracy": 0.5,
+            "total_evaluated": 929,
+            "used_acquired": 3,
+            "tokens_stored": 10
+          }
+        },
+        "100": {
+          "A_fresh": {
+            "solved": 1,
+            "total": 6,
+            "accuracy": 0.1667,
+            "total_evaluated": 1653,
+            "used_acquired": 0,
+            "tokens_stored": 0
+          },
+          "B_c34_frozen": {
+            "solved": 3,
+            "total": 6,
+            "accuracy": 0.5,
+            "total_evaluated": 929,
+            "used_acquired": 3,
+            "tokens_stored": 9
+          },
+          "C_c34_continual": {
+            "solved": 3,
+            "total": 6,
+            "accuracy": 0.5,
+            "total_evaluated": 929,
+            "used_acquired": 3,
+            "tokens_stored": 10
+          }
+        }
+      }
+    }
+  ],
+  "summary_means": {
+    "0": {
+      "A_fresh": {
+        "mean_accuracy": 0.1667,
+        "mean_evaluated": 1653,
+        "mean_used_acquired": 0,
+        "mean_tokens": 0
+      },
+      "B_c34_frozen": {
+        "mean_accuracy": 0.1667,
+        "mean_evaluated": 1653,
+        "mean_used_acquired": 0,
+        "mean_tokens": 0
+      },
+      "C_c34_continual": {
+        "mean_accuracy": 0.1667,
+        "mean_evaluated": 1653,
+        "mean_used_acquired": 0,
+        "mean_tokens": 0
+      }
+    },
+    "10": {
+      "A_fresh": {
+        "mean_accuracy": 0.1667,
+        "mean_evaluated": 1653,
+        "mean_used_acquired": 0,
+        "mean_tokens": 0
+      },
+      "B_c34_frozen": {
+        "mean_accuracy": 0.5,
+        "mean_evaluated": 851.3,
+        "mean_used_acquired": 3,
+        "mean_tokens": 9
+      },
+      "C_c34_continual": {
+        "mean_accuracy": 0.5,
+        "mean_evaluated": 851.3,
+        "mean_used_acquired": 3,
+        "mean_tokens": 9
+      }
+    },
+    "30": {
+      "A_fresh": {
+        "mean_accuracy": 0.1667,
+        "mean_evaluated": 1653,
+        "mean_used_acquired": 0,
+        "mean_tokens": 0
+      },
+      "B_c34_frozen": {
+        "mean_accuracy": 0.5,
+        "mean_evaluated": 851.3,
+        "mean_used_acquired": 3,
+        "mean_tokens": 9
+      },
+      "C_c34_continual": {
+        "mean_accuracy": 0.5,
+        "mean_evaluated": 851.3,
+        "mean_used_acquired": 3,
+        "mean_tokens": 10
+      }
+    },
+    "100": {
+      "A_fresh": {
+        "mean_accuracy": 0.1667,
+        "mean_evaluated": 1653,
+        "mean_used_acquired": 0,
+        "mean_tokens": 0
+      },
+      "B_c34_frozen": {
+        "mean_accuracy": 0.5,
+        "mean_evaluated": 851.3,
+        "mean_used_acquired": 3,
+        "mean_tokens": 9
+      },
+      "C_c34_continual": {
+        "mean_accuracy": 0.5,
+        "mean_evaluated": 851.3,
+        "mean_used_acquired": 3,
+        "mean_tokens": 10
+      }
+    }
+  }
+}

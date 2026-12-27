@@ -1598,6 +1598,34 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertGreater(m.queue_peak, 0)
         self.assertEqual(eval_math_expr(expr, {"x": Fraction(6)}, lib.lib), Fraction(75))
 
+    def test_autoresearch_cycle34_bidirectional_determinism_and_constraints(self) -> None:
+        from fractions import Fraction
+        from concept.benchmarks.cycle29_tasks import X, op
+        from concept.quantitative.engine import eval_math_expr
+        from concept.tokens.cognitive_token_lib import CognitiveToken
+        from concept.tokens.constructive_reasoner import Work
+        from concept.tokens.recursive_library import RecursiveLibrary, scope_math
+        from concept.tokens.unified_scheduler import UnifiedScheduler
+
+        lib = RecursiveLibrary()
+        f_tpl = lib.intern(scope_math(op("ADD", op("MUL", X, 2), 3)))
+        lib.lib.register(CognitiveToken("tok:f", f_tpl, ("x",), "acquired", dependencies=("prim:math.add", "prim:math.mul"), epistemic_status="validated", validation_count=3))
+        lib.domains["tok:f"] = "number"
+        lib.record_acquisition("tok:f")
+
+        # 1. Deterministic reproducibility across repeated runs (zero `id()` dependence!)
+        demos = [({"x": Fraction(v)}, Fraction((2 * v + 3) ** 2)) for v in (1, 2, 3, 4)]
+        e1, m1 = UnifiedScheduler(lib.lib, lib.domains, policy="bidirectional", acquisition_order=lib.acquisition_order).solve(demos, ("x",), "number", Work(600, 100000))
+        e2, m2 = UnifiedScheduler(lib.lib, lib.domains, policy="bidirectional", acquisition_order=lib.acquisition_order).solve(demos, ("x",), "number", Work(600, 100000))
+        self.assertEqual(e1, e2)
+        self.assertEqual(m1.candidates_evaluated, m2.candidates_evaluated)
+        self.assertEqual(m1.meet_in_middle_hits, m2.meet_in_middle_hits)
+        self.assertEqual(m1.constraints_pruned, m2.constraints_pruned)
+        self.assertIsNotNone(e1)
+        self.assertGreaterEqual(m1.meet_in_middle_hits, 1)
+        self.assertGreater(m1.constraints_pruned, 0)
+        self.assertEqual(eval_math_expr(e1, {"x": Fraction(6)}, lib.lib), Fraction(225))
+
 
 if __name__ == "__main__":
     unittest.main()

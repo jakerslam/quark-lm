@@ -1,0 +1,111 @@
+{
+  "cycle": 34,
+  "baseline": "76d6564",
+  "title": "Unified Bidirectional Reasoning and Cumulative Intelligence",
+  "composition": {
+    "A_prim_only": {
+      "solved": 4,
+      "total": 6,
+      "using_acquired": 0,
+      "a2a": 0,
+      "total_evaluated": 470,
+      "mim_hits": 0,
+      "constraints_pruned": 0,
+      "total_ms": 21.62
+    },
+    "B_C32_fwd_bwd": {
+      "solved": 5,
+      "total": 6,
+      "using_acquired": 4,
+      "a2a": 0,
+      "total_evaluated": 800,
+      "mim_hits": 0,
+      "constraints_pruned": 0,
+      "total_ms": 31.81
+    },
+    "C_C33_constraint_guided": {
+      "solved": 3,
+      "total": 6,
+      "using_acquired": 2,
+      "a2a": 1,
+      "total_evaluated": 1841,
+      "mim_hits": 2,
+      "constraints_pruned": 121,
+      "total_ms": 95.88
+    },
+    "D_C34_bidirectional": {
+      "solved": 4,
+      "total": 6,
+      "using_acquired": 3,
+      "a2a": 2,
+      "total_evaluated": 1826,
+      "mim_hits": 3,
+      "constraints_pruned": 121,
+      "total_ms": 96.53
+    }
+  },
+  "autonomous_boolean_learning": {
+    "discovered_xor": true,
+    "promoted_token": "tok:learn:e79b638a1d3248d98fed",
+    "with_xor": {
+      "solved": false,
+      "evaluated": 400,
+      "calls": [],
+      "expr": null
+    },
+    "ablated_without_xor": {
+      "solved": false,
+      "evaluated": 400,
+      "expr": null
+    },
+    "passed": false
+  },
+  "fork_75_regression": {
+    "constraint_guided": {
+      "contributions": 21,
+      "forks": 75,
+      "rate": 0.28,
+      "mean_fork_ms": 75.738,
+      "meet_in_middle_hits": 21,
+      "diagnoses": {
+        "contribution": 21,
+        "no_new_implementation": 3,
+        "retrieved_without_execution": 45,
+        "initial_failed": 6
+      }
+    },
+    "bidirectional": {
+      "contributions": 21,
+      "forks": 75,
+      "rate": 0.28,
+      "mean_fork_ms": 70.609,
+      "meet_in_middle_hits": 21,
+      "diagnoses": {
+        "contribution": 21,
+        "no_new_implementation": 3,
+        "retrieved_without_execution": 45,
+        "initial_failed": 6
+      }
+    }
+  },
+  "cumulative_campaign_summary_100": {
+    "A_fresh": {
+      "mean_accuracy": 0.1667,
+      "mean_evaluated": 1653,
+      "mean_used_acquired": 0,
+      "mean_tokens": 0
+    },
+    "B_c34_frozen": {
+      "mean_accuracy": 0.5,
+      "mean_evaluated": 851.3,
+      "mean_used_acquired": 3,
+      "mean_tokens": 9
+    },
+    "C_c34_continual": {
+      "mean_accuracy": 0.5,
+      "mean_evaluated": 851.3,
+      "mean_used_acquired": 3,
+      "mean_tokens": 10
+    }
+  }
+}
