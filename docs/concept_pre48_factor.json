@@ -1,0 +1,976 @@
+{
+  "ids": [
+    "tok:learn:5818beba899de61088eb",
+    "tok:learn:20fef9cd7e714f4cc33c",
+    "tok:learn:17176d0c557025159f34",
+    "tok:learn:ea12e9c79379613ec69d",
+    "tok:rat_20"
+  ],
+  "support": [
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      4
+    ]
+  ],
+  "discovery_ns": [
+    652584,
+    481625,
+    482125,
+    472750,
+    520625,
+    650375,
+    629667,
+    610500,
+    700083,
+    629000
+  ],
+  "tied": "ADD(INVOKE(?operation_0, INVOKE(?operation_1, ?arg_0)), INVOKE(?operation_1, INVOKE(?operation_0, ?arg_0)))",
+  "shape": "ADD(INVOKE(?operation_0, INVOKE(?operation_1, ?arg_0)), INVOKE(?operation_2, INVOKE(?operation_3, ?arg_0)))",
+  "tasks": {
+    "0,1": {
+      "tied": {
+        "ok": true,
+        "calls": [
+          "tok:learn:5818beba899de61088eb"
+        ],
+        "ops": 3400,
+        "evals": 47,
+        "used": false,
+        "expr": "CALL('tok:learn:5818beba899de61088eb', MUL(MUL(CONST(2), CONST(3)), ADD(CONST(1), VAR('x'))))",
+        "ns": [
+          4871750,
+          4835084,
+          6157667,
+          6014000,
+          5037792
+        ]
+      },
+      "shape": {
+        "ok": true,
+        "calls": [
+          "tok:learn:5818beba899de61088eb"
+        ],
+        "ops": 3400,
+        "evals": 47,
+        "used": false,
+        "expr": "CALL('tok:learn:5818beba899de61088eb', MUL(MUL(CONST(2), CONST(3)), ADD(CONST(1), VAR('x'))))",
+        "ns": [
+          4926167,
+          5069625,
+          5376166,
+          5375167,
+          5006625
+        ]
+      },
+      "none": {
+        "ok": true,
+        "calls": [
+          "tok:learn:5818beba899de61088eb"
+        ],
+        "ops": 3400,
+        "evals": 47,
+        "used": false,
+        "expr": "CALL('tok:learn:5818beba899de61088eb', MUL(MUL(CONST(2), CONST(3)), ADD(CONST(1), VAR('x'))))",
+        "ns": [
+          5083042,
+          5182500,
+          6231625,
+          5712500,
+          5913708
+        ]
+      },
+      "pair_free": {
+        "ok": true,
+        "ops": 274,
+        "expr": "ADD(CALL('tok:learn:5818beba899de61088eb', CALL('tok:learn:20fef9cd7e714f4cc33c', VAR('x'))), CALL('tok:learn:20fef9cd7e714f4cc33c', CALL('tok:learn:5818beba899de61088eb', VAR('x'))))",
+        "ns": [
+          2186208,
+          1824083,
+          1972000,
+          1803500,
+          1732458,
+          1837125,
+          2174334,
+          1963666,
+          1820125,
+          1840500
+        ]
+      },
+      "pair_tied": {
+        "ok": true,
+        "ops": 274,
+        "expr": "ADD(CALL('tok:learn:5818beba899de61088eb', CALL('tok:learn:20fef9cd7e714f4cc33c', VAR('x'))), CALL('tok:learn:20fef9cd7e714f4cc33c', CALL('tok:learn:5818beba899de61088eb', VAR('x'))))",
+        "ns": [
+          1655500,
+          1804083,
+          1996166,
+          1797250,
+          2059083,
+          1643417,
+          1811000,
+          1653916,
+          1888583,
+          1978041
+        ]
+      }
+    },
+    "0,2": {
+      "shape": {
+        "ok": true,
+        "calls": [
+          "tok:ho:split",
+          "tok:learn:17176d0c557025159f34",
+          "tok:learn:5818beba899de61088eb"
+        ],
+        "ops": 3685,
+        "evals": 49,
+        "used": true,
+        "expr": "CALL('tok:ho:split', VAR('x'), 'tok:learn:17176d0c557025159f34', 'tok:learn:17176d0c557025159f34', 'tok:learn:5818beba899de61088eb', 'tok:learn:5818beba899de61088eb')",
+        "ns": [
+          8432166,
+          9453458,
+          8028750,
+          8060042,
+          8356583
+        ]
+      },
+      "tied": {
+        "ok": true,
+        "calls": [
+          "tok:ho:au:cc296bda2589ec1816d8",
+          "tok:learn:17176d0c557025159f34",
+          "tok:learn:5818beba899de61088eb"
+        ],
+        "ops": 3610,
+        "evals": 49,
+        "used": true,
+        "expr": "CALL('tok:ho:au:cc296bda2589ec1816d8', VAR('x'), 'tok:learn:17176d0c557025159f34', 'tok:learn:5818beba899de61088eb')",
+        "ns": [
+          6392375,
+          5968000,
+          6066333,
+          6466833,
+          5831500
+        ],
+        "execution": {
+          "body": "ADD(CALL('tok:learn:17176d0c557025159f34', CALL('tok:learn:5818beba899de61088eb', VAR('x'))), CALL('tok:learn:5818beba899de61088eb', CALL('tok:learn:17176d0c557025159f34', VAR('x'))))",
+          "ns": {
+            "wrapper": [
+              39838.0,
+              39847.22222222222,
+              57023.11111111111,
+              46726.88888888889,
+              42388.88888888889,
+              57722.22222222222,
+              39782.444444444445,
+              46736.11111111111,
+              57222.22222222222,
+              49560.22222222222
+            ],
+            "lowered": [
+              30226.88888888889,
+              29939.777777777777,
+              30824.0,
+              29796.333333333332,
+              49370.444444444445,
+              29810.222222222223,
+              29555.555555555555,
+              30634.222222222223,
+              31995.444444444445,
+              30060.11111111111
+            ],
+            "compile": [
+              2304.16,
+              2250.0,
+              2260.84,
+              2261.66,
+              2992.5,
+              2363.32,
+              2255.84,
+              2273.32,
+              2260.0,
+              2356.66
+            ]
+          }
+        }
+      },
+      "none": {
+        "ok": true,
+        "calls": [
+          "tok:learn:17176d0c557025159f34",
+          "tok:learn:20fef9cd7e714f4cc33c"
+        ],
+        "ops": 8294,
+        "evals": 95,
+        "used": false,
+        "expr": "CALL('tok:learn:17176d0c557025159f34', ADD(ADD(CALL('tok:learn:20fef9cd7e714f4cc33c', VAR('x')), CONST(1)), DIV(CALL('tok:learn:17176d0c557025159f34', VAR('x')), CONST(2))))",
+        "ns": [
+          11405125,
+          11651333,
+          12122250,
+          11177250,
+          11332458
+        ]
+      },
+      "pair_tied": {
+        "ok": true,
+        "ops": 277,
+        "expr": "ADD(CALL('tok:learn:5818beba899de61088eb', CALL('tok:learn:17176d0c557025159f34', VAR('x'))), CALL('tok:learn:17176d0c557025159f34', CALL('tok:learn:5818beba899de61088eb', VAR('x'))))",
+        "ns": [
+          1644250,
+          1864375,
+          1828834,
+          1641625,
+          1950583,
+          1827834,
+          1860875,
+          1655792,
+          1822292,
+          1869625
+        ]
+      },
+      "pair_free": {
+        "ok": true,
+        "ops": 267,
+        "expr": "ADD(CALL('tok:learn:5818beba899de61088eb', CALL('tok:learn:5818beba899de61088eb', VAR('x'))), CALL('tok:learn:17176d0c557025159f34', CALL('tok:learn:17176d0c557025159f34', VAR('x'))))",
+        "ns": [
+          1821208,
+          2061000,
+          1643250,
+          2150000,
+          1858458,
+          1823417,
+          1841042,
+          2176333,
+          1911583,
+          1808583
+        ]
+      }
+    },
+    "0,3": {
+      "none": {
+        "ok": false,
+        "calls": [],
+        "ops": 30557,
+        "evals": 400,
+        "used": false,
+        "expr": null,
+        "ns": [
+          38033333,
+          39174750,
+          37974125,
+          39709084,
+          38402542
+        ]
+      },
+      "tied": {
+        "ok": true,
+        "calls": [
+          "tok:ho:au:cc296bda2589ec1816d8",
+          "tok:learn:5818beba899de61088eb",
+          "tok:learn:ea12e9c79379613ec69d"
+        ],
+        "ops": 3600,
+        "evals": 49,
+        "used": true,
+        "expr": "CALL('tok:ho:au:cc296bda2589ec1816d8', VAR('x'), 'tok:learn:ea12e9c79379613ec69d', 'tok:learn:5818beba899de61088eb')",
+        "ns": [
+          5667958,
+          5984208,
+          6206416,
+          5739125,
+          6011042
+        ],
+        "execution": {
+          "body": "ADD(CALL('tok:learn:ea12e9c79379613ec69d', CALL('tok:learn:5818beba899de61088eb', VAR('x'))), CALL('tok:learn:5818beba899de61088eb', CALL('tok:learn:ea12e9c79379613ec69d', VAR('x'))))",
+          "ns": {
+            "wrapper": [
+              34379.666666666664,
+              43032.444444444445,
+              40106.555555555555,
+              35800.88888888889,
+              34097.22222222222,
+              45601.88888888889,
+              34138.88888888889,
+              39277.77777777778,
+              51930.555555555555,
+              52518.444444444445
+            ],
+            "lowered": [
+              24796.333333333332,
+              24592.666666666668,
+              24722.222222222223,
+              50199.11111111111,
+              24587.88888888889,
+              25013.88888888889,
+              24388.88888888889,
+              24944.444444444445,
+              25282.444444444445,
+              25162.11111111111
+            ],
+            "compile": [
+              2225.0,
+              2194.16,
+              2199.18,
+              4786.66,
+              2277.5,
+              2230.84,
+              2259.16,
+              2483.34,
+              2306.68,
+              2308.34
+            ]
+          }
+        }
+      },
+      "shape": {
+        "ok": false,
+        "calls": [],
+        "ops": 30510,
+        "evals": 400,
+        "used": false,
+        "expr": null,
+        "ns": [
+          40825625,
+          42577042,
+          41725625,
+          41065541,
+          43031334
+        ]
+      },
+      "pair_tied": {
+        "ok": true,
+        "ops": 272,
+        "expr": "ADD(CALL('tok:learn:5818beba899de61088eb', CALL('tok:learn:ea12e9c79379613ec69d', VAR('x'))), CALL('tok:learn:ea12e9c79379613ec69d', CALL('tok:learn:5818beba899de61088eb', VAR('x'))))",
+        "ns": [
+          1766875,
+          2018166,
+          1891375,
+          1774917,
+          1771375,
+          2078709,
+          2026125,
+          1651875,
+          1773500,
+          1751042
+        ]
+      },
+      "pair_free": {
+        "ok": true,
+        "ops": 272,
+        "expr": "ADD(CALL('tok:learn:5818beba899de61088eb', CALL('tok:learn:ea12e9c79379613ec69d', VAR('x'))), CALL('tok:learn:ea12e9c79379613ec69d', CALL('tok:learn:5818beba899de61088eb', VAR('x'))))",
+        "ns": [
+          1788542,
+          1867417,
+          1942125,
+          1733792,
+          1786667,
+          1619708,
+          1796750,
+          1889042,
+          1801083,
+          1612209
+        ]
+      }
+    },
+    "0,4": {
+      "none": {
+        "ok": false,
+        "calls": [],
+        "ops": 30557,
+        "evals": 400,
+        "used": false,
+        "expr": null,
+        "ns": [
+          41594167,
+          41639667,
+          40186875,
+          40236916,
+          42040417
+        ]
+      },
+      "shape": {
+        "ok": false,
+        "calls": [],
+        "ops": 30510,
+        "evals": 400,
+        "used": false,
+        "expr": null,
+        "ns": [
+          43217750,
+          43153375,
+          42740125,
+          41762125,
+          41856000
+        ]
+      },
+      "tied": {
+        "ok": true,
+        "calls": [
+          "tok:ho:au:cc296bda2589ec1816d8",
+          "tok:learn:5818beba899de61088eb",
+          "tok:rat_20"
+        ],
+        "ops": 3733,
+        "evals": 49,
+        "used": true,
+        "expr": "CALL('tok:ho:au:cc296bda2589ec1816d8', VAR('x'), 'tok:learn:5818beba899de61088eb', 'tok:rat_20')",
+        "ns": [
+          7733250,
+          7523375,
+          7808833,
+          7936458,
+          9016625
+        ],
+        "execution": {
+          "body": "ADD(CALL('tok:learn:5818beba899de61088eb', CALL('tok:rat_20', VAR('x'))), CALL('tok:rat_20', CALL('tok:learn:5818beba899de61088eb', VAR('x'))))",
+          "ns": {
+            "wrapper": [
+              65541.66666666667,
+              40875.0,
+              41296.333333333336,
+              59833.333333333336,
+              47388.88888888889,
+              41541.666666666664,
+              40676.0,
+              40851.88888888889,
+              41453.666666666664,
+              58726.77777777778
+            ],
+            "lowered": [
+              30953.666666666668,
+              31537.0,
+              31717.555555555555,
+              30847.222222222223,
+              31208.333333333332,
+              31513.88888888889,
+              48518.555555555555,
+              30199.11111111111,
+              40310.22222222222,
+              30402.777777777777
+            ],
+            "compile": [
+              2314.16,
+              2284.16,
+              2250.0,
+              2363.34,
+              2275.0,
+              2356.68,
+              2286.66,
+              2275.82,
+              2267.5,
+              2288.34
+            ]
+          }
+        }
+      },
+      "pair_tied": {
+        "ok": true,
+        "ops": 291,
+        "expr": "ADD(CALL('tok:learn:5818beba899de61088eb', CALL('tok:rat_20', VAR('x'))), CALL('tok:rat_20', CALL('tok:learn:5818beba899de61088eb', VAR('x'))))",
+        "ns": [
+          2100625,
+          1896458,
+          1867208,
+          1917959,
+          1874125,
+          1881333,
+          1688750,
+          2259166,
+          1791416,
+          2010250
+        ]
+      },
+      "pair_free": {
+        "ok": true,
+        "ops": 291,
+        "expr": "ADD(CALL('tok:learn:5818beba899de61088eb', CALL('tok:rat_20', VAR('x'))), CALL('tok:rat_20', CALL('tok:learn:5818beba899de61088eb', VAR('x'))))",
+        "ns": [
+          2099959,
+          1716166,
+          1880084,
+          1777542,
+          1941166,
+          1749583,
+          1883292,
+          1891375,
+          1904458,
+          1979625
+        ]
+      }
+    },
+    "1,2": {
+      "tied": {
+        "ok": true,
+        "calls": [
+          "tok:learn:17176d0c557025159f34"
+        ],
+        "ops": 3460,
+        "evals": 47,
+        "used": false,
+        "expr": "CALL('tok:learn:17176d0c557025159f34', MUL(MUL(CONST(2), CONST(3)), SUB(VAR('x'), CONST(1))))",
+        "ns": [
+          5726250,
+          5076000,
+          4985083,
+          5378167,
+          4932917
+        ]
+      },
+      "none": {
+        "ok": true,
+        "calls": [
+          "tok:learn:17176d0c557025159f34"
+        ],
+        "ops": 3460,
+        "evals": 47,
+        "used": false,
+        "expr": "CALL('tok:learn:17176d0c557025159f34', MUL(MUL(CONST(2), CONST(3)), SUB(VAR('x'), CONST(1))))",
+        "ns": [
+          5302333,
+          5333375,
+          5685875,
+          4920125,
+          4915834
+        ]
+      },
+      "shape": {
+        "ok": true,
+        "calls": [
+          "tok:learn:17176d0c557025159f34"
+        ],
+        "ops": 3460,
+        "evals": 47,
+        "used": false,
+        "expr": "CALL('tok:learn:17176d0c557025159f34', MUL(MUL(CONST(2), CONST(3)), SUB(VAR('x'), CONST(1))))",
+        "ns": [
+          5378166,
+          5029959,
+          5051958,
+          5105583,
+          5391333
+        ]
+      },
+      "pair_free": {
+        "ok": true,
+        "ops": 304,
+        "expr": "ADD(CALL('tok:learn:20fef9cd7e714f4cc33c', CALL('tok:learn:17176d0c557025159f34', VAR('x'))), CALL('tok:learn:17176d0c557025159f34', CALL('tok:learn:20fef9cd7e714f4cc33c', VAR('x'))))",
+        "ns": [
+          1714958,
+          2041458,
+          1915625,
+          1907917,
+          1912167,
+          1899958,
+          1911458,
+          1934917,
+          1692166,
+          1873084
+        ]
+      },
+      "pair_tied": {
+        "ok": true,
+        "ops": 304,
+        "expr": "ADD(CALL('tok:learn:20fef9cd7e714f4cc33c', CALL('tok:learn:17176d0c557025159f34', VAR('x'))), CALL('tok:learn:17176d0c557025159f34', CALL('tok:learn:20fef9cd7e714f4cc33c', VAR('x'))))",
+        "ns": [
+          1859125,
+          1759667,
+          1980959,
+          1729208,
+          1897750,
+          1686042,
+          2312000,
+          1827083,
+          2001709,
+          1900042
+        ]
+      }
+    },
+    "1,4": {
+      "shape": {
+        "ok": false,
+        "calls": [],
+        "ops": 30510,
+        "evals": 400,
+        "used": false,
+        "expr": null,
+        "ns": [
+          47505750,
+          42796542,
+          42868625,
+          44437500,
+          43889250
+        ]
+      },
+      "tied": {
+        "ok": true,
+        "calls": [
+          "tok:ho:au:cc296bda2589ec1816d8",
+          "tok:learn:20fef9cd7e714f4cc33c",
+          "tok:rat_20"
+        ],
+        "ops": 3709,
+        "evals": 49,
+        "used": true,
+        "expr": "CALL('tok:ho:au:cc296bda2589ec1816d8', VAR('x'), 'tok:learn:20fef9cd7e714f4cc33c', 'tok:rat_20')",
+        "ns": [
+          7412084,
+          7373958,
+          7702875,
+          7228208,
+          7987292
+        ],
+        "execution": {
+          "body": "ADD(CALL('tok:learn:20fef9cd7e714f4cc33c', CALL('tok:rat_20', VAR('x'))), CALL('tok:rat_20', CALL('tok:learn:20fef9cd7e714f4cc33c', VAR('x'))))",
+          "ns": {
+            "wrapper": [
+              101625.0,
+              40884.333333333336,
+              40814.88888888889,
+              58694.444444444445,
+              40777.77777777778,
+              70819.44444444444,
+              41902.77777777778,
+              41537.11111111111,
+              40842.555555555555,
+              41055.555555555555
+            ],
+            "lowered": [
+              31041.666666666668,
+              31537.0,
+              31388.88888888889,
+              30884.222222222223,
+              30791.666666666668,
+              31213.0,
+              51606.444444444445,
+              31449.11111111111,
+              31416.666666666668,
+              49588.0
+            ],
+            "compile": [
+              2258.34,
+              2272.5,
+              2268.32,
+              2246.66,
+              2284.16,
+              3250.0,
+              2361.68,
+              2287.5,
+              2281.66,
+              2256.66
+            ]
+          }
+        }
+      },
+      "none": {
+        "ok": false,
+        "calls": [],
+        "ops": 30557,
+        "evals": 400,
+        "used": false,
+        "expr": null,
+        "ns": [
+          41302083,
+          42329084,
+          40954917,
+          44591791,
+          41487625
+        ]
+      },
+      "pair_free": {
+        "ok": true,
+        "ops": 318,
+        "expr": "ADD(CALL('tok:learn:20fef9cd7e714f4cc33c', CALL('tok:rat_20', VAR('x'))), CALL('tok:rat_20', CALL('tok:learn:20fef9cd7e714f4cc33c', VAR('x'))))",
+        "ns": [
+          1900667,
+          1759542,
+          2352167,
+          1734916,
+          1901458,
+          2058375,
+          1894292,
+          2032125,
+          1915709,
+          1922500
+        ]
+      },
+      "pair_tied": {
+        "ok": true,
+        "ops": 318,
+        "expr": "ADD(CALL('tok:learn:20fef9cd7e714f4cc33c', CALL('tok:rat_20', VAR('x'))), CALL('tok:rat_20', CALL('tok:learn:20fef9cd7e714f4cc33c', VAR('x'))))",
+        "ns": [
+          1952334,
+          2370750,
+          1933333,
+          2306208,
+          1891500,
+          1898458,
+          1899625,
+          1916875,
+          1712542,
+          1989708
+        ]
+      }
+    },
+    "2,3": {
+      "tied": {
+        "ok": true,
+        "calls": [
+          "tok:ho:au:cc296bda2589ec1816d8",
+          "tok:learn:17176d0c557025159f34",
+          "tok:learn:ea12e9c79379613ec69d"
+        ],
+        "ops": 3600,
+        "evals": 49,
+        "used": true,
+        "expr": "CALL('tok:ho:au:cc296bda2589ec1816d8', VAR('x'), 'tok:learn:ea12e9c79379613ec69d', 'tok:learn:17176d0c557025159f34')",
+        "ns": [
+          5776250,
+          6776500,
+          6160917,
+          6485209,
+          7029250
+        ],
+        "execution": {
+          "body": "ADD(CALL('tok:learn:ea12e9c79379613ec69d', CALL('tok:learn:17176d0c557025159f34', VAR('x'))), CALL('tok:learn:17176d0c557025159f34', CALL('tok:learn:ea12e9c79379613ec69d', VAR('x'))))",
+          "ns": {
+            "wrapper": [
+              62453.666666666664,
+              43078.666666666664,
+              36152.77777777778,
+              52379.666666666664,
+              35421.22222222222,
+              35398.22222222222,
+              34916.666666666664,
+              34699.0,
+              34833.333333333336,
+              53425.88888888889
+            ],
+            "lowered": [
+              25754.666666666668,
+              25050.88888888889,
+              25463.0,
+              24722.222222222223,
+              24949.11111111111,
+              24981.444444444445,
+              43541.666666666664,
+              25013.88888888889,
+              24847.222222222223,
+              24763.88888888889
+            ],
+            "compile": [
+              2250.0,
+              5415.84,
+              2346.66,
+              2288.34,
+              2256.66,
+              2261.68,
+              2256.66,
+              2253.34,
+              2279.16,
+              2248.34
+            ]
+          }
+        }
+      },
+      "shape": {
+        "ok": true,
+        "calls": [
+          "tok:ho:split",
+          "tok:learn:17176d0c557025159f34",
+          "tok:learn:ea12e9c79379613ec69d"
+        ],
+        "ops": 3730,
+        "evals": 49,
+        "used": true,
+        "expr": "CALL('tok:ho:split', VAR('x'), 'tok:learn:17176d0c557025159f34', 'tok:learn:ea12e9c79379613ec69d', 'tok:learn:ea12e9c79379613ec69d', 'tok:learn:17176d0c557025159f34')",
+        "ns": [
+          9058542,
+          9918792,
+          9906458,
+          8986292,
+          9651125
+        ]
+      },
+      "none": {
+        "ok": false,
+        "calls": [],
+        "ops": 30557,
+        "evals": 400,
+        "used": false,
+        "expr": null,
+        "ns": [
+          38838500,
+          38873750,
+          39644958,
+          38951958,
+          39158750
+        ]
+      },
+      "pair_tied": {
+        "ok": true,
+        "ops": 322,
+        "expr": "ADD(CALL('tok:learn:17176d0c557025159f34', CALL('tok:learn:ea12e9c79379613ec69d', VAR('x'))), CALL('tok:learn:ea12e9c79379613ec69d', CALL('tok:learn:17176d0c557025159f34', VAR('x'))))",
+        "ns": [
+          1862541,
+          2175000,
+          2046625,
+          2162791,
+          1850041,
+          1940791,
+          1646208,
+          2118125,
+          1867250,
+          1840500
+        ]
+      },
+      "pair_free": {
+        "ok": true,
+        "ops": 322,
+        "expr": "ADD(CALL('tok:learn:17176d0c557025159f34', CALL('tok:learn:ea12e9c79379613ec69d', VAR('x'))), CALL('tok:learn:ea12e9c79379613ec69d', CALL('tok:learn:17176d0c557025159f34', VAR('x'))))",
+        "ns": [
+          1908083,
+          1660458,
+          1954083,
+          1803584,
+          2001917,
+          1696208,
+          1842916,
+          1863209,
+          1654709,
+          1846208
+        ]
+      }
+    },
+    "3,4": {
+      "none": {
+        "ok": false,
+        "calls": [],
+        "ops": 30557,
+        "evals": 400,
+        "used": false,
+        "expr": null,
+        "ns": [
+          46508500,
+          42189958,
+          41448167,
+          42553083,
+          40839875
+        ]
+      },
+      "tied": {
+        "ok": true,
+        "calls": [
+          "tok:ho:au:cc296bda2589ec1816d8",
+          "tok:learn:ea12e9c79379613ec69d",
+          "tok:rat_20"
+        ],
+        "ops": 3734,
+        "evals": 49,
+        "used": true,
+        "expr": "CALL('tok:ho:au:cc296bda2589ec1816d8', VAR('x'), 'tok:learn:ea12e9c79379613ec69d', 'tok:rat_20')",
+        "ns": [
+          8603667,
+          7765958,
+          8174917,
+          8166333,
+          8026000
+        ],
+        "execution": {
+          "body": "ADD(CALL('tok:learn:ea12e9c79379613ec69d', CALL('tok:rat_20', VAR('x'))), CALL('tok:rat_20', CALL('tok:learn:ea12e9c79379613ec69d', VAR('x'))))",
+          "ns": {
+            "wrapper": [
+              60726.88888888889,
+              35435.11111111111,
+              35449.11111111111,
+              80944.44444444444,
+              35125.0,
+              35865.77777777778,
+              53898.11111111111,
+              35555.555555555555,
+              36083.333333333336,
+              37347.22222222222
+            ],
+            "lowered": [
+              25268.555555555555,
+              26185.11111111111,
+              25703.666666666668,
+              25736.11111111111,
+              33087.88888888889,
+              25527.777777777777,
+              25842.555555555555,
+              25185.222222222223,
+              25250.0,
+              55125.0
+            ],
+            "compile": [
+              2225.0,
+              2266.66,
+              2254.16,
+              2245.84,
+              2312.5,
+              2349.16,
+              2409.16,
+              2325.84,
+              2267.5,
+              2290.0
+            ]
+          }
+        }
+      },
+      "shape": {
+        "ok": false,
+        "calls": [],
+        "ops": 30510,
+        "evals": 400,
+        "used": false,
+        "expr": null,
+        "ns": [
+          44680042,
+          45113750,
+          55523500,
+          42436875,
+          42304500
+        ]
+      },
+      "pair_tied": {
+        "ok": true,
+        "ops": 354,
+        "expr": "ADD(CALL('tok:learn:ea12e9c79379613ec69d', CALL('tok:rat_20', VAR('x'))), CALL('tok:rat_20', CALL('tok:learn:ea12e9c79379613ec69d', VAR('x'))))",
+        "ns": [
+          1805417,
+          1683167,
+          1880458,
+          1918209,
+          1954542,
+          1745166,
+          1856250,
+          1691584,
+          1852208,
+          1946750
+        ]
+      },
+      "pair_free": {
+        "ok": true,
+        "ops": 354,
+        "expr": "ADD(CALL('tok:learn:ea12e9c79379613ec69d', CALL('tok:rat_20', VAR('x'))), CALL('tok:rat_20', CALL('tok:learn:ea12e9c79379613ec69d', VAR('x'))))",
+        "ns": [
+          1957083,
+          2087125,
+          2216500,
+          1703333,
+          1888291,
+          1900167,
+          1895208,
+          2274833,
+          2434000,
+          2255292
+        ]
+      }
+    }
+  }
+}
