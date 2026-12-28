@@ -512,6 +512,11 @@ class UnifiedScheduler:
             )
             if org_expr is not None:
                 trace.append({"kind": "org_strategy_replay", "strategy": org_strat.strategy_id if org_strat else None, "expr": org_expr.pretty(), "hit": True})
+                if org_strat is not None:
+                    activation_stats["pending_org_observation"] = {
+                        "kind": "org_strategy_replay",
+                        "strategy_id": org_strat.strategy_id,
+                    }
                 _sync_req_stats()
                 return self._finish(org_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, 0, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace, activation_stats)
 
@@ -988,10 +993,16 @@ class UnifiedScheduler:
                                                       anchor=expr.pretty(), required=list(map(str, wanted_vec)),
                                                       match=other.expr.pretty(), hit=True))
                                     if req_retrieved and self.org_store is not None:
-                                        self.org_store.observe_verified_request(
-                                            domain=domain, arity=1, context_tag="unfit_or_general",
-                                            anchor_expr=expr, op=op, side=side, ops_spent=w.spent(),
-                                        )
+                                        from concept.tokens.recursive_library import encode
+                                        activation_stats["pending_org_observation"] = {
+                                            "kind": "residual_join_req",
+                                            "domain": domain,
+                                            "arity": 1,
+                                            "context_tag": "unfit_or_general",
+                                            "anchor": encode(expr),
+                                            "op": op,
+                                            "side": side,
+                                        }
                                     _sync_req_stats()
                                     return self._finish(candidate, True, w, dup_rejected, constraints_pruned,
                                                         inv_derivations, inv_execs, goals_expanded,

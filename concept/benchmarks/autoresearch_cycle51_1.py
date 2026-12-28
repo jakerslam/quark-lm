@@ -211,6 +211,7 @@ def run_org_and_crossover_tournament() -> dict:
         expr, m = sc.solve(rows[:5], ("x",), work=w, deactivated=deact,
                            resumable_activation=True, expand_after_evals=80, expand_after_ops=20000)
         ok = expr is not None and all(eval_math_expr(expr, e, tr_lr.graph.lib) == y for e, y in rows[5:])
+        org.commit_observation(m.activation_stats.get("pending_org_observation"), verified=ok, ops_spent=w.spent())
         tr_ops += w.spent()
         tr_records.append({"k": k, "ok": ok, "ops": w.spent(), "program": expr.pretty() if expr else None,
                            "trace": m.trace})
@@ -268,6 +269,8 @@ def run_org_and_crossover_tournament() -> dict:
                                        resumable_activation=(mode != "A_all_active"),
                                        expand_after_evals=80, expand_after_ops=20000)
                     ok = expr is not None and all(eval_math_expr(expr, e, lr.graph.lib) == y for e, y in rows[5:])
+                    if local_org is not None:
+                        local_org.commit_observation(m.activation_stats.get("pending_org_observation"), verified=ok, ops_spent=w.spent())
                     ms = (perf_counter() - t0) * 1000.0
                     total_ops += w.spent()
                     total_evals += w.evaluated

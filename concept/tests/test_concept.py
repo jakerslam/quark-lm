@@ -2123,6 +2123,46 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertLess(oc["crossover"]["32"]["arms"]["D_passive_org"]["ops"], oc["crossover"]["32"]["arms"]["A_all_active"]["ops"])
         self.assertTrue(run_cross_domain_check()["logic_xnor_ok"])
 
+    def test_autoresearch_cycle52_extraction_reconstruction_and_recombination(self) -> None:
+        from concept.benchmarks.autoresearch_cycle52 import (
+            build_master_intelligence,
+            run_extraction_and_compression,
+            run_reconstruction_and_demand_retrieval,
+            run_specialist_learning_and_recombination,
+            run_unified_activation_and_snowball,
+        )
+
+        # 1. Master intelligence + held-out org boundary + specialist extraction + invalidation
+        master, meta = build_master_intelligence()
+        self.assertTrue(meta["org_unverified_rejected"])
+        self.assertGreaterEqual(meta["org_strategies"], 1)
+        ec = run_extraction_and_compression(master, meta)
+        self.assertTrue(ec["posting_invalidation_ok"])
+        for sp in ec["specialists"].values():
+            self.assertTrue(sp["restore_exec_ok"])
+            self.assertTrue(sp["org_persisted_ok"])
+        self.assertFalse(ec["compression_curve"][-1]["feasible"])
+
+        # 2. Local reconstruction + demand-driven conceptual retrieval
+        rd = run_reconstruction_and_demand_retrieval(master, meta)
+        self.assertEqual(rd["local_reconstruction"]["with_org"]["verified"], "3/3")
+        self.assertTrue(rd["demand_retrieval"]["found"])
+        self.assertTrue(rd["demand_retrieval"]["merged_and_verified"])
+        self.assertLess(rd["demand_retrieval"]["package_bytes"], meta["master_bytes"])
+
+        # 3. Independent specialist learning, rollback, conflict preservation, dedup & cross-specialist composition
+        rc = run_specialist_learning_and_recombination(master, meta)
+        self.assertTrue(rc["master_untouched_during_learning"])
+        self.assertTrue(rc["rollback_ok"])
+        self.assertTrue(rc["conflict_preserved_ok"])
+        self.assertTrue(rc["remerge_a_deduped"])
+        self.assertTrue(rc["cross_specialist_composition"]["recombined_master"]["ok"])
+
+        # 4. Unified activation combines direct + org + req_driven cleanly
+        us = run_unified_activation_and_snowball(master, meta)["unified_n32"]
+        self.assertEqual(us["F_unified_direct_org_req"]["verified"], "8/8")
+        self.assertLess(us["F_unified_direct_org_req"]["ops"], us["E_direct_req"]["ops"])
+
 
 if __name__ == "__main__":
     unittest.main()

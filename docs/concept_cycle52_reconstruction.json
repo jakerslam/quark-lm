@@ -1,0 +1,22 @@
+{
+  "local_reconstruction": {
+    "without_org": {
+      "verified": "3/3",
+      "ops": 135,
+      "bytes": 1272
+    },
+    "with_org": {
+      "verified": "3/3",
+      "ops": 120,
+      "bytes": 1884
+    }
+  },
+  "org_saved_ops": 15,
+  "demand_retrieval": {
+    "found": true,
+    "package_bytes": 547,
+    "master_bytes": 12388,
+    "ops": 10,
+    "merged_and_verified": true
+  }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "target_pct": 100,
+    "max_bytes": 12388,
+    "feasible": true,
+    "actual_bytes": 2606,
+    "retained_tokens": 12,
+    "org_retained": 1
+  },
+  {
+    "target_pct": 75,
+    "max_bytes": 9291,
+    "feasible": true,
+    "actual_bytes": 2606,
+    "retained_tokens": 12,
+    "org_retained": 1
+  },
+  {
+    "target_pct": 50,
+    "max_bytes": 6194,
+    "feasible": true,
+    "actual_bytes": 2606,
+    "retained_tokens": 12,
+    "org_retained": 1
+  },
+  {
+    "target_pct": 25,
+    "max_bytes": 3097,
+    "feasible": true,
+    "actual_bytes": 2606,
+    "retained_tokens": 12,
+    "org_retained": 1
+  },
+  {
+    "target_pct": 10,
+    "max_bytes": 1238,
+    "feasible": true,
+    "actual_bytes": 1153,
+    "retained_tokens": 6,
+    "org_retained": 0
+  },
+  {
+    "target_pct": 1,
+    "max_bytes": 123,
+    "feasible": false,
+    "actual_bytes": 0,
+    "retained_tokens": 0,
+    "org_retained": 0
+  }
+]

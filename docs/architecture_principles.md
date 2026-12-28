@@ -51,4 +51,13 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Passive organizational learning before counterfactual calibration:** Reusable identity-independent strategies (`OrgStrategyStore`) are extracted directly from ordinary verified joins (rejecting anchors containing instance token IDs), persisted as JSON, and tentatively replayed under the same shared `Work` budget. Negative transfer increments failure counts rather than permanently banning intelligence.
 - **Preserved state ≠ avoided computation:** Telemetry reports `preserved_seen_exprs`, `evaluated_top_level`, `skipped_seen_after_expand`, `frontier_delta_queued`, `frontier_delta_skipped_depth`, and `ho_reopened` separately — never conflating retained set sizes with causal compute savings.
 
+## Cycle 52 Additions — Extraction, Reconstruction & Recombination
+
+- **Conceptual boundary extractability:** A master intelligence shares one cognitive engine and v32 canonical DAG with smaller extracted specialists (`extract_specialist()`, `extract_to_budget()`), carrying exact transitive executable dependency closures, filtered chronology, verified promotion aliases, and optional persisted `OrgStrategyStore` strategies.
+- **Executable vs. reasoning vs. learning closure:** Executable closure preserves retained calls; omitted composites remain reconstructible only if underlying primitives and search budget allow (expressibility ≠ discoverability ≠ tractability).
+- **Verified organizational boundary & integrated persistence:** Organizational strategies are reinforced ONLY after independent held-out verification (`commit_observation(..., verified=ok)`), never on demonstration matches alone, and persist inside schema v32 `learner_metadata`.
+- **Transactional recombination without silent overwrites:** `merge_specialist()` stages onto an isolated clone, deduplicates canonical equivalents, preserves conflicts (`token_id_conflict`, `source_label_conflict`), and rolls back atomically on any integrity failure.
+- **Unified activation:** Combining direct whole-target probing, passive organizational replay, and requirement-driven dormant retrieval achieves `700` ops at `n=32` (`−93.3%` vs. `10,447` all-active) — while tiny unique libraries (`12`-task stream) still favor broad all-active (`5,023` vs `9,409` ops).
+
+
 

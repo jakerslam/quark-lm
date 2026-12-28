@@ -1,0 +1,198 @@
+{
+  "cycle": 52,
+  "master": {
+    "master_tokens": 22,
+    "master_sources": 22,
+    "master_bytes": 12388,
+    "org_strategies": 1,
+    "org_unverified_rejected": true,
+    "build_ms": 20.78
+  },
+  "extraction_and_compression": {
+    "specialists": {
+      "poly": {
+        "retained_tokens": 4,
+        "omitted_tokens": 18,
+        "transitive_deps": [],
+        "org_retained": 1,
+        "bytes": 2231,
+        "pct_of_master": 18.0,
+        "restore_exec_ok": true,
+        "org_persisted_ok": true
+      },
+      "rational": {
+        "retained_tokens": 4,
+        "omitted_tokens": 18,
+        "transitive_deps": [],
+        "org_retained": 1,
+        "bytes": 1925,
+        "pct_of_master": 15.5,
+        "restore_exec_ok": true,
+        "org_persisted_ok": true
+      },
+      "logic": {
+        "retained_tokens": 1,
+        "omitted_tokens": 21,
+        "transitive_deps": [],
+        "org_retained": 0,
+        "bytes": 1012,
+        "pct_of_master": 8.2,
+        "restore_exec_ok": true,
+        "org_persisted_ok": true
+      }
+    },
+    "posting_invalidation_ok": true,
+    "compression_curve": [
+      {
+        "target_pct": 100,
+        "max_bytes": 12388,
+        "feasible": true,
+        "actual_bytes": 2606,
+        "retained_tokens": 12,
+        "org_retained": 1
+      },
+      {
+        "target_pct": 75,
+        "max_bytes": 9291,
+        "feasible": true,
+        "actual_bytes": 2606,
+        "retained_tokens": 12,
+        "org_retained": 1
+      },
+      {
+        "target_pct": 50,
+        "max_bytes": 6194,
+        "feasible": true,
+        "actual_bytes": 2606,
+        "retained_tokens": 12,
+        "org_retained": 1
+      },
+      {
+        "target_pct": 25,
+        "max_bytes": 3097,
+        "feasible": true,
+        "actual_bytes": 2606,
+        "retained_tokens": 12,
+        "org_retained": 1
+      },
+      {
+        "target_pct": 10,
+        "max_bytes": 1238,
+        "feasible": true,
+        "actual_bytes": 1153,
+        "retained_tokens": 6,
+        "org_retained": 0
+      },
+      {
+        "target_pct": 1,
+        "max_bytes": 123,
+        "feasible": false,
+        "actual_bytes": 0,
+        "retained_tokens": 0,
+        "org_retained": 0
+      }
+    ]
+  },
+  "reconstruction_and_demand": {
+    "local_reconstruction": {
+      "without_org": {
+        "verified": "3/3",
+        "ops": 135,
+        "bytes": 1272
+      },
+      "with_org": {
+        "verified": "3/3",
+        "ops": 120,
+        "bytes": 1884
+      }
+    },
+    "org_saved_ops": 15,
+    "demand_retrieval": {
+      "found": true,
+      "package_bytes": 547,
+      "master_bytes": 12388,
+      "ops": 10,
+      "merged_and_verified": true
+    }
+  },
+  "specialist_recombination": {
+    "master_untouched_during_learning": true,
+    "rollback_ok": true,
+    "conflict_preserved_ok": true,
+    "merge_a_imported": 1,
+    "merge_b_imported": 1,
+    "remerge_a_deduped": true,
+    "cross_specialist_composition": {
+      "master_before": {
+        "ok": false,
+        "ops": 37472,
+        "evals": 400,
+        "program": null
+      },
+      "spec_A_only": {
+        "ok": false,
+        "ops": 10036,
+        "evals": 400,
+        "program": null
+      },
+      "spec_B_only": {
+        "ok": false,
+        "ops": 17633,
+        "evals": 400,
+        "program": null
+      },
+      "recombined_master": {
+        "ok": true,
+        "ops": 575,
+        "evals": 11,
+        "program": "ADD(CALL('tok:learn:51e84f8c49ff2f259317', VAR('x')), CALL('tok:learn:14efb8eda1e126c7f758', VAR('x')))"
+      }
+    }
+  },
+  "unified_and_snowball": {
+    "unified_n32": {
+      "A_all_active": {
+        "verified": "8/8",
+        "ops": 10447
+      },
+      "C_req_driven": {
+        "verified": "8/8",
+        "ops": 6670
+      },
+      "D_passive_org": {
+        "verified": "8/8",
+        "ops": 6240
+      },
+      "E_direct_req": {
+        "verified": "8/8",
+        "ops": 1070
+      },
+      "F_unified_direct_org_req": {
+        "verified": "8/8",
+        "ops": 700
+      }
+    },
+    "combined_stream_12": {
+      "A_all_active": {
+        "verified": "12/12",
+        "block_ops": [
+          770,
+          3418,
+          835
+        ],
+        "search_ops": 5023,
+        "lifecycle_ms": 35.37
+      },
+      "F_combined_org_direct_req": {
+        "verified": "12/12",
+        "block_ops": [
+          720,
+          5088,
+          3601
+        ],
+        "search_ops": 9409,
+        "lifecycle_ms": 66.6
+      }
+    }
+  }
+}

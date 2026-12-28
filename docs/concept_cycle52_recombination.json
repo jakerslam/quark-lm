@@ -1,0 +1,34 @@
+{
+  "master_untouched_during_learning": true,
+  "rollback_ok": true,
+  "conflict_preserved_ok": true,
+  "merge_a_imported": 1,
+  "merge_b_imported": 1,
+  "remerge_a_deduped": true,
+  "cross_specialist_composition": {
+    "master_before": {
+      "ok": false,
+      "ops": 37472,
+      "evals": 400,
+      "program": null
+    },
+    "spec_A_only": {
+      "ok": false,
+      "ops": 10036,
+      "evals": 400,
+      "program": null
+    },
+    "spec_B_only": {
+      "ok": false,
+      "ops": 17633,
+      "evals": 400,
+      "program": null
+    },
+    "recombined_master": {
+      "ok": true,
+      "ops": 575,
+      "evals": 11,
+      "program": "ADD(CALL('tok:learn:51e84f8c49ff2f259317', VAR('x')), CALL('tok:learn:14efb8eda1e126c7f758', VAR('x')))"
+    }
+  }
+}

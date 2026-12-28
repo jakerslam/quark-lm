@@ -445,6 +445,7 @@ class ConsolidatingLearner:
         self.seconds = {"search": 0., "validation": 0., "promotion": 0., "consolidation": 0.}
 
         self.implementations = {}
+        self.org_store = None
         self.rebuild_implementations(incremental=incremental)
 
     @staticmethod
@@ -543,6 +544,8 @@ class ConsolidatingLearner:
             "costs": self.costs,
             "index_seconds": self.index_seconds,
         }
+        if self.org_store is not None:
+            metadata["org_store"] = self.org_store.to_dict()
         package = pack_recursive_library(
             self.graph,
             share_evidence=True,
@@ -577,6 +580,9 @@ class ConsolidatingLearner:
                 learner.seconds = metadata["seconds"]
                 learner.costs = metadata["costs"]
                 learner.index_seconds = metadata["index_seconds"]
+                if "org_store" in metadata and metadata["org_store"] is not None:
+                    from concept.tokens.requirements import OrgStrategyStore
+                    learner.org_store = OrgStrategyStore.from_dict(metadata["org_store"])
                 learner._restore_verified_original_aliases(incremental=incremental)
             return learner
         if "active" in raw and "archive" in raw:

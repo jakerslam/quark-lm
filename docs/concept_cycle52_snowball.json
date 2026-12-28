@@ -1,0 +1,46 @@
+{
+  "unified_n32": {
+    "A_all_active": {
+      "verified": "8/8",
+      "ops": 10447
+    },
+    "C_req_driven": {
+      "verified": "8/8",
+      "ops": 6670
+    },
+    "D_passive_org": {
+      "verified": "8/8",
+      "ops": 6240
+    },
+    "E_direct_req": {
+      "verified": "8/8",
+      "ops": 1070
+    },
+    "F_unified_direct_org_req": {
+      "verified": "8/8",
+      "ops": 700
+    }
+  },
+  "combined_stream_12": {
+    "A_all_active": {
+      "verified": "12/12",
+      "block_ops": [
+        770,
+        3418,
+        835
+      ],
+      "search_ops": 5023,
+      "lifecycle_ms": 35.37
+    },
+    "F_combined_org_direct_req": {
+      "verified": "12/12",
+      "block_ops": [
+        720,
+        5088,
+        3601
+      ],
+      "search_ops": 9409,
+      "lifecycle_ms": 66.6
+    }
+  }
+}

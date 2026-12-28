@@ -68,10 +68,12 @@ class BehavioralPostingIndex:
         self.postings: dict[tuple[str, int, tuple[Any, ...], tuple[Any, ...]], list[str]] = defaultdict(list)
         self.by_domain_arity: dict[tuple[str, int], list[str]] = defaultdict(list)
         self.indexed_tokens: set[str] = set()
+        self.token_keys: dict[str, tuple[Any, ...]] = {}
         self.version: int = 0
         self.build_ops: int = 0
         self.build_calls: int = 0
         self.incremental_adds: int = 0
+        self.invalidations: int = 0
         self.coord_mismatches: int = 0
 
     def _on_op(self, op: str, depth: int = 0) -> None:
@@ -79,6 +81,30 @@ class BehavioralPostingIndex:
             self.build_calls += 1
         else:
             self.build_ops += 1
+
+    def invalidate_token(self, tid: str) -> bool:
+        """Remove stale posting entries for a rewritten/deleted token (O(1) bucket update)."""
+        key = self.token_keys.pop(tid, None)
+        if key is None:
+            return False
+        bucket = self.postings.get(key)
+        if bucket and tid in bucket:
+            bucket.remove(tid)
+            if not bucket:
+                del self.postings[key]
+        domain, arity = key[0], key[1]
+        da = self.by_domain_arity.get((domain, arity))
+        if da and tid in da:
+            da.remove(tid)
+        self.indexed_tokens.discard(tid)
+        self.invalidations += 1
+        self.version += 1
+        return True
+
+    def replace_token(self, tid: str, tok: Any, lib: Any, domain: str) -> bool:
+        """Invalidate any stale posting for `tid` and re-index its current representation."""
+        self.invalidate_token(tid)
+        return self.add_token(tid, tok, lib, domain)
 
     def add_token(self, tid: str, tok: Any, lib: Any, domain: str) -> bool:
         """Incrementally index a single validated unary token (no full-library rebuild)."""
@@ -101,6 +127,7 @@ class BehavioralPostingIndex:
             bucket.append(tid)
         self.by_domain_arity[(domain, arity)].append(tid)
         self.indexed_tokens.add(tid)
+        self.token_keys[tid] = key
         self.incremental_adds += 1
         self.version += 1
         return True
@@ -419,6 +446,48 @@ class OrgStrategyStore:
         )
         self.strategies[key] = strat
         return strat
+
+    def commit_observation(
+        self,
+        observation: dict[str, Any] | None,
+        *,
+        verified: bool,
+        ops_spent: int = 0,
+    ) -> OrgStrategy | None:
+        """Cycle 52 verification boundary: only independently verified held-out wins reinforce a strategy!
+
+        - If `verified=True` and source was `residual_join_req`: promotes/reinforces the strategy.
+        - If `verified=True` and source was `org_strategy_replay`: keeps prior reinforcement intact.
+        - If `verified=False` and source was `org_strategy_replay`: penalizes `failure_count` and
+          undoes the premature demo-only `support_count` increment.
+        - If `verified=False` and source was `residual_join_req`: NEVER records it as verified intelligence!
+        """
+        if not observation:
+            return None
+        kind = observation.get("kind")
+        if kind == "residual_join_req":
+            if not verified:
+                return None
+            return self.observe_verified_request(
+                domain=observation["domain"],
+                arity=observation["arity"],
+                context_tag=observation["context_tag"],
+                anchor_expr=decode(observation["anchor"]) if isinstance(observation["anchor"], dict) else observation["anchor"],
+                op=observation["op"],
+                side=observation["side"],
+                ops_spent=ops_spent,
+            )
+        if kind == "org_strategy_replay":
+            sid = observation.get("strategy_id")
+            for strat in self.strategies.values():
+                if strat.strategy_id == sid:
+                    if not verified:
+                        strat.support_count = max(0, strat.support_count - 1)
+                        strat.failure_count += 1
+                        if strat.support_count < 2 and strat.epistemic_status == "supported":
+                            strat.epistemic_status = "hypothesis"
+                    return strat
+        return None
 
     def candidates_for(self, domain: str, arity: int, context_tag: str) -> list[OrgStrategy]:
         out = [
