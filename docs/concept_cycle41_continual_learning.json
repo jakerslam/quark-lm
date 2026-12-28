@@ -1,0 +1,144 @@
+{
+  "experiment": "cycle41_persistent_continual_learning",
+  "checkpoints": [
+    0,
+    10,
+    30,
+    60
+  ],
+  "seeds": [
+    11,
+    12,
+    13
+  ],
+  "summary": [
+    {
+      "condition": "A_fresh",
+      "episodes": 0,
+      "mean_acc": 0.3333,
+      "mean_evals": 2050,
+      "mean_ops": 66936,
+      "mean_acq_ok": 0
+    },
+    {
+      "condition": "A_fresh",
+      "episodes": 10,
+      "mean_acc": 0.3333,
+      "mean_evals": 2050,
+      "mean_ops": 66936,
+      "mean_acq_ok": 0
+    },
+    {
+      "condition": "A_fresh",
+      "episodes": 30,
+      "mean_acc": 0.3333,
+      "mean_evals": 2050,
+      "mean_ops": 66936,
+      "mean_acq_ok": 0
+    },
+    {
+      "condition": "A_fresh",
+      "episodes": 60,
+      "mean_acc": 0.3333,
+      "mean_evals": 2050,
+      "mean_ops": 66936,
+      "mean_acq_ok": 0
+    },
+    {
+      "condition": "B_frozen_10",
+      "episodes": 0,
+      "mean_acc": 0.3333,
+      "mean_evals": 2050,
+      "mean_ops": 66936,
+      "mean_acq_ok": 0
+    },
+    {
+      "condition": "B_frozen_10",
+      "episodes": 10,
+      "mean_acc": 1.0,
+      "mean_evals": 63.3,
+      "mean_ops": 1774,
+      "mean_acq_ok": 9.7
+    },
+    {
+      "condition": "B_frozen_10",
+      "episodes": 30,
+      "mean_acc": 1.0,
+      "mean_evals": 63.3,
+      "mean_ops": 1774,
+      "mean_acq_ok": 9.7
+    },
+    {
+      "condition": "B_frozen_10",
+      "episodes": 60,
+      "mean_acc": 1.0,
+      "mean_evals": 63.3,
+      "mean_ops": 1774,
+      "mean_acq_ok": 9.7
+    },
+    {
+      "condition": "C_continual_diversity",
+      "episodes": 0,
+      "mean_acc": 0.3333,
+      "mean_evals": 2050,
+      "mean_ops": 66936,
+      "mean_acq_ok": 0
+    },
+    {
+      "condition": "C_continual_diversity",
+      "episodes": 10,
+      "mean_acc": 1.0,
+      "mean_evals": 63.3,
+      "mean_ops": 1774,
+      "mean_acq_ok": 9.7
+    },
+    {
+      "condition": "C_continual_diversity",
+      "episodes": 30,
+      "mean_acc": 1.0,
+      "mean_evals": 65.3,
+      "mean_ops": 1922,
+      "mean_acq_ok": 29.7
+    },
+    {
+      "condition": "C_continual_diversity",
+      "episodes": 60,
+      "mean_acc": 1.0,
+      "mean_evals": 65.3,
+      "mean_ops": 1922,
+      "mean_acq_ok": 59.7
+    },
+    {
+      "condition": "D_continual_prop_index",
+      "episodes": 0,
+      "mean_acc": 0.3333,
+      "mean_evals": 2050,
+      "mean_ops": 66936,
+      "mean_acq_ok": 0
+    },
+    {
+      "condition": "D_continual_prop_index",
+      "episodes": 10,
+      "mean_acc": 1.0,
+      "mean_evals": 63.3,
+      "mean_ops": 1694,
+      "mean_acq_ok": 9.7
+    },
+    {
+      "condition": "D_continual_prop_index",
+      "episodes": 30,
+      "mean_acc": 1.0,
+      "mean_evals": 65.3,
+      "mean_ops": 1782,
+      "mean_acq_ok": 29.7
+    },
+    {
+      "condition": "D_continual_prop_index",
+      "episodes": 60,
+      "mean_acc": 1.0,
+      "mean_evals": 65.3,
+      "mean_ops": 1782,
+      "mean_acq_ok": 59.7
+    }
+  ]
+}

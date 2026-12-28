@@ -151,6 +151,7 @@ class UnifiedScheduler:
         goal_directed_complement: bool = False,
         retrieval_rounds: int = 1,
         use_higher_order: bool = False,
+        property_index: Any = None,
     ) -> None:
         self.lib = lib
         self.domains = domains or {}
@@ -170,6 +171,7 @@ class UnifiedScheduler:
         self.goal_directed_complement = goal_directed_complement
         self.retrieval_rounds = max(1, retrieval_rounds)
         self.use_higher_order = use_higher_order
+        self.property_index = property_index
         self._memo: dict[Any, Any] | None = None
         self._cost_memo: dict[Any, int] | None = None
 
@@ -477,6 +479,29 @@ class UnifiedScheduler:
             if complement_ran or not self.goal_directed_complement or self.lib is None or not demos:
                 return None
             complement_ran = True
+            # Cycle 41: Try O(1)-per-candidate exact polynomial complement lookup first!
+            if self.property_index is not None and domain == "number" and names:
+                for vname in names:
+                    match, pstats = self.property_index.find_poly_pair(demos, vname, excluded=excluded)
+                    w.retrieved += pstats["index_entries_examined"]
+                    inv_execs += pstats["complement_lookups"]
+                    if match is not None:
+                        jop, ltid, rtid = match
+                        cand = E(jop, (E("CALL", (ltid, E("VAR", (vname,)))), E("CALL", (rtid, E("VAR", (vname,))))))
+                        w.constructed += 1
+                        w.evaluated += 1
+                        if self._eval_expr(cand, envs, domain, w) == target:
+                            trace.append({
+                                "kind": "property_index_complement_join",
+                                "op": jop,
+                                "left": ltid,
+                                "right": rtid,
+                                "index_entries_examined": pstats["index_entries_examined"],
+                                "complement_lookups": pstats["complement_lookups"],
+                                "epistemic_basis": "proven_symbolic_verified",
+                                "hit": True,
+                            })
+                            return cand
             all_eligible: list[str] = []
             if self.index and domain == "number":
                 max_limit = max(len(self.lib.tokens), 12)
@@ -575,9 +600,34 @@ class UnifiedScheduler:
                                                 return full
             return None
 
+        ho_ran = False
+        ho_trigger = min(48, max(12, w.limit // 8))
+
+        def _try_ho_wave() -> E | None:
+            nonlocal ho_ran
+            if ho_ran or not self.use_higher_order or self.lib is None or domain != "number":
+                return None
+            if w.evaluated >= w.limit or w.spent() >= w.primitive_limit:
+                return None
+            ho_ran = True
+            from concept.tokens.higher_order import bind_higher_order_autonomously
+            ho_expr, ho_trace = bind_higher_order_autonomously(
+                self.lib, self.domains, demos, names, w,
+                excluded=excluded, memo=self._memo, eval_max_depth=self.eval_max_depth,
+            )
+            if ho_expr is not None:
+                if ho_trace:
+                    trace.append({"kind": "higher_order_bound", **ho_trace, "hit": True})
+                return ho_expr
+            return None
+
         step_idx = 0
         inv_execs = 0
         while (prim_heap or acq_heap) and w.evaluated < w.limit and w.spent() < w.primitive_limit:
+            if self.use_higher_order and not ho_ran and w.evaluated >= ho_trigger:
+                h_expr = _try_ho_wave()
+                if h_expr is not None:
+                    return self._finish(h_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace)
             if self.goal_directed_complement and not complement_ran and w.evaluated >= complement_trigger:
                 c_expr = _try_complement_wave()
                 if c_expr is not None:
@@ -737,17 +787,10 @@ class UnifiedScheduler:
             if c_expr is not None:
                 return self._finish(c_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits + 1, queue_peak, t_sched, t_start, trace)
 
-        # Cycle 40: Autonomous higher-order abstraction selection & callable binding
-        if self.use_higher_order and self.lib is not None and domain == "number" and w.evaluated < w.limit and w.spent() < w.primitive_limit:
-            from concept.tokens.higher_order import bind_higher_order_autonomously
-            ho_expr, ho_trace = bind_higher_order_autonomously(
-                self.lib, self.domains, demos, names, w,
-                excluded=excluded, memo=self._memo, eval_max_depth=self.eval_max_depth,
-            )
-            if ho_expr is not None:
-                if ho_trace:
-                    trace.append({"kind": "higher_order_bound", **ho_trace, "hit": True})
-                return self._finish(ho_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace)
+        # Cycle 40/41: If agenda exited early before trigger, run HO wave once
+        h_expr = _try_ho_wave()
+        if h_expr is not None:
+            return self._finish(h_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace)
 
         return self._finish(None, False, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace)
 

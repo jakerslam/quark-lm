@@ -1795,6 +1795,39 @@ class TestQuarkConcept(unittest.TestCase):
             dag["causal_ablations_H"]["without_G"]["evals"],
         )
 
+    def test_autoresearch_cycle41_property_index_accounting_and_anti_unify(self) -> None:
+        from concept.benchmarks.autoresearch_cycle41 import (
+            run_clean_pre_acq_ablations,
+            run_higher_order_audit,
+        )
+        from concept.tokens.anti_unify import ExprNode as E
+        from concept.tokens.higher_order import anti_unify_higher_order
+        from concept.tokens.property_index import derive_exact_poly
+
+        # 1. Exact symbolic polynomial derivation rejects division
+        self.assertIsNotNone(derive_exact_poly(E("MUL", (E("ADD", (E("VAR", ("x",)), 1)), E("ADD", (E("VAR", ("x",)), 1)))), "x"))
+        self.assertIsNone(derive_exact_poly(E("DIV", (1, E("ADD", (E("VAR", ("x",)), 2)))), "x"))
+
+        # 2. Recursive typed anti-unification generalizes novel shapes & preserves repeated callables
+        e1 = E("ADD", (E("CALL", ("tok:A", E("VAR", ("x",)))), E("MUL", (E("CALL", ("tok:B", E("VAR", ("x",)))), 2))))
+        e2 = E("ADD", (E("CALL", ("tok:C", E("VAR", ("x",)))), E("MUL", (E("CALL", ("tok:D", E("VAR", ("x",)))), 2))))
+        au = anti_unify_higher_order(e1, e2)
+        self.assertIsNotNone(au)
+        self.assertEqual(au[0].pretty(), "ADD(INVOKE(?operation_0, VAR('x')), MUL(INVOKE(?operation_1, VAR('x')), 2))")
+
+        # 3. Higher-order binding charges real ops & scheduled compose_self actually executes HO token
+        audit = run_higher_order_audit()
+        self.assertTrue(audit["recursive_anti_unify_repeated_callable_ok"])
+        self.assertTrue(audit["all_nonzero_ops"])
+        self.assertTrue(any(r["scheduled_ho"]["ho_actually_used"] for r in audit["rows"]))
+
+        # 4. Clean pre-acquisition causal ablation (zero H/I contamination)
+        abl = run_clean_pre_acq_ablations()["ablations"]
+        self.assertTrue(abl["complete"]["ok"])
+        self.assertFalse(abl["fresh"]["ok"])
+        self.assertFalse(abl["without_A"]["ok"])
+        self.assertLess(abl["complete"]["evals"], abl["without_G"]["evals"])
+
 
 if __name__ == "__main__":
     unittest.main()

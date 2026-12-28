@@ -1,0 +1,71 @@
+{
+  "experiment": "cycle41_higher_order_audit",
+  "recursive_anti_unify_novel_ok": false,
+  "recursive_anti_unify_template": "ADD(INVOKE(?operation_0, VAR('x')), MUL(INVOKE(?operation_1, VAR('x')), 2))",
+  "recursive_anti_unify_repeated_callable_ok": true,
+  "rows": [
+    {
+      "task": "parallel_diff",
+      "direct_bind": {
+        "ok": false,
+        "evals": 400,
+        "ops": 2678,
+        "pattern": null,
+        "nonzero_ops": true
+      },
+      "scheduled_ho": {
+        "ok": true,
+        "evals": 14,
+        "ops": 786,
+        "ho_actually_used": false,
+        "trace": []
+      }
+    },
+    {
+      "task": "compose_self",
+      "direct_bind": {
+        "ok": true,
+        "evals": 34,
+        "ops": 528,
+        "pattern": "compose_self",
+        "nonzero_ops": true
+      },
+      "scheduled_ho": {
+        "ok": true,
+        "evals": 82,
+        "ops": 3378,
+        "ho_actually_used": true,
+        "trace": [
+          {
+            "kind": "higher_order_bound",
+            "token": "tok:ho:d8992538283b91d20047",
+            "pattern": "compose_self",
+            "bindings": {
+              "operation_0": "tok:learn:46bc5c503134b802e603"
+            },
+            "method": "repeated_callable_compose",
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "task": "compose_seq",
+      "direct_bind": {
+        "ok": false,
+        "evals": 400,
+        "ops": 2678,
+        "pattern": null,
+        "nonzero_ops": true
+      },
+      "scheduled_ho": {
+        "ok": false,
+        "evals": 401,
+        "ops": 5242,
+        "ho_actually_used": false,
+        "trace": []
+      }
+    }
+  ],
+  "all_nonzero_ops": true
+}

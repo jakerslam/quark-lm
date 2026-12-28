@@ -1,0 +1,40 @@
+{
+  "experiment": "cycle41_isolation_ablation",
+  "summary": {
+    "A_diversity_no_memo": {
+      "verified": "6/12",
+      "candidates": 4030,
+      "operations": 205302,
+      "retrieved": 276,
+      "ms": 545.14
+    },
+    "B_diversity_memo": {
+      "verified": "9/12",
+      "candidates": 3519,
+      "operations": 134895,
+      "retrieved": 276,
+      "ms": 297.64
+    },
+    "C_complement_no_memo": {
+      "verified": "12/12",
+      "candidates": 842,
+      "operations": 35598,
+      "retrieved": 1266,
+      "ms": 97.54
+    },
+    "D_complement_memo": {
+      "verified": "12/12",
+      "candidates": 789,
+      "operations": 29436,
+      "retrieved": 1176,
+      "ms": 83.24
+    },
+    "E_prop_index_memo": {
+      "verified": "12/12",
+      "candidates": 732,
+      "operations": 24654,
+      "retrieved": 366,
+      "ms": 76.69
+    }
+  }
+}

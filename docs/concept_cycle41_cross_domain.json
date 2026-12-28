@@ -1,0 +1,21 @@
+{
+  "experiment": "cycle41_cross_domain",
+  "rational": {
+    "exact_eval_ok": true,
+    "div_by_zero_rejected": true,
+    "excluded_from_poly_index": true
+  },
+  "boolean": {
+    "solved": true,
+    "expr": "OR(VAR('a'), VAR('b'))",
+    "evals": 8,
+    "ops": 24
+  },
+  "two_var_ho": {
+    "discovered": 1,
+    "solved": true,
+    "evals": 5,
+    "ops": 120,
+    "method": "cross_arg_complement_lookup"
+  }
+}

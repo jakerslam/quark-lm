@@ -1,0 +1,203 @@
+{
+  "experiment": "cycle41_property_index_scaling",
+  "rows": [
+    {
+      "n": 10,
+      "mode": "diversity_only",
+      "solved": true,
+      "both": true,
+      "evals": 11,
+      "ops": 336,
+      "retrieved": 20,
+      "solve_ms": 1.38,
+      "index_build_ms": 0.0
+    },
+    {
+      "n": 10,
+      "mode": "cycle40_complement",
+      "solved": true,
+      "both": true,
+      "evals": 11,
+      "ops": 336,
+      "retrieved": 20,
+      "solve_ms": 1.12,
+      "index_build_ms": 0.0
+    },
+    {
+      "n": 10,
+      "mode": "cycle41_property_index",
+      "solved": true,
+      "both": true,
+      "evals": 11,
+      "ops": 336,
+      "retrieved": 20,
+      "solve_ms": 1.14,
+      "index_build_ms": 0.11
+    },
+    {
+      "n": 30,
+      "mode": "diversity_only",
+      "solved": false,
+      "both": false,
+      "evals": 400,
+      "ops": 20100,
+      "retrieved": 23,
+      "solve_ms": 44.01,
+      "index_build_ms": 0.0
+    },
+    {
+      "n": 30,
+      "mode": "cycle40_complement",
+      "solved": true,
+      "both": true,
+      "evals": 76,
+      "ops": 2730,
+      "retrieved": 105,
+      "solve_ms": 7.67,
+      "index_build_ms": 0.0
+    },
+    {
+      "n": 30,
+      "mode": "cycle41_property_index",
+      "solved": true,
+      "both": true,
+      "evals": 65,
+      "ops": 2166,
+      "retrieved": 29,
+      "solve_ms": 6.74,
+      "index_build_ms": 0.31
+    },
+    {
+      "n": 100,
+      "mode": "diversity_only",
+      "solved": false,
+      "both": false,
+      "evals": 400,
+      "ops": 20388,
+      "retrieved": 23,
+      "solve_ms": 45.57,
+      "index_build_ms": 0.0
+    },
+    {
+      "n": 100,
+      "mode": "cycle40_complement",
+      "solved": true,
+      "both": true,
+      "evals": 150,
+      "ops": 6834,
+      "retrieved": 245,
+      "solve_ms": 17.04,
+      "index_build_ms": 0.0
+    },
+    {
+      "n": 100,
+      "mode": "cycle41_property_index",
+      "solved": true,
+      "both": true,
+      "evals": 65,
+      "ops": 2274,
+      "retrieved": 41,
+      "solve_ms": 7.13,
+      "index_build_ms": 1.08
+    },
+    {
+      "n": 300,
+      "mode": "diversity_only",
+      "solved": false,
+      "both": false,
+      "evals": 400,
+      "ops": 20460,
+      "retrieved": 23,
+      "solve_ms": 48.03,
+      "index_build_ms": 0.0
+    },
+    {
+      "n": 300,
+      "mode": "cycle40_complement",
+      "solved": true,
+      "both": true,
+      "evals": 242,
+      "ops": 11838,
+      "retrieved": 645,
+      "solve_ms": 29.56,
+      "index_build_ms": 0.0
+    },
+    {
+      "n": 300,
+      "mode": "cycle41_property_index",
+      "solved": true,
+      "both": true,
+      "evals": 65,
+      "ops": 2310,
+      "retrieved": 211,
+      "solve_ms": 12.86,
+      "index_build_ms": 3.5
+    },
+    {
+      "n": 1000,
+      "mode": "diversity_only",
+      "solved": false,
+      "both": false,
+      "evals": 1200,
+      "ops": 66312,
+      "retrieved": 23,
+      "solve_ms": 180.59,
+      "index_build_ms": 0.0
+    },
+    {
+      "n": 1000,
+      "mode": "cycle40_complement",
+      "solved": true,
+      "both": true,
+      "evals": 1020,
+      "ops": 53886,
+      "retrieved": 2045,
+      "solve_ms": 171.94,
+      "index_build_ms": 0.0
+    },
+    {
+      "n": 1000,
+      "mode": "cycle41_property_index",
+      "solved": true,
+      "both": true,
+      "evals": 65,
+      "ops": 2346,
+      "retrieved": 92,
+      "solve_ms": 9.48,
+      "index_build_ms": 13.08
+    },
+    {
+      "n": 3000,
+      "mode": "diversity_only",
+      "solved": false,
+      "both": false,
+      "evals": 1200,
+      "ops": 66420,
+      "retrieved": 23,
+      "solve_ms": 196.9,
+      "index_build_ms": 0.0
+    },
+    {
+      "n": 3000,
+      "mode": "cycle40_complement",
+      "solved": false,
+      "both": false,
+      "evals": 1201,
+      "ops": 63618,
+      "retrieved": 6045,
+      "solve_ms": 353.59,
+      "index_build_ms": 0.0
+    },
+    {
+      "n": 3000,
+      "mode": "cycle41_property_index",
+      "solved": true,
+      "both": true,
+      "evals": 65,
+      "ops": 2346,
+      "retrieved": 2045,
+      "solve_ms": 25.67,
+      "index_build_ms": 39.04
+    }
+  ]
+}

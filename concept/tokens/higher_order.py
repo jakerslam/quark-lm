@@ -282,6 +282,63 @@ def discover_higher_order(
     return discovered
 
 
+def anti_unify_higher_order(expr_a: E, expr_b: E) -> tuple[E, tuple[str, ...], dict[str, Any], dict[str, Any]] | None:
+    """Recursive typed anti-unification of two expressions into a higher-order skeleton.
+
+    Preserves shared operators, constants, repeated argument identities, and repeated
+    callable identities WITHOUT requiring predefined pattern templates.
+    Example:
+      ADD(CALL(A, x), MUL(CALL(B, x), 2))  and  ADD(CALL(C, x), MUL(CALL(D, x), 2))
+      -> ADD(INVOKE(?operation_0, ?arg_0), MUL(INVOKE(?operation_1, ?arg_0), 2))
+    """
+    call_pair_map: dict[tuple[str, str], str] = {}
+    val_pair_map: dict[tuple[Any, Any], str] = {}
+    call_params: list[str] = []
+    val_params: list[str] = []
+    bind_a: dict[str, Any] = {}
+    bind_b: dict[str, Any] = {}
+
+    def _au(a: Any, b: Any) -> Any:
+        if _node_key(a) == _node_key(b) and not isinstance(a, E):
+            if isinstance(a, P):
+                pair = (_node_key(a), _node_key(b))
+                if pair not in val_pair_map:
+                    pname = f"arg_{len(val_pair_map)}"
+                    val_pair_map[pair] = pname
+                    val_params.append(pname)
+                    bind_a[pname] = a
+                    bind_b[pname] = b
+                return P(val_pair_map[pair], a.param_type)
+            return a
+        if isinstance(a, E) and isinstance(b, E) and a.op == b.op and len(a.args) == len(b.args):
+            if a.op in ("CALL", "INVOKE") and a.args and isinstance(a.args[0], str) and isinstance(b.args[0], str):
+                pair = (a.args[0], b.args[0])
+                if pair not in call_pair_map:
+                    pname = f"operation_{len(call_pair_map)}"
+                    call_pair_map[pair] = pname
+                    call_params.append(pname)
+                    bind_a[pname] = a.args[0]
+                    bind_b[pname] = b.args[0]
+                op_param = P(call_pair_map[pair], "callable")
+                rest = tuple(_au(x, y) for x, y in zip(a.args[1:], b.args[1:]))
+                return E("INVOKE", (op_param, *rest))
+            return E(a.op, tuple(_au(x, y) for x, y in zip(a.args, b.args)))
+        pair = (_node_key(a), _node_key(b))
+        if pair not in val_pair_map:
+            pname = f"arg_{len(val_pair_map)}"
+            val_pair_map[pair] = pname
+            val_params.append(pname)
+            bind_a[pname] = a
+            bind_b[pname] = b
+        return P(val_pair_map[pair], "number")
+
+    tpl = _au(expr_a, expr_b)
+    if not call_params or not isinstance(tpl, E):
+        return None
+    params = tuple(val_params + call_params)
+    return tpl, params, bind_a, bind_b
+
+
 def _eligible_unary_tokens(lib: Any, domains: dict[str, str], excluded: frozenset[str]) -> list[str]:
     """Return all validated, non-higher-order unary numeric tokens eligible for binding."""
     def _ok(tid: str, stack: frozenset[str] = frozenset()) -> bool:
@@ -345,24 +402,36 @@ def bind_higher_order_autonomously(
 
     if not ho_tokens:
         return None, None
+    # Prioritize more-constrained templates (fewer free callable params, e.g. compose_self before compose_seq)
+    ho_tokens.sort(key=lambda item: (len(item[2]), len(item[3]), item[0]))
 
     unary_ids = _eligible_unary_tokens(lib, domains, excluded)
     if not unary_ids:
         return None, None
 
     # Build contextual unary behavior bank per input variable name (keeps alternatives!)
+    # Every eval_math_expr call passes _on_op=work.operation and enforces resource budgets!
     banks: dict[str, dict[tuple[Fraction, ...], list[str]]] = {}
     outputs_by_var_tid: dict[tuple[str, str], tuple[Fraction, ...]] = {}
     for vname in names:
         vbank: dict[tuple[Fraction, ...], list[str]] = defaultdict(list)
         for tid in unary_ids:
+            if work.evaluated >= work.limit or work.spent() >= work.primitive_limit:
+                break
             work.retrieved += 1
             work.retrieved_ids.append(tid)
+            work.constructed += 1
+            work.evaluated += 1
             vals = []
             ok = True
             for e in envs:
-                work.charge()
-                r = eval_math_expr(E("CALL", (tid, e[vname])), e, lib, _max_depth=eval_max_depth, _memo=memo)
+                if work.spent() >= work.primitive_limit:
+                    ok = False
+                    break
+                r = eval_math_expr(
+                    E("CALL", (tid, e[vname])), e, lib,
+                    _max_depth=eval_max_depth, _on_op=work.operation, _memo=memo,
+                )
                 if isinstance(r, MathError) or not isinstance(r, Fraction):
                     ok = False
                     break
@@ -375,10 +444,17 @@ def bind_higher_order_autonomously(
         banks[vname] = vbank
 
     def _verify_ho_expr(expr: E) -> bool:
+        if work.evaluated >= work.limit or work.spent() >= work.primitive_limit:
+            return False
+        work.constructed += 1
         work.evaluated += 1
         for e, expected in zip(envs, target):
-            work.charge()
-            r = eval_math_expr(expr, e, lib, _max_depth=eval_max_depth, _memo=memo)
+            if work.spent() >= work.primitive_limit:
+                return False
+            r = eval_math_expr(
+                expr, e, lib,
+                _max_depth=eval_max_depth, _on_op=work.operation, _memo=memo,
+            )
             if isinstance(r, MathError) or r != expected:
                 return False
         return True
