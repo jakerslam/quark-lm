@@ -1,0 +1,56 @@
+{
+  "fresh": {
+    "total_ok": "6/36",
+    "total_work": 7737,
+    "total_evals": 3915,
+    "total_ms": 28.28,
+    "discoveries_per_1k_work": 0.775,
+    "by_wave": {
+      "0": {
+        "ok": "3/12",
+        "work": 2379,
+        "evals": 1176,
+        "ms": 8.65
+      },
+      "1": {
+        "ok": "0/12",
+        "work": 3089,
+        "evals": 1536,
+        "ms": 10.84
+      },
+      "2": {
+        "ok": "3/12",
+        "work": 2269,
+        "evals": 1203,
+        "ms": 8.79
+      }
+    }
+  },
+  "cumulative_hier_ctx": {
+    "total_ok": "15/36",
+    "total_work": 5900,
+    "total_evals": 3201,
+    "total_ms": 21.7,
+    "discoveries_per_1k_work": 2.542,
+    "by_wave": {
+      "0": {
+        "ok": "9/12",
+        "work": 1122,
+        "evals": 720,
+        "ms": 4.78
+      },
+      "1": {
+        "ok": "3/12",
+        "work": 2159,
+        "evals": 1236,
+        "ms": 8.05
+      },
+      "2": {
+        "ok": "3/12",
+        "work": 2619,
+        "evals": 1245,
+        "ms": 8.88
+      }
+    }
+  }
+}

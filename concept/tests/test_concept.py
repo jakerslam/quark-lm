@@ -2203,6 +2203,43 @@ class TestQuarkConcept(unittest.TestCase):
             osub["stream_subtraction"]["cycle52_gated"]["search_ops"],
         )
 
+    def test_autoresearch_cycle54_hierarchical_and_selective_activation(self) -> None:
+        from concept.benchmarks.autoresearch_cycle54 import (
+            run_cross_domain_logic_check,
+            run_longitudinal_compounding,
+            run_scalability_benchmark,
+        )
+        from concept.tokens.anti_unify import ExprNode as E
+        from concept.tokens.hierarchical import (
+            ContextualRelevanceStore,
+            GoalConditionedActivator,
+            HierarchicalStructureStore,
+        )
+
+        # 1. Cross-domain Boolean extraction & lossless persistence
+        cd = run_cross_domain_logic_check()
+        self.assertTrue(cd["roundtrip_ok"])
+        self.assertGreaterEqual(cd["extracted_count"], 2)
+
+        # 2. Episode-ID deduplication in ContextualRelevanceStore
+        rs = ContextualRelevanceStore()
+        self.assertTrue(rs.record_outcome("c1", "k1", contributed=True, episode_id="ep1"))
+        self.assertFalse(rs.record_outcome("c1", "k1", contributed=True, episode_id="ep1"))
+        self.assertEqual(rs.dedup_events, 1)
+
+        # 3. Sublinear relevance-first scalability retains recall=1.0 across N=100..100,000
+        sc = run_scalability_benchmark()
+        self.assertEqual(sc["10000"]["recall"], 1.0)
+        self.assertEqual(sc["100000"]["recall"], 1.0)
+        self.assertLess(sc["100000"]["scan_fraction"], 0.01)
+
+        # 4. Longitudinal 3-wave compounding outperforms fresh baseline
+        lc = run_longitudinal_compounding()
+        fresh_ok = int(lc["fresh"]["total_ok"].split("/")[0])
+        cum_ok = int(lc["cumulative_hier_ctx"]["total_ok"].split("/")[0])
+        self.assertGreater(cum_ok, fresh_ok)
+        self.assertGreater(lc["cumulative_hier_ctx"]["discoveries_per_1k_work"], lc["fresh"]["discoveries_per_1k_work"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -68,6 +68,13 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Retrieval ≠ suppression:** Removing unconditional initial gating while retaining direct, org, and requirement retrieval cuts the 12-task stream from `9,409 → 4,908` ops (`−115` ops below broad `5,023`).
 - **Index applicability is explicit:** Behavioral posting retrieval checks `applicability()` first; coordinate mismatch reports `coordinate_mismatch` rather than pretending a negative match occurred (`700 → 17,780 → 700` paired intervention).
 
+## Cycle 54 Additions — Hierarchical Intelligence & Goal-Conditioned Selective Activation
+
+- **Verified intermediate hierarchies:** `HierarchicalStructureStore` extracts canonical, deduplicated proper non-leaf dependencies from independently verified solutions across domains (arithmetic & Boolean logic), linking parent/child edges and persisting losslessly via JSON.
+- **Relevance-first, sublinear activation:** `GoalConditionedActivator` consults `ContextualRelevanceStore` (strictly learned from episode-ID deduplicated verified outcomes) *before* pulling bounded inverted-index buckets — recovering `100%` recall (`0.257 ms`, `256` scanned = `0.256%` of library) at `N = 100,000` valid structures. Without learned relevance priors, insertion-order bucket caps missed targets inserted last (`recall = 0.0`).
+- **Honest compounding boundary:** At tight budget (`64`), `F_hier_ctx_relational` (`53/162`) clearly beats `A_generic` (`30/162`), `B_improved_generic` (`45/162`), and `C_hier_random` (`13/162`), and in the 3-wave longitudinal stream `cumulative_hier_ctx` hits `15/36` (`2.542` disc/1k work) vs `fresh` `6/36` (`0.775`). At larger budget (`256`), however, `B_improved_generic` (`84/162`) still edges out `D/E` (`81/162`) and `F` (`78/162`), and coarse contextual keys alone did not yet separate `E` from fixed prior `D`.
+
+
 
 
 

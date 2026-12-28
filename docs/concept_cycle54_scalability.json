@@ -1,0 +1,42 @@
+{
+  "100": {
+    "total_structures": 100,
+    "build_ms": 0.39,
+    "query_median_ms": 0.0212,
+    "candidates_scanned": 12,
+    "scan_fraction": 0.12,
+    "recall": 1.0,
+    "precision": 0.5,
+    "linear_scan_ms": 0.0099
+  },
+  "1000": {
+    "total_structures": 1000,
+    "build_ms": 4.22,
+    "query_median_ms": 0.0833,
+    "candidates_scanned": 102,
+    "scan_fraction": 0.102,
+    "recall": 1.0,
+    "precision": 0.5,
+    "linear_scan_ms": 0.0637
+  },
+  "10000": {
+    "total_structures": 10000,
+    "build_ms": 43.31,
+    "query_median_ms": 0.1725,
+    "candidates_scanned": 256,
+    "scan_fraction": 0.0256,
+    "recall": 1.0,
+    "precision": 0.5,
+    "linear_scan_ms": 0.7163
+  },
+  "100000": {
+    "total_structures": 100000,
+    "build_ms": 705.06,
+    "query_median_ms": 0.2572,
+    "candidates_scanned": 256,
+    "scan_fraction": 0.00256,
+    "recall": 1.0,
+    "precision": 0.5,
+    "linear_scan_ms": null
+  }
+}

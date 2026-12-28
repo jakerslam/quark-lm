@@ -1,0 +1,250 @@
+{
+  "cycle": 54,
+  "hierarchical_tournament": {
+    "seed_meta": {
+      "61": {
+        "sources_verified": 7,
+        "pool_size": 25,
+        "distractors_injected": 20,
+        "build_ops": 340,
+        "build_ms": 54.1,
+        "persistence_roundtrip_ok": true
+      },
+      "62": {
+        "sources_verified": 7,
+        "pool_size": 26,
+        "distractors_injected": 20,
+        "build_ops": 340,
+        "build_ms": 53.27,
+        "persistence_roundtrip_ok": true
+      },
+      "63": {
+        "sources_verified": 7,
+        "pool_size": 30,
+        "distractors_injected": 20,
+        "build_ops": 440,
+        "build_ms": 66.57,
+        "persistence_roundtrip_ok": true
+      }
+    },
+    "results": {
+      "64": {
+        "A_generic_var_first": {
+          "ok": 30,
+          "total": 162,
+          "work": 16988,
+          "evals": 9474,
+          "ms": 58.76,
+          "scanned": 0
+        },
+        "B_improved_generic": {
+          "ok": 45,
+          "total": 162,
+          "work": 16520,
+          "evals": 9075,
+          "ms": 55.44,
+          "scanned": 0
+        },
+        "C_hier_random": {
+          "ok": 13,
+          "total": 162,
+          "work": 24853,
+          "evals": 9952,
+          "ms": 59.93,
+          "scanned": 4374
+        },
+        "D_hier_fixed_rel": {
+          "ok": 52,
+          "total": 162,
+          "work": 20179,
+          "evals": 8818,
+          "ms": 65.5,
+          "scanned": 1658
+        },
+        "E_hier_contextual": {
+          "ok": 52,
+          "total": 162,
+          "work": 20181,
+          "evals": 8818,
+          "ms": 65.62,
+          "scanned": 1658
+        },
+        "F_hier_ctx_relational": {
+          "ok": 53,
+          "total": 162,
+          "work": 19712,
+          "evals": 8706,
+          "ms": 63.12,
+          "scanned": 1658
+        }
+      },
+      "256": {
+        "A_generic_var_first": {
+          "ok": 66,
+          "total": 162,
+          "work": 61784,
+          "evals": 31161,
+          "ms": 204.54,
+          "scanned": 0
+        },
+        "B_improved_generic": {
+          "ok": 84,
+          "total": 162,
+          "work": 55952,
+          "evals": 28005,
+          "ms": 184.64,
+          "scanned": 0
+        },
+        "C_hier_random": {
+          "ok": 27,
+          "total": 162,
+          "work": 102708,
+          "evals": 37730,
+          "ms": 247.94,
+          "scanned": 4374
+        },
+        "D_hier_fixed_rel": {
+          "ok": 81,
+          "total": 162,
+          "work": 65502,
+          "evals": 27045,
+          "ms": 212.14,
+          "scanned": 1658
+        },
+        "E_hier_contextual": {
+          "ok": 81,
+          "total": 162,
+          "work": 65497,
+          "evals": 27043,
+          "ms": 212.08,
+          "scanned": 1658
+        },
+        "F_hier_ctx_relational": {
+          "ok": 78,
+          "total": 162,
+          "work": 56943,
+          "evals": 26814,
+          "ms": 190.86,
+          "scanned": 1658
+        }
+      }
+    },
+    "failure_autopsy_on_F": {
+      "64": {
+        "budget_or_availability_gap": 81,
+        "ranking_or_activation_miss": 28
+      },
+      "256": {
+        "representation_or_depth_gap": 71,
+        "ranking_or_activation_miss": 13
+      }
+    }
+  },
+  "scalability": {
+    "100": {
+      "total_structures": 100,
+      "build_ms": 0.39,
+      "query_median_ms": 0.0212,
+      "candidates_scanned": 12,
+      "scan_fraction": 0.12,
+      "recall": 1.0,
+      "precision": 0.5,
+      "linear_scan_ms": 0.0099
+    },
+    "1000": {
+      "total_structures": 1000,
+      "build_ms": 4.22,
+      "query_median_ms": 0.0833,
+      "candidates_scanned": 102,
+      "scan_fraction": 0.102,
+      "recall": 1.0,
+      "precision": 0.5,
+      "linear_scan_ms": 0.0637
+    },
+    "10000": {
+      "total_structures": 10000,
+      "build_ms": 43.31,
+      "query_median_ms": 0.1725,
+      "candidates_scanned": 256,
+      "scan_fraction": 0.0256,
+      "recall": 1.0,
+      "precision": 0.5,
+      "linear_scan_ms": 0.7163
+    },
+    "100000": {
+      "total_structures": 100000,
+      "build_ms": 705.06,
+      "query_median_ms": 0.2572,
+      "candidates_scanned": 256,
+      "scan_fraction": 0.00256,
+      "recall": 1.0,
+      "precision": 0.5,
+      "linear_scan_ms": null
+    }
+  },
+  "longitudinal_compounding": {
+    "fresh": {
+      "total_ok": "6/36",
+      "total_work": 7737,
+      "total_evals": 3915,
+      "total_ms": 28.28,
+      "discoveries_per_1k_work": 0.775,
+      "by_wave": {
+        "0": {
+          "ok": "3/12",
+          "work": 2379,
+          "evals": 1176,
+          "ms": 8.65
+        },
+        "1": {
+          "ok": "0/12",
+          "work": 3089,
+          "evals": 1536,
+          "ms": 10.84
+        },
+        "2": {
+          "ok": "3/12",
+          "work": 2269,
+          "evals": 1203,
+          "ms": 8.79
+        }
+      }
+    },
+    "cumulative_hier_ctx": {
+      "total_ok": "15/36",
+      "total_work": 5900,
+      "total_evals": 3201,
+      "total_ms": 21.7,
+      "discoveries_per_1k_work": 2.542,
+      "by_wave": {
+        "0": {
+          "ok": "9/12",
+          "work": 1122,
+          "evals": 720,
+          "ms": 4.78
+        },
+        "1": {
+          "ok": "3/12",
+          "work": 2159,
+          "evals": 1236,
+          "ms": 8.05
+        },
+        "2": {
+          "ok": "3/12",
+          "work": 2619,
+          "evals": 1245,
+          "ms": 8.88
+        }
+      }
+    }
+  },
+  "cross_domain_logic": {
+    "extracted_count": 3,
+    "keys": [
+      "AND(VAR('a'), VAR('b'))",
+      "NOT(AND(VAR('a'), VAR('b')))",
+      "OR(VAR('a'), VAR('b'))"
+    ],
+    "roundtrip_ok": true
+  }
+}
