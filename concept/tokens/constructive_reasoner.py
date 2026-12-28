@@ -435,6 +435,7 @@ class Constructor:
 class ConsolidatingLearner:
     """Promote independently verified, distinct programs into the shared token graph."""
     def __init__(self, graph=None, *, incremental=False):
+        self.incremental = incremental
         self.graph = graph or RecursiveLibrary()
         from concept.quantitative.behavior_index import BehaviorIndex
         self.index = BehaviorIndex(self.graph.lib)
@@ -454,6 +455,8 @@ class ConsolidatingLearner:
                 return P("arg" + str(names.index(n.name)), n.param_type)
             if isinstance(n, E):
                 return E(n.op, tuple(_canon_rename(a) for a in n.args))
+            if type(n) is Fraction and n.denominator == 1:
+                return int(n)
             return n
         return (domain, len(names), "canonical_dag", _canon_rename(body))
 
@@ -499,19 +502,24 @@ class ConsolidatingLearner:
             "costs": self.costs,
             "index_seconds": self.index_seconds,
         }
-        return pack_recursive_library(
+        package = pack_recursive_library(
             self.graph,
             share_evidence=True,
             incremental_history=True,
             learner_metadata=metadata,
-        ).to_json()
+        )
+        if self.incremental:
+            package.payload["incremental"] = True
+        return package.to_json()
 
     @classmethod
-    def restore(cls, text, *, incremental=False, eval_max_depth=64):
+    def restore(cls, text, *, incremental=None, eval_max_depth=64):
         """Restore schema v32 canonical DAG packages OR explicitly migrate legacy Cycle 30 packages."""
         import json
         from concept.tokens.canonical_dag import SCHEMA_VERSION, unpack_recursive_library
         raw = json.loads(text)
+        if incremental is None:
+            incremental = raw.get("incremental", False)
         if raw.get("v") == SCHEMA_VERSION:
             graph, metadata = unpack_recursive_library(
                 raw, return_metadata=True, incremental=incremental, eval_max_depth=eval_max_depth
@@ -561,7 +569,11 @@ class ConsolidatingLearner:
         return out
 
     def promote(self, identity, expr, names, held, domain="number", *,
-                incremental=False, eval_max_depth=64, memoize=False):
+                incremental=None, eval_max_depth=64, memoize=False):
+        if incremental is None:
+            incremental = self.incremental
+        if len(set(names)) != len(names):
+            raise ValueError("duplicate_parameters")
         t = time.perf_counter()
         def charge(op, depth):
             self.costs["validation_calls" if op == "CALL" else "validation_primitive_ops"] += 1
@@ -582,6 +594,10 @@ class ConsolidatingLearner:
         self.seconds["validation"] += time.perf_counter()-t
         if not valid: return None
         t = time.perf_counter()
+        self.graph.validate_tree(body,domain,set(names))
+        if incremental != self.incremental:
+            self.rebuild_implementations(incremental=incremental)
+            self.incremental = incremental
         if incremental:
             signature = self._canonical_dag_key(body, tuple(names), domain)
         else:
@@ -596,7 +612,7 @@ class ConsolidatingLearner:
             self.seconds["promotion"] += time.perf_counter()-t
             return None
         if incremental:
-            ident = "tok:learn:" + digest((tuple(names), body, domain))
+            ident = "tok:learn:" + digest(signature)
         else:
             expanded = self.graph.expand(body)
             ident = "tok:learn:" + digest((tuple(names), expanded, domain))
@@ -636,6 +652,6 @@ class ConsolidatingLearner:
         result = self.graph.factor(max_new=1)
         if result["promoted"]:
             self.refresh()
-            self.rebuild_implementations()
+            self.rebuild_implementations(incremental=self.incremental)
         self.seconds["consolidation"] += time.perf_counter()-t
         return result

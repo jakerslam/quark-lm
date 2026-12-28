@@ -1,0 +1,1454 @@
+{
+  "affine": {
+    "ids": [
+      "tok:learn:515670a7208f7a9f58ab",
+      "tok:learn:23a6474c600fc967bfac",
+      "tok:learn:d6054ca82bbd0345ffdd",
+      "tok:learn:66c7f613c6522c9efca5"
+    ],
+    "results": [
+      {
+        "seed": 41,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "scheduler",
+        "correct": true,
+        "operations": 1476,
+        "candidates": 15,
+        "calls": [
+          "tok:learn:23a6474c600fc967bfac",
+          "tok:learn:515670a7208f7a9f58ab"
+        ],
+        "ms": 4.240999987814575
+      },
+      {
+        "seed": 41,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 624,
+        "candidates": 15,
+        "calls": [
+          "tok:learn:23a6474c600fc967bfac",
+          "tok:learn:515670a7208f7a9f58ab"
+        ],
+        "ms": 1.5874159871600568
+      },
+      {
+        "seed": 41,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1440,
+        "candidates": 33,
+        "calls": [],
+        "ms": 3.543541010003537
+      },
+      {
+        "seed": 41,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1440,
+        "candidates": 33,
+        "calls": [],
+        "ms": 4.189166997093707
+      },
+      {
+        "seed": 41,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "scheduler",
+        "correct": true,
+        "operations": 1836,
+        "candidates": 17,
+        "calls": [
+          "tok:learn:66c7f613c6522c9efca5",
+          "tok:learn:d6054ca82bbd0345ffdd"
+        ],
+        "ms": 4.843999980948865
+      },
+      {
+        "seed": 41,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 1482,
+        "candidates": 34,
+        "calls": [
+          "tok:learn:66c7f613c6522c9efca5",
+          "tok:learn:d6054ca82bbd0345ffdd"
+        ],
+        "ms": 4.134416987653822
+      },
+      {
+        "seed": 41,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1428,
+        "candidates": 33,
+        "calls": [],
+        "ms": 4.159333999268711
+      },
+      {
+        "seed": 41,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1434,
+        "candidates": 33,
+        "calls": [],
+        "ms": 3.9606669452041388
+      },
+      {
+        "seed": 41,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "scheduler",
+        "correct": true,
+        "operations": 1650,
+        "candidates": 16,
+        "calls": [
+          "tok:learn:515670a7208f7a9f58ab",
+          "tok:learn:66c7f613c6522c9efca5"
+        ],
+        "ms": 3.8637079996988177
+      },
+      {
+        "seed": 41,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 858,
+        "candidates": 20,
+        "calls": [
+          "tok:learn:515670a7208f7a9f58ab",
+          "tok:learn:66c7f613c6522c9efca5"
+        ],
+        "ms": 2.7639170293696225
+      },
+      {
+        "seed": 41,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1440,
+        "candidates": 33,
+        "calls": [],
+        "ms": 2.966500003822148
+      },
+      {
+        "seed": 41,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1434,
+        "candidates": 33,
+        "calls": [],
+        "ms": 3.984041977673769
+      },
+      {
+        "seed": 41,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "scheduler",
+        "correct": true,
+        "operations": 1830,
+        "candidates": 17,
+        "calls": [
+          "tok:learn:23a6474c600fc967bfac",
+          "tok:learn:d6054ca82bbd0345ffdd"
+        ],
+        "ms": 5.313208035659045
+      },
+      {
+        "seed": 41,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 1476,
+        "candidates": 34,
+        "calls": [
+          "tok:learn:23a6474c600fc967bfac",
+          "tok:learn:d6054ca82bbd0345ffdd"
+        ],
+        "ms": 3.783916006796062
+      },
+      {
+        "seed": 41,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1440,
+        "candidates": 33,
+        "calls": [],
+        "ms": 2.796541026327759
+      },
+      {
+        "seed": 41,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1428,
+        "candidates": 33,
+        "calls": [],
+        "ms": 4.997999989427626
+      },
+      {
+        "seed": 42,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "scheduler",
+        "correct": true,
+        "operations": 1476,
+        "candidates": 15,
+        "calls": [
+          "tok:learn:23a6474c600fc967bfac",
+          "tok:learn:515670a7208f7a9f58ab"
+        ],
+        "ms": 3.5221250145696104
+      },
+      {
+        "seed": 42,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 624,
+        "candidates": 15,
+        "calls": [
+          "tok:learn:23a6474c600fc967bfac",
+          "tok:learn:515670a7208f7a9f58ab"
+        ],
+        "ms": 1.9452909473329782
+      },
+      {
+        "seed": 42,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1440,
+        "candidates": 33,
+        "calls": [],
+        "ms": 2.789582998957485
+      },
+      {
+        "seed": 42,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1440,
+        "candidates": 33,
+        "calls": [],
+        "ms": 2.990207984112203
+      },
+      {
+        "seed": 42,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "scheduler",
+        "correct": true,
+        "operations": 1836,
+        "candidates": 17,
+        "calls": [
+          "tok:learn:66c7f613c6522c9efca5",
+          "tok:learn:d6054ca82bbd0345ffdd"
+        ],
+        "ms": 4.280499997548759
+      },
+      {
+        "seed": 42,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 1482,
+        "candidates": 34,
+        "calls": [
+          "tok:learn:66c7f613c6522c9efca5",
+          "tok:learn:d6054ca82bbd0345ffdd"
+        ],
+        "ms": 3.428708005230874
+      },
+      {
+        "seed": 42,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1428,
+        "candidates": 33,
+        "calls": [],
+        "ms": 2.800417016260326
+      },
+      {
+        "seed": 42,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1434,
+        "candidates": 33,
+        "calls": [],
+        "ms": 2.9864590032957494
+      },
+      {
+        "seed": 42,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "scheduler",
+        "correct": true,
+        "operations": 1650,
+        "candidates": 16,
+        "calls": [
+          "tok:learn:515670a7208f7a9f58ab",
+          "tok:learn:66c7f613c6522c9efca5"
+        ],
+        "ms": 3.352500032633543
+      },
+      {
+        "seed": 42,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 858,
+        "candidates": 20,
+        "calls": [
+          "tok:learn:515670a7208f7a9f58ab",
+          "tok:learn:66c7f613c6522c9efca5"
+        ],
+        "ms": 3.5942079848609865
+      },
+      {
+        "seed": 42,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1440,
+        "candidates": 33,
+        "calls": [],
+        "ms": 3.3657089807093143
+      },
+      {
+        "seed": 42,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1434,
+        "candidates": 33,
+        "calls": [],
+        "ms": 3.1335410312749445
+      },
+      {
+        "seed": 42,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "scheduler",
+        "correct": true,
+        "operations": 1830,
+        "candidates": 17,
+        "calls": [
+          "tok:learn:23a6474c600fc967bfac",
+          "tok:learn:d6054ca82bbd0345ffdd"
+        ],
+        "ms": 3.934958018362522
+      },
+      {
+        "seed": 42,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 1476,
+        "candidates": 34,
+        "calls": [
+          "tok:learn:23a6474c600fc967bfac",
+          "tok:learn:d6054ca82bbd0345ffdd"
+        ],
+        "ms": 3.5512500326149166
+      },
+      {
+        "seed": 42,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1440,
+        "candidates": 33,
+        "calls": [],
+        "ms": 2.972166985273361
+      },
+      {
+        "seed": 42,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1428,
+        "candidates": 33,
+        "calls": [],
+        "ms": 3.1855000415816903
+      },
+      {
+        "seed": 43,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "scheduler",
+        "correct": true,
+        "operations": 1476,
+        "candidates": 15,
+        "calls": [
+          "tok:learn:23a6474c600fc967bfac",
+          "tok:learn:515670a7208f7a9f58ab"
+        ],
+        "ms": 3.2522910041734576
+      },
+      {
+        "seed": 43,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 624,
+        "candidates": 15,
+        "calls": [
+          "tok:learn:23a6474c600fc967bfac",
+          "tok:learn:515670a7208f7a9f58ab"
+        ],
+        "ms": 1.7166659818030894
+      },
+      {
+        "seed": 43,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1440,
+        "candidates": 33,
+        "calls": [],
+        "ms": 3.0736670014448464
+      },
+      {
+        "seed": 43,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1440,
+        "candidates": 33,
+        "calls": [],
+        "ms": 4.243000003043562
+      },
+      {
+        "seed": 43,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "scheduler",
+        "correct": true,
+        "operations": 1836,
+        "candidates": 17,
+        "calls": [
+          "tok:learn:66c7f613c6522c9efca5",
+          "tok:learn:d6054ca82bbd0345ffdd"
+        ],
+        "ms": 4.445625003427267
+      },
+      {
+        "seed": 43,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 1482,
+        "candidates": 34,
+        "calls": [
+          "tok:learn:66c7f613c6522c9efca5",
+          "tok:learn:d6054ca82bbd0345ffdd"
+        ],
+        "ms": 3.6086660111323
+      },
+      {
+        "seed": 43,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1428,
+        "candidates": 33,
+        "calls": [],
+        "ms": 2.806417003739625
+      },
+      {
+        "seed": 43,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1434,
+        "candidates": 33,
+        "calls": [],
+        "ms": 3.064082993660122
+      },
+      {
+        "seed": 43,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "scheduler",
+        "correct": true,
+        "operations": 1650,
+        "candidates": 16,
+        "calls": [
+          "tok:learn:515670a7208f7a9f58ab",
+          "tok:learn:66c7f613c6522c9efca5"
+        ],
+        "ms": 3.7121670320630074
+      },
+      {
+        "seed": 43,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 858,
+        "candidates": 20,
+        "calls": [
+          "tok:learn:515670a7208f7a9f58ab",
+          "tok:learn:66c7f613c6522c9efca5"
+        ],
+        "ms": 2.2226250148378313
+      },
+      {
+        "seed": 43,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1440,
+        "candidates": 33,
+        "calls": [],
+        "ms": 3.1958749750629067
+      },
+      {
+        "seed": 43,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1434,
+        "candidates": 33,
+        "calls": [],
+        "ms": 3.288708976469934
+      },
+      {
+        "seed": 43,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "scheduler",
+        "correct": true,
+        "operations": 1830,
+        "candidates": 17,
+        "calls": [
+          "tok:learn:23a6474c600fc967bfac",
+          "tok:learn:d6054ca82bbd0345ffdd"
+        ],
+        "ms": 3.661333001218736
+      },
+      {
+        "seed": 43,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 1476,
+        "candidates": 34,
+        "calls": [
+          "tok:learn:23a6474c600fc967bfac",
+          "tok:learn:d6054ca82bbd0345ffdd"
+        ],
+        "ms": 5.284917016979307
+      },
+      {
+        "seed": 43,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1440,
+        "candidates": 33,
+        "calls": [],
+        "ms": 2.990792039781809
+      },
+      {
+        "seed": 43,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1428,
+        "candidates": 33,
+        "calls": [],
+        "ms": 3.072249994147569
+      }
+    ],
+    "template": "ADD(INVOKE(?operation_0, ?x), INVOKE(?operation_1, ?x))",
+    "checks": [
+      {
+        "x": -11,
+        "result": "244",
+        "correct": true,
+        "calls": [
+          "tok:composition:4c64408c19257472",
+          "tok:learn:515670a7208f7a9f58ab",
+          "tok:learn:66c7f613c6522c9efca5"
+        ]
+      },
+      {
+        "x": 19,
+        "result": "724",
+        "correct": true,
+        "calls": [
+          "tok:composition:4c64408c19257472",
+          "tok:learn:515670a7208f7a9f58ab",
+          "tok:learn:66c7f613c6522c9efca5"
+        ]
+      },
+      {
+        "x": 23,
+        "result": "1060",
+        "correct": true,
+        "calls": [
+          "tok:composition:4c64408c19257472",
+          "tok:learn:515670a7208f7a9f58ab",
+          "tok:learn:66c7f613c6522c9efca5"
+        ]
+      }
+    ]
+  },
+  "quadratic": {
+    "ids": [
+      "tok:learn:515670a7208f7a9f58ab",
+      "tok:learn:23a6474c600fc967bfac",
+      "tok:learn:d6054ca82bbd0345ffdd",
+      "tok:learn:66c7f613c6522c9efca5"
+    ],
+    "results": [
+      {
+        "seed": 41,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "scheduler",
+        "correct": true,
+        "operations": 13836,
+        "candidates": 264,
+        "calls": [
+          "tok:learn:23a6474c600fc967bfac"
+        ],
+        "ms": 46.56816698843613
+      },
+      {
+        "seed": 41,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 714,
+        "candidates": 14,
+        "calls": [
+          "tok:learn:23a6474c600fc967bfac",
+          "tok:learn:515670a7208f7a9f58ab"
+        ],
+        "ms": 3.9596660062670708
+      },
+      {
+        "seed": 41,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1800,
+        "candidates": 33,
+        "calls": [],
+        "ms": 5.94387500314042
+      },
+      {
+        "seed": 41,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1800,
+        "candidates": 33,
+        "calls": [],
+        "ms": 4.486999998334795
+      },
+      {
+        "seed": 41,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "scheduler",
+        "correct": false,
+        "operations": 20244,
+        "candidates": 400,
+        "calls": [],
+        "ms": 78.73854198260233
+      },
+      {
+        "seed": 41,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 1722,
+        "candidates": 32,
+        "calls": [
+          "tok:learn:66c7f613c6522c9efca5",
+          "tok:learn:d6054ca82bbd0345ffdd"
+        ],
+        "ms": 4.583959002047777
+      },
+      {
+        "seed": 41,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1788,
+        "candidates": 33,
+        "calls": [],
+        "ms": 6.754875008482486
+      },
+      {
+        "seed": 41,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1794,
+        "candidates": 33,
+        "calls": [],
+        "ms": 4.909290990326554
+      },
+      {
+        "seed": 41,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "scheduler",
+        "correct": true,
+        "operations": 14046,
+        "candidates": 270,
+        "calls": [
+          "tok:learn:66c7f613c6522c9efca5"
+        ],
+        "ms": 53.5853750188835
+      },
+      {
+        "seed": 41,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 834,
+        "candidates": 16,
+        "calls": [
+          "tok:learn:515670a7208f7a9f58ab",
+          "tok:learn:66c7f613c6522c9efca5"
+        ],
+        "ms": 2.5106670218519866
+      },
+      {
+        "seed": 41,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1800,
+        "candidates": 33,
+        "calls": [],
+        "ms": 7.043084013275802
+      },
+      {
+        "seed": 41,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1794,
+        "candidates": 33,
+        "calls": [],
+        "ms": 4.73466602852568
+      },
+      {
+        "seed": 41,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "scheduler",
+        "correct": false,
+        "operations": 20244,
+        "candidates": 400,
+        "calls": [],
+        "ms": 82.763165992219
+      },
+      {
+        "seed": 41,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 1716,
+        "candidates": 32,
+        "calls": [
+          "tok:learn:23a6474c600fc967bfac",
+          "tok:learn:d6054ca82bbd0345ffdd"
+        ],
+        "ms": 7.75812502251938
+      },
+      {
+        "seed": 41,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1800,
+        "candidates": 33,
+        "calls": [],
+        "ms": 8.304957998916507
+      },
+      {
+        "seed": 41,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1788,
+        "candidates": 33,
+        "calls": [],
+        "ms": 5.527375033125281
+      },
+      {
+        "seed": 42,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "scheduler",
+        "correct": true,
+        "operations": 13860,
+        "candidates": 264,
+        "calls": [
+          "tok:learn:515670a7208f7a9f58ab"
+        ],
+        "ms": 65.18341600894928
+      },
+      {
+        "seed": 42,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 714,
+        "candidates": 14,
+        "calls": [
+          "tok:learn:23a6474c600fc967bfac",
+          "tok:learn:515670a7208f7a9f58ab"
+        ],
+        "ms": 2.0854580216109753
+      },
+      {
+        "seed": 42,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1800,
+        "candidates": 33,
+        "calls": [],
+        "ms": 5.995250015985221
+      },
+      {
+        "seed": 42,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1800,
+        "candidates": 33,
+        "calls": [],
+        "ms": 9.572207985911518
+      },
+      {
+        "seed": 42,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "scheduler",
+        "correct": true,
+        "operations": 14688,
+        "candidates": 290,
+        "calls": [
+          "tok:learn:d6054ca82bbd0345ffdd"
+        ],
+        "ms": 121.38687499100342
+      },
+      {
+        "seed": 42,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 1722,
+        "candidates": 32,
+        "calls": [
+          "tok:learn:66c7f613c6522c9efca5",
+          "tok:learn:d6054ca82bbd0345ffdd"
+        ],
+        "ms": 9.539916005451232
+      },
+      {
+        "seed": 42,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1788,
+        "candidates": 33,
+        "calls": [],
+        "ms": 9.319250006228685
+      },
+      {
+        "seed": 42,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1794,
+        "candidates": 33,
+        "calls": [],
+        "ms": 8.280624984763563
+      },
+      {
+        "seed": 42,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "scheduler",
+        "correct": true,
+        "operations": 14088,
+        "candidates": 270,
+        "calls": [
+          "tok:learn:515670a7208f7a9f58ab"
+        ],
+        "ms": 92.49691595323384
+      },
+      {
+        "seed": 42,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 834,
+        "candidates": 16,
+        "calls": [
+          "tok:learn:515670a7208f7a9f58ab",
+          "tok:learn:66c7f613c6522c9efca5"
+        ],
+        "ms": 4.76366700604558
+      },
+      {
+        "seed": 42,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1800,
+        "candidates": 33,
+        "calls": [],
+        "ms": 10.633707977831364
+      },
+      {
+        "seed": 42,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1794,
+        "candidates": 33,
+        "calls": [],
+        "ms": 9.765833034180105
+      },
+      {
+        "seed": 42,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "scheduler",
+        "correct": false,
+        "operations": 20136,
+        "candidates": 400,
+        "calls": [],
+        "ms": 124.11154201254249
+      },
+      {
+        "seed": 42,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 1716,
+        "candidates": 32,
+        "calls": [
+          "tok:learn:23a6474c600fc967bfac",
+          "tok:learn:d6054ca82bbd0345ffdd"
+        ],
+        "ms": 8.690374961588532
+      },
+      {
+        "seed": 42,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1800,
+        "candidates": 33,
+        "calls": [],
+        "ms": 8.918209001421928
+      },
+      {
+        "seed": 42,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1788,
+        "candidates": 33,
+        "calls": [],
+        "ms": 8.028792042750865
+      },
+      {
+        "seed": 43,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "scheduler",
+        "correct": false,
+        "operations": 20100,
+        "candidates": 400,
+        "calls": [],
+        "ms": 127.12354102404788
+      },
+      {
+        "seed": 43,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 714,
+        "candidates": 14,
+        "calls": [
+          "tok:learn:23a6474c600fc967bfac",
+          "tok:learn:515670a7208f7a9f58ab"
+        ],
+        "ms": 3.706832998432219
+      },
+      {
+        "seed": 43,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1800,
+        "candidates": 33,
+        "calls": [],
+        "ms": 10.154917021282017
+      },
+      {
+        "seed": 43,
+        "pair": [
+          0,
+          1
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1800,
+        "candidates": 33,
+        "calls": [],
+        "ms": 8.21604102384299
+      },
+      {
+        "seed": 43,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "scheduler",
+        "correct": false,
+        "operations": 20100,
+        "candidates": 400,
+        "calls": [],
+        "ms": 120.70979096461087
+      },
+      {
+        "seed": 43,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 1722,
+        "candidates": 32,
+        "calls": [
+          "tok:learn:66c7f613c6522c9efca5",
+          "tok:learn:d6054ca82bbd0345ffdd"
+        ],
+        "ms": 5.099000001791865
+      },
+      {
+        "seed": 43,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1788,
+        "candidates": 33,
+        "calls": [],
+        "ms": 4.788249963894486
+      },
+      {
+        "seed": 43,
+        "pair": [
+          2,
+          3
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1794,
+        "candidates": 33,
+        "calls": [],
+        "ms": 4.301709006540477
+      },
+      {
+        "seed": 43,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "scheduler",
+        "correct": true,
+        "operations": 13860,
+        "candidates": 272,
+        "calls": [],
+        "ms": 47.47874999884516
+      },
+      {
+        "seed": 43,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 834,
+        "candidates": 16,
+        "calls": [
+          "tok:learn:515670a7208f7a9f58ab",
+          "tok:learn:66c7f613c6522c9efca5"
+        ],
+        "ms": 2.340375038329512
+      },
+      {
+        "seed": 43,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1800,
+        "candidates": 33,
+        "calls": [],
+        "ms": 8.688708010595292
+      },
+      {
+        "seed": 43,
+        "pair": [
+          0,
+          3
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1794,
+        "candidates": 33,
+        "calls": [],
+        "ms": 4.745791025925428
+      },
+      {
+        "seed": 43,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "scheduler",
+        "correct": false,
+        "operations": 20100,
+        "candidates": 400,
+        "calls": [],
+        "ms": 64.56054100999609
+      },
+      {
+        "seed": 43,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "pair",
+        "correct": true,
+        "operations": 1716,
+        "candidates": 32,
+        "calls": [
+          "tok:learn:23a6474c600fc967bfac",
+          "tok:learn:d6054ca82bbd0345ffdd"
+        ],
+        "ms": 4.502041963860393
+      },
+      {
+        "seed": 43,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "without_left",
+        "correct": false,
+        "operations": 1800,
+        "candidates": 33,
+        "calls": [],
+        "ms": 4.62683301884681
+      },
+      {
+        "seed": 43,
+        "pair": [
+          1,
+          2
+        ],
+        "mode": "without_right",
+        "correct": false,
+        "operations": 1788,
+        "candidates": 33,
+        "calls": [],
+        "ms": 4.540959023870528
+      }
+    ],
+    "template": "ADD(INVOKE(?operation_0, ?x), INVOKE(?operation_1, ?x))",
+    "checks": [
+      {
+        "x": -11,
+        "result": "244",
+        "correct": true,
+        "calls": [
+          "tok:composition:4c64408c19257472",
+          "tok:learn:515670a7208f7a9f58ab",
+          "tok:learn:66c7f613c6522c9efca5"
+        ]
+      },
+      {
+        "x": 19,
+        "result": "724",
+        "correct": true,
+        "calls": [
+          "tok:composition:4c64408c19257472",
+          "tok:learn:515670a7208f7a9f58ab",
+          "tok:learn:66c7f613c6522c9efca5"
+        ]
+      },
+      {
+        "x": 23,
+        "result": "1060",
+        "correct": true,
+        "calls": [
+          "tok:composition:4c64408c19257472",
+          "tok:learn:515670a7208f7a9f58ab",
+          "tok:learn:66c7f613c6522c9efca5"
+        ]
+      }
+    ]
+  }
+}
