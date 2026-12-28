@@ -1907,6 +1907,35 @@ class TestQuarkConcept(unittest.TestCase):
         # 3. Boolean partial/ambiguous/contradictory requirement semantics
         self.assertTrue(run_requirement_semantics_tests()["all_ok"])
 
+    def test_autoresearch_cycle45_contextual_and_nested_req_solver(self) -> None:
+        from concept.benchmarks.autoresearch_cycle45 import (
+            run_budget_enforcement,
+            run_exhaustive_bool_audit,
+            run_nested_composition_and_dup_arg,
+            run_partial_vec_semantics,
+            run_rational_contextual,
+        )
+
+        # 1. Non-polynomial rational weighted composition (2/(x+10) - 3/(x+20))
+        r1 = run_rational_contextual()
+        self.assertTrue(r1["ok"])
+        self.assertEqual(r1["method"], "contextual_req_propagation")
+        self.assertEqual(r1["evals"], 1)
+
+        # 2. Nested composition F(G(x)) over rational + affine + duplicate-arg consistency
+        r2 = run_nested_composition_and_dup_arg()
+        self.assertTrue(r2["ok"])
+        self.assertTrue(r2["dup_inconsistent_rejected"])
+
+        # 3. Partial UNCONSTRAINED / contradiction vector inverse semantics
+        self.assertTrue(run_partial_vec_semantics()["all_ok"])
+
+        # 4. Strict symbolic budget enforcement
+        self.assertTrue(run_budget_enforcement()["ok"])
+
+        # 5. Exhaustive Boolean truth-table audit (38 cases)
+        self.assertTrue(run_exhaustive_bool_audit()["ok"])
+
 
 if __name__ == "__main__":
     unittest.main()

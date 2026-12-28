@@ -1,0 +1,5 @@
+{
+  "experiment": "cycle45_exhaustive_bool_audit",
+  "cases_checked": 38,
+  "ok": true
+}

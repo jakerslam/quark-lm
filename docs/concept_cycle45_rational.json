@@ -1,0 +1,15 @@
+{
+  "experiment": "cycle45_rational_contextual",
+  "template": "SUB(MUL(2, INVOKE(?operation_0, ?arg_0)), MUL(3, INVOKE(?operation_1, ?arg_0)))",
+  "all_non_polynomial": true,
+  "ok": true,
+  "evals": 1,
+  "ops": 75,
+  "method": "contextual_req_propagation",
+  "stats": {
+    "propagations": 4,
+    "anchor_trials": 5,
+    "dup_arg_pruned": 0,
+    "budget_exhausted": 0
+  }
+}

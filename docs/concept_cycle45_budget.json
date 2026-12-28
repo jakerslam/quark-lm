@@ -1,0 +1,12 @@
+{
+  "experiment": "cycle45_budget_enforcement",
+  "tight_budget_stopped_cleanly": true,
+  "full_budget_solved": true,
+  "full_stats": {
+    "propagations": 4,
+    "index_lookups": 1,
+    "anchor_trials": 1,
+    "budget_exhausted": 0
+  },
+  "ok": true
+}

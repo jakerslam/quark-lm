@@ -1,0 +1,11 @@
+{
+  "experiment": "cycle45_partial_vec_semantics",
+  "checks": {
+    "mul_zero_zero_unconstrained": true,
+    "mul_zero_nonzero_contradiction": true,
+    "div_right_zero_zero_unconstrained": true,
+    "div_right_nonzero_zero_contradiction": true,
+    "div_left_zero_den_rejected": true
+  },
+  "all_ok": true
+}

@@ -1,0 +1,16 @@
+{
+  "experiment": "cycle45_nested_and_dup_arg",
+  "template": "INVOKE(?operation_0, INVOKE(?operation_1, ?arg_0))",
+  "nested_rat_aff_ok": true,
+  "evals": 1,
+  "ops": 91,
+  "stats": {
+    "propagations": 3,
+    "anchor_trials": 9,
+    "dup_arg_pruned": 0,
+    "budget_exhausted": 0
+  },
+  "dup_inconsistent_rejected": true,
+  "dup_consistent_accepted": true,
+  "ok": true
+}
