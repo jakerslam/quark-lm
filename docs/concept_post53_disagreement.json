@@ -1,0 +1,5379 @@
+{
+  "add": {
+    "generation": {
+      "evals": 400,
+      "ops": 12630,
+      "ns": 26394333
+    },
+    "projection_ns": 2211833,
+    "fits": 122,
+    "unsupported": 20,
+    "representatives": [
+      {
+        "poly": [
+          "3",
+          "1"
+        ],
+        "expr": "ADD(VAR('a'), VAR('s'))",
+        "count": 91
+      },
+      {
+        "poly": [
+          "3",
+          "0",
+          "1"
+        ],
+        "expr": "ADD(MUL(VAR('a'), VAR('a')), VAR('s'))",
+        "count": 6
+      },
+      {
+        "poly": [
+          "3",
+          "2",
+          "-1"
+        ],
+        "expr": "SUB(VAR('s'), MUL(SUB(VAR('a'), CONST(2)), VAR('a')))",
+        "count": 3
+      },
+      {
+        "poly": [
+          "3",
+          "-1",
+          "2"
+        ],
+        "expr": "ADD(MUL(ADD(VAR('a'), VAR('a')), VAR('a')), SUB(VAR('s'), VAR('a')))",
+        "count": 2
+      }
+    ],
+    "timings": {
+      "2": [
+        {
+          "early": {
+            "ns": 71167,
+            "checked": 2,
+            "ops": 20,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "exhaustive": {
+            "ns": 58834,
+            "checked": 2,
+            "ops": 20,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 72166,
+            "checked": 0,
+            "ops": 0,
+            "chosen": null,
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "constraint": {
+            "ns": 51375,
+            "checked": 0,
+            "ops": 0,
+            "chosen": null,
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 60250,
+            "checked": 2,
+            "ops": 20,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 56708,
+            "checked": 2,
+            "ops": 20,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 51042,
+            "checked": 0,
+            "ops": 0,
+            "chosen": null,
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 56208,
+            "checked": 2,
+            "ops": 20,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 56541,
+            "checked": 2,
+            "ops": 20,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 56208,
+            "checked": 0,
+            "ops": 0,
+            "chosen": null,
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 59459,
+            "checked": 2,
+            "ops": 20,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 56250,
+            "checked": 2,
+            "ops": 20,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 49834,
+            "checked": 0,
+            "ops": 0,
+            "chosen": null,
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "early": {
+            "ns": 56625,
+            "checked": 2,
+            "ops": 20,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "exhaustive": {
+            "ns": 56125,
+            "checked": 2,
+            "ops": 20,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "exhaustive": {
+            "ns": 56750,
+            "checked": 2,
+            "ops": 20,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 56292,
+            "checked": 2,
+            "ops": 20,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 49667,
+            "checked": 0,
+            "ops": 0,
+            "chosen": null,
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        }
+      ],
+      "20": [
+        {
+          "early": {
+            "ns": 90834,
+            "checked": 3,
+            "ops": 30,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "exhaustive": {
+            "ns": 771500,
+            "checked": 20,
+            "ops": 200,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 87209,
+            "checked": 1,
+            "ops": 10,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "constraint": {
+            "ns": 82542,
+            "checked": 1,
+            "ops": 10,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 647708,
+            "checked": 20,
+            "ops": 200,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 88958,
+            "checked": 3,
+            "ops": 30,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 82750,
+            "checked": 1,
+            "ops": 10,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 640333,
+            "checked": 20,
+            "ops": 200,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 88791,
+            "checked": 3,
+            "ops": 30,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 82750,
+            "checked": 1,
+            "ops": 10,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 640167,
+            "checked": 20,
+            "ops": 200,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 88667,
+            "checked": 3,
+            "ops": 30,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 82584,
+            "checked": 1,
+            "ops": 10,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "early": {
+            "ns": 88000,
+            "checked": 3,
+            "ops": 30,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "exhaustive": {
+            "ns": 639167,
+            "checked": 20,
+            "ops": 200,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "exhaustive": {
+            "ns": 639167,
+            "checked": 20,
+            "ops": 200,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 87833,
+            "checked": 3,
+            "ops": 30,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 81792,
+            "checked": 1,
+            "ops": 10,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        }
+      ],
+      "1000": [
+        {
+          "early": {
+            "ns": 88166,
+            "checked": 3,
+            "ops": 30,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "exhaustive": {
+            "ns": 36700625,
+            "checked": 1000,
+            "ops": 10000,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 110333,
+            "checked": 1,
+            "ops": 10,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "constraint": {
+            "ns": 87375,
+            "checked": 1,
+            "ops": 10,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 35785084,
+            "checked": 1000,
+            "ops": 10000,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 95042,
+            "checked": 3,
+            "ops": 30,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 96750,
+            "checked": 1,
+            "ops": 10,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 33514459,
+            "checked": 1000,
+            "ops": 10000,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 93334,
+            "checked": 3,
+            "ops": 30,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 94791,
+            "checked": 1,
+            "ops": 10,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 33817625,
+            "checked": 1000,
+            "ops": 10000,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 95625,
+            "checked": 3,
+            "ops": 30,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 94375,
+            "checked": 1,
+            "ops": 10,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "early": {
+            "ns": 88750,
+            "checked": 3,
+            "ops": 30,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "exhaustive": {
+            "ns": 35270667,
+            "checked": 1000,
+            "ops": 10000,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "exhaustive": {
+            "ns": 37529250,
+            "checked": 1000,
+            "ops": 10000,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 107083,
+            "checked": 3,
+            "ops": 30,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 118125,
+            "checked": 1,
+            "ops": 10,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        }
+      ],
+      "1000000000": [
+        {
+          "early": {
+            "ns": 97625,
+            "checked": 3,
+            "ops": 30,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 193125,
+            "checked": 1,
+            "ops": 10,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "constraint": {
+            "ns": 146875,
+            "checked": 1,
+            "ops": 10,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "early": {
+            "ns": 97834,
+            "checked": 3,
+            "ops": 30,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 92000,
+            "checked": 1,
+            "ops": 10,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "early": {
+            "ns": 104084,
+            "checked": 3,
+            "ops": 30,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 97625,
+            "checked": 1,
+            "ops": 10,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "early": {
+            "ns": 96083,
+            "checked": 3,
+            "ops": 30,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 89625,
+            "checked": 1,
+            "ops": 10,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "early": {
+            "ns": 104584,
+            "checked": 3,
+            "ops": 30,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "early": {
+            "ns": 96792,
+            "checked": 3,
+            "ops": 30,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 89959,
+            "checked": 1,
+            "ops": 10,
+            "chosen": [
+              2,
+              [
+                "5",
+                "7",
+                "3",
+                "9"
+              ]
+            ],
+            "equations": 6,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    "outcomes": {
+      "add": {
+        "observation": 5,
+        "consistent": 109,
+        "filter_ops": 503,
+        "refit": {
+          "ns": 876833,
+          "evals": 11,
+          "ops": 210,
+          "inverse": 162,
+          "trace": [
+            {
+              "kind": "residual_join",
+              "step": 5,
+              "op": "SUB",
+              "side": 1,
+              "anchor": "SUB(VAR('s'), VAR('a'))",
+              "required": [
+                "2",
+                "4",
+                "-8",
+                "10",
+                "16",
+                "6"
+              ],
+              "match": "ADD(VAR('s'), VAR('s'))",
+              "hit": true
+            }
+          ],
+          "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+        },
+        "held_correct": 30
+      },
+      "add_square": {
+        "observation": 7,
+        "consistent": 7,
+        "filter_ops": 503,
+        "refit": {
+          "ns": 1392583,
+          "evals": 22,
+          "ops": 618,
+          "inverse": 510,
+          "trace": [
+            {
+              "kind": "residual_join",
+              "step": 20,
+              "op": "ADD",
+              "side": 0,
+              "anchor": "MUL(VAR('a'), VAR('a'))",
+              "required": [
+                "1",
+                "2",
+                "-4",
+                "5",
+                "8",
+                "3"
+              ],
+              "match": "VAR('s')",
+              "hit": true
+            }
+          ],
+          "program": "ADD(MUL(VAR('a'), VAR('a')), VAR('s'))"
+        },
+        "held_correct": 30
+      }
+    },
+    "original_pool": [
+      {
+        "state": -2,
+        "ns": 106000,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          -2,
+          [
+            "-4",
+            "2",
+            "-10",
+            "8"
+          ]
+        ],
+        "equations": 6,
+        "excluded": [
+          0,
+          1
+        ]
+      }
+    ],
+    "random_order": [
+      {
+        "ns": 40042,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          12,
+          [
+            "15",
+            "147",
+            "-117",
+            "279"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 38542,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          4,
+          [
+            "7",
+            "19",
+            "-5",
+            "31"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 67583,
+        "checked": 2,
+        "ops": 20,
+        "chosen": [
+          2,
+          [
+            "5",
+            "7",
+            "3",
+            "9"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 37416,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          7,
+          [
+            "10",
+            "52",
+            "-32",
+            "94"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 37375,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          7,
+          [
+            "10",
+            "52",
+            "-32",
+            "94"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 37792,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          19,
+          [
+            "22",
+            "364",
+            "-320",
+            "706"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 37750,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          18,
+          [
+            "21",
+            "327",
+            "-285",
+            "633"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 37875,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          10,
+          [
+            "13",
+            "103",
+            "-77",
+            "193"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 36750,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          7,
+          [
+            "10",
+            "52",
+            "-32",
+            "94"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 37209,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          14,
+          [
+            "17",
+            "199",
+            "-165",
+            "381"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 37416,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          18,
+          [
+            "21",
+            "327",
+            "-285",
+            "633"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 37083,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          14,
+          [
+            "17",
+            "199",
+            "-165",
+            "381"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 40375,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          15,
+          [
+            "18",
+            "228",
+            "-192",
+            "438"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 37208,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          8,
+          [
+            "11",
+            "67",
+            "-45",
+            "123"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 36708,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          3,
+          [
+            "6",
+            "12",
+            "0",
+            "18"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 41625,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          6,
+          [
+            "9",
+            "39",
+            "-21",
+            "69"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 37167,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          11,
+          [
+            "14",
+            "124",
+            "-96",
+            "234"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 37542,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          16,
+          [
+            "19",
+            "259",
+            "-221",
+            "499"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 37125,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          5,
+          [
+            "8",
+            "28",
+            "-12",
+            "48"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 69000,
+        "checked": 2,
+        "ops": 20,
+        "chosen": [
+          16,
+          [
+            "19",
+            "259",
+            "-221",
+            "499"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 37083,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          4,
+          [
+            "7",
+            "19",
+            "-5",
+            "31"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 37083,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          5,
+          [
+            "8",
+            "28",
+            "-12",
+            "48"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 36958,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          4,
+          [
+            "7",
+            "19",
+            "-5",
+            "31"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 162208,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          9,
+          [
+            "12",
+            "84",
+            "-60",
+            "156"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 98375,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          12,
+          [
+            "15",
+            "147",
+            "-117",
+            "279"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 52292,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          12,
+          [
+            "15",
+            "147",
+            "-117",
+            "279"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 39500,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          6,
+          [
+            "9",
+            "39",
+            "-21",
+            "69"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 38000,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          15,
+          [
+            "18",
+            "228",
+            "-192",
+            "438"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 37208,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          3,
+          [
+            "6",
+            "12",
+            "0",
+            "18"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 37667,
+        "checked": 1,
+        "ops": 10,
+        "chosen": [
+          17,
+          [
+            "20",
+            "292",
+            "-252",
+            "564"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      }
+    ]
+  },
+  "subtract": {
+    "generation": {
+      "evals": 400,
+      "ops": 12390,
+      "ns": 30040000
+    },
+    "projection_ns": 2413083,
+    "fits": 140,
+    "unsupported": 26,
+    "representatives": [
+      {
+        "poly": [
+          "3",
+          "-1"
+        ],
+        "expr": "SUB(VAR('s'), VAR('a'))",
+        "count": 100
+      },
+      {
+        "poly": [
+          "3",
+          "0",
+          "-1"
+        ],
+        "expr": "SUB(VAR('s'), MUL(VAR('a'), VAR('a')))",
+        "count": 6
+      },
+      {
+        "poly": [
+          "3",
+          "-2",
+          "1"
+        ],
+        "expr": "ADD(MUL(SUB(VAR('a'), CONST(2)), VAR('a')), VAR('s'))",
+        "count": 6
+      },
+      {
+        "poly": [
+          "3",
+          "1",
+          "-2"
+        ],
+        "expr": "SUB(ADD(VAR('a'), VAR('s')), MUL(ADD(VAR('a'), VAR('a')), VAR('a')))",
+        "count": 1
+      },
+      {
+        "poly": [
+          "3",
+          "-3",
+          "2"
+        ],
+        "expr": "ADD(ADD(MUL(VAR('a'), VAR('a')), VAR('s')), MUL(SUB(VAR('a'), CONST(3)), VAR('a')))",
+        "count": 1
+      }
+    ],
+    "timings": {
+      "2": [
+        {
+          "early": {
+            "ns": 96084,
+            "checked": 2,
+            "ops": 30,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "exhaustive": {
+            "ns": 84709,
+            "checked": 2,
+            "ops": 30,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 96750,
+            "checked": 0,
+            "ops": 0,
+            "chosen": null,
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "constraint": {
+            "ns": 85500,
+            "checked": 0,
+            "ops": 0,
+            "chosen": null,
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 87417,
+            "checked": 2,
+            "ops": 30,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 83708,
+            "checked": 2,
+            "ops": 30,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 86250,
+            "checked": 0,
+            "ops": 0,
+            "chosen": null,
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 84292,
+            "checked": 2,
+            "ops": 30,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 83833,
+            "checked": 2,
+            "ops": 30,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 85375,
+            "checked": 0,
+            "ops": 0,
+            "chosen": null,
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 85459,
+            "checked": 2,
+            "ops": 30,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 83458,
+            "checked": 2,
+            "ops": 30,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 88500,
+            "checked": 0,
+            "ops": 0,
+            "chosen": null,
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "early": {
+            "ns": 258583,
+            "checked": 2,
+            "ops": 30,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "exhaustive": {
+            "ns": 205208,
+            "checked": 2,
+            "ops": 30,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "exhaustive": {
+            "ns": 196500,
+            "checked": 2,
+            "ops": 30,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 136209,
+            "checked": 2,
+            "ops": 30,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 92708,
+            "checked": 0,
+            "ops": 0,
+            "chosen": null,
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        }
+      ],
+      "20": [
+        {
+          "early": {
+            "ns": 142875,
+            "checked": 3,
+            "ops": 45,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "exhaustive": {
+            "ns": 1062000,
+            "checked": 20,
+            "ops": 300,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 140875,
+            "checked": 1,
+            "ops": 15,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "constraint": {
+            "ns": 137833,
+            "checked": 1,
+            "ops": 15,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 1271125,
+            "checked": 20,
+            "ops": 300,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 135250,
+            "checked": 3,
+            "ops": 45,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 140459,
+            "checked": 1,
+            "ops": 15,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 1036750,
+            "checked": 20,
+            "ops": 300,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 139667,
+            "checked": 3,
+            "ops": 45,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 145625,
+            "checked": 1,
+            "ops": 15,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 1034500,
+            "checked": 20,
+            "ops": 300,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 138875,
+            "checked": 3,
+            "ops": 45,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 143250,
+            "checked": 1,
+            "ops": 15,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "early": {
+            "ns": 140250,
+            "checked": 3,
+            "ops": 45,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "exhaustive": {
+            "ns": 1035834,
+            "checked": 20,
+            "ops": 300,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "exhaustive": {
+            "ns": 1429000,
+            "checked": 20,
+            "ops": 300,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 143292,
+            "checked": 3,
+            "ops": 45,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 154042,
+            "checked": 1,
+            "ops": 15,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        }
+      ],
+      "1000": [
+        {
+          "early": {
+            "ns": 142000,
+            "checked": 3,
+            "ops": 45,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "exhaustive": {
+            "ns": 55789417,
+            "checked": 1000,
+            "ops": 15000,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 153542,
+            "checked": 1,
+            "ops": 15,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "constraint": {
+            "ns": 131041,
+            "checked": 1,
+            "ops": 15,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 54750083,
+            "checked": 1000,
+            "ops": 15000,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 148875,
+            "checked": 3,
+            "ops": 45,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 156334,
+            "checked": 1,
+            "ops": 15,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 55190292,
+            "checked": 1000,
+            "ops": 15000,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 135209,
+            "checked": 3,
+            "ops": 45,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 144958,
+            "checked": 1,
+            "ops": 15,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 60001625,
+            "checked": 1000,
+            "ops": 15000,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 137750,
+            "checked": 3,
+            "ops": 45,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 156792,
+            "checked": 1,
+            "ops": 15,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "early": {
+            "ns": 128458,
+            "checked": 3,
+            "ops": 45,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "exhaustive": {
+            "ns": 53731000,
+            "checked": 1000,
+            "ops": 15000,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "exhaustive": {
+            "ns": 58103042,
+            "checked": 1000,
+            "ops": 15000,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 330125,
+            "checked": 3,
+            "ops": 45,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 359875,
+            "checked": 1,
+            "ops": 15,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        }
+      ],
+      "1000000000": [
+        {
+          "early": {
+            "ns": 337417,
+            "checked": 3,
+            "ops": 45,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 346750,
+            "checked": 1,
+            "ops": 15,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "constraint": {
+            "ns": 137791,
+            "checked": 1,
+            "ops": 15,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "early": {
+            "ns": 131417,
+            "checked": 3,
+            "ops": 45,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 131834,
+            "checked": 1,
+            "ops": 15,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "early": {
+            "ns": 129417,
+            "checked": 3,
+            "ops": 45,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 131958,
+            "checked": 1,
+            "ops": 15,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "early": {
+            "ns": 129750,
+            "checked": 3,
+            "ops": 45,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 134667,
+            "checked": 1,
+            "ops": 15,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "early": {
+            "ns": 130708,
+            "checked": 3,
+            "ops": 45,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "early": {
+            "ns": 130834,
+            "checked": 3,
+            "ops": 45,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 131792,
+            "checked": 1,
+            "ops": 15,
+            "chosen": [
+              2,
+              [
+                "1",
+                "-1",
+                "3",
+                "-3",
+                "5"
+              ]
+            ],
+            "equations": 10,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    "outcomes": {
+      "subtract": {
+        "observation": 1,
+        "consistent": 123,
+        "filter_ops": 593,
+        "refit": {
+          "ns": 469875,
+          "evals": 10,
+          "ops": 174,
+          "inverse": 144,
+          "trace": [
+            {
+              "step": 5,
+              "kind": "primitive",
+              "prio": 1,
+              "expr": "SUB(VAR('s'), VAR('a'))",
+              "hit": true
+            }
+          ],
+          "program": "SUB(VAR('s'), VAR('a'))"
+        },
+        "held_correct": 30
+      },
+      "subtract_square": {
+        "observation": -1,
+        "consistent": 8,
+        "filter_ops": 593,
+        "refit": {
+          "ns": 1525542,
+          "evals": 22,
+          "ops": 630,
+          "inverse": 522,
+          "trace": [
+            {
+              "kind": "residual_join",
+              "step": 20,
+              "op": "SUB",
+              "side": 1,
+              "anchor": "MUL(VAR('a'), VAR('a'))",
+              "required": [
+                "1",
+                "2",
+                "-4",
+                "5",
+                "8",
+                "3"
+              ],
+              "match": "VAR('s')",
+              "hit": true
+            }
+          ],
+          "program": "SUB(VAR('s'), MUL(VAR('a'), VAR('a')))"
+        },
+        "held_correct": 30
+      }
+    },
+    "original_pool": [
+      {
+        "state": -2,
+        "ns": 286625,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          -2,
+          [
+            "0",
+            "-6",
+            "6",
+            "-12",
+            "12"
+          ]
+        ],
+        "equations": 10,
+        "excluded": [
+          0,
+          1
+        ]
+      }
+    ],
+    "random_order": [
+      {
+        "ns": 68792,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          12,
+          [
+            "-9",
+            "-141",
+            "123",
+            "-273",
+            "255"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 72583,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          4,
+          [
+            "-1",
+            "-13",
+            "11",
+            "-25",
+            "23"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 101334,
+        "checked": 2,
+        "ops": 30,
+        "chosen": [
+          2,
+          [
+            "1",
+            "-1",
+            "3",
+            "-3",
+            "5"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 55583,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          7,
+          [
+            "-4",
+            "-46",
+            "38",
+            "-88",
+            "80"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 55417,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          7,
+          [
+            "-4",
+            "-46",
+            "38",
+            "-88",
+            "80"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 55791,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          19,
+          [
+            "-16",
+            "-358",
+            "326",
+            "-700",
+            "668"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 56042,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          18,
+          [
+            "-15",
+            "-321",
+            "291",
+            "-627",
+            "597"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 55500,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          10,
+          [
+            "-7",
+            "-97",
+            "83",
+            "-187",
+            "173"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 55291,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          7,
+          [
+            "-4",
+            "-46",
+            "38",
+            "-88",
+            "80"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 55084,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          14,
+          [
+            "-11",
+            "-193",
+            "171",
+            "-375",
+            "353"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 55417,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          18,
+          [
+            "-15",
+            "-321",
+            "291",
+            "-627",
+            "597"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 55292,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          14,
+          [
+            "-11",
+            "-193",
+            "171",
+            "-375",
+            "353"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 55542,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          15,
+          [
+            "-12",
+            "-222",
+            "198",
+            "-432",
+            "408"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 54833,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          8,
+          [
+            "-5",
+            "-61",
+            "51",
+            "-117",
+            "107"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 55417,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          3,
+          [
+            "0",
+            "-6",
+            "6",
+            "-12",
+            "12"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 55125,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          6,
+          [
+            "-3",
+            "-33",
+            "27",
+            "-63",
+            "57"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 54875,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          11,
+          [
+            "-8",
+            "-118",
+            "102",
+            "-228",
+            "212"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 55125,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          16,
+          [
+            "-13",
+            "-253",
+            "227",
+            "-493",
+            "467"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 54417,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          5,
+          [
+            "-2",
+            "-22",
+            "18",
+            "-42",
+            "38"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 98250,
+        "checked": 2,
+        "ops": 30,
+        "chosen": [
+          16,
+          [
+            "-13",
+            "-253",
+            "227",
+            "-493",
+            "467"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 55125,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          4,
+          [
+            "-1",
+            "-13",
+            "11",
+            "-25",
+            "23"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 55333,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          5,
+          [
+            "-2",
+            "-22",
+            "18",
+            "-42",
+            "38"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 54916,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          4,
+          [
+            "-1",
+            "-13",
+            "11",
+            "-25",
+            "23"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 55375,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          9,
+          [
+            "-6",
+            "-78",
+            "66",
+            "-150",
+            "138"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 54917,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          12,
+          [
+            "-9",
+            "-141",
+            "123",
+            "-273",
+            "255"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 55083,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          12,
+          [
+            "-9",
+            "-141",
+            "123",
+            "-273",
+            "255"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 54459,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          6,
+          [
+            "-3",
+            "-33",
+            "27",
+            "-63",
+            "57"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 55375,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          15,
+          [
+            "-12",
+            "-222",
+            "198",
+            "-432",
+            "408"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 54834,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          3,
+          [
+            "0",
+            "-6",
+            "6",
+            "-12",
+            "12"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 55166,
+        "checked": 1,
+        "ops": 15,
+        "chosen": [
+          17,
+          [
+            "-14",
+            "-286",
+            "258",
+            "-558",
+            "530"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      }
+    ]
+  },
+  "multiply": {
+    "generation": {
+      "evals": 400,
+      "ops": 13385,
+      "ns": 23726708
+    },
+    "projection_ns": 1124167,
+    "fits": 65,
+    "unsupported": 33,
+    "representatives": [
+      {
+        "poly": [
+          "0",
+          "3"
+        ],
+        "expr": "MUL(VAR('a'), VAR('s'))",
+        "count": 19
+      },
+      {
+        "poly": [
+          "0",
+          "0",
+          "3"
+        ],
+        "expr": "MUL(MUL(VAR('a'), VAR('a')), VAR('s'))",
+        "count": 1
+      },
+      {
+        "poly": [
+          "0",
+          "4",
+          "-1"
+        ],
+        "expr": "ADD(MUL(SUB(VAR('s'), VAR('a')), VAR('a')), VAR('a'))",
+        "count": 7
+      },
+      {
+        "poly": [
+          "0",
+          "2",
+          "1"
+        ],
+        "expr": "SUB(MUL(ADD(VAR('a'), VAR('s')), VAR('a')), VAR('a'))",
+        "count": 2
+      },
+      {
+        "poly": [
+          "0",
+          "1",
+          "2"
+        ],
+        "expr": "ADD(MUL(ADD(VAR('a'), VAR('a')), VAR('a')), MUL(SUB(VAR('s'), CONST(2)), VAR('a')))",
+        "count": 2
+      },
+      {
+        "poly": [
+          "0",
+          "6",
+          "-3"
+        ],
+        "expr": "MUL(MUL(SUB(VAR('a'), CONST(2)), VAR('s')), SUB(SUB(VAR('s'), VAR('a')), VAR('s')))",
+        "count": 1
+      }
+    ],
+    "timings": {
+      "2": [
+        {
+          "early": {
+            "ns": 116375,
+            "checked": 2,
+            "ops": 38,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "exhaustive": {
+            "ns": 105625,
+            "checked": 2,
+            "ops": 38,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 138708,
+            "checked": 0,
+            "ops": 0,
+            "chosen": null,
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "constraint": {
+            "ns": 128292,
+            "checked": 0,
+            "ops": 0,
+            "chosen": null,
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 107167,
+            "checked": 2,
+            "ops": 38,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 103500,
+            "checked": 2,
+            "ops": 38,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 129459,
+            "checked": 0,
+            "ops": 0,
+            "chosen": null,
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 105709,
+            "checked": 2,
+            "ops": 38,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 103583,
+            "checked": 2,
+            "ops": 38,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 126833,
+            "checked": 0,
+            "ops": 0,
+            "chosen": null,
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 105083,
+            "checked": 2,
+            "ops": 38,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 104208,
+            "checked": 2,
+            "ops": 38,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 126083,
+            "checked": 0,
+            "ops": 0,
+            "chosen": null,
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "early": {
+            "ns": 104833,
+            "checked": 2,
+            "ops": 38,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "exhaustive": {
+            "ns": 103250,
+            "checked": 2,
+            "ops": 38,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "exhaustive": {
+            "ns": 103500,
+            "checked": 2,
+            "ops": 38,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 103416,
+            "checked": 2,
+            "ops": 38,
+            "chosen": null,
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 126500,
+            "checked": 0,
+            "ops": 0,
+            "chosen": null,
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        }
+      ],
+      "20": [
+        {
+          "early": {
+            "ns": 170500,
+            "checked": 3,
+            "ops": 57,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "exhaustive": {
+            "ns": 2043375,
+            "checked": 20,
+            "ops": 380,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 230417,
+            "checked": 1,
+            "ops": 19,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "constraint": {
+            "ns": 197917,
+            "checked": 1,
+            "ops": 19,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 1313792,
+            "checked": 20,
+            "ops": 380,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 171417,
+            "checked": 3,
+            "ops": 57,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 300042,
+            "checked": 1,
+            "ops": 19,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 1247875,
+            "checked": 20,
+            "ops": 380,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 164417,
+            "checked": 3,
+            "ops": 57,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 187542,
+            "checked": 1,
+            "ops": 19,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 1256167,
+            "checked": 20,
+            "ops": 380,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 162583,
+            "checked": 3,
+            "ops": 57,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 186333,
+            "checked": 1,
+            "ops": 19,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "early": {
+            "ns": 164333,
+            "checked": 3,
+            "ops": 57,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "exhaustive": {
+            "ns": 1246666,
+            "checked": 20,
+            "ops": 380,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "exhaustive": {
+            "ns": 1778958,
+            "checked": 20,
+            "ops": 380,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 171416,
+            "checked": 3,
+            "ops": 57,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 200583,
+            "checked": 1,
+            "ops": 19,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        }
+      ],
+      "1000": [
+        {
+          "early": {
+            "ns": 172666,
+            "checked": 3,
+            "ops": 57,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "exhaustive": {
+            "ns": 69857500,
+            "checked": 1000,
+            "ops": 19000,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 211167,
+            "checked": 1,
+            "ops": 19,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "constraint": {
+            "ns": 191625,
+            "checked": 1,
+            "ops": 19,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 71058583,
+            "checked": 1000,
+            "ops": 19000,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 173000,
+            "checked": 3,
+            "ops": 57,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 204167,
+            "checked": 1,
+            "ops": 19,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 69996459,
+            "checked": 1000,
+            "ops": 19000,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 173500,
+            "checked": 3,
+            "ops": 57,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 207667,
+            "checked": 1,
+            "ops": 19,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "exhaustive": {
+            "ns": 70147500,
+            "checked": 1000,
+            "ops": 19000,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 199834,
+            "checked": 3,
+            "ops": 57,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 202041,
+            "checked": 1,
+            "ops": 19,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "early": {
+            "ns": 164416,
+            "checked": 3,
+            "ops": 57,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "exhaustive": {
+            "ns": 73652167,
+            "checked": 1000,
+            "ops": 19000,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "exhaustive": {
+            "ns": 75581792,
+            "checked": 1000,
+            "ops": 19000,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "early": {
+            "ns": 185959,
+            "checked": 3,
+            "ops": 57,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 223458,
+            "checked": 1,
+            "ops": 19,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        }
+      ],
+      "1000000000": [
+        {
+          "early": {
+            "ns": 173084,
+            "checked": 3,
+            "ops": 57,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 307292,
+            "checked": 1,
+            "ops": 19,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "constraint": {
+            "ns": 217458,
+            "checked": 1,
+            "ops": 19,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "early": {
+            "ns": 174042,
+            "checked": 3,
+            "ops": 57,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 195250,
+            "checked": 1,
+            "ops": 19,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "early": {
+            "ns": 162709,
+            "checked": 3,
+            "ops": 57,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 283666,
+            "checked": 1,
+            "ops": 19,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "early": {
+            "ns": 164375,
+            "checked": 3,
+            "ops": 57,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "constraint": {
+            "ns": 205667,
+            "checked": 1,
+            "ops": 19,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          },
+          "early": {
+            "ns": 162166,
+            "checked": 3,
+            "ops": 57,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          }
+        },
+        {
+          "early": {
+            "ns": 162167,
+            "checked": 3,
+            "ops": 57,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 0,
+            "excluded": []
+          },
+          "constraint": {
+            "ns": 185458,
+            "checked": 1,
+            "ops": 19,
+            "chosen": [
+              2,
+              [
+                "6",
+                "12",
+                "4",
+                "8",
+                "10",
+                "0"
+              ]
+            ],
+            "equations": 15,
+            "excluded": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    "outcomes": {
+      "multiply": {
+        "observation": 6,
+        "consistent": 43,
+        "filter_ops": 281,
+        "refit": {
+          "ns": 1316583,
+          "evals": 22,
+          "ops": 642,
+          "inverse": 540,
+          "trace": [
+            {
+              "step": 21,
+              "kind": "primitive",
+              "prio": 1,
+              "expr": "MUL(VAR('a'), VAR('s'))",
+              "hit": true
+            }
+          ],
+          "program": "MUL(VAR('a'), VAR('s'))"
+        },
+        "held_correct": 30
+      },
+      "multiply_square": {
+        "observation": 12,
+        "consistent": 3,
+        "filter_ops": 281,
+        "refit": {
+          "ns": 2638167,
+          "evals": 38,
+          "ops": 1254,
+          "inverse": 1044,
+          "trace": [
+            {
+              "kind": "residual_join",
+              "step": 46,
+              "op": "DIV",
+              "side": 1,
+              "anchor": "DIV(CONST(1), VAR('s'))",
+              "required": [
+                "0",
+                "1",
+                "1",
+                "0",
+                "1",
+                "4"
+              ],
+              "match": "MUL(VAR('a'), VAR('a'))",
+              "hit": true
+            }
+          ],
+          "program": "DIV(MUL(VAR('a'), VAR('a')), DIV(CONST(1), VAR('s')))"
+        },
+        "held_correct": 30
+      }
+    },
+    "original_pool": [
+      {
+        "state": -2,
+        "ns": 139459,
+        "checked": 1,
+        "ops": 14,
+        "chosen": [
+          -2,
+          [
+            "4",
+            "-8",
+            "-2",
+            "10",
+            "16"
+          ]
+        ],
+        "equations": 10,
+        "excluded": [
+          0,
+          1
+        ]
+      }
+    ],
+    "random_order": [
+      {
+        "ns": 68958,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          12,
+          [
+            "36",
+            "432",
+            "-96",
+            "168",
+            "300",
+            "-360"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 156500,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          4,
+          [
+            "12",
+            "48",
+            "0",
+            "24",
+            "36",
+            "-24"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 127000,
+        "checked": 2,
+        "ops": 38,
+        "chosen": [
+          2,
+          [
+            "6",
+            "12",
+            "4",
+            "8",
+            "10",
+            "0"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 66333,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          7,
+          [
+            "21",
+            "147",
+            "-21",
+            "63",
+            "105",
+            "-105"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 65541,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          7,
+          [
+            "21",
+            "147",
+            "-21",
+            "63",
+            "105",
+            "-105"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 67833,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          19,
+          [
+            "57",
+            "1083",
+            "-285",
+            "399",
+            "741",
+            "-969"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 64917,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          18,
+          [
+            "54",
+            "972",
+            "-252",
+            "360",
+            "666",
+            "-864"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 67917,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          10,
+          [
+            "30",
+            "300",
+            "-60",
+            "120",
+            "210",
+            "-240"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 66375,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          7,
+          [
+            "21",
+            "147",
+            "-21",
+            "63",
+            "105",
+            "-105"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 75791,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          14,
+          [
+            "42",
+            "588",
+            "-140",
+            "224",
+            "406",
+            "-504"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 65250,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          18,
+          [
+            "54",
+            "972",
+            "-252",
+            "360",
+            "666",
+            "-864"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 70500,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          14,
+          [
+            "42",
+            "588",
+            "-140",
+            "224",
+            "406",
+            "-504"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 73375,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          15,
+          [
+            "45",
+            "675",
+            "-165",
+            "255",
+            "465",
+            "-585"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 67458,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          8,
+          [
+            "24",
+            "192",
+            "-32",
+            "80",
+            "136",
+            "-144"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 67500,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          3,
+          [
+            "9",
+            "27",
+            "3",
+            "15",
+            "21",
+            "-9"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 67583,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          6,
+          [
+            "18",
+            "108",
+            "-12",
+            "48",
+            "78",
+            "-72"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 80084,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          11,
+          [
+            "33",
+            "363",
+            "-77",
+            "143",
+            "253",
+            "-297"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 67584,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          16,
+          [
+            "48",
+            "768",
+            "-192",
+            "288",
+            "528",
+            "-672"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 92000,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          5,
+          [
+            "15",
+            "75",
+            "-5",
+            "35",
+            "55",
+            "-45"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 129375,
+        "checked": 2,
+        "ops": 38,
+        "chosen": [
+          16,
+          [
+            "48",
+            "768",
+            "-192",
+            "288",
+            "528",
+            "-672"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 68125,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          4,
+          [
+            "12",
+            "48",
+            "0",
+            "24",
+            "36",
+            "-24"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 67750,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          5,
+          [
+            "15",
+            "75",
+            "-5",
+            "35",
+            "55",
+            "-45"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 67458,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          4,
+          [
+            "12",
+            "48",
+            "0",
+            "24",
+            "36",
+            "-24"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 68167,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          9,
+          [
+            "27",
+            "243",
+            "-45",
+            "99",
+            "171",
+            "-189"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 68459,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          12,
+          [
+            "36",
+            "432",
+            "-96",
+            "168",
+            "300",
+            "-360"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 68416,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          12,
+          [
+            "36",
+            "432",
+            "-96",
+            "168",
+            "300",
+            "-360"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 68542,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          6,
+          [
+            "18",
+            "108",
+            "-12",
+            "48",
+            "78",
+            "-72"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 68041,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          15,
+          [
+            "45",
+            "675",
+            "-165",
+            "255",
+            "465",
+            "-585"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 67667,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          3,
+          [
+            "9",
+            "27",
+            "3",
+            "15",
+            "21",
+            "-9"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      },
+      {
+        "ns": 68167,
+        "checked": 1,
+        "ops": 19,
+        "chosen": [
+          17,
+          [
+            "51",
+            "867",
+            "-221",
+            "323",
+            "595",
+            "-765"
+          ]
+        ],
+        "equations": 0,
+        "excluded": []
+      }
+    ]
+  },
+  "shifted": [
+    {
+      "rows": [
+        [
+          1,
+          -1,
+          2
+        ],
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          -4,
+          1,
+          -3
+        ],
+        [
+          5,
+          -1,
+          6
+        ],
+        [
+          8,
+          1,
+          9
+        ]
+      ],
+      "classes": 2,
+      "generation": {
+        "evals": 400,
+        "ops": 11945
+      },
+      "result": {
+        "ns": 38041,
+        "checked": 1,
+        "ops": 3,
+        "chosen": [
+          0,
+          [
+            "4",
+            "3"
+          ]
+        ],
+        "equations": 1,
+        "excluded": [
+          -1,
+          1
+        ]
+      }
+    },
+    {
+      "rows": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          2,
+          6
+        ],
+        [
+          -4,
+          2,
+          0
+        ],
+        [
+          5,
+          0,
+          5
+        ],
+        [
+          8,
+          2,
+          12
+        ]
+      ],
+      "classes": 4,
+      "generation": {
+        "evals": 400,
+        "ops": 13275
+      },
+      "result": {
+        "ns": 145833,
+        "checked": 1,
+        "ops": 13,
+        "chosen": [
+          1,
+          [
+            "5",
+            "4",
+            "6",
+            "3"
+          ]
+        ],
+        "equations": 6,
+        "excluded": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "rows": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          2,
+          6
+        ],
+        [
+          -4,
+          2,
+          0
+        ],
+        [
+          5,
+          1,
+          6
+        ],
+        [
+          8,
+          2,
+          12
+        ]
+      ],
+      "classes": 2,
+      "generation": {
+        "evals": 400,
+        "ops": 13770
+      },
+      "result": {
+        "ns": 82417,
+        "checked": 1,
+        "ops": 5,
+        "chosen": [
+          0,
+          [
+            "3",
+            "1"
+          ]
+        ],
+        "equations": 1,
+        "excluded": [
+          1,
+          2
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,6932 @@
+{
+  "pool": [
+    [
+      -2,
+      -2
+    ],
+    [
+      -2,
+      -1
+    ],
+    [
+      -2,
+      0
+    ],
+    [
+      -2,
+      1
+    ],
+    [
+      -2,
+      2
+    ],
+    [
+      0,
+      -2
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      3,
+      -2
+    ],
+    [
+      3,
+      -1
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      6,
+      -2
+    ],
+    [
+      6,
+      -1
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      6,
+      2
+    ]
+  ],
+  "held": [
+    [
+      -9,
+      -4
+    ],
+    [
+      -9,
+      -3
+    ],
+    [
+      -9,
+      0
+    ],
+    [
+      -9,
+      1
+    ],
+    [
+      -9,
+      3
+    ],
+    [
+      -9,
+      4
+    ],
+    [
+      -5,
+      -4
+    ],
+    [
+      -5,
+      -3
+    ],
+    [
+      -5,
+      0
+    ],
+    [
+      -5,
+      1
+    ],
+    [
+      -5,
+      3
+    ],
+    [
+      -5,
+      4
+    ],
+    [
+      4,
+      -4
+    ],
+    [
+      4,
+      -3
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      7,
+      -4
+    ],
+    [
+      7,
+      -3
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      11,
+      -4
+    ],
+    [
+      11,
+      -3
+    ],
+    [
+      11,
+      0
+    ],
+    [
+      11,
+      1
+    ],
+    [
+      11,
+      3
+    ],
+    [
+      11,
+      4
+    ]
+  ],
+  "cases": {
+    "add": {
+      "revision": {
+        "status": "validated",
+        "program": "ADD(VAR('a'), VAR('s'))",
+        "restored_correct": 30
+      },
+      "refit": {
+        "correct": 30,
+        "ops": 210
+      },
+      "random_refits": [
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        }
+      ],
+      "rows": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          -4,
+          1,
+          -3
+        ],
+        [
+          5,
+          0,
+          5
+        ],
+        [
+          8,
+          1,
+          9
+        ]
+      ],
+      "baseline": {
+        "ns": 531667,
+        "evals": 11,
+        "ops": 175,
+        "inverse": 135,
+        "trace": [
+          {
+            "kind": "residual_join",
+            "step": 5,
+            "op": "SUB",
+            "side": 1,
+            "anchor": "SUB(VAR('s'), VAR('a'))",
+            "required": [
+              "2",
+              "4",
+              "-8",
+              "10",
+              "16"
+            ],
+            "match": "ADD(VAR('s'), VAR('s'))",
+            "hit": true
+          }
+        ],
+        "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+      },
+      "baseline_correct": 30,
+      "work": {
+        "evals": 400,
+        "ops": 10470,
+        "scoring_ops": 6610,
+        "fits": 79,
+        "classes": 6,
+        "prepare_ns": 39066333,
+        "selection_update_ns": 134084
+      },
+      "eliminated_initial": false,
+      "experiments": [
+        {
+          "point": [
+            0,
+            -2
+          ],
+          "predictions": {
+            "-2": 1,
+            "1": 1,
+            "-8": 1,
+            "4": 1,
+            "undefined": 2
+          },
+          "outcome": "-2",
+          "left": 1
+        }
+      ],
+      "surviving_classes": 1,
+      "surviving_programs": 73,
+      "survivor_correct_histogram": {
+        "30": 73
+      },
+      "validation_ops": 11010,
+      "representatives": [
+        {
+          "expr": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))",
+          "copies": 73,
+          "predictions": [
+            "-4",
+            "-3",
+            "-2",
+            "-1",
+            "0",
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "survived": true
+        },
+        {
+          "expr": "DIV(SUB(MUL(VAR('s'), VAR('s')), VAR('a')), SUB(VAR('s'), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "None",
+            "-5",
+            "-2",
+            "-1",
+            "-1/2",
+            "1",
+            "1",
+            "None",
+            "1",
+            "1",
+            "11/5",
+            "5/2",
+            "3",
+            "4",
+            "7",
+            "19/4",
+            "37/7",
+            "6",
+            "7",
+            "17/2"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "SUB(SUB(VAR('s'), VAR('a')), MUL(SUB(VAR('a'), CONST(3)), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "-10",
+            "-5",
+            "-2",
+            "-1",
+            "-2",
+            "-8",
+            "-3",
+            "0",
+            "1",
+            "0",
+            "-5",
+            "0",
+            "3",
+            "4",
+            "3",
+            "-2",
+            "3",
+            "6",
+            "7",
+            "6"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(ADD(MUL(VAR('a'), VAR('s')), VAR('s')), MUL(SUB(VAR('a'), VAR('s')), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "2",
+            "-1",
+            "-2",
+            "-1",
+            "2",
+            "4",
+            "1",
+            "0",
+            "1",
+            "4",
+            "7",
+            "4",
+            "3",
+            "4",
+            "7",
+            "10",
+            "7",
+            "6",
+            "7",
+            "10"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "SUB(ADD(DIV(VAR('a'), VAR('s')), VAR('s')), SUB(DIV(VAR('a'), VAR('s')), VAR('a')))",
+          "copies": 2,
+          "predictions": [
+            "-4",
+            "-3",
+            "-2",
+            "-1",
+            "0",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(SUB(DIV(VAR('a'), VAR('s')), VAR('s')), DIV(SUB(VAR('a'), VAR('s')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "None",
+            "-5",
+            "-2",
+            "-1",
+            "-1/2",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "11/5",
+            "5/2",
+            "3",
+            "4",
+            "7",
+            "19/4",
+            "37/7",
+            "6",
+            "7",
+            "17/2"
+          ],
+          "survived": false
+        }
+      ],
+      "first_query_random_survivors": [
+        2,
+        2,
+        6,
+        6,
+        2,
+        1,
+        1,
+        3,
+        4,
+        1,
+        2,
+        2,
+        6,
+        6,
+        2,
+        2,
+        2,
+        6,
+        6,
+        2
+      ]
+    },
+    "add_square": {
+      "revision": {
+        "status": "validated",
+        "program": "ADD(ADD(MUL(VAR('a'), VAR('s')), VAR('s')), MUL(SUB(VAR('a'), VAR('s')), VAR('a')))",
+        "restored_correct": 30
+      },
+      "refit": {
+        "correct": 30,
+        "ops": 612
+      },
+      "random_refits": [
+        {
+          "correct": 30,
+          "ops": 618
+        },
+        {
+          "correct": 30,
+          "ops": 618
+        },
+        {
+          "correct": 10,
+          "ops": 210
+        },
+        {
+          "correct": 10,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 618
+        },
+        {
+          "correct": 30,
+          "ops": 612
+        },
+        {
+          "correct": 30,
+          "ops": 612
+        },
+        {
+          "correct": 10,
+          "ops": 210
+        },
+        {
+          "correct": 10,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 612
+        },
+        {
+          "correct": 30,
+          "ops": 618
+        },
+        {
+          "correct": 30,
+          "ops": 618
+        },
+        {
+          "correct": 10,
+          "ops": 210
+        },
+        {
+          "correct": 10,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 618
+        },
+        {
+          "correct": 30,
+          "ops": 618
+        },
+        {
+          "correct": 30,
+          "ops": 618
+        },
+        {
+          "correct": 10,
+          "ops": 210
+        },
+        {
+          "correct": 10,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 618
+        }
+      ],
+      "rows": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          -4,
+          1,
+          -3
+        ],
+        [
+          5,
+          0,
+          5
+        ],
+        [
+          8,
+          1,
+          9
+        ]
+      ],
+      "baseline": {
+        "ns": 453458,
+        "evals": 11,
+        "ops": 175,
+        "inverse": 135,
+        "trace": [
+          {
+            "kind": "residual_join",
+            "step": 5,
+            "op": "SUB",
+            "side": 1,
+            "anchor": "SUB(VAR('s'), VAR('a'))",
+            "required": [
+              "2",
+              "4",
+              "-8",
+              "10",
+              "16"
+            ],
+            "match": "ADD(VAR('s'), VAR('s'))",
+            "hit": true
+          }
+        ],
+        "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+      },
+      "baseline_correct": 10,
+      "work": {
+        "evals": 400,
+        "ops": 10470,
+        "scoring_ops": 6610,
+        "fits": 79,
+        "classes": 6,
+        "prepare_ns": 43473625,
+        "selection_update_ns": 75958
+      },
+      "eliminated_initial": true,
+      "experiments": [
+        {
+          "point": [
+            0,
+            -2
+          ],
+          "predictions": {
+            "-2": 1,
+            "1": 1,
+            "-8": 1,
+            "4": 1,
+            "undefined": 2
+          },
+          "outcome": "4",
+          "left": 1
+        }
+      ],
+      "surviving_classes": 1,
+      "surviving_programs": 1,
+      "survivor_correct_histogram": {
+        "30": 1
+      },
+      "validation_ops": 1680,
+      "representatives": [
+        {
+          "expr": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))",
+          "copies": 73,
+          "predictions": [
+            "-4",
+            "-3",
+            "-2",
+            "-1",
+            "0",
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(SUB(MUL(VAR('s'), VAR('s')), VAR('a')), SUB(VAR('s'), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "None",
+            "-5",
+            "-2",
+            "-1",
+            "-1/2",
+            "1",
+            "1",
+            "None",
+            "1",
+            "1",
+            "11/5",
+            "5/2",
+            "3",
+            "4",
+            "7",
+            "19/4",
+            "37/7",
+            "6",
+            "7",
+            "17/2"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "SUB(SUB(VAR('s'), VAR('a')), MUL(SUB(VAR('a'), CONST(3)), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "-10",
+            "-5",
+            "-2",
+            "-1",
+            "-2",
+            "-8",
+            "-3",
+            "0",
+            "1",
+            "0",
+            "-5",
+            "0",
+            "3",
+            "4",
+            "3",
+            "-2",
+            "3",
+            "6",
+            "7",
+            "6"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(ADD(MUL(VAR('a'), VAR('s')), VAR('s')), MUL(SUB(VAR('a'), VAR('s')), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "2",
+            "-1",
+            "-2",
+            "-1",
+            "2",
+            "4",
+            "1",
+            "0",
+            "1",
+            "4",
+            "7",
+            "4",
+            "3",
+            "4",
+            "7",
+            "10",
+            "7",
+            "6",
+            "7",
+            "10"
+          ],
+          "survived": true
+        },
+        {
+          "expr": "SUB(ADD(DIV(VAR('a'), VAR('s')), VAR('s')), SUB(DIV(VAR('a'), VAR('s')), VAR('a')))",
+          "copies": 2,
+          "predictions": [
+            "-4",
+            "-3",
+            "-2",
+            "-1",
+            "0",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(SUB(DIV(VAR('a'), VAR('s')), VAR('s')), DIV(SUB(VAR('a'), VAR('s')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "None",
+            "-5",
+            "-2",
+            "-1",
+            "-1/2",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "11/5",
+            "5/2",
+            "3",
+            "4",
+            "7",
+            "19/4",
+            "37/7",
+            "6",
+            "7",
+            "17/2"
+          ],
+          "survived": false
+        }
+      ],
+      "first_query_random_survivors": [
+        1,
+        1,
+        6,
+        6,
+        1,
+        1,
+        2,
+        3,
+        4,
+        1,
+        1,
+        1,
+        6,
+        6,
+        3,
+        1,
+        1,
+        6,
+        6,
+        1
+      ]
+    },
+    "subtract": {
+      "revision": {
+        "status": "validated",
+        "program": "SUB(VAR('s'), VAR('a'))",
+        "restored_correct": 30
+      },
+      "refit": {
+        "correct": 30,
+        "ops": 174
+      },
+      "random_refits": [
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        }
+      ],
+      "rows": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          -4,
+          1,
+          -5
+        ],
+        [
+          5,
+          0,
+          5
+        ],
+        [
+          8,
+          1,
+          7
+        ]
+      ],
+      "baseline": {
+        "ns": 359625,
+        "evals": 10,
+        "ops": 145,
+        "inverse": 120,
+        "trace": [
+          {
+            "step": 5,
+            "kind": "primitive",
+            "prio": 1,
+            "expr": "SUB(VAR('s'), VAR('a'))",
+            "hit": true
+          }
+        ],
+        "program": "SUB(VAR('s'), VAR('a'))"
+      },
+      "baseline_correct": 30,
+      "work": {
+        "evals": 400,
+        "ops": 10535,
+        "scoring_ops": 6450,
+        "fits": 77,
+        "classes": 5,
+        "prepare_ns": 39536958,
+        "selection_update_ns": 68666
+      },
+      "eliminated_initial": false,
+      "experiments": [
+        {
+          "point": [
+            0,
+            -2
+          ],
+          "predictions": {
+            "2": 1,
+            "-1": 1,
+            "8": 1,
+            "undefined": 1,
+            "-4": 1
+          },
+          "outcome": "2",
+          "left": 1
+        }
+      ],
+      "surviving_classes": 1,
+      "surviving_programs": 67,
+      "survivor_correct_histogram": {
+        "30": 67
+      },
+      "validation_ops": 9000,
+      "representatives": [
+        {
+          "expr": "SUB(VAR('s'), VAR('a'))",
+          "copies": 67,
+          "predictions": [
+            "0",
+            "-1",
+            "-2",
+            "-3",
+            "-4",
+            "2",
+            "1",
+            "0",
+            "-1",
+            "-2",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4"
+          ],
+          "survived": true
+        },
+        {
+          "expr": "DIV(SUB(MUL(VAR('s'), VAR('s')), VAR('a')), ADD(VAR('a'), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "-3/2",
+            "-5/3",
+            "-2",
+            "-3",
+            "None",
+            "-1",
+            "-1",
+            "None",
+            "-1",
+            "-1",
+            "11",
+            "5",
+            "3",
+            "2",
+            "7/5",
+            "19/2",
+            "37/5",
+            "6",
+            "5",
+            "17/4"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "SUB(MUL(SUB(VAR('a'), CONST(1)), VAR('a')), SUB(VAR('a'), VAR('s')))",
+          "copies": 4,
+          "predictions": [
+            "6",
+            "1",
+            "-2",
+            "-3",
+            "-2",
+            "8",
+            "3",
+            "0",
+            "-1",
+            "0",
+            "11",
+            "6",
+            "3",
+            "2",
+            "3",
+            "14",
+            "9",
+            "6",
+            "5",
+            "6"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(MUL(SUB(VAR('a'), VAR('s')), VAR('s')), SUB(SUB(VAR('a'), VAR('s')), VAR('a')))",
+          "copies": 4,
+          "predictions": [
+            "0",
+            "-1",
+            "-2",
+            "-3",
+            "-4",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "SUB(ADD(MUL(VAR('a'), VAR('s')), VAR('s')), MUL(ADD(VAR('a'), VAR('s')), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "-6",
+            "-3",
+            "-2",
+            "-3",
+            "-6",
+            "-4",
+            "-1",
+            "0",
+            "-1",
+            "-4",
+            "-1",
+            "2",
+            "3",
+            "2",
+            "-1",
+            "2",
+            "5",
+            "6",
+            "5",
+            "2"
+          ],
+          "survived": false
+        }
+      ],
+      "first_query_random_survivors": [
+        2,
+        2,
+        5,
+        5,
+        2,
+        1,
+        1,
+        3,
+        4,
+        1,
+        2,
+        2,
+        5,
+        5,
+        2,
+        2,
+        2,
+        5,
+        5,
+        2
+      ]
+    },
+    "subtract_square": {
+      "revision": {
+        "status": "validated",
+        "program": "SUB(ADD(MUL(VAR('a'), VAR('s')), VAR('s')), MUL(ADD(VAR('a'), VAR('s')), VAR('a')))",
+        "restored_correct": 30
+      },
+      "refit": {
+        "correct": 30,
+        "ops": 624
+      },
+      "random_refits": [
+        {
+          "correct": 30,
+          "ops": 630
+        },
+        {
+          "correct": 30,
+          "ops": 630
+        },
+        {
+          "correct": 10,
+          "ops": 174
+        },
+        {
+          "correct": 10,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 630
+        },
+        {
+          "correct": 30,
+          "ops": 624
+        },
+        {
+          "correct": 30,
+          "ops": 624
+        },
+        {
+          "correct": 10,
+          "ops": 174
+        },
+        {
+          "correct": 10,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 624
+        },
+        {
+          "correct": 30,
+          "ops": 630
+        },
+        {
+          "correct": 30,
+          "ops": 630
+        },
+        {
+          "correct": 10,
+          "ops": 174
+        },
+        {
+          "correct": 10,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 630
+        },
+        {
+          "correct": 30,
+          "ops": 630
+        },
+        {
+          "correct": 30,
+          "ops": 630
+        },
+        {
+          "correct": 10,
+          "ops": 174
+        },
+        {
+          "correct": 10,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 630
+        }
+      ],
+      "rows": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          -4,
+          1,
+          -5
+        ],
+        [
+          5,
+          0,
+          5
+        ],
+        [
+          8,
+          1,
+          7
+        ]
+      ],
+      "baseline": {
+        "ns": 368917,
+        "evals": 10,
+        "ops": 145,
+        "inverse": 120,
+        "trace": [
+          {
+            "step": 5,
+            "kind": "primitive",
+            "prio": 1,
+            "expr": "SUB(VAR('s'), VAR('a'))",
+            "hit": true
+          }
+        ],
+        "program": "SUB(VAR('s'), VAR('a'))"
+      },
+      "baseline_correct": 10,
+      "work": {
+        "evals": 400,
+        "ops": 10535,
+        "scoring_ops": 6450,
+        "fits": 77,
+        "classes": 5,
+        "prepare_ns": 41071042,
+        "selection_update_ns": 69375
+      },
+      "eliminated_initial": true,
+      "experiments": [
+        {
+          "point": [
+            0,
+            -2
+          ],
+          "predictions": {
+            "2": 1,
+            "-1": 1,
+            "8": 1,
+            "undefined": 1,
+            "-4": 1
+          },
+          "outcome": "-4",
+          "left": 1
+        }
+      ],
+      "surviving_classes": 1,
+      "surviving_programs": 1,
+      "survivor_correct_histogram": {
+        "30": 1
+      },
+      "validation_ops": 1140,
+      "representatives": [
+        {
+          "expr": "SUB(VAR('s'), VAR('a'))",
+          "copies": 67,
+          "predictions": [
+            "0",
+            "-1",
+            "-2",
+            "-3",
+            "-4",
+            "2",
+            "1",
+            "0",
+            "-1",
+            "-2",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(SUB(MUL(VAR('s'), VAR('s')), VAR('a')), ADD(VAR('a'), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "-3/2",
+            "-5/3",
+            "-2",
+            "-3",
+            "None",
+            "-1",
+            "-1",
+            "None",
+            "-1",
+            "-1",
+            "11",
+            "5",
+            "3",
+            "2",
+            "7/5",
+            "19/2",
+            "37/5",
+            "6",
+            "5",
+            "17/4"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "SUB(MUL(SUB(VAR('a'), CONST(1)), VAR('a')), SUB(VAR('a'), VAR('s')))",
+          "copies": 4,
+          "predictions": [
+            "6",
+            "1",
+            "-2",
+            "-3",
+            "-2",
+            "8",
+            "3",
+            "0",
+            "-1",
+            "0",
+            "11",
+            "6",
+            "3",
+            "2",
+            "3",
+            "14",
+            "9",
+            "6",
+            "5",
+            "6"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(MUL(SUB(VAR('a'), VAR('s')), VAR('s')), SUB(SUB(VAR('a'), VAR('s')), VAR('a')))",
+          "copies": 4,
+          "predictions": [
+            "0",
+            "-1",
+            "-2",
+            "-3",
+            "-4",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "SUB(ADD(MUL(VAR('a'), VAR('s')), VAR('s')), MUL(ADD(VAR('a'), VAR('s')), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "-6",
+            "-3",
+            "-2",
+            "-3",
+            "-6",
+            "-4",
+            "-1",
+            "0",
+            "-1",
+            "-4",
+            "-1",
+            "2",
+            "3",
+            "2",
+            "-1",
+            "2",
+            "5",
+            "6",
+            "5",
+            "2"
+          ],
+          "survived": true
+        }
+      ],
+      "first_query_random_survivors": [
+        1,
+        1,
+        5,
+        5,
+        1,
+        1,
+        2,
+        3,
+        4,
+        1,
+        1,
+        1,
+        5,
+        5,
+        1,
+        1,
+        1,
+        5,
+        5,
+        1
+      ]
+    },
+    "multiply": {
+      "revision": {
+        "status": "unresolved"
+      },
+      "refit": {
+        "correct": 30,
+        "ops": 642
+      },
+      "random_refits": [
+        {
+          "correct": 30,
+          "ops": 642
+        },
+        {
+          "correct": 30,
+          "ops": 642
+        },
+        {
+          "correct": 30,
+          "ops": 606
+        },
+        {
+          "correct": 30,
+          "ops": 606
+        },
+        {
+          "correct": 30,
+          "ops": 642
+        },
+        {
+          "correct": 30,
+          "ops": 636
+        },
+        {
+          "correct": 30,
+          "ops": 636
+        },
+        {
+          "correct": 30,
+          "ops": 600
+        },
+        {
+          "correct": 30,
+          "ops": 600
+        },
+        {
+          "correct": 30,
+          "ops": 636
+        },
+        {
+          "correct": 30,
+          "ops": 642
+        },
+        {
+          "correct": 30,
+          "ops": 642
+        },
+        {
+          "correct": 30,
+          "ops": 606
+        },
+        {
+          "correct": 30,
+          "ops": 606
+        },
+        {
+          "correct": 30,
+          "ops": 642
+        },
+        {
+          "correct": 30,
+          "ops": 642
+        },
+        {
+          "correct": 30,
+          "ops": 642
+        },
+        {
+          "correct": 30,
+          "ops": 606
+        },
+        {
+          "correct": 30,
+          "ops": 606
+        },
+        {
+          "correct": 30,
+          "ops": 642
+        }
+      ],
+      "rows": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          -4,
+          1,
+          -4
+        ],
+        [
+          5,
+          0,
+          0
+        ],
+        [
+          8,
+          1,
+          8
+        ]
+      ],
+      "baseline": {
+        "ns": 1155833,
+        "evals": 22,
+        "ops": 505,
+        "inverse": 420,
+        "trace": [
+          {
+            "step": 21,
+            "kind": "primitive",
+            "prio": 1,
+            "expr": "MUL(VAR('a'), VAR('s'))",
+            "hit": true
+          }
+        ],
+        "program": "MUL(VAR('a'), VAR('s'))"
+      },
+      "baseline_correct": 30,
+      "work": {
+        "evals": 400,
+        "ops": 10670,
+        "scoring_ops": 3620,
+        "fits": 43,
+        "classes": 16,
+        "prepare_ns": 30305250,
+        "selection_update_ns": 214583
+      },
+      "eliminated_initial": false,
+      "experiments": [
+        {
+          "point": [
+            3,
+            -2
+          ],
+          "predictions": {
+            "-6": 4,
+            "undefined": 1,
+            "-12/5": 1,
+            "6": 1,
+            "0": 1,
+            "-12": 2,
+            "-24": 1,
+            "-3/2": 2,
+            "3": 1,
+            "12": 1,
+            "-3": 1
+          },
+          "outcome": "-6",
+          "left": 4
+        },
+        {
+          "point": [
+            -2,
+            -2
+          ],
+          "predictions": {
+            "4": 3,
+            "undefined": 1
+          },
+          "outcome": "4",
+          "left": 3
+        },
+        {
+          "point": [
+            -2,
+            2
+          ],
+          "predictions": {
+            "-4": 2,
+            "undefined": 1
+          },
+          "outcome": "-4",
+          "left": 2
+        }
+      ],
+      "surviving_classes": 2,
+      "surviving_programs": 25,
+      "survivor_correct_histogram": {
+        "30": 24,
+        "25": 1
+      },
+      "validation_ops": 3600,
+      "representatives": [
+        {
+          "expr": "MUL(VAR('a'), VAR('s'))",
+          "copies": 19,
+          "predictions": [
+            "4",
+            "2",
+            "0",
+            "-2",
+            "-4",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-6",
+            "-3",
+            "0",
+            "3",
+            "6",
+            "-12",
+            "-6",
+            "0",
+            "6",
+            "12"
+          ],
+          "survived": true
+        },
+        {
+          "expr": "DIV(VAR('a'), DIV(CONST(1), VAR('s')))",
+          "copies": 6,
+          "predictions": [
+            "4",
+            "2",
+            "0",
+            "-2",
+            "-4",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-6",
+            "-3",
+            "0",
+            "3",
+            "6",
+            "-12",
+            "-6",
+            "0",
+            "6",
+            "12"
+          ],
+          "survived": true
+        },
+        {
+          "expr": "DIV(MUL(SUB(VAR('s'), CONST(3)), VAR('a')), DIV(SUB(VAR('s'), CONST(3)), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "4",
+            "2",
+            "0",
+            "-2",
+            "-4",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-12",
+            "-6",
+            "0",
+            "6",
+            "12"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(MUL(SUB(VAR('s'), CONST(1)), VAR('a')), DIV(SUB(VAR('s'), VAR('a')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "None",
+            "6",
+            "0",
+            "-2",
+            "-3",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-12/5",
+            "-3/2",
+            "0",
+            "3",
+            "12",
+            "-15/2",
+            "-30/7",
+            "0",
+            "6",
+            "15"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "MUL(ADD(ADD(VAR('a'), VAR('a')), CONST(1)), MUL(DIV(VAR('s'), CONST(3)), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "-4",
+            "-2/3",
+            "0",
+            "-2",
+            "-20/3",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "6",
+            "1",
+            "0",
+            "3",
+            "10",
+            "12",
+            "2",
+            "0",
+            "6",
+            "20"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(MUL(ADD(VAR('a'), VAR('s')), VAR('a')), SUB(SUB(VAR('s'), VAR('a')), VAR('s')))",
+          "copies": 2,
+          "predictions": [
+            "10",
+            "4",
+            "0",
+            "-2",
+            "-2",
+            "6",
+            "2",
+            "0",
+            "0",
+            "2",
+            "0",
+            "-1",
+            "0",
+            "3",
+            "8",
+            "-6",
+            "-4",
+            "0",
+            "6",
+            "14"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(MUL(ADD(VAR('a'), VAR('s')), VAR('a')), DIV(ADD(VAR('a'), VAR('s')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "4",
+            "2",
+            "0",
+            "-2",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-6",
+            "-3",
+            "0",
+            "3",
+            "6",
+            "-12",
+            "-6",
+            "0",
+            "6",
+            "12"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "MUL(SUB(SUB(VAR('a'), CONST(1)), VAR('s')), SUB(SUB(VAR('s'), VAR('a')), VAR('s')))",
+          "copies": 4,
+          "predictions": [
+            "-2",
+            "0",
+            "0",
+            "-2",
+            "-6",
+            "-6",
+            "-2",
+            "0",
+            "0",
+            "-2",
+            "-12",
+            "-5",
+            "0",
+            "3",
+            "4",
+            "-18",
+            "-8",
+            "0",
+            "6",
+            "10"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "MUL(MUL(SUB(VAR('a'), CONST(2)), VAR('s')), SUB(SUB(VAR('s'), VAR('a')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "16",
+            "6",
+            "0",
+            "-2",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-24",
+            "-9",
+            "0",
+            "3",
+            "0",
+            "-48",
+            "-18",
+            "0",
+            "6",
+            "0"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(SUB(SUB(VAR('s'), VAR('a')), VAR('s')), DIV(SUB(VAR('a'), CONST(2)), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "1",
+            "2/3",
+            "0",
+            "-2",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-3/2",
+            "-1",
+            "0",
+            "3",
+            "None",
+            "-3",
+            "-2",
+            "0",
+            "6",
+            "None"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(MUL(SUB(VAR('a'), VAR('s')), VAR('a')), DIV(SUB(VAR('a'), VAR('s')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "None",
+            "2",
+            "0",
+            "-2",
+            "-4",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-6",
+            "-3",
+            "0",
+            "3",
+            "6",
+            "-12",
+            "-6",
+            "0",
+            "6",
+            "12"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "MUL(SUB(ADD(CONST(1), CONST(3)), VAR('a')), MUL(DIV(VAR('s'), CONST(3)), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "8",
+            "10/3",
+            "0",
+            "-2",
+            "-8/3",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-12",
+            "-5",
+            "0",
+            "3",
+            "4",
+            "-24",
+            "-10",
+            "0",
+            "6",
+            "8"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "MUL(MUL(ADD(CONST(1), VAR('a')), VAR('s')), DIV(VAR('a'), CONST(2)))",
+          "copies": 1,
+          "predictions": [
+            "-2",
+            "0",
+            "0",
+            "-2",
+            "-6",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3",
+            "0",
+            "0",
+            "3",
+            "9",
+            "6",
+            "0",
+            "0",
+            "6",
+            "18"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(ADD(VAR('a'), VAR('a')), DIV(ADD(CONST(1), VAR('a')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "-8",
+            "None",
+            "0",
+            "-2",
+            "-8/3",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "12",
+            "None",
+            "0",
+            "3",
+            "4",
+            "24",
+            "None",
+            "0",
+            "6",
+            "8"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(MUL(MUL(VAR('s'), VAR('s')), VAR('a')), SUB(ADD(CONST(1), VAR('s')), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "-8",
+            "None",
+            "0",
+            "-2",
+            "-8/3",
+            "0",
+            "0",
+            "0",
+            "None",
+            "0",
+            "-3",
+            "-9/5",
+            "0",
+            "3",
+            "9",
+            "-8",
+            "-9/2",
+            "0",
+            "6",
+            "72/5"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(MUL(ADD(VAR('a'), VAR('s')), VAR('a')), DIV(ADD(CONST(1), VAR('s')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "16",
+            "6",
+            "0",
+            "-2",
+            "0",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-3/2",
+            "-3/2",
+            "0",
+            "3",
+            "15/2",
+            "-48/7",
+            "-30/7",
+            "0",
+            "6",
+            "96/7"
+          ],
+          "survived": false
+        }
+      ],
+      "first_query_random_survivors": [
+        4,
+        5,
+        16,
+        16,
+        4,
+        6,
+        6,
+        8,
+        7,
+        6,
+        4,
+        4,
+        15,
+        15,
+        4,
+        5,
+        5,
+        16,
+        16,
+        5
+      ]
+    },
+    "multiply_square": {
+      "revision": {
+        "status": "rejected",
+        "program": "DIV(ADD(VAR('a'), VAR('a')), DIV(ADD(CONST(1), VAR('a')), VAR('s')))"
+      },
+      "refit": {
+        "correct": 30,
+        "ops": 1254
+      },
+      "random_refits": [
+        {
+          "correct": 30,
+          "ops": 1254
+        },
+        {
+          "correct": 30,
+          "ops": 1254
+        },
+        {
+          "correct": 10,
+          "ops": 606
+        },
+        {
+          "correct": 10,
+          "ops": 606
+        },
+        {
+          "correct": 30,
+          "ops": 1254
+        },
+        {
+          "correct": 10,
+          "ops": 636
+        },
+        {
+          "correct": 10,
+          "ops": 636
+        },
+        {
+          "correct": 10,
+          "ops": 600
+        },
+        {
+          "correct": 10,
+          "ops": 600
+        },
+        {
+          "correct": 10,
+          "ops": 636
+        },
+        {
+          "correct": 30,
+          "ops": 1254
+        },
+        {
+          "correct": 30,
+          "ops": 1254
+        },
+        {
+          "correct": 10,
+          "ops": 606
+        },
+        {
+          "correct": 10,
+          "ops": 606
+        },
+        {
+          "correct": 30,
+          "ops": 1254
+        },
+        {
+          "correct": 30,
+          "ops": 1254
+        },
+        {
+          "correct": 30,
+          "ops": 1254
+        },
+        {
+          "correct": 10,
+          "ops": 606
+        },
+        {
+          "correct": 10,
+          "ops": 606
+        },
+        {
+          "correct": 30,
+          "ops": 1254
+        }
+      ],
+      "rows": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          -4,
+          1,
+          -4
+        ],
+        [
+          5,
+          0,
+          0
+        ],
+        [
+          8,
+          1,
+          8
+        ]
+      ],
+      "baseline": {
+        "ns": 1167083,
+        "evals": 22,
+        "ops": 505,
+        "inverse": 420,
+        "trace": [
+          {
+            "step": 21,
+            "kind": "primitive",
+            "prio": 1,
+            "expr": "MUL(VAR('a'), VAR('s'))",
+            "hit": true
+          }
+        ],
+        "program": "MUL(VAR('a'), VAR('s'))"
+      },
+      "baseline_correct": 10,
+      "work": {
+        "evals": 400,
+        "ops": 10670,
+        "scoring_ops": 3620,
+        "fits": 43,
+        "classes": 16,
+        "prepare_ns": 30176542,
+        "selection_update_ns": 150875
+      },
+      "eliminated_initial": true,
+      "experiments": [
+        {
+          "point": [
+            3,
+            -2
+          ],
+          "predictions": {
+            "-6": 4,
+            "undefined": 1,
+            "-12/5": 1,
+            "6": 1,
+            "0": 1,
+            "-12": 2,
+            "-24": 1,
+            "-3/2": 2,
+            "3": 1,
+            "12": 1,
+            "-3": 1
+          },
+          "outcome": "12",
+          "left": 1
+        }
+      ],
+      "surviving_classes": 1,
+      "surviving_programs": 1,
+      "survivor_correct_histogram": {
+        "10": 1
+      },
+      "validation_ops": 1290,
+      "representatives": [
+        {
+          "expr": "MUL(VAR('a'), VAR('s'))",
+          "copies": 19,
+          "predictions": [
+            "4",
+            "2",
+            "0",
+            "-2",
+            "-4",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-6",
+            "-3",
+            "0",
+            "3",
+            "6",
+            "-12",
+            "-6",
+            "0",
+            "6",
+            "12"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(VAR('a'), DIV(CONST(1), VAR('s')))",
+          "copies": 6,
+          "predictions": [
+            "4",
+            "2",
+            "0",
+            "-2",
+            "-4",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-6",
+            "-3",
+            "0",
+            "3",
+            "6",
+            "-12",
+            "-6",
+            "0",
+            "6",
+            "12"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(MUL(SUB(VAR('s'), CONST(3)), VAR('a')), DIV(SUB(VAR('s'), CONST(3)), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "4",
+            "2",
+            "0",
+            "-2",
+            "-4",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-12",
+            "-6",
+            "0",
+            "6",
+            "12"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(MUL(SUB(VAR('s'), CONST(1)), VAR('a')), DIV(SUB(VAR('s'), VAR('a')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "None",
+            "6",
+            "0",
+            "-2",
+            "-3",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-12/5",
+            "-3/2",
+            "0",
+            "3",
+            "12",
+            "-15/2",
+            "-30/7",
+            "0",
+            "6",
+            "15"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "MUL(ADD(ADD(VAR('a'), VAR('a')), CONST(1)), MUL(DIV(VAR('s'), CONST(3)), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "-4",
+            "-2/3",
+            "0",
+            "-2",
+            "-20/3",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "6",
+            "1",
+            "0",
+            "3",
+            "10",
+            "12",
+            "2",
+            "0",
+            "6",
+            "20"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(MUL(ADD(VAR('a'), VAR('s')), VAR('a')), SUB(SUB(VAR('s'), VAR('a')), VAR('s')))",
+          "copies": 2,
+          "predictions": [
+            "10",
+            "4",
+            "0",
+            "-2",
+            "-2",
+            "6",
+            "2",
+            "0",
+            "0",
+            "2",
+            "0",
+            "-1",
+            "0",
+            "3",
+            "8",
+            "-6",
+            "-4",
+            "0",
+            "6",
+            "14"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(MUL(ADD(VAR('a'), VAR('s')), VAR('a')), DIV(ADD(VAR('a'), VAR('s')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "4",
+            "2",
+            "0",
+            "-2",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-6",
+            "-3",
+            "0",
+            "3",
+            "6",
+            "-12",
+            "-6",
+            "0",
+            "6",
+            "12"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "MUL(SUB(SUB(VAR('a'), CONST(1)), VAR('s')), SUB(SUB(VAR('s'), VAR('a')), VAR('s')))",
+          "copies": 4,
+          "predictions": [
+            "-2",
+            "0",
+            "0",
+            "-2",
+            "-6",
+            "-6",
+            "-2",
+            "0",
+            "0",
+            "-2",
+            "-12",
+            "-5",
+            "0",
+            "3",
+            "4",
+            "-18",
+            "-8",
+            "0",
+            "6",
+            "10"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "MUL(MUL(SUB(VAR('a'), CONST(2)), VAR('s')), SUB(SUB(VAR('s'), VAR('a')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "16",
+            "6",
+            "0",
+            "-2",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-24",
+            "-9",
+            "0",
+            "3",
+            "0",
+            "-48",
+            "-18",
+            "0",
+            "6",
+            "0"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(SUB(SUB(VAR('s'), VAR('a')), VAR('s')), DIV(SUB(VAR('a'), CONST(2)), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "1",
+            "2/3",
+            "0",
+            "-2",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-3/2",
+            "-1",
+            "0",
+            "3",
+            "None",
+            "-3",
+            "-2",
+            "0",
+            "6",
+            "None"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(MUL(SUB(VAR('a'), VAR('s')), VAR('a')), DIV(SUB(VAR('a'), VAR('s')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "None",
+            "2",
+            "0",
+            "-2",
+            "-4",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-6",
+            "-3",
+            "0",
+            "3",
+            "6",
+            "-12",
+            "-6",
+            "0",
+            "6",
+            "12"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "MUL(SUB(ADD(CONST(1), CONST(3)), VAR('a')), MUL(DIV(VAR('s'), CONST(3)), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "8",
+            "10/3",
+            "0",
+            "-2",
+            "-8/3",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-12",
+            "-5",
+            "0",
+            "3",
+            "4",
+            "-24",
+            "-10",
+            "0",
+            "6",
+            "8"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "MUL(MUL(ADD(CONST(1), VAR('a')), VAR('s')), DIV(VAR('a'), CONST(2)))",
+          "copies": 1,
+          "predictions": [
+            "-2",
+            "0",
+            "0",
+            "-2",
+            "-6",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3",
+            "0",
+            "0",
+            "3",
+            "9",
+            "6",
+            "0",
+            "0",
+            "6",
+            "18"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(ADD(VAR('a'), VAR('a')), DIV(ADD(CONST(1), VAR('a')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "-8",
+            "None",
+            "0",
+            "-2",
+            "-8/3",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "12",
+            "None",
+            "0",
+            "3",
+            "4",
+            "24",
+            "None",
+            "0",
+            "6",
+            "8"
+          ],
+          "survived": true
+        },
+        {
+          "expr": "DIV(MUL(MUL(VAR('s'), VAR('s')), VAR('a')), SUB(ADD(CONST(1), VAR('s')), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "-8",
+            "None",
+            "0",
+            "-2",
+            "-8/3",
+            "0",
+            "0",
+            "0",
+            "None",
+            "0",
+            "-3",
+            "-9/5",
+            "0",
+            "3",
+            "9",
+            "-8",
+            "-9/2",
+            "0",
+            "6",
+            "72/5"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(MUL(ADD(VAR('a'), VAR('s')), VAR('a')), DIV(ADD(CONST(1), VAR('s')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "16",
+            "6",
+            "0",
+            "-2",
+            "0",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-3/2",
+            "-3/2",
+            "0",
+            "3",
+            "15/2",
+            "-48/7",
+            "-30/7",
+            "0",
+            "6",
+            "96/7"
+          ],
+          "survived": false
+        }
+      ],
+      "first_query_random_survivors": [
+        2,
+        0,
+        16,
+        16,
+        0,
+        6,
+        6,
+        8,
+        7,
+        6,
+        1,
+        0,
+        15,
+        15,
+        1,
+        1,
+        0,
+        16,
+        16,
+        0
+      ]
+    },
+    "unrepresented_step": {
+      "revision": {
+        "status": "rejected",
+        "program": "ADD(VAR('a'), VAR('s'))"
+      },
+      "refit": {
+        "correct": 20,
+        "ops": 210
+      },
+      "random_refits": [
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 0,
+          "ops": 13308
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 0,
+          "ops": 13158
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 0,
+          "ops": 13308
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 0,
+          "ops": 13308
+        }
+      ],
+      "rows": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          -4,
+          1,
+          -3
+        ],
+        [
+          5,
+          0,
+          5
+        ],
+        [
+          8,
+          1,
+          9
+        ]
+      ],
+      "baseline": {
+        "ns": 416458,
+        "evals": 11,
+        "ops": 175,
+        "inverse": 135,
+        "trace": [
+          {
+            "kind": "residual_join",
+            "step": 5,
+            "op": "SUB",
+            "side": 1,
+            "anchor": "SUB(VAR('s'), VAR('a'))",
+            "required": [
+              "2",
+              "4",
+              "-8",
+              "10",
+              "16"
+            ],
+            "match": "ADD(VAR('s'), VAR('s'))",
+            "hit": true
+          }
+        ],
+        "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+      },
+      "baseline_correct": 20,
+      "work": {
+        "evals": 400,
+        "ops": 10470,
+        "scoring_ops": 6610,
+        "fits": 79,
+        "classes": 6,
+        "prepare_ns": 38874333,
+        "selection_update_ns": 75500
+      },
+      "eliminated_initial": false,
+      "experiments": [
+        {
+          "point": [
+            0,
+            -2
+          ],
+          "predictions": {
+            "-2": 1,
+            "1": 1,
+            "-8": 1,
+            "4": 1,
+            "undefined": 2
+          },
+          "outcome": "-2",
+          "left": 1
+        }
+      ],
+      "surviving_classes": 1,
+      "surviving_programs": 73,
+      "survivor_correct_histogram": {
+        "20": 73
+      },
+      "validation_ops": 10650,
+      "representatives": [
+        {
+          "expr": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))",
+          "copies": 73,
+          "predictions": [
+            "-4",
+            "-3",
+            "-2",
+            "-1",
+            "0",
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "survived": true
+        },
+        {
+          "expr": "DIV(SUB(MUL(VAR('s'), VAR('s')), VAR('a')), SUB(VAR('s'), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "None",
+            "-5",
+            "-2",
+            "-1",
+            "-1/2",
+            "1",
+            "1",
+            "None",
+            "1",
+            "1",
+            "11/5",
+            "5/2",
+            "3",
+            "4",
+            "7",
+            "19/4",
+            "37/7",
+            "6",
+            "7",
+            "17/2"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "SUB(SUB(VAR('s'), VAR('a')), MUL(SUB(VAR('a'), CONST(3)), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "-10",
+            "-5",
+            "-2",
+            "-1",
+            "-2",
+            "-8",
+            "-3",
+            "0",
+            "1",
+            "0",
+            "-5",
+            "0",
+            "3",
+            "4",
+            "3",
+            "-2",
+            "3",
+            "6",
+            "7",
+            "6"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(ADD(MUL(VAR('a'), VAR('s')), VAR('s')), MUL(SUB(VAR('a'), VAR('s')), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "2",
+            "-1",
+            "-2",
+            "-1",
+            "2",
+            "4",
+            "1",
+            "0",
+            "1",
+            "4",
+            "7",
+            "4",
+            "3",
+            "4",
+            "7",
+            "10",
+            "7",
+            "6",
+            "7",
+            "10"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "SUB(ADD(DIV(VAR('a'), VAR('s')), VAR('s')), SUB(DIV(VAR('a'), VAR('s')), VAR('a')))",
+          "copies": 2,
+          "predictions": [
+            "-4",
+            "-3",
+            "-2",
+            "-1",
+            "0",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(SUB(DIV(VAR('a'), VAR('s')), VAR('s')), DIV(SUB(VAR('a'), VAR('s')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "None",
+            "-5",
+            "-2",
+            "-1",
+            "-1/2",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "11/5",
+            "5/2",
+            "3",
+            "4",
+            "7",
+            "19/4",
+            "37/7",
+            "6",
+            "7",
+            "17/2"
+          ],
+          "survived": false
+        }
+      ],
+      "first_query_random_survivors": [
+        2,
+        2,
+        6,
+        6,
+        0,
+        1,
+        1,
+        3,
+        4,
+        0,
+        2,
+        2,
+        6,
+        6,
+        0,
+        2,
+        2,
+        6,
+        6,
+        0
+      ]
+    }
+  },
+  "restricted_pool": [
+    [
+      -2,
+      0
+    ],
+    [
+      -2,
+      1
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      6,
+      1
+    ]
+  ],
+  "restricted": {
+    "revision": {
+      "status": "rejected",
+      "program": "ADD(VAR('a'), VAR('s'))"
+    },
+    "refit": {
+      "correct": 10,
+      "ops": 210
+    },
+    "random_refits": [
+      {
+        "correct": 10,
+        "ops": 210
+      },
+      {
+        "correct": 10,
+        "ops": 210
+      },
+      {
+        "correct": 10,
+        "ops": 210
+      },
+      {
+        "correct": 10,
+        "ops": 210
+      },
+      {
+        "correct": 10,
+        "ops": 210
+      },
+      {
+        "correct": 10,
+        "ops": 210
+      },
+      {
+        "correct": 10,
+        "ops": 210
+      },
+      {
+        "correct": 10,
+        "ops": 210
+      }
+    ],
+    "rows": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        3
+      ],
+      [
+        -4,
+        1,
+        -3
+      ],
+      [
+        5,
+        0,
+        5
+      ],
+      [
+        8,
+        1,
+        9
+      ]
+    ],
+    "baseline": {
+      "ns": 426250,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "2",
+            "4",
+            "-8",
+            "10",
+            "16"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "baseline_correct": 10,
+    "work": {
+      "evals": 400,
+      "ops": 10470,
+      "scoring_ops": 2644,
+      "fits": 79,
+      "classes": 3,
+      "prepare_ns": 27666750,
+      "selection_update_ns": 26083
+    },
+    "eliminated_initial": false,
+    "experiments": [
+      {
+        "point": [
+          0,
+          0
+        ],
+        "predictions": {
+          "0": 1,
+          "undefined": 2
+        },
+        "outcome": "0",
+        "left": 1
+      }
+    ],
+    "surviving_classes": 1,
+    "surviving_programs": 75,
+    "survivor_correct_histogram": {
+      "10": 74,
+      "30": 1
+    },
+    "validation_ops": 10200,
+    "representatives": [
+      {
+        "expr": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))",
+        "copies": 75,
+        "predictions": [
+          "-2",
+          "-1",
+          "0",
+          "1",
+          "3",
+          "4",
+          "6",
+          "7"
+        ],
+        "survived": true
+      },
+      {
+        "expr": "DIV(SUB(MUL(VAR('s'), VAR('s')), VAR('a')), SUB(VAR('s'), VAR('a')))",
+        "copies": 1,
+        "predictions": [
+          "-2",
+          "-1",
+          "None",
+          "1",
+          "3",
+          "4",
+          "6",
+          "7"
+        ],
+        "survived": false
+      },
+      {
+        "expr": "SUB(ADD(DIV(VAR('a'), VAR('s')), VAR('s')), SUB(DIV(VAR('a'), VAR('s')), VAR('a')))",
+        "copies": 3,
+        "predictions": [
+          "-2",
+          "-1",
+          "None",
+          "None",
+          "3",
+          "4",
+          "6",
+          "7"
+        ],
+        "survived": false
+      }
+    ],
+    "first_query_random_survivors": [
+      3,
+      3,
+      1,
+      2,
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  "wider": {
+    "add": {
+      "revision": {
+        "status": "validated",
+        "program": "ADD(VAR('a'), VAR('s'))",
+        "restored_correct": 30
+      },
+      "refit": {
+        "correct": 30,
+        "ops": 210
+      },
+      "random_refits": [
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 210
+        }
+      ],
+      "rows": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          -4,
+          1,
+          -3
+        ],
+        [
+          5,
+          0,
+          5
+        ],
+        [
+          8,
+          1,
+          9
+        ]
+      ],
+      "baseline": {
+        "ns": 407750,
+        "evals": 11,
+        "ops": 175,
+        "inverse": 135,
+        "trace": [
+          {
+            "kind": "residual_join",
+            "step": 5,
+            "op": "SUB",
+            "side": 1,
+            "anchor": "SUB(VAR('s'), VAR('a'))",
+            "required": [
+              "2",
+              "4",
+              "-8",
+              "10",
+              "16"
+            ],
+            "match": "ADD(VAR('s'), VAR('s'))",
+            "hit": true
+          }
+        ],
+        "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+      },
+      "baseline_correct": 30,
+      "work": {
+        "evals": 400,
+        "ops": 12630,
+        "scoring_ops": 10040,
+        "fits": 122,
+        "classes": 7,
+        "prepare_ns": 50610125,
+        "selection_update_ns": 86291
+      },
+      "eliminated_initial": false,
+      "experiments": [
+        {
+          "point": [
+            0,
+            2
+          ],
+          "predictions": {
+            "2": 1,
+            "4": 1,
+            "1": 1,
+            "undefined": 1,
+            "6": 1,
+            "0": 1,
+            "3": 1
+          },
+          "outcome": "2",
+          "left": 1
+        }
+      ],
+      "surviving_classes": 1,
+      "surviving_programs": 102,
+      "survivor_correct_histogram": {
+        "30": 102
+      },
+      "validation_ops": 14550,
+      "representatives": [
+        {
+          "expr": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))",
+          "copies": 102,
+          "predictions": [
+            "-4",
+            "-3",
+            "-2",
+            "-1",
+            "0",
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "survived": true
+        },
+        {
+          "expr": "ADD(MUL(VAR('a'), VAR('a')), VAR('s'))",
+          "copies": 6,
+          "predictions": [
+            "2",
+            "-1",
+            "-2",
+            "-1",
+            "2",
+            "4",
+            "1",
+            "0",
+            "1",
+            "4",
+            "7",
+            "4",
+            "3",
+            "4",
+            "7",
+            "10",
+            "7",
+            "6",
+            "7",
+            "10"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(SUB(MUL(VAR('s'), VAR('s')), VAR('a')), SUB(VAR('s'), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "None",
+            "-5",
+            "-2",
+            "-1",
+            "-1/2",
+            "1",
+            "1",
+            "None",
+            "1",
+            "1",
+            "11/5",
+            "5/2",
+            "3",
+            "4",
+            "7",
+            "19/4",
+            "37/7",
+            "6",
+            "7",
+            "17/2"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(ADD(DIV(VAR('s'), VAR('s')), VAR('a')), SUB(VAR('s'), CONST(1)))",
+          "copies": 7,
+          "predictions": [
+            "-4",
+            "-3",
+            "-2",
+            "-1",
+            "0",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(MUL(ADD(VAR('a'), VAR('a')), VAR('a')), SUB(VAR('s'), VAR('a')))",
+          "copies": 2,
+          "predictions": [
+            "8",
+            "1",
+            "-2",
+            "-1",
+            "4",
+            "10",
+            "3",
+            "0",
+            "1",
+            "6",
+            "13",
+            "6",
+            "3",
+            "4",
+            "9",
+            "16",
+            "9",
+            "6",
+            "7",
+            "12"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "SUB(VAR('s'), MUL(SUB(VAR('a'), CONST(2)), VAR('a')))",
+          "copies": 3,
+          "predictions": [
+            "-10",
+            "-5",
+            "-2",
+            "-1",
+            "-2",
+            "-8",
+            "-3",
+            "0",
+            "1",
+            "0",
+            "-5",
+            "0",
+            "3",
+            "4",
+            "3",
+            "-2",
+            "3",
+            "6",
+            "7",
+            "6"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(MUL(DIV(VAR('a'), CONST(2)), VAR('a')), ADD(DIV(VAR('a'), CONST(2)), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "-1",
+            "-2",
+            "-2",
+            "-1",
+            "1",
+            "1",
+            "0",
+            "0",
+            "1",
+            "3",
+            "4",
+            "3",
+            "3",
+            "4",
+            "6",
+            "7",
+            "6",
+            "6",
+            "7",
+            "9"
+          ],
+          "survived": false
+        }
+      ],
+      "first_query_random_survivors": [
+        2,
+        2,
+        7,
+        7,
+        2,
+        1,
+        1,
+        5,
+        6,
+        1,
+        2,
+        2,
+        7,
+        7,
+        2,
+        2,
+        2,
+        7,
+        7,
+        2
+      ]
+    },
+    "add_square": {
+      "revision": {
+        "status": "validated",
+        "program": "ADD(MUL(VAR('a'), VAR('a')), VAR('s'))",
+        "restored_correct": 30
+      },
+      "refit": {
+        "correct": 30,
+        "ops": 612
+      },
+      "random_refits": [
+        {
+          "correct": 30,
+          "ops": 618
+        },
+        {
+          "correct": 30,
+          "ops": 618
+        },
+        {
+          "correct": 10,
+          "ops": 210
+        },
+        {
+          "correct": 10,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 618
+        },
+        {
+          "correct": 30,
+          "ops": 612
+        },
+        {
+          "correct": 30,
+          "ops": 612
+        },
+        {
+          "correct": 10,
+          "ops": 210
+        },
+        {
+          "correct": 10,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 612
+        },
+        {
+          "correct": 30,
+          "ops": 618
+        },
+        {
+          "correct": 30,
+          "ops": 618
+        },
+        {
+          "correct": 10,
+          "ops": 210
+        },
+        {
+          "correct": 10,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 618
+        },
+        {
+          "correct": 30,
+          "ops": 618
+        },
+        {
+          "correct": 30,
+          "ops": 618
+        },
+        {
+          "correct": 10,
+          "ops": 210
+        },
+        {
+          "correct": 10,
+          "ops": 210
+        },
+        {
+          "correct": 30,
+          "ops": 618
+        }
+      ],
+      "rows": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          -4,
+          1,
+          -3
+        ],
+        [
+          5,
+          0,
+          5
+        ],
+        [
+          8,
+          1,
+          9
+        ]
+      ],
+      "baseline": {
+        "ns": 433958,
+        "evals": 11,
+        "ops": 175,
+        "inverse": 135,
+        "trace": [
+          {
+            "kind": "residual_join",
+            "step": 5,
+            "op": "SUB",
+            "side": 1,
+            "anchor": "SUB(VAR('s'), VAR('a'))",
+            "required": [
+              "2",
+              "4",
+              "-8",
+              "10",
+              "16"
+            ],
+            "match": "ADD(VAR('s'), VAR('s'))",
+            "hit": true
+          }
+        ],
+        "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+      },
+      "baseline_correct": 10,
+      "work": {
+        "evals": 400,
+        "ops": 12630,
+        "scoring_ops": 10040,
+        "fits": 122,
+        "classes": 7,
+        "prepare_ns": 53926292,
+        "selection_update_ns": 154583
+      },
+      "eliminated_initial": true,
+      "experiments": [
+        {
+          "point": [
+            0,
+            2
+          ],
+          "predictions": {
+            "2": 1,
+            "4": 1,
+            "1": 1,
+            "undefined": 1,
+            "6": 1,
+            "0": 1,
+            "3": 1
+          },
+          "outcome": "4",
+          "left": 1
+        }
+      ],
+      "surviving_classes": 1,
+      "surviving_programs": 6,
+      "survivor_correct_histogram": {
+        "30": 6
+      },
+      "validation_ops": 2250,
+      "representatives": [
+        {
+          "expr": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))",
+          "copies": 102,
+          "predictions": [
+            "-4",
+            "-3",
+            "-2",
+            "-1",
+            "0",
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(MUL(VAR('a'), VAR('a')), VAR('s'))",
+          "copies": 6,
+          "predictions": [
+            "2",
+            "-1",
+            "-2",
+            "-1",
+            "2",
+            "4",
+            "1",
+            "0",
+            "1",
+            "4",
+            "7",
+            "4",
+            "3",
+            "4",
+            "7",
+            "10",
+            "7",
+            "6",
+            "7",
+            "10"
+          ],
+          "survived": true
+        },
+        {
+          "expr": "DIV(SUB(MUL(VAR('s'), VAR('s')), VAR('a')), SUB(VAR('s'), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "None",
+            "-5",
+            "-2",
+            "-1",
+            "-1/2",
+            "1",
+            "1",
+            "None",
+            "1",
+            "1",
+            "11/5",
+            "5/2",
+            "3",
+            "4",
+            "7",
+            "19/4",
+            "37/7",
+            "6",
+            "7",
+            "17/2"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(ADD(DIV(VAR('s'), VAR('s')), VAR('a')), SUB(VAR('s'), CONST(1)))",
+          "copies": 7,
+          "predictions": [
+            "-4",
+            "-3",
+            "-2",
+            "-1",
+            "0",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(MUL(ADD(VAR('a'), VAR('a')), VAR('a')), SUB(VAR('s'), VAR('a')))",
+          "copies": 2,
+          "predictions": [
+            "8",
+            "1",
+            "-2",
+            "-1",
+            "4",
+            "10",
+            "3",
+            "0",
+            "1",
+            "6",
+            "13",
+            "6",
+            "3",
+            "4",
+            "9",
+            "16",
+            "9",
+            "6",
+            "7",
+            "12"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "SUB(VAR('s'), MUL(SUB(VAR('a'), CONST(2)), VAR('a')))",
+          "copies": 3,
+          "predictions": [
+            "-10",
+            "-5",
+            "-2",
+            "-1",
+            "-2",
+            "-8",
+            "-3",
+            "0",
+            "1",
+            "0",
+            "-5",
+            "0",
+            "3",
+            "4",
+            "3",
+            "-2",
+            "3",
+            "6",
+            "7",
+            "6"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(MUL(DIV(VAR('a'), CONST(2)), VAR('a')), ADD(DIV(VAR('a'), CONST(2)), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "-1",
+            "-2",
+            "-2",
+            "-1",
+            "1",
+            "1",
+            "0",
+            "0",
+            "1",
+            "3",
+            "4",
+            "3",
+            "3",
+            "4",
+            "6",
+            "7",
+            "6",
+            "6",
+            "7",
+            "9"
+          ],
+          "survived": false
+        }
+      ],
+      "first_query_random_survivors": [
+        1,
+        1,
+        7,
+        7,
+        1,
+        1,
+        2,
+        5,
+        6,
+        1,
+        1,
+        1,
+        7,
+        7,
+        2,
+        1,
+        1,
+        7,
+        7,
+        1
+      ]
+    },
+    "subtract": {
+      "revision": {
+        "status": "validated",
+        "program": "SUB(VAR('s'), VAR('a'))",
+        "restored_correct": 30
+      },
+      "refit": {
+        "correct": 30,
+        "ops": 174
+      },
+      "random_refits": [
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 174
+        }
+      ],
+      "rows": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          -4,
+          1,
+          -5
+        ],
+        [
+          5,
+          0,
+          5
+        ],
+        [
+          8,
+          1,
+          7
+        ]
+      ],
+      "baseline": {
+        "ns": 355291,
+        "evals": 10,
+        "ops": 145,
+        "inverse": 120,
+        "trace": [
+          {
+            "step": 5,
+            "kind": "primitive",
+            "prio": 1,
+            "expr": "SUB(VAR('s'), VAR('a'))",
+            "hit": true
+          }
+        ],
+        "program": "SUB(VAR('s'), VAR('a'))"
+      },
+      "baseline_correct": 30,
+      "work": {
+        "evals": 400,
+        "ops": 12390,
+        "scoring_ops": 11820,
+        "fits": 140,
+        "classes": 9,
+        "prepare_ns": 55381625,
+        "selection_update_ns": 98750
+      },
+      "eliminated_initial": false,
+      "experiments": [
+        {
+          "point": [
+            0,
+            -2
+          ],
+          "predictions": {
+            "2": 1,
+            "-4": 1,
+            "-1": 1,
+            "undefined": 2,
+            "-10": 1,
+            "8": 1,
+            "14": 1,
+            "1/2": 1
+          },
+          "outcome": "2",
+          "left": 1
+        }
+      ],
+      "surviving_classes": 1,
+      "surviving_programs": 113,
+      "survivor_correct_histogram": {
+        "30": 113
+      },
+      "validation_ops": 15030,
+      "representatives": [
+        {
+          "expr": "SUB(VAR('s'), VAR('a'))",
+          "copies": 113,
+          "predictions": [
+            "0",
+            "-1",
+            "-2",
+            "-3",
+            "-4",
+            "2",
+            "1",
+            "0",
+            "-1",
+            "-2",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4"
+          ],
+          "survived": true
+        },
+        {
+          "expr": "SUB(VAR('s'), MUL(VAR('a'), VAR('a')))",
+          "copies": 7,
+          "predictions": [
+            "-6",
+            "-3",
+            "-2",
+            "-3",
+            "-6",
+            "-4",
+            "-1",
+            "0",
+            "-1",
+            "-4",
+            "-1",
+            "2",
+            "3",
+            "2",
+            "-1",
+            "2",
+            "5",
+            "6",
+            "5",
+            "2"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(SUB(MUL(VAR('s'), VAR('s')), VAR('a')), ADD(VAR('a'), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "-3/2",
+            "-5/3",
+            "-2",
+            "-3",
+            "None",
+            "-1",
+            "-1",
+            "None",
+            "-1",
+            "-1",
+            "11",
+            "5",
+            "3",
+            "2",
+            "7/5",
+            "19/2",
+            "37/5",
+            "6",
+            "5",
+            "17/4"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "SUB(ADD(CONST(1), VAR('s')), ADD(DIV(VAR('s'), VAR('s')), VAR('a')))",
+          "copies": 9,
+          "predictions": [
+            "0",
+            "-1",
+            "-2",
+            "-3",
+            "-4",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "SUB(ADD(VAR('a'), VAR('s')), MUL(ADD(VAR('a'), VAR('a')), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "-12",
+            "-5",
+            "-2",
+            "-3",
+            "-8",
+            "-10",
+            "-3",
+            "0",
+            "-1",
+            "-6",
+            "-7",
+            "0",
+            "3",
+            "2",
+            "-3",
+            "-4",
+            "3",
+            "6",
+            "5",
+            "0"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "SUB(MUL(SUB(VAR('a'), CONST(1)), VAR('a')), SUB(VAR('a'), VAR('s')))",
+          "copies": 6,
+          "predictions": [
+            "6",
+            "1",
+            "-2",
+            "-3",
+            "-2",
+            "8",
+            "3",
+            "0",
+            "-1",
+            "0",
+            "11",
+            "6",
+            "3",
+            "2",
+            "3",
+            "14",
+            "9",
+            "6",
+            "5",
+            "6"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(ADD(MUL(VAR('a'), VAR('a')), VAR('s')), MUL(SUB(VAR('a'), CONST(3)), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "12",
+            "3",
+            "-2",
+            "-3",
+            "0",
+            "14",
+            "5",
+            "0",
+            "-1",
+            "2",
+            "17",
+            "8",
+            "3",
+            "2",
+            "5",
+            "20",
+            "11",
+            "6",
+            "5",
+            "8"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(SUB(MUL(VAR('s'), VAR('s')), VAR('a')), ADD(MUL(VAR('a'), VAR('a')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "3",
+            "-5",
+            "-2",
+            "-3",
+            "1",
+            "1/2",
+            "1",
+            "None",
+            "-1",
+            "-1/2",
+            "11/7",
+            "5/2",
+            "3",
+            "2",
+            "1",
+            "19/5",
+            "37/7",
+            "6",
+            "5",
+            "17/5"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "SUB(SUB(DIV(VAR('s'), VAR('s')), CONST(1)), SUB(MUL(VAR('a'), VAR('a')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "-6",
+            "-3",
+            "-2",
+            "-3",
+            "-6",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-1",
+            "2",
+            "3",
+            "2",
+            "-1",
+            "2",
+            "5",
+            "6",
+            "5",
+            "2"
+          ],
+          "survived": false
+        }
+      ],
+      "first_query_random_survivors": [
+        2,
+        2,
+        9,
+        9,
+        2,
+        1,
+        2,
+        5,
+        7,
+        1,
+        2,
+        2,
+        9,
+        9,
+        3,
+        2,
+        2,
+        9,
+        9,
+        2
+      ]
+    },
+    "subtract_square": {
+      "revision": {
+        "status": "validated",
+        "program": "SUB(VAR('s'), MUL(VAR('a'), VAR('a')))",
+        "restored_correct": 30
+      },
+      "refit": {
+        "correct": 30,
+        "ops": 624
+      },
+      "random_refits": [
+        {
+          "correct": 30,
+          "ops": 630
+        },
+        {
+          "correct": 30,
+          "ops": 630
+        },
+        {
+          "correct": 10,
+          "ops": 174
+        },
+        {
+          "correct": 10,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 630
+        },
+        {
+          "correct": 30,
+          "ops": 624
+        },
+        {
+          "correct": 30,
+          "ops": 624
+        },
+        {
+          "correct": 10,
+          "ops": 174
+        },
+        {
+          "correct": 10,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 624
+        },
+        {
+          "correct": 30,
+          "ops": 630
+        },
+        {
+          "correct": 30,
+          "ops": 630
+        },
+        {
+          "correct": 10,
+          "ops": 174
+        },
+        {
+          "correct": 10,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 630
+        },
+        {
+          "correct": 30,
+          "ops": 630
+        },
+        {
+          "correct": 30,
+          "ops": 630
+        },
+        {
+          "correct": 10,
+          "ops": 174
+        },
+        {
+          "correct": 10,
+          "ops": 174
+        },
+        {
+          "correct": 30,
+          "ops": 630
+        }
+      ],
+      "rows": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          -4,
+          1,
+          -5
+        ],
+        [
+          5,
+          0,
+          5
+        ],
+        [
+          8,
+          1,
+          7
+        ]
+      ],
+      "baseline": {
+        "ns": 355875,
+        "evals": 10,
+        "ops": 145,
+        "inverse": 120,
+        "trace": [
+          {
+            "step": 5,
+            "kind": "primitive",
+            "prio": 1,
+            "expr": "SUB(VAR('s'), VAR('a'))",
+            "hit": true
+          }
+        ],
+        "program": "SUB(VAR('s'), VAR('a'))"
+      },
+      "baseline_correct": 10,
+      "work": {
+        "evals": 400,
+        "ops": 12390,
+        "scoring_ops": 11820,
+        "fits": 140,
+        "classes": 9,
+        "prepare_ns": 54591042,
+        "selection_update_ns": 97416
+      },
+      "eliminated_initial": true,
+      "experiments": [
+        {
+          "point": [
+            0,
+            -2
+          ],
+          "predictions": {
+            "2": 1,
+            "-4": 1,
+            "-1": 1,
+            "undefined": 2,
+            "-10": 1,
+            "8": 1,
+            "14": 1,
+            "1/2": 1
+          },
+          "outcome": "-4",
+          "left": 1
+        }
+      ],
+      "surviving_classes": 1,
+      "surviving_programs": 7,
+      "survivor_correct_histogram": {
+        "30": 7
+      },
+      "validation_ops": 1800,
+      "representatives": [
+        {
+          "expr": "SUB(VAR('s'), VAR('a'))",
+          "copies": 113,
+          "predictions": [
+            "0",
+            "-1",
+            "-2",
+            "-3",
+            "-4",
+            "2",
+            "1",
+            "0",
+            "-1",
+            "-2",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "SUB(VAR('s'), MUL(VAR('a'), VAR('a')))",
+          "copies": 7,
+          "predictions": [
+            "-6",
+            "-3",
+            "-2",
+            "-3",
+            "-6",
+            "-4",
+            "-1",
+            "0",
+            "-1",
+            "-4",
+            "-1",
+            "2",
+            "3",
+            "2",
+            "-1",
+            "2",
+            "5",
+            "6",
+            "5",
+            "2"
+          ],
+          "survived": true
+        },
+        {
+          "expr": "DIV(SUB(MUL(VAR('s'), VAR('s')), VAR('a')), ADD(VAR('a'), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "-3/2",
+            "-5/3",
+            "-2",
+            "-3",
+            "None",
+            "-1",
+            "-1",
+            "None",
+            "-1",
+            "-1",
+            "11",
+            "5",
+            "3",
+            "2",
+            "7/5",
+            "19/2",
+            "37/5",
+            "6",
+            "5",
+            "17/4"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "SUB(ADD(CONST(1), VAR('s')), ADD(DIV(VAR('s'), VAR('s')), VAR('a')))",
+          "copies": 9,
+          "predictions": [
+            "0",
+            "-1",
+            "-2",
+            "-3",
+            "-4",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "SUB(ADD(VAR('a'), VAR('s')), MUL(ADD(VAR('a'), VAR('a')), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "-12",
+            "-5",
+            "-2",
+            "-3",
+            "-8",
+            "-10",
+            "-3",
+            "0",
+            "-1",
+            "-6",
+            "-7",
+            "0",
+            "3",
+            "2",
+            "-3",
+            "-4",
+            "3",
+            "6",
+            "5",
+            "0"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "SUB(MUL(SUB(VAR('a'), CONST(1)), VAR('a')), SUB(VAR('a'), VAR('s')))",
+          "copies": 6,
+          "predictions": [
+            "6",
+            "1",
+            "-2",
+            "-3",
+            "-2",
+            "8",
+            "3",
+            "0",
+            "-1",
+            "0",
+            "11",
+            "6",
+            "3",
+            "2",
+            "3",
+            "14",
+            "9",
+            "6",
+            "5",
+            "6"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(ADD(MUL(VAR('a'), VAR('a')), VAR('s')), MUL(SUB(VAR('a'), CONST(3)), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "12",
+            "3",
+            "-2",
+            "-3",
+            "0",
+            "14",
+            "5",
+            "0",
+            "-1",
+            "2",
+            "17",
+            "8",
+            "3",
+            "2",
+            "5",
+            "20",
+            "11",
+            "6",
+            "5",
+            "8"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(SUB(MUL(VAR('s'), VAR('s')), VAR('a')), ADD(MUL(VAR('a'), VAR('a')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "3",
+            "-5",
+            "-2",
+            "-3",
+            "1",
+            "1/2",
+            "1",
+            "None",
+            "-1",
+            "-1/2",
+            "11/7",
+            "5/2",
+            "3",
+            "2",
+            "1",
+            "19/5",
+            "37/7",
+            "6",
+            "5",
+            "17/5"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "SUB(SUB(DIV(VAR('s'), VAR('s')), CONST(1)), SUB(MUL(VAR('a'), VAR('a')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "-6",
+            "-3",
+            "-2",
+            "-3",
+            "-6",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-1",
+            "2",
+            "3",
+            "2",
+            "-1",
+            "2",
+            "5",
+            "6",
+            "5",
+            "2"
+          ],
+          "survived": false
+        }
+      ],
+      "first_query_random_survivors": [
+        2,
+        2,
+        9,
+        9,
+        2,
+        1,
+        2,
+        5,
+        7,
+        1,
+        2,
+        2,
+        9,
+        9,
+        2,
+        2,
+        2,
+        9,
+        9,
+        2
+      ]
+    },
+    "multiply": {
+      "revision": {
+        "status": "unresolved"
+      },
+      "refit": {
+        "correct": 30,
+        "ops": 642
+      },
+      "random_refits": [
+        {
+          "correct": 30,
+          "ops": 642
+        },
+        {
+          "correct": 30,
+          "ops": 642
+        },
+        {
+          "correct": 30,
+          "ops": 606
+        },
+        {
+          "correct": 30,
+          "ops": 606
+        },
+        {
+          "correct": 30,
+          "ops": 642
+        },
+        {
+          "correct": 30,
+          "ops": 636
+        },
+        {
+          "correct": 30,
+          "ops": 636
+        },
+        {
+          "correct": 30,
+          "ops": 600
+        },
+        {
+          "correct": 30,
+          "ops": 600
+        },
+        {
+          "correct": 30,
+          "ops": 636
+        },
+        {
+          "correct": 30,
+          "ops": 642
+        },
+        {
+          "correct": 30,
+          "ops": 642
+        },
+        {
+          "correct": 30,
+          "ops": 606
+        },
+        {
+          "correct": 30,
+          "ops": 606
+        },
+        {
+          "correct": 30,
+          "ops": 642
+        },
+        {
+          "correct": 30,
+          "ops": 642
+        },
+        {
+          "correct": 30,
+          "ops": 642
+        },
+        {
+          "correct": 30,
+          "ops": 606
+        },
+        {
+          "correct": 30,
+          "ops": 606
+        },
+        {
+          "correct": 30,
+          "ops": 642
+        }
+      ],
+      "rows": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          -4,
+          1,
+          -4
+        ],
+        [
+          5,
+          0,
+          0
+        ],
+        [
+          8,
+          1,
+          8
+        ]
+      ],
+      "baseline": {
+        "ns": 1094250,
+        "evals": 22,
+        "ops": 505,
+        "inverse": 420,
+        "trace": [
+          {
+            "step": 21,
+            "kind": "primitive",
+            "prio": 1,
+            "expr": "MUL(VAR('a'), VAR('s'))",
+            "hit": true
+          }
+        ],
+        "program": "MUL(VAR('a'), VAR('s'))"
+      },
+      "baseline_correct": 30,
+      "work": {
+        "evals": 400,
+        "ops": 13385,
+        "scoring_ops": 5580,
+        "fits": 65,
+        "classes": 18,
+        "prepare_ns": 38724167,
+        "selection_update_ns": 410666
+      },
+      "eliminated_initial": false,
+      "experiments": [
+        {
+          "point": [
+            3,
+            -2
+          ],
+          "predictions": {
+            "-6": 4,
+            "undefined": 1,
+            "-12": 1,
+            "-12/5": 2,
+            "3": 1,
+            "12": 2,
+            "6": 2,
+            "0": 2,
+            "-24": 1,
+            "-3/2": 1,
+            "-15": 1
+          },
+          "outcome": "-6",
+          "left": 4
+        },
+        {
+          "point": [
+            -2,
+            -2
+          ],
+          "predictions": {
+            "4": 3,
+            "undefined": 1
+          },
+          "outcome": "4",
+          "left": 3
+        },
+        {
+          "point": [
+            -2,
+            2
+          ],
+          "predictions": {
+            "-4": 2,
+            "undefined": 1
+          },
+          "outcome": "-4",
+          "left": 2
+        }
+      ],
+      "surviving_classes": 2,
+      "surviving_programs": 40,
+      "survivor_correct_histogram": {
+        "30": 39,
+        "25": 1
+      },
+      "validation_ops": 5580,
+      "representatives": [
+        {
+          "expr": "MUL(VAR('a'), VAR('s'))",
+          "copies": 27,
+          "predictions": [
+            "4",
+            "2",
+            "0",
+            "-2",
+            "-4",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-6",
+            "-3",
+            "0",
+            "3",
+            "6",
+            "-12",
+            "-6",
+            "0",
+            "6",
+            "12"
+          ],
+          "survived": true
+        },
+        {
+          "expr": "DIV(VAR('a'), DIV(CONST(1), VAR('s')))",
+          "copies": 13,
+          "predictions": [
+            "4",
+            "2",
+            "0",
+            "-2",
+            "-4",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-6",
+            "-3",
+            "0",
+            "3",
+            "6",
+            "-12",
+            "-6",
+            "0",
+            "6",
+            "12"
+          ],
+          "survived": true
+        },
+        {
+          "expr": "DIV(MUL(SUB(VAR('s'), CONST(3)), VAR('a')), DIV(SUB(VAR('s'), CONST(3)), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "4",
+            "2",
+            "0",
+            "-2",
+            "-4",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-12",
+            "-6",
+            "0",
+            "6",
+            "12"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(MUL(SUB(VAR('s'), VAR('a')), VAR('a')), VAR('a'))",
+          "copies": 7,
+          "predictions": [
+            "-2",
+            "0",
+            "0",
+            "-2",
+            "-6",
+            "-6",
+            "-2",
+            "0",
+            "0",
+            "-2",
+            "-12",
+            "-5",
+            "0",
+            "3",
+            "4",
+            "-18",
+            "-8",
+            "0",
+            "6",
+            "10"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(MUL(SUB(VAR('s'), CONST(1)), VAR('a')), DIV(SUB(VAR('s'), VAR('a')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "None",
+            "6",
+            "0",
+            "-2",
+            "-3",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-12/5",
+            "-3/2",
+            "0",
+            "3",
+            "12",
+            "-15/2",
+            "-30/7",
+            "0",
+            "6",
+            "15"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "MUL(ADD(DIV(VAR('s'), VAR('s')), VAR('a')), MUL(DIV(VAR('s'), CONST(2)), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "-2",
+            "0",
+            "0",
+            "-2",
+            "-6",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "3",
+            "0",
+            "0",
+            "3",
+            "9",
+            "6",
+            "0",
+            "0",
+            "6",
+            "18"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(MUL(ADD(VAR('s'), VAR('s')), VAR('a')), ADD(DIV(VAR('s'), VAR('s')), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "-8",
+            "None",
+            "0",
+            "-2",
+            "-8/3",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "12",
+            "None",
+            "0",
+            "3",
+            "4",
+            "24",
+            "None",
+            "0",
+            "6",
+            "8"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "MUL(ADD(ADD(VAR('a'), VAR('a')), CONST(1)), MUL(DIV(VAR('s'), CONST(3)), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "-4",
+            "-2/3",
+            "0",
+            "-2",
+            "-20/3",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "6",
+            "1",
+            "0",
+            "3",
+            "10",
+            "12",
+            "2",
+            "0",
+            "6",
+            "20"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(MUL(ADD(VAR('a'), VAR('a')), VAR('a')), MUL(SUB(VAR('s'), CONST(2)), VAR('a')))",
+          "copies": 2,
+          "predictions": [
+            "16",
+            "6",
+            "0",
+            "-2",
+            "0",
+            "12",
+            "4",
+            "0",
+            "0",
+            "4",
+            "6",
+            "1",
+            "0",
+            "3",
+            "10",
+            "0",
+            "-2",
+            "0",
+            "6",
+            "16"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(MUL(ADD(VAR('a'), VAR('s')), VAR('a')), SUB(SUB(VAR('s'), VAR('a')), VAR('s')))",
+          "copies": 2,
+          "predictions": [
+            "10",
+            "4",
+            "0",
+            "-2",
+            "-2",
+            "6",
+            "2",
+            "0",
+            "0",
+            "2",
+            "0",
+            "-1",
+            "0",
+            "3",
+            "8",
+            "-6",
+            "-4",
+            "0",
+            "6",
+            "14"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(MUL(ADD(VAR('a'), VAR('s')), VAR('a')), DIV(ADD(VAR('a'), VAR('s')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "4",
+            "2",
+            "0",
+            "-2",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-6",
+            "-3",
+            "0",
+            "3",
+            "6",
+            "-12",
+            "-6",
+            "0",
+            "6",
+            "12"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "MUL(MUL(SUB(VAR('a'), CONST(2)), VAR('s')), SUB(SUB(VAR('s'), VAR('a')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "16",
+            "6",
+            "0",
+            "-2",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-24",
+            "-9",
+            "0",
+            "3",
+            "0",
+            "-48",
+            "-18",
+            "0",
+            "6",
+            "0"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(SUB(SUB(VAR('s'), VAR('a')), VAR('s')), DIV(SUB(VAR('a'), CONST(2)), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "1",
+            "2/3",
+            "0",
+            "-2",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-3/2",
+            "-1",
+            "0",
+            "3",
+            "None",
+            "-3",
+            "-2",
+            "0",
+            "6",
+            "None"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(MUL(SUB(VAR('a'), VAR('s')), VAR('a')), DIV(SUB(VAR('a'), VAR('s')), VAR('s')))",
+          "copies": 2,
+          "predictions": [
+            "None",
+            "2",
+            "0",
+            "-2",
+            "-4",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-6",
+            "-3",
+            "0",
+            "3",
+            "6",
+            "-12",
+            "-6",
+            "0",
+            "6",
+            "12"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "MUL(MUL(VAR('a'), VAR('a')), VAR('s'))",
+          "copies": 1,
+          "predictions": [
+            "-8",
+            "-2",
+            "0",
+            "-2",
+            "-8",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "12",
+            "3",
+            "0",
+            "3",
+            "12",
+            "24",
+            "6",
+            "0",
+            "6",
+            "24"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "MUL(ADD(ADD(CONST(1), CONST(1)), VAR('a')), MUL(DIV(VAR('s'), CONST(3)), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "0",
+            "2/3",
+            "0",
+            "-2",
+            "-16/3",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "3",
+            "8",
+            "0",
+            "-2",
+            "0",
+            "6",
+            "16"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "MUL(SUB(ADD(CONST(1), CONST(2)), VAR('a')), MUL(DIV(VAR('s'), CONST(2)), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "10",
+            "4",
+            "0",
+            "-2",
+            "-2",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-15",
+            "-6",
+            "0",
+            "3",
+            "3",
+            "-30",
+            "-12",
+            "0",
+            "6",
+            "6"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(MUL(ADD(VAR('s'), VAR('s')), VAR('a')), SUB(ADD(CONST(1), CONST(2)), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "8/5",
+            "1",
+            "0",
+            "-2",
+            "-8",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-12/5",
+            "-3/2",
+            "0",
+            "3",
+            "12",
+            "-24/5",
+            "-3",
+            "0",
+            "6",
+            "24"
+          ],
+          "survived": false
+        }
+      ],
+      "first_query_random_survivors": [
+        4,
+        5,
+        18,
+        18,
+        4,
+        7,
+        7,
+        10,
+        10,
+        7,
+        4,
+        4,
+        17,
+        17,
+        4,
+        5,
+        5,
+        18,
+        18,
+        5
+      ]
+    },
+    "multiply_square": {
+      "revision": {
+        "status": "validated",
+        "program": "MUL(MUL(VAR('a'), VAR('a')), VAR('s'))",
+        "restored_correct": 30
+      },
+      "refit": {
+        "correct": 30,
+        "ops": 1254
+      },
+      "random_refits": [
+        {
+          "correct": 30,
+          "ops": 1254
+        },
+        {
+          "correct": 30,
+          "ops": 1254
+        },
+        {
+          "correct": 10,
+          "ops": 606
+        },
+        {
+          "correct": 10,
+          "ops": 606
+        },
+        {
+          "correct": 30,
+          "ops": 1254
+        },
+        {
+          "correct": 10,
+          "ops": 636
+        },
+        {
+          "correct": 10,
+          "ops": 636
+        },
+        {
+          "correct": 10,
+          "ops": 600
+        },
+        {
+          "correct": 10,
+          "ops": 600
+        },
+        {
+          "correct": 10,
+          "ops": 636
+        },
+        {
+          "correct": 30,
+          "ops": 1254
+        },
+        {
+          "correct": 30,
+          "ops": 1254
+        },
+        {
+          "correct": 10,
+          "ops": 606
+        },
+        {
+          "correct": 10,
+          "ops": 606
+        },
+        {
+          "correct": 30,
+          "ops": 1254
+        },
+        {
+          "correct": 30,
+          "ops": 1254
+        },
+        {
+          "correct": 30,
+          "ops": 1254
+        },
+        {
+          "correct": 10,
+          "ops": 606
+        },
+        {
+          "correct": 10,
+          "ops": 606
+        },
+        {
+          "correct": 30,
+          "ops": 1254
+        }
+      ],
+      "rows": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          -4,
+          1,
+          -4
+        ],
+        [
+          5,
+          0,
+          0
+        ],
+        [
+          8,
+          1,
+          8
+        ]
+      ],
+      "baseline": {
+        "ns": 1074667,
+        "evals": 22,
+        "ops": 505,
+        "inverse": 420,
+        "trace": [
+          {
+            "step": 21,
+            "kind": "primitive",
+            "prio": 1,
+            "expr": "MUL(VAR('a'), VAR('s'))",
+            "hit": true
+          }
+        ],
+        "program": "MUL(VAR('a'), VAR('s'))"
+      },
+      "baseline_correct": 10,
+      "work": {
+        "evals": 400,
+        "ops": 13385,
+        "scoring_ops": 5580,
+        "fits": 65,
+        "classes": 18,
+        "prepare_ns": 37954000,
+        "selection_update_ns": 189625
+      },
+      "eliminated_initial": true,
+      "experiments": [
+        {
+          "point": [
+            3,
+            -2
+          ],
+          "predictions": {
+            "-6": 4,
+            "undefined": 1,
+            "-12": 1,
+            "-12/5": 2,
+            "3": 1,
+            "12": 2,
+            "6": 2,
+            "0": 2,
+            "-24": 1,
+            "-3/2": 1,
+            "-15": 1
+          },
+          "outcome": "12",
+          "left": 2
+        },
+        {
+          "point": [
+            -2,
+            -1
+          ],
+          "predictions": {
+            "undefined": 1,
+            "-2": 1
+          },
+          "outcome": "-2",
+          "left": 1
+        }
+      ],
+      "surviving_classes": 1,
+      "surviving_programs": 1,
+      "survivor_correct_histogram": {
+        "30": 1
+      },
+      "validation_ops": 1230,
+      "representatives": [
+        {
+          "expr": "MUL(VAR('a'), VAR('s'))",
+          "copies": 27,
+          "predictions": [
+            "4",
+            "2",
+            "0",
+            "-2",
+            "-4",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-6",
+            "-3",
+            "0",
+            "3",
+            "6",
+            "-12",
+            "-6",
+            "0",
+            "6",
+            "12"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(VAR('a'), DIV(CONST(1), VAR('s')))",
+          "copies": 13,
+          "predictions": [
+            "4",
+            "2",
+            "0",
+            "-2",
+            "-4",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-6",
+            "-3",
+            "0",
+            "3",
+            "6",
+            "-12",
+            "-6",
+            "0",
+            "6",
+            "12"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(MUL(SUB(VAR('s'), CONST(3)), VAR('a')), DIV(SUB(VAR('s'), CONST(3)), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "4",
+            "2",
+            "0",
+            "-2",
+            "-4",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-12",
+            "-6",
+            "0",
+            "6",
+            "12"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(MUL(SUB(VAR('s'), VAR('a')), VAR('a')), VAR('a'))",
+          "copies": 7,
+          "predictions": [
+            "-2",
+            "0",
+            "0",
+            "-2",
+            "-6",
+            "-6",
+            "-2",
+            "0",
+            "0",
+            "-2",
+            "-12",
+            "-5",
+            "0",
+            "3",
+            "4",
+            "-18",
+            "-8",
+            "0",
+            "6",
+            "10"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(MUL(SUB(VAR('s'), CONST(1)), VAR('a')), DIV(SUB(VAR('s'), VAR('a')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "None",
+            "6",
+            "0",
+            "-2",
+            "-3",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-12/5",
+            "-3/2",
+            "0",
+            "3",
+            "12",
+            "-15/2",
+            "-30/7",
+            "0",
+            "6",
+            "15"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "MUL(ADD(DIV(VAR('s'), VAR('s')), VAR('a')), MUL(DIV(VAR('s'), CONST(2)), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "-2",
+            "0",
+            "0",
+            "-2",
+            "-6",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "3",
+            "0",
+            "0",
+            "3",
+            "9",
+            "6",
+            "0",
+            "0",
+            "6",
+            "18"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(MUL(ADD(VAR('s'), VAR('s')), VAR('a')), ADD(DIV(VAR('s'), VAR('s')), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "-8",
+            "None",
+            "0",
+            "-2",
+            "-8/3",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "12",
+            "None",
+            "0",
+            "3",
+            "4",
+            "24",
+            "None",
+            "0",
+            "6",
+            "8"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "MUL(ADD(ADD(VAR('a'), VAR('a')), CONST(1)), MUL(DIV(VAR('s'), CONST(3)), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "-4",
+            "-2/3",
+            "0",
+            "-2",
+            "-20/3",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "6",
+            "1",
+            "0",
+            "3",
+            "10",
+            "12",
+            "2",
+            "0",
+            "6",
+            "20"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(MUL(ADD(VAR('a'), VAR('a')), VAR('a')), MUL(SUB(VAR('s'), CONST(2)), VAR('a')))",
+          "copies": 2,
+          "predictions": [
+            "16",
+            "6",
+            "0",
+            "-2",
+            "0",
+            "12",
+            "4",
+            "0",
+            "0",
+            "4",
+            "6",
+            "1",
+            "0",
+            "3",
+            "10",
+            "0",
+            "-2",
+            "0",
+            "6",
+            "16"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(MUL(ADD(VAR('a'), VAR('s')), VAR('a')), SUB(SUB(VAR('s'), VAR('a')), VAR('s')))",
+          "copies": 2,
+          "predictions": [
+            "10",
+            "4",
+            "0",
+            "-2",
+            "-2",
+            "6",
+            "2",
+            "0",
+            "0",
+            "2",
+            "0",
+            "-1",
+            "0",
+            "3",
+            "8",
+            "-6",
+            "-4",
+            "0",
+            "6",
+            "14"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(MUL(ADD(VAR('a'), VAR('s')), VAR('a')), DIV(ADD(VAR('a'), VAR('s')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "4",
+            "2",
+            "0",
+            "-2",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-6",
+            "-3",
+            "0",
+            "3",
+            "6",
+            "-12",
+            "-6",
+            "0",
+            "6",
+            "12"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "MUL(MUL(SUB(VAR('a'), CONST(2)), VAR('s')), SUB(SUB(VAR('s'), VAR('a')), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "16",
+            "6",
+            "0",
+            "-2",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-24",
+            "-9",
+            "0",
+            "3",
+            "0",
+            "-48",
+            "-18",
+            "0",
+            "6",
+            "0"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(SUB(SUB(VAR('s'), VAR('a')), VAR('s')), DIV(SUB(VAR('a'), CONST(2)), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "1",
+            "2/3",
+            "0",
+            "-2",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-3/2",
+            "-1",
+            "0",
+            "3",
+            "None",
+            "-3",
+            "-2",
+            "0",
+            "6",
+            "None"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(MUL(SUB(VAR('a'), VAR('s')), VAR('a')), DIV(SUB(VAR('a'), VAR('s')), VAR('s')))",
+          "copies": 2,
+          "predictions": [
+            "None",
+            "2",
+            "0",
+            "-2",
+            "-4",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "-6",
+            "-3",
+            "0",
+            "3",
+            "6",
+            "-12",
+            "-6",
+            "0",
+            "6",
+            "12"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "MUL(MUL(VAR('a'), VAR('a')), VAR('s'))",
+          "copies": 1,
+          "predictions": [
+            "-8",
+            "-2",
+            "0",
+            "-2",
+            "-8",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "12",
+            "3",
+            "0",
+            "3",
+            "12",
+            "24",
+            "6",
+            "0",
+            "6",
+            "24"
+          ],
+          "survived": true
+        },
+        {
+          "expr": "MUL(ADD(ADD(CONST(1), CONST(1)), VAR('a')), MUL(DIV(VAR('s'), CONST(3)), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "0",
+            "2/3",
+            "0",
+            "-2",
+            "-16/3",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "3",
+            "8",
+            "0",
+            "-2",
+            "0",
+            "6",
+            "16"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "MUL(SUB(ADD(CONST(1), CONST(2)), VAR('a')), MUL(DIV(VAR('s'), CONST(2)), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "10",
+            "4",
+            "0",
+            "-2",
+            "-2",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-15",
+            "-6",
+            "0",
+            "3",
+            "3",
+            "-30",
+            "-12",
+            "0",
+            "6",
+            "6"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(MUL(ADD(VAR('s'), VAR('s')), VAR('a')), SUB(ADD(CONST(1), CONST(2)), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "8/5",
+            "1",
+            "0",
+            "-2",
+            "-8",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-12/5",
+            "-3/2",
+            "0",
+            "3",
+            "12",
+            "-24/5",
+            "-3",
+            "0",
+            "6",
+            "24"
+          ],
+          "survived": false
+        }
+      ],
+      "first_query_random_survivors": [
+        2,
+        1,
+        18,
+        18,
+        2,
+        7,
+        7,
+        10,
+        10,
+        7,
+        2,
+        1,
+        17,
+        17,
+        3,
+        2,
+        1,
+        18,
+        18,
+        2
+      ]
+    },
+    "unrepresented_step": {
+      "revision": {
+        "status": "unresolved"
+      },
+      "refit": {
+        "correct": 0,
+        "ops": 13158
+      },
+      "random_refits": [
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 0,
+          "ops": 13308
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 0,
+          "ops": 13158
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 0,
+          "ops": 13308
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 20,
+          "ops": 210
+        },
+        {
+          "correct": 0,
+          "ops": 13308
+        }
+      ],
+      "rows": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          -4,
+          1,
+          -3
+        ],
+        [
+          5,
+          0,
+          5
+        ],
+        [
+          8,
+          1,
+          9
+        ]
+      ],
+      "baseline": {
+        "ns": 408708,
+        "evals": 11,
+        "ops": 175,
+        "inverse": 135,
+        "trace": [
+          {
+            "kind": "residual_join",
+            "step": 5,
+            "op": "SUB",
+            "side": 1,
+            "anchor": "SUB(VAR('s'), VAR('a'))",
+            "required": [
+              "2",
+              "4",
+              "-8",
+              "10",
+              "16"
+            ],
+            "match": "ADD(VAR('s'), VAR('s'))",
+            "hit": true
+          }
+        ],
+        "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+      },
+      "baseline_correct": 20,
+      "work": {
+        "evals": 400,
+        "ops": 12630,
+        "scoring_ops": 10040,
+        "fits": 122,
+        "classes": 7,
+        "prepare_ns": 51464292,
+        "selection_update_ns": 92417
+      },
+      "eliminated_initial": true,
+      "experiments": [
+        {
+          "point": [
+            0,
+            2
+          ],
+          "predictions": {
+            "2": 1,
+            "4": 1,
+            "1": 1,
+            "undefined": 1,
+            "6": 1,
+            "0": 1,
+            "3": 1
+          },
+          "outcome": "19",
+          "left": 0
+        }
+      ],
+      "surviving_classes": 0,
+      "surviving_programs": 0,
+      "survivor_correct_histogram": {},
+      "validation_ops": 1530,
+      "representatives": [
+        {
+          "expr": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))",
+          "copies": 102,
+          "predictions": [
+            "-4",
+            "-3",
+            "-2",
+            "-1",
+            "0",
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(MUL(VAR('a'), VAR('a')), VAR('s'))",
+          "copies": 6,
+          "predictions": [
+            "2",
+            "-1",
+            "-2",
+            "-1",
+            "2",
+            "4",
+            "1",
+            "0",
+            "1",
+            "4",
+            "7",
+            "4",
+            "3",
+            "4",
+            "7",
+            "10",
+            "7",
+            "6",
+            "7",
+            "10"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "DIV(SUB(MUL(VAR('s'), VAR('s')), VAR('a')), SUB(VAR('s'), VAR('a')))",
+          "copies": 1,
+          "predictions": [
+            "None",
+            "-5",
+            "-2",
+            "-1",
+            "-1/2",
+            "1",
+            "1",
+            "None",
+            "1",
+            "1",
+            "11/5",
+            "5/2",
+            "3",
+            "4",
+            "7",
+            "19/4",
+            "37/7",
+            "6",
+            "7",
+            "17/2"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(ADD(DIV(VAR('s'), VAR('s')), VAR('a')), SUB(VAR('s'), CONST(1)))",
+          "copies": 7,
+          "predictions": [
+            "-4",
+            "-3",
+            "-2",
+            "-1",
+            "0",
+            "None",
+            "None",
+            "None",
+            "None",
+            "None",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(MUL(ADD(VAR('a'), VAR('a')), VAR('a')), SUB(VAR('s'), VAR('a')))",
+          "copies": 2,
+          "predictions": [
+            "8",
+            "1",
+            "-2",
+            "-1",
+            "4",
+            "10",
+            "3",
+            "0",
+            "1",
+            "6",
+            "13",
+            "6",
+            "3",
+            "4",
+            "9",
+            "16",
+            "9",
+            "6",
+            "7",
+            "12"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "SUB(VAR('s'), MUL(SUB(VAR('a'), CONST(2)), VAR('a')))",
+          "copies": 3,
+          "predictions": [
+            "-10",
+            "-5",
+            "-2",
+            "-1",
+            "-2",
+            "-8",
+            "-3",
+            "0",
+            "1",
+            "0",
+            "-5",
+            "0",
+            "3",
+            "4",
+            "3",
+            "-2",
+            "3",
+            "6",
+            "7",
+            "6"
+          ],
+          "survived": false
+        },
+        {
+          "expr": "ADD(MUL(DIV(VAR('a'), CONST(2)), VAR('a')), ADD(DIV(VAR('a'), CONST(2)), VAR('s')))",
+          "copies": 1,
+          "predictions": [
+            "-1",
+            "-2",
+            "-2",
+            "-1",
+            "1",
+            "1",
+            "0",
+            "0",
+            "1",
+            "3",
+            "4",
+            "3",
+            "3",
+            "4",
+            "6",
+            "7",
+            "6",
+            "6",
+            "7",
+            "9"
+          ],
+          "survived": false
+        }
+      ],
+      "first_query_random_survivors": [
+        2,
+        2,
+        7,
+        7,
+        0,
+        1,
+        1,
+        5,
+        6,
+        0,
+        2,
+        2,
+        7,
+        7,
+        0,
+        2,
+        2,
+        7,
+        7,
+        0
+      ]
+    }
+  }
+}
