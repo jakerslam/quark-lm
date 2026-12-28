@@ -1,0 +1,26 @@
+{
+  "broad": {
+    "verified": "8/8",
+    "ops": 10447
+  },
+  "no_org": {
+    "verified": "8/8",
+    "ops": 1070
+  },
+  "frozen_org": {
+    "verified": "8/8",
+    "ops": 820
+  },
+  "online_org": {
+    "verified": "8/8",
+    "ops": 700
+  },
+  "online_org_reversed": {
+    "verified": "8/8",
+    "ops": 680
+  },
+  "ungated_org": {
+    "verified": "8/8",
+    "ops": 2140
+  }
+}

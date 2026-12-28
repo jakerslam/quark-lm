@@ -1,0 +1,44 @@
+{
+  "collision_partial": {
+    "status": "committed_partial",
+    "parent_blocked": true,
+    "blocked_ids": [
+      "tok:learn:02ea21d53b306593ef5f",
+      "tok:learn:ea12e9c79379613ec69d"
+    ]
+  },
+  "collision_strict_rejected": true,
+  "equivalent_remap": {
+    "status": "committed_full",
+    "id_map": {
+      "tok:learn:ea12e9c79379613ec69d": "tok:other-square",
+      "tok:learn:02ea21d53b306593ef5f": "tok:learn:02ea21d53b306593ef5f"
+    },
+    "parent_remapped_deps": [
+      "prim:math.add",
+      "tok:other-square"
+    ],
+    "outputs": [
+      "37",
+      "65",
+      "101"
+    ],
+    "exact_ok": true
+  },
+  "isolation": {
+    "shared_before": false,
+    "master_clean_after_mut": true
+  },
+  "evidence_policies": {
+    "executable_only_deficit": true,
+    "executable_only_count": 0,
+    "token_only_flagged_deficit": true
+  },
+  "evidence_dedup": {
+    "support_after_dup_episode": 1,
+    "status_after_dup_episode": "hypothesis",
+    "dedup_ok": true,
+    "no_premature_replay_mutation": true
+  },
+  "full_lifecycle_ok": true
+}

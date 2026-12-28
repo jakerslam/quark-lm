@@ -1,0 +1,84 @@
+{
+  "multi_candidate_intersection": {
+    "found": true,
+    "intersection_trace": [
+      [
+        "indexed_domain_arity",
+        9
+      ],
+      [
+        "behavior_prefix",
+        3
+      ],
+      [
+        "domain",
+        3
+      ],
+      [
+        "arity",
+        3
+      ],
+      [
+        "validated",
+        3
+      ],
+      [
+        "not_hard_excluded",
+        3
+      ]
+    ],
+    "attempted_bindings": [
+      "tok:learn:7bff51997506b7b70fc6",
+      "tok:learn:8a11f94fab15617a077f",
+      "tok:learn:ea12e9c79379613ec69d"
+    ],
+    "candidates_inspected": 3,
+    "non_trivial_ok": true
+  },
+  "waiting_wake": {
+    "initially_none": true,
+    "woken_count": 1,
+    "ok": true
+  },
+  "bank_versioned_inverse_dedup": {
+    "first_allowed": true,
+    "same_version_blocked": true,
+    "after_bank_growth_allowed": true
+  },
+  "coordinate_intervention": {
+    "original_coords": {
+      "ops": 700,
+      "applicability": {
+        "status": "compatible",
+        "compatible": true,
+        "indexed_count": 32
+      }
+    },
+    "changed_coords_mismatched_idx": {
+      "ops": 17780,
+      "applicability": {
+        "status": "coordinate_mismatch",
+        "compatible": false,
+        "indexed_coords": [
+          "-3",
+          "-1",
+          "1"
+        ],
+        "query_coords": [
+          "-5",
+          "0",
+          "2"
+        ],
+        "indexed_count": 32
+      }
+    },
+    "changed_coords_aligned_idx": {
+      "ops": 700,
+      "applicability": {
+        "status": "compatible",
+        "compatible": true,
+        "indexed_count": 32
+      }
+    }
+  }
+}

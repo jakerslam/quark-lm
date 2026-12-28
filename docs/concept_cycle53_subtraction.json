@@ -1,0 +1,17 @@
+{
+  "broad": {
+    "verified": "12/12",
+    "search_ops": 5023,
+    "lifecycle_ms": 22.88
+  },
+  "cycle52_gated": {
+    "verified": "12/12",
+    "search_ops": 9409,
+    "lifecycle_ms": 65.75
+  },
+  "ungated_additive": {
+    "verified": "12/12",
+    "search_ops": 4908,
+    "lifecycle_ms": 30.43
+  }
+}

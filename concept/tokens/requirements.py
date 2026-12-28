@@ -76,6 +76,25 @@ class BehavioralPostingIndex:
         self.invalidations: int = 0
         self.coord_mismatches: int = 0
 
+    def applicability(self, input_coords: tuple[Any, ...], domain: str = "number", arity: int = 1) -> dict[str, Any]:
+        """Explicitly report index applicability without conflating mismatch with a negative match."""
+        if domain != "number" or arity != 1:
+            return {"status": "unsupported_domain_or_arity", "compatible": False, "indexed_count": 0}
+        norm_coords = tuple(
+            Fraction(c) if isinstance(c, (int, Fraction)) and not isinstance(c, bool) else c
+            for c in input_coords[:self.prefix_len]
+        )
+        cnt = len(self.by_domain_arity.get((domain, arity), ()))
+        if norm_coords != self.coords:
+            return {
+                "status": "coordinate_mismatch",
+                "compatible": False,
+                "indexed_coords": [str(c) for c in self.coords],
+                "query_coords": [str(c) for c in norm_coords],
+                "indexed_count": cnt,
+            }
+        return {"status": "compatible", "compatible": True, "indexed_count": cnt}
+
     def _on_op(self, op: str, depth: int = 0) -> None:
         if op == "CALL":
             self.build_calls += 1
@@ -167,12 +186,51 @@ class RequirementStore:
         self.coord_fallbacks: int = 0
         self.intersection_events: int = 0
         self.inverse_deduped: int = 0
+        self.reconsidered_obligations: int = 0
+        self.waiting: dict[str, tuple[Requirement, list[dict[str, Any]]]] = {}
         self._seen_inverse_keys: set[tuple[Any, ...]] = set()
         self._seq: int = 0
 
-    def record_inverse_query(self, op: str, g_vals: tuple[Any, ...], vals: tuple[Any, ...], side: int) -> bool:
-        """Return True if this inverse derivation is novel, False if duplicate (skip redundant work)."""
-        key = (op, g_vals, vals, side)
+    def register_waiting(self, req: Requirement, waiters: list[dict[str, Any]]) -> None:
+        """Attach waiting reasoning branch descriptors to an unresolved requirement."""
+        req.status = "waiting"
+        self.waiting[req.req_id] = (req, list(waiters))
+
+    def wake_for_tokens(
+        self,
+        new_tids: list[str],
+        lib: Any,
+        domains: dict[str, str],
+    ) -> list[dict[str, Any]]:
+        """Reconsider waiting requirements when new intelligence arrives; wake compatible branches."""
+        woken: list[dict[str, Any]] = []
+        for req_id in list(self.waiting):
+            req, waiters = self.waiting[req_id]
+            compatible = [
+                tid for tid in new_tids
+                if tid in lib.tokens
+                and domains.get(tid) == req.domain
+                and len(lib.tokens[tid].param_names) == req.arity
+                and tid not in req.excluded
+            ]
+            if compatible:
+                self.reconsidered_obligations += 1
+                req.status = "ready"
+                for tid in compatible:
+                    if tid not in req.candidate_domain:
+                        req.candidate_domain.append(tid)
+                woken.append({"req_id": req_id, "new_candidates": compatible, "waiters": waiters})
+                del self.waiting[req_id]
+                # Invalidate matching cached misses so reconsidered lookups execute fresh
+                for ck in [k for k, v in self.cache.items() if v is None and k[4] == req.wanted_values]:
+                    del self.cache[ck]
+        return woken
+
+    def record_inverse_query(
+        self, op: str, g_vals: tuple[Any, ...], vals: tuple[Any, ...], side: int, bank_version: int = 0,
+    ) -> bool:
+        """Return True if novel under the current `bank_version`, False if duplicate (never hides bank growth!)."""
+        key = (op, g_vals, vals, side, bank_version)
         if key in self._seen_inverse_keys:
             self.inverse_deduped += 1
             return False
@@ -323,6 +381,8 @@ class RequirementStore:
             "coord_fallbacks": self.coord_fallbacks,
             "intersection_events": self.intersection_events,
             "inverse_deduped": self.inverse_deduped,
+            "reconsidered_obligations": self.reconsidered_obligations,
+            "waiting_count": len(self.waiting),
             "sample_traces": [r.to_summary() for r in list(self.requirements.values())[:6]],
         }
 
@@ -406,6 +466,8 @@ class OrgStrategyStore:
 
     def __init__(self) -> None:
         self.strategies: dict[tuple[Any, ...], OrgStrategy] = {}
+        self.seen_episode_ids: set[str] = set()
+        self.deduplicated_observations: int = 0
         self.extraction_events: int = 0
         self.rejected_id_bound: int = 0
         self.replay_attempts: int = 0
@@ -422,15 +484,26 @@ class OrgStrategyStore:
         op: str,
         side: int,
         ops_spent: int = 0,
+        episode_id: str | None = None,
     ) -> OrgStrategy | None:
-        """Passively extract/reinforce an organizational strategy from a verified winning join."""
+        """Passively extract/reinforce an organizational strategy from a verified winning join.
+
+        When `episode_id` is supplied, duplicate commits of the same `(key, episode_id)` are
+        ignored so repeated processing or imported copies CANNOT inflate support counts.
+        """
         if not isinstance(anchor_expr, E) or op is None:
             return None
         if _contains_token_call(anchor_expr):
             self.rejected_id_bound += 1
             return None
-        self.extraction_events += 1
         key = (domain, arity, context_tag, anchor_expr.pretty(), op, side)
+        if episode_id is not None:
+            dedup_key = f"{episode_id}|{domain}|{arity}|{context_tag}|{anchor_expr.pretty()}|{op}|{side}"
+            if dedup_key in self.seen_episode_ids:
+                self.deduplicated_observations += 1
+                return self.strategies.get(key)
+            self.seen_episode_ids.add(dedup_key)
+        self.extraction_events += 1
         existing = self.strategies.get(key)
         if existing is not None:
             existing.support_count += 1
@@ -453,17 +526,12 @@ class OrgStrategyStore:
         *,
         verified: bool,
         ops_spent: int = 0,
+        episode_id: str | None = None,
     ) -> OrgStrategy | None:
-        """Cycle 52 verification boundary: only independently verified held-out wins reinforce a strategy!
-
-        - If `verified=True` and source was `residual_join_req`: promotes/reinforces the strategy.
-        - If `verified=True` and source was `org_strategy_replay`: keeps prior reinforcement intact.
-        - If `verified=False` and source was `org_strategy_replay`: penalizes `failure_count` and
-          undoes the premature demo-only `support_count` increment.
-        - If `verified=False` and source was `residual_join_req`: NEVER records it as verified intelligence!
-        """
+        """Cycle 53 strict verification boundary: NEVER reinforces support before held-out verification!"""
         if not observation:
             return None
+        ep_id = episode_id if episode_id is not None else observation.get("episode_id")
         kind = observation.get("kind")
         if kind == "residual_join_req":
             if not verified:
@@ -476,16 +544,25 @@ class OrgStrategyStore:
                 op=observation["op"],
                 side=observation["side"],
                 ops_spent=ops_spent,
+                episode_id=ep_id,
             )
         if kind == "org_strategy_replay":
             sid = observation.get("strategy_id")
             for strat in self.strategies.values():
                 if strat.strategy_id == sid:
-                    if not verified:
-                        strat.support_count = max(0, strat.support_count - 1)
+                    if ep_id is not None:
+                        dedup_key = f"replay|{ep_id}|{sid}"
+                        if dedup_key in self.seen_episode_ids:
+                            self.deduplicated_observations += 1
+                            return strat
+                        self.seen_episode_ids.add(dedup_key)
+                    if verified:
+                        strat.support_count += 1
+                        strat.total_ops_spent += ops_spent
+                        if strat.support_count >= 2 and strat.epistemic_status == "hypothesis":
+                            strat.epistemic_status = "supported"
+                    else:
                         strat.failure_count += 1
-                        if strat.support_count < 2 and strat.epistemic_status == "supported":
-                            strat.epistemic_status = "hypothesis"
                     return strat
         return None
 
@@ -554,10 +631,8 @@ class OrgStrategyStore:
                 work.constructed += 1
                 work.evaluated += 1
                 if eval_fn(cand, envs, domain, work) == target:
-                    strat.support_count += 1
-                    strat.total_ops_spent += work.spent() - before_ops
-                    if strat.support_count >= 2 and strat.epistemic_status == "hypothesis":
-                        strat.epistemic_status = "supported"
+                    # Cycle 53: NO premature support mutation inside replay!
+                    # Verified reinforcement happens ONLY in `commit_observation(..., verified=True)`.
                     self.replay_hits += 1
                     matched = True
                     return cand, strat
@@ -570,6 +645,8 @@ class OrgStrategyStore:
     def to_dict(self) -> dict[str, Any]:
         return {
             "strategies": [s.to_dict() for s in sorted(self.strategies.values(), key=lambda x: x.strategy_id)],
+            "seen_episode_ids": sorted(self.seen_episode_ids),
+            "deduplicated_observations": self.deduplicated_observations,
             "extraction_events": self.extraction_events,
             "rejected_id_bound": self.rejected_id_bound,
             "replay_attempts": self.replay_attempts,
@@ -583,6 +660,8 @@ class OrgStrategyStore:
         for item in data.get("strategies", ()):
             s = OrgStrategy.from_dict(item)
             store.strategies[s.key()] = s
+        store.seen_episode_ids = set(data.get("seen_episode_ids", ()))
+        store.deduplicated_observations = data.get("deduplicated_observations", 0)
         store.extraction_events = data.get("extraction_events", 0)
         store.rejected_id_bound = data.get("rejected_id_bound", 0)
         store.replay_attempts = data.get("replay_attempts", 0)

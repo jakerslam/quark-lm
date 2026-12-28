@@ -1,0 +1,650 @@
+{
+  "cycle": 53,
+  "integrity": {
+    "collision_partial": {
+      "status": "committed_partial",
+      "parent_blocked": true,
+      "blocked_ids": [
+        "tok:learn:02ea21d53b306593ef5f",
+        "tok:learn:ea12e9c79379613ec69d"
+      ]
+    },
+    "collision_strict_rejected": true,
+    "equivalent_remap": {
+      "status": "committed_full",
+      "id_map": {
+        "tok:learn:ea12e9c79379613ec69d": "tok:other-square",
+        "tok:learn:02ea21d53b306593ef5f": "tok:learn:02ea21d53b306593ef5f"
+      },
+      "parent_remapped_deps": [
+        "prim:math.add",
+        "tok:other-square"
+      ],
+      "outputs": [
+        "37",
+        "65",
+        "101"
+      ],
+      "exact_ok": true
+    },
+    "isolation": {
+      "shared_before": false,
+      "master_clean_after_mut": true
+    },
+    "evidence_policies": {
+      "executable_only_deficit": true,
+      "executable_only_count": 0,
+      "token_only_flagged_deficit": true
+    },
+    "evidence_dedup": {
+      "support_after_dup_episode": 1,
+      "status_after_dup_episode": "hypothesis",
+      "dedup_ok": true,
+      "no_premature_replay_mutation": true
+    },
+    "full_lifecycle_ok": true
+  },
+  "requirements": {
+    "multi_candidate_intersection": {
+      "found": true,
+      "intersection_trace": [
+        [
+          "indexed_domain_arity",
+          9
+        ],
+        [
+          "behavior_prefix",
+          3
+        ],
+        [
+          "domain",
+          3
+        ],
+        [
+          "arity",
+          3
+        ],
+        [
+          "validated",
+          3
+        ],
+        [
+          "not_hard_excluded",
+          3
+        ]
+      ],
+      "attempted_bindings": [
+        "tok:learn:7bff51997506b7b70fc6",
+        "tok:learn:8a11f94fab15617a077f",
+        "tok:learn:ea12e9c79379613ec69d"
+      ],
+      "candidates_inspected": 3,
+      "non_trivial_ok": true
+    },
+    "waiting_wake": {
+      "initially_none": true,
+      "woken_count": 1,
+      "ok": true
+    },
+    "bank_versioned_inverse_dedup": {
+      "first_allowed": true,
+      "same_version_blocked": true,
+      "after_bank_growth_allowed": true
+    },
+    "coordinate_intervention": {
+      "original_coords": {
+        "ops": 700,
+        "applicability": {
+          "status": "compatible",
+          "compatible": true,
+          "indexed_count": 32
+        }
+      },
+      "changed_coords_mismatched_idx": {
+        "ops": 17780,
+        "applicability": {
+          "status": "coordinate_mismatch",
+          "compatible": false,
+          "indexed_coords": [
+            "-3",
+            "-1",
+            "1"
+          ],
+          "query_coords": [
+            "-5",
+            "0",
+            "2"
+          ],
+          "indexed_count": 32
+        }
+      },
+      "changed_coords_aligned_idx": {
+        "ops": 700,
+        "applicability": {
+          "status": "compatible",
+          "compatible": true,
+          "indexed_count": 32
+        }
+      }
+    }
+  },
+  "organization_and_subtraction": {
+    "org_controls": {
+      "broad": {
+        "verified": "8/8",
+        "ops": 10447
+      },
+      "no_org": {
+        "verified": "8/8",
+        "ops": 1070
+      },
+      "frozen_org": {
+        "verified": "8/8",
+        "ops": 820
+      },
+      "online_org": {
+        "verified": "8/8",
+        "ops": 700
+      },
+      "online_org_reversed": {
+        "verified": "8/8",
+        "ops": 680
+      },
+      "ungated_org": {
+        "verified": "8/8",
+        "ops": 2140
+      }
+    },
+    "stream_subtraction": {
+      "broad": {
+        "verified": "12/12",
+        "search_ops": 5023,
+        "lifecycle_ms": 22.88
+      },
+      "cycle52_gated": {
+        "verified": "12/12",
+        "search_ops": 9409,
+        "lifecycle_ms": 65.75
+      },
+      "ungated_additive": {
+        "verified": "12/12",
+        "search_ops": 4908,
+        "lifecycle_ms": 30.43
+      }
+    }
+  },
+  "capacity": {
+    "breach_criteria": {
+      "max_block_ops": 10000,
+      "min_block_verified": 3,
+      "max_serialized_bytes": 32768,
+      "max_peak_kib": 4096.0
+    },
+    "runs": {
+      "A_broad": [
+        {
+          "seed": 0,
+          "total_ok": 18,
+          "total_ops": 86278,
+          "final_bytes": 9603,
+          "peak_kib": 2483.2,
+          "lifecycle_ms": 2840.92,
+          "first_breach": {
+            "block": 2,
+            "episodes": 12,
+            "reason": "verified 2/4 < 3/4"
+          },
+          "blocks": [
+            {
+              "block": 0,
+              "ok": 4,
+              "ops": 770,
+              "bytes": 2514,
+              "peak_kib": 455.1
+            },
+            {
+              "block": 1,
+              "ok": 4,
+              "ops": 3418,
+              "bytes": 4529,
+              "peak_kib": 802.1
+            },
+            {
+              "block": 2,
+              "ok": 2,
+              "ops": 28907,
+              "bytes": 5543,
+              "peak_kib": 1396.9
+            },
+            {
+              "block": 3,
+              "ok": 2,
+              "ops": 22911,
+              "bytes": 6563,
+              "peak_kib": 1950.9
+            },
+            {
+              "block": 4,
+              "ok": 3,
+              "ops": 12087,
+              "bytes": 8076,
+              "peak_kib": 2107.3
+            },
+            {
+              "block": 5,
+              "ok": 3,
+              "ops": 18185,
+              "bytes": 9603,
+              "peak_kib": 2483.2
+            }
+          ]
+        },
+        {
+          "seed": 1,
+          "total_ok": 18,
+          "total_ops": 85051,
+          "final_bytes": 9603,
+          "peak_kib": 1324.2,
+          "lifecycle_ms": 2648.79,
+          "first_breach": {
+            "block": 2,
+            "episodes": 12,
+            "reason": "verified 2/4 < 3/4"
+          },
+          "blocks": [
+            {
+              "block": 0,
+              "ok": 4,
+              "ops": 760,
+              "bytes": 2516,
+              "peak_kib": 464.1
+            },
+            {
+              "block": 1,
+              "ok": 4,
+              "ops": 3520,
+              "bytes": 4528,
+              "peak_kib": 795.5
+            },
+            {
+              "block": 2,
+              "ok": 2,
+              "ops": 28303,
+              "bytes": 5544,
+              "peak_kib": 981.3
+            },
+            {
+              "block": 3,
+              "ok": 2,
+              "ops": 22483,
+              "bytes": 6566,
+              "peak_kib": 1111.4
+            },
+            {
+              "block": 4,
+              "ok": 3,
+              "ops": 11933,
+              "bytes": 8078,
+              "peak_kib": 1197.4
+            },
+            {
+              "block": 5,
+              "ok": 3,
+              "ops": 18052,
+              "bytes": 9603,
+              "peak_kib": 1324.2
+            }
+          ]
+        }
+      ],
+      "B_cycle52_gated": [
+        {
+          "seed": 0,
+          "total_ok": 17,
+          "total_ops": 97573,
+          "final_bytes": 10519,
+          "peak_kib": 6530.2,
+          "lifecycle_ms": 4153.12,
+          "first_breach": {
+            "block": 2,
+            "episodes": 12,
+            "reason": "verified 2/4 < 3/4"
+          },
+          "blocks": [
+            {
+              "block": 0,
+              "ok": 4,
+              "ops": 720,
+              "bytes": 2745,
+              "peak_kib": 477.0
+            },
+            {
+              "block": 1,
+              "ok": 4,
+              "ops": 5088,
+              "bytes": 4749,
+              "peak_kib": 1107.7
+            },
+            {
+              "block": 2,
+              "ok": 2,
+              "ops": 26325,
+              "bytes": 5764,
+              "peak_kib": 2806.1
+            },
+            {
+              "block": 3,
+              "ok": 2,
+              "ops": 19455,
+              "bytes": 7322,
+              "peak_kib": 3040.0
+            },
+            {
+              "block": 4,
+              "ok": 3,
+              "ops": 15188,
+              "bytes": 9477,
+              "peak_kib": 6148.8
+            },
+            {
+              "block": 5,
+              "ok": 2,
+              "ops": 30797,
+              "bytes": 10519,
+              "peak_kib": 6530.2
+            }
+          ]
+        },
+        {
+          "seed": 1,
+          "total_ok": 17,
+          "total_ops": 90095,
+          "final_bytes": 10947,
+          "peak_kib": 4966.3,
+          "lifecycle_ms": 3797.44,
+          "first_breach": {
+            "block": 2,
+            "episodes": 12,
+            "reason": "verified 2/4 < 3/4"
+          },
+          "blocks": [
+            {
+              "block": 0,
+              "ok": 4,
+              "ops": 1043,
+              "bytes": 2766,
+              "peak_kib": 477.4
+            },
+            {
+              "block": 1,
+              "ok": 4,
+              "ops": 2816,
+              "bytes": 5299,
+              "peak_kib": 832.5
+            },
+            {
+              "block": 2,
+              "ok": 2,
+              "ops": 26741,
+              "bytes": 6320,
+              "peak_kib": 2731.5
+            },
+            {
+              "block": 3,
+              "ok": 2,
+              "ops": 19448,
+              "bytes": 7689,
+              "peak_kib": 2925.7
+            },
+            {
+              "block": 4,
+              "ok": 3,
+              "ops": 10894,
+              "bytes": 9832,
+              "peak_kib": 2967.4
+            },
+            {
+              "block": 5,
+              "ok": 2,
+              "ops": 29153,
+              "bytes": 10947,
+              "peak_kib": 4966.3
+            }
+          ]
+        }
+      ],
+      "C_ungated_org_req": [
+        {
+          "seed": 0,
+          "total_ok": 18,
+          "total_ops": 86253,
+          "final_bytes": 9833,
+          "peak_kib": 4562.9,
+          "lifecycle_ms": 4293.19,
+          "first_breach": {
+            "block": 2,
+            "episodes": 12,
+            "reason": "verified 2/4 < 3/4"
+          },
+          "blocks": [
+            {
+              "block": 0,
+              "ok": 4,
+              "ops": 770,
+              "bytes": 2747,
+              "peak_kib": 430.7
+            },
+            {
+              "block": 1,
+              "ok": 4,
+              "ops": 3418,
+              "bytes": 4760,
+              "peak_kib": 829.4
+            },
+            {
+              "block": 2,
+              "ok": 2,
+              "ops": 28907,
+              "bytes": 5775,
+              "peak_kib": 3691.8
+            },
+            {
+              "block": 3,
+              "ok": 2,
+              "ops": 22911,
+              "bytes": 6795,
+              "peak_kib": 4221.3
+            },
+            {
+              "block": 4,
+              "ok": 3,
+              "ops": 12062,
+              "bytes": 8307,
+              "peak_kib": 4312.2
+            },
+            {
+              "block": 5,
+              "ok": 3,
+              "ops": 18185,
+              "bytes": 9833,
+              "peak_kib": 4562.9
+            }
+          ]
+        },
+        {
+          "seed": 1,
+          "total_ok": 18,
+          "total_ops": 84696,
+          "final_bytes": 9849,
+          "peak_kib": 4511.9,
+          "lifecycle_ms": 4129.01,
+          "first_breach": {
+            "block": 2,
+            "episodes": 12,
+            "reason": "verified 2/4 < 3/4"
+          },
+          "blocks": [
+            {
+              "block": 0,
+              "ok": 4,
+              "ops": 1685,
+              "bytes": 2753,
+              "peak_kib": 567.9
+            },
+            {
+              "block": 1,
+              "ok": 4,
+              "ops": 3597,
+              "bytes": 4784,
+              "peak_kib": 852.1
+            },
+            {
+              "block": 2,
+              "ok": 2,
+              "ops": 27446,
+              "bytes": 5806,
+              "peak_kib": 3209.4
+            },
+            {
+              "block": 3,
+              "ok": 2,
+              "ops": 21760,
+              "bytes": 6829,
+              "peak_kib": 3856.7
+            },
+            {
+              "block": 4,
+              "ok": 3,
+              "ops": 12196,
+              "bytes": 8338,
+              "peak_kib": 4325.3
+            },
+            {
+              "block": 5,
+              "ok": 3,
+              "ops": 18012,
+              "bytes": 9849,
+              "peak_kib": 4511.9
+            }
+          ]
+        }
+      ],
+      "D_ungated_org_factor": [
+        {
+          "seed": 0,
+          "total_ok": 18,
+          "total_ops": 86253,
+          "final_bytes": 9849,
+          "peak_kib": 4522.8,
+          "lifecycle_ms": 4203.29,
+          "first_breach": {
+            "block": 2,
+            "episodes": 12,
+            "reason": "verified 2/4 < 3/4"
+          },
+          "blocks": [
+            {
+              "block": 0,
+              "ok": 4,
+              "ops": 770,
+              "bytes": 2745,
+              "peak_kib": 430.6
+            },
+            {
+              "block": 1,
+              "ok": 4,
+              "ops": 3418,
+              "bytes": 4760,
+              "peak_kib": 827.8
+            },
+            {
+              "block": 2,
+              "ok": 2,
+              "ops": 28907,
+              "bytes": 5791,
+              "peak_kib": 3680.3
+            },
+            {
+              "block": 3,
+              "ok": 2,
+              "ops": 22911,
+              "bytes": 6810,
+              "peak_kib": 4221.0
+            },
+            {
+              "block": 4,
+              "ok": 3,
+              "ops": 12062,
+              "bytes": 8324,
+              "peak_kib": 4310.6
+            },
+            {
+              "block": 5,
+              "ok": 3,
+              "ops": 18185,
+              "bytes": 9849,
+              "peak_kib": 4522.8
+            }
+          ]
+        },
+        {
+          "seed": 1,
+          "total_ok": 18,
+          "total_ops": 87151,
+          "final_bytes": 9862,
+          "peak_kib": 4626.5,
+          "lifecycle_ms": 4237.3,
+          "first_breach": {
+            "block": 2,
+            "episodes": 12,
+            "reason": "verified 2/4 < 3/4"
+          },
+          "blocks": [
+            {
+              "block": 0,
+              "ok": 4,
+              "ops": 1660,
+              "bytes": 2752,
+              "peak_kib": 627.7
+            },
+            {
+              "block": 1,
+              "ok": 4,
+              "ops": 3618,
+              "bytes": 4784,
+              "peak_kib": 907.8
+            },
+            {
+              "block": 2,
+              "ok": 2,
+              "ops": 29313,
+              "bytes": 5821,
+              "peak_kib": 3737.2
+            },
+            {
+              "block": 3,
+              "ok": 2,
+              "ops": 22442,
+              "bytes": 6843,
+              "peak_kib": 4259.4
+            },
+            {
+              "block": 4,
+              "ok": 3,
+              "ops": 12031,
+              "bytes": 8351,
+              "peak_kib": 4438.9
+            },
+            {
+              "block": 5,
+              "ok": 3,
+              "ops": 18087,
+              "bytes": 9862,
+              "peak_kib": 4626.5
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

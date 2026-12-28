@@ -59,5 +59,15 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Transactional recombination without silent overwrites:** `merge_specialist()` stages onto an isolated clone, deduplicates canonical equivalents, preserves conflicts (`token_id_conflict`, `source_label_conflict`), and rolls back atomically on any integrity failure.
 - **Unified activation:** Combining direct whole-target probing, passive organizational replay, and requirement-driven dormant retrieval achieves `700` ops at `n=32` (`−93.3%` vs. `10,447` all-active) — while tiny unique libraries (`12`-task stream) still favor broad all-active (`5,023` vs `9,409` ops).
 
+## Cycle 53 Additions — Relationships / Applications / Evidence & Semantic Integrity
+
+- **Three distinct information categories:** *Relationships* (reusable knowledge/capabilities/strategies), *Applications* (bounded runtime attempts, requirements, branches), and *Evidence* (independent episode-attributed verification, counterexamples, utility). A successful application does not prove a general relationship; repeated use is not independent evidence.
+- **No silent semantic corruption:** Merging, extraction, remapping, factoring, or persistence MUST NOT silently change meaning. Colliding incompatible IDs block all dependent tokens and sources transitively (`committed_partial` or `rejected` under `strict_atomic`). Equivalent IDs rewrite all incoming `CALL`s and `dependencies` through an explicit verified `id_map`.
+- **Deep-copy isolation & explicit evidence policy:** Extracted/merged records share zero mutable validation dicts. Token-only / `executable_only` exports declare `evidence_deficit=True` and clear validation counts instead of inheriting omitted epistemic claims.
+- **Zero premature organizational reinforcement & episode dedup:** `OrgStrategyStore.try_replay()` never mutates `support_count`; verified reinforcement occurs only inside `commit_observation(..., verified=True)` with `episode_id` deduplication.
+- **Retrieval ≠ suppression:** Removing unconditional initial gating while retaining direct, org, and requirement retrieval cuts the 12-task stream from `9,409 → 4,908` ops (`−115` ops below broad `5,023`).
+- **Index applicability is explicit:** Behavioral posting retrieval checks `applicability()` first; coordinate mismatch reports `coordinate_mismatch` rather than pretending a negative match occurred (`700 → 17,780 → 700` paired intervention).
+
+
 
 

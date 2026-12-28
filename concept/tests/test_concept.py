@@ -2163,6 +2163,46 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertEqual(us["F_unified_direct_org_req"]["verified"], "8/8")
         self.assertLess(us["F_unified_direct_org_req"]["ops"], us["E_direct_req"]["ops"])
 
+    def test_autoresearch_cycle53_integrity_requirements_and_subtraction(self) -> None:
+        from concept.benchmarks.autoresearch_cycle53 import (
+            run_integrity_audit,
+            run_org_and_subtraction_audit,
+            run_requirements_and_coordinates_audit,
+        )
+
+        # 1. Semantic merge corruption blocked, equivalent ID remapped, isolation & evidence dedup sealed
+        ig = run_integrity_audit()
+        self.assertTrue(ig["collision_partial"]["parent_blocked"])
+        self.assertTrue(ig["collision_strict_rejected"])
+        self.assertTrue(ig["equivalent_remap"]["exact_ok"])
+        self.assertFalse(ig["isolation"]["shared_before"])
+        self.assertTrue(ig["isolation"]["master_clean_after_mut"])
+        self.assertTrue(ig["evidence_policies"]["executable_only_deficit"])
+        self.assertTrue(ig["evidence_policies"]["token_only_flagged_deficit"])
+        self.assertTrue(ig["evidence_dedup"]["dedup_ok"])
+        self.assertTrue(ig["evidence_dedup"]["no_premature_replay_mutation"])
+        self.assertTrue(ig["full_lifecycle_ok"])
+
+        # 2. Multi-candidate intersection, waiting wake, bank-versioned inverse dedup & coordinate safety
+        rq = run_requirements_and_coordinates_audit()
+        self.assertTrue(rq["multi_candidate_intersection"]["non_trivial_ok"])
+        self.assertTrue(rq["waiting_wake"]["ok"])
+        self.assertTrue(rq["bank_versioned_inverse_dedup"]["after_bank_growth_allowed"])
+        self.assertEqual(rq["coordinate_intervention"]["changed_coords_mismatched_idx"]["applicability"]["status"], "coordinate_mismatch")
+        self.assertEqual(
+            rq["coordinate_intervention"]["changed_coords_aligned_idx"]["ops"],
+            rq["coordinate_intervention"]["original_coords"]["ops"],
+        )
+
+        # 3. Corrected org causal controls & ungated additive retrieval on 12-task stream
+        osub = run_org_and_subtraction_audit()
+        self.assertEqual(osub["org_controls"]["frozen_org"]["verified"], "8/8")
+        self.assertEqual(osub["stream_subtraction"]["ungated_additive"]["verified"], "12/12")
+        self.assertLess(
+            osub["stream_subtraction"]["ungated_additive"]["search_ops"],
+            osub["stream_subtraction"]["cycle52_gated"]["search_ops"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

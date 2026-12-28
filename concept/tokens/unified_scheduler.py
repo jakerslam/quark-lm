@@ -484,8 +484,19 @@ class UnifiedScheduler:
                 _sync_req_stats()
                 return self._finish(lf.expr, True, w, dup_rejected, constraints_pruned, inv_derivations, 0, goals_expanded, mim_hits, queue_peak, t_sched, t_start, [], activation_stats)
 
-        # Cycle 51.1: Cheap whole-target direct posting probe before search/expansion
-        if self.direct_probe and self.posting_index is not None and req_store is not None and domain == "number" and names:
+        # Cycle 53: Explicitly check behavioral posting index applicability (never confuse mismatch with negative match!)
+        posting_usable = False
+        if self.posting_index is not None and domain == "number" and names:
+            coords_q = tuple(e[names[0]] for e in envs)
+            if hasattr(self.posting_index, "applicability"):
+                app = self.posting_index.applicability(coords_q, domain=domain, arity=1)
+                activation_stats["index_applicability"] = app
+                posting_usable = bool(app["compatible"] or self.allow_coord_fallback)
+            else:
+                posting_usable = True
+
+        # Cycle 51.1/53: Cheap whole-target direct posting probe before search/expansion
+        if self.direct_probe and posting_usable and self.posting_index is not None and req_store is not None and domain == "number" and names:
             direct_terms, _ = req_store.resolve(
                 target, domain=domain, arity=1, envs=envs, var_name=names[0],
                 lib=self.lib, domains=self.domains, posting_index=self.posting_index,
@@ -499,8 +510,8 @@ class UnifiedScheduler:
                 _sync_req_stats()
                 return self._finish(direct_terms[0].expr, True, w, dup_rejected, constraints_pruned, inv_derivations, 0, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace, activation_stats)
 
-        # Cycle 51.1: Optional passive organizational strategy replay under the SAME shared Work budget
-        if self.org_store is not None and self.posting_index is not None and req_store is not None and domain == "number" and names:
+        # Cycle 51.1/53: Optional passive organizational strategy replay under the SAME shared Work budget
+        if self.org_store is not None and posting_usable and self.posting_index is not None and req_store is not None and domain == "number" and names:
             org_expr, org_strat = self.org_store.try_replay(
                 domain=domain, arity=1, context_tag="unfit_or_general",
                 demos=demos, var_name=names[0], lib=self.lib, domains=self.domains,
@@ -770,6 +781,9 @@ class UnifiedScheduler:
                     ids.append(tid)
                 if tid not in w.retrieved_ids:
                     w.retrieved_ids.append(tid)
+            if req_store is not None:
+                woken = req_store.wake_for_tokens(pending_tids, self.lib, self.domains)
+                activation_stats["woken_requirements"] = activation_stats.get("woken_requirements", 0) + len(woken)
             activation_stats["expansions"] += 1
             activation_stats["later_activated"] += len(new_unary) + len(new_binary)
             activation_stats["preserved_bank_terms"] = len(terms_list)
@@ -942,7 +956,7 @@ class UnifiedScheduler:
                             if w.evaluated >= w.limit or w.spent() + len(demos) > w.primitive_limit:
                                 break
                             if self.dedupe_inverse and req_store is not None:
-                                if not req_store.record_inverse_query(op, g_vals, vals, side):
+                                if not req_store.record_inverse_query(op, g_vals, vals, side, bank_version=len(terms_list)):
                                     continue
                             w.inverse(len(demos))
                             inv_execs += 1
@@ -952,8 +966,8 @@ class UnifiedScheduler:
                             for wanted_vec in wanted_list:
                                 matches = bank_by_vals.get(wanted_vec)
                                 req_retrieved = False
-                                if not matches and self.req_driven_retrieval and self.posting_index is not None and req_store is not None and domain == "number" and names:
-                                    req_found, _ = req_store.resolve(
+                                if not matches and posting_usable and self.req_driven_retrieval and self.posting_index is not None and req_store is not None and domain == "number" and names:
+                                    req_found, req_obj = req_store.resolve(
                                         wanted_vec, domain=domain, arity=1, envs=envs, var_name=names[0],
                                         lib=self.lib, domains=self.domains, posting_index=self.posting_index,
                                         work=w, eval_fn=self._eval_expr,
@@ -975,6 +989,8 @@ class UnifiedScheduler:
                                                     if rtid not in w.retrieved_ids:
                                                         w.retrieved_ids.append(rtid)
                                                     activation_stats["later_activated"] += 1
+                                    elif req_obj.status == "waiting":
+                                        req_store.register_waiting(req_obj, [{"op": op, "side": side, "anchor": _expr_signature(expr)}])
                                 if not matches or (not req_retrieved and matches[0].depth >= self.max_depth):
                                     continue
                                 other = matches[0]
