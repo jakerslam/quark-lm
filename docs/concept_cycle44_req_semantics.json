@@ -1,0 +1,13 @@
+{
+  "experiment": "cycle44_requirement_semantics",
+  "checks": {
+    "and_true_exact": true,
+    "and_false_ambiguous": true,
+    "and_true_contradiction": true,
+    "or_false_exact": true,
+    "or_true_ambiguous": true,
+    "or_false_contradiction": true,
+    "not_true": true
+  },
+  "all_ok": true
+}

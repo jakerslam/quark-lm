@@ -1,0 +1,51 @@
+{
+  "experiment": "cycle44_astra_2f_minus_3g",
+  "template": "SUB(MUL(2, INVOKE(?operation_0, ?arg_0)), MUL(3, INVOKE(?operation_1, ?arg_0)))",
+  "ok": true,
+  "evals": 1,
+  "ops": 54,
+  "retrieved": 26,
+  "method": "recursive_req_propagation",
+  "stats": {
+    "propagations": 40,
+    "index_lookups": 13,
+    "anchor_trials": 13
+  },
+  "propagation_trace": [
+    {
+      "step": "anchor",
+      "param": "operation_0",
+      "token": "tok:learn:9096b79ad9da89b67608"
+    },
+    {
+      "step": "propagate",
+      "op": "SUB",
+      "side": "right",
+      "sub_req": [
+        "3",
+        "-6",
+        "3"
+      ]
+    },
+    {
+      "step": "propagate",
+      "op": "MUL",
+      "side": "right",
+      "sub_req": [
+        "1",
+        "-2",
+        "1"
+      ]
+    },
+    {
+      "step": "bind_from_req",
+      "param": "operation_1",
+      "token": "tok:learn:20d03638735b395b9692",
+      "req": [
+        "1",
+        "-2",
+        "1"
+      ]
+    }
+  ]
+}

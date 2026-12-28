@@ -1845,7 +1845,7 @@ class TestQuarkConcept(unittest.TestCase):
         # 3. Indexed higher-order binding resolves F(x)+G(x) with far fewer ops than eager bank
         ho_t = run_indexed_ho_tournament()["results"]
         self.assertTrue(ho_t["indexed_ho_cycle42"]["ok"])
-        self.assertEqual(ho_t["indexed_ho_cycle42"]["method"], "property_index_ho_complement")
+        self.assertEqual(ho_t["indexed_ho_cycle42"]["method"], "recursive_req_propagation")
         self.assertLess(ho_t["indexed_ho_cycle42"]["evals"], ho_t["eager_bank_no_index"]["evals"])
 
         # 4. Operational recursive anti-unification discovers, persists & executes weighted F(x)+2*G(x)
@@ -1874,7 +1874,7 @@ class TestQuarkConcept(unittest.TestCase):
         # 2. Generalized weighted ADD (F+2G) & operator-specific SUB (F-G) indexed HO binding
         gen = run_generalized_indexed_ho()
         self.assertTrue(gen["ok"])
-        self.assertEqual(gen["weighted_add"]["method"], "property_index_ho_weighted")
+        self.assertEqual(gen["weighted_add"]["method"], "recursive_req_propagation")
         self.assertEqual(gen["weighted_add"]["evals"], 1)
         self.assertEqual(gen["operator_specific_sub"]["evals"], 1)
 
@@ -1883,6 +1883,29 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertTrue(ex["ok"])
         self.assertFalse(ex["used_excluded_or_wrapper"])
         self.assertTrue(ex["used_alt"])
+
+    def test_autoresearch_cycle44_recursive_req_solver(self) -> None:
+        from concept.benchmarks.autoresearch_cycle44 import (
+            run_astra_2f_minus_3g,
+            run_held_out_structures,
+            run_requirement_semantics_tests,
+        )
+
+        # 1. Astra's unresolved 2F(x)-3G(x) solved via general recursive propagation (zero handler!)
+        a = run_astra_2f_minus_3g()
+        self.assertTrue(a["ok"])
+        self.assertEqual(a["method"], "recursive_req_propagation")
+        self.assertEqual(a["evals"], 1)
+
+        # 2. Five arbitrary held-out structures (including 3-callable nested trees) all solved in 1 eval!
+        h = run_held_out_structures()
+        self.assertTrue(h["all_ok"])
+        for row in h["rows"]:
+            self.assertEqual(row["method"], "recursive_req_propagation")
+            self.assertEqual(row["evals"], 1)
+
+        # 3. Boolean partial/ambiguous/contradictory requirement semantics
+        self.assertTrue(run_requirement_semantics_tests()["all_ok"])
 
 
 if __name__ == "__main__":

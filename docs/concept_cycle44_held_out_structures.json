@@ -1,0 +1,61 @@
+{
+  "experiment": "cycle44_held_out_structures",
+  "rows": [
+    {
+      "structure": "5F+7G-2",
+      "discovered": true,
+      "template": "SUB(ADD(MUL(5, INVOKE(?operation_0, ?arg_0)), MUL(7, INVOKE(?operation_1, ?arg_0))), 2)",
+      "ok": true,
+      "evals": 1,
+      "ops": 60,
+      "method": "recursive_req_propagation",
+      "propagations": 41,
+      "anchor_trials": 13
+    },
+    {
+      "structure": "3*(F+G)",
+      "discovered": true,
+      "template": "MUL(3, ADD(INVOKE(?operation_0, ?arg_0), INVOKE(?operation_1, ?arg_0)))",
+      "ok": true,
+      "evals": 1,
+      "ops": 48,
+      "method": "recursive_req_propagation",
+      "propagations": 8,
+      "anchor_trials": 3
+    },
+    {
+      "structure": "(F-G)/2",
+      "discovered": true,
+      "template": "DIV(SUB(INVOKE(?operation_0, ?arg_0), INVOKE(?operation_1, ?arg_0)), 2)",
+      "ok": true,
+      "evals": 1,
+      "ops": 48,
+      "method": "recursive_req_propagation",
+      "propagations": 28,
+      "anchor_trials": 13
+    },
+    {
+      "structure": "F+G+H",
+      "discovered": true,
+      "template": "ADD(ADD(INVOKE(?operation_0, ?arg_0), INVOKE(?operation_1, ?arg_0)), INVOKE(?operation_2, ?arg_0))",
+      "ok": true,
+      "evals": 1,
+      "ops": 66,
+      "method": "recursive_req_propagation",
+      "propagations": 102,
+      "anchor_trials": 52
+    },
+    {
+      "structure": "F-(G+H)",
+      "discovered": true,
+      "template": "SUB(INVOKE(?operation_0, ?arg_0), ADD(INVOKE(?operation_1, ?arg_0), INVOKE(?operation_2, ?arg_0)))",
+      "ok": true,
+      "evals": 1,
+      "ops": 66,
+      "method": "recursive_req_propagation",
+      "propagations": 489,
+      "anchor_trials": 244
+    }
+  ],
+  "all_ok": true
+}

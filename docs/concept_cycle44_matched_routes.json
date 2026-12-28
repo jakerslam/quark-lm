@@ -1,0 +1,57 @@
+{
+  "scheduler_off": {
+    "ok": true,
+    "evaluated": 8,
+    "spent": 210,
+    "retrieved": 14,
+    "calls": 42,
+    "expression": "ADD(CALL('tok:learn:e06ddc6314f27dddc003', VAR('x')), CALL('tok:learn:515670a7208f7a9f58ab', VAR('x')))",
+    "held_calls": [
+      "tok:learn:515670a7208f7a9f58ab",
+      "tok:learn:e06ddc6314f27dddc003"
+    ],
+    "held_ho": []
+  },
+  "scheduler_on": {
+    "ok": true,
+    "evaluated": 8,
+    "spent": 210,
+    "retrieved": 14,
+    "calls": 42,
+    "expression": "ADD(CALL('tok:learn:e06ddc6314f27dddc003', VAR('x')), CALL('tok:learn:515670a7208f7a9f58ab', VAR('x')))",
+    "held_calls": [
+      "tok:learn:515670a7208f7a9f58ab",
+      "tok:learn:e06ddc6314f27dddc003"
+    ],
+    "held_ho": []
+  },
+  "direct_pair": {
+    "ok": true,
+    "evaluated": 1,
+    "spent": 60,
+    "retrieved": 3,
+    "calls": 18,
+    "expression": "ADD(CALL('tok:learn:515670a7208f7a9f58ab', VAR('x')), CALL('tok:learn:e06ddc6314f27dddc003', VAR('x')))",
+    "held_calls": [
+      "tok:learn:515670a7208f7a9f58ab",
+      "tok:learn:e06ddc6314f27dddc003"
+    ],
+    "held_ho": []
+  },
+  "direct_binder": {
+    "ok": true,
+    "evaluated": 1,
+    "spent": 60,
+    "retrieved": 6,
+    "calls": 24,
+    "expression": "CALL('tok:ho:au:d38207c8b4e63a8bc49e', VAR('x'), 'tok:learn:515670a7208f7a9f58ab', 'tok:learn:e06ddc6314f27dddc003')",
+    "held_calls": [
+      "tok:ho:au:d38207c8b4e63a8bc49e",
+      "tok:learn:515670a7208f7a9f58ab",
+      "tok:learn:e06ddc6314f27dddc003"
+    ],
+    "held_ho": [
+      "tok:ho:au:d38207c8b4e63a8bc49e"
+    ]
+  }
+}

@@ -544,51 +544,20 @@ def bind_higher_order_autonomously(
                 return False
         return True
 
-    # Cycle 42/43: Generalized indexed descriptor-space HO binding BEFORE eager behavior-bank construction!
-    # Resolves parallel ADD/SUB templates AND weighted F(x) +/- c*G(x) templates via exact
-    # operator-specific polynomial complement lookup with full transitive exclusion enforcement.
-    def _extract_weighted_call(node: Any) -> tuple[P, P, Fraction] | None:
-        if _is_call(node) and len(node.args) == 2 and isinstance(node.args[0], P) and isinstance(node.args[1], P):
-            return node.args[0], node.args[1], Fraction(1)
-        if isinstance(node, E) and node.op == "MUL" and len(node.args) == 2:
-            a, b = node.args
-            if isinstance(a, (int, Fraction)) and not isinstance(a, bool) and _is_call(b) and len(b.args) == 2 and isinstance(b.args[0], P) and isinstance(b.args[1], P):
-                return b.args[0], b.args[1], Fraction(a)
-            if isinstance(b, (int, Fraction)) and not isinstance(b, bool) and _is_call(a) and len(a.args) == 2 and isinstance(a.args[0], P) and isinstance(a.args[1], P):
-                return a.args[0], a.args[1], Fraction(b)
-        return None
-
+    # Cycle 44: Generalized recursive requirement propagation over ANY supported template!
+    # Replaces pattern-specific binders (F+G, F+2G, 2F-3G, etc.) with ONE recursive propagator
+    # reusing ordinary primitive inverse semantics, property_index, transitive exclusions,
+    # and independent eval_math_expr verification.
     if property_index is not None and names:
-        allowed_set = set(unary_ids)
-        def _blocked_ho(tid: str) -> bool:
-            return tid not in allowed_set
+        from concept.tokens.req_solver import solve_template_requirements
         for tid, tok, call_ps, val_ps in ho_tokens:
-            tpl = tok.template
-            if isinstance(tpl, E) and tpl.op in ("ADD", "SUB") and len(tpl.args) == 2 and len(val_ps) == 1 and len(call_ps) == 2:
-                lw = _extract_weighted_call(tpl.args[0])
-                rw = _extract_weighted_call(tpl.args[1])
-                if lw is not None and rw is not None:
-                    lp, la, lc = lw
-                    rp, ra, rc = rw
-                    if la.name == ra.name and lp.name != rp.name and lc == 1 and rc != 0:
-                        vname = names[0]
-                        match, pstats = property_index.find_poly_pair(
-                            demos, vname, excluded=excluded, blocked_fn=_blocked_ho,
-                            required_op=tpl.op, right_weight=rc,
-                        )
-                        work.retrieved += pstats["index_entries_examined"]
-                        if match is not None and match[0] == tpl.op:
-                            _, ltid, rtid = match
-                            bmap = {lp.name: ltid, rp.name: rtid, la.name: E("VAR", (vname,))}
-                            expr = E("CALL", (tid, *(bmap[p] for p in tok.param_names)))
-                            if _verify_ho_expr(expr):
-                                return expr, {
-                                    "token": tid,
-                                    "pattern": f"parallel_diff_{tpl.op.lower()}_w{rc}_indexed",
-                                    "bindings": {lp.name: ltid, rp.name: rtid},
-                                    "method": "property_index_ho_weighted" if rc != 1 else "property_index_ho_complement",
-                                    "index_entries_examined": pstats["index_entries_examined"],
-                                }
+            req_expr, req_trace = solve_template_requirements(
+                tid, tok, lib, domains, demos, names, work,
+                property_index=property_index, allowed_ids=unary_ids,
+                memo=memo, eval_max_depth=eval_max_depth,
+            )
+            if req_expr is not None:
+                return req_expr, req_trace
 
     # Build contextual unary behavior bank per input variable name (keeps alternatives!)
     # Every eval_math_expr call passes _on_op=work.operation and enforces resource budgets!
