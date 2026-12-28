@@ -1,0 +1,73 @@
+{
+  "experiment": "cycle46_domain_isolation_trace",
+  "ok": true,
+  "library_size": 25,
+  "backend": "poly",
+  "domain_snapshots": [
+    {
+      "stage": "initial_eligible",
+      "size": 25
+    },
+    {
+      "stage": "index_lookup:operation_1",
+      "size": 0
+    },
+    {
+      "stage": "index_lookup:operation_1",
+      "size": 0
+    },
+    {
+      "stage": "index_lookup:operation_1",
+      "size": 0
+    },
+    {
+      "stage": "index_lookup:operation_1",
+      "size": 0
+    },
+    {
+      "stage": "index_lookup:operation_1",
+      "size": 0
+    },
+    {
+      "stage": "index_lookup:operation_1",
+      "size": 0
+    },
+    {
+      "stage": "index_lookup:operation_1",
+      "size": 0
+    },
+    {
+      "stage": "index_lookup:operation_1",
+      "size": 0
+    },
+    {
+      "stage": "index_lookup:operation_1",
+      "size": 0
+    },
+    {
+      "stage": "index_lookup:operation_1",
+      "size": 0
+    },
+    {
+      "stage": "index_lookup:operation_1",
+      "size": 0
+    },
+    {
+      "stage": "index_lookup:operation_1",
+      "size": 0
+    },
+    {
+      "stage": "index_lookup:operation_1",
+      "size": 0
+    },
+    {
+      "stage": "index_lookup:operation_1",
+      "size": 0
+    },
+    {
+      "stage": "index_lookup:operation_1",
+      "size": 1
+    }
+  ],
+  "narrowed_to_one": true
+}

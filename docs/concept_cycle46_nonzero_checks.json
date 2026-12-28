@@ -1,0 +1,11 @@
+{
+  "experiment": "cycle46_nonzero_and_length_checks",
+  "checks": {
+    "div_zero_zero_is_nonzero": true,
+    "nonzero_rejects_zero": true,
+    "nonzero_accepts_nonzero": true,
+    "unconstrained_accepts_zero": true,
+    "vector_length_mismatch_caught": true
+  },
+  "all_ok": true
+}

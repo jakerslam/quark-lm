@@ -1,0 +1,22 @@
+{
+  "experiment": "cycle46_unified_mixed_evidence",
+  "ok": true,
+  "backend": "vector",
+  "method": "contextual_req_propagation",
+  "evals": 1,
+  "ops": 80,
+  "stats": {
+    "backend": "vector",
+    "propagations": 5,
+    "index_lookups": 0,
+    "anchor_trials": 10,
+    "dup_arg_pruned": 0,
+    "budget_exhausted": 0,
+    "domain_snapshots": [
+      {
+        "stage": "initial_eligible",
+        "size": 4
+      }
+    ]
+  }
+}

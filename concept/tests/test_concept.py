@@ -1936,6 +1936,33 @@ class TestQuarkConcept(unittest.TestCase):
         # 5. Exhaustive Boolean truth-table audit (38 cases)
         self.assertTrue(run_exhaustive_bool_audit()["ok"])
 
+    def test_autoresearch_cycle46_unified_engine(self) -> None:
+        from concept.benchmarks.autoresearch_cycle46 import (
+            run_domain_isolation_trace,
+            run_live_dup_arg_pruning,
+            run_nonzero_and_length_checks,
+            run_unified_mixed_evidence,
+        )
+
+        # 1. Ordinary entry point seamlessly transitions poly -> vector on mixed poly + rational task
+        m = run_unified_mixed_evidence()
+        self.assertTrue(m["ok"])
+        self.assertEqual(m["backend"], "vector")
+        self.assertEqual(m["evals"], 1)
+
+        # 2. Progressive candidate-domain isolation narrows 25 -> 1
+        d = run_domain_isolation_trace()
+        self.assertTrue(d["ok"])
+        self.assertTrue(d["narrowed_to_one"])
+
+        # 3. Live duplicate-argument consistency pruning fires & rejects x^2 on odd target
+        p = run_live_dup_arg_pruning()
+        self.assertTrue(p["ok"])
+        self.assertGreater(p["dup_arg_pruned"], 0)
+
+        # 4. NONZERO domain restriction & explicit vector-length validation
+        self.assertTrue(run_nonzero_and_length_checks()["all_ok"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -25,6 +25,7 @@ from concept.tokens.higher_order import discover_recursive_abstractions
 from concept.tokens.property_index import HierarchicalPropertyIndex, derive_exact_poly
 from concept.tokens.recursive_library import scope_math
 from concept.tokens.req_solver import (
+    NONZERO,
     UNCONSTRAINED,
     _arg_output_consistent,
     _inv_vec,
@@ -162,7 +163,7 @@ def run_partial_vec_semantics() -> dict[str, Any]:
     checks = {
         "mul_zero_zero_unconstrained": _inv_vec("MUL", (Fraction(0), Fraction(6)), (Fraction(0), Fraction(2)), "right") == (UNCONSTRAINED, Fraction(3)),
         "mul_zero_nonzero_contradiction": _inv_vec("MUL", (Fraction(5),), (Fraction(0),), "right") is None,
-        "div_right_zero_zero_unconstrained": _inv_vec("DIV", (Fraction(0), Fraction(2)), (Fraction(0), Fraction(6)), "right") == (UNCONSTRAINED, Fraction(3)),
+        "div_right_zero_zero_unconstrained": _inv_vec("DIV", (Fraction(0), Fraction(2)), (Fraction(0), Fraction(6)), "right") == (NONZERO, Fraction(3)),
         "div_right_nonzero_zero_contradiction": _inv_vec("DIV", (Fraction(0),), (Fraction(5),), "right") is None,
         "div_left_zero_den_rejected": _inv_vec("DIV", (Fraction(3),), (Fraction(0),), "left") is None,
     }

@@ -1,24 +1,23 @@
-"""Generalized recursive requirement propagation over typed expression trees.
+"""Unified recursive requirement-resolution engine with pluggable semantic backends.
 
 Pure Python, zero Rust, zero PyTorch.
-Replaces pattern-specific binding handlers (e.g. F+G, F+2G, 2F-3G) with ONE general
-recursive propagator operating over ordinary primitive inverse semantics:
-  - ADD(L, R) = T  -> R = T - L  (or L = T - R)
-  - SUB(L, R) = T  -> R = L - T  (or L = T + R)
-  - MUL(L, R) = T  -> R = T / L  (if L != 0; 0*R=0 unconstrained; 0*R!=0 contradiction)
-  - DIV(L, R) = T  -> R = L / T  (if T != 0; zero denominator rejected)
-  - INVOKE(F, arg) -> lookup exact requirement in PropertyIndex (descriptor mode)
-                      or check exact equality with existing binding for repeated F!
-
-Every complete candidate is independently verified via `eval_math_expr` with full
-`Work.operation` charging and transitive exclusion enforcement.
+Cycle 46 consolidation:
+  - Separates SHARED cognitive control (`_UnifiedCore`: traversal, partial bindings,
+    progressive candidate-domain narrowing, MRV/occurrence variable selection, resource
+    enforcement, failure telemetry, and independent verification) from representation-specific
+    semantics (`PolyBackend` for exact polynomial descriptors, `VectorBackend` for contextual
+    behavior vectors including non-polynomial rationals & nested F(G(x))).
+  - Preserves exact partial-requirement semantics: `UNCONSTRAINED` (0 * b = 0) vs
+    `NONZERO` (0 / b = 0, denominator must be != 0!), explicit vector-length validation,
+    and duplicate-argument consistency pruning.
 """
 
 from __future__ import annotations
 
 from collections import Counter
+from dataclasses import dataclass
 from fractions import Fraction
-from typing import Any
+from typing import Any, Callable
 
 from concept.quantitative.engine import MathError, eval_math_expr
 from concept.tokens.anti_unify import ExprNode as E, ParamVar as P
@@ -26,14 +25,36 @@ from concept.tokens.constructive_reasoner import Work
 from concept.tokens.property_index import _poly_add, _poly_mul, _poly_sub, fit_poly_hypothesis
 
 
+# ---------------------------------------------------------------------------
+# Partial-requirement sentinels
+# ---------------------------------------------------------------------------
+
+class _Unconstrained:
+    """Any finite value satisfies this observation row (e.g., 0 * b = 0)."""
+    def __repr__(self) -> str:
+        return "UNCONSTRAINED"
+
+
+class _NonZero:
+    """Any NONZERO finite value satisfies this observation row (e.g., 0 / b = 0)."""
+    def __repr__(self) -> str:
+        return "NONZERO"
+
+
+UNCONSTRAINED = _Unconstrained()
+NONZERO = _NonZero()
+
+
+# ---------------------------------------------------------------------------
+# Shared polynomial helpers
+# ---------------------------------------------------------------------------
+
 def _poly_is_zero(p: tuple[Fraction, ...]) -> bool:
     return all(c == 0 for c in p)
 
 
 def _poly_is_const(p: tuple[Fraction, ...]) -> Fraction | None:
-    if len(p) == 1:
-        return p[0]
-    if all(c == 0 for c in p[1:]):
+    if len(p) == 1 or all(c == 0 for c in p[1:]):
         return p[0]
     return None
 
@@ -58,14 +79,182 @@ def _collect_callable_counts(node: Any) -> Counter[str]:
         if isinstance(n, E):
             if n.op in ("CALL", "INVOKE") and n.args and isinstance(n.args[0], P) and n.args[0].param_type == "callable":
                 counts[n.args[0].name] += 1
-                for a in n.args[1:]:
-                    _walk(a)
-                return
             for a in n.args:
                 _walk(a)
     _walk(node)
     return counts
 
+
+# ---------------------------------------------------------------------------
+# Shared semantic backend interface & unified recursive core
+# ---------------------------------------------------------------------------
+
+@dataclass
+class SemanticBackend:
+    """Representation-specific operations plugged into the shared recursive solver."""
+    name: str
+    eval_known: Callable[[Any, dict[str, str]], Any]
+    derive_child_req: Callable[[str, Any, Any, str], Any]
+    matches: Callable[[Any, Any], bool]
+    eval_arg: Callable[[Any, dict[str, str]], Any]
+    is_identity_arg: Callable[[Any], bool]
+    eval_tok_on_arg: Callable[[str, Any], Any]
+    lookup_for_req: Callable[[Any, Any, list[str], set[str]], list[str] | None]
+    check_arg_consistency: Callable[[Any, Any], bool]
+    format_req: Callable[[Any], Any]
+
+
+def _run_unified_core(
+    node: Any,
+    root_req: Any,
+    backend: SemanticBackend,
+    call_ps: list[str],
+    allowed_ids: list[str],
+    work: Work,
+    *,
+    max_propagations: int = 2000,
+    max_anchor_trials: int = 500,
+) -> tuple[dict[str, str] | None, dict[str, Any], list[dict[str, Any]]]:
+    """Single shared recursive requirement-propagation & candidate-domain-narrowing core."""
+    allowed_set = set(allowed_ids)
+    # Candidate domain D(P) for each unresolved callable parameter
+    domains: dict[str, list[str]] = {p: list(allowed_ids) for p in call_ps}
+    stats: dict[str, Any] = {
+        "backend": backend.name,
+        "propagations": 0,
+        "index_lookups": 0,
+        "anchor_trials": 0,
+        "dup_arg_pruned": 0,
+        "budget_exhausted": 0,
+        "domain_snapshots": [{"stage": "initial_eligible", "size": len(allowed_ids)}],
+    }
+    trace: list[dict[str, Any]] = []
+
+    def _exhausted() -> bool:
+        if (
+            stats["propagations"] >= max_propagations
+            or stats["anchor_trials"] >= max_anchor_trials
+            or work.spent() >= work.primitive_limit
+        ):
+            stats["budget_exhausted"] = 1
+            return True
+        return False
+
+    def _select_var(unbound: list[str], counts: Counter[str]) -> str:
+        # Most-constrained (smallest domain D(P)), then highest occurrence count (MRV + degree!)
+        return sorted(unbound, key=lambda p: (len(domains.get(p, allowed_ids)), -counts[p], p))[0]
+
+    def _prop(cur: Any, req: Any, bindings: dict[str, str]) -> dict[str, str] | None:
+        if _exhausted():
+            return None
+        stats["propagations"] += 1
+
+        known = backend.eval_known(cur, bindings)
+        if known is not None:
+            return dict(bindings) if backend.matches(known, req) else None
+
+        if not isinstance(cur, E):
+            return None
+
+        # Base / nested invocation: INVOKE(P(f, 'callable'), arg)
+        if cur.op in ("CALL", "INVOKE") and len(cur.args) == 2 and isinstance(cur.args[0], P) and cur.args[0].param_type == "callable":
+            pname = cur.args[0].name
+            arg_val = backend.eval_arg(cur.args[1], bindings)
+            if arg_val is not None:
+                if not backend.check_arg_consistency(arg_val, req):
+                    stats["dup_arg_pruned"] += 1
+                    trace.append({"step": "dup_arg_pruned", "param": pname})
+                    return None
+                if pname in bindings:
+                    actual = backend.eval_tok_on_arg(bindings[pname], arg_val)
+                    return dict(bindings) if (actual is not None and backend.matches(actual, req)) else None
+                # Narrow candidate domain D(pname) via backend index lookup if available
+                narrowed = backend.lookup_for_req(req, arg_val, domains[pname], allowed_set)
+                if narrowed is not None:
+                    stats["index_lookups"] += 1
+                    stats["domain_snapshots"].append({
+                        "stage": f"index_lookup:{pname}", "size": len(narrowed),
+                    })
+                    for tid in narrowed:
+                        nxt = dict(bindings)
+                        nxt[pname] = tid
+                        trace.append({"step": "bind_from_req", "param": pname, "token": tid, "req": backend.format_req(req)})
+                        return nxt
+                    return None
+                # Contextual scan over D(pname)
+                for tid in domains[pname]:
+                    if _exhausted():
+                        return None
+                    stats["anchor_trials"] += 1
+                    actual = backend.eval_tok_on_arg(tid, arg_val)
+                    if actual is not None and backend.matches(actual, req):
+                        nxt = dict(bindings)
+                        nxt[pname] = tid
+                        trace.append({"step": "ctx_bind", "param": pname, "token": tid})
+                        return nxt
+                return None
+
+            # Argument expression itself contains an unresolved callable (e.g., F(G(x)))
+            inner_counts = _collect_callable_counts(cur.args[1])
+            inner_unbound = [p for p in inner_counts if p not in bindings]
+            if not inner_unbound:
+                return None
+            pick = _select_var(inner_unbound, inner_counts)
+            for tid in domains[pick]:
+                if _exhausted():
+                    return None
+                stats["anchor_trials"] += 1
+                nxt_b = dict(bindings)
+                nxt_b[pick] = tid
+                res = _prop(cur, req, nxt_b)
+                if res is not None:
+                    trace.append({"step": "anchor_inner", "param": pick, "token": tid})
+                    return res
+            return None
+
+        # Binary arithmetic propagation: ADD / SUB / MUL / DIV
+        if cur.op in ("ADD", "SUB", "MUL", "DIV") and len(cur.args) == 2:
+            l_node, r_node = cur.args
+            l_val = backend.eval_known(l_node, bindings)
+            r_val = backend.eval_known(r_node, bindings)
+            if l_val is not None and r_val is None:
+                sub_req = backend.derive_child_req(cur.op, req, l_val, "right")
+                if sub_req is None:
+                    return None
+                trace.append({"step": "propagate", "op": cur.op, "side": "right"})
+                return _prop(r_node, sub_req, bindings)
+            if r_val is not None and l_val is None:
+                sub_req = backend.derive_child_req(cur.op, req, r_val, "left")
+                if sub_req is None:
+                    return None
+                trace.append({"step": "propagate", "op": cur.op, "side": "left"})
+                return _prop(l_node, sub_req, bindings)
+
+            counts = _collect_callable_counts(cur)
+            unbound = [p for p in counts if p not in bindings]
+            if not unbound:
+                return None
+            pick = _select_var(unbound, counts)
+            for tid in domains[pick]:
+                if _exhausted():
+                    return None
+                stats["anchor_trials"] += 1
+                nxt_b = dict(bindings)
+                nxt_b[pick] = tid
+                res = _prop(cur, req, nxt_b)
+                if res is not None:
+                    trace.append({"step": "anchor", "param": pick, "token": tid})
+                    return res
+        return None
+
+    result = _prop(node, root_req, {})
+    work.retrieved += stats["anchor_trials"] + stats["index_lookups"]
+    return result, stats, trace
+
+
+# ---------------------------------------------------------------------------
+# Backend 1: Exact Polynomial Descriptor Semantics
+# ---------------------------------------------------------------------------
 
 def _eval_poly_if_known(
     node: Any,
@@ -74,15 +263,12 @@ def _eval_poly_if_known(
     poly_by_tid: dict[str, tuple[Fraction, ...]],
     max_deg: int = 2,
 ) -> tuple[Fraction, ...] | None:
-    """Forward-evaluate exact polynomial descriptor of `node` if ALL callables in `node` are bound."""
     if isinstance(node, bool):
         return None
     if isinstance(node, (int, Fraction)):
         return (Fraction(node),)
     if isinstance(node, P):
-        if node.param_type == "number" and node.name in arg_map:
-            return (Fraction(0), Fraction(1))
-        return None
+        return (Fraction(0), Fraction(1)) if (node.param_type == "number" and node.name in arg_map) else None
     if not isinstance(node, E):
         return None
     if node.op == "VAR" and len(node.args) == 1:
@@ -92,9 +278,7 @@ def _eval_poly_if_known(
     if node.op == "DIV" and len(node.args) == 2:
         l = _eval_poly_if_known(node.args[0], bindings, arg_map, poly_by_tid, max_deg=max_deg)
         r = _eval_poly_if_known(node.args[1], bindings, arg_map, poly_by_tid, max_deg=max_deg)
-        if l is None or r is None:
-            return None
-        return _poly_div_const(l, r)
+        return _poly_div_const(l, r) if (l is not None and r is not None) else None
     if node.op in ("ADD", "SUB", "MUL") and len(node.args) == 2:
         l = _eval_poly_if_known(node.args[0], bindings, arg_map, poly_by_tid, max_deg=max_deg)
         r = _eval_poly_if_known(node.args[1], bindings, arg_map, poly_by_tid, max_deg=max_deg)
@@ -112,7 +296,6 @@ def _eval_poly_if_known(
         arg_p = _eval_poly_if_known(node.args[1], bindings, arg_map, poly_by_tid, max_deg=max_deg)
         if arg_p is None:
             return None
-        # Only direct identity argument x -> tok_p directly; otherwise compose
         if arg_p == (Fraction(0), Fraction(1)):
             return poly_by_tid[tid]
         tok_p = poly_by_tid[tid]
@@ -135,127 +318,231 @@ def _eval_poly_if_known(
     return None
 
 
-def _propagate_poly(
-    node: Any,
-    req: tuple[Fraction, ...],
-    bindings: dict[str, str],
+def _make_poly_backend(arg_map: dict[str, str], property_index: Any, max_deg: int = 2) -> SemanticBackend:
+    p_by_tid = property_index.poly_by_tid
+    by_poly = property_index.by_poly
+    id_poly = (Fraction(0), Fraction(1))
+
+    def _derive(op: str, req: tuple[Fraction, ...], known: tuple[Fraction, ...], side: str) -> tuple[Fraction, ...] | None:
+        if op == "ADD":
+            return _poly_sub(req, known)
+        if op == "SUB":
+            return _poly_sub(known, req) if side == "right" else _poly_add(req, known)
+        if op == "MUL":
+            if _poly_is_zero(known):
+                return None if not _poly_is_zero(req) else (Fraction(0),)
+            return _poly_div_const(req, known)
+        if op == "DIV":
+            if side == "right":
+                return None if _poly_is_zero(req) else _poly_div_const(known, req)
+            return None if _poly_is_zero(known) else _poly_mul(req, known, max_deg=max_deg)
+        return None
+
+    return SemanticBackend(
+        name="poly",
+        eval_known=lambda node, b: _eval_poly_if_known(node, b, arg_map, p_by_tid, max_deg=max_deg),
+        derive_child_req=_derive,
+        matches=lambda actual, req: actual == req,
+        eval_arg=lambda node, b: _eval_poly_if_known(node, b, arg_map, p_by_tid, max_deg=max_deg),
+        is_identity_arg=lambda a: a == id_poly,
+        eval_tok_on_arg=lambda tid, a: p_by_tid.get(tid) if a == id_poly else None,
+        lookup_for_req=lambda req, a, dom, aset: [t for t in by_poly.get(req, ()) if t in aset] if a == id_poly else None,
+        check_arg_consistency=lambda a, req: True,
+        format_req=lambda req: [str(c) for c in req],
+    )
+
+
+# ---------------------------------------------------------------------------
+# Backend 2: Contextual Behavior-Vector Semantics
+# ---------------------------------------------------------------------------
+
+def _inv_vec(op: str, req_vec: tuple[Any, ...], known_vec: tuple[Fraction, ...], side: str) -> tuple[Any, ...] | None:
+    """Elementwise inverse validating lengths, preserving UNCONSTRAINED & NONZERO rows."""
+    if len(req_vec) != len(known_vec):
+        raise ValueError(f"vector_length_mismatch:{len(req_vec)}!={len(known_vec)}")
+    out: list[Any] = []
+    for t, k in zip(req_vec, known_vec):
+        if t is UNCONSTRAINED:
+            out.append(UNCONSTRAINED)
+            continue
+        if t is NONZERO:
+            out.append(UNCONSTRAINED)
+            continue
+        if op == "ADD":
+            out.append(t - k)
+        elif op == "SUB":
+            out.append((k - t) if side == "right" else (t + k))
+        elif op == "MUL":
+            if k == 0:
+                if t != 0:
+                    return None
+                out.append(UNCONSTRAINED)
+            else:
+                out.append(t / k)
+        elif op == "DIV":
+            if side == "right":  # k / ? = t
+                if t == 0:
+                    if k != 0:
+                        return None
+                    out.append(NONZERO)  # Cycle 46 fix: denominator MUST be nonzero!
+                else:
+                    if k == 0:
+                        return None
+                    out.append(k / t)
+            else:  # ? / k = t
+                if k == 0:
+                    return None
+                out.append(t * k)
+        else:
+            return None
+    return tuple(out)
+
+
+def _arg_output_consistent(arg_vec: tuple[Fraction, ...], req_vec: tuple[Any, ...]) -> bool:
+    if len(arg_vec) != len(req_vec):
+        raise ValueError(f"vector_length_mismatch:{len(arg_vec)}!={len(req_vec)}")
+    seen: dict[Fraction, Fraction] = {}
+    for a, r in zip(arg_vec, req_vec):
+        if r is UNCONSTRAINED or r is NONZERO:
+            continue
+        if a in seen and seen[a] != r:
+            return False
+        seen[a] = r
+    return True
+
+
+def _vec_matches(actual: tuple[Fraction, ...], req: tuple[Any, ...]) -> bool:
+    if len(actual) != len(req):
+        raise ValueError(f"vector_length_mismatch:{len(actual)}!={len(req)}")
+    for a, r in zip(actual, req):
+        if r is UNCONSTRAINED:
+            continue
+        if r is NONZERO:
+            if a == 0:
+                return False
+            continue
+        if a != r:
+            return False
+    return True
+
+
+def _make_vector_backend(
     arg_map: dict[str, str],
-    poly_by_tid: dict[str, tuple[Fraction, ...]],
-    by_poly: dict[tuple[Fraction, ...], list[str]],
-    allowed_ids: list[str],
-    allowed_set: set[str],
-    trace: list[dict[str, Any]],
-    max_deg: int = 2,
-    stats: dict[str, int] | None = None,
-    max_propagations: int = 2000,
-    max_anchor_trials: int = 500,
-) -> dict[str, str] | None:
-    """Recursively propagate exact polynomial requirement `req` down ANY supported tree."""
-    if stats is not None:
-        if stats["propagations"] >= max_propagations or stats["anchor_trials"] >= max_anchor_trials:
-            stats["budget_exhausted"] = 1
-            return None
-        stats["propagations"] += 1
+    envs: list[dict[str, Any]],
+    lib: Any,
+    work: Work,
+    memo: dict[Any, Any],
+    eval_max_depth: int,
+) -> SemanticBackend:
+    ctx_cache: dict[tuple[str, tuple[Fraction, ...]], tuple[Fraction, ...] | None] = {}
 
-    # Base case 1: node is already completely known -> check exact agreement!
-    known = _eval_poly_if_known(node, bindings, arg_map, poly_by_tid, max_deg=max_deg)
-    if known is not None:
-        return dict(bindings) if known == req else None
-
-    if not isinstance(node, E):
-        return None
-
-    # Base case 2: unresolved callable invocation INVOKE(P(f, 'callable'), arg)
-    if node.op in ("CALL", "INVOKE") and len(node.args) == 2 and isinstance(node.args[0], P) and node.args[0].param_type == "callable":
-        pname = node.args[0].name
-        arg_p = _eval_poly_if_known(node.args[1], bindings, arg_map, poly_by_tid, max_deg=max_deg)
-        if arg_p == (Fraction(0), Fraction(1)):
-            if pname in bindings:
-                cur_tid = bindings[pname]
-                return dict(bindings) if poly_by_tid.get(cur_tid) == req else None
-            # Direct O(1) descriptor lookup!
-            cands = [t for t in by_poly.get(req, ()) if t in allowed_set]
-            if stats is not None:
-                stats["index_lookups"] += 1
-            for tid in cands:
-                nxt = dict(bindings)
-                nxt[pname] = tid
-                trace.append({"step": "bind_from_req", "param": pname, "token": tid, "req": [str(c) for c in req]})
-                return nxt
-            return None
-        return None
-
-    # Recursive case: binary primitive operator with one known child & one unknown child!
-    if node.op in ("ADD", "SUB", "MUL", "DIV") and len(node.args) == 2:
-        l_node, r_node = node.args
-        l_val = _eval_poly_if_known(l_node, bindings, arg_map, poly_by_tid, max_deg=max_deg)
-        r_val = _eval_poly_if_known(r_node, bindings, arg_map, poly_by_tid, max_deg=max_deg)
-
-        if l_val is not None and r_val is None:
-            if node.op == "ADD":
-                sub_req = _poly_sub(req, l_val)
-            elif node.op == "SUB":
-                sub_req = _poly_sub(l_val, req)
-            elif node.op == "MUL":
-                if _poly_is_zero(l_val):
-                    # 0 * R = 0 is unconstrained; 0 * R != 0 is contradiction!
-                    return None if not _poly_is_zero(req) else dict(bindings)
-                sub_req = _poly_div_const(req, l_val)
-                if sub_req is None:
-                    return None
-            else:  # DIV: L / R = req -> R = L / req (if req != 0)
-                if _poly_is_zero(req):
-                    return None
-                sub_req = _poly_div_const(l_val, req)
-                if sub_req is None:
-                    return None
-            trace.append({"step": "propagate", "op": node.op, "side": "right", "sub_req": [str(c) for c in sub_req]})
-            return _propagate_poly(r_node, sub_req, bindings, arg_map, poly_by_tid, by_poly, allowed_ids, allowed_set, trace, max_deg=max_deg, stats=stats, max_propagations=max_propagations, max_anchor_trials=max_anchor_trials)
-
-        if r_val is not None and l_val is None:
-            if node.op == "ADD":
-                sub_req = _poly_sub(req, r_val)
-            elif node.op == "SUB":
-                sub_req = _poly_add(req, r_val)
-            elif node.op == "MUL":
-                if _poly_is_zero(r_val):
-                    return None if not _poly_is_zero(req) else dict(bindings)
-                sub_req = _poly_div_const(req, r_val)
-                if sub_req is None:
-                    return None
-            else:  # DIV: L / R = req -> L = req * R
-                if _poly_is_zero(r_val):
-                    return None
-                sub_req = _poly_mul(req, r_val, max_deg=max_deg)
-                if sub_req is None:
-                    return None
-            trace.append({"step": "propagate", "op": node.op, "side": "left", "sub_req": [str(c) for c in sub_req]})
-            return _propagate_poly(l_node, sub_req, bindings, arg_map, poly_by_tid, by_poly, allowed_ids, allowed_set, trace, max_deg=max_deg, stats=stats, max_propagations=max_propagations, max_anchor_trials=max_anchor_trials)
-
-        # Both children still contain unknowns -> choose most-constrained unresolved callable, bind, recurse!
-        unbound = [p for p in _collect_callable_counts(node) if p not in bindings]
-        if not unbound:
-            return None
-        # Prefer callable appearing most frequently (maximizes constraint propagation!)
-        counts = _collect_callable_counts(node)
-        pick = sorted(unbound, key=lambda p: (-counts[p], p))[0]
-        for tid in allowed_ids:
-            if tid not in poly_by_tid:
-                continue
-            if stats is not None and stats["anchor_trials"] >= max_anchor_trials:
-                stats["budget_exhausted"] = 1
+    def _eval_tok(tid: str, arg_vec: tuple[Fraction, ...]) -> tuple[Fraction, ...] | None:
+        ck = (tid, arg_vec)
+        if ck in ctx_cache:
+            return ctx_cache[ck]
+        vals: list[Fraction] = []
+        for e, av in zip(envs, arg_vec):
+            if work.spent() >= work.primitive_limit:
                 return None
-            nxt_b = dict(bindings)
-            nxt_b[pick] = tid
-            if stats is not None:
-                stats["anchor_trials"] += 1
-            sub_trace: list[dict[str, Any]] = []
-            res = _propagate_poly(node, req, nxt_b, arg_map, poly_by_tid, by_poly, allowed_ids, allowed_set, sub_trace, max_deg=max_deg, stats=stats, max_propagations=max_propagations, max_anchor_trials=max_anchor_trials)
-            if res is not None:
-                trace.append({"step": "anchor", "param": pick, "token": tid})
-                trace.extend(sub_trace)
-                return res
-    return None
+            r = eval_math_expr(E("CALL", (tid, av)), e, lib, _max_depth=eval_max_depth, _on_op=work.operation, _memo=memo)
+            if isinstance(r, MathError) or not isinstance(r, Fraction):
+                ctx_cache[ck] = None
+                return None
+            vals.append(r)
+        vt = tuple(vals)
+        ctx_cache[ck] = vt
+        return vt
+
+    def _eval_known(node: Any, bindings: dict[str, str]) -> tuple[Fraction, ...] | None:
+        if isinstance(node, bool):
+            return None
+        if isinstance(node, (int, Fraction)):
+            return (Fraction(node),) * len(envs)
+        if isinstance(node, P):
+            if node.param_type == "number" and node.name in arg_map:
+                vn = arg_map[node.name]
+                return tuple(Fraction(e[vn]) for e in envs)
+            return None
+        if not isinstance(node, E):
+            return None
+        if node.op == "VAR" and len(node.args) == 1:
+            vn = str(node.args[0])
+            return tuple(Fraction(e[vn]) for e in envs)
+        if node.op == "CONST" and len(node.args) == 1 and not isinstance(node.args[0], bool):
+            return (Fraction(node.args[0]),) * len(envs)
+        if node.op in ("ADD", "SUB", "MUL", "DIV") and len(node.args) == 2:
+            l = _eval_known(node.args[0], bindings)
+            r = _eval_known(node.args[1], bindings)
+            if l is None or r is None:
+                return None
+            out: list[Fraction] = []
+            for a, b in zip(l, r):
+                if node.op == "ADD":
+                    out.append(a + b)
+                elif node.op == "SUB":
+                    out.append(a - b)
+                elif node.op == "MUL":
+                    out.append(a * b)
+                else:
+                    if b == 0:
+                        return None
+                    out.append(a / b)
+            return tuple(out)
+        if node.op in ("CALL", "INVOKE") and len(node.args) == 2 and isinstance(node.args[0], P) and node.args[0].param_type == "callable":
+            tid = bindings.get(node.args[0].name)
+            if tid is None:
+                return None
+            av = _eval_known(node.args[1], bindings)
+            return _eval_tok(tid, av) if av is not None else None
+        return None
+
+    return SemanticBackend(
+        name="vector",
+        eval_known=_eval_known,
+        derive_child_req=lambda op, req, known, side: _inv_vec(op, req, known, side),
+        matches=_vec_matches,
+        eval_arg=_eval_known,
+        is_identity_arg=lambda a: False,
+        eval_tok_on_arg=_eval_tok,
+        lookup_for_req=lambda req, a, dom, aset: None,
+        check_arg_consistency=_arg_output_consistent,
+        format_req=lambda req: [repr(r) if r in (UNCONSTRAINED, NONZERO) else str(r) for r in req],
+    )
+
+
+# ---------------------------------------------------------------------------
+# Public API (unified + backwards-compatible entry points)
+# ---------------------------------------------------------------------------
+
+def _verify_and_wrap(
+    template_tid: str,
+    tok: Any,
+    bindings: dict[str, str],
+    call_ps: list[str],
+    val_p: str,
+    vname: str,
+    envs: list[dict[str, Any]],
+    target: tuple[Fraction, ...],
+    lib: Any,
+    work: Work,
+    memo: dict[Any, Any],
+    eval_max_depth: int,
+) -> E | None:
+    if any(p not in bindings for p in call_ps):
+        return None
+    if work.evaluated >= work.limit or work.spent() >= work.primitive_limit:
+        return None
+    bmap: dict[str, Any] = {**bindings, val_p: E("VAR", (vname,))}
+    expr = E("CALL", (template_tid, *(bmap[p] for p in tok.param_names)))
+    work.constructed += 1
+    work.evaluated += 1
+    for e, expected in zip(envs, target):
+        if work.spent() >= work.primitive_limit:
+            return None
+        r = eval_math_expr(expr, e, lib, _max_depth=eval_max_depth, _on_op=work.operation, _memo=memo)
+        if isinstance(r, MathError) or r != expected:
+            return None
+    return expr
 
 
 def solve_template_requirements(
@@ -275,66 +562,39 @@ def solve_template_requirements(
     max_propagations: int = 2000,
     max_anchor_trials: int = 500,
 ) -> tuple[E | None, dict[str, Any] | None]:
-    """Resolve ANY supported higher-order template via generalized recursive requirement propagation.
-
-    Zero pattern-specific handlers! Handles 2F(x)-3G(x), aF(x)+bG(x)+d, (F(x)-G(x))/c,
-    F(x)+G(x)*H(x), F(x)-(G(x)+H(x)), repeated callables, etc.
-    Always independently verifies the returned candidate via `eval_math_expr(..., _on_op=work.operation)`.
-    """
+    """Symbolic polynomial backend on the unified recursive requirement core."""
     if property_index is None or not demos or not names:
         return None, None
     vname = names[0]
     t_poly = fit_poly_hypothesis(demos, vname, max_deg=max_deg)
     if t_poly is None:
         return None, None
-
     vtypes = dict(tok.template.variables_typed())
     call_ps = [p for p in tok.param_names if vtypes.get(p) == "callable"]
     val_ps = [p for p in tok.param_names if vtypes.get(p) != "callable"]
     if not call_ps or len(val_ps) != 1:
         return None, None
-
     if allowed_ids is None:
         allowed_ids = [t for t in sorted(property_index.poly_by_tid) if domains.get(t) == "number"]
-    allowed_set = set(allowed_ids)
-    # Degree-matched candidates first for speed, then remaining
     t_deg = len(t_poly) - 1
     ordered_ids = sorted(
         (t for t in allowed_ids if t in property_index.poly_by_tid),
         key=lambda t: (len(property_index.poly_by_tid[t]) - 1 != t_deg, t),
     )
-
-    arg_map = {val_ps[0]: vname}
-    trace: list[dict[str, Any]] = []
-    stats = {"propagations": 0, "index_lookups": 0, "anchor_trials": 0, "budget_exhausted": 0}
-    bindings = _propagate_poly(
-        tok.template, t_poly, {}, arg_map,
-        property_index.poly_by_tid, property_index.by_poly,
-        ordered_ids, allowed_set, trace, max_deg=max_deg, stats=stats,
+    backend = _make_poly_backend({val_ps[0]: vname}, property_index, max_deg=max_deg)
+    bindings, stats, trace = _run_unified_core(
+        tok.template, t_poly, backend, call_ps, ordered_ids, work,
         max_propagations=max_propagations, max_anchor_trials=max_anchor_trials,
     )
-    work.retrieved += stats["anchor_trials"] + stats["index_lookups"]
-    if bindings is None or any(p not in bindings for p in call_ps):
+    if bindings is None:
         return None, None
-
-    bmap: dict[str, Any] = {**bindings, val_ps[0]: E("VAR", (vname,))}
-    expr = E("CALL", (template_tid, *(bmap[p] for p in tok.param_names)))
-    # Independent verification with full Work.operation charging!
-    if work.evaluated >= work.limit or work.spent() >= work.primitive_limit:
-        return None, None
-    work.constructed += 1
-    work.evaluated += 1
-    envs = [e for e, _ in demos]
-    target = tuple(Fraction(y) for _, y in demos)
     if memo is None:
         memo = {}
-    for e, expected in zip(envs, target):
-        if work.spent() >= work.primitive_limit:
-            return None, None
-        r = eval_math_expr(expr, e, lib, _max_depth=eval_max_depth, _on_op=work.operation, _memo=memo)
-        if isinstance(r, MathError) or r != expected:
-            return None, None
-
+    envs = [e for e, _ in demos]
+    target = tuple(Fraction(y) for _, y in demos)
+    expr = _verify_and_wrap(template_tid, tok, bindings, call_ps, val_ps[0], vname, envs, target, lib, work, memo, eval_max_depth)
+    if expr is None:
+        return None, None
     return expr, {
         "token": template_tid,
         "pattern": "general_recursive_requirement",
@@ -343,173 +603,6 @@ def solve_template_requirements(
         "stats": stats,
         "propagation_trace": trace,
     }
-
-
-def propagate_bool_req(op: str, target: bool, known_left: bool | None = None, known_right: bool | None = None) -> dict[str, Any]:
-    """Boolean partial requirement propagation preserving relational ambiguity & contradictions.
-
-    Returns dict with status in {"exact", "ambiguous", "contradiction", "unconstrained"}
-    and any derived required value for the unresolved operand.
-    """
-    if op == "NOT":
-        return {"status": "exact", "required": not target}
-    if op == "AND":
-        if target is True:
-            if known_left is False or known_right is False:
-                return {"status": "contradiction"}
-            return {"status": "exact", "required_left": True, "required_right": True}
-        # target is False
-        if known_left is True:
-            return {"status": "exact", "required_right": False} if known_right is not True else {"status": "contradiction"}
-        if known_right is True:
-            return {"status": "exact", "required_left": False}
-        if known_left is False or known_right is False:
-            return {"status": "unconstrained"}
-        return {"status": "ambiguous", "constraint": "not_both_true"}
-    if op == "OR":
-        if target is False:
-            if known_left is True or known_right is True:
-                return {"status": "contradiction"}
-            return {"status": "exact", "required_left": False, "required_right": False}
-        # target is True
-        if known_left is False:
-            return {"status": "exact", "required_right": True} if known_right is not False else {"status": "contradiction"}
-        if known_right is False:
-            return {"status": "exact", "required_left": True}
-        if known_left is True or known_right is True:
-            return {"status": "unconstrained"}
-        return {"status": "ambiguous", "constraint": "at_least_one_true"}
-    return {"status": "unsupported"}
-
-
-# ---------------------------------------------------------------------------
-# Cycle 45: Generalized Contextual Behavior-Vector Requirement Propagation
-# ---------------------------------------------------------------------------
-
-class _Unconstrained:
-    """Sentinel marking an observation row where any finite value satisfies the relation (e.g., 0 * b = 0)."""
-    def __repr__(self) -> str:
-        return "UNCONSTRAINED"
-
-
-UNCONSTRAINED = _Unconstrained()
-
-
-def _vec_eval_if_known(
-    node: Any,
-    bindings: dict[str, str],
-    arg_map: dict[str, str],
-    envs: list[dict[str, Any]],
-    lib: Any,
-    work: Work,
-    memo: dict[Any, Any],
-    eval_max_depth: int,
-) -> tuple[Fraction, ...] | None:
-    """Evaluate `node` across `envs` if ALL callables in `node` are already bound."""
-    if isinstance(node, bool):
-        return None
-    if isinstance(node, (int, Fraction)):
-        v = Fraction(node)
-        return (v,) * len(envs)
-    if isinstance(node, P):
-        if node.param_type == "number" and node.name in arg_map:
-            vn = arg_map[node.name]
-            return tuple(Fraction(e[vn]) for e in envs)
-        return None
-    if not isinstance(node, E):
-        return None
-    if node.op == "VAR" and len(node.args) == 1:
-        vn = str(node.args[0])
-        return tuple(Fraction(e[vn]) for e in envs)
-    if node.op == "CONST" and len(node.args) == 1 and not isinstance(node.args[0], bool):
-        v = Fraction(node.args[0])
-        return (v,) * len(envs)
-    if node.op in ("ADD", "SUB", "MUL", "DIV") and len(node.args) == 2:
-        l = _vec_eval_if_known(node.args[0], bindings, arg_map, envs, lib, work, memo, eval_max_depth)
-        r = _vec_eval_if_known(node.args[1], bindings, arg_map, envs, lib, work, memo, eval_max_depth)
-        if l is None or r is None:
-            return None
-        out: list[Fraction] = []
-        for a, b in zip(l, r):
-            if node.op == "ADD":
-                out.append(a + b)
-            elif node.op == "SUB":
-                out.append(a - b)
-            elif node.op == "MUL":
-                out.append(a * b)
-            else:
-                if b == 0:
-                    return None
-                out.append(a / b)
-        return tuple(out)
-    if node.op in ("CALL", "INVOKE") and len(node.args) == 2 and isinstance(node.args[0], P) and node.args[0].param_type == "callable":
-        tid = bindings.get(node.args[0].name)
-        if tid is None:
-            return None
-        arg_v = _vec_eval_if_known(node.args[1], bindings, arg_map, envs, lib, work, memo, eval_max_depth)
-        if arg_v is None:
-            return None
-        vals: list[Fraction] = []
-        for e, av in zip(envs, arg_v):
-            if work.spent() >= work.primitive_limit:
-                return None
-            res = eval_math_expr(E("CALL", (tid, av)), e, lib, _max_depth=eval_max_depth, _on_op=work.operation, _memo=memo)
-            if isinstance(res, MathError) or not isinstance(res, Fraction):
-                return None
-            vals.append(res)
-        return tuple(vals)
-    return None
-
-
-def _inv_vec(op: str, req_vec: tuple[Any, ...], known_vec: tuple[Fraction, ...], side: str) -> tuple[Any, ...] | None:
-    """Elementwise inverse preserving UNCONSTRAINED rows & rejecting contradictions / div-by-zero."""
-    out: list[Any] = []
-    for t, k in zip(req_vec, known_vec):
-        if t is UNCONSTRAINED:
-            out.append(UNCONSTRAINED)
-            continue
-        if op == "ADD":
-            out.append(t - k)
-        elif op == "SUB":
-            out.append((k - t) if side == "right" else (t + k))
-        elif op == "MUL":
-            if k == 0:
-                if t != 0:
-                    return None  # contradiction: 0 * ? != 0
-                out.append(UNCONSTRAINED)
-            else:
-                out.append(t / k)
-        elif op == "DIV":
-            if side == "right":  # k / ? = t
-                if t == 0:
-                    if k != 0:
-                        return None
-                    out.append(UNCONSTRAINED)
-                else:
-                    out.append(k / t)
-            else:  # ? / k = t
-                if k == 0:
-                    return None
-                out.append(t * k)
-        else:
-            return None
-    return tuple(out)
-
-
-def _arg_output_consistent(arg_vec: tuple[Fraction, ...], req_vec: tuple[Any, ...]) -> bool:
-    """Duplicate-argument consistency: if arg[i] == arg[j], required outputs must agree!"""
-    seen: dict[Fraction, Fraction] = {}
-    for a, r in zip(arg_vec, req_vec):
-        if r is UNCONSTRAINED:
-            continue
-        if a in seen and seen[a] != r:
-            return False
-        seen[a] = r
-    return True
-
-
-def _vec_matches(actual: tuple[Fraction, ...], req: tuple[Any, ...]) -> bool:
-    return all(r is UNCONSTRAINED or a == r for a, r in zip(actual, req))
 
 
 def solve_contextual_requirements(
@@ -527,15 +620,7 @@ def solve_contextual_requirements(
     max_propagations: int = 1000,
     max_anchor_trials: int = 200,
 ) -> tuple[E | None, dict[str, Any] | None]:
-    """Contextual behavior-vector recursive requirement solver (works on NON-polynomial capabilities!).
-
-    Handles:
-      - Rational functions like 1/(x+c), (x+a)/(x+b)
-      - Weighted combinations of non-polynomial functions (e.g. 2*F(x) - 3*G(x))
-      - Nested callable composition F(G(x)) with derived argument vectors & duplicate-arg consistency
-      - Partial UNCONSTRAINED positions (e.g. 0 * ? = 0) & contradictions
-    Strictly bounded by `work.limit`, `work.primitive_limit`, `max_propagations`, `max_anchor_trials`.
-    """
+    """Contextual behavior-vector backend on the SAME unified recursive requirement core."""
     if not demos or not names:
         return None, None
     vtypes = dict(tok.template.variables_typed())
@@ -547,141 +632,18 @@ def solve_contextual_requirements(
         allowed_ids = [t for t in sorted(lib.tokens) if domains.get(t) == "number"]
     if memo is None:
         memo = {}
-
     envs = [e for e, _ in demos]
-    target: tuple[Any, ...] = tuple(Fraction(y) for _, y in demos)
-    arg_map = {val_ps[0]: names[0]}
-    stats = {"propagations": 0, "anchor_trials": 0, "dup_arg_pruned": 0, "budget_exhausted": 0}
-    trace: list[dict[str, Any]] = []
-    # Contextual cache keyed by (tid, arg_vec) so repeated calls on SAME derived args reuse!
-    ctx_cache: dict[tuple[str, tuple[Fraction, ...]], tuple[Fraction, ...] | None] = {}
-
-    def _eval_tok_on_vec(tid: str, arg_vec: tuple[Fraction, ...]) -> tuple[Fraction, ...] | None:
-        ckey = (tid, arg_vec)
-        if ckey in ctx_cache:
-            return ctx_cache[ckey]
-        vals: list[Fraction] = []
-        for e, av in zip(envs, arg_vec):
-            if work.spent() >= work.primitive_limit:
-                return None
-            r = eval_math_expr(E("CALL", (tid, av)), e, lib, _max_depth=eval_max_depth, _on_op=work.operation, _memo=memo)
-            if isinstance(r, MathError) or not isinstance(r, Fraction):
-                ctx_cache[ckey] = None
-                return None
-            vals.append(r)
-        vt = tuple(vals)
-        ctx_cache[ckey] = vt
-        return vt
-
-    def _prop(node: Any, req: tuple[Any, ...], bindings: dict[str, str], depth: int = 0) -> dict[str, str] | None:
-        if stats["propagations"] >= max_propagations or stats["anchor_trials"] >= max_anchor_trials or work.spent() >= work.primitive_limit:
-            stats["budget_exhausted"] = 1
-            return None
-        stats["propagations"] += 1
-
-        # Forward check when subtree is fully bound
-        known = _vec_eval_if_known(node, bindings, arg_map, envs, lib, work, memo, eval_max_depth)
-        if known is not None:
-            return dict(bindings) if _vec_matches(known, req) else None
-
-        if not isinstance(node, E):
-            return None
-
-        # INVOKE(F, arg)
-        if node.op in ("CALL", "INVOKE") and len(node.args) == 2 and isinstance(node.args[0], P) and node.args[0].param_type == "callable":
-            pname = node.args[0].name
-            arg_v = _vec_eval_if_known(node.args[1], bindings, arg_map, envs, lib, work, memo, eval_max_depth)
-            if arg_v is not None:
-                if not _arg_output_consistent(arg_v, req):
-                    stats["dup_arg_pruned"] += 1
-                    return None
-                if pname in bindings:
-                    actual = _eval_tok_on_vec(bindings[pname], arg_v)
-                    return dict(bindings) if (actual is not None and _vec_matches(actual, req)) else None
-                for tid in allowed_ids:
-                    if stats["anchor_trials"] >= max_anchor_trials or work.spent() >= work.primitive_limit:
-                        stats["budget_exhausted"] = 1
-                        return None
-                    stats["anchor_trials"] += 1
-                    actual = _eval_tok_on_vec(tid, arg_v)
-                    if actual is not None and _vec_matches(actual, req):
-                        nxt = dict(bindings)
-                        nxt[pname] = tid
-                        trace.append({"step": "ctx_bind", "param": pname, "token": tid})
-                        return nxt
-                return None
-            # Derived argument itself contains an unresolved callable (e.g. F(G(x))) -> anchor inner callable!
-            inner_unbound = [p for p in _collect_callable_counts(node.args[1]) if p not in bindings]
-            if not inner_unbound:
-                return None
-            pick = sorted(inner_unbound)[0]
-            for tid in allowed_ids:
-                if stats["anchor_trials"] >= max_anchor_trials or work.spent() >= work.primitive_limit:
-                    stats["budget_exhausted"] = 1
-                    return None
-                stats["anchor_trials"] += 1
-                nxt_b = dict(bindings)
-                nxt_b[pick] = tid
-                res = _prop(node, req, nxt_b, depth + 1)
-                if res is not None:
-                    trace.append({"step": "ctx_anchor_inner", "param": pick, "token": tid})
-                    return res
-            return None
-
-        # Binary arithmetic with one known child & one unknown child
-        if node.op in ("ADD", "SUB", "MUL", "DIV") and len(node.args) == 2:
-            l_node, r_node = node.args
-            l_val = _vec_eval_if_known(l_node, bindings, arg_map, envs, lib, work, memo, eval_max_depth)
-            r_val = _vec_eval_if_known(r_node, bindings, arg_map, envs, lib, work, memo, eval_max_depth)
-            if l_val is not None and r_val is None:
-                sub_req = _inv_vec(node.op, req, l_val, "right")
-                if sub_req is None:
-                    return None
-                trace.append({"step": "ctx_propagate", "op": node.op, "side": "right"})
-                return _prop(r_node, sub_req, bindings, depth + 1)
-            if r_val is not None and l_val is None:
-                sub_req = _inv_vec(node.op, req, r_val, "left")
-                if sub_req is None:
-                    return None
-                trace.append({"step": "ctx_propagate", "op": node.op, "side": "left"})
-                return _prop(l_node, sub_req, bindings, depth + 1)
-
-            unbound = [p for p in _collect_callable_counts(node) if p not in bindings]
-            if not unbound:
-                return None
-            counts = _collect_callable_counts(node)
-            pick = sorted(unbound, key=lambda p: (-counts[p], p))[0]
-            for tid in allowed_ids:
-                if stats["anchor_trials"] >= max_anchor_trials or work.spent() >= work.primitive_limit:
-                    stats["budget_exhausted"] = 1
-                    return None
-                stats["anchor_trials"] += 1
-                nxt_b = dict(bindings)
-                nxt_b[pick] = tid
-                res = _prop(node, req, nxt_b, depth + 1)
-                if res is not None:
-                    trace.append({"step": "ctx_anchor", "param": pick, "token": tid})
-                    return res
-        return None
-
-    bindings = _prop(tok.template, target, {})
-    work.retrieved += stats["anchor_trials"]
-    if bindings is None or any(p not in bindings for p in call_ps):
+    target = tuple(Fraction(y) for _, y in demos)
+    backend = _make_vector_backend({val_ps[0]: names[0]}, envs, lib, work, memo, eval_max_depth)
+    bindings, stats, trace = _run_unified_core(
+        tok.template, target, backend, call_ps, allowed_ids, work,
+        max_propagations=max_propagations, max_anchor_trials=max_anchor_trials,
+    )
+    if bindings is None:
         return None, None
-
-    bmap: dict[str, Any] = {**bindings, val_ps[0]: E("VAR", (names[0],))}
-    expr = E("CALL", (template_tid, *(bmap[p] for p in tok.param_names)))
-    if work.evaluated >= work.limit or work.spent() >= work.primitive_limit:
+    expr = _verify_and_wrap(template_tid, tok, bindings, call_ps, val_ps[0], names[0], envs, target, lib, work, memo, eval_max_depth)
+    if expr is None:
         return None, None
-    work.constructed += 1
-    work.evaluated += 1
-    for e, expected in zip(envs, target):
-        if work.spent() >= work.primitive_limit:
-            return None, None
-        r = eval_math_expr(expr, e, lib, _max_depth=eval_max_depth, _on_op=work.operation, _memo=memo)
-        if isinstance(r, MathError) or r != expected:
-            return None, None
-
     return expr, {
         "token": template_tid,
         "pattern": "contextual_behavior_vector",
@@ -690,3 +652,63 @@ def solve_contextual_requirements(
         "stats": stats,
         "propagation_trace": trace,
     }
+
+
+def solve_unified_requirements(
+    template_tid: str,
+    tok: Any,
+    lib: Any,
+    domains: dict[str, str],
+    demos: list[tuple[dict[str, Any], Any]],
+    names: tuple[str, ...],
+    work: Work,
+    *,
+    property_index: Any = None,
+    allowed_ids: list[str] | None = None,
+    memo: dict[Any, Any] | None = None,
+    eval_max_depth: int = 64,
+) -> tuple[E | None, dict[str, Any] | None]:
+    """Unified entry point: tries exact polynomial backend first, transitions seamlessly to contextual."""
+    if property_index is not None:
+        expr, tr = solve_template_requirements(
+            template_tid, tok, lib, domains, demos, names, work,
+            property_index=property_index, allowed_ids=allowed_ids,
+            memo=memo, eval_max_depth=eval_max_depth,
+        )
+        if expr is not None:
+            return expr, tr
+    return solve_contextual_requirements(
+        template_tid, tok, lib, domains, demos, names, work,
+        allowed_ids=allowed_ids, memo=memo, eval_max_depth=eval_max_depth,
+    )
+
+
+def propagate_bool_req(op: str, target: bool, known_left: bool | None = None, known_right: bool | None = None) -> dict[str, Any]:
+    """Boolean partial requirement propagation preserving relational ambiguity & contradictions."""
+    if op == "NOT":
+        return {"status": "exact", "required": not target}
+    if op == "AND":
+        if target is True:
+            if known_left is False or known_right is False:
+                return {"status": "contradiction"}
+            return {"status": "exact", "required_left": True, "required_right": True}
+        if known_left is True:
+            return {"status": "exact", "required_right": False} if known_right is not True else {"status": "contradiction"}
+        if known_right is True:
+            return {"status": "exact", "required_left": False}
+        if known_left is False or known_right is False:
+            return {"status": "unconstrained"}
+        return {"status": "ambiguous", "constraint": "not_both_true"}
+    if op == "OR":
+        if target is False:
+            if known_left is True or known_right is True:
+                return {"status": "contradiction"}
+            return {"status": "exact", "required_left": False, "required_right": False}
+        if known_left is False:
+            return {"status": "exact", "required_right": True} if known_right is not False else {"status": "contradiction"}
+        if known_right is False:
+            return {"status": "exact", "required_left": True}
+        if known_left is True or known_right is True:
+            return {"status": "unconstrained"}
+        return {"status": "ambiguous", "constraint": "at_least_one_true"}
+    return {"status": "unsupported"}

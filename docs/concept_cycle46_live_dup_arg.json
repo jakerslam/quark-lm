@@ -1,0 +1,7 @@
+{
+  "experiment": "cycle46_live_dup_arg_pruning",
+  "ok": true,
+  "dup_arg_pruned": 1,
+  "evals": 1,
+  "ops": 44
+}

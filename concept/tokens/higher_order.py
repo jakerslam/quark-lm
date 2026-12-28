@@ -544,14 +544,12 @@ def bind_higher_order_autonomously(
                 return False
         return True
 
-    # Cycle 44: Generalized recursive requirement propagation over ANY supported template!
-    # Replaces pattern-specific binders (F+G, F+2G, 2F-3G, etc.) with ONE recursive propagator
-    # reusing ordinary primitive inverse semantics, property_index, transitive exclusions,
-    # and independent eval_math_expr verification.
+    # Cycle 44/46: Unified recursive requirement core (PolyBackend -> VectorBackend seamless transition!)
+    # Shares ONE traversal, candidate-domain narrowing, resource policy, and independent verifier.
     if property_index is not None and names:
-        from concept.tokens.req_solver import solve_template_requirements
+        from concept.tokens.req_solver import solve_unified_requirements
         for tid, tok, call_ps, val_ps in ho_tokens:
-            req_expr, req_trace = solve_template_requirements(
+            req_expr, req_trace = solve_unified_requirements(
                 tid, tok, lib, domains, demos, names, work,
                 property_index=property_index, allowed_ids=unary_ids,
                 memo=memo, eval_max_depth=eval_max_depth,

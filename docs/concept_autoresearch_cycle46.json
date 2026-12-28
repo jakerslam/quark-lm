@@ -1,0 +1,116 @@
+{
+  "cycle": 46,
+  "mixed_evidence": {
+    "experiment": "cycle46_unified_mixed_evidence",
+    "ok": true,
+    "backend": "vector",
+    "method": "contextual_req_propagation",
+    "evals": 1,
+    "ops": 80,
+    "stats": {
+      "backend": "vector",
+      "propagations": 5,
+      "index_lookups": 0,
+      "anchor_trials": 10,
+      "dup_arg_pruned": 0,
+      "budget_exhausted": 0,
+      "domain_snapshots": [
+        {
+          "stage": "initial_eligible",
+          "size": 4
+        }
+      ]
+    }
+  },
+  "domain_isolation": {
+    "experiment": "cycle46_domain_isolation_trace",
+    "ok": true,
+    "library_size": 25,
+    "backend": "poly",
+    "domain_snapshots": [
+      {
+        "stage": "initial_eligible",
+        "size": 25
+      },
+      {
+        "stage": "index_lookup:operation_1",
+        "size": 0
+      },
+      {
+        "stage": "index_lookup:operation_1",
+        "size": 0
+      },
+      {
+        "stage": "index_lookup:operation_1",
+        "size": 0
+      },
+      {
+        "stage": "index_lookup:operation_1",
+        "size": 0
+      },
+      {
+        "stage": "index_lookup:operation_1",
+        "size": 0
+      },
+      {
+        "stage": "index_lookup:operation_1",
+        "size": 0
+      },
+      {
+        "stage": "index_lookup:operation_1",
+        "size": 0
+      },
+      {
+        "stage": "index_lookup:operation_1",
+        "size": 0
+      },
+      {
+        "stage": "index_lookup:operation_1",
+        "size": 0
+      },
+      {
+        "stage": "index_lookup:operation_1",
+        "size": 0
+      },
+      {
+        "stage": "index_lookup:operation_1",
+        "size": 0
+      },
+      {
+        "stage": "index_lookup:operation_1",
+        "size": 0
+      },
+      {
+        "stage": "index_lookup:operation_1",
+        "size": 0
+      },
+      {
+        "stage": "index_lookup:operation_1",
+        "size": 0
+      },
+      {
+        "stage": "index_lookup:operation_1",
+        "size": 1
+      }
+    ],
+    "narrowed_to_one": true
+  },
+  "live_dup_arg": {
+    "experiment": "cycle46_live_dup_arg_pruning",
+    "ok": true,
+    "dup_arg_pruned": 1,
+    "evals": 1,
+    "ops": 44
+  },
+  "nonzero_checks": {
+    "experiment": "cycle46_nonzero_and_length_checks",
+    "checks": {
+      "div_zero_zero_is_nonzero": true,
+      "nonzero_rejects_zero": true,
+      "nonzero_accepts_nonzero": true,
+      "unconstrained_accepts_zero": true,
+      "vector_length_mismatch_caught": true
+    },
+    "all_ok": true
+  }
+}
