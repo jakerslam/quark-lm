@@ -1,0 +1,4020 @@
+[
+  {
+    "label": "prior_2_0",
+    "rows": [
+      [
+        2,
+        3,
+        5
+      ],
+      [
+        2,
+        7,
+        9
+      ],
+      [
+        6,
+        3,
+        9
+      ],
+      [
+        6,
+        7,
+        13
+      ],
+      [
+        4,
+        5,
+        9
+      ]
+    ],
+    "query": [
+      5,
+      5
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 12890,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 28864583,
+    "truth": "10",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 249375,
+      "work": 100,
+      "held": 20
+    },
+    "shuffled": {
+      "attempts": 397,
+      "status": "no_witness",
+      "ns": 178669667,
+      "work": 87616,
+      "held": 20
+    },
+    "trace": {
+      "attempts": 19,
+      "residual": "SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))"
+      ],
+      "probe": [
+        5,
+        -3
+      ],
+      "outcome": "2",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 6620667,
+      "work": 3139,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 19,
+      "residual": "SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))"
+      ],
+      "probe": [
+        5,
+        -3
+      ],
+      "outcome": "2",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 22909834,
+      "work": 10428,
+      "held": 20
+    }
+  },
+  {
+    "label": "prior_2_1",
+    "rows": [
+      [
+        2,
+        3,
+        5
+      ],
+      [
+        2,
+        7,
+        9
+      ],
+      [
+        6,
+        3,
+        9
+      ],
+      [
+        6,
+        7,
+        13
+      ],
+      [
+        4,
+        5,
+        9
+      ]
+    ],
+    "query": [
+      5,
+      5
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 12890,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 27364875,
+    "truth": "11",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 289000,
+      "work": 100,
+      "held": 2
+    },
+    "shuffled": {
+      "attempts": 397,
+      "status": "no_witness",
+      "ns": 178413625,
+      "work": 87616,
+      "held": 2
+    },
+    "trace": {
+      "attempts": 19,
+      "residual": "SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))"
+      ],
+      "probe": [
+        5,
+        -3
+      ],
+      "outcome": "-61",
+      "scale": "-1",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(-1, 1), SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))))",
+      "prediction": "11",
+      "status": "tested",
+      "ns": 5641083,
+      "work": 3139,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 19,
+      "residual": "SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))"
+      ],
+      "probe": [
+        5,
+        -3
+      ],
+      "outcome": "-61",
+      "scale": "-1",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(-1, 1), SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))))",
+      "prediction": "11",
+      "second": [
+        1,
+        -3
+      ],
+      "second_result": "-57",
+      "predictions": [
+        "-57",
+        "-13",
+        "-277",
+        "-57",
+        "-57"
+      ],
+      "survivors": 3,
+      "status": "tested",
+      "ns": 7588875,
+      "work": 3541,
+      "held": 20
+    }
+  },
+  {
+    "label": "prior_3_0",
+    "rows": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        8,
+        9
+      ],
+      [
+        7,
+        2,
+        9
+      ],
+      [
+        7,
+        8,
+        15
+      ],
+      [
+        4,
+        5,
+        9
+      ]
+    ],
+    "query": [
+      5,
+      5
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 12890,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 28144792,
+    "truth": "10",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 205667,
+      "work": 100,
+      "held": 20
+    },
+    "shuffled": {
+      "attempts": 397,
+      "status": "no_witness",
+      "ns": 181716583,
+      "work": 87616,
+      "held": 20
+    },
+    "trace": {
+      "attempts": 19,
+      "residual": "SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))"
+      ],
+      "probe": [
+        5,
+        -3
+      ],
+      "outcome": "2",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 5911708,
+      "work": 3139,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 19,
+      "residual": "SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))"
+      ],
+      "probe": [
+        5,
+        -3
+      ],
+      "outcome": "2",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 23717583,
+      "work": 10428,
+      "held": 20
+    }
+  },
+  {
+    "label": "prior_3_1",
+    "rows": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        8,
+        9
+      ],
+      [
+        7,
+        2,
+        9
+      ],
+      [
+        7,
+        8,
+        15
+      ],
+      [
+        4,
+        5,
+        9
+      ]
+    ],
+    "query": [
+      5,
+      5
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 12890,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 30254333,
+    "truth": "11",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 197417,
+      "work": 100,
+      "held": 2
+    },
+    "shuffled": {
+      "attempts": 397,
+      "status": "no_witness",
+      "ns": 170438791,
+      "work": 87616,
+      "held": 2
+    },
+    "trace": {
+      "attempts": 19,
+      "residual": "SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))"
+      ],
+      "probe": [
+        5,
+        -3
+      ],
+      "outcome": "-61",
+      "scale": "-1",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(-1, 1), SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))))",
+      "prediction": "11",
+      "status": "tested",
+      "ns": 5909333,
+      "work": 3139,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 19,
+      "residual": "SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))"
+      ],
+      "probe": [
+        5,
+        -3
+      ],
+      "outcome": "-61",
+      "scale": "-1",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(-1, 1), SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))))",
+      "prediction": "11",
+      "second": [
+        1,
+        -3
+      ],
+      "second_result": "-57",
+      "predictions": [
+        "-57",
+        "-13",
+        "-277",
+        "-57",
+        "-57"
+      ],
+      "survivors": 3,
+      "status": "tested",
+      "ns": 9053417,
+      "work": 3541,
+      "held": 20
+    }
+  },
+  {
+    "label": "prior_5_0",
+    "rows": [
+      [
+        -1,
+        0,
+        -1
+      ],
+      [
+        -1,
+        10,
+        9
+      ],
+      [
+        9,
+        0,
+        9
+      ],
+      [
+        9,
+        10,
+        19
+      ],
+      [
+        4,
+        5,
+        9
+      ]
+    ],
+    "query": [
+      5,
+      5
+    ],
+    "votes": {
+      "10": 117
+    },
+    "work": {
+      "ops": 12925,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 32025917,
+    "truth": "10",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 194708,
+      "work": 100,
+      "held": 20
+    },
+    "shuffled": {
+      "attempts": 11,
+      "residual": "SUB(SUB(SUB(DIV(MUL(VAR('s'), VAR('s')), CONST(2)), MUL(Fraction(-23, 2), CONST(1))), MUL(Fraction(6, 1), VAR('s'))), MUL(Fraction(-18, 1), DIV(DIV(VAR('s'), VAR('s')), VAR('s'))))",
+      "query_effect": "-12/5",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "DIV(DIV(VAR('s'), VAR('s')), VAR('s'))"
+      ],
+      "probe": [
+        5,
+        -3
+      ],
+      "outcome": "2",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(DIV(MUL(VAR('s'), VAR('s')), CONST(2)), MUL(Fraction(-23, 2), CONST(1))), MUL(Fraction(6, 1), VAR('s'))), MUL(Fraction(-18, 1), DIV(DIV(VAR('s'), VAR('s')), VAR('s'))))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 4366000,
+      "work": 1906,
+      "held": 20
+    },
+    "trace": {
+      "attempts": 18,
+      "residual": "SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))"
+      ],
+      "probe": [
+        5,
+        -3
+      ],
+      "outcome": "2",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 6053333,
+      "work": 2944,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 18,
+      "residual": "SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))"
+      ],
+      "probe": [
+        5,
+        -3
+      ],
+      "outcome": "2",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 19497042,
+      "work": 8926,
+      "held": 20
+    }
+  },
+  {
+    "label": "prior_5_1",
+    "rows": [
+      [
+        -1,
+        0,
+        -1
+      ],
+      [
+        -1,
+        10,
+        9
+      ],
+      [
+        9,
+        0,
+        9
+      ],
+      [
+        9,
+        10,
+        19
+      ],
+      [
+        4,
+        5,
+        9
+      ]
+    ],
+    "query": [
+      5,
+      5
+    ],
+    "votes": {
+      "10": 117
+    },
+    "work": {
+      "ops": 12925,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 27791375,
+    "truth": "11",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 196291,
+      "work": 100,
+      "held": 2
+    },
+    "shuffled": {
+      "attempts": 11,
+      "residual": "SUB(SUB(SUB(DIV(MUL(VAR('s'), VAR('s')), CONST(2)), MUL(Fraction(-23, 2), CONST(1))), MUL(Fraction(6, 1), VAR('s'))), MUL(Fraction(-18, 1), DIV(DIV(VAR('s'), VAR('s')), VAR('s'))))",
+      "query_effect": "-12/5",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "DIV(DIV(VAR('s'), VAR('s')), VAR('s'))"
+      ],
+      "probe": [
+        5,
+        -3
+      ],
+      "outcome": "-61",
+      "scale": "105/4",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(105, 4), SUB(SUB(SUB(DIV(MUL(VAR('s'), VAR('s')), CONST(2)), MUL(Fraction(-23, 2), CONST(1))), MUL(Fraction(6, 1), VAR('s'))), MUL(Fraction(-18, 1), DIV(DIV(VAR('s'), VAR('s')), VAR('s'))))))",
+      "prediction": "-53",
+      "status": "tested",
+      "ns": 3764167,
+      "work": 1906,
+      "held": 0
+    },
+    "trace": {
+      "attempts": 18,
+      "residual": "SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))"
+      ],
+      "probe": [
+        5,
+        -3
+      ],
+      "outcome": "-61",
+      "scale": "-1",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(-1, 1), SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))))",
+      "prediction": "11",
+      "status": "tested",
+      "ns": 5934625,
+      "work": 2944,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 18,
+      "residual": "SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))"
+      ],
+      "probe": [
+        5,
+        -3
+      ],
+      "outcome": "-61",
+      "scale": "-1",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(-1, 1), SUB(SUB(SUB(SUB(MUL(VAR('a'), VAR('a')), MUL(Fraction(-9, 1), CONST(1))), MUL(Fraction(-8, 1), VAR('s'))), MUL(Fraction(10, 1), VAR('a'))), MUL(Fraction(1, 1), MUL(VAR('s'), VAR('s'))))))",
+      "prediction": "11",
+      "second": [
+        1,
+        -3
+      ],
+      "second_result": "-57",
+      "predictions": [
+        "-57",
+        "-13",
+        "-277",
+        "-57"
+      ],
+      "survivors": 2,
+      "status": "tested",
+      "ns": 7058000,
+      "work": 3274,
+      "held": 20
+    }
+  },
+  {
+    "label": "square_53_0",
+    "rows": [
+      [
+        10,
+        137,
+        147
+      ],
+      [
+        4,
+        35,
+        39
+      ],
+      [
+        8,
+        95,
+        103
+      ],
+      [
+        5,
+        47,
+        52
+      ],
+      [
+        6,
+        61,
+        67
+      ],
+      [
+        9,
+        115,
+        124
+      ],
+      [
+        3,
+        25,
+        28
+      ],
+      [
+        7,
+        77,
+        84
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 20624,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 43525583,
+    "truth": "10",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 305333,
+      "work": 160,
+      "held": 20
+    },
+    "shuffled": {
+      "attempts": 11,
+      "residual": "SUB(SUB(SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-2, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "SUB(DIV(VAR('s'), VAR('a')), CONST(2))",
+        "MUL(SUB(VAR('a'), VAR('s')), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-2, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 6236041,
+      "work": 3336,
+      "held": 20
+    },
+    "trace": {
+      "attempts": 8,
+      "residual": "SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 2850750,
+      "work": 1464,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 8,
+      "residual": "SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 18143208,
+      "work": 7520,
+      "held": 20
+    }
+  },
+  {
+    "label": "square_53_2",
+    "rows": [
+      [
+        10,
+        137,
+        147
+      ],
+      [
+        4,
+        35,
+        39
+      ],
+      [
+        8,
+        95,
+        103
+      ],
+      [
+        5,
+        47,
+        52
+      ],
+      [
+        6,
+        61,
+        67
+      ],
+      [
+        9,
+        115,
+        124
+      ],
+      [
+        3,
+        25,
+        28
+      ],
+      [
+        7,
+        77,
+        84
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 20624,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 47329333,
+    "truth": "-104",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 298375,
+      "work": 160,
+      "held": 0
+    },
+    "shuffled": {
+      "attempts": 11,
+      "residual": "SUB(SUB(SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-2, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "SUB(DIV(VAR('s'), VAR('a')), CONST(2))",
+        "MUL(SUB(VAR('a'), VAR('s')), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-125",
+      "scale": "-2",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(-2, 1), SUB(SUB(SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-2, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "-104",
+      "status": "tested",
+      "ns": 6484041,
+      "work": 3336,
+      "held": 20
+    },
+    "trace": {
+      "attempts": 8,
+      "residual": "SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-125",
+      "scale": "-2",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(-2, 1), SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "-104",
+      "status": "tested",
+      "ns": 8380583,
+      "work": 1464,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 8,
+      "residual": "SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-125",
+      "scale": "-2",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(-2, 1), SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "-104",
+      "second": [
+        1,
+        -3
+      ],
+      "second_result": "-30",
+      "predictions": [
+        "-30",
+        "-20/3",
+        "-170",
+        "-30",
+        "-30"
+      ],
+      "survivors": 3,
+      "status": "tested",
+      "ns": 7384708,
+      "work": 1860,
+      "held": 20
+    }
+  },
+  {
+    "label": "reciprocal_53_0",
+    "rows": [
+      [
+        10,
+        "37/10",
+        "137/10"
+      ],
+      [
+        4,
+        "19/4",
+        "35/4"
+      ],
+      [
+        8,
+        "31/8",
+        "95/8"
+      ],
+      [
+        5,
+        "22/5",
+        "47/5"
+      ],
+      [
+        6,
+        "25/6",
+        "61/6"
+      ],
+      [
+        9,
+        "34/9",
+        "115/9"
+      ],
+      [
+        3,
+        "16/3",
+        "25/3"
+      ],
+      [
+        7,
+        "4",
+        "11"
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 20624,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 47259750,
+    "truth": "10",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 314042,
+      "work": 160,
+      "held": 20
+    },
+    "shuffled": {
+      "attempts": 14,
+      "residual": "SUB(SUB(SUB(DIV(SUB(VAR('a'), VAR('s')), VAR('s')), MUL(Fraction(3, 7), VAR('s'))), MUL(Fraction(-3, 7), VAR('a'))), MUL(Fraction(1, 7), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))",
+      "query_effect": "-1/21",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "SUB(DIV(VAR('s'), VAR('a')), CONST(2))",
+        "MUL(SUB(VAR('a'), VAR('s')), VAR('a'))",
+        "ADD(MUL(VAR('s'), VAR('s')), VAR('s'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(DIV(SUB(VAR('a'), VAR('s')), VAR('s')), MUL(Fraction(3, 7), VAR('s'))), MUL(Fraction(-3, 7), VAR('a'))), MUL(Fraction(1, 7), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 11428208,
+      "work": 5343,
+      "held": 20
+    },
+    "trace": {
+      "attempts": 20,
+      "residual": "SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s')))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s')))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 14084000,
+      "work": 6519,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 20,
+      "residual": "SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s')))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s')))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 26400000,
+      "work": 11391,
+      "held": 20
+    }
+  },
+  {
+    "label": "reciprocal_53_2",
+    "rows": [
+      [
+        10,
+        "37/10",
+        "137/10"
+      ],
+      [
+        4,
+        "19/4",
+        "35/4"
+      ],
+      [
+        8,
+        "31/8",
+        "95/8"
+      ],
+      [
+        5,
+        "22/5",
+        "47/5"
+      ],
+      [
+        6,
+        "25/6",
+        "61/6"
+      ],
+      [
+        9,
+        "34/9",
+        "115/9"
+      ],
+      [
+        3,
+        "16/3",
+        "25/3"
+      ],
+      [
+        7,
+        "4",
+        "11"
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 20624,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 44548000,
+    "truth": "29/3",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 313708,
+      "work": 160,
+      "held": 0
+    },
+    "shuffled": {
+      "attempts": 14,
+      "residual": "SUB(SUB(SUB(DIV(SUB(VAR('a'), VAR('s')), VAR('s')), MUL(Fraction(3, 7), VAR('s'))), MUL(Fraction(-3, 7), VAR('a'))), MUL(Fraction(1, 7), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))",
+      "query_effect": "-1/21",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "SUB(DIV(VAR('s'), VAR('a')), CONST(2))",
+        "MUL(SUB(VAR('a'), VAR('s')), VAR('a'))",
+        "ADD(MUL(VAR('s'), VAR('s')), VAR('s'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-34/3",
+      "scale": "14/9",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(14, 9), SUB(SUB(SUB(DIV(SUB(VAR('a'), VAR('s')), VAR('s')), MUL(Fraction(3, 7), VAR('s'))), MUL(Fraction(-3, 7), VAR('a'))), MUL(Fraction(1, 7), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))))",
+      "prediction": "268/27",
+      "status": "tested",
+      "ns": 11712084,
+      "work": 5343,
+      "held": 1
+    },
+    "trace": {
+      "attempts": 20,
+      "residual": "SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s')))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-34/3",
+      "scale": "1/3",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(1, 3), SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s')))))",
+      "prediction": "29/3",
+      "status": "tested",
+      "ns": 12832250,
+      "work": 6519,
+      "held": 0
+    },
+    "followup": {
+      "attempts": 20,
+      "residual": "SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s')))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-34/3",
+      "scale": "1/3",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(2, 1), DIV(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s'))), VAR('s'))))",
+      "prediction": "29/3",
+      "second": [
+        1,
+        -3
+      ],
+      "second_result": "-28",
+      "predictions": [
+        "-19/3",
+        "-49/18",
+        "-28",
+        "-19/3",
+        "-19/3"
+      ],
+      "survivors": 1,
+      "status": "tested",
+      "ns": 13678000,
+      "work": 6824,
+      "held": 20
+    }
+  },
+  {
+    "label": "interaction_53_0",
+    "rows": [
+      [
+        10,
+        "57/8",
+        "137/8"
+      ],
+      [
+        4,
+        "27/2",
+        "35/2"
+      ],
+      [
+        8,
+        "47/6",
+        "95/6"
+      ],
+      [
+        5,
+        "32/3",
+        "47/3"
+      ],
+      [
+        6,
+        "37/4",
+        "61/4"
+      ],
+      [
+        9,
+        "52/7",
+        "115/7"
+      ],
+      [
+        3,
+        "22",
+        "25"
+      ],
+      [
+        7,
+        "42/5",
+        "77/5"
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 20624,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 48353958,
+    "truth": "10",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 321000,
+      "work": 160,
+      "held": 20
+    },
+    "shuffled": {
+      "attempts": 24,
+      "residual": "SUB(SUB(SUB(SUB(DIV(MUL(VAR('a'), VAR('a')), CONST(3)), MUL(Fraction(7, 3), CONST(1))), MUL(Fraction(5, 3), VAR('s'))), MUL(Fraction(2, 3), VAR('a'))), MUL(Fraction(1, 3), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))",
+      "query_effect": "-7",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "SUB(DIV(VAR('s'), VAR('a')), CONST(2))",
+        "MUL(SUB(VAR('a'), VAR('s')), VAR('a'))",
+        "ADD(MUL(VAR('s'), VAR('s')), VAR('s'))",
+        "DIV(SUB(VAR('a'), VAR('s')), VAR('s'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(SUB(DIV(MUL(VAR('a'), VAR('a')), CONST(3)), MUL(Fraction(7, 3), CONST(1))), MUL(Fraction(5, 3), VAR('s'))), MUL(Fraction(2, 3), VAR('a'))), MUL(Fraction(1, 3), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 32536916,
+      "work": 13671,
+      "held": 20
+    },
+    "trace": {
+      "attempts": 20,
+      "residual": "SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))",
+      "query_effect": "-21",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 13345333,
+      "work": 6541,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 20,
+      "residual": "SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))",
+      "query_effect": "-21",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 28078292,
+      "work": 12597,
+      "held": 20
+    }
+  },
+  {
+    "label": "interaction_53_2",
+    "rows": [
+      [
+        10,
+        "57/8",
+        "137/8"
+      ],
+      [
+        4,
+        "27/2",
+        "35/2"
+      ],
+      [
+        8,
+        "47/6",
+        "95/6"
+      ],
+      [
+        5,
+        "32/3",
+        "47/3"
+      ],
+      [
+        6,
+        "37/4",
+        "61/4"
+      ],
+      [
+        9,
+        "52/7",
+        "115/7"
+      ],
+      [
+        3,
+        "22",
+        "25"
+      ],
+      [
+        7,
+        "42/5",
+        "77/5"
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 20624,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 47104458,
+    "truth": "-32",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 309542,
+      "work": 160,
+      "held": 0
+    },
+    "shuffled": {
+      "attempts": 24,
+      "residual": "SUB(SUB(SUB(SUB(DIV(MUL(VAR('a'), VAR('a')), CONST(3)), MUL(Fraction(7, 3), CONST(1))), MUL(Fraction(5, 3), VAR('s'))), MUL(Fraction(2, 3), VAR('a'))), MUL(Fraction(1, 3), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))",
+      "query_effect": "-7",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "SUB(DIV(VAR('s'), VAR('a')), CONST(2))",
+        "MUL(SUB(VAR('a'), VAR('s')), VAR('a'))",
+        "ADD(MUL(VAR('s'), VAR('s')), VAR('s'))",
+        "DIV(SUB(VAR('a'), VAR('s')), VAR('s'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-95",
+      "scale": "6",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(6, 1), SUB(SUB(SUB(SUB(DIV(MUL(VAR('a'), VAR('a')), CONST(3)), MUL(Fraction(7, 3), CONST(1))), MUL(Fraction(5, 3), VAR('s'))), MUL(Fraction(2, 3), VAR('a'))), MUL(Fraction(1, 3), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))))",
+      "prediction": "-32",
+      "status": "tested",
+      "ns": 33611333,
+      "work": 13671,
+      "held": 20
+    },
+    "trace": {
+      "attempts": 20,
+      "residual": "SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))",
+      "query_effect": "-21",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-95",
+      "scale": "2",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(2, 1), SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))))",
+      "prediction": "-32",
+      "status": "tested",
+      "ns": 12365750,
+      "work": 6541,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 20,
+      "residual": "SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))",
+      "query_effect": "-21",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-95",
+      "scale": "2",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(2, 1), SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))))",
+      "prediction": "-32",
+      "second": [
+        1,
+        -3
+      ],
+      "second_result": "-20",
+      "predictions": [
+        "-20",
+        "-5",
+        "-110",
+        "-20",
+        "-20"
+      ],
+      "survivors": 3,
+      "status": "tested",
+      "ns": 14796625,
+      "work": 6937,
+      "held": 20
+    }
+  },
+  {
+    "label": "miss_53",
+    "rows": [
+      [
+        10,
+        137,
+        147
+      ],
+      [
+        4,
+        35,
+        39
+      ],
+      [
+        8,
+        95,
+        103
+      ],
+      [
+        5,
+        47,
+        52
+      ],
+      [
+        6,
+        61,
+        67
+      ],
+      [
+        9,
+        115,
+        124
+      ],
+      [
+        3,
+        25,
+        28
+      ],
+      [
+        7,
+        77,
+        84
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 20624,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 41412667,
+    "truth": "3259",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 292000,
+      "work": 160,
+      "held": 0
+    },
+    "shuffled": {
+      "attempts": 11,
+      "residual": "SUB(SUB(SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-2, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "SUB(DIV(VAR('s'), VAR('a')), CONST(2))",
+        "MUL(SUB(VAR('a'), VAR('s')), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "4099",
+      "scale": "64",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(64, 1), SUB(SUB(SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-2, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "3658",
+      "status": "tested",
+      "ns": 6130416,
+      "work": 3336,
+      "held": 0
+    },
+    "trace": {
+      "attempts": 8,
+      "residual": "SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "4099",
+      "scale": "64",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(64, 1), SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "3658",
+      "status": "tested",
+      "ns": 2926750,
+      "work": 1464,
+      "held": 0
+    },
+    "followup": {
+      "attempts": 8,
+      "residual": "SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "4099",
+      "scale": "64",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(64, 1), SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "3658",
+      "second": [
+        1,
+        -3
+      ],
+      "second_result": "194",
+      "predictions": [
+        "894",
+        "442/3",
+        "5374",
+        "894",
+        "894"
+      ],
+      "status": "rejected",
+      "ns": 4373083,
+      "work": 1850,
+      "held": 0
+    }
+  },
+  {
+    "label": "rich_53",
+    "rows": [
+      [
+        10,
+        6,
+        16
+      ],
+      [
+        4,
+        2,
+        6
+      ],
+      [
+        8,
+        -1,
+        7
+      ],
+      [
+        5,
+        4,
+        9
+      ],
+      [
+        6,
+        7,
+        13
+      ],
+      [
+        9,
+        3,
+        12
+      ],
+      [
+        3,
+        5,
+        8
+      ],
+      [
+        7,
+        0,
+        7
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 117
+    },
+    "work": {
+      "ops": 20680,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 38859791,
+    "truth": "10",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 292333,
+      "work": 160,
+      "held": 20
+    },
+    "shuffled": {
+      "attempts": 397,
+      "status": "no_witness",
+      "ns": 669457416,
+      "work": 326635,
+      "held": 20
+    },
+    "trace": {
+      "attempts": 397,
+      "status": "no_witness",
+      "ns": 573710708,
+      "work": 292750,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 397,
+      "status": "no_witness",
+      "ns": 570673708,
+      "work": 292750,
+      "held": 20
+    }
+  },
+  {
+    "label": "square_54_0",
+    "rows": [
+      [
+        3,
+        25,
+        28
+      ],
+      [
+        8,
+        95,
+        103
+      ],
+      [
+        5,
+        47,
+        52
+      ],
+      [
+        4,
+        35,
+        39
+      ],
+      [
+        7,
+        77,
+        84
+      ],
+      [
+        6,
+        61,
+        67
+      ],
+      [
+        2,
+        17,
+        19
+      ],
+      [
+        9,
+        115,
+        124
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 20624,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 37413458,
+    "truth": "10",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 294042,
+      "work": 160,
+      "held": 20
+    },
+    "shuffled": {
+      "attempts": 11,
+      "residual": "SUB(SUB(SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-2, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "SUB(DIV(VAR('s'), VAR('a')), CONST(2))",
+        "MUL(SUB(VAR('a'), VAR('s')), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-2, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 6059125,
+      "work": 3336,
+      "held": 20
+    },
+    "trace": {
+      "attempts": 8,
+      "residual": "SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 3228375,
+      "work": 1464,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 8,
+      "residual": "SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 16272250,
+      "work": 7520,
+      "held": 20
+    }
+  },
+  {
+    "label": "square_54_2",
+    "rows": [
+      [
+        3,
+        25,
+        28
+      ],
+      [
+        8,
+        95,
+        103
+      ],
+      [
+        5,
+        47,
+        52
+      ],
+      [
+        4,
+        35,
+        39
+      ],
+      [
+        7,
+        77,
+        84
+      ],
+      [
+        6,
+        61,
+        67
+      ],
+      [
+        2,
+        17,
+        19
+      ],
+      [
+        9,
+        115,
+        124
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 20624,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 36467250,
+    "truth": "-104",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 293375,
+      "work": 160,
+      "held": 0
+    },
+    "shuffled": {
+      "attempts": 11,
+      "residual": "SUB(SUB(SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-2, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "SUB(DIV(VAR('s'), VAR('a')), CONST(2))",
+        "MUL(SUB(VAR('a'), VAR('s')), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-125",
+      "scale": "-2",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(-2, 1), SUB(SUB(SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-2, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "-104",
+      "status": "tested",
+      "ns": 6705375,
+      "work": 3336,
+      "held": 20
+    },
+    "trace": {
+      "attempts": 8,
+      "residual": "SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-125",
+      "scale": "-2",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(-2, 1), SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "-104",
+      "status": "tested",
+      "ns": 3153334,
+      "work": 1464,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 8,
+      "residual": "SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-125",
+      "scale": "-2",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(-2, 1), SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "-104",
+      "second": [
+        1,
+        -3
+      ],
+      "second_result": "-30",
+      "predictions": [
+        "-30",
+        "-20/3",
+        "-170",
+        "-30",
+        "-30"
+      ],
+      "survivors": 3,
+      "status": "tested",
+      "ns": 3755000,
+      "work": 1860,
+      "held": 20
+    }
+  },
+  {
+    "label": "reciprocal_54_0",
+    "rows": [
+      [
+        3,
+        "16/3",
+        "25/3"
+      ],
+      [
+        8,
+        "31/8",
+        "95/8"
+      ],
+      [
+        5,
+        "22/5",
+        "47/5"
+      ],
+      [
+        4,
+        "19/4",
+        "35/4"
+      ],
+      [
+        7,
+        "4",
+        "11"
+      ],
+      [
+        6,
+        "25/6",
+        "61/6"
+      ],
+      [
+        2,
+        "13/2",
+        "17/2"
+      ],
+      [
+        9,
+        "34/9",
+        "115/9"
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 20624,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 37468875,
+    "truth": "10",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 303875,
+      "work": 160,
+      "held": 20
+    },
+    "shuffled": {
+      "attempts": 14,
+      "residual": "SUB(SUB(SUB(DIV(SUB(VAR('a'), VAR('s')), VAR('s')), MUL(Fraction(3, 7), VAR('s'))), MUL(Fraction(-3, 7), VAR('a'))), MUL(Fraction(1, 7), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))",
+      "query_effect": "-1/21",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "SUB(DIV(VAR('s'), VAR('a')), CONST(2))",
+        "MUL(SUB(VAR('a'), VAR('s')), VAR('a'))",
+        "ADD(MUL(VAR('s'), VAR('s')), VAR('s'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(DIV(SUB(VAR('a'), VAR('s')), VAR('s')), MUL(Fraction(3, 7), VAR('s'))), MUL(Fraction(-3, 7), VAR('a'))), MUL(Fraction(1, 7), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 10276084,
+      "work": 5343,
+      "held": 20
+    },
+    "trace": {
+      "attempts": 20,
+      "residual": "SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s')))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s')))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 11885959,
+      "work": 6519,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 20,
+      "residual": "SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s')))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s')))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 22894875,
+      "work": 11391,
+      "held": 20
+    }
+  },
+  {
+    "label": "reciprocal_54_2",
+    "rows": [
+      [
+        3,
+        "16/3",
+        "25/3"
+      ],
+      [
+        8,
+        "31/8",
+        "95/8"
+      ],
+      [
+        5,
+        "22/5",
+        "47/5"
+      ],
+      [
+        4,
+        "19/4",
+        "35/4"
+      ],
+      [
+        7,
+        "4",
+        "11"
+      ],
+      [
+        6,
+        "25/6",
+        "61/6"
+      ],
+      [
+        2,
+        "13/2",
+        "17/2"
+      ],
+      [
+        9,
+        "34/9",
+        "115/9"
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 20624,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 38305750,
+    "truth": "29/3",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 306500,
+      "work": 160,
+      "held": 0
+    },
+    "shuffled": {
+      "attempts": 14,
+      "residual": "SUB(SUB(SUB(DIV(SUB(VAR('a'), VAR('s')), VAR('s')), MUL(Fraction(3, 7), VAR('s'))), MUL(Fraction(-3, 7), VAR('a'))), MUL(Fraction(1, 7), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))",
+      "query_effect": "-1/21",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "SUB(DIV(VAR('s'), VAR('a')), CONST(2))",
+        "MUL(SUB(VAR('a'), VAR('s')), VAR('a'))",
+        "ADD(MUL(VAR('s'), VAR('s')), VAR('s'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-34/3",
+      "scale": "14/9",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(14, 9), SUB(SUB(SUB(DIV(SUB(VAR('a'), VAR('s')), VAR('s')), MUL(Fraction(3, 7), VAR('s'))), MUL(Fraction(-3, 7), VAR('a'))), MUL(Fraction(1, 7), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))))",
+      "prediction": "268/27",
+      "status": "tested",
+      "ns": 10914417,
+      "work": 5343,
+      "held": 1
+    },
+    "trace": {
+      "attempts": 20,
+      "residual": "SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s')))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-34/3",
+      "scale": "1/3",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(1, 3), SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s')))))",
+      "prediction": "29/3",
+      "status": "tested",
+      "ns": 12102459,
+      "work": 6519,
+      "held": 0
+    },
+    "followup": {
+      "attempts": 20,
+      "residual": "SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s')))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-34/3",
+      "scale": "1/3",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(2, 1), DIV(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s'))), VAR('s'))))",
+      "prediction": "29/3",
+      "second": [
+        1,
+        -3
+      ],
+      "second_result": "-28",
+      "predictions": [
+        "-19/3",
+        "-49/18",
+        "-28",
+        "-19/3",
+        "-19/3"
+      ],
+      "survivors": 1,
+      "status": "tested",
+      "ns": 12499459,
+      "work": 6824,
+      "held": 20
+    }
+  },
+  {
+    "label": "interaction_54_0",
+    "rows": [
+      [
+        3,
+        "22",
+        "25"
+      ],
+      [
+        8,
+        "47/6",
+        "95/6"
+      ],
+      [
+        5,
+        "32/3",
+        "47/3"
+      ],
+      [
+        4,
+        "27/2",
+        "35/2"
+      ],
+      [
+        7,
+        "42/5",
+        "77/5"
+      ],
+      [
+        6,
+        "37/4",
+        "61/4"
+      ],
+      [
+        9,
+        "52/7",
+        "115/7"
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 18046,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 34888667,
+    "truth": "10",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 276500,
+      "work": 140,
+      "held": 20
+    },
+    "shuffled": {
+      "attempts": 24,
+      "residual": "SUB(SUB(SUB(SUB(DIV(MUL(VAR('a'), VAR('a')), CONST(3)), MUL(Fraction(7, 3), CONST(1))), MUL(Fraction(5, 3), VAR('s'))), MUL(Fraction(2, 3), VAR('a'))), MUL(Fraction(1, 3), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))",
+      "query_effect": "-7",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "SUB(DIV(VAR('s'), VAR('a')), CONST(2))",
+        "MUL(SUB(VAR('a'), VAR('s')), VAR('a'))",
+        "ADD(MUL(VAR('s'), VAR('s')), VAR('s'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(SUB(DIV(MUL(VAR('a'), VAR('a')), CONST(3)), MUL(Fraction(7, 3), CONST(1))), MUL(Fraction(5, 3), VAR('s'))), MUL(Fraction(2, 3), VAR('a'))), MUL(Fraction(1, 3), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 20408083,
+      "work": 10441,
+      "held": 20
+    },
+    "trace": {
+      "attempts": 20,
+      "residual": "SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))",
+      "query_effect": "-21",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 10618459,
+      "work": 5734,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 20,
+      "residual": "SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))",
+      "query_effect": "-21",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 24648416,
+      "work": 11758,
+      "held": 20
+    }
+  },
+  {
+    "label": "interaction_54_2",
+    "rows": [
+      [
+        3,
+        "22",
+        "25"
+      ],
+      [
+        8,
+        "47/6",
+        "95/6"
+      ],
+      [
+        5,
+        "32/3",
+        "47/3"
+      ],
+      [
+        4,
+        "27/2",
+        "35/2"
+      ],
+      [
+        7,
+        "42/5",
+        "77/5"
+      ],
+      [
+        6,
+        "37/4",
+        "61/4"
+      ],
+      [
+        9,
+        "52/7",
+        "115/7"
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 18046,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 33861500,
+    "truth": "-32",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 265542,
+      "work": 140,
+      "held": 0
+    },
+    "shuffled": {
+      "attempts": 24,
+      "residual": "SUB(SUB(SUB(SUB(DIV(MUL(VAR('a'), VAR('a')), CONST(3)), MUL(Fraction(7, 3), CONST(1))), MUL(Fraction(5, 3), VAR('s'))), MUL(Fraction(2, 3), VAR('a'))), MUL(Fraction(1, 3), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))",
+      "query_effect": "-7",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "SUB(DIV(VAR('s'), VAR('a')), CONST(2))",
+        "MUL(SUB(VAR('a'), VAR('s')), VAR('a'))",
+        "ADD(MUL(VAR('s'), VAR('s')), VAR('s'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-95",
+      "scale": "6",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(6, 1), SUB(SUB(SUB(SUB(DIV(MUL(VAR('a'), VAR('a')), CONST(3)), MUL(Fraction(7, 3), CONST(1))), MUL(Fraction(5, 3), VAR('s'))), MUL(Fraction(2, 3), VAR('a'))), MUL(Fraction(1, 3), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))))",
+      "prediction": "-32",
+      "status": "tested",
+      "ns": 20605042,
+      "work": 10441,
+      "held": 20
+    },
+    "trace": {
+      "attempts": 20,
+      "residual": "SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))",
+      "query_effect": "-21",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-95",
+      "scale": "2",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(2, 1), SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))))",
+      "prediction": "-32",
+      "status": "tested",
+      "ns": 10880459,
+      "work": 5734,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 20,
+      "residual": "SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))",
+      "query_effect": "-21",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-95",
+      "scale": "2",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(2, 1), SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))))",
+      "prediction": "-32",
+      "second": [
+        1,
+        -3
+      ],
+      "second_result": "-20",
+      "predictions": [
+        "-20",
+        "-5",
+        "-110",
+        "-20",
+        "-20"
+      ],
+      "survivors": 3,
+      "status": "tested",
+      "ns": 11728375,
+      "work": 6098,
+      "held": 20
+    }
+  },
+  {
+    "label": "miss_54",
+    "rows": [
+      [
+        3,
+        25,
+        28
+      ],
+      [
+        8,
+        95,
+        103
+      ],
+      [
+        5,
+        47,
+        52
+      ],
+      [
+        4,
+        35,
+        39
+      ],
+      [
+        7,
+        77,
+        84
+      ],
+      [
+        6,
+        61,
+        67
+      ],
+      [
+        2,
+        17,
+        19
+      ],
+      [
+        9,
+        115,
+        124
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 20624,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 36573208,
+    "truth": "3259",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 299208,
+      "work": 160,
+      "held": 0
+    },
+    "shuffled": {
+      "attempts": 11,
+      "residual": "SUB(SUB(SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-2, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "SUB(DIV(VAR('s'), VAR('a')), CONST(2))",
+        "MUL(SUB(VAR('a'), VAR('s')), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "4099",
+      "scale": "64",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(64, 1), SUB(SUB(SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-2, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "3658",
+      "status": "tested",
+      "ns": 6174083,
+      "work": 3336,
+      "held": 0
+    },
+    "trace": {
+      "attempts": 8,
+      "residual": "SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "4099",
+      "scale": "64",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(64, 1), SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "3658",
+      "status": "tested",
+      "ns": 2950375,
+      "work": 1464,
+      "held": 0
+    },
+    "followup": {
+      "attempts": 8,
+      "residual": "SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "4099",
+      "scale": "64",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(64, 1), SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "3658",
+      "second": [
+        1,
+        -3
+      ],
+      "second_result": "194",
+      "predictions": [
+        "894",
+        "442/3",
+        "5374",
+        "894",
+        "894"
+      ],
+      "status": "rejected",
+      "ns": 3688625,
+      "work": 1850,
+      "held": 0
+    }
+  },
+  {
+    "label": "rich_54",
+    "rows": [
+      [
+        3,
+        6,
+        9
+      ],
+      [
+        8,
+        2,
+        10
+      ],
+      [
+        5,
+        -1,
+        4
+      ],
+      [
+        4,
+        4,
+        8
+      ],
+      [
+        7,
+        7,
+        14
+      ],
+      [
+        6,
+        3,
+        9
+      ],
+      [
+        2,
+        5,
+        7
+      ],
+      [
+        9,
+        0,
+        9
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 117
+    },
+    "work": {
+      "ops": 20680,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 35513625,
+    "truth": "10",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 290875,
+      "work": 160,
+      "held": 20
+    },
+    "shuffled": {
+      "attempts": 397,
+      "status": "no_witness",
+      "ns": 656023542,
+      "work": 326635,
+      "held": 20
+    },
+    "trace": {
+      "attempts": 397,
+      "status": "no_witness",
+      "ns": 807065042,
+      "work": 292750,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 397,
+      "status": "no_witness",
+      "ns": 577580709,
+      "work": 292750,
+      "held": 20
+    }
+  },
+  {
+    "label": "square_55_0",
+    "rows": [
+      [
+        2,
+        17,
+        19
+      ],
+      [
+        4,
+        35,
+        39
+      ],
+      [
+        3,
+        25,
+        28
+      ],
+      [
+        6,
+        61,
+        67
+      ],
+      [
+        8,
+        95,
+        103
+      ],
+      [
+        1,
+        11,
+        12
+      ],
+      [
+        10,
+        137,
+        147
+      ],
+      [
+        9,
+        115,
+        124
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 20624,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 37814000,
+    "truth": "10",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 299666,
+      "work": 160,
+      "held": 20
+    },
+    "shuffled": {
+      "attempts": 11,
+      "residual": "SUB(SUB(SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-2, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "SUB(DIV(VAR('s'), VAR('a')), CONST(2))",
+        "MUL(SUB(VAR('a'), VAR('s')), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-2, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 6264834,
+      "work": 3336,
+      "held": 20
+    },
+    "trace": {
+      "attempts": 8,
+      "residual": "SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 2819708,
+      "work": 1464,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 8,
+      "residual": "SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 16480000,
+      "work": 7520,
+      "held": 20
+    }
+  },
+  {
+    "label": "square_55_2",
+    "rows": [
+      [
+        2,
+        17,
+        19
+      ],
+      [
+        4,
+        35,
+        39
+      ],
+      [
+        3,
+        25,
+        28
+      ],
+      [
+        6,
+        61,
+        67
+      ],
+      [
+        8,
+        95,
+        103
+      ],
+      [
+        1,
+        11,
+        12
+      ],
+      [
+        10,
+        137,
+        147
+      ],
+      [
+        9,
+        115,
+        124
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 20624,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 38335292,
+    "truth": "-104",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 386417,
+      "work": 160,
+      "held": 0
+    },
+    "shuffled": {
+      "attempts": 11,
+      "residual": "SUB(SUB(SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-2, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "SUB(DIV(VAR('s'), VAR('a')), CONST(2))",
+        "MUL(SUB(VAR('a'), VAR('s')), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-125",
+      "scale": "-2",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(-2, 1), SUB(SUB(SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-2, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "-104",
+      "status": "tested",
+      "ns": 6272541,
+      "work": 3336,
+      "held": 20
+    },
+    "trace": {
+      "attempts": 8,
+      "residual": "SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-125",
+      "scale": "-2",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(-2, 1), SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "-104",
+      "status": "tested",
+      "ns": 3994792,
+      "work": 1464,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 8,
+      "residual": "SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-125",
+      "scale": "-2",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(-2, 1), SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "-104",
+      "second": [
+        1,
+        -3
+      ],
+      "second_result": "-30",
+      "predictions": [
+        "-30",
+        "-20/3",
+        "-170",
+        "-30",
+        "-30"
+      ],
+      "survivors": 3,
+      "status": "tested",
+      "ns": 4510792,
+      "work": 1860,
+      "held": 20
+    }
+  },
+  {
+    "label": "reciprocal_55_0",
+    "rows": [
+      [
+        2,
+        "13/2",
+        "17/2"
+      ],
+      [
+        4,
+        "19/4",
+        "35/4"
+      ],
+      [
+        3,
+        "16/3",
+        "25/3"
+      ],
+      [
+        6,
+        "25/6",
+        "61/6"
+      ],
+      [
+        8,
+        "31/8",
+        "95/8"
+      ],
+      [
+        1,
+        "10",
+        "11"
+      ],
+      [
+        10,
+        "37/10",
+        "137/10"
+      ],
+      [
+        9,
+        "34/9",
+        "115/9"
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 20624,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 46773500,
+    "truth": "10",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 310000,
+      "work": 160,
+      "held": 20
+    },
+    "shuffled": {
+      "attempts": 14,
+      "residual": "SUB(SUB(SUB(DIV(SUB(VAR('a'), VAR('s')), VAR('s')), MUL(Fraction(3, 7), VAR('s'))), MUL(Fraction(-3, 7), VAR('a'))), MUL(Fraction(1, 7), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))",
+      "query_effect": "-1/21",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "SUB(DIV(VAR('s'), VAR('a')), CONST(2))",
+        "MUL(SUB(VAR('a'), VAR('s')), VAR('a'))",
+        "ADD(MUL(VAR('s'), VAR('s')), VAR('s'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(DIV(SUB(VAR('a'), VAR('s')), VAR('s')), MUL(Fraction(3, 7), VAR('s'))), MUL(Fraction(-3, 7), VAR('a'))), MUL(Fraction(1, 7), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 10952375,
+      "work": 5343,
+      "held": 20
+    },
+    "trace": {
+      "attempts": 20,
+      "residual": "SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s')))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s')))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 12473375,
+      "work": 6519,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 20,
+      "residual": "SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s')))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s')))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 24213541,
+      "work": 11435,
+      "held": 20
+    }
+  },
+  {
+    "label": "reciprocal_55_2",
+    "rows": [
+      [
+        2,
+        "13/2",
+        "17/2"
+      ],
+      [
+        4,
+        "19/4",
+        "35/4"
+      ],
+      [
+        3,
+        "16/3",
+        "25/3"
+      ],
+      [
+        6,
+        "25/6",
+        "61/6"
+      ],
+      [
+        8,
+        "31/8",
+        "95/8"
+      ],
+      [
+        1,
+        "10",
+        "11"
+      ],
+      [
+        10,
+        "37/10",
+        "137/10"
+      ],
+      [
+        9,
+        "34/9",
+        "115/9"
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 20624,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 40052209,
+    "truth": "29/3",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 301875,
+      "work": 160,
+      "held": 0
+    },
+    "shuffled": {
+      "attempts": 14,
+      "residual": "SUB(SUB(SUB(DIV(SUB(VAR('a'), VAR('s')), VAR('s')), MUL(Fraction(3, 7), VAR('s'))), MUL(Fraction(-3, 7), VAR('a'))), MUL(Fraction(1, 7), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))",
+      "query_effect": "-1/21",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "SUB(DIV(VAR('s'), VAR('a')), CONST(2))",
+        "MUL(SUB(VAR('a'), VAR('s')), VAR('a'))",
+        "ADD(MUL(VAR('s'), VAR('s')), VAR('s'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-34/3",
+      "scale": "14/9",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(14, 9), SUB(SUB(SUB(DIV(SUB(VAR('a'), VAR('s')), VAR('s')), MUL(Fraction(3, 7), VAR('s'))), MUL(Fraction(-3, 7), VAR('a'))), MUL(Fraction(1, 7), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))))",
+      "prediction": "268/27",
+      "status": "tested",
+      "ns": 10649083,
+      "work": 5343,
+      "held": 1
+    },
+    "trace": {
+      "attempts": 20,
+      "residual": "SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s')))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-34/3",
+      "scale": "1/3",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(1, 3), SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s')))))",
+      "prediction": "29/3",
+      "status": "tested",
+      "ns": 19032125,
+      "work": 6519,
+      "held": 0
+    },
+    "followup": {
+      "attempts": 20,
+      "residual": "SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s')))",
+      "query_effect": "-1",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-34/3",
+      "scale": "1/3",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(2, 1), DIV(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(3, 1), VAR('s'))), VAR('s'))))",
+      "prediction": "29/3",
+      "second": [
+        1,
+        -3
+      ],
+      "second_result": "-28",
+      "predictions": [
+        "-19/3",
+        "-49/18",
+        "-28",
+        "-19/3",
+        "-19/3"
+      ],
+      "survivors": 1,
+      "status": "tested",
+      "ns": 20215791,
+      "work": 6824,
+      "held": 20
+    }
+  },
+  {
+    "label": "interaction_55_0",
+    "rows": [
+      [
+        4,
+        "27/2",
+        "35/2"
+      ],
+      [
+        3,
+        "22",
+        "25"
+      ],
+      [
+        6,
+        "37/4",
+        "61/4"
+      ],
+      [
+        8,
+        "47/6",
+        "95/6"
+      ],
+      [
+        1,
+        "-12",
+        "-11"
+      ],
+      [
+        10,
+        "57/8",
+        "137/8"
+      ],
+      [
+        9,
+        "52/7",
+        "115/7"
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 18046,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 42538250,
+    "truth": "10",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 275125,
+      "work": 140,
+      "held": 20
+    },
+    "shuffled": {
+      "attempts": 24,
+      "residual": "SUB(SUB(SUB(SUB(DIV(MUL(VAR('a'), VAR('a')), CONST(3)), MUL(Fraction(7, 3), CONST(1))), MUL(Fraction(5, 3), VAR('s'))), MUL(Fraction(2, 3), VAR('a'))), MUL(Fraction(1, 3), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))",
+      "query_effect": "-7",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "SUB(DIV(VAR('s'), VAR('a')), CONST(2))",
+        "MUL(SUB(VAR('a'), VAR('s')), VAR('a'))",
+        "ADD(MUL(VAR('s'), VAR('s')), VAR('s'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(SUB(DIV(MUL(VAR('a'), VAR('a')), CONST(3)), MUL(Fraction(7, 3), CONST(1))), MUL(Fraction(5, 3), VAR('s'))), MUL(Fraction(2, 3), VAR('a'))), MUL(Fraction(1, 3), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 21820542,
+      "work": 10441,
+      "held": 20
+    },
+    "trace": {
+      "attempts": 20,
+      "residual": "SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))",
+      "query_effect": "-21",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 11548334,
+      "work": 5734,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 20,
+      "residual": "SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))",
+      "query_effect": "-21",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "3",
+      "scale": "0",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(0, 1), SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))))",
+      "prediction": "10",
+      "status": "tested",
+      "ns": 24575375,
+      "work": 11758,
+      "held": 20
+    }
+  },
+  {
+    "label": "interaction_55_2",
+    "rows": [
+      [
+        4,
+        "27/2",
+        "35/2"
+      ],
+      [
+        3,
+        "22",
+        "25"
+      ],
+      [
+        6,
+        "37/4",
+        "61/4"
+      ],
+      [
+        8,
+        "47/6",
+        "95/6"
+      ],
+      [
+        1,
+        "-12",
+        "-11"
+      ],
+      [
+        10,
+        "57/8",
+        "137/8"
+      ],
+      [
+        9,
+        "52/7",
+        "115/7"
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 18046,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 36650500,
+    "truth": "-32",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 277375,
+      "work": 140,
+      "held": 0
+    },
+    "shuffled": {
+      "attempts": 24,
+      "residual": "SUB(SUB(SUB(SUB(DIV(MUL(VAR('a'), VAR('a')), CONST(3)), MUL(Fraction(7, 3), CONST(1))), MUL(Fraction(5, 3), VAR('s'))), MUL(Fraction(2, 3), VAR('a'))), MUL(Fraction(1, 3), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))",
+      "query_effect": "-7",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "SUB(DIV(VAR('s'), VAR('a')), CONST(2))",
+        "MUL(SUB(VAR('a'), VAR('s')), VAR('a'))",
+        "ADD(MUL(VAR('s'), VAR('s')), VAR('s'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-95",
+      "scale": "6",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(6, 1), SUB(SUB(SUB(SUB(DIV(MUL(VAR('a'), VAR('a')), CONST(3)), MUL(Fraction(7, 3), CONST(1))), MUL(Fraction(5, 3), VAR('s'))), MUL(Fraction(2, 3), VAR('a'))), MUL(Fraction(1, 3), MUL(SUB(VAR('a'), VAR('s')), VAR('a'))))))",
+      "prediction": "-32",
+      "status": "tested",
+      "ns": 21475375,
+      "work": 10441,
+      "held": 20
+    },
+    "trace": {
+      "attempts": 20,
+      "residual": "SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))",
+      "query_effect": "-21",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-95",
+      "scale": "2",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(2, 1), SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))))",
+      "prediction": "-32",
+      "status": "tested",
+      "ns": 10905167,
+      "work": 5734,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 20,
+      "residual": "SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))",
+      "query_effect": "-21",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "MUL(VAR('s'), VAR('s'))",
+        "DIV(VAR('s'), VAR('a'))",
+        "MUL(VAR('a'), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "-95",
+      "scale": "2",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(2, 1), SUB(SUB(SUB(MUL(VAR('a'), VAR('s')), MUL(Fraction(7, 1), CONST(1))), MUL(Fraction(5, 1), VAR('s'))), MUL(Fraction(2, 1), VAR('a')))))",
+      "prediction": "-32",
+      "second": [
+        1,
+        -3
+      ],
+      "second_result": "-20",
+      "predictions": [
+        "-20",
+        "-5",
+        "-110",
+        "-20",
+        "-20"
+      ],
+      "survivors": 3,
+      "status": "tested",
+      "ns": 11698000,
+      "work": 6098,
+      "held": 20
+    }
+  },
+  {
+    "label": "miss_55",
+    "rows": [
+      [
+        2,
+        17,
+        19
+      ],
+      [
+        4,
+        35,
+        39
+      ],
+      [
+        3,
+        25,
+        28
+      ],
+      [
+        6,
+        61,
+        67
+      ],
+      [
+        8,
+        95,
+        103
+      ],
+      [
+        1,
+        11,
+        12
+      ],
+      [
+        10,
+        137,
+        147
+      ],
+      [
+        9,
+        115,
+        124
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 111
+    },
+    "work": {
+      "ops": 20624,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 39761375,
+    "truth": "3259",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 298667,
+      "work": 160,
+      "held": 0
+    },
+    "shuffled": {
+      "attempts": 11,
+      "residual": "SUB(SUB(SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-2, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')",
+        "SUB(DIV(VAR('s'), VAR('a')), CONST(2))",
+        "MUL(SUB(VAR('a'), VAR('s')), VAR('a'))"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "4099",
+      "scale": "64",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(64, 1), SUB(SUB(SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-2, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "3658",
+      "status": "tested",
+      "ns": 6496792,
+      "work": 3336,
+      "held": 0
+    },
+    "trace": {
+      "attempts": 8,
+      "residual": "SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "4099",
+      "scale": "64",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(64, 1), SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "3658",
+      "status": "tested",
+      "ns": 3094959,
+      "work": 1464,
+      "held": 0
+    },
+    "followup": {
+      "attempts": 8,
+      "residual": "SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))",
+      "query_effect": "57",
+      "basis": [
+        "CONST(1)",
+        "VAR('s')",
+        "VAR('a')"
+      ],
+      "probe": [
+        6,
+        -3
+      ],
+      "outcome": "4099",
+      "scale": "64",
+      "program": "ADD(ADD(VAR('a'), VAR('s')), MUL(Fraction(64, 1), SUB(SUB(SUB(MUL(VAR('s'), VAR('s')), MUL(Fraction(-7, 1), CONST(1))), MUL(Fraction(-3, 1), VAR('s'))), MUL(Fraction(1, 1), VAR('a')))))",
+      "prediction": "3658",
+      "second": [
+        1,
+        -3
+      ],
+      "second_result": "194",
+      "predictions": [
+        "894",
+        "442/3",
+        "5374",
+        "894",
+        "894"
+      ],
+      "status": "rejected",
+      "ns": 3971834,
+      "work": 1850,
+      "held": 0
+    }
+  },
+  {
+    "label": "rich_55",
+    "rows": [
+      [
+        2,
+        6,
+        8
+      ],
+      [
+        4,
+        2,
+        6
+      ],
+      [
+        3,
+        -1,
+        2
+      ],
+      [
+        6,
+        4,
+        10
+      ],
+      [
+        8,
+        7,
+        15
+      ],
+      [
+        1,
+        3,
+        4
+      ],
+      [
+        10,
+        5,
+        15
+      ],
+      [
+        9,
+        0,
+        9
+      ]
+    ],
+    "query": [
+      6,
+      4
+    ],
+    "votes": {
+      "10": 117
+    },
+    "work": {
+      "ops": 20680,
+      "evals": 400
+    },
+    "terms": 395,
+    "mine_ns": 43889375,
+    "truth": "10",
+    "baseline": "ADD(VAR('a'), VAR('s'))",
+    "leaves": {
+      "attempts": 2,
+      "status": "no_witness",
+      "ns": 299541,
+      "work": 160,
+      "held": 20
+    },
+    "shuffled": {
+      "attempts": 397,
+      "status": "no_witness",
+      "ns": 679211959,
+      "work": 326635,
+      "held": 20
+    },
+    "trace": {
+      "attempts": 397,
+      "status": "no_witness",
+      "ns": 596469292,
+      "work": 292750,
+      "held": 20
+    },
+    "followup": {
+      "attempts": 397,
+      "status": "no_witness",
+      "ns": 565111166,
+      "work": 292750,
+      "held": 20
+    }
+  }
+]

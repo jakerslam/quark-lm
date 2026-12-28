@@ -1,0 +1,3828 @@
+[
+  {
+    "label": "r2_extraFalse_b0",
+    "rows": [
+      [
+        -2,
+        -2,
+        -4
+      ],
+      [
+        -2,
+        2,
+        0
+      ],
+      [
+        2,
+        -2,
+        0
+      ],
+      [
+        2,
+        2,
+        4
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "query": [
+      1,
+      0
+    ],
+    "baseline": "1",
+    "first": {
+      "ns": 941083,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "-4",
+            "-4",
+            "4",
+            "4",
+            "0"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "1": 119,
+      "2": 3,
+      "0": 2
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12660
+    },
+    "truth": "1",
+    "audit_meter": 523
+  },
+  {
+    "label": "r2_extraFalse_b1",
+    "rows": [
+      [
+        -2,
+        -2,
+        -4
+      ],
+      [
+        -2,
+        2,
+        0
+      ],
+      [
+        2,
+        -2,
+        0
+      ],
+      [
+        2,
+        2,
+        4
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "query": [
+      1,
+      0
+    ],
+    "baseline": "1",
+    "first": {
+      "ns": 1356375,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "-4",
+            "-4",
+            "4",
+            "4",
+            "0"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "1": 119,
+      "2": 3,
+      "0": 2
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12660
+    },
+    "truth": "2",
+    "audit_meter": 523
+  },
+  {
+    "label": "r2_extraFalse_b0",
+    "rows": [
+      [
+        -2,
+        -2,
+        -4
+      ],
+      [
+        -2,
+        2,
+        0
+      ],
+      [
+        2,
+        -2,
+        0
+      ],
+      [
+        2,
+        2,
+        4
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "query": [
+      1,
+      1
+    ],
+    "baseline": "2",
+    "first": {
+      "ns": 496167,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "-4",
+            "-4",
+            "4",
+            "4",
+            "0"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "2": 124
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12660
+    },
+    "truth": "2",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 357,
+        "ns": 1146084
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1054,
+        "ns": 2193042
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2070,
+        "ns": 7963375
+      }
+    ],
+    "audit_meter": 523
+  },
+  {
+    "label": "r2_extraFalse_b1",
+    "rows": [
+      [
+        -2,
+        -2,
+        -4
+      ],
+      [
+        -2,
+        2,
+        0
+      ],
+      [
+        2,
+        -2,
+        0
+      ],
+      [
+        2,
+        2,
+        4
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "query": [
+      1,
+      1
+    ],
+    "baseline": "2",
+    "first": {
+      "ns": 961166,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "-4",
+            "-4",
+            "4",
+            "4",
+            "0"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "2": 124
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12660
+    },
+    "truth": "2",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 357,
+        "ns": 602458
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1054,
+        "ns": 2748209
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2070,
+        "ns": 8899542
+      }
+    ],
+    "audit_meter": 523
+  },
+  {
+    "label": "r2_extraTrue_b0",
+    "rows": [
+      [
+        -2,
+        -2,
+        -4
+      ],
+      [
+        -2,
+        2,
+        0
+      ],
+      [
+        2,
+        -2,
+        0
+      ],
+      [
+        2,
+        2,
+        4
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "query": [
+      1,
+      0
+    ],
+    "baseline": "1",
+    "first": {
+      "ns": 1380958,
+      "evals": 11,
+      "ops": 210,
+      "inverse": 162,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "-4",
+            "-4",
+            "4",
+            "4",
+            "0",
+            "0"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "1": 124
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 15300
+    },
+    "truth": "1",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 420,
+        "ns": 974500
+      },
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1380,
+        "ns": 2667750
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2654,
+        "ns": 8759125
+      }
+    ],
+    "audit_meter": 521
+  },
+  {
+    "label": "r2_extraTrue_b1",
+    "rows": [
+      [
+        -2,
+        -2,
+        -4
+      ],
+      [
+        -2,
+        2,
+        0
+      ],
+      [
+        2,
+        -2,
+        0
+      ],
+      [
+        2,
+        2,
+        4
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "query": [
+      1,
+      0
+    ],
+    "baseline": "2",
+    "first": {
+      "ns": 20185584,
+      "evals": 194,
+      "ops": 6726,
+      "inverse": 4770,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 246,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "MUL(SUB(VAR('a'), CONST(1)), VAR('a'))",
+          "required": [
+            "2",
+            "2",
+            "6",
+            "6",
+            "0",
+            "0"
+          ],
+          "match": "ADD(MUL(VAR('s'), VAR('s')), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(SUB(VAR('a'), CONST(1)), VAR('a')))"
+    },
+    "votes": {
+      "2": 5
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 17172
+    },
+    "truth": "2",
+    "audit": [
+      {
+        "status": "inconsistent",
+        "base": "inconsistent",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "outside_model",
+        "steps": 420,
+        "ns": 1646666
+      },
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1380,
+        "ns": 4948750
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2654,
+        "ns": 8775750
+      }
+    ],
+    "audit_meter": 30
+  },
+  {
+    "label": "r2_extraTrue_b0",
+    "rows": [
+      [
+        -2,
+        -2,
+        -4
+      ],
+      [
+        -2,
+        2,
+        0
+      ],
+      [
+        2,
+        -2,
+        0
+      ],
+      [
+        2,
+        2,
+        4
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "query": [
+      1,
+      1
+    ],
+    "baseline": "2",
+    "first": {
+      "ns": 789375,
+      "evals": 11,
+      "ops": 210,
+      "inverse": 162,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "-4",
+            "-4",
+            "4",
+            "4",
+            "0",
+            "0"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "2": 124
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 15300
+    },
+    "truth": "2",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 420,
+        "ns": 1019292
+      },
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1380,
+        "ns": 2420083
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2654,
+        "ns": 7569042
+      }
+    ],
+    "audit_meter": 521
+  },
+  {
+    "label": "r2_extraTrue_b1",
+    "rows": [
+      [
+        -2,
+        -2,
+        -4
+      ],
+      [
+        -2,
+        2,
+        0
+      ],
+      [
+        2,
+        -2,
+        0
+      ],
+      [
+        2,
+        2,
+        4
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "query": [
+      1,
+      1
+    ],
+    "baseline": "2",
+    "first": {
+      "ns": 15169500,
+      "evals": 194,
+      "ops": 6726,
+      "inverse": 4770,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 246,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "MUL(SUB(VAR('a'), CONST(1)), VAR('a'))",
+          "required": [
+            "2",
+            "2",
+            "6",
+            "6",
+            "0",
+            "0"
+          ],
+          "match": "ADD(MUL(VAR('s'), VAR('s')), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(SUB(VAR('a'), CONST(1)), VAR('a')))"
+    },
+    "votes": {
+      "2": 5
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 17172
+    },
+    "truth": "2",
+    "audit": [
+      {
+        "status": "inconsistent",
+        "base": "inconsistent",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "outside_model",
+        "steps": 420,
+        "ns": 671708
+      },
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1380,
+        "ns": 2643916
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2654,
+        "ns": 6589791
+      }
+    ],
+    "audit_meter": 30
+  },
+  {
+    "label": "translated2_b0",
+    "rows": [
+      [
+        2,
+        3,
+        5
+      ],
+      [
+        2,
+        7,
+        9
+      ],
+      [
+        6,
+        3,
+        9
+      ],
+      [
+        6,
+        7,
+        13
+      ],
+      [
+        4,
+        5,
+        9
+      ]
+    ],
+    "query": [
+      5,
+      5
+    ],
+    "baseline": "10",
+    "first": {
+      "ns": 684042,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "4",
+            "4",
+            "12",
+            "12",
+            "8"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "10": 111
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12890
+    },
+    "truth": "10",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 357,
+        "ns": 580875
+      },
+      {
+        "status": "underdetermined",
+        "base": "unique",
+        "alternative": "unique",
+        "degree": 2,
+        "witness": {
+          "c_0_0": "-21",
+          "c_0_1": "73/3",
+          "c_1_0": "-53/3",
+          "c_0_2": "-7/3",
+          "c_1_1": "0",
+          "c_2_0": "7/3"
+        },
+        "experiment": [
+          5,
+          7
+        ],
+        "observed": "12",
+        "post": "unique",
+        "revised": "10",
+        "coefficients": {
+          "c_0_0": "0",
+          "c_0_1": "1",
+          "c_1_0": "1",
+          "c_0_2": "0",
+          "c_1_1": "0",
+          "c_2_0": "0"
+        },
+        "reason": "revised_in_family",
+        "steps": 1552,
+        "ns": 4303792,
+        "audit_correct": 20
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2070,
+        "ns": 5869292
+      }
+    ],
+    "audit_meter": 463
+  },
+  {
+    "label": "translated2_b1",
+    "rows": [
+      [
+        2,
+        3,
+        5
+      ],
+      [
+        2,
+        7,
+        9
+      ],
+      [
+        6,
+        3,
+        9
+      ],
+      [
+        6,
+        7,
+        13
+      ],
+      [
+        4,
+        5,
+        9
+      ]
+    ],
+    "query": [
+      5,
+      5
+    ],
+    "baseline": "10",
+    "first": {
+      "ns": 778500,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "4",
+            "4",
+            "12",
+            "12",
+            "8"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "10": 111
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12890
+    },
+    "truth": "11",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 357,
+        "ns": 752333
+      },
+      {
+        "status": "underdetermined",
+        "base": "unique",
+        "alternative": "unique",
+        "degree": 2,
+        "witness": {
+          "c_0_0": "-21",
+          "c_0_1": "73/3",
+          "c_1_0": "-53/3",
+          "c_0_2": "-7/3",
+          "c_1_1": "0",
+          "c_2_0": "7/3"
+        },
+        "experiment": [
+          5,
+          7
+        ],
+        "observed": "9",
+        "post": "unique",
+        "revised": "11",
+        "coefficients": {
+          "c_0_0": "-9",
+          "c_0_1": "11",
+          "c_1_0": "-7",
+          "c_0_2": "-1",
+          "c_1_1": "0",
+          "c_2_0": "1"
+        },
+        "reason": "revised_in_family",
+        "steps": 1552,
+        "ns": 5058916,
+        "audit_correct": 20
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2070,
+        "ns": 5768791
+      }
+    ],
+    "audit_meter": 463
+  },
+  {
+    "label": "translated2_b0",
+    "rows": [
+      [
+        2,
+        3,
+        5
+      ],
+      [
+        2,
+        7,
+        9
+      ],
+      [
+        6,
+        3,
+        9
+      ],
+      [
+        6,
+        7,
+        13
+      ],
+      [
+        4,
+        5,
+        9
+      ]
+    ],
+    "query": [
+      5,
+      6
+    ],
+    "baseline": "11",
+    "first": {
+      "ns": 470291,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "4",
+            "4",
+            "12",
+            "12",
+            "8"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "11": 111
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12890
+    },
+    "truth": "11",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 357,
+        "ns": 593000
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1054,
+        "ns": 2093541
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2070,
+        "ns": 6582333
+      }
+    ],
+    "audit_meter": 463
+  },
+  {
+    "label": "translated2_b1",
+    "rows": [
+      [
+        2,
+        3,
+        5
+      ],
+      [
+        2,
+        7,
+        9
+      ],
+      [
+        6,
+        3,
+        9
+      ],
+      [
+        6,
+        7,
+        13
+      ],
+      [
+        4,
+        5,
+        9
+      ]
+    ],
+    "query": [
+      5,
+      6
+    ],
+    "baseline": "11",
+    "first": {
+      "ns": 525166,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "4",
+            "4",
+            "12",
+            "12",
+            "8"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "11": 111
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12890
+    },
+    "truth": "11",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 357,
+        "ns": 575917
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1054,
+        "ns": 2447750
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2070,
+        "ns": 5214042
+      }
+    ],
+    "audit_meter": 463
+  },
+  {
+    "label": "r3_extraFalse_b0",
+    "rows": [
+      [
+        -3,
+        -3,
+        -6
+      ],
+      [
+        -3,
+        3,
+        0
+      ],
+      [
+        3,
+        -3,
+        0
+      ],
+      [
+        3,
+        3,
+        6
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "query": [
+      1,
+      0
+    ],
+    "baseline": "1",
+    "first": {
+      "ns": 476625,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "-6",
+            "-6",
+            "6",
+            "6",
+            "0"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "1": 119,
+      "2": 3,
+      "0": 2
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12720
+    },
+    "truth": "1",
+    "audit_meter": 523
+  },
+  {
+    "label": "r3_extraFalse_b1",
+    "rows": [
+      [
+        -3,
+        -3,
+        -6
+      ],
+      [
+        -3,
+        3,
+        0
+      ],
+      [
+        3,
+        -3,
+        0
+      ],
+      [
+        3,
+        3,
+        6
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "query": [
+      1,
+      0
+    ],
+    "baseline": "1",
+    "first": {
+      "ns": 435709,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "-6",
+            "-6",
+            "6",
+            "6",
+            "0"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "1": 119,
+      "2": 3,
+      "0": 2
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12720
+    },
+    "truth": "2",
+    "audit_meter": 523
+  },
+  {
+    "label": "r3_extraFalse_b0",
+    "rows": [
+      [
+        -3,
+        -3,
+        -6
+      ],
+      [
+        -3,
+        3,
+        0
+      ],
+      [
+        3,
+        -3,
+        0
+      ],
+      [
+        3,
+        3,
+        6
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "query": [
+      1,
+      1
+    ],
+    "baseline": "2",
+    "first": {
+      "ns": 513416,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "-6",
+            "-6",
+            "6",
+            "6",
+            "0"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "2": 124
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12720
+    },
+    "truth": "2",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 357,
+        "ns": 847500
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1054,
+        "ns": 1917458
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2070,
+        "ns": 5343500
+      }
+    ],
+    "audit_meter": 523
+  },
+  {
+    "label": "r3_extraFalse_b1",
+    "rows": [
+      [
+        -3,
+        -3,
+        -6
+      ],
+      [
+        -3,
+        3,
+        0
+      ],
+      [
+        3,
+        -3,
+        0
+      ],
+      [
+        3,
+        3,
+        6
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "query": [
+      1,
+      1
+    ],
+    "baseline": "2",
+    "first": {
+      "ns": 454292,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "-6",
+            "-6",
+            "6",
+            "6",
+            "0"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "2": 124
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12720
+    },
+    "truth": "2",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 357,
+        "ns": 590083
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1054,
+        "ns": 2018958
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2070,
+        "ns": 5098167
+      }
+    ],
+    "audit_meter": 523
+  },
+  {
+    "label": "r3_extraTrue_b0",
+    "rows": [
+      [
+        -3,
+        -3,
+        -6
+      ],
+      [
+        -3,
+        3,
+        0
+      ],
+      [
+        3,
+        -3,
+        0
+      ],
+      [
+        3,
+        3,
+        6
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "query": [
+      1,
+      0
+    ],
+    "baseline": "1",
+    "first": {
+      "ns": 515500,
+      "evals": 11,
+      "ops": 210,
+      "inverse": 162,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "-6",
+            "-6",
+            "6",
+            "6",
+            "0",
+            "0"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "1": 124
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 15336
+    },
+    "truth": "1",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 420,
+        "ns": 672125
+      },
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1380,
+        "ns": 2462042
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2654,
+        "ns": 6320583
+      }
+    ],
+    "audit_meter": 521
+  },
+  {
+    "label": "r3_extraTrue_b1",
+    "rows": [
+      [
+        -3,
+        -3,
+        -6
+      ],
+      [
+        -3,
+        3,
+        0
+      ],
+      [
+        3,
+        -3,
+        0
+      ],
+      [
+        3,
+        3,
+        6
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "query": [
+      1,
+      0
+    ],
+    "baseline": "2",
+    "first": {
+      "ns": 12237375,
+      "evals": 194,
+      "ops": 6762,
+      "inverse": 4806,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 246,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "MUL(SUB(VAR('a'), CONST(1)), VAR('a'))",
+          "required": [
+            "6",
+            "6",
+            "12",
+            "12",
+            "0",
+            "0"
+          ],
+          "match": "ADD(MUL(VAR('s'), VAR('s')), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(SUB(VAR('a'), CONST(1)), VAR('a')))"
+    },
+    "votes": {
+      "2": 5
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 17244
+    },
+    "truth": "2",
+    "audit": [
+      {
+        "status": "inconsistent",
+        "base": "inconsistent",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "outside_model",
+        "steps": 420,
+        "ns": 699792
+      },
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1380,
+        "ns": 2387166
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2654,
+        "ns": 6418000
+      }
+    ],
+    "audit_meter": 30
+  },
+  {
+    "label": "r3_extraTrue_b0",
+    "rows": [
+      [
+        -3,
+        -3,
+        -6
+      ],
+      [
+        -3,
+        3,
+        0
+      ],
+      [
+        3,
+        -3,
+        0
+      ],
+      [
+        3,
+        3,
+        6
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "query": [
+      1,
+      1
+    ],
+    "baseline": "2",
+    "first": {
+      "ns": 489625,
+      "evals": 11,
+      "ops": 210,
+      "inverse": 162,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "-6",
+            "-6",
+            "6",
+            "6",
+            "0",
+            "0"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "2": 124
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 15336
+    },
+    "truth": "2",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 420,
+        "ns": 710042
+      },
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1380,
+        "ns": 2763209
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2654,
+        "ns": 6158750
+      }
+    ],
+    "audit_meter": 521
+  },
+  {
+    "label": "r3_extraTrue_b1",
+    "rows": [
+      [
+        -3,
+        -3,
+        -6
+      ],
+      [
+        -3,
+        3,
+        0
+      ],
+      [
+        3,
+        -3,
+        0
+      ],
+      [
+        3,
+        3,
+        6
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "query": [
+      1,
+      1
+    ],
+    "baseline": "2",
+    "first": {
+      "ns": 12365708,
+      "evals": 194,
+      "ops": 6762,
+      "inverse": 4806,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 246,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "MUL(SUB(VAR('a'), CONST(1)), VAR('a'))",
+          "required": [
+            "6",
+            "6",
+            "12",
+            "12",
+            "0",
+            "0"
+          ],
+          "match": "ADD(MUL(VAR('s'), VAR('s')), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(SUB(VAR('a'), CONST(1)), VAR('a')))"
+    },
+    "votes": {
+      "2": 5
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 17244
+    },
+    "truth": "2",
+    "audit": [
+      {
+        "status": "inconsistent",
+        "base": "inconsistent",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "outside_model",
+        "steps": 420,
+        "ns": 754292
+      },
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1380,
+        "ns": 2714458
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2654,
+        "ns": 6036750
+      }
+    ],
+    "audit_meter": 30
+  },
+  {
+    "label": "translated3_b0",
+    "rows": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        8,
+        9
+      ],
+      [
+        7,
+        2,
+        9
+      ],
+      [
+        7,
+        8,
+        15
+      ],
+      [
+        4,
+        5,
+        9
+      ]
+    ],
+    "query": [
+      5,
+      5
+    ],
+    "baseline": "10",
+    "first": {
+      "ns": 485583,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "2",
+            "2",
+            "14",
+            "14",
+            "8"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "10": 111
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12890
+    },
+    "truth": "10",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 357,
+        "ns": 831334
+      },
+      {
+        "status": "underdetermined",
+        "base": "unique",
+        "alternative": "unique",
+        "degree": 2,
+        "witness": {
+          "c_0_0": "-21",
+          "c_0_1": "73/3",
+          "c_1_0": "-53/3",
+          "c_0_2": "-7/3",
+          "c_1_1": "0",
+          "c_2_0": "7/3"
+        },
+        "experiment": [
+          5,
+          7
+        ],
+        "observed": "12",
+        "post": "unique",
+        "revised": "10",
+        "coefficients": {
+          "c_0_0": "0",
+          "c_0_1": "1",
+          "c_1_0": "1",
+          "c_0_2": "0",
+          "c_1_1": "0",
+          "c_2_0": "0"
+        },
+        "reason": "revised_in_family",
+        "steps": 1552,
+        "ns": 3195917,
+        "audit_correct": 20
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2070,
+        "ns": 5083959
+      }
+    ],
+    "audit_meter": 463
+  },
+  {
+    "label": "translated3_b1",
+    "rows": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        8,
+        9
+      ],
+      [
+        7,
+        2,
+        9
+      ],
+      [
+        7,
+        8,
+        15
+      ],
+      [
+        4,
+        5,
+        9
+      ]
+    ],
+    "query": [
+      5,
+      5
+    ],
+    "baseline": "10",
+    "first": {
+      "ns": 509125,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "2",
+            "2",
+            "14",
+            "14",
+            "8"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "10": 111
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12890
+    },
+    "truth": "11",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 357,
+        "ns": 636458
+      },
+      {
+        "status": "underdetermined",
+        "base": "unique",
+        "alternative": "unique",
+        "degree": 2,
+        "witness": {
+          "c_0_0": "-21",
+          "c_0_1": "73/3",
+          "c_1_0": "-53/3",
+          "c_0_2": "-7/3",
+          "c_1_1": "0",
+          "c_2_0": "7/3"
+        },
+        "experiment": [
+          5,
+          7
+        ],
+        "observed": "9",
+        "post": "unique",
+        "revised": "11",
+        "coefficients": {
+          "c_0_0": "-9",
+          "c_0_1": "11",
+          "c_1_0": "-7",
+          "c_0_2": "-1",
+          "c_1_1": "0",
+          "c_2_0": "1"
+        },
+        "reason": "revised_in_family",
+        "steps": 1552,
+        "ns": 3882708,
+        "audit_correct": 20
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2070,
+        "ns": 6110459
+      }
+    ],
+    "audit_meter": 463
+  },
+  {
+    "label": "translated3_b0",
+    "rows": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        8,
+        9
+      ],
+      [
+        7,
+        2,
+        9
+      ],
+      [
+        7,
+        8,
+        15
+      ],
+      [
+        4,
+        5,
+        9
+      ]
+    ],
+    "query": [
+      5,
+      6
+    ],
+    "baseline": "11",
+    "first": {
+      "ns": 509334,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "2",
+            "2",
+            "14",
+            "14",
+            "8"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "11": 111
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12890
+    },
+    "truth": "11",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 357,
+        "ns": 877541
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1054,
+        "ns": 2747708
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2070,
+        "ns": 5720458
+      }
+    ],
+    "audit_meter": 463
+  },
+  {
+    "label": "translated3_b1",
+    "rows": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        8,
+        9
+      ],
+      [
+        7,
+        2,
+        9
+      ],
+      [
+        7,
+        8,
+        15
+      ],
+      [
+        4,
+        5,
+        9
+      ]
+    ],
+    "query": [
+      5,
+      6
+    ],
+    "baseline": "11",
+    "first": {
+      "ns": 571125,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "2",
+            "2",
+            "14",
+            "14",
+            "8"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "11": 111
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12890
+    },
+    "truth": "11",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 357,
+        "ns": 567541
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1054,
+        "ns": 1897417
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2070,
+        "ns": 6095542
+      }
+    ],
+    "audit_meter": 463
+  },
+  {
+    "label": "r5_extraFalse_b0",
+    "rows": [
+      [
+        -5,
+        -5,
+        -10
+      ],
+      [
+        -5,
+        5,
+        0
+      ],
+      [
+        5,
+        -5,
+        0
+      ],
+      [
+        5,
+        5,
+        10
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "query": [
+      1,
+      0
+    ],
+    "baseline": "1",
+    "first": {
+      "ns": 456917,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "-10",
+            "-10",
+            "10",
+            "10",
+            "0"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "1": 119,
+      "2": 3,
+      "0": 2
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12720
+    },
+    "truth": "1",
+    "audit_meter": 523
+  },
+  {
+    "label": "r5_extraFalse_b1",
+    "rows": [
+      [
+        -5,
+        -5,
+        -10
+      ],
+      [
+        -5,
+        5,
+        0
+      ],
+      [
+        5,
+        -5,
+        0
+      ],
+      [
+        5,
+        5,
+        10
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "query": [
+      1,
+      0
+    ],
+    "baseline": "1",
+    "first": {
+      "ns": 429333,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "-10",
+            "-10",
+            "10",
+            "10",
+            "0"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "1": 119,
+      "2": 3,
+      "0": 2
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12720
+    },
+    "truth": "2",
+    "audit_meter": 523
+  },
+  {
+    "label": "r5_extraFalse_b0",
+    "rows": [
+      [
+        -5,
+        -5,
+        -10
+      ],
+      [
+        -5,
+        5,
+        0
+      ],
+      [
+        5,
+        -5,
+        0
+      ],
+      [
+        5,
+        5,
+        10
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "query": [
+      1,
+      1
+    ],
+    "baseline": "2",
+    "first": {
+      "ns": 522333,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "-10",
+            "-10",
+            "10",
+            "10",
+            "0"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "2": 124
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12720
+    },
+    "truth": "2",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 357,
+        "ns": 674250
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1054,
+        "ns": 1948416
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2070,
+        "ns": 5163541
+      }
+    ],
+    "audit_meter": 523
+  },
+  {
+    "label": "r5_extraFalse_b1",
+    "rows": [
+      [
+        -5,
+        -5,
+        -10
+      ],
+      [
+        -5,
+        5,
+        0
+      ],
+      [
+        5,
+        -5,
+        0
+      ],
+      [
+        5,
+        5,
+        10
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "query": [
+      1,
+      1
+    ],
+    "baseline": "2",
+    "first": {
+      "ns": 886083,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "-10",
+            "-10",
+            "10",
+            "10",
+            "0"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "2": 124
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12720
+    },
+    "truth": "2",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 357,
+        "ns": 588000
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1054,
+        "ns": 1904666
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2070,
+        "ns": 4977500
+      }
+    ],
+    "audit_meter": 523
+  },
+  {
+    "label": "r5_extraTrue_b0",
+    "rows": [
+      [
+        -5,
+        -5,
+        -10
+      ],
+      [
+        -5,
+        5,
+        0
+      ],
+      [
+        5,
+        -5,
+        0
+      ],
+      [
+        5,
+        5,
+        10
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "query": [
+      1,
+      0
+    ],
+    "baseline": "1",
+    "first": {
+      "ns": 951417,
+      "evals": 11,
+      "ops": 210,
+      "inverse": 162,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "-10",
+            "-10",
+            "10",
+            "10",
+            "0",
+            "0"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "1": 124
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 15336
+    },
+    "truth": "1",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 420,
+        "ns": 664125
+      },
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1380,
+        "ns": 2396291
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2654,
+        "ns": 6297541
+      }
+    ],
+    "audit_meter": 521
+  },
+  {
+    "label": "r5_extraTrue_b1",
+    "rows": [
+      [
+        -5,
+        -5,
+        -10
+      ],
+      [
+        -5,
+        5,
+        0
+      ],
+      [
+        5,
+        -5,
+        0
+      ],
+      [
+        5,
+        5,
+        10
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "query": [
+      1,
+      0
+    ],
+    "baseline": "2",
+    "first": {
+      "ns": 11594125,
+      "evals": 194,
+      "ops": 6762,
+      "inverse": 4806,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 246,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "MUL(SUB(VAR('a'), CONST(1)), VAR('a'))",
+          "required": [
+            "20",
+            "20",
+            "30",
+            "30",
+            "0",
+            "0"
+          ],
+          "match": "ADD(MUL(VAR('s'), VAR('s')), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(SUB(VAR('a'), CONST(1)), VAR('a')))"
+    },
+    "votes": {
+      "2": 5
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 17244
+    },
+    "truth": "2",
+    "audit": [
+      {
+        "status": "inconsistent",
+        "base": "inconsistent",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "outside_model",
+        "steps": 420,
+        "ns": 683750
+      },
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1380,
+        "ns": 2511458
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2654,
+        "ns": 5996084
+      }
+    ],
+    "audit_meter": 30
+  },
+  {
+    "label": "r5_extraTrue_b0",
+    "rows": [
+      [
+        -5,
+        -5,
+        -10
+      ],
+      [
+        -5,
+        5,
+        0
+      ],
+      [
+        5,
+        -5,
+        0
+      ],
+      [
+        5,
+        5,
+        10
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "query": [
+      1,
+      1
+    ],
+    "baseline": "2",
+    "first": {
+      "ns": 540542,
+      "evals": 11,
+      "ops": 210,
+      "inverse": 162,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "-10",
+            "-10",
+            "10",
+            "10",
+            "0",
+            "0"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "2": 124
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 15336
+    },
+    "truth": "2",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 420,
+        "ns": 668500
+      },
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1380,
+        "ns": 2387292
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2654,
+        "ns": 6048167
+      }
+    ],
+    "audit_meter": 521
+  },
+  {
+    "label": "r5_extraTrue_b1",
+    "rows": [
+      [
+        -5,
+        -5,
+        -10
+      ],
+      [
+        -5,
+        5,
+        0
+      ],
+      [
+        5,
+        -5,
+        0
+      ],
+      [
+        5,
+        5,
+        10
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "query": [
+      1,
+      1
+    ],
+    "baseline": "2",
+    "first": {
+      "ns": 11403958,
+      "evals": 194,
+      "ops": 6762,
+      "inverse": 4806,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 246,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "MUL(SUB(VAR('a'), CONST(1)), VAR('a'))",
+          "required": [
+            "20",
+            "20",
+            "30",
+            "30",
+            "0",
+            "0"
+          ],
+          "match": "ADD(MUL(VAR('s'), VAR('s')), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), MUL(SUB(VAR('a'), CONST(1)), VAR('a')))"
+    },
+    "votes": {
+      "2": 5
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 17244
+    },
+    "truth": "2",
+    "audit": [
+      {
+        "status": "inconsistent",
+        "base": "inconsistent",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "outside_model",
+        "steps": 420,
+        "ns": 663792
+      },
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1380,
+        "ns": 2344833
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2654,
+        "ns": 6185167
+      }
+    ],
+    "audit_meter": 30
+  },
+  {
+    "label": "translated5_b0",
+    "rows": [
+      [
+        -1,
+        0,
+        -1
+      ],
+      [
+        -1,
+        10,
+        9
+      ],
+      [
+        9,
+        0,
+        9
+      ],
+      [
+        9,
+        10,
+        19
+      ],
+      [
+        4,
+        5,
+        9
+      ]
+    ],
+    "query": [
+      5,
+      5
+    ],
+    "baseline": "10",
+    "first": {
+      "ns": 473959,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "-2",
+            "-2",
+            "18",
+            "18",
+            "8"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "10": 117
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12925
+    },
+    "truth": "10",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 357,
+        "ns": 570792
+      },
+      {
+        "status": "underdetermined",
+        "base": "unique",
+        "alternative": "unique",
+        "degree": 2,
+        "witness": {
+          "c_0_0": "-21",
+          "c_0_1": "73/3",
+          "c_1_0": "-53/3",
+          "c_0_2": "-7/3",
+          "c_1_1": "0",
+          "c_2_0": "7/3"
+        },
+        "experiment": [
+          5,
+          7
+        ],
+        "observed": "12",
+        "post": "unique",
+        "revised": "10",
+        "coefficients": {
+          "c_0_0": "0",
+          "c_0_1": "1",
+          "c_1_0": "1",
+          "c_0_2": "0",
+          "c_1_1": "0",
+          "c_2_0": "0"
+        },
+        "reason": "revised_in_family",
+        "steps": 1552,
+        "ns": 3411542,
+        "audit_correct": 20
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2070,
+        "ns": 4839958
+      }
+    ],
+    "audit_meter": 492
+  },
+  {
+    "label": "translated5_b1",
+    "rows": [
+      [
+        -1,
+        0,
+        -1
+      ],
+      [
+        -1,
+        10,
+        9
+      ],
+      [
+        9,
+        0,
+        9
+      ],
+      [
+        9,
+        10,
+        19
+      ],
+      [
+        4,
+        5,
+        9
+      ]
+    ],
+    "query": [
+      5,
+      5
+    ],
+    "baseline": "10",
+    "first": {
+      "ns": 450333,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "-2",
+            "-2",
+            "18",
+            "18",
+            "8"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "10": 117
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12925
+    },
+    "truth": "11",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 357,
+        "ns": 625167
+      },
+      {
+        "status": "underdetermined",
+        "base": "unique",
+        "alternative": "unique",
+        "degree": 2,
+        "witness": {
+          "c_0_0": "-21",
+          "c_0_1": "73/3",
+          "c_1_0": "-53/3",
+          "c_0_2": "-7/3",
+          "c_1_1": "0",
+          "c_2_0": "7/3"
+        },
+        "experiment": [
+          5,
+          7
+        ],
+        "observed": "9",
+        "post": "unique",
+        "revised": "11",
+        "coefficients": {
+          "c_0_0": "-9",
+          "c_0_1": "11",
+          "c_1_0": "-7",
+          "c_0_2": "-1",
+          "c_1_1": "0",
+          "c_2_0": "1"
+        },
+        "reason": "revised_in_family",
+        "steps": 1552,
+        "ns": 3547958,
+        "audit_correct": 20
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2070,
+        "ns": 4777375
+      }
+    ],
+    "audit_meter": 492
+  },
+  {
+    "label": "translated5_b0",
+    "rows": [
+      [
+        -1,
+        0,
+        -1
+      ],
+      [
+        -1,
+        10,
+        9
+      ],
+      [
+        9,
+        0,
+        9
+      ],
+      [
+        9,
+        10,
+        19
+      ],
+      [
+        4,
+        5,
+        9
+      ]
+    ],
+    "query": [
+      5,
+      6
+    ],
+    "baseline": "11",
+    "first": {
+      "ns": 532667,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "-2",
+            "-2",
+            "18",
+            "18",
+            "8"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "11": 117
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12925
+    },
+    "truth": "11",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 357,
+        "ns": 651375
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1054,
+        "ns": 2194333
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2070,
+        "ns": 4730958
+      }
+    ],
+    "audit_meter": 492
+  },
+  {
+    "label": "translated5_b1",
+    "rows": [
+      [
+        -1,
+        0,
+        -1
+      ],
+      [
+        -1,
+        10,
+        9
+      ],
+      [
+        9,
+        0,
+        9
+      ],
+      [
+        9,
+        10,
+        19
+      ],
+      [
+        4,
+        5,
+        9
+      ]
+    ],
+    "query": [
+      5,
+      6
+    ],
+    "baseline": "11",
+    "first": {
+      "ns": 458666,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "-2",
+            "-2",
+            "18",
+            "18",
+            "8"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "11": 117
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12925
+    },
+    "truth": "11",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 357,
+        "ns": 672500
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "inconsistent",
+        "degree": 2,
+        "reason": "identified_in_family",
+        "steps": 1054,
+        "ns": 2239000
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2070,
+        "ns": 4867416
+      }
+    ],
+    "audit_meter": 492
+  },
+  {
+    "label": "hiddenFalse",
+    "rows": [
+      [
+        1,
+        -2,
+        -1
+      ],
+      [
+        2,
+        -1,
+        1
+      ],
+      [
+        -4,
+        0,
+        -4
+      ],
+      [
+        5,
+        1,
+        6
+      ],
+      [
+        8,
+        2,
+        10
+      ]
+    ],
+    "query": [
+      3,
+      4
+    ],
+    "baseline": "7",
+    "first": {
+      "ns": 550875,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "2",
+            "4",
+            "-8",
+            "10",
+            "16"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "7": 117
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12925
+    },
+    "truth": "7",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 357,
+        "ns": 619666
+      },
+      {
+        "status": "underdetermined",
+        "base": "unique",
+        "alternative": "unique",
+        "degree": 2,
+        "witness": {
+          "c_0_0": "-434/323",
+          "c_0_1": "1718/969",
+          "c_1_0": "2099/1938",
+          "c_0_2": "126/323",
+          "c_1_1": "-553/969",
+          "c_2_0": "203/1938"
+        },
+        "experiment": [
+          3,
+          0
+        ],
+        "observed": "3",
+        "post": "unique",
+        "revised": "7",
+        "coefficients": {
+          "c_0_0": "0",
+          "c_0_1": "1",
+          "c_1_0": "1",
+          "c_0_2": "0",
+          "c_1_1": "0",
+          "c_2_0": "0"
+        },
+        "reason": "revised_in_family",
+        "steps": 1552,
+        "ns": 3966042,
+        "audit_correct": 20
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2070,
+        "ns": 5180334
+      }
+    ],
+    "audit_meter": 492
+  },
+  {
+    "label": "hiddenTrue",
+    "rows": [
+      [
+        1,
+        -2,
+        -1
+      ],
+      [
+        2,
+        -1,
+        1
+      ],
+      [
+        -4,
+        0,
+        -4
+      ],
+      [
+        5,
+        1,
+        6
+      ],
+      [
+        8,
+        2,
+        10
+      ]
+    ],
+    "query": [
+      3,
+      4
+    ],
+    "baseline": "7",
+    "first": {
+      "ns": 465333,
+      "evals": 11,
+      "ops": 175,
+      "inverse": 135,
+      "trace": [
+        {
+          "kind": "residual_join",
+          "step": 5,
+          "op": "SUB",
+          "side": 1,
+          "anchor": "SUB(VAR('s'), VAR('a'))",
+          "required": [
+            "2",
+            "4",
+            "-8",
+            "10",
+            "16"
+          ],
+          "match": "ADD(VAR('s'), VAR('s'))",
+          "hit": true
+        }
+      ],
+      "program": "SUB(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), VAR('a')))"
+    },
+    "votes": {
+      "7": 117
+    },
+    "collection": {
+      "evals": 400,
+      "ops": 12925
+    },
+    "truth": "24",
+    "audit": [
+      {
+        "status": "unique",
+        "base": "unique",
+        "alternative": "inconsistent",
+        "degree": 1,
+        "reason": "identified_in_family",
+        "steps": 357,
+        "ns": 565292
+      },
+      {
+        "status": "underdetermined",
+        "base": "unique",
+        "alternative": "unique",
+        "degree": 2,
+        "witness": {
+          "c_0_0": "-434/323",
+          "c_0_1": "1718/969",
+          "c_1_0": "2099/1938",
+          "c_0_2": "126/323",
+          "c_1_1": "-553/969",
+          "c_2_0": "203/1938"
+        },
+        "experiment": [
+          3,
+          0
+        ],
+        "observed": "3",
+        "post": "unique",
+        "revised": "7",
+        "coefficients": {
+          "c_0_0": "0",
+          "c_0_1": "1",
+          "c_1_0": "1",
+          "c_0_2": "0",
+          "c_1_1": "0",
+          "c_2_0": "0"
+        },
+        "reason": "revised_in_family",
+        "steps": 1552,
+        "ns": 3038167,
+        "audit_correct": 12
+      },
+      {
+        "status": "underdetermined",
+        "base": "underdetermined",
+        "alternative": "underdetermined",
+        "degree": 3,
+        "reason": "unresolved",
+        "steps": 2070,
+        "ns": 5235958
+      }
+    ],
+    "audit_meter": 492
+  }
+]
