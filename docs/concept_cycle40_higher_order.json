@@ -1,0 +1,305 @@
+{
+  "experiment": "cycle40_higher_order_tournament",
+  "schema_version": 32,
+  "serialized_bytes": 7604,
+  "discovered_count": 4,
+  "discovered": [
+    {
+      "token": "tok:ho:d8992538283b91d20047",
+      "kind": "compose_self",
+      "template": "INVOKE(?operation_0, INVOKE(?operation_0, ?arg_0))",
+      "params": [
+        "arg_0",
+        "operation_0"
+      ],
+      "callable_params": [
+        "operation_0"
+      ],
+      "value_params": [
+        "arg_0"
+      ],
+      "constraints": [
+        [
+          "same_callable"
+        ]
+      ],
+      "support_sources": [
+        "c_self_0",
+        "c_self_1"
+      ],
+      "validation_count": 6,
+      "mdl": {
+        "raw_nodes": 10,
+        "template_nodes": 5,
+        "binding_nodes": 2,
+        "compressed_nodes": 7,
+        "nodes_saved": 3
+      },
+      "status": "promoted_validated"
+    },
+    {
+      "token": "tok:ho:518197bf61783b48ca55",
+      "kind": "compose_seq",
+      "template": "INVOKE(?operation_0, INVOKE(?operation_1, ?arg_0))",
+      "params": [
+        "arg_0",
+        "operation_0",
+        "operation_1"
+      ],
+      "callable_params": [
+        "operation_0",
+        "operation_1"
+      ],
+      "value_params": [
+        "arg_0"
+      ],
+      "constraints": [],
+      "support_sources": [
+        "c_seq_0",
+        "c_seq_1"
+      ],
+      "validation_count": 6,
+      "mdl": {
+        "raw_nodes": 10,
+        "template_nodes": 5,
+        "binding_nodes": 4,
+        "compressed_nodes": 9,
+        "nodes_saved": 1
+      },
+      "status": "promoted_validated"
+    },
+    {
+      "token": "tok:ho:f67f502ad7bcf8c360c3",
+      "kind": "parallel_diff_op_same_arg",
+      "template": "ADD(INVOKE(?operation_0, ?arg_0), INVOKE(?operation_1, ?arg_0))",
+      "params": [
+        "arg_0",
+        "operation_0",
+        "operation_1"
+      ],
+      "callable_params": [
+        "operation_0",
+        "operation_1"
+      ],
+      "value_params": [
+        "arg_0"
+      ],
+      "constraints": [
+        "same_argument"
+      ],
+      "support_sources": [
+        "p_diff_0",
+        "p_diff_1"
+      ],
+      "validation_count": 6,
+      "mdl": {
+        "raw_nodes": 14,
+        "template_nodes": 7,
+        "binding_nodes": 4,
+        "compressed_nodes": 11,
+        "nodes_saved": 3
+      },
+      "status": "promoted_validated"
+    },
+    {
+      "token": "tok:ho:ffad11763d831c05f7af",
+      "kind": "parallel_same_op_diff_arg",
+      "template": "ADD(INVOKE(?operation_0, ?arg_0), INVOKE(?operation_0, ?arg_1))",
+      "params": [
+        "arg_0",
+        "arg_1",
+        "operation_0"
+      ],
+      "callable_params": [
+        "operation_0"
+      ],
+      "value_params": [
+        "arg_0",
+        "arg_1"
+      ],
+      "constraints": [
+        "same_callable"
+      ],
+      "support_sources": [
+        "p_same_0",
+        "p_same_1"
+      ],
+      "validation_count": 6,
+      "mdl": {
+        "raw_nodes": 14,
+        "template_nodes": 7,
+        "binding_nodes": 2,
+        "compressed_nodes": 9,
+        "nodes_saved": 5
+      },
+      "status": "promoted_validated"
+    }
+  ],
+  "rows": [
+    {
+      "pattern": "parallel_diff_op_same_arg",
+      "discovered": true,
+      "constraints": [
+        "same_argument"
+      ],
+      "mdl": {
+        "raw_nodes": 14,
+        "template_nodes": 7,
+        "binding_nodes": 4,
+        "compressed_nodes": 11,
+        "nodes_saved": 3
+      },
+      "A_first_order": {
+        "ok": true,
+        "evals": 10,
+        "ops": 426
+      },
+      "C_supplied_tpl_auto_bind": {
+        "ok": true,
+        "evals": 37,
+        "ops": 6,
+        "method": "complement_lookup"
+      },
+      "E_full_autonomous": {
+        "ok": true,
+        "evals": 98,
+        "ops": 6,
+        "selected_ho": "tok:ho:f67f502ad7bcf8c360c3",
+        "bindings": {
+          "operation_0": "tok:learn:20d03638735b395b9692",
+          "operation_1": "tok:learn:9096b79ad9da89b67608"
+        },
+        "method": "complement_lookup"
+      },
+      "F_unified_scheduler_ho": {
+        "ok": true,
+        "evals": 10,
+        "ops": 426
+      }
+    },
+    {
+      "pattern": "parallel_same_op_diff_arg",
+      "discovered": true,
+      "constraints": [
+        "same_callable"
+      ],
+      "mdl": {
+        "raw_nodes": 14,
+        "template_nodes": 7,
+        "binding_nodes": 2,
+        "compressed_nodes": 9,
+        "nodes_saved": 5
+      },
+      "A_first_order": {
+        "ok": true,
+        "evals": 26,
+        "ops": 1624
+      },
+      "C_supplied_tpl_auto_bind": {
+        "ok": true,
+        "evals": 71,
+        "ops": 0,
+        "method": "repeated_callable_constraint"
+      },
+      "E_full_autonomous": {
+        "ok": true,
+        "evals": 131,
+        "ops": 30,
+        "selected_ho": "tok:ho:ffad11763d831c05f7af",
+        "bindings": {
+          "operation_0": "tok:learn:75fadec891c813d13199"
+        },
+        "method": "repeated_callable_constraint"
+      },
+      "F_unified_scheduler_ho": {
+        "ok": true,
+        "evals": 26,
+        "ops": 1624
+      }
+    },
+    {
+      "pattern": "compose_seq",
+      "discovered": true,
+      "constraints": [],
+      "mdl": {
+        "raw_nodes": 10,
+        "template_nodes": 5,
+        "binding_nodes": 4,
+        "compressed_nodes": 9,
+        "nodes_saved": 1
+      },
+      "A_first_order": {
+        "ok": true,
+        "evals": 68,
+        "ops": 3308
+      },
+      "C_supplied_tpl_auto_bind": {
+        "ok": true,
+        "evals": 81,
+        "ops": 0,
+        "method": "sequential_compose_bind"
+      },
+      "E_full_autonomous": {
+        "ok": true,
+        "evals": 81,
+        "ops": 0,
+        "selected_ho": "tok:ho:518197bf61783b48ca55",
+        "bindings": {
+          "operation_0": "tok:learn:75fadec891c813d13199",
+          "operation_1": "tok:learn:d8d70d751903bd56e0a2"
+        },
+        "method": "sequential_compose_bind"
+      },
+      "F_unified_scheduler_ho": {
+        "ok": true,
+        "evals": 68,
+        "ops": 3308
+      }
+    },
+    {
+      "pattern": "compose_self",
+      "discovered": true,
+      "constraints": [
+        [
+          "same_callable"
+        ]
+      ],
+      "mdl": {
+        "raw_nodes": 10,
+        "template_nodes": 5,
+        "binding_nodes": 2,
+        "compressed_nodes": 7,
+        "nodes_saved": 3
+      },
+      "A_first_order": {
+        "ok": true,
+        "evals": 95,
+        "ops": 5456
+      },
+      "C_supplied_tpl_auto_bind": {
+        "ok": true,
+        "evals": 39,
+        "ops": 0,
+        "method": "repeated_callable_compose"
+      },
+      "E_full_autonomous": {
+        "ok": true,
+        "evals": 49,
+        "ops": 0,
+        "selected_ho": "tok:ho:518197bf61783b48ca55",
+        "bindings": {
+          "operation_0": "tok:learn:46bc5c503134b802e603",
+          "operation_1": "tok:learn:46bc5c503134b802e603"
+        },
+        "method": "sequential_compose_bind"
+      },
+      "F_unified_scheduler_ho": {
+        "ok": true,
+        "evals": 95,
+        "ops": 5456
+      }
+    }
+  ],
+  "all_4_discovered": true,
+  "all_4_autonomous_ok": true
+}

@@ -1,0 +1,91 @@
+{
+  "experiment": "cycle40_branching_dag",
+  "stages": {
+    "E": {
+      "token": "tok:learn:8c25c22e504aa3b3ae60",
+      "ms": 1.92,
+      "evals": 11,
+      "ops": 546
+    },
+    "F": {
+      "token": "tok:learn:5468dd6012c31a3f97bc",
+      "ms": 2.22,
+      "evals": 12,
+      "ops": 672
+    },
+    "G": {
+      "token": "tok:learn:7f153776b14dcd7e815e",
+      "ms": 9.55,
+      "evals": 14,
+      "ops": 978
+    },
+    "H": {
+      "token": "tok:learn:59a409c55377cbf4574e",
+      "ms": 8.45,
+      "evals": 15,
+      "ops": 1200
+    },
+    "I": {
+      "token": "tok:learn:669f652db5633c82ff98",
+      "ms": 8.95,
+      "evals": 15,
+      "ops": 1206
+    }
+  },
+  "causal_ablations_H": {
+    "complete": {
+      "ok": true,
+      "evals": 15,
+      "ops": 1200,
+      "calls": [
+        "tok:learn:515670a7208f7a9f58ab",
+        "tok:learn:5468dd6012c31a3f97bc",
+        "tok:learn:7f153776b14dcd7e815e",
+        "tok:learn:8c25c22e504aa3b3ae60",
+        "tok:learn:8d0caf0f056540e09efe",
+        "tok:learn:b7374956885ad0947d66",
+        "tok:learn:d6054ca82bbd0345ffdd"
+      ]
+    },
+    "fresh": {
+      "ok": false,
+      "evals": 400,
+      "ops": 13110,
+      "calls": []
+    },
+    "without_G": {
+      "ok": true,
+      "evals": 384,
+      "ops": 24820,
+      "calls": [
+        "tok:learn:515670a7208f7a9f58ab",
+        "tok:learn:5468dd6012c31a3f97bc",
+        "tok:learn:8c25c22e504aa3b3ae60",
+        "tok:learn:8d0caf0f056540e09efe",
+        "tok:learn:b7374956885ad0947d66",
+        "tok:learn:d6054ca82bbd0345ffdd"
+      ]
+    },
+    "without_A": {
+      "ok": false,
+      "evals": 400,
+      "ops": 24983,
+      "calls": []
+    },
+    "without_both": {
+      "ok": false,
+      "evals": 400,
+      "ops": 24983,
+      "calls": []
+    }
+  },
+  "persistence": {
+    "schema_version": 32,
+    "serialized_bytes": 8158,
+    "acquisition_ms": 103.76,
+    "serialize_ms": 2.13,
+    "restore_ms": 4.37,
+    "verify_ms": 0.44,
+    "all_9_verified_after_restore": true
+  }
+}

@@ -1771,6 +1771,30 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertTrue(res["continued_learning_ok"])
         self.assertLess(res["total_promo_ms"], 500.0)
 
+    def test_autoresearch_cycle40_goal_complement_and_higher_order(self) -> None:
+        from concept.benchmarks.autoresearch_cycle40 import run_branching_dag, run_higher_order_tournament
+        from concept.tokens.canonical_dag import SCHEMA_VERSION
+
+        # 1. Autonomous discovery, schema v32 persistence, selection & binding across 4 HO patterns
+        ho = run_higher_order_tournament()
+        self.assertEqual(ho["discovered_count"], 4)
+        self.assertEqual(ho["schema_version"], SCHEMA_VERSION)
+        self.assertTrue(ho["all_4_autonomous_ok"])
+        for row in ho["rows"]:
+            self.assertTrue(row["F_unified_scheduler_ho"]["ok"])
+
+        # 2. Multi-generation branching DAG with zero recency prior + causal ablations + restore
+        dag = run_branching_dag()
+        self.assertTrue(dag["persistence"]["all_9_verified_after_restore"])
+        self.assertTrue(dag["causal_ablations_H"]["complete"]["ok"])
+        self.assertFalse(dag["causal_ablations_H"]["fresh"]["ok"])
+        self.assertFalse(dag["causal_ablations_H"]["without_A"]["ok"])
+        self.assertFalse(dag["causal_ablations_H"]["without_both"]["ok"])
+        self.assertLess(
+            dag["causal_ablations_H"]["complete"]["evals"],
+            dag["causal_ablations_H"]["without_G"]["evals"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

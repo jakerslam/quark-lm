@@ -148,6 +148,9 @@ class UnifiedScheduler:
         diversity_activation: bool = False,
         memoize_calls: bool = False,
         eval_max_depth: int = 64,
+        goal_directed_complement: bool = False,
+        retrieval_rounds: int = 1,
+        use_higher_order: bool = False,
     ) -> None:
         self.lib = lib
         self.domains = domains or {}
@@ -164,6 +167,9 @@ class UnifiedScheduler:
         self.diversity_activation = diversity_activation
         self.memoize_calls = memoize_calls
         self.eval_max_depth = eval_max_depth
+        self.goal_directed_complement = goal_directed_complement
+        self.retrieval_rounds = max(1, retrieval_rounds)
+        self.use_higher_order = use_higher_order
         self._memo: dict[Any, Any] | None = None
         self._cost_memo: dict[Any, int] | None = None
 
@@ -461,9 +467,121 @@ class UnifiedScheduler:
             _push("backward_goal", 1, 0, (target, 0))
         t_sched += (time.perf_counter() - t0_s) * 1000.0
 
+        # Cycle 40: Unified progressive goal-directed complement wave helper sharing
+        # the SAME bank_by_vals, goal_parents, Work, _memo, and trace.
+        complement_ran = False
+        complement_trigger = min(64, max(16, w.limit // 6))
+
+        def _try_complement_wave() -> E | None:
+            nonlocal complement_ran, inv_execs
+            if complement_ran or not self.goal_directed_complement or self.lib is None or not demos:
+                return None
+            complement_ran = True
+            all_eligible: list[str] = []
+            if self.index and domain == "number":
+                max_limit = max(len(self.lib.tokens), 12)
+                for r_idx in range(self.retrieval_rounds):
+                    lim = 12 if r_idx == 0 else max_limit
+                    try:
+                        found, info = self.index.retrieve(demos, 1, limit=lim, diversify=self.diversity_activation)
+                    except TypeError:
+                        found, info = self.index.retrieve(demos, 1, limit=lim)
+                    w.retrieved += info["visited"]
+                    for tid in found:
+                        if tid not in all_eligible:
+                            all_eligible.append(tid)
+            if not all_eligible or self.retrieval_rounds > 1:
+                for tid in sorted(self.lib.tokens):
+                    if tid not in all_eligible:
+                        all_eligible.append(tid)
+
+            join_ops = NUMBER if domain == "number" else ("AND", "OR")
+            for tid in all_eligible:
+                if w.evaluated >= w.limit or w.spent() >= w.primitive_limit:
+                    break
+                if self.domains.get(tid) != domain or blocked(tid):
+                    continue
+                tok = self.lib.tokens.get(tid)
+                if tok is None or len(tok.param_names) != 1 or tok.epistemic_status != "validated":
+                    continue
+                if any(t != domain for _, t in tok.template.variables_typed()):
+                    continue
+                if tid not in w.retrieved_ids:
+                    w.retrieved_ids.append(tid)
+                for vname in names:
+                    if w.evaluated >= w.limit or w.spent() >= w.primitive_limit:
+                        break
+                    branch = E("CALL", (tid, E("VAR", (vname,))))
+                    if _expr_signature(branch) in seen_exprs:
+                        continue
+                    w.constructed += 1
+                    w.evaluated += 1
+                    vals = self._eval_expr(branch, envs, domain, w)
+                    if vals is None:
+                        continue
+                    ec = expanded_op_cost(tok.template, self.lib, _memo=self._cost_memo)
+                    branch_term = Term(branch, vals, ec, 1)
+                    outcome = _insert(branch_term)
+                    if outcome == "solution":
+                        trace.append({"kind": "goal_complement_direct", "tid": tid, "hit": True})
+                        return branch
+                    g_list: list[tuple[Any, ...]] = [target]
+                    for gv in goal_parents:
+                        if gv != target and len(g_list) < 4:
+                            g_list.append(gv)
+                    for g_vals in g_list:
+                        for jop in join_ops:
+                            sym = jop in ("ADD", "MUL", "AND", "OR")
+                            for side in ((0,) if sym else (0, 1)):
+                                if w.evaluated >= w.limit or w.spent() + len(demos) > w.primitive_limit:
+                                    break
+                                w.inverse(len(demos))
+                                inv_execs += 1
+                                wanted = inverse(jop, g_vals, vals, side, domain)
+                                if not wanted:
+                                    continue
+                                for wvec in wanted:
+                                    matches = bank_by_vals.get(wvec)
+                                    if not matches:
+                                        continue
+                                    for other in matches:
+                                        args = (other, branch_term) if side else (branch_term, other)
+                                        if self._violates_constraint(jop, args, domain):
+                                            continue
+                                        cand = E(jop, (other.expr, branch) if side else (branch, other.expr))
+                                        w.constructed += 1
+                                        w.evaluated += 1
+                                        if self._eval_expr(cand, envs, domain, w) != g_vals:
+                                            continue
+                                        if g_vals == target:
+                                            trace.append({
+                                                "kind": "goal_complement_join",
+                                                "op": jop,
+                                                "anchor": branch.pretty(),
+                                                "match": other.expr.pretty(),
+                                                "hit": True,
+                                            })
+                                            return cand
+                                        full = _reconstruct_from_meet(g_vals, cand)
+                                        if full is not None:
+                                            w.charge()
+                                            if self._eval_expr(full, envs, domain, w) == target:
+                                                trace.append({
+                                                    "kind": "goal_complement_intermediate",
+                                                    "op": jop,
+                                                    "full": full.pretty(),
+                                                    "hit": True,
+                                                })
+                                                return full
+            return None
+
         step_idx = 0
         inv_execs = 0
         while (prim_heap or acq_heap) and w.evaluated < w.limit and w.spent() < w.primitive_limit:
+            if self.goal_directed_complement and not complement_ran and w.evaluated >= complement_trigger:
+                c_expr = _try_complement_wave()
+                if c_expr is not None:
+                    return self._finish(c_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits + 1, queue_peak, t_sched, t_start, trace)
             t0_s = time.perf_counter()
             if self.policy == "fixed_interleave":
                 use_acq = (step_idx % 2 == 1 and bool(acq_heap)) or (not prim_heap)
@@ -612,6 +730,24 @@ class UnifiedScheduler:
                 t0_s = time.perf_counter()
                 _expand_term_opportunities(new_t)
                 t_sched += (time.perf_counter() - t0_s) * 1000.0
+
+        # If agenda exited early before trigger, run the unified complement wave now
+        if self.goal_directed_complement and not complement_ran and w.evaluated < w.limit and w.spent() < w.primitive_limit:
+            c_expr = _try_complement_wave()
+            if c_expr is not None:
+                return self._finish(c_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits + 1, queue_peak, t_sched, t_start, trace)
+
+        # Cycle 40: Autonomous higher-order abstraction selection & callable binding
+        if self.use_higher_order and self.lib is not None and domain == "number" and w.evaluated < w.limit and w.spent() < w.primitive_limit:
+            from concept.tokens.higher_order import bind_higher_order_autonomously
+            ho_expr, ho_trace = bind_higher_order_autonomously(
+                self.lib, self.domains, demos, names, w,
+                excluded=excluded, memo=self._memo, eval_max_depth=self.eval_max_depth,
+            )
+            if ho_expr is not None:
+                if ho_trace:
+                    trace.append({"kind": "higher_order_bound", **ho_trace, "hit": True})
+                return self._finish(ho_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace)
 
         return self._finish(None, False, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace)
 

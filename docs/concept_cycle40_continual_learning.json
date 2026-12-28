@@ -1,0 +1,100 @@
+{
+  "experiment": "cycle40_continual_learning",
+  "checkpoints": [
+    0,
+    10,
+    30,
+    100
+  ],
+  "seeds": [
+    7,
+    8,
+    9
+  ],
+  "summary": [
+    {
+      "condition": "A_fresh_residual",
+      "episodes": 0,
+      "mean_acc": 0.1667,
+      "mean_evals": 2394,
+      "mean_ops": 78390
+    },
+    {
+      "condition": "A_fresh_residual",
+      "episodes": 10,
+      "mean_acc": 0.1667,
+      "mean_evals": 2394,
+      "mean_ops": 78390
+    },
+    {
+      "condition": "A_fresh_residual",
+      "episodes": 30,
+      "mean_acc": 0.1667,
+      "mean_evals": 2394,
+      "mean_ops": 78390
+    },
+    {
+      "condition": "A_fresh_residual",
+      "episodes": 100,
+      "mean_acc": 0.1667,
+      "mean_evals": 2394,
+      "mean_ops": 78390
+    },
+    {
+      "condition": "B_cycle38_diversity",
+      "episodes": 0,
+      "mean_acc": 0.1667,
+      "mean_evals": 2394,
+      "mean_ops": 78390
+    },
+    {
+      "condition": "B_cycle38_diversity",
+      "episodes": 10,
+      "mean_acc": 1.0,
+      "mean_evals": 74,
+      "mean_ops": 2448
+    },
+    {
+      "condition": "B_cycle38_diversity",
+      "episodes": 30,
+      "mean_acc": 0.1111,
+      "mean_evals": 2356.7,
+      "mean_ops": 117036
+    },
+    {
+      "condition": "B_cycle38_diversity",
+      "episodes": 100,
+      "mean_acc": 0.4444,
+      "mean_evals": 1984.7,
+      "mean_ops": 100196
+    },
+    {
+      "condition": "C_cycle40_goal_complement",
+      "episodes": 0,
+      "mean_acc": 0.1667,
+      "mean_evals": 2394,
+      "mean_ops": 78390
+    },
+    {
+      "condition": "C_cycle40_goal_complement",
+      "episodes": 10,
+      "mean_acc": 1.0,
+      "mean_evals": 74,
+      "mean_ops": 2448
+    },
+    {
+      "condition": "C_cycle40_goal_complement",
+      "episodes": 30,
+      "mean_acc": 1.0,
+      "mean_evals": 454.7,
+      "mean_ops": 16524
+    },
+    {
+      "condition": "C_cycle40_goal_complement",
+      "episodes": 100,
+      "mean_acc": 1.0,
+      "mean_evals": 640.3,
+      "mean_ops": 27402
+    }
+  ]
+}

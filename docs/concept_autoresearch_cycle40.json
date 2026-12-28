@@ -1,0 +1,557 @@
+{
+  "cycle": 40,
+  "unified_tournament": {
+    "affine": {
+      "A_bwd_residual": {
+        "correct": 12,
+        "total": 12,
+        "candidates": 195,
+        "operations": 20376,
+        "ms": 52.45,
+        "retrieved": 160
+      },
+      "B_diversity": {
+        "correct": 12,
+        "total": 12,
+        "candidates": 195,
+        "operations": 20376,
+        "ms": 52.65,
+        "retrieved": 160
+      },
+      "C_standalone_pair": {
+        "correct": 12,
+        "total": 12,
+        "candidates": 309,
+        "operations": 13320,
+        "ms": 47.15,
+        "retrieved": 297
+      },
+      "D_integrated_complement": {
+        "correct": 12,
+        "total": 12,
+        "candidates": 195,
+        "operations": 20376,
+        "ms": 60.22,
+        "retrieved": 160
+      },
+      "D_without_left": {
+        "correct": 11,
+        "total": 12,
+        "candidates": 3382,
+        "operations": 356655,
+        "ms": 1018.7,
+        "retrieved": 768
+      },
+      "D_without_right": {
+        "correct": 12,
+        "total": 12,
+        "candidates": 3215,
+        "operations": 338870,
+        "ms": 887.73,
+        "retrieved": 768
+      }
+    },
+    "quadratic": {
+      "A_bwd_residual": {
+        "correct": 6,
+        "total": 12,
+        "candidates": 4030,
+        "operations": 205302,
+        "ms": 761.63,
+        "retrieved": 144
+      },
+      "B_diversity": {
+        "correct": 6,
+        "total": 12,
+        "candidates": 4030,
+        "operations": 205302,
+        "ms": 981.78,
+        "retrieved": 276
+      },
+      "C_standalone_pair": {
+        "correct": 12,
+        "total": 12,
+        "candidates": 282,
+        "operations": 14958,
+        "ms": 53.61,
+        "retrieved": 270
+      },
+      "D_integrated_complement": {
+        "correct": 12,
+        "total": 12,
+        "candidates": 944,
+        "operations": 34956,
+        "ms": 224.43,
+        "retrieved": 1356
+      },
+      "D_without_left": {
+        "correct": 6,
+        "total": 12,
+        "candidates": 4237,
+        "operations": 166870,
+        "ms": 897.69,
+        "retrieved": 1356
+      },
+      "D_without_right": {
+        "correct": 5,
+        "total": 12,
+        "candidates": 4256,
+        "operations": 167600,
+        "ms": 569.07,
+        "retrieved": 1356
+      }
+    }
+  },
+  "higher_order": {
+    "experiment": "cycle40_higher_order_tournament",
+    "schema_version": 32,
+    "serialized_bytes": 7604,
+    "discovered_count": 4,
+    "rows": [
+      {
+        "pattern": "parallel_diff_op_same_arg",
+        "discovered": true,
+        "constraints": [
+          "same_argument"
+        ],
+        "mdl": {
+          "raw_nodes": 14,
+          "template_nodes": 7,
+          "binding_nodes": 4,
+          "compressed_nodes": 11,
+          "nodes_saved": 3
+        },
+        "A_first_order": {
+          "ok": true,
+          "evals": 10,
+          "ops": 426
+        },
+        "C_supplied_tpl_auto_bind": {
+          "ok": true,
+          "evals": 37,
+          "ops": 6,
+          "method": "complement_lookup"
+        },
+        "E_full_autonomous": {
+          "ok": true,
+          "evals": 98,
+          "ops": 6,
+          "selected_ho": "tok:ho:f67f502ad7bcf8c360c3",
+          "bindings": {
+            "operation_0": "tok:learn:20d03638735b395b9692",
+            "operation_1": "tok:learn:9096b79ad9da89b67608"
+          },
+          "method": "complement_lookup"
+        },
+        "F_unified_scheduler_ho": {
+          "ok": true,
+          "evals": 10,
+          "ops": 426
+        }
+      },
+      {
+        "pattern": "parallel_same_op_diff_arg",
+        "discovered": true,
+        "constraints": [
+          "same_callable"
+        ],
+        "mdl": {
+          "raw_nodes": 14,
+          "template_nodes": 7,
+          "binding_nodes": 2,
+          "compressed_nodes": 9,
+          "nodes_saved": 5
+        },
+        "A_first_order": {
+          "ok": true,
+          "evals": 26,
+          "ops": 1624
+        },
+        "C_supplied_tpl_auto_bind": {
+          "ok": true,
+          "evals": 71,
+          "ops": 0,
+          "method": "repeated_callable_constraint"
+        },
+        "E_full_autonomous": {
+          "ok": true,
+          "evals": 131,
+          "ops": 30,
+          "selected_ho": "tok:ho:ffad11763d831c05f7af",
+          "bindings": {
+            "operation_0": "tok:learn:75fadec891c813d13199"
+          },
+          "method": "repeated_callable_constraint"
+        },
+        "F_unified_scheduler_ho": {
+          "ok": true,
+          "evals": 26,
+          "ops": 1624
+        }
+      },
+      {
+        "pattern": "compose_seq",
+        "discovered": true,
+        "constraints": [],
+        "mdl": {
+          "raw_nodes": 10,
+          "template_nodes": 5,
+          "binding_nodes": 4,
+          "compressed_nodes": 9,
+          "nodes_saved": 1
+        },
+        "A_first_order": {
+          "ok": true,
+          "evals": 68,
+          "ops": 3308
+        },
+        "C_supplied_tpl_auto_bind": {
+          "ok": true,
+          "evals": 81,
+          "ops": 0,
+          "method": "sequential_compose_bind"
+        },
+        "E_full_autonomous": {
+          "ok": true,
+          "evals": 81,
+          "ops": 0,
+          "selected_ho": "tok:ho:518197bf61783b48ca55",
+          "bindings": {
+            "operation_0": "tok:learn:75fadec891c813d13199",
+            "operation_1": "tok:learn:d8d70d751903bd56e0a2"
+          },
+          "method": "sequential_compose_bind"
+        },
+        "F_unified_scheduler_ho": {
+          "ok": true,
+          "evals": 68,
+          "ops": 3308
+        }
+      },
+      {
+        "pattern": "compose_self",
+        "discovered": true,
+        "constraints": [
+          [
+            "same_callable"
+          ]
+        ],
+        "mdl": {
+          "raw_nodes": 10,
+          "template_nodes": 5,
+          "binding_nodes": 2,
+          "compressed_nodes": 7,
+          "nodes_saved": 3
+        },
+        "A_first_order": {
+          "ok": true,
+          "evals": 95,
+          "ops": 5456
+        },
+        "C_supplied_tpl_auto_bind": {
+          "ok": true,
+          "evals": 39,
+          "ops": 0,
+          "method": "repeated_callable_compose"
+        },
+        "E_full_autonomous": {
+          "ok": true,
+          "evals": 49,
+          "ops": 0,
+          "selected_ho": "tok:ho:518197bf61783b48ca55",
+          "bindings": {
+            "operation_0": "tok:learn:46bc5c503134b802e603",
+            "operation_1": "tok:learn:46bc5c503134b802e603"
+          },
+          "method": "sequential_compose_bind"
+        },
+        "F_unified_scheduler_ho": {
+          "ok": true,
+          "evals": 95,
+          "ops": 5456
+        }
+      }
+    ],
+    "all_4_discovered": true,
+    "all_4_autonomous_ok": true
+  },
+  "branching_dag": {
+    "experiment": "cycle40_branching_dag",
+    "stages": {
+      "E": {
+        "token": "tok:learn:8c25c22e504aa3b3ae60",
+        "ms": 1.92,
+        "evals": 11,
+        "ops": 546
+      },
+      "F": {
+        "token": "tok:learn:5468dd6012c31a3f97bc",
+        "ms": 2.22,
+        "evals": 12,
+        "ops": 672
+      },
+      "G": {
+        "token": "tok:learn:7f153776b14dcd7e815e",
+        "ms": 9.55,
+        "evals": 14,
+        "ops": 978
+      },
+      "H": {
+        "token": "tok:learn:59a409c55377cbf4574e",
+        "ms": 8.45,
+        "evals": 15,
+        "ops": 1200
+      },
+      "I": {
+        "token": "tok:learn:669f652db5633c82ff98",
+        "ms": 8.95,
+        "evals": 15,
+        "ops": 1206
+      }
+    },
+    "causal_ablations_H": {
+      "complete": {
+        "ok": true,
+        "evals": 15,
+        "ops": 1200,
+        "calls": [
+          "tok:learn:515670a7208f7a9f58ab",
+          "tok:learn:5468dd6012c31a3f97bc",
+          "tok:learn:7f153776b14dcd7e815e",
+          "tok:learn:8c25c22e504aa3b3ae60",
+          "tok:learn:8d0caf0f056540e09efe",
+          "tok:learn:b7374956885ad0947d66",
+          "tok:learn:d6054ca82bbd0345ffdd"
+        ]
+      },
+      "fresh": {
+        "ok": false,
+        "evals": 400,
+        "ops": 13110,
+        "calls": []
+      },
+      "without_G": {
+        "ok": true,
+        "evals": 384,
+        "ops": 24820,
+        "calls": [
+          "tok:learn:515670a7208f7a9f58ab",
+          "tok:learn:5468dd6012c31a3f97bc",
+          "tok:learn:8c25c22e504aa3b3ae60",
+          "tok:learn:8d0caf0f056540e09efe",
+          "tok:learn:b7374956885ad0947d66",
+          "tok:learn:d6054ca82bbd0345ffdd"
+        ]
+      },
+      "without_A": {
+        "ok": false,
+        "evals": 400,
+        "ops": 24983,
+        "calls": []
+      },
+      "without_both": {
+        "ok": false,
+        "evals": 400,
+        "ops": 24983,
+        "calls": []
+      }
+    },
+    "persistence": {
+      "schema_version": 32,
+      "serialized_bytes": 8158,
+      "acquisition_ms": 103.76,
+      "serialize_ms": 2.13,
+      "restore_ms": 4.37,
+      "verify_ms": 0.44,
+      "all_9_verified_after_restore": true
+    }
+  },
+  "within_family_scaling": [
+    {
+      "library_size": 10,
+      "mode": "diversity_only",
+      "solved": true,
+      "evals": 11,
+      "ops": 336,
+      "retrieved": 20,
+      "ms": 3.27,
+      "used_both": true
+    },
+    {
+      "library_size": 10,
+      "mode": "goal_complement",
+      "solved": true,
+      "evals": 11,
+      "ops": 336,
+      "retrieved": 20,
+      "ms": 5.76,
+      "used_both": true
+    },
+    {
+      "library_size": 30,
+      "mode": "diversity_only",
+      "solved": false,
+      "evals": 400,
+      "ops": 20208,
+      "retrieved": 23,
+      "ms": 68.21,
+      "used_both": false
+    },
+    {
+      "library_size": 30,
+      "mode": "goal_complement",
+      "solved": true,
+      "evals": 74,
+      "ops": 2622,
+      "retrieved": 105,
+      "ms": 13.04,
+      "used_both": true
+    },
+    {
+      "library_size": 100,
+      "mode": "diversity_only",
+      "solved": false,
+      "evals": 400,
+      "ops": 20352,
+      "retrieved": 23,
+      "ms": 51.73,
+      "used_both": false
+    },
+    {
+      "library_size": 100,
+      "mode": "goal_complement",
+      "solved": true,
+      "evals": 145,
+      "ops": 6528,
+      "retrieved": 245,
+      "ms": 18.71,
+      "used_both": true
+    },
+    {
+      "library_size": 300,
+      "mode": "diversity_only",
+      "solved": false,
+      "evals": 400,
+      "ops": 20568,
+      "retrieved": 23,
+      "ms": 116.96,
+      "used_both": false
+    },
+    {
+      "library_size": 300,
+      "mode": "goal_complement",
+      "solved": true,
+      "evals": 131,
+      "ops": 5880,
+      "retrieved": 645,
+      "ms": 32.89,
+      "used_both": true
+    },
+    {
+      "library_size": 1000,
+      "mode": "diversity_only",
+      "solved": false,
+      "evals": 1200,
+      "ops": 66420,
+      "retrieved": 23,
+      "ms": 232.44,
+      "used_both": false
+    },
+    {
+      "library_size": 1000,
+      "mode": "goal_complement",
+      "solved": true,
+      "evals": 531,
+      "ops": 27480,
+      "retrieved": 2045,
+      "ms": 83.82,
+      "used_both": true
+    }
+  ],
+  "continual_learning": [
+    {
+      "condition": "A_fresh_residual",
+      "episodes": 0,
+      "mean_acc": 0.1667,
+      "mean_evals": 2394,
+      "mean_ops": 78390
+    },
+    {
+      "condition": "A_fresh_residual",
+      "episodes": 10,
+      "mean_acc": 0.1667,
+      "mean_evals": 2394,
+      "mean_ops": 78390
+    },
+    {
+      "condition": "A_fresh_residual",
+      "episodes": 30,
+      "mean_acc": 0.1667,
+      "mean_evals": 2394,
+      "mean_ops": 78390
+    },
+    {
+      "condition": "A_fresh_residual",
+      "episodes": 100,
+      "mean_acc": 0.1667,
+      "mean_evals": 2394,
+      "mean_ops": 78390
+    },
+    {
+      "condition": "B_cycle38_diversity",
+      "episodes": 0,
+      "mean_acc": 0.1667,
+      "mean_evals": 2394,
+      "mean_ops": 78390
+    },
+    {
+      "condition": "B_cycle38_diversity",
+      "episodes": 10,
+      "mean_acc": 1.0,
+      "mean_evals": 74,
+      "mean_ops": 2448
+    },
+    {
+      "condition": "B_cycle38_diversity",
+      "episodes": 30,
+      "mean_acc": 0.1111,
+      "mean_evals": 2356.7,
+      "mean_ops": 117036
+    },
+    {
+      "condition": "B_cycle38_diversity",
+      "episodes": 100,
+      "mean_acc": 0.4444,
+      "mean_evals": 1984.7,
+      "mean_ops": 100196
+    },
+    {
+      "condition": "C_cycle40_goal_complement",
+      "episodes": 0,
+      "mean_acc": 0.1667,
+      "mean_evals": 2394,
+      "mean_ops": 78390
+    },
+    {
+      "condition": "C_cycle40_goal_complement",
+      "episodes": 10,
+      "mean_acc": 1.0,
+      "mean_evals": 74,
+      "mean_ops": 2448
+    },
+    {
+      "condition": "C_cycle40_goal_complement",
+      "episodes": 30,
+      "mean_acc": 1.0,
+      "mean_evals": 454.7,
+      "mean_ops": 16524
+    },
+    {
+      "condition": "C_cycle40_goal_complement",
+      "episodes": 100,
+      "mean_acc": 1.0,
+      "mean_evals": 640.3,
+      "mean_ops": 27402
+    }
+  ]
+}

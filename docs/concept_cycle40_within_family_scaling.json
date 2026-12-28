@@ -1,0 +1,105 @@
+{
+  "experiment": "cycle40_within_family_scaling",
+  "rows": [
+    {
+      "library_size": 10,
+      "mode": "diversity_only",
+      "solved": true,
+      "evals": 11,
+      "ops": 336,
+      "retrieved": 20,
+      "ms": 3.27,
+      "used_both": true
+    },
+    {
+      "library_size": 10,
+      "mode": "goal_complement",
+      "solved": true,
+      "evals": 11,
+      "ops": 336,
+      "retrieved": 20,
+      "ms": 5.76,
+      "used_both": true
+    },
+    {
+      "library_size": 30,
+      "mode": "diversity_only",
+      "solved": false,
+      "evals": 400,
+      "ops": 20208,
+      "retrieved": 23,
+      "ms": 68.21,
+      "used_both": false
+    },
+    {
+      "library_size": 30,
+      "mode": "goal_complement",
+      "solved": true,
+      "evals": 74,
+      "ops": 2622,
+      "retrieved": 105,
+      "ms": 13.04,
+      "used_both": true
+    },
+    {
+      "library_size": 100,
+      "mode": "diversity_only",
+      "solved": false,
+      "evals": 400,
+      "ops": 20352,
+      "retrieved": 23,
+      "ms": 51.73,
+      "used_both": false
+    },
+    {
+      "library_size": 100,
+      "mode": "goal_complement",
+      "solved": true,
+      "evals": 145,
+      "ops": 6528,
+      "retrieved": 245,
+      "ms": 18.71,
+      "used_both": true
+    },
+    {
+      "library_size": 300,
+      "mode": "diversity_only",
+      "solved": false,
+      "evals": 400,
+      "ops": 20568,
+      "retrieved": 23,
+      "ms": 116.96,
+      "used_both": false
+    },
+    {
+      "library_size": 300,
+      "mode": "goal_complement",
+      "solved": true,
+      "evals": 131,
+      "ops": 5880,
+      "retrieved": 645,
+      "ms": 32.89,
+      "used_both": true
+    },
+    {
+      "library_size": 1000,
+      "mode": "diversity_only",
+      "solved": false,
+      "evals": 1200,
+      "ops": 66420,
+      "retrieved": 23,
+      "ms": 232.44,
+      "used_both": false
+    },
+    {
+      "library_size": 1000,
+      "mode": "goal_complement",
+      "solved": true,
+      "evals": 531,
+      "ops": 27480,
+      "retrieved": 2045,
+      "ms": 83.82,
+      "used_both": true
+    }
+  ]
+}
