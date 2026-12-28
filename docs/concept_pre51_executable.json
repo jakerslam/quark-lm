@@ -1,0 +1,273 @@
+{
+  "exact": {
+    "original": {
+      "bytes": 2524,
+      "nodes": 10,
+      "rewrite_ns": 500,
+      "restore_ns": [
+        294167,
+        295167,
+        408792,
+        279541,
+        278541
+      ],
+      "execution_ns": [
+        226958,
+        226250,
+        216834,
+        221833,
+        223417
+      ],
+      "primitives": 60,
+      "calls": 25,
+      "helper_hits": 0,
+      "ids": {
+        "p0": "tok:learn:542dbd5f8e7806313345",
+        "p1": "tok:learn:494fae2fe8a454d491b9",
+        "p2": "tok:learn:f26fe4ff28904318d158",
+        "p3": "tok:learn:a1fde9f767df49b538b7"
+      },
+      "native_missing": [],
+      "helpers": {},
+      "rollback_checked": false,
+      "acquisition_ns": [
+        4967542,
+        4946792,
+        5655459
+      ],
+      "new_token": "tok:learn:c7555be17015ca529024",
+      "evaluated": 63,
+      "search_ops": 1382,
+      "program": "MUL(ADD(CALL('tok:learn:a1fde9f767df49b538b7', VAR('x')), CONST(2)), VAR('x'))"
+    },
+    "source_only": {
+      "bytes": 3012,
+      "nodes": 17,
+      "rewrite_ns": 690000,
+      "restore_ns": [
+        629458,
+        356000,
+        375041,
+        580750,
+        353750
+      ],
+      "execution_ns": [
+        218708,
+        456167,
+        227917,
+        222959,
+        225166
+      ],
+      "primitives": 60,
+      "calls": 25,
+      "helper_hits": 0,
+      "ids": {
+        "p0": "tok:learn:542dbd5f8e7806313345",
+        "p1": "tok:learn:494fae2fe8a454d491b9",
+        "p2": "tok:learn:f26fe4ff28904318d158",
+        "p3": "tok:learn:a1fde9f767df49b538b7"
+      },
+      "native_missing": [],
+      "helpers": {
+        "tok:distill:4a35011994f5bafe0157": "MUL(?x, ?x)",
+        "tok:distill:f281725d38f6d2346bd6": "ADD(?x, ?x)"
+      },
+      "rollback_checked": false,
+      "acquisition_ns": [
+        6243791,
+        6180459,
+        8029000
+      ],
+      "new_token": "tok:learn:81a66afdbb13367077b0",
+      "evaluated": 70,
+      "search_ops": 2439,
+      "program": "MUL(ADD(CALL('tok:distill:4a35011994f5bafe0157', VAR('x')), CONST(1)), VAR('x'))"
+    },
+    "executable": {
+      "bytes": 3082,
+      "nodes": 19,
+      "rewrite_ns": 353125,
+      "restore_ns": [
+        406209,
+        401500,
+        440750,
+        410375,
+        581250
+      ],
+      "execution_ns": [
+        321459,
+        597542,
+        322250,
+        316792,
+        319791
+      ],
+      "primitives": 60,
+      "calls": 60,
+      "helper_hits": 35,
+      "ids": {
+        "p0": "tok:learn:542dbd5f8e7806313345",
+        "p1": "tok:learn:494fae2fe8a454d491b9",
+        "p2": "tok:learn:f26fe4ff28904318d158",
+        "p3": "tok:learn:a1fde9f767df49b538b7"
+      },
+      "native_missing": [
+        "p0",
+        "p1",
+        "p3"
+      ],
+      "helpers": {
+        "tok:distill:4a35011994f5bafe0157": "MUL(?x, ?x)",
+        "tok:distill:f281725d38f6d2346bd6": "ADD(?x, ?x)"
+      },
+      "rollback_checked": true,
+      "acquisition_ns": [
+        6707708,
+        8478459,
+        9081834
+      ],
+      "new_token": "tok:learn:81a66afdbb13367077b0",
+      "evaluated": 70,
+      "search_ops": 2416,
+      "program": "MUL(ADD(CALL('tok:distill:4a35011994f5bafe0157', VAR('x')), CONST(1)), VAR('x'))"
+    }
+  },
+  "parameterized": {
+    "original": {
+      "bytes": 3613,
+      "nodes": 25,
+      "rewrite_ns": 542,
+      "restore_ns": [
+        533833,
+        835208,
+        535500,
+        521250,
+        685500
+      ],
+      "execution_ns": [
+        413250,
+        416958,
+        415708,
+        410209,
+        410208
+      ],
+      "primitives": 120,
+      "calls": 30,
+      "helper_hits": 0,
+      "ids": {
+        "p2": "tok:learn:f6f830cdf41d994b9c09",
+        "p3": "tok:learn:f9a08ea5134824564c24",
+        "p4": "tok:learn:3d2f0bbc572235cf3059",
+        "p5": "tok:learn:a0ab4f582851c9d6a871",
+        "p6": "tok:learn:d8bf5271f40d0e709b11",
+        "p7": "tok:learn:e3bb8fdeefbea6f6a083"
+      },
+      "native_missing": [],
+      "helpers": {},
+      "rollback_checked": false,
+      "acquisition_ns": [
+        14031250,
+        15512458,
+        14373375
+      ],
+      "new_token": "tok:learn:edaf52c829488408d99a",
+      "evaluated": 200,
+      "search_ops": 6324,
+      "program": "ADD(MUL(MUL(VAR('x'), VAR('x')), VAR('x')), VAR('x'))"
+    },
+    "source_only": {
+      "bytes": 4137,
+      "nodes": 43,
+      "rewrite_ns": 601791,
+      "restore_ns": [
+        624834,
+        866625,
+        701167,
+        858833,
+        1500667
+      ],
+      "execution_ns": [
+        411792,
+        840542,
+        412958,
+        409833,
+        415958
+      ],
+      "primitives": 120,
+      "calls": 30,
+      "helper_hits": 0,
+      "ids": {
+        "p2": "tok:learn:f6f830cdf41d994b9c09",
+        "p3": "tok:learn:f9a08ea5134824564c24",
+        "p4": "tok:learn:3d2f0bbc572235cf3059",
+        "p5": "tok:learn:a0ab4f582851c9d6a871",
+        "p6": "tok:learn:d8bf5271f40d0e709b11",
+        "p7": "tok:learn:e3bb8fdeefbea6f6a083"
+      },
+      "native_missing": [],
+      "helpers": {
+        "tok:rec:88b318bed804d7b5d942": "ADD(MUL(ADD(?p0, ?parameter_0), ADD(?p0, ?parameter_0)), ?p0)"
+      },
+      "rollback_checked": false,
+      "acquisition_ns": [
+        22674792,
+        23709333,
+        21300000
+      ],
+      "new_token": "tok:learn:edaf52c829488408d99a",
+      "evaluated": 286,
+      "search_ops": 9156,
+      "program": "ADD(MUL(MUL(VAR('x'), VAR('x')), VAR('x')), VAR('x'))"
+    },
+    "executable": {
+      "bytes": 4151,
+      "nodes": 43,
+      "rewrite_ns": 655667,
+      "restore_ns": [
+        1684666,
+        719209,
+        1311291,
+        719375,
+        1423584
+      ],
+      "execution_ns": [
+        496000,
+        558500,
+        887458,
+        934250,
+        639959
+      ],
+      "primitives": 120,
+      "calls": 60,
+      "helper_hits": 30,
+      "ids": {
+        "p2": "tok:learn:f6f830cdf41d994b9c09",
+        "p3": "tok:learn:f9a08ea5134824564c24",
+        "p4": "tok:learn:3d2f0bbc572235cf3059",
+        "p5": "tok:learn:a0ab4f582851c9d6a871",
+        "p6": "tok:learn:d8bf5271f40d0e709b11",
+        "p7": "tok:learn:e3bb8fdeefbea6f6a083"
+      },
+      "native_missing": [
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7"
+      ],
+      "helpers": {
+        "tok:rec:88b318bed804d7b5d942": "ADD(MUL(ADD(?p0, ?parameter_0), ADD(?p0, ?parameter_0)), ?p0)"
+      },
+      "rollback_checked": true,
+      "acquisition_ns": [
+        23988250,
+        25721292,
+        24793291
+      ],
+      "new_token": "tok:learn:edaf52c829488408d99a",
+      "evaluated": 314,
+      "search_ops": 9288,
+      "program": "ADD(MUL(MUL(VAR('x'), VAR('x')), VAR('x')), VAR('x'))"
+    }
+  }
+}
