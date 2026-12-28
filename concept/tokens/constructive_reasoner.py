@@ -480,6 +480,46 @@ class ConsolidatingLearner:
             return n
         return (domain,len(names),"structure",rename(expanded))
 
+    def _restore_verified_original_aliases(self, *, incremental=False):
+        """Restore deduplication aliases for verified rewritten tokens using persisted promotion events.
+
+        Never infers ownership from provenance strings and never overwrites an existing direct key.
+        """
+        if not self.events:
+            return 0
+        added = 0
+        for ev in self.events:
+            if not isinstance(ev, dict) or ev.get("kind") != "promoted":
+                continue
+            sid = ev.get("source")
+            tid = ev.get("token")
+            if sid not in self.graph.sources or tid not in self.graph.lib.tokens:
+                continue
+            src = self.graph.sources[sid]
+            tok = self.graph.lib.tokens[tid]
+            if self.graph.domains.get(tid) != src.domain:
+                continue
+            if any(t not in ("number", "bool") for _, t in tok.template.variables_typed()):
+                continue
+            if src.original == tok.template:
+                continue
+            try:
+                orig_vars = {n for n, t in src.original.variables_typed() if t in ("number", "bool")}
+                if not orig_vars.issubset(set(tok.param_names)):
+                    continue
+                if self.graph.expand(src.original) != self.graph.expand(tok.template):
+                    continue
+                if incremental:
+                    key = self._canonical_dag_key(src.original, tok.param_names, src.domain)
+                else:
+                    key = self.implementation_key(src.original, tok.param_names, src.domain)
+                if key not in self.implementations:
+                    self.implementations[key] = tid
+                    added += 1
+            except (ValueError, KeyError, TypeError):
+                continue
+        return added
+
     def rebuild_implementations(self, *, incremental=False):
         self.implementations = {}
         for tid,tok in self.graph.lib.tokens.items():
@@ -492,6 +532,7 @@ class ConsolidatingLearner:
                 self.implementations.setdefault(key,tid)
             except (ValueError,KeyError,TypeError):
                 continue
+        self._restore_verified_original_aliases(incremental=incremental)
 
     def serialize(self):
         """Persist complete learner state using the lossless Cycle 31.1 canonical DAG format (schema v32)."""
@@ -536,6 +577,7 @@ class ConsolidatingLearner:
                 learner.seconds = metadata["seconds"]
                 learner.costs = metadata["costs"]
                 learner.index_seconds = metadata["index_seconds"]
+                learner._restore_verified_original_aliases(incremental=incremental)
             return learner
         if "active" in raw and "archive" in raw:
             # Explicit legacy Cycle 30 migration path

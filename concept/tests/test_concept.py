@@ -2060,6 +2060,35 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertFalse(ut["calibration"]["dbl"]["keep_active"])
         self.assertLess(ut["confirmation"]["utility_pruned"]["ops"], ut["confirmation"]["all_active"]["ops"])
 
+    def test_autoresearch_cycle51_activation_and_alias_persistence(self) -> None:
+        from concept.benchmarks.autoresearch_cycle51 import (
+            run_activation_tournament,
+            run_alias_persistence_audit,
+            run_exclusion_separation_audit,
+        )
+
+        # 1. Rewritten executable deduplication aliases survive native serialize/restore
+        ap = run_alias_persistence_audit()
+        self.assertTrue(ap["exact"]["ok"])
+        self.assertEqual(ap["exact"]["native_missing_after_restore"], [])
+        self.assertTrue(ap["parameterized"]["ok"])
+        self.assertEqual(ap["parameterized"]["native_missing_after_restore"], [])
+
+        # 2. Three-way exclusion separation: hard exclude propagates transitively; search deactivation keeps dep executable
+        ex = run_exclusion_separation_audit()
+        self.assertTrue(ex["parent_blocked_on_hard_exclude"])
+        self.assertTrue(ex["parent_used_and_child_executed_when_deactivated"])
+
+        # 3. Resumable in-place expansion recovers rare capability & preserves explored state
+        tourn = run_activation_tournament()["summary"]
+        e_res = tourn["E_resumable_expand"]
+        a_all = tourn["A_all_active"]
+        self.assertEqual(e_res["verified"], a_all["verified"])
+        self.assertTrue(e_res["rare_shift_ok"])
+        self.assertGreater(e_res["expansions"], 0)
+        self.assertGreater(e_res["preserved_seen_exprs"], 0)
+        self.assertLess(e_res["total_ops"], a_all["total_ops"])
+
 
 if __name__ == "__main__":
     unittest.main()

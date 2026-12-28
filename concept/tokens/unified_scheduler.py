@@ -126,6 +126,7 @@ class SchedulerMetrics:
     max_call_nesting: int
     acquired_to_acquired: bool
     trace: list[dict[str, Any]] = field(default_factory=list)
+    activation_stats: dict[str, Any] = field(default_factory=dict)
 
 
 class UnifiedScheduler:
@@ -262,6 +263,10 @@ class UnifiedScheduler:
         domain: str = "number",
         work: Work | None = None,
         excluded: frozenset[str] = frozenset(),
+        deactivated: frozenset[str] = frozenset(),
+        resumable_activation: bool = False,
+        expand_after_evals: int = 80,
+        expand_after_ops: int = 20000,
     ) -> tuple[E | None, SchedulerMetrics]:
         t_start = time.perf_counter()
         t_sched = 0.0
@@ -281,6 +286,20 @@ class UnifiedScheduler:
                 return True
             return any(blocked(d, seen | {tid}) for d in self.lib.tokens[tid].dependencies if d in self.lib.tokens)
 
+        # Cycle 51: Separate hard `excluded` (transitive) from `deactivated`
+        # (non-transitive: token remains executable as a dependency of active tokens,
+        # excluded only from exploratory candidate generation).
+        active_deactivated: set[str] = set(deactivated)
+        def search_eligible(tid: str) -> bool:
+            return tid not in active_deactivated and not blocked(tid)
+
+        total_domain_tokens = 0
+        if self.lib is not None:
+            total_domain_tokens = sum(
+                1 for tid in self.lib.tokens
+                if self.domains.get(tid) == domain and not blocked(tid)
+            )
+
         # 1. Selective retrieval (index + stable acquisition_order reserve)
         ids: list[str] = []
         if self.lib is not None:
@@ -296,28 +315,37 @@ class UnifiedScheduler:
                     src_order = self.acquisition_order if self.acquisition_order else list(self.lib.tokens)
                     recent = [
                         tid for tid in reversed(src_order)
-                        if tid in self.lib.tokens and self.domains.get(tid) == domain and not blocked(tid)
+                        if tid in self.lib.tokens and self.domains.get(tid) == domain and search_eligible(tid)
                     ]
                     ids.extend(recent[:self.recent_reserve])
                 ids = list(dict.fromkeys(ids))
             else:
-                ids = [tid for tid in sorted(self.lib.tokens) if self.domains.get(tid) == domain and not blocked(tid)]
+                ids = [tid for tid in sorted(self.lib.tokens) if self.domains.get(tid) == domain and search_eligible(tid)]
+        ids = [tid for tid in ids if search_eligible(tid)]
         w.retrieved_ids = list(ids)
 
         unary_toks: list[tuple[str, int]] = []
         binary_toks: list[tuple[str, int]] = []
         inverses: list[tuple[str, Fraction, Fraction, int]] = []
         inv_derivations = 0
-        if self.lib is not None:
-            for tid in ids:
-                if self.domains.get(tid) != domain or blocked(tid):
+        registered_search_ids: set[str] = set()
+
+        def _register_tokens(tids: list[str]) -> list[tuple[str, int]]:
+            nonlocal inv_derivations
+            new_unary: list[tuple[str, int]] = []
+            if self.lib is None:
+                return new_unary
+            for tid in tids:
+                if tid in registered_search_ids or self.domains.get(tid) != domain or not search_eligible(tid):
                     continue
+                registered_search_ids.add(tid)
                 tok = self.lib.tokens[tid]
                 if any(t == "callable" for _, t in tok.template.variables_typed()):
                     continue
                 ec = expanded_op_cost(tok.template, self.lib, _memo=self._cost_memo)
                 if len(tok.param_names) == 1:
                     unary_toks.append((tid, ec))
+                    new_unary.append((tid, ec))
                     if domain == "number":
                         inv_derivations += 1
                         lin = _derive_linear_inverse(tid, self.lib)
@@ -325,6 +353,24 @@ class UnifiedScheduler:
                             inverses.append((tid, lin[0], lin[1], ec))
                 elif len(tok.param_names) == 2:
                     binary_toks.append((tid, ec))
+            return new_unary
+
+        _register_tokens(ids)
+        activation_stats: dict[str, Any] = {
+            "total_available": total_domain_tokens,
+            "initially_active": len(registered_search_ids),
+            "initially_deactivated": sum(
+                1 for tid in active_deactivated
+                if self.lib is not None and tid in self.lib.tokens
+                and self.domains.get(tid) == domain and not blocked(tid)
+            ),
+            "expansions": 0,
+            "later_activated": 0,
+            "preserved_bank_terms": 0,
+            "preserved_seen_exprs": 0,
+            "repeated_work_avoided": 0,
+            "resumable": resumable_activation,
+        }
 
         # 2. Dynamic forward bank with EXPLICIT admission outcomes (Finding C!)
         bank_by_vals: dict[tuple[Any, ...], list[Term]] = {}
@@ -483,7 +529,7 @@ class UnifiedScheduler:
             if self.property_index is not None and domain == "number" and names:
                 for vname in names:
                     match, pstats = self.property_index.find_poly_pair(
-                        demos, vname, excluded=excluded, blocked_fn=blocked,
+                        demos, vname, excluded=excluded, blocked_fn=lambda tid: not search_eligible(tid),
                     )
                     w.retrieved += pstats["index_entries_examined"]
                     inv_execs += pstats["complement_lookups"]
@@ -526,7 +572,7 @@ class UnifiedScheduler:
             for tid in all_eligible:
                 if w.evaluated >= w.limit or w.spent() >= w.primitive_limit:
                     break
-                if self.domains.get(tid) != domain or blocked(tid):
+                if self.domains.get(tid) != domain or not search_eligible(tid):
                     continue
                 tok = self.lib.tokens.get(tid)
                 if tok is None or len(tok.param_names) != 1 or tok.epistemic_status != "validated":
@@ -624,17 +670,65 @@ class UnifiedScheduler:
                 return ho_expr
             return None
 
+        def _expand_deactivated_in_place() -> bool:
+            """Cycle 51: Resumable requirement-driven expansion.
+
+            Preserves `bank_by_vals`, `seen_exprs`, `goal_parents`, `terms_list`,
+            `prim_heap`, `acq_heap`, `_memo`, and remaining `Work` budget — NO restart!
+            """
+            if not resumable_activation or not active_deactivated or self.lib is None:
+                return False
+            pending_tids = sorted(
+                tid for tid in active_deactivated
+                if tid in self.lib.tokens and self.domains.get(tid) == domain and not blocked(tid)
+            )
+            active_deactivated.clear()
+            if not pending_tids:
+                return False
+            new_unary = _register_tokens(pending_tids)
+            for tid in pending_tids:
+                if tid not in ids:
+                    ids.append(tid)
+                if tid not in w.retrieved_ids:
+                    w.retrieved_ids.append(tid)
+            activation_stats["expansions"] += 1
+            activation_stats["later_activated"] += len(new_unary) + sum(
+                1 for tid in pending_tids
+                if tid in self.lib.tokens and len(self.lib.tokens[tid].param_names) == 2
+            )
+            activation_stats["preserved_bank_terms"] = len(terms_list)
+            activation_stats["preserved_seen_exprs"] = len(seen_exprs)
+            activation_stats["repeated_work_avoided"] = len(seen_exprs)
+            # Enqueue only NEWLY activated unary/binary calls onto the EXISTING acq_heap
+            existing_terms = list(leaves) + [t for t in terms_list if t.depth > 0][:12]
+            for tid, ec in new_unary:
+                for t in existing_terms:
+                    p = 1 if t.depth == 0 else (ec + t.cost if self.policy != "fixed_interleave" else t.depth + 1)
+                    p += self._stat_bonus(tid)
+                    _push("acquired_call", p, t.depth + 1, (tid, (t,)))
+            if domain == "number" and inverses:
+                _push("backward_goal", 1, 0, (target, 0))
+            return True
+
         step_idx = 0
         inv_execs = 0
-        while (prim_heap or acq_heap) and w.evaluated < w.limit and w.spent() < w.primitive_limit:
+        expanded_once = False
+        while w.evaluated < w.limit and w.spent() < w.primitive_limit:
+            if resumable_activation and not expanded_once and active_deactivated:
+                if (not prim_heap and not acq_heap) or w.evaluated >= expand_after_evals or w.spent() >= expand_after_ops:
+                    if _expand_deactivated_in_place():
+                        expanded_once = True
+                        complement_ran = False
+            if not prim_heap and not acq_heap:
+                break
             if self.use_higher_order and not ho_ran and w.evaluated >= ho_trigger:
                 h_expr = _try_ho_wave()
                 if h_expr is not None:
-                    return self._finish(h_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace)
+                    return self._finish(h_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace, activation_stats)
             if self.goal_directed_complement and not complement_ran and w.evaluated >= complement_trigger:
                 c_expr = _try_complement_wave()
                 if c_expr is not None:
-                    return self._finish(c_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits + 1, queue_peak, t_sched, t_start, trace)
+                    return self._finish(c_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits + 1, queue_peak, t_sched, t_start, trace, activation_stats)
             t0_s = time.perf_counter()
             if self.policy == "fixed_interleave":
                 use_acq = (step_idx % 2 == 1 and bool(acq_heap)) or (not prim_heap)
@@ -788,14 +882,14 @@ class UnifiedScheduler:
         if self.goal_directed_complement and not complement_ran and w.evaluated < w.limit and w.spent() < w.primitive_limit:
             c_expr = _try_complement_wave()
             if c_expr is not None:
-                return self._finish(c_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits + 1, queue_peak, t_sched, t_start, trace)
+                return self._finish(c_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits + 1, queue_peak, t_sched, t_start, trace, activation_stats)
 
         # Cycle 40/41: If agenda exited early before trigger, run HO wave once
         h_expr = _try_ho_wave()
         if h_expr is not None:
-            return self._finish(h_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace)
+            return self._finish(h_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace, activation_stats)
 
-        return self._finish(None, False, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace)
+        return self._finish(None, False, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace, activation_stats)
 
     def _finish(
         self,
@@ -812,6 +906,7 @@ class UnifiedScheduler:
         sched_ms: float,
         t_start: float,
         trace: list[dict[str, Any]],
+        activation_stats: dict[str, Any] | None = None,
     ) -> tuple[E | None, SchedulerMetrics]:
         calls, max_nest, a2a = _call_stats(expr)
         return expr, SchedulerMetrics(
@@ -834,4 +929,5 @@ class UnifiedScheduler:
             max_call_nesting=max_nest,
             acquired_to_acquired=a2a,
             trace=trace,
+            activation_stats=activation_stats or {},
         )

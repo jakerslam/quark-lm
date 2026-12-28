@@ -35,3 +35,11 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Cycle 52:** Intelligence Extraction & Reconstruction (dependency-complete specialist subgraphs).
 - **Cycle 53:** Architectural Distillation (Astra-led consolidation & simplification).
 - **Cycle 54+:** Predictive & Self-Directed Intelligence (state-transition prediction, autonomous experimentation).
+
+## Cycle 51 Additions — Activation, Continuation & Identity
+
+- **Availability vs. exploratory search participation:** Three distinct states govern every token: (1) hard `excluded` (transitive authorization/invalidation block), (2) search `deactivated` (excluded from exploratory candidate generation, still executable as a dependency of active tokens), and (3) temporary irrelevance (eligible for later in-place expansion).
+- **Resumable requirement-driven activation:** Expanding active intelligence must preserve valid search state (`bank_by_vals`, `seen_exprs`, `goal_parents`, `prim_heap`, `acq_heap`, `_memo`, and remaining `Work` budget) instead of restarting search under a fresh slice.
+- **Semantic identity vs. executable representation:** Rewritten executable roots must retain verified deduplication aliases keyed by original canonical signatures across native `serialize()`/`restore()`, backed by explicit promotion evidence and exact `expand()` equality checks — never inferred from provenance strings.
+- **Minimum sufficient activation is scale-conditional:** On tiny libraries where all-active succeeds cheaply, gating tokens before expansion can *increase* total charged work (`5,023 → 11,100` ops in the 3×4 stream). Selective resumable activation earns its keep when distractors inflate exploratory search or when rare capabilities must be recovered without dropping accuracy.
+

@@ -1,0 +1,767 @@
+{
+  "cycle": 51,
+  "alias_persistence": {
+    "exact": {
+      "total_roots": 4,
+      "native_missing_after_restore": [],
+      "ok": true
+    },
+    "parameterized": {
+      "total_roots": 6,
+      "native_missing_after_restore": [],
+      "ok": true
+    }
+  },
+  "exclusion_separation": {
+    "parent": "tok:learn:02ea21d53b306593ef5f",
+    "child": "tok:learn:ea12e9c79379613ec69d",
+    "hard_excluded_child": {
+      "ok": true,
+      "program": "ADD(MUL(VAR('x'), VAR('x')), CONST(1))",
+      "calls_executed": [],
+      "retrieved_ids": [],
+      "ops": 160
+    },
+    "search_deactivated_child": {
+      "ok": true,
+      "program": "CALL('tok:learn:02ea21d53b306593ef5f', VAR('x'))",
+      "calls_executed": [
+        "tok:learn:02ea21d53b306593ef5f",
+        "tok:learn:ea12e9c79379613ec69d"
+      ],
+      "retrieved_ids": [
+        "tok:learn:02ea21d53b306593ef5f"
+      ],
+      "ops": 10
+    },
+    "parent_blocked_on_hard_exclude": true,
+    "parent_used_and_child_executed_when_deactivated": true
+  },
+  "activation_tournament": {
+    "ids": {
+      "sq": "tok:learn:ea12e9c79379613ec69d",
+      "dbl": "tok:learn:e8365915a7fe2d41fb6a",
+      "rat": "tok:learn:16473d89a8250382b2df"
+    },
+    "summary": {
+      "A_all_active": {
+        "verified": 6,
+        "total": 7,
+        "total_evals": 635,
+        "total_ops": 31171,
+        "median_ms": 4.353,
+        "expansions": 0,
+        "preserved_seen_exprs": 0,
+        "rare_shift_ok": true,
+        "rare_shift_ops": 165
+      },
+      "B_static_filter": {
+        "verified": 5,
+        "total": 7,
+        "total_evals": 984,
+        "total_ops": 23435,
+        "median_ms": 3.119,
+        "expansions": 0,
+        "preserved_seen_exprs": 0,
+        "rare_shift_ok": false,
+        "rare_shift_ops": 9816
+      },
+      "C_goal_no_expand": {
+        "verified": 5,
+        "total": 7,
+        "total_evals": 984,
+        "total_ops": 23440,
+        "median_ms": 4.476,
+        "expansions": 0,
+        "preserved_seen_exprs": 0,
+        "rare_shift_ok": false,
+        "rare_shift_ops": 9816
+      },
+      "D_restart_expand": {
+        "verified": 6,
+        "total": 7,
+        "total_evals": 672,
+        "total_ops": 25813,
+        "median_ms": 3.581,
+        "expansions": 2,
+        "preserved_seen_exprs": 0,
+        "rare_shift_ok": true,
+        "rare_shift_ops": 2151
+      },
+      "E_resumable_expand": {
+        "verified": 6,
+        "total": 7,
+        "total_evals": 666,
+        "total_ops": 24824,
+        "median_ms": 3.332,
+        "expansions": 2,
+        "preserved_seen_exprs": 160,
+        "rare_shift_ok": true,
+        "rare_shift_ops": 2016
+      },
+      "F_oracle": {
+        "verified": 6,
+        "total": 7,
+        "total_evals": 591,
+        "total_ops": 14380,
+        "median_ms": 3.287,
+        "expansions": 0,
+        "preserved_seen_exprs": 0,
+        "rare_shift_ok": true,
+        "rare_shift_ops": 30
+      }
+    },
+    "detail": {
+      "A_all_active": {
+        "cubic": {
+          "ok": true,
+          "program": "MUL(ADD(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CONST(1)), VAR('x'))",
+          "evals": 72,
+          "ops": 3114,
+          "ms": 10.2095,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "sixth": {
+          "ok": false,
+          "program": null,
+          "evals": 400,
+          "ops": 22405,
+          "ms": 40.8611,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "quadratic": {
+          "ok": true,
+          "program": "CALL('tok:learn:e8365915a7fe2d41fb6a', ADD(DIV(CONST(3), CONST(2)), MUL(VAR('x'), VAR('x'))))",
+          "evals": 56,
+          "ops": 2028,
+          "ms": 5.6124,
+          "calls": [
+            "tok:learn:e8365915a7fe2d41fb6a"
+          ],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "mixed": {
+          "ok": true,
+          "program": "ADD(MUL(CONST(3), VAR('x')), MUL(VAR('x'), VAR('x')))",
+          "evals": 54,
+          "ops": 1914,
+          "ms": 4.3525,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "linear": {
+          "ok": true,
+          "program": "ADD(SUB(VAR('x'), CONST(1)), ADD(VAR('x'), VAR('x')))",
+          "evals": 10,
+          "ops": 235,
+          "ms": 0.6311,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "rational": {
+          "ok": true,
+          "program": "DIV(CONST(1), ADD(CONST(2), VAR('x')))",
+          "evals": 35,
+          "ops": 1310,
+          "ms": 2.7352,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "rare_shift_recovery": {
+          "ok": true,
+          "program": "ADD(CALL('tok:learn:16473d89a8250382b2df', VAR('x')), CONST(1))",
+          "evals": 8,
+          "ops": 165,
+          "ms": 0.5364,
+          "calls": [
+            "tok:learn:16473d89a8250382b2df"
+          ],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        }
+      },
+      "B_static_filter": {
+        "cubic": {
+          "ok": true,
+          "program": "MUL(ADD(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CONST(1)), VAR('x'))",
+          "evals": 50,
+          "ops": 1061,
+          "ms": 3.1193,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "sixth": {
+          "ok": false,
+          "program": null,
+          "evals": 400,
+          "ops": 9816,
+          "ms": 31.8679,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "quadratic": {
+          "ok": true,
+          "program": "ADD(ADD(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CONST(2)), ADD(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CONST(1)))",
+          "evals": 51,
+          "ops": 1086,
+          "ms": 3.6049,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "mixed": {
+          "ok": true,
+          "program": "ADD(MUL(CONST(3), VAR('x')), MUL(VAR('x'), VAR('x')))",
+          "evals": 46,
+          "ops": 931,
+          "ms": 2.7596,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "linear": {
+          "ok": true,
+          "program": "ADD(SUB(VAR('x'), CONST(1)), ADD(VAR('x'), VAR('x')))",
+          "evals": 8,
+          "ops": 95,
+          "ms": 0.3336,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "rational": {
+          "ok": true,
+          "program": "DIV(CONST(1), ADD(CONST(2), VAR('x')))",
+          "evals": 29,
+          "ops": 630,
+          "ms": 1.6478,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "rare_shift_recovery": {
+          "ok": false,
+          "program": null,
+          "evals": 400,
+          "ops": 9816,
+          "ms": 37.4615,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        }
+      },
+      "C_goal_no_expand": {
+        "cubic": {
+          "ok": true,
+          "program": "MUL(ADD(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CONST(1)), VAR('x'))",
+          "evals": 50,
+          "ops": 1061,
+          "ms": 6.1245,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "sixth": {
+          "ok": false,
+          "program": null,
+          "evals": 400,
+          "ops": 9816,
+          "ms": 34.0852,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "quadratic": {
+          "ok": true,
+          "program": "ADD(ADD(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CONST(2)), ADD(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CONST(1)))",
+          "evals": 51,
+          "ops": 1086,
+          "ms": 4.4762,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "mixed": {
+          "ok": true,
+          "program": "ADD(MUL(CONST(3), VAR('x')), MUL(VAR('x'), VAR('x')))",
+          "evals": 46,
+          "ops": 931,
+          "ms": 3.4054,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "linear": {
+          "ok": true,
+          "program": "ADD(SUB(VAR('x'), CONST(1)), ADD(VAR('x'), VAR('x')))",
+          "evals": 8,
+          "ops": 100,
+          "ms": 0.411,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "rational": {
+          "ok": true,
+          "program": "DIV(CONST(1), ADD(CONST(2), VAR('x')))",
+          "evals": 29,
+          "ops": 630,
+          "ms": 1.8907,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "rare_shift_recovery": {
+          "ok": false,
+          "program": null,
+          "evals": 400,
+          "ops": 9816,
+          "ms": 32.7687,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        }
+      },
+      "D_restart_expand": {
+        "cubic": {
+          "ok": true,
+          "program": "MUL(ADD(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CONST(1)), VAR('x'))",
+          "evals": 50,
+          "ops": 1061,
+          "ms": 3.5813,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "waves": [
+            {
+              "wave": 0,
+              "active": [
+                "tok:learn:ea12e9c79379613ec69d"
+              ],
+              "evals": 50,
+              "ops": 1061
+            }
+          ]
+        },
+        "sixth": {
+          "ok": false,
+          "program": null,
+          "evals": 400,
+          "ops": 19854,
+          "ms": 37.3261,
+          "calls": [],
+          "expansions": 1,
+          "preserved_seen_exprs": 0,
+          "waves": [
+            {
+              "wave": 0,
+              "active": [
+                "tok:learn:ea12e9c79379613ec69d"
+              ],
+              "evals": 80,
+              "ops": 1986
+            },
+            {
+              "wave": 1,
+              "active": [
+                "tok:learn:16473d89a8250382b2df",
+                "tok:learn:e8365915a7fe2d41fb6a",
+                "tok:learn:ea12e9c79379613ec69d"
+              ],
+              "evals": 320,
+              "ops": 17868
+            }
+          ]
+        },
+        "quadratic": {
+          "ok": true,
+          "program": "ADD(ADD(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CONST(2)), ADD(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CONST(1)))",
+          "evals": 51,
+          "ops": 1086,
+          "ms": 3.5403,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "waves": [
+            {
+              "wave": 0,
+              "active": [
+                "tok:learn:ea12e9c79379613ec69d"
+              ],
+              "evals": 51,
+              "ops": 1086
+            }
+          ]
+        },
+        "mixed": {
+          "ok": true,
+          "program": "ADD(MUL(CONST(3), VAR('x')), MUL(VAR('x'), VAR('x')))",
+          "evals": 46,
+          "ops": 931,
+          "ms": 3.9041,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "waves": [
+            {
+              "wave": 0,
+              "active": [
+                "tok:learn:ea12e9c79379613ec69d"
+              ],
+              "evals": 46,
+              "ops": 931
+            }
+          ]
+        },
+        "linear": {
+          "ok": true,
+          "program": "ADD(SUB(VAR('x'), CONST(1)), ADD(VAR('x'), VAR('x')))",
+          "evals": 8,
+          "ops": 100,
+          "ms": 0.4851,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "waves": [
+            {
+              "wave": 0,
+              "active": [
+                "tok:learn:e8365915a7fe2d41fb6a"
+              ],
+              "evals": 8,
+              "ops": 100
+            }
+          ]
+        },
+        "rational": {
+          "ok": true,
+          "program": "DIV(CONST(1), ADD(CONST(2), VAR('x')))",
+          "evals": 29,
+          "ops": 630,
+          "ms": 1.8957,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "waves": [
+            {
+              "wave": 0,
+              "active": [
+                "tok:learn:ea12e9c79379613ec69d"
+              ],
+              "evals": 29,
+              "ops": 630
+            }
+          ]
+        },
+        "rare_shift_recovery": {
+          "ok": true,
+          "program": "ADD(CALL('tok:learn:16473d89a8250382b2df', VAR('x')), CONST(1))",
+          "evals": 88,
+          "ops": 2151,
+          "ms": 7.8208,
+          "calls": [
+            "tok:learn:16473d89a8250382b2df"
+          ],
+          "expansions": 1,
+          "preserved_seen_exprs": 0,
+          "waves": [
+            {
+              "wave": 0,
+              "active": [
+                "tok:learn:ea12e9c79379613ec69d"
+              ],
+              "evals": 80,
+              "ops": 1986
+            },
+            {
+              "wave": 1,
+              "active": [
+                "tok:learn:16473d89a8250382b2df",
+                "tok:learn:e8365915a7fe2d41fb6a",
+                "tok:learn:ea12e9c79379613ec69d"
+              ],
+              "evals": 8,
+              "ops": 165
+            }
+          ]
+        }
+      },
+      "E_resumable_expand": {
+        "cubic": {
+          "ok": true,
+          "program": "MUL(ADD(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CONST(1)), VAR('x'))",
+          "evals": 50,
+          "ops": 1061,
+          "ms": 3.3335,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "sixth": {
+          "ok": false,
+          "program": null,
+          "evals": 400,
+          "ops": 19000,
+          "ms": 31.8881,
+          "calls": [],
+          "expansions": 1,
+          "preserved_seen_exprs": 80,
+          "later_activated": 2
+        },
+        "quadratic": {
+          "ok": true,
+          "program": "ADD(ADD(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CONST(2)), ADD(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CONST(1)))",
+          "evals": 51,
+          "ops": 1086,
+          "ms": 3.3315,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "mixed": {
+          "ok": true,
+          "program": "ADD(MUL(CONST(3), VAR('x')), MUL(VAR('x'), VAR('x')))",
+          "evals": 46,
+          "ops": 931,
+          "ms": 2.6556,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "linear": {
+          "ok": true,
+          "program": "ADD(SUB(VAR('x'), CONST(1)), ADD(VAR('x'), VAR('x')))",
+          "evals": 8,
+          "ops": 100,
+          "ms": 0.3847,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "rational": {
+          "ok": true,
+          "program": "DIV(CONST(1), ADD(CONST(2), VAR('x')))",
+          "evals": 29,
+          "ops": 630,
+          "ms": 1.8195,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "rare_shift_recovery": {
+          "ok": true,
+          "program": "ADD(CALL('tok:learn:16473d89a8250382b2df', VAR('x')), CONST(1))",
+          "evals": 82,
+          "ops": 2016,
+          "ms": 6.2875,
+          "calls": [
+            "tok:learn:16473d89a8250382b2df"
+          ],
+          "expansions": 1,
+          "preserved_seen_exprs": 80,
+          "later_activated": 2
+        }
+      },
+      "F_oracle": {
+        "cubic": {
+          "ok": true,
+          "program": "MUL(ADD(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CONST(1)), VAR('x'))",
+          "evals": 50,
+          "ops": 1061,
+          "ms": 3.6976,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "sixth": {
+          "ok": false,
+          "program": null,
+          "evals": 400,
+          "ops": 9816,
+          "ms": 24.4958,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "quadratic": {
+          "ok": true,
+          "program": "ADD(ADD(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CONST(2)), ADD(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CONST(1)))",
+          "evals": 51,
+          "ops": 1086,
+          "ms": 3.2874,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "mixed": {
+          "ok": true,
+          "program": "ADD(MUL(CONST(3), VAR('x')), MUL(VAR('x'), VAR('x')))",
+          "evals": 50,
+          "ops": 1662,
+          "ms": 3.3935,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "linear": {
+          "ok": true,
+          "program": "ADD(SUB(VAR('x'), CONST(1)), ADD(VAR('x'), VAR('x')))",
+          "evals": 8,
+          "ops": 100,
+          "ms": 0.3432,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "rational": {
+          "ok": true,
+          "program": "DIV(CONST(1), ADD(CONST(2), VAR('x')))",
+          "evals": 26,
+          "ops": 625,
+          "ms": 1.4445,
+          "calls": [],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        },
+        "rare_shift_recovery": {
+          "ok": true,
+          "program": "ADD(CALL('tok:learn:16473d89a8250382b2df', VAR('x')), CONST(1))",
+          "evals": 6,
+          "ops": 30,
+          "ms": 0.3647,
+          "calls": [
+            "tok:learn:16473d89a8250382b2df"
+          ],
+          "expansions": 0,
+          "preserved_seen_exprs": 0,
+          "later_activated": 0
+        }
+      }
+    }
+  },
+  "scaling_probe": {
+    "10": {
+      "batch_build_ms": 1.04,
+      "count": 10,
+      "ok": true,
+      "ops": 10,
+      "evals": 5,
+      "median_ms": 0.203,
+      "expansions": 0
+    },
+    "100": {
+      "batch_build_ms": 38.21,
+      "count": 100,
+      "ok": true,
+      "ops": 10,
+      "evals": 5,
+      "median_ms": 0.318,
+      "expansions": 0
+    },
+    "1000": {
+      "batch_build_ms": 4528.7,
+      "count": 1000,
+      "ok": true,
+      "ops": 10,
+      "evals": 5,
+      "median_ms": 2.794,
+      "expansions": 0
+    }
+  },
+  "snowball_stream": {
+    "A_all_active": {
+      "block_verified": [
+        4,
+        4,
+        4
+      ],
+      "total_verified": 12,
+      "block_ops": [
+        770,
+        3418,
+        835
+      ],
+      "total_ops": 5023,
+      "lifecycle_ms": 61.98
+    },
+    "E_resumable_expand": {
+      "block_verified": [
+        4,
+        4,
+        4
+      ],
+      "total_verified": 12,
+      "block_ops": [
+        720,
+        5098,
+        5282
+      ],
+      "total_ops": 11100,
+      "lifecycle_ms": 120.53
+    }
+  }
+}
