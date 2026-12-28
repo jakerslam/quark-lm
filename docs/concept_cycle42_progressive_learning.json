@@ -1,0 +1,128 @@
+{
+  "experiment": "cycle42_progressive_learning_ladder",
+  "checkpoints": [
+    0,
+    10,
+    20,
+    40
+  ],
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "summary": [
+    {
+      "condition": "A_fresh",
+      "episodes": 0,
+      "mean_acc": 0.25,
+      "mean_evals": 1364,
+      "mean_ops": 44388
+    },
+    {
+      "condition": "A_fresh",
+      "episodes": 10,
+      "mean_acc": 0.25,
+      "mean_evals": 1364,
+      "mean_ops": 44388
+    },
+    {
+      "condition": "A_fresh",
+      "episodes": 20,
+      "mean_acc": 0.25,
+      "mean_evals": 1364,
+      "mean_ops": 44388
+    },
+    {
+      "condition": "A_fresh",
+      "episodes": 40,
+      "mean_acc": 0.25,
+      "mean_evals": 1364,
+      "mean_ops": 44388
+    },
+    {
+      "condition": "B_frozen_10",
+      "episodes": 0,
+      "mean_acc": 0.25,
+      "mean_evals": 1364,
+      "mean_ops": 44388
+    },
+    {
+      "condition": "B_frozen_10",
+      "episodes": 10,
+      "mean_acc": 0.6667,
+      "mean_evals": 712.3,
+      "mean_ops": 64743
+    },
+    {
+      "condition": "B_frozen_10",
+      "episodes": 20,
+      "mean_acc": 0.5833,
+      "mean_evals": 776,
+      "mean_ops": 70123
+    },
+    {
+      "condition": "B_frozen_10",
+      "episodes": 40,
+      "mean_acc": 0.5833,
+      "mean_evals": 776,
+      "mean_ops": 70123
+    },
+    {
+      "condition": "C_frozen_20",
+      "episodes": 0,
+      "mean_acc": 0.25,
+      "mean_evals": 1364,
+      "mean_ops": 44388
+    },
+    {
+      "condition": "C_frozen_20",
+      "episodes": 10,
+      "mean_acc": 0.6667,
+      "mean_evals": 712.3,
+      "mean_ops": 64743
+    },
+    {
+      "condition": "C_frozen_20",
+      "episodes": 20,
+      "mean_acc": 1.0,
+      "mean_evals": 272.3,
+      "mean_ops": 26983.3
+    },
+    {
+      "condition": "C_frozen_20",
+      "episodes": 40,
+      "mean_acc": 1.0,
+      "mean_evals": 260.7,
+      "mean_ops": 26536.3
+    },
+    {
+      "condition": "D_continual_indexed",
+      "episodes": 0,
+      "mean_acc": 0.25,
+      "mean_evals": 1364,
+      "mean_ops": 44388
+    },
+    {
+      "condition": "D_continual_indexed",
+      "episodes": 10,
+      "mean_acc": 0.6667,
+      "mean_evals": 712.3,
+      "mean_ops": 64743
+    },
+    {
+      "condition": "D_continual_indexed",
+      "episodes": 20,
+      "mean_acc": 1.0,
+      "mean_evals": 272.3,
+      "mean_ops": 26983.3
+    },
+    {
+      "condition": "D_continual_indexed",
+      "episodes": 40,
+      "mean_acc": 1.0,
+      "mean_evals": 263,
+      "mean_ops": 27358
+    }
+  ]
+}

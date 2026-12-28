@@ -1,0 +1,22 @@
+{
+  "experiment": "cycle42_indexed_ho_tournament",
+  "discovered": 1,
+  "results": {
+    "eager_bank_no_index": {
+      "ok": true,
+      "evals": 25,
+      "ops": 498,
+      "retrieved": 24,
+      "ms": 2.87,
+      "method": "complement_lookup"
+    },
+    "indexed_ho_cycle42": {
+      "ok": true,
+      "evals": 1,
+      "ops": 42,
+      "retrieved": 1,
+      "ms": 0.47,
+      "method": "property_index_ho_complement"
+    }
+  }
+}

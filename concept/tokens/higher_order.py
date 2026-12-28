@@ -339,6 +339,124 @@ def anti_unify_higher_order(expr_a: E, expr_b: E) -> tuple[E, tuple[str, ...], d
     return tpl, params, bind_a, bind_b
 
 
+def discover_recursive_abstractions(
+    graph: Any,
+    *,
+    min_support: int = 2,
+) -> list[dict[str, Any]]:
+    """Operational recursive typed anti-unification over verified `graph.sources`.
+
+    Compares pairs of structurally compatible sources (same root op & arity) using
+    `anti_unify_higher_order()`, extracts properly typed callable & value parameters,
+    validates on ALL supporting source evidence via `eval_math_expr`, and registers
+    native schema-v32 `CognitiveToken`s with full provenance & MDL accounting.
+    """
+    by_root: dict[tuple[str, int], list[tuple[str, Any]]] = defaultdict(list)
+    for sid, src in sorted(graph.sources.items()):
+        if src.domain != "number" or not isinstance(src.original, E):
+            continue
+        by_root[(src.original.op, len(src.original.args))].append((sid, src))
+
+    discovered: list[dict[str, Any]] = []
+    seen_tpls: set[Any] = set()
+    for _key, items in sorted(by_root.items()):
+        if len(items) < min_support:
+            continue
+        for i in range(len(items)):
+            sid_a, src_a = items[i]
+            for j in range(i + 1, len(items)):
+                sid_b, src_b = items[j]
+                au = anti_unify_higher_order(src_a.original, src_b.original)
+                if au is None:
+                    continue
+                tpl, params, bind_a, bind_b = au
+                call_ps = [p for p in params if p.startswith("operation_")]
+                # Only generalize when at least one callable actually differs
+                if not any(bind_a[p] != bind_b[p] for p in call_ps):
+                    continue
+                tpl_key = (_node_key(tpl), params)
+                if tpl_key in seen_tpls:
+                    continue
+                seen_tpls.add(tpl_key)
+                mdl = _mdl_score([src_a.original, src_b.original], tpl, call_ps)
+                tid = "tok:ho:au:" + digest(("ho_au", tpl, params))
+                if tid in graph.lib.tokens:
+                    discovered.append({"token": tid, "template": tpl.pretty(), "status": "already_exists", "mdl": mdl})
+                    continue
+
+                tok = CognitiveToken(
+                    immutable_id=tid,
+                    template=graph.intern(tpl),
+                    param_names=params,
+                    provenance=f"recursive_anti_unify:{sid_a}+{sid_b}",
+                    dependencies=(),
+                    epistemic_status="validated",
+                    validation_count=0,
+                )
+                graph.lib.tokens[tid] = tok
+                ok = True
+                checks = 0
+                memo: dict[Any, Any] = {}
+                for src, bmap in ((src_a, bind_a), (src_b, bind_b)):
+                    for env, expected in src.validation:
+                        call_args = []
+                        for p in params:
+                            val = bmap[p]
+                            if p in call_ps:
+                                call_args.append(val)
+                            elif isinstance(val, P):
+                                if val.name not in env:
+                                    ok = False
+                                    break
+                                call_args.append(env[val.name])
+                            elif isinstance(val, E) and val.op == "VAR":
+                                vn = str(val.args[0])
+                                if vn not in env:
+                                    ok = False
+                                    break
+                                call_args.append(env[vn])
+                            else:
+                                ev = eval_math_expr(val, env, graph.lib, _max_depth=64, _memo=memo)
+                                if isinstance(ev, MathError):
+                                    ok = False
+                                    break
+                                call_args.append(ev)
+                        if not ok:
+                            break
+                        res = eval_math_expr(E("CALL", (tid, *call_args)), env, graph.lib, _max_depth=64, _memo=memo)
+                        if isinstance(res, MathError) or res != expected:
+                            ok = False
+                            break
+                        checks += 1
+                    if not ok:
+                        break
+                if not ok or checks == 0:
+                    del graph.lib.tokens[tid]
+                    continue
+                tok.validation_count = checks
+                graph.domains[tid] = "number"
+                graph.record_acquisition(tid)
+                graph.events.append({
+                    "kind": "recursive_ho_discovered",
+                    "token": tid,
+                    "template": tpl.pretty(),
+                    "support": [sid_a, sid_b],
+                    "mdl": mdl,
+                    "validation_count": checks,
+                })
+                discovered.append({
+                    "token": tid,
+                    "template": tpl.pretty(),
+                    "params": list(params),
+                    "callable_params": call_ps,
+                    "support_sources": [sid_a, sid_b],
+                    "validation_count": checks,
+                    "mdl": mdl,
+                    "status": "promoted_validated",
+                })
+    return discovered
+
+
 def _eligible_unary_tokens(lib: Any, domains: dict[str, str], excluded: frozenset[str]) -> list[str]:
     """Return all validated, non-higher-order unary numeric tokens eligible for binding."""
     def _ok(tid: str, stack: frozenset[str] = frozenset()) -> bool:
@@ -372,6 +490,7 @@ def bind_higher_order_autonomously(
     specific_template: str | None = None,
     memo: dict[Any, Any] | None = None,
     eval_max_depth: int = 64,
+    property_index: Any = None,
 ) -> tuple[E | None, dict[str, Any] | None]:
     """Autonomously select a validated higher-order abstraction and bind its callable params.
 
@@ -409,6 +528,55 @@ def bind_higher_order_autonomously(
     if not unary_ids:
         return None, None
 
+    def _verify_ho_expr(expr: E) -> bool:
+        if work.evaluated >= work.limit or work.spent() >= work.primitive_limit:
+            return False
+        work.constructed += 1
+        work.evaluated += 1
+        for e, expected in zip(envs, target):
+            if work.spent() >= work.primitive_limit:
+                return False
+            r = eval_math_expr(
+                expr, e, lib,
+                _max_depth=eval_max_depth, _on_op=work.operation, _memo=memo,
+            )
+            if isinstance(r, MathError) or r != expected:
+                return False
+        return True
+
+    # Cycle 42: Indexed descriptor-space HO binding BEFORE eager behavior-bank construction!
+    # Resolves parallel ADD/SUB templates via exact O(1)-per-anchor polynomial complement lookup
+    # with full transitive exclusion enforcement and independent eval_math_expr verification.
+    if property_index is not None and names:
+        allowed_set = set(unary_ids)
+        def _blocked_ho(tid: str) -> bool:
+            return tid not in allowed_set
+        for tid, tok, call_ps, val_ps in ho_tokens:
+            tpl = tok.template
+            if (
+                isinstance(tpl, E) and tpl.op in ("ADD", "SUB") and len(tpl.args) == 2
+                and _is_call(tpl.args[0]) and _is_call(tpl.args[1])
+                and len(val_ps) == 1 and len(call_ps) == 2
+            ):
+                lp, la = tpl.args[0].args[0], tpl.args[0].args[1]
+                rp, ra = tpl.args[1].args[0], tpl.args[1].args[1]
+                if isinstance(lp, P) and isinstance(rp, P) and isinstance(la, P) and isinstance(ra, P) and la.name == ra.name and lp.name != rp.name:
+                    vname = names[0]
+                    match, pstats = property_index.find_poly_pair(demos, vname, excluded=excluded, blocked_fn=_blocked_ho)
+                    work.retrieved += pstats["index_entries_examined"]
+                    if match is not None and match[0] == tpl.op:
+                        _, ltid, rtid = match
+                        bmap = {lp.name: ltid, rp.name: rtid, la.name: E("VAR", (vname,))}
+                        expr = E("CALL", (tid, *(bmap[p] for p in tok.param_names)))
+                        if _verify_ho_expr(expr):
+                            return expr, {
+                                "token": tid,
+                                "pattern": f"parallel_diff_{tpl.op.lower()}_indexed",
+                                "bindings": {lp.name: ltid, rp.name: rtid},
+                                "method": "property_index_ho_complement",
+                                "index_entries_examined": pstats["index_entries_examined"],
+                            }
+
     # Build contextual unary behavior bank per input variable name (keeps alternatives!)
     # Every eval_math_expr call passes _on_op=work.operation and enforces resource budgets!
     banks: dict[str, dict[tuple[Fraction, ...], list[str]]] = {}
@@ -442,22 +610,6 @@ def bind_higher_order_autonomously(
                 if tid not in vbank[vt]:
                     vbank[vt].append(tid)
         banks[vname] = vbank
-
-    def _verify_ho_expr(expr: E) -> bool:
-        if work.evaluated >= work.limit or work.spent() >= work.primitive_limit:
-            return False
-        work.constructed += 1
-        work.evaluated += 1
-        for e, expected in zip(envs, target):
-            if work.spent() >= work.primitive_limit:
-                return False
-            r = eval_math_expr(
-                expr, e, lib,
-                _max_depth=eval_max_depth, _on_op=work.operation, _memo=memo,
-            )
-            if isinstance(r, MathError) or r != expected:
-                return False
-        return True
 
     for tid, tok, call_ps, val_ps in ho_tokens:
         tpl = tok.template

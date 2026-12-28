@@ -1,0 +1,21 @@
+{
+  "experiment": "cycle42_operational_recursive_abstraction",
+  "discovered": 1,
+  "token": "tok:ho:au:25e3eb8f7d1670488494",
+  "template": "ADD(INVOKE(?operation_0, ?arg_0), MUL(INVOKE(?operation_1, ?arg_0), 2))",
+  "params": [
+    "arg_0",
+    "operation_0",
+    "operation_1"
+  ],
+  "mdl": {
+    "raw_nodes": 18,
+    "template_nodes": 9,
+    "binding_nodes": 4,
+    "compressed_nodes": 13,
+    "nodes_saved": 5
+  },
+  "novel_pairing_verified": true,
+  "schema_v": 32,
+  "ok": true
+}

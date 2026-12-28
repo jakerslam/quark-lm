@@ -1,0 +1,8 @@
+{
+  "experiment": "cycle42_poly_composition_audit",
+  "repeated_coeff_degree_overflow_rejected": true,
+  "affine_in_quadratic_exact": true,
+  "cancellation_exact": true,
+  "differential_10_inputs_ok": true,
+  "ok": true
+}

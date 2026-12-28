@@ -1828,6 +1828,31 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertFalse(abl["without_A"]["ok"])
         self.assertLess(abl["complete"]["evals"], abl["without_G"]["evals"])
 
+    def test_autoresearch_cycle42_poly_fix_exclusion_and_indexed_ho(self) -> None:
+        from concept.benchmarks.autoresearch_cycle42 import (
+            run_indexed_ho_tournament,
+            run_operational_recursive_abstraction,
+            run_poly_composition_audit,
+            run_transitive_exclusion_test,
+        )
+
+        # 1. Repeated-coefficient polynomial composition overflow rejected
+        self.assertTrue(run_poly_composition_audit()["ok"])
+
+        # 2. Transitive exclusion enforced through property index & scheduler
+        self.assertTrue(run_transitive_exclusion_test()["ok"])
+
+        # 3. Indexed higher-order binding resolves F(x)+G(x) with far fewer ops than eager bank
+        ho_t = run_indexed_ho_tournament()["results"]
+        self.assertTrue(ho_t["indexed_ho_cycle42"]["ok"])
+        self.assertEqual(ho_t["indexed_ho_cycle42"]["method"], "property_index_ho_complement")
+        self.assertLess(ho_t["indexed_ho_cycle42"]["evals"], ho_t["eager_bank_no_index"]["evals"])
+
+        # 4. Operational recursive anti-unification discovers, persists & executes weighted F(x)+2*G(x)
+        rec = run_operational_recursive_abstraction()
+        self.assertTrue(rec["ok"])
+        self.assertTrue(rec["novel_pairing_verified"])
+
 
 if __name__ == "__main__":
     unittest.main()

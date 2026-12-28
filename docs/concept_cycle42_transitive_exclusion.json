@@ -1,0 +1,8 @@
+{
+  "experiment": "cycle42_transitive_exclusion",
+  "base": "tok:learn:9096b79ad9da89b67608",
+  "wrapper": "tok:learn:0403716ea7207709dfca",
+  "other": "tok:learn:75fadec891c813d13199",
+  "used_excluded_or_wrapper": false,
+  "ok": true
+}

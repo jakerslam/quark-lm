@@ -482,7 +482,9 @@ class UnifiedScheduler:
             # Cycle 41: Try O(1)-per-candidate exact polynomial complement lookup first!
             if self.property_index is not None and domain == "number" and names:
                 for vname in names:
-                    match, pstats = self.property_index.find_poly_pair(demos, vname, excluded=excluded)
+                    match, pstats = self.property_index.find_poly_pair(
+                        demos, vname, excluded=excluded, blocked_fn=blocked,
+                    )
                     w.retrieved += pstats["index_entries_examined"]
                     inv_execs += pstats["complement_lookups"]
                     if match is not None:
@@ -614,6 +616,7 @@ class UnifiedScheduler:
             ho_expr, ho_trace = bind_higher_order_autonomously(
                 self.lib, self.domains, demos, names, w,
                 excluded=excluded, memo=self._memo, eval_max_depth=self.eval_max_depth,
+                property_index=self.property_index,
             )
             if ho_expr is not None:
                 if ho_trace:

@@ -1,0 +1,176 @@
+{
+  "cycle": 42,
+  "poly_audit": {
+    "experiment": "cycle42_poly_composition_audit",
+    "repeated_coeff_degree_overflow_rejected": true,
+    "affine_in_quadratic_exact": true,
+    "cancellation_exact": true,
+    "differential_10_inputs_ok": true,
+    "ok": true
+  },
+  "transitive_exclusion": {
+    "experiment": "cycle42_transitive_exclusion",
+    "base": "tok:learn:9096b79ad9da89b67608",
+    "wrapper": "tok:learn:0403716ea7207709dfca",
+    "other": "tok:learn:75fadec891c813d13199",
+    "used_excluded_or_wrapper": false,
+    "ok": true
+  },
+  "indexed_ho": {
+    "experiment": "cycle42_indexed_ho_tournament",
+    "discovered": 1,
+    "results": {
+      "eager_bank_no_index": {
+        "ok": true,
+        "evals": 25,
+        "ops": 498,
+        "retrieved": 24,
+        "ms": 2.87,
+        "method": "complement_lookup"
+      },
+      "indexed_ho_cycle42": {
+        "ok": true,
+        "evals": 1,
+        "ops": 42,
+        "retrieved": 1,
+        "ms": 0.47,
+        "method": "property_index_ho_complement"
+      }
+    }
+  },
+  "recursive_ho": {
+    "experiment": "cycle42_operational_recursive_abstraction",
+    "discovered": 1,
+    "token": "tok:ho:au:25e3eb8f7d1670488494",
+    "template": "ADD(INVOKE(?operation_0, ?arg_0), MUL(INVOKE(?operation_1, ?arg_0), 2))",
+    "params": [
+      "arg_0",
+      "operation_0",
+      "operation_1"
+    ],
+    "mdl": {
+      "raw_nodes": 18,
+      "template_nodes": 9,
+      "binding_nodes": 4,
+      "compressed_nodes": 13,
+      "nodes_saved": 5
+    },
+    "novel_pairing_verified": true,
+    "schema_v": 32,
+    "ok": true
+  },
+  "progressive_learning": [
+    {
+      "condition": "A_fresh",
+      "episodes": 0,
+      "mean_acc": 0.25,
+      "mean_evals": 1364,
+      "mean_ops": 44388
+    },
+    {
+      "condition": "A_fresh",
+      "episodes": 10,
+      "mean_acc": 0.25,
+      "mean_evals": 1364,
+      "mean_ops": 44388
+    },
+    {
+      "condition": "A_fresh",
+      "episodes": 20,
+      "mean_acc": 0.25,
+      "mean_evals": 1364,
+      "mean_ops": 44388
+    },
+    {
+      "condition": "A_fresh",
+      "episodes": 40,
+      "mean_acc": 0.25,
+      "mean_evals": 1364,
+      "mean_ops": 44388
+    },
+    {
+      "condition": "B_frozen_10",
+      "episodes": 0,
+      "mean_acc": 0.25,
+      "mean_evals": 1364,
+      "mean_ops": 44388
+    },
+    {
+      "condition": "B_frozen_10",
+      "episodes": 10,
+      "mean_acc": 0.6667,
+      "mean_evals": 712.3,
+      "mean_ops": 64743
+    },
+    {
+      "condition": "B_frozen_10",
+      "episodes": 20,
+      "mean_acc": 0.5833,
+      "mean_evals": 776,
+      "mean_ops": 70123
+    },
+    {
+      "condition": "B_frozen_10",
+      "episodes": 40,
+      "mean_acc": 0.5833,
+      "mean_evals": 776,
+      "mean_ops": 70123
+    },
+    {
+      "condition": "C_frozen_20",
+      "episodes": 0,
+      "mean_acc": 0.25,
+      "mean_evals": 1364,
+      "mean_ops": 44388
+    },
+    {
+      "condition": "C_frozen_20",
+      "episodes": 10,
+      "mean_acc": 0.6667,
+      "mean_evals": 712.3,
+      "mean_ops": 64743
+    },
+    {
+      "condition": "C_frozen_20",
+      "episodes": 20,
+      "mean_acc": 1.0,
+      "mean_evals": 272.3,
+      "mean_ops": 26983.3
+    },
+    {
+      "condition": "C_frozen_20",
+      "episodes": 40,
+      "mean_acc": 1.0,
+      "mean_evals": 260.7,
+      "mean_ops": 26536.3
+    },
+    {
+      "condition": "D_continual_indexed",
+      "episodes": 0,
+      "mean_acc": 0.25,
+      "mean_evals": 1364,
+      "mean_ops": 44388
+    },
+    {
+      "condition": "D_continual_indexed",
+      "episodes": 10,
+      "mean_acc": 0.6667,
+      "mean_evals": 712.3,
+      "mean_ops": 64743
+    },
+    {
+      "condition": "D_continual_indexed",
+      "episodes": 20,
+      "mean_acc": 1.0,
+      "mean_evals": 272.3,
+      "mean_ops": 26983.3
+    },
+    {
+      "condition": "D_continual_indexed",
+      "episodes": 40,
+      "mean_acc": 1.0,
+      "mean_evals": 263,
+      "mean_ops": 27358
+    }
+  ]
+}
