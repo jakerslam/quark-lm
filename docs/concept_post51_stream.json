@@ -1,0 +1,1640 @@
+{
+  "historical": {
+    "A_all_active": {
+      "block_verified": [
+        4,
+        4,
+        4
+      ],
+      "total_verified": 12,
+      "block_ops": [
+        770,
+        3418,
+        835
+      ],
+      "total_ops": 5023,
+      "lifecycle_ms": 43.58,
+      "solve_calls": 24,
+      "including_replay_ops": 10046,
+      "identical_replays": 12
+    },
+    "E_resumable_expand": {
+      "block_verified": [
+        4,
+        4,
+        4
+      ],
+      "total_verified": 12,
+      "block_ops": [
+        720,
+        5098,
+        5282
+      ],
+      "total_ops": 11100,
+      "lifecycle_ms": 68.16,
+      "solve_calls": 24,
+      "including_replay_ops": 22200,
+      "identical_replays": 12
+    }
+  },
+  "corrected": {
+    "E_resumable_expand": {
+      "first": {
+        "records": [
+          {
+            "task": "b0_0",
+            "ok": true,
+            "tid": "tok:learn:542dbd5f8e7806313345",
+            "program": "ADD(MUL(VAR('x'), VAR('x')), ADD(VAR('x'), VAR('x')))",
+            "eligible": 0,
+            "initial": [],
+            "final": [],
+            "stats": {},
+            "trace": [
+              {
+                "kind": "residual_join",
+                "step": 6,
+                "op": "ADD",
+                "anchor": "MUL(VAR('x'), VAR('x'))",
+                "required": [
+                  "-6",
+                  "-2",
+                  "2",
+                  "4",
+                  "8"
+                ],
+                "match": "ADD(VAR('x'), VAR('x'))",
+                "hit": true
+              }
+            ],
+            "evals": 10,
+            "constructed": 10,
+            "ops": 165,
+            "primitive": 40,
+            "inverse": 125,
+            "symbolic": 0,
+            "calls": 0,
+            "retrieval_counter": 0,
+            "verify": {
+              "ADD": 4,
+              "MUL": 2
+            },
+            "promotion": {
+              "validation_primitive_ops": 18,
+              "validation_calls": 2
+            },
+            "ns": {
+              "select_init": 75417,
+              "solve": 410166,
+              "held": 19209,
+              "promotion": 130208,
+              "property_update": 16167
+            },
+            "behavior_rebuild_ns": 23084
+          },
+          {
+            "task": "b0_1",
+            "ok": true,
+            "tid": "tok:learn:494fae2fe8a454d491b9",
+            "program": "SUB(MUL(VAR('x'), VAR('x')), ADD(VAR('x'), VAR('x')))",
+            "eligible": 1,
+            "initial": [
+              "tok:learn:542dbd5f8e7806313345"
+            ],
+            "final": [
+              "tok:learn:542dbd5f8e7806313345"
+            ],
+            "stats": {},
+            "trace": [
+              {
+                "kind": "residual_join",
+                "step": 7,
+                "op": "SUB",
+                "anchor": "MUL(VAR('x'), VAR('x'))",
+                "required": [
+                  "-6",
+                  "-2",
+                  "2",
+                  "4",
+                  "8"
+                ],
+                "match": "ADD(VAR('x'), VAR('x'))",
+                "hit": true
+              }
+            ],
+            "evals": 11,
+            "constructed": 11,
+            "ops": 215,
+            "primitive": 55,
+            "inverse": 160,
+            "symbolic": 0,
+            "calls": 5,
+            "retrieval_counter": 0,
+            "verify": {
+              "SUB": 2,
+              "MUL": 2,
+              "ADD": 2
+            },
+            "promotion": {
+              "validation_primitive_ops": 18,
+              "validation_calls": 2
+            },
+            "ns": {
+              "select_init": 54375,
+              "solve": 534750,
+              "held": 18750,
+              "promotion": 112708,
+              "property_update": 15375
+            },
+            "behavior_rebuild_ns": 8042
+          },
+          {
+            "task": "b0_2",
+            "ok": true,
+            "tid": "tok:learn:f26fe4ff28904318d158",
+            "program": "ADD(CALL('tok:learn:542dbd5f8e7806313345', VAR('x')), CONST(1))",
+            "eligible": 2,
+            "initial": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345"
+            ],
+            "final": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345"
+            ],
+            "stats": {},
+            "trace": [
+              {
+                "kind": "residual_join",
+                "step": 2,
+                "op": "ADD",
+                "anchor": "CALL('tok:learn:542dbd5f8e7806313345', VAR('x'))",
+                "required": [
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1"
+                ],
+                "match": "CONST(1)",
+                "hit": true
+              }
+            ],
+            "evals": 7,
+            "constructed": 7,
+            "ops": 85,
+            "primitive": 50,
+            "inverse": 35,
+            "symbolic": 0,
+            "calls": 15,
+            "retrieval_counter": 0,
+            "verify": {
+              "ADD": 6,
+              "CALL": 2,
+              "MUL": 2
+            },
+            "promotion": {
+              "validation_primitive_ops": 24,
+              "validation_calls": 8
+            },
+            "ns": {
+              "select_init": 71291,
+              "solve": 439959,
+              "held": 31375,
+              "promotion": 147291,
+              "property_update": 33334
+            },
+            "behavior_rebuild_ns": 14042
+          },
+          {
+            "task": "b0_3",
+            "ok": true,
+            "tid": "tok:learn:a1fde9f767df49b538b7",
+            "program": "SUB(MUL(VAR('x'), VAR('x')), CONST(1))",
+            "eligible": 3,
+            "initial": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345"
+            ],
+            "final": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345"
+            ],
+            "stats": {},
+            "trace": [
+              {
+                "kind": "residual_join",
+                "step": 8,
+                "op": "SUB",
+                "anchor": "MUL(VAR('x'), VAR('x'))",
+                "required": [
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1"
+                ],
+                "match": "CONST(1)",
+                "hit": true
+              }
+            ],
+            "evals": 12,
+            "constructed": 12,
+            "ops": 255,
+            "primitive": 65,
+            "inverse": 190,
+            "symbolic": 0,
+            "calls": 10,
+            "retrieval_counter": 0,
+            "verify": {
+              "SUB": 2,
+              "MUL": 2
+            },
+            "promotion": {
+              "validation_primitive_ops": 12,
+              "validation_calls": 2
+            },
+            "ns": {
+              "select_init": 71750,
+              "solve": 647000,
+              "held": 15667,
+              "promotion": 117042,
+              "property_update": 12583
+            },
+            "behavior_rebuild_ns": 29916
+          },
+          {
+            "task": "b1_0",
+            "ok": true,
+            "tid": "tok:learn:edaf52c829488408d99a",
+            "program": "ADD(MUL(MUL(VAR('x'), VAR('x')), VAR('x')), VAR('x'))",
+            "eligible": 4,
+            "initial": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345"
+            ],
+            "final": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345",
+              "tok:learn:a1fde9f767df49b538b7",
+              "tok:learn:f26fe4ff28904318d158"
+            ],
+            "stats": {},
+            "trace": [
+              {
+                "kind": "residual_join",
+                "step": 152,
+                "op": "ADD",
+                "anchor": "MUL(MUL(VAR('x'), VAR('x')), VAR('x'))",
+                "required": [
+                  "-3",
+                  "-1",
+                  "1",
+                  "2",
+                  "4"
+                ],
+                "match": "VAR('x')",
+                "hit": true
+              }
+            ],
+            "evals": 136,
+            "constructed": 136,
+            "ops": 3512,
+            "primitive": 927,
+            "inverse": 2585,
+            "symbolic": 0,
+            "calls": 226,
+            "retrieval_counter": 0,
+            "verify": {
+              "ADD": 2,
+              "MUL": 4
+            },
+            "promotion": {
+              "validation_primitive_ops": 18,
+              "validation_calls": 2
+            },
+            "ns": {
+              "select_init": 50750,
+              "solve": 9234417,
+              "held": 20791,
+              "promotion": 132292,
+              "property_update": 10500
+            },
+            "behavior_rebuild_ns": 20584
+          },
+          {
+            "task": "b1_1",
+            "ok": true,
+            "tid": "tok:learn:386a5cdf7b7d7ced63c7",
+            "program": "ADD(ADD(CALL('tok:learn:494fae2fe8a454d491b9', VAR('x')), CONST(3)), CALL('tok:learn:542dbd5f8e7806313345', VAR('x')))",
+            "eligible": 5,
+            "initial": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345"
+            ],
+            "final": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345"
+            ],
+            "stats": {},
+            "trace": [
+              {
+                "kind": "residual_join",
+                "step": 63,
+                "op": "ADD",
+                "anchor": "ADD(CALL('tok:learn:494fae2fe8a454d491b9', VAR('x')), CONST(3))",
+                "required": [
+                  "3",
+                  "-1",
+                  "3",
+                  "8",
+                  "24"
+                ],
+                "match": "CALL('tok:learn:542dbd5f8e7806313345', VAR('x'))",
+                "hit": true
+              }
+            ],
+            "evals": 56,
+            "constructed": 56,
+            "ops": 1331,
+            "primitive": 306,
+            "inverse": 1025,
+            "symbolic": 0,
+            "calls": 65,
+            "retrieval_counter": 0,
+            "verify": {
+              "ADD": 10,
+              "CALL": 4,
+              "SUB": 2,
+              "MUL": 4
+            },
+            "promotion": {
+              "validation_primitive_ops": 48,
+              "validation_calls": 14
+            },
+            "ns": {
+              "select_init": 53667,
+              "solve": 4223791,
+              "held": 54834,
+              "promotion": 275291,
+              "property_update": 61750
+            },
+            "behavior_rebuild_ns": 27500
+          },
+          {
+            "task": "b1_2",
+            "ok": true,
+            "tid": "tok:learn:adfa47aba9f356098204",
+            "program": "ADD(CALL('tok:learn:542dbd5f8e7806313345', VAR('x')), VAR('x'))",
+            "eligible": 6,
+            "initial": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345"
+            ],
+            "final": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345"
+            ],
+            "stats": {},
+            "trace": [
+              {
+                "kind": "residual_join",
+                "step": 2,
+                "op": "ADD",
+                "anchor": "CALL('tok:learn:542dbd5f8e7806313345', VAR('x'))",
+                "required": [
+                  "-3",
+                  "-1",
+                  "1",
+                  "2",
+                  "4"
+                ],
+                "match": "VAR('x')",
+                "hit": true
+              }
+            ],
+            "evals": 7,
+            "constructed": 7,
+            "ops": 85,
+            "primitive": 50,
+            "inverse": 35,
+            "symbolic": 0,
+            "calls": 15,
+            "retrieval_counter": 0,
+            "verify": {
+              "ADD": 6,
+              "CALL": 2,
+              "MUL": 2
+            },
+            "promotion": {
+              "validation_primitive_ops": 24,
+              "validation_calls": 8
+            },
+            "ns": {
+              "select_init": 54541,
+              "solve": 371959,
+              "held": 30625,
+              "promotion": 177125,
+              "property_update": 47458
+            },
+            "behavior_rebuild_ns": 30834
+          },
+          {
+            "task": "b1_3",
+            "ok": true,
+            "tid": "tok:learn:13779bcaeab0fe843627",
+            "program": "SUB(CALL('tok:learn:494fae2fe8a454d491b9', VAR('x')), SUB(VAR('x'), CONST(1)))",
+            "eligible": 7,
+            "initial": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345"
+            ],
+            "final": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345"
+            ],
+            "stats": {},
+            "trace": [
+              {
+                "kind": "residual_join",
+                "step": 4,
+                "op": "SUB",
+                "anchor": "SUB(VAR('x'), CONST(1))",
+                "required": [
+                  "15",
+                  "3",
+                  "-1",
+                  "0",
+                  "8"
+                ],
+                "match": "CALL('tok:learn:494fae2fe8a454d491b9', VAR('x'))",
+                "hit": true
+              }
+            ],
+            "evals": 9,
+            "constructed": 9,
+            "ops": 170,
+            "primitive": 65,
+            "inverse": 105,
+            "symbolic": 0,
+            "calls": 15,
+            "retrieval_counter": 0,
+            "verify": {
+              "SUB": 6,
+              "CALL": 2,
+              "MUL": 2,
+              "ADD": 2
+            },
+            "promotion": {
+              "validation_primitive_ops": 30,
+              "validation_calls": 8
+            },
+            "ns": {
+              "select_init": 55208,
+              "solve": 514333,
+              "held": 162292,
+              "promotion": 446708,
+              "property_update": 36625
+            },
+            "behavior_rebuild_ns": 36875
+          },
+          {
+            "task": "b2_0",
+            "ok": true,
+            "tid": "tok:learn:91badc7328893dbbee6f",
+            "program": "MUL(CALL('tok:learn:edaf52c829488408d99a', VAR('x')), VAR('x'))",
+            "eligible": 8,
+            "initial": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345"
+            ],
+            "final": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345",
+              "tok:learn:13779bcaeab0fe843627",
+              "tok:learn:386a5cdf7b7d7ced63c7",
+              "tok:learn:a1fde9f767df49b538b7",
+              "tok:learn:adfa47aba9f356098204",
+              "tok:learn:edaf52c829488408d99a",
+              "tok:learn:f26fe4ff28904318d158"
+            ],
+            "stats": {
+              "total_available": 8,
+              "initially_active": 2,
+              "initially_deactivated": 6,
+              "expansions": 1,
+              "later_activated": 6,
+              "preserved_bank_terms": 63,
+              "preserved_seen_exprs": 80,
+              "repeated_work_avoided": 80,
+              "resumable": true
+            },
+            "trace": [
+              {
+                "kind": "goal_complement_join",
+                "op": "MUL",
+                "anchor": "CALL('tok:learn:edaf52c829488408d99a', VAR('x'))",
+                "match": "VAR('x')",
+                "hit": true
+              }
+            ],
+            "evals": 86,
+            "constructed": 86,
+            "ops": 2401,
+            "primitive": 521,
+            "inverse": 1880,
+            "symbolic": 0,
+            "calls": 230,
+            "retrieval_counter": 0,
+            "verify": {
+              "MUL": 6,
+              "CALL": 2,
+              "ADD": 2
+            },
+            "promotion": {
+              "validation_primitive_ops": 24,
+              "validation_calls": 8
+            },
+            "ns": {
+              "select_init": 70500,
+              "solve": 7172750,
+              "held": 33000,
+              "promotion": 182875,
+              "property_update": 12542
+            },
+            "behavior_rebuild_ns": 42583
+          },
+          {
+            "task": "b2_1",
+            "ok": true,
+            "tid": "tok:learn:86feb69d93ce7ed5ec03",
+            "program": "MUL(CALL('tok:learn:edaf52c829488408d99a', VAR('x')), CALL('tok:learn:edaf52c829488408d99a', VAR('x')))",
+            "eligible": 9,
+            "initial": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345"
+            ],
+            "final": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345",
+              "tok:learn:13779bcaeab0fe843627",
+              "tok:learn:386a5cdf7b7d7ced63c7",
+              "tok:learn:91badc7328893dbbee6f",
+              "tok:learn:a1fde9f767df49b538b7",
+              "tok:learn:adfa47aba9f356098204",
+              "tok:learn:edaf52c829488408d99a",
+              "tok:learn:f26fe4ff28904318d158"
+            ],
+            "stats": {
+              "total_available": 9,
+              "initially_active": 2,
+              "initially_deactivated": 7,
+              "expansions": 1,
+              "later_activated": 7,
+              "preserved_bank_terms": 63,
+              "preserved_seen_exprs": 80,
+              "repeated_work_avoided": 80,
+              "resumable": true
+            },
+            "trace": [
+              {
+                "kind": "goal_complement_join",
+                "op": "MUL",
+                "anchor": "CALL('tok:learn:edaf52c829488408d99a', VAR('x'))",
+                "match": "CALL('tok:learn:edaf52c829488408d99a', VAR('x'))",
+                "hit": true
+              }
+            ],
+            "evals": 87,
+            "constructed": 87,
+            "ops": 2451,
+            "primitive": 541,
+            "inverse": 1910,
+            "symbolic": 0,
+            "calls": 245,
+            "retrieval_counter": 0,
+            "verify": {
+              "MUL": 10,
+              "CALL": 4,
+              "ADD": 4
+            },
+            "promotion": {
+              "validation_primitive_ops": 42,
+              "validation_calls": 14
+            },
+            "ns": {
+              "select_init": 52166,
+              "solve": 7079125,
+              "held": 52709,
+              "promotion": 253625,
+              "property_update": 20083
+            },
+            "behavior_rebuild_ns": 46125
+          },
+          {
+            "task": "b2_2",
+            "ok": true,
+            "tid": "tok:learn:6a9217f824cf2f4d2a80",
+            "program": "ADD(ADD(CONST(1), VAR('x')), ADD(VAR('x'), VAR('x')))",
+            "eligible": 10,
+            "initial": [],
+            "final": [],
+            "stats": {},
+            "trace": [
+              {
+                "kind": "residual_join",
+                "step": 14,
+                "op": "ADD",
+                "anchor": "ADD(CONST(1), VAR('x'))",
+                "required": [
+                  "-6",
+                  "-2",
+                  "2",
+                  "4",
+                  "8"
+                ],
+                "match": "ADD(VAR('x'), VAR('x'))",
+                "hit": true
+              }
+            ],
+            "evals": 17,
+            "constructed": 17,
+            "ops": 320,
+            "primitive": 75,
+            "inverse": 245,
+            "symbolic": 0,
+            "calls": 0,
+            "retrieval_counter": 0,
+            "verify": {
+              "ADD": 6
+            },
+            "promotion": {
+              "validation_primitive_ops": 18,
+              "validation_calls": 2
+            },
+            "ns": {
+              "select_init": 54833,
+              "solve": 775792,
+              "held": 18458,
+              "promotion": 177250,
+              "property_update": 12833
+            },
+            "behavior_rebuild_ns": 61500
+          },
+          {
+            "task": "b2_3",
+            "ok": true,
+            "tid": "tok:learn:33dce95237334273528d",
+            "program": "DIV(VAR('x'), CALL('tok:learn:542dbd5f8e7806313345', VAR('x')))",
+            "eligible": 11,
+            "initial": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345"
+            ],
+            "final": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345"
+            ],
+            "stats": {},
+            "trace": [
+              {
+                "kind": "residual_join",
+                "step": 2,
+                "op": "DIV",
+                "anchor": "CALL('tok:learn:542dbd5f8e7806313345', VAR('x'))",
+                "required": [
+                  "-3",
+                  "-1",
+                  "1",
+                  "2",
+                  "4"
+                ],
+                "match": "VAR('x')",
+                "hit": true
+              }
+            ],
+            "evals": 7,
+            "constructed": 7,
+            "ops": 110,
+            "primitive": 50,
+            "inverse": 60,
+            "symbolic": 0,
+            "calls": 15,
+            "retrieval_counter": 0,
+            "verify": {
+              "DIV": 2,
+              "CALL": 2,
+              "ADD": 4,
+              "MUL": 2
+            },
+            "promotion": {
+              "validation_primitive_ops": 24,
+              "validation_calls": 8
+            },
+            "ns": {
+              "select_init": 152417,
+              "solve": 374542,
+              "held": 31958,
+              "promotion": 202708,
+              "property_update": 2625
+            },
+            "behavior_rebuild_ns": 64375
+          }
+        ],
+        "ns": 35853500,
+        "serialize_ns": 1214750,
+        "bytes": 6480
+      },
+      "lifecycle_ns": [
+        35853500,
+        34774500,
+        37228083,
+        35104541,
+        34852084,
+        35143292
+      ],
+      "serialize_ns": [
+        1214750,
+        1369875,
+        1326125,
+        1257000,
+        1234458,
+        1215500
+      ],
+      "median_ns": 35123916.5
+    },
+    "A_all_active": {
+      "first": {
+        "records": [
+          {
+            "task": "b0_0",
+            "ok": true,
+            "tid": "tok:learn:542dbd5f8e7806313345",
+            "program": "ADD(MUL(VAR('x'), VAR('x')), ADD(VAR('x'), VAR('x')))",
+            "eligible": 0,
+            "initial": [],
+            "final": [],
+            "stats": {},
+            "trace": [
+              {
+                "kind": "residual_join",
+                "step": 6,
+                "op": "ADD",
+                "anchor": "MUL(VAR('x'), VAR('x'))",
+                "required": [
+                  "-6",
+                  "-2",
+                  "2",
+                  "4",
+                  "8"
+                ],
+                "match": "ADD(VAR('x'), VAR('x'))",
+                "hit": true
+              }
+            ],
+            "evals": 10,
+            "constructed": 10,
+            "ops": 165,
+            "primitive": 40,
+            "inverse": 125,
+            "symbolic": 0,
+            "calls": 0,
+            "retrieval_counter": 0,
+            "verify": {
+              "ADD": 4,
+              "MUL": 2
+            },
+            "promotion": {
+              "validation_primitive_ops": 18,
+              "validation_calls": 2
+            },
+            "ns": {
+              "select_init": 3458,
+              "solve": 380750,
+              "held": 18458,
+              "promotion": 111459,
+              "property_update": 15541
+            },
+            "behavior_rebuild_ns": 5500
+          },
+          {
+            "task": "b0_1",
+            "ok": true,
+            "tid": "tok:learn:494fae2fe8a454d491b9",
+            "program": "SUB(MUL(VAR('x'), VAR('x')), ADD(VAR('x'), VAR('x')))",
+            "eligible": 1,
+            "initial": [
+              "tok:learn:542dbd5f8e7806313345"
+            ],
+            "final": [
+              "tok:learn:542dbd5f8e7806313345"
+            ],
+            "stats": {},
+            "trace": [
+              {
+                "kind": "residual_join",
+                "step": 7,
+                "op": "SUB",
+                "anchor": "MUL(VAR('x'), VAR('x'))",
+                "required": [
+                  "-6",
+                  "-2",
+                  "2",
+                  "4",
+                  "8"
+                ],
+                "match": "ADD(VAR('x'), VAR('x'))",
+                "hit": true
+              }
+            ],
+            "evals": 11,
+            "constructed": 11,
+            "ops": 215,
+            "primitive": 55,
+            "inverse": 160,
+            "symbolic": 0,
+            "calls": 5,
+            "retrieval_counter": 0,
+            "verify": {
+              "SUB": 2,
+              "MUL": 2,
+              "ADD": 2
+            },
+            "promotion": {
+              "validation_primitive_ops": 18,
+              "validation_calls": 2
+            },
+            "ns": {
+              "select_init": 2875,
+              "solve": 493333,
+              "held": 18792,
+              "promotion": 112416,
+              "property_update": 15125
+            },
+            "behavior_rebuild_ns": 7958
+          },
+          {
+            "task": "b0_2",
+            "ok": true,
+            "tid": "tok:learn:f26fe4ff28904318d158",
+            "program": "ADD(CALL('tok:learn:542dbd5f8e7806313345', VAR('x')), CONST(1))",
+            "eligible": 2,
+            "initial": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345"
+            ],
+            "final": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345"
+            ],
+            "stats": {},
+            "trace": [
+              {
+                "kind": "residual_join",
+                "step": 2,
+                "op": "ADD",
+                "anchor": "CALL('tok:learn:542dbd5f8e7806313345', VAR('x'))",
+                "required": [
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1"
+                ],
+                "match": "CONST(1)",
+                "hit": true
+              }
+            ],
+            "evals": 7,
+            "constructed": 7,
+            "ops": 85,
+            "primitive": 50,
+            "inverse": 35,
+            "symbolic": 0,
+            "calls": 15,
+            "retrieval_counter": 0,
+            "verify": {
+              "ADD": 6,
+              "CALL": 2,
+              "MUL": 2
+            },
+            "promotion": {
+              "validation_primitive_ops": 24,
+              "validation_calls": 8
+            },
+            "ns": {
+              "select_init": 2959,
+              "solve": 332208,
+              "held": 30000,
+              "promotion": 143375,
+              "property_update": 32875
+            },
+            "behavior_rebuild_ns": 13333
+          },
+          {
+            "task": "b0_3",
+            "ok": true,
+            "tid": "tok:learn:a1fde9f767df49b538b7",
+            "program": "SUB(MUL(VAR('x'), VAR('x')), CONST(1))",
+            "eligible": 3,
+            "initial": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345",
+              "tok:learn:f26fe4ff28904318d158"
+            ],
+            "final": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345",
+              "tok:learn:f26fe4ff28904318d158"
+            ],
+            "stats": {},
+            "trace": [
+              {
+                "kind": "residual_join",
+                "step": 9,
+                "op": "SUB",
+                "anchor": "MUL(VAR('x'), VAR('x'))",
+                "required": [
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1"
+                ],
+                "match": "CONST(1)",
+                "hit": true
+              }
+            ],
+            "evals": 13,
+            "constructed": 13,
+            "ops": 305,
+            "primitive": 85,
+            "inverse": 220,
+            "symbolic": 0,
+            "calls": 20,
+            "retrieval_counter": 0,
+            "verify": {
+              "SUB": 2,
+              "MUL": 2
+            },
+            "promotion": {
+              "validation_primitive_ops": 12,
+              "validation_calls": 2
+            },
+            "ns": {
+              "select_init": 3042,
+              "solve": 762875,
+              "held": 14250,
+              "promotion": 102625,
+              "property_update": 12000
+            },
+            "behavior_rebuild_ns": 16125
+          },
+          {
+            "task": "b1_0",
+            "ok": true,
+            "tid": "tok:learn:c7555be17015ca529024",
+            "program": "MUL(ADD(CALL('tok:learn:a1fde9f767df49b538b7', VAR('x')), CONST(2)), VAR('x'))",
+            "eligible": 4,
+            "initial": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345",
+              "tok:learn:a1fde9f767df49b538b7",
+              "tok:learn:f26fe4ff28904318d158"
+            ],
+            "final": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345",
+              "tok:learn:a1fde9f767df49b538b7",
+              "tok:learn:f26fe4ff28904318d158"
+            ],
+            "stats": {},
+            "trace": [
+              {
+                "kind": "residual_join",
+                "step": 70,
+                "op": "MUL",
+                "anchor": "ADD(CALL('tok:learn:a1fde9f767df49b538b7', VAR('x')), CONST(2))",
+                "required": [
+                  "-3",
+                  "-1",
+                  "1",
+                  "2",
+                  "4"
+                ],
+                "match": "VAR('x')",
+                "hit": true
+              }
+            ],
+            "evals": 63,
+            "constructed": 63,
+            "ops": 1382,
+            "primitive": 312,
+            "inverse": 1070,
+            "symbolic": 0,
+            "calls": 101,
+            "retrieval_counter": 0,
+            "verify": {
+              "MUL": 4,
+              "ADD": 2,
+              "CALL": 2,
+              "SUB": 2
+            },
+            "promotion": {
+              "validation_primitive_ops": 24,
+              "validation_calls": 8
+            },
+            "ns": {
+              "select_init": 2916,
+              "solve": 4942125,
+              "held": 31750,
+              "promotion": 167542,
+              "property_update": 29292
+            },
+            "behavior_rebuild_ns": 21459
+          },
+          {
+            "task": "b1_1",
+            "ok": true,
+            "tid": "tok:learn:63fe243198e4d93ae592",
+            "program": "ADD(ADD(CALL('tok:learn:a1fde9f767df49b538b7', VAR('x')), CONST(3)), ADD(CALL('tok:learn:a1fde9f767df49b538b7', VAR('x')), CONST(2)))",
+            "eligible": 5,
+            "initial": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345",
+              "tok:learn:a1fde9f767df49b538b7",
+              "tok:learn:c7555be17015ca529024",
+              "tok:learn:f26fe4ff28904318d158"
+            ],
+            "final": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345",
+              "tok:learn:a1fde9f767df49b538b7",
+              "tok:learn:c7555be17015ca529024",
+              "tok:learn:f26fe4ff28904318d158"
+            ],
+            "stats": {},
+            "trace": [
+              {
+                "kind": "residual_join",
+                "step": 75,
+                "op": "ADD",
+                "anchor": "ADD(CALL('tok:learn:a1fde9f767df49b538b7', VAR('x')), CONST(3))",
+                "required": [
+                  "10",
+                  "2",
+                  "2",
+                  "5",
+                  "17"
+                ],
+                "match": "ADD(CALL('tok:learn:a1fde9f767df49b538b7', VAR('x')), CONST(2))",
+                "hit": true
+              }
+            ],
+            "evals": 68,
+            "constructed": 68,
+            "ops": 1521,
+            "primitive": 346,
+            "inverse": 1175,
+            "symbolic": 0,
+            "calls": 137,
+            "retrieval_counter": 4,
+            "verify": {
+              "ADD": 6,
+              "CALL": 4,
+              "SUB": 4,
+              "MUL": 4
+            },
+            "promotion": {
+              "validation_primitive_ops": 42,
+              "validation_calls": 14
+            },
+            "ns": {
+              "select_init": 3167,
+              "solve": 5025375,
+              "held": 53750,
+              "promotion": 248250,
+              "property_update": 55083
+            },
+            "behavior_rebuild_ns": 26958
+          },
+          {
+            "task": "b1_2",
+            "ok": true,
+            "tid": "tok:learn:adfa47aba9f356098204",
+            "program": "ADD(CALL('tok:learn:542dbd5f8e7806313345', VAR('x')), VAR('x'))",
+            "eligible": 6,
+            "initial": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345",
+              "tok:learn:63fe243198e4d93ae592",
+              "tok:learn:a1fde9f767df49b538b7",
+              "tok:learn:c7555be17015ca529024",
+              "tok:learn:f26fe4ff28904318d158"
+            ],
+            "final": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345",
+              "tok:learn:63fe243198e4d93ae592",
+              "tok:learn:a1fde9f767df49b538b7",
+              "tok:learn:c7555be17015ca529024",
+              "tok:learn:f26fe4ff28904318d158"
+            ],
+            "stats": {},
+            "trace": [
+              {
+                "kind": "residual_join",
+                "step": 3,
+                "op": "ADD",
+                "anchor": "CALL('tok:learn:542dbd5f8e7806313345', VAR('x'))",
+                "required": [
+                  "-3",
+                  "-1",
+                  "1",
+                  "2",
+                  "4"
+                ],
+                "match": "VAR('x')",
+                "hit": true
+              }
+            ],
+            "evals": 8,
+            "constructed": 8,
+            "ops": 125,
+            "primitive": 60,
+            "inverse": 65,
+            "symbolic": 0,
+            "calls": 20,
+            "retrieval_counter": 0,
+            "verify": {
+              "ADD": 6,
+              "CALL": 2,
+              "MUL": 2
+            },
+            "promotion": {
+              "validation_primitive_ops": 24,
+              "validation_calls": 8
+            },
+            "ns": {
+              "select_init": 3667,
+              "solve": 483500,
+              "held": 30917,
+              "promotion": 161708,
+              "property_update": 34292
+            },
+            "behavior_rebuild_ns": 32125
+          },
+          {
+            "task": "b1_3",
+            "ok": true,
+            "tid": "tok:learn:13779bcaeab0fe843627",
+            "program": "SUB(CALL('tok:learn:494fae2fe8a454d491b9', VAR('x')), SUB(VAR('x'), CONST(1)))",
+            "eligible": 7,
+            "initial": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345",
+              "tok:learn:63fe243198e4d93ae592",
+              "tok:learn:a1fde9f767df49b538b7",
+              "tok:learn:adfa47aba9f356098204",
+              "tok:learn:c7555be17015ca529024",
+              "tok:learn:f26fe4ff28904318d158"
+            ],
+            "final": [
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345",
+              "tok:learn:63fe243198e4d93ae592",
+              "tok:learn:a1fde9f767df49b538b7",
+              "tok:learn:adfa47aba9f356098204",
+              "tok:learn:c7555be17015ca529024",
+              "tok:learn:f26fe4ff28904318d158"
+            ],
+            "stats": {},
+            "trace": [
+              {
+                "kind": "residual_join",
+                "step": 9,
+                "op": "SUB",
+                "anchor": "SUB(VAR('x'), CONST(1))",
+                "required": [
+                  "15",
+                  "3",
+                  "-1",
+                  "0",
+                  "8"
+                ],
+                "match": "CALL('tok:learn:494fae2fe8a454d491b9', VAR('x'))",
+                "hit": true
+              }
+            ],
+            "evals": 14,
+            "constructed": 14,
+            "ops": 390,
+            "primitive": 135,
+            "inverse": 255,
+            "symbolic": 0,
+            "calls": 65,
+            "retrieval_counter": 0,
+            "verify": {
+              "SUB": 6,
+              "CALL": 2,
+              "MUL": 2,
+              "ADD": 2
+            },
+            "promotion": {
+              "validation_primitive_ops": 30,
+              "validation_calls": 8
+            },
+            "ns": {
+              "select_init": 3292,
+              "solve": 1891333,
+              "held": 36084,
+              "promotion": 197833,
+              "property_update": 36917
+            },
+            "behavior_rebuild_ns": 38208
+          },
+          {
+            "task": "b2_0",
+            "ok": true,
+            "tid": "tok:learn:d4f14815854f9f384509",
+            "program": "MUL(CALL('tok:learn:c7555be17015ca529024', VAR('x')), VAR('x'))",
+            "eligible": 8,
+            "initial": [
+              "tok:learn:13779bcaeab0fe843627",
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345",
+              "tok:learn:63fe243198e4d93ae592",
+              "tok:learn:a1fde9f767df49b538b7",
+              "tok:learn:adfa47aba9f356098204",
+              "tok:learn:c7555be17015ca529024",
+              "tok:learn:f26fe4ff28904318d158"
+            ],
+            "final": [
+              "tok:learn:13779bcaeab0fe843627",
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345",
+              "tok:learn:63fe243198e4d93ae592",
+              "tok:learn:a1fde9f767df49b538b7",
+              "tok:learn:adfa47aba9f356098204",
+              "tok:learn:c7555be17015ca529024",
+              "tok:learn:f26fe4ff28904318d158"
+            ],
+            "stats": {},
+            "trace": [
+              {
+                "kind": "residual_join",
+                "step": 5,
+                "op": "MUL",
+                "anchor": "CALL('tok:learn:c7555be17015ca529024', VAR('x'))",
+                "required": [
+                  "-3",
+                  "-1",
+                  "1",
+                  "2",
+                  "4"
+                ],
+                "match": "VAR('x')",
+                "hit": true
+              }
+            ],
+            "evals": 10,
+            "constructed": 10,
+            "ops": 245,
+            "primitive": 105,
+            "inverse": 140,
+            "symbolic": 0,
+            "calls": 45,
+            "retrieval_counter": 0,
+            "verify": {
+              "MUL": 6,
+              "CALL": 4,
+              "ADD": 2,
+              "SUB": 2
+            },
+            "promotion": {
+              "validation_primitive_ops": 30,
+              "validation_calls": 14
+            },
+            "ns": {
+              "select_init": 3625,
+              "solve": 869250,
+              "held": 44125,
+              "promotion": 216833,
+              "property_update": 32292
+            },
+            "behavior_rebuild_ns": 45583
+          },
+          {
+            "task": "b2_1",
+            "ok": true,
+            "tid": "tok:learn:6a354cafe82f24a53560",
+            "program": "MUL(CALL('tok:learn:c7555be17015ca529024', VAR('x')), CALL('tok:learn:c7555be17015ca529024', VAR('x')))",
+            "eligible": 9,
+            "initial": [
+              "tok:learn:13779bcaeab0fe843627",
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345",
+              "tok:learn:63fe243198e4d93ae592",
+              "tok:learn:a1fde9f767df49b538b7",
+              "tok:learn:adfa47aba9f356098204",
+              "tok:learn:c7555be17015ca529024",
+              "tok:learn:d4f14815854f9f384509",
+              "tok:learn:f26fe4ff28904318d158"
+            ],
+            "final": [
+              "tok:learn:13779bcaeab0fe843627",
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345",
+              "tok:learn:63fe243198e4d93ae592",
+              "tok:learn:a1fde9f767df49b538b7",
+              "tok:learn:adfa47aba9f356098204",
+              "tok:learn:c7555be17015ca529024",
+              "tok:learn:d4f14815854f9f384509",
+              "tok:learn:f26fe4ff28904318d158"
+            ],
+            "stats": {},
+            "trace": [
+              {
+                "kind": "residual_join",
+                "step": 5,
+                "op": "MUL",
+                "anchor": "CALL('tok:learn:c7555be17015ca529024', VAR('x'))",
+                "required": [
+                  "-30",
+                  "-2",
+                  "2",
+                  "10",
+                  "68"
+                ],
+                "match": "CALL('tok:learn:c7555be17015ca529024', VAR('x'))",
+                "hit": true
+              }
+            ],
+            "evals": 10,
+            "constructed": 10,
+            "ops": 245,
+            "primitive": 105,
+            "inverse": 140,
+            "symbolic": 0,
+            "calls": 50,
+            "retrieval_counter": 0,
+            "verify": {
+              "MUL": 10,
+              "CALL": 8,
+              "ADD": 4,
+              "SUB": 4
+            },
+            "promotion": {
+              "validation_primitive_ops": 54,
+              "validation_calls": 26
+            },
+            "ns": {
+              "select_init": 3375,
+              "solve": 877958,
+              "held": 75834,
+              "promotion": 320291,
+              "property_update": 56292
+            },
+            "behavior_rebuild_ns": 51333
+          },
+          {
+            "task": "b2_2",
+            "ok": true,
+            "tid": "tok:learn:4442cd29ab413f88dc47",
+            "program": "SUB(CALL('tok:learn:adfa47aba9f356098204', VAR('x')), CALL('tok:learn:a1fde9f767df49b538b7', VAR('x')))",
+            "eligible": 10,
+            "initial": [
+              "tok:learn:13779bcaeab0fe843627",
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345",
+              "tok:learn:63fe243198e4d93ae592",
+              "tok:learn:6a354cafe82f24a53560",
+              "tok:learn:a1fde9f767df49b538b7",
+              "tok:learn:adfa47aba9f356098204",
+              "tok:learn:c7555be17015ca529024",
+              "tok:learn:d4f14815854f9f384509",
+              "tok:learn:f26fe4ff28904318d158"
+            ],
+            "final": [
+              "tok:learn:13779bcaeab0fe843627",
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345",
+              "tok:learn:63fe243198e4d93ae592",
+              "tok:learn:6a354cafe82f24a53560",
+              "tok:learn:a1fde9f767df49b538b7",
+              "tok:learn:adfa47aba9f356098204",
+              "tok:learn:c7555be17015ca529024",
+              "tok:learn:d4f14815854f9f384509",
+              "tok:learn:f26fe4ff28904318d158"
+            ],
+            "stats": {},
+            "trace": [
+              {
+                "kind": "residual_join",
+                "step": 4,
+                "op": "SUB",
+                "anchor": "CALL('tok:learn:adfa47aba9f356098204', VAR('x'))",
+                "required": [
+                  "8",
+                  "0",
+                  "0",
+                  "3",
+                  "15"
+                ],
+                "match": "CALL('tok:learn:a1fde9f767df49b538b7', VAR('x'))",
+                "hit": true
+              }
+            ],
+            "evals": 9,
+            "constructed": 9,
+            "ops": 195,
+            "primitive": 95,
+            "inverse": 100,
+            "symbolic": 0,
+            "calls": 40,
+            "retrieval_counter": 0,
+            "verify": {
+              "SUB": 4,
+              "CALL": 6,
+              "ADD": 6,
+              "MUL": 4
+            },
+            "promotion": {
+              "validation_primitive_ops": 42,
+              "validation_calls": 20
+            },
+            "ns": {
+              "select_init": 3500,
+              "solve": 1001791,
+              "held": 56750,
+              "promotion": 553792,
+              "property_update": 72667
+            },
+            "behavior_rebuild_ns": 60333
+          },
+          {
+            "task": "b2_3",
+            "ok": true,
+            "tid": "tok:learn:33dce95237334273528d",
+            "program": "DIV(VAR('x'), CALL('tok:learn:542dbd5f8e7806313345', VAR('x')))",
+            "eligible": 11,
+            "initial": [
+              "tok:learn:13779bcaeab0fe843627",
+              "tok:learn:4442cd29ab413f88dc47",
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345",
+              "tok:learn:63fe243198e4d93ae592",
+              "tok:learn:6a354cafe82f24a53560",
+              "tok:learn:a1fde9f767df49b538b7",
+              "tok:learn:adfa47aba9f356098204",
+              "tok:learn:c7555be17015ca529024",
+              "tok:learn:d4f14815854f9f384509",
+              "tok:learn:f26fe4ff28904318d158"
+            ],
+            "final": [
+              "tok:learn:13779bcaeab0fe843627",
+              "tok:learn:4442cd29ab413f88dc47",
+              "tok:learn:494fae2fe8a454d491b9",
+              "tok:learn:542dbd5f8e7806313345",
+              "tok:learn:63fe243198e4d93ae592",
+              "tok:learn:6a354cafe82f24a53560",
+              "tok:learn:a1fde9f767df49b538b7",
+              "tok:learn:adfa47aba9f356098204",
+              "tok:learn:c7555be17015ca529024",
+              "tok:learn:d4f14815854f9f384509",
+              "tok:learn:f26fe4ff28904318d158"
+            ],
+            "stats": {},
+            "trace": [
+              {
+                "kind": "residual_join",
+                "step": 3,
+                "op": "DIV",
+                "anchor": "CALL('tok:learn:542dbd5f8e7806313345', VAR('x'))",
+                "required": [
+                  "-3",
+                  "-1",
+                  "1",
+                  "2",
+                  "4"
+                ],
+                "match": "VAR('x')",
+                "hit": true
+              }
+            ],
+            "evals": 8,
+            "constructed": 8,
+            "ops": 150,
+            "primitive": 60,
+            "inverse": 90,
+            "symbolic": 0,
+            "calls": 20,
+            "retrieval_counter": 0,
+            "verify": {
+              "DIV": 2,
+              "CALL": 2,
+              "ADD": 4,
+              "MUL": 2
+            },
+            "promotion": {
+              "validation_primitive_ops": 24,
+              "validation_calls": 8
+            },
+            "ns": {
+              "select_init": 3750,
+              "solve": 593584,
+              "held": 31916,
+              "promotion": 198709,
+              "property_update": 2625
+            },
+            "behavior_rebuild_ns": 63083
+          }
+        ],
+        "ns": 21194583,
+        "serialize_ns": 1222916,
+        "bytes": 6520
+      },
+      "lifecycle_ns": [
+        21194583,
+        26800917,
+        23244500,
+        21543875,
+        21989625,
+        22966541
+      ],
+      "serialize_ns": [
+        1222916,
+        1345167,
+        1382750,
+        1242834,
+        1234917,
+        1252875
+      ],
+      "median_ns": 22478083.0
+    }
+  },
+  "ho": {
+    "template": {
+      "inactive": [
+        "tok:ho:recip"
+      ],
+      "ok": true,
+      "program": "CALL('tok:ho:recip', VAR('x'), 'tok:learn:ea12e9c79379613ec69d', 'tok:learn:5818beba899de61088eb')",
+      "executed": [
+        "tok:ho:recip",
+        "tok:learn:5818beba899de61088eb",
+        "tok:learn:ea12e9c79379613ec69d"
+      ],
+      "expansion": 0
+    },
+    "bindings": {
+      "inactive": [
+        "tok:learn:5818beba899de61088eb",
+        "tok:learn:20fef9cd7e714f4cc33c",
+        "tok:learn:17176d0c557025159f34",
+        "tok:learn:ea12e9c79379613ec69d",
+        "tok:rat_20"
+      ],
+      "ok": true,
+      "program": "CALL('tok:ho:recip', VAR('x'), 'tok:learn:ea12e9c79379613ec69d', 'tok:learn:5818beba899de61088eb')",
+      "executed": [
+        "tok:ho:recip",
+        "tok:learn:5818beba899de61088eb",
+        "tok:learn:ea12e9c79379613ec69d"
+      ],
+      "expansion": 0
+    },
+    "both": {
+      "inactive": [
+        "tok:ho:recip",
+        "tok:learn:5818beba899de61088eb",
+        "tok:learn:20fef9cd7e714f4cc33c",
+        "tok:learn:17176d0c557025159f34",
+        "tok:learn:ea12e9c79379613ec69d",
+        "tok:rat_20"
+      ],
+      "ok": true,
+      "program": "CALL('tok:ho:recip', VAR('x'), 'tok:learn:ea12e9c79379613ec69d', 'tok:learn:5818beba899de61088eb')",
+      "executed": [
+        "tok:ho:recip",
+        "tok:learn:5818beba899de61088eb",
+        "tok:learn:ea12e9c79379613ec69d"
+      ],
+      "expansion": 0
+    }
+  },
+  "overlap": {
+    "sixth": {
+      "repeated_top_level": 76,
+      "restart_ops": 19854,
+      "resumed_ops": 19000,
+      "preserved": 80
+    },
+    "rare_shift_recovery": {
+      "repeated_top_level": 1,
+      "restart_ops": 2151,
+      "resumed_ops": 2016,
+      "preserved": 80
+    }
+  }
+}
