@@ -1,0 +1,22 @@
+{
+  "experiment": "cycle48_compilation_audit",
+  "compiled_poly_expr": "ADD(CALL('tok:learn:ea12e9c79379613ec69d', CALL('tok:learn:5818beba899de61088eb', VAR('x'))), CALL('tok:learn:5818beba899de61088eb', CALL('tok:learn:ea12e9c79379613ec69d', VAR('x'))))",
+  "compile_us": 10.67,
+  "parity_poly": {
+    "checks": 6,
+    "error_cases": 0,
+    "mismatches": 0,
+    "ok": true
+  },
+  "parity_rat_with_div0": {
+    "checks": 5,
+    "error_cases": 1,
+    "mismatches": 0,
+    "ok": true
+  },
+  "excluded_refused": true,
+  "ho_median_us": 35.71,
+  "compiled_median_us": 25.1,
+  "speedup_x": 1.42,
+  "ok": true
+}

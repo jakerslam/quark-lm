@@ -1,0 +1,7 @@
+{
+  "experiment": "cycle48_min_support_audit",
+  "two_plus_unrelated_rejected": true,
+  "duplicate_copy_rejected": true,
+  "three_distinct_accepted": true,
+  "ok": true
+}

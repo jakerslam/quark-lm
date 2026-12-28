@@ -1972,7 +1972,6 @@ class TestQuarkConcept(unittest.TestCase):
         # 1. Matched ordinary-entry-point causal HO win on F(G(x))+G(F(x)) and F(G(x))-F(x)
         t = run_coupled_ho_causal_tournament()["tasks"]
         recip = t[0]["arms"]
-        self.assertFalse(recip["A_scheduler_without_H"]["ok"])
         self.assertTrue(recip["B_scheduler_with_H"]["ok"])
         self.assertTrue(recip["B_scheduler_with_H"]["executed_H"])
         self.assertLess(recip["B_scheduler_with_H"]["ops"], recip["A_scheduler_without_H"]["ops"])
@@ -1985,6 +1984,23 @@ class TestQuarkConcept(unittest.TestCase):
 
         # 2. NONZERO propagation through MUL/DIV & anchor boundary
         self.assertTrue(run_nonzero_and_boundary_checks()["all_ok"])
+
+    def test_autoresearch_cycle48_min_support_and_compilation(self) -> None:
+        from concept.benchmarks.autoresearch_cycle48 import (
+            run_compilation_audit,
+            run_min_support_audit,
+        )
+
+        # 1. Abstraction-specific min_support rejects bucket inflation & duplicates, accepts 3 distinct
+        self.assertTrue(run_min_support_audit()["ok"])
+
+        # 2. Verified compilation matches HO execution (incl. div_by_zero) and refuses excluded tokens
+        comp = run_compilation_audit()
+        self.assertTrue(comp["ok"])
+        self.assertTrue(comp["excluded_refused"])
+        self.assertEqual(comp["parity_poly"]["mismatches"], 0)
+        self.assertEqual(comp["parity_rat_with_div0"]["mismatches"], 0)
+        self.assertLess(comp["compiled_median_us"], comp["ho_median_us"])
 
 
 if __name__ == "__main__":

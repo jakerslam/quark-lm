@@ -346,10 +346,9 @@ def discover_recursive_abstractions(
 ) -> list[dict[str, Any]]:
     """Operational recursive typed anti-unification over verified `graph.sources`.
 
-    Compares pairs of structurally compatible sources (same root op & arity) using
-    `anti_unify_higher_order()`, extracts properly typed callable & value parameters,
-    validates on ALL supporting source evidence via `eval_math_expr`, and registers
-    native schema-v32 `CognitiveToken`s with full provenance & MDL accounting.
+    Cycle 48 fix: counts DISTINCT supporting source programs *per specific generalized
+    template* (NOT per root-operation bucket!), ignores duplicate source expressions,
+    and avoids premature `seen_tpls` poisoning when an earlier pair fails validation.
     """
     by_root: dict[tuple[str, int], list[tuple[str, Any]]] = defaultdict(list)
     for sid, src in sorted(graph.sources.items()):
@@ -357,103 +356,129 @@ def discover_recursive_abstractions(
             continue
         by_root[(src.original.op, len(src.original.args))].append((sid, src))
 
-    discovered: list[dict[str, Any]] = []
-    seen_tpls: set[Any] = set()
+    # Pass 1: accumulate distinct supporting sources & binding maps per specific template!
+    candidates: dict[tuple[Any, tuple[str, ...]], dict[str, Any]] = {}
     for _key, items in sorted(by_root.items()):
         if len(items) < min_support:
             continue
         for i in range(len(items)):
             sid_a, src_a = items[i]
+            key_a = _node_key(src_a.original)
             for j in range(i + 1, len(items)):
                 sid_b, src_b = items[j]
+                key_b = _node_key(src_b.original)
+                # Duplicate copies of the same program are NOT independent support!
+                if key_a == key_b:
+                    continue
                 au = anti_unify_higher_order(src_a.original, src_b.original)
                 if au is None:
                     continue
                 tpl, params, bind_a, bind_b = au
                 call_ps = [p for p in params if p.startswith("operation_")]
-                # Only generalize when at least one callable actually differs
                 if not any(bind_a[p] != bind_b[p] for p in call_ps):
                     continue
                 tpl_key = (_node_key(tpl), params)
-                if tpl_key in seen_tpls:
-                    continue
-                seen_tpls.add(tpl_key)
-                mdl = _mdl_score([src_a.original, src_b.original], tpl, call_ps)
-                tid = "tok:ho:au:" + digest(("ho_au", tpl, params))
-                if tid in graph.lib.tokens:
-                    discovered.append({"token": tid, "template": tpl.pretty(), "status": "already_exists", "mdl": mdl})
-                    continue
+                entry = candidates.setdefault(tpl_key, {
+                    "template": tpl,
+                    "params": params,
+                    "call_ps": call_ps,
+                    "supports": {},  # src_key -> (sid, src, bind_map)
+                })
+                entry["supports"].setdefault(key_a, (sid_a, src_a, bind_a))
+                entry["supports"].setdefault(key_b, (sid_b, src_b, bind_b))
 
-                tok = CognitiveToken(
-                    immutable_id=tid,
-                    template=graph.intern(tpl),
-                    param_names=params,
-                    provenance=f"recursive_anti_unify:{sid_a}+{sid_b}",
-                    dependencies=(),
-                    epistemic_status="validated",
-                    validation_count=0,
-                )
-                graph.lib.tokens[tid] = tok
-                ok = True
-                checks = 0
-                memo: dict[Any, Any] = {}
-                for src, bmap in ((src_a, bind_a), (src_b, bind_b)):
-                    for env, expected in src.validation:
-                        call_args = []
-                        for p in params:
-                            val = bmap[p]
-                            if p in call_ps:
-                                call_args.append(val)
-                            elif isinstance(val, P):
-                                if val.name not in env:
-                                    ok = False
-                                    break
-                                call_args.append(env[val.name])
-                            elif isinstance(val, E) and val.op == "VAR":
-                                vn = str(val.args[0])
-                                if vn not in env:
-                                    ok = False
-                                    break
-                                call_args.append(env[vn])
-                            else:
-                                ev = eval_math_expr(val, env, graph.lib, _max_depth=64, _memo=memo)
-                                if isinstance(ev, MathError):
-                                    ok = False
-                                    break
-                                call_args.append(ev)
-                        if not ok:
-                            break
-                        res = eval_math_expr(E("CALL", (tid, *call_args)), env, graph.lib, _max_depth=64, _memo=memo)
-                        if isinstance(res, MathError) or res != expected:
+    discovered: list[dict[str, Any]] = []
+    # Pass 2: validate & promote ONLY templates with >= min_support DISTINCT supports!
+    for _tpl_key, entry in sorted(candidates.items(), key=lambda kv: (kv[1]["template"].pretty(), kv[1]["params"])):
+        supports_list = list(entry["supports"].values())
+        if len(supports_list) < min_support:
+            continue
+        tpl = entry["template"]
+        params = entry["params"]
+        call_ps = entry["call_ps"]
+        sids = [s[0] for s in supports_list]
+        srcs = [s[1] for s in supports_list]
+        mdl = _mdl_score([s.original for s in srcs], tpl, call_ps)
+        tid = "tok:ho:au:" + digest(("ho_au", tpl, params))
+        if tid in graph.lib.tokens:
+            discovered.append({
+                "token": tid, "template": tpl.pretty(), "status": "already_exists",
+                "support_count": len(supports_list), "support_sources": sids, "mdl": mdl,
+            })
+            continue
+
+        tok = CognitiveToken(
+            immutable_id=tid,
+            template=graph.intern(tpl),
+            param_names=params,
+            provenance=f"recursive_anti_unify:{'+'.join(sids)}",
+            dependencies=(),
+            epistemic_status="validated",
+            validation_count=0,
+        )
+        graph.lib.tokens[tid] = tok
+        ok = True
+        checks = 0
+        memo: dict[Any, Any] = {}
+        for _sid, src, bmap in supports_list:
+            for env, expected in src.validation:
+                call_args = []
+                for p in params:
+                    val = bmap[p]
+                    if p in call_ps:
+                        call_args.append(val)
+                    elif isinstance(val, P):
+                        if val.name not in env:
                             ok = False
                             break
-                        checks += 1
-                    if not ok:
-                        break
-                if not ok or checks == 0:
-                    del graph.lib.tokens[tid]
-                    continue
-                tok.validation_count = checks
-                graph.domains[tid] = "number"
-                graph.record_acquisition(tid)
-                graph.events.append({
-                    "kind": "recursive_ho_discovered",
-                    "token": tid,
-                    "template": tpl.pretty(),
-                    "support": [sid_a, sid_b],
-                    "mdl": mdl,
-                    "validation_count": checks,
-                })
-                discovered.append({
-                    "token": tid,
-                    "template": tpl.pretty(),
-                    "params": list(params),
-                    "callable_params": call_ps,
-                    "support_sources": [sid_a, sid_b],
-                    "validation_count": checks,
-                    "mdl": mdl,
-                    "status": "promoted_validated",
-                })
+                        call_args.append(env[val.name])
+                    elif isinstance(val, E) and val.op == "VAR":
+                        vn = str(val.args[0])
+                        if vn not in env:
+                            ok = False
+                            break
+                        call_args.append(env[vn])
+                    else:
+                        ev = eval_math_expr(val, env, graph.lib, _max_depth=64, _memo=memo)
+                        if isinstance(ev, MathError):
+                            ok = False
+                            break
+                        call_args.append(ev)
+                if not ok:
+                    break
+                res = eval_math_expr(E("CALL", (tid, *call_args)), env, graph.lib, _max_depth=64, _memo=memo)
+                if isinstance(res, MathError) or res != expected:
+                    ok = False
+                    break
+                checks += 1
+            if not ok:
+                break
+        if not ok or checks == 0:
+            del graph.lib.tokens[tid]
+            continue
+        tok.validation_count = checks
+        graph.domains[tid] = "number"
+        graph.record_acquisition(tid)
+        graph.events.append({
+            "kind": "recursive_ho_discovered",
+            "token": tid,
+            "template": tpl.pretty(),
+            "support": sids,
+            "support_count": len(supports_list),
+            "mdl": mdl,
+            "validation_count": checks,
+        })
+        discovered.append({
+            "token": tid,
+            "template": tpl.pretty(),
+            "params": list(params),
+            "callable_params": call_ps,
+            "support_sources": sids,
+            "support_count": len(supports_list),
+            "validation_count": checks,
+            "mdl": mdl,
+            "status": "promoted_validated",
+        })
     return discovered
 
 
