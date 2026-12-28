@@ -19,11 +19,35 @@ import json
 from typing import Any, Callable, Iterable
 
 from concept.tokens.anti_unify import ExprNode as E
-from concept.tokens.recursive_library import encode, decode
+from concept.tokens.recursive_library import canonical, encode, decode, scope_math
 
 
 def _expr_key(expr: E) -> str:
     return expr.pretty()
+
+
+def structural_shape_key(expr: E, *, domain: str = "number") -> str:
+    """Alpha-normalized structural shape key preserving repeated vars, arity, constants & noncommutativity.
+
+    `scope_math()` converts raw `ExprNode('VAR', ('s',))` to typed `ParamVar('s', 'number')` so
+    `canonical()` maps `s^3` and `a^3` to the exact same key `MUL(p0, MUL(p0, p0))` while keeping
+    `MUL(s, s)` distinct from `MUL(s, a)` and `SUB(s, a)` distinct from `SUB(a, s)`.
+    """
+    if domain == "number":
+        scoped = scope_math(expr)
+    else:
+        from concept.tokens.anti_unify import ParamVar as P
+        def _scope_logic(n: Any) -> Any:
+            if isinstance(n, E) and n.op == "VAR" and n.args:
+                return P(str(n.args[0]), "bool")
+            if isinstance(n, E) and n.op == "BOOL" and n.args:
+                return n.args[0]
+            if isinstance(n, E):
+                return E(n.op, tuple(_scope_logic(a) for a in n.args))
+            return n
+        scoped = _scope_logic(expr)
+    can = canonical(scoped)[0]
+    return can.pretty() if isinstance(can, E) else repr(can)
 
 
 def _expr_vars(expr: Any) -> frozenset[str]:
@@ -361,6 +385,8 @@ class ContextualRelevanceStore:
         self.stats: dict[str, dict[str, list[int]]] = defaultdict(dict)
         # Also aggregate structure-level prior across contexts for zero-shot transfer
         self.global_stats: dict[str, list[int]] = {}
+        # Cycle 55: alpha-normalized shape-level transfer (e.g. s^3 -> a^3!)
+        self.shape_stats: dict[str, list[int]] = {}
         self.seen_events: set[str] = set()
         self.dedup_events: int = 0
 
@@ -372,6 +398,7 @@ class ContextualRelevanceStore:
         contributed: bool,
         ops_saved: int = 0,
         episode_id: str | None = None,
+        shape_key: str | None = None,
     ) -> bool:
         """Record a verified outcome; returns False if deduplicated."""
         if episode_id is not None:
@@ -390,20 +417,34 @@ class ContextualRelevanceStore:
         if contributed:
             grow[0] += 1
         grow[2] += ops_saved
+        if shape_key is not None:
+            srow = self.shape_stats.setdefault(shape_key, [0, 0, 0])
+            srow[1] += 1
+            if contributed:
+                srow[0] += 1
+            srow[2] += ops_saved
         return True
 
-    def score(self, ctx_key: str, struct_key: str) -> float:
-        """Laplace-smoothed relevance estimate combining contextual & global evidence."""
+    def score(self, ctx_key: str, struct_key: str, *, shape_key: str | None = None) -> float:
+        """Laplace-smoothed relevance estimate combining contextual, global & alpha-normalized shape evidence."""
         c_row = self.stats.get(ctx_key, {}).get(struct_key)
         g_row = self.global_stats.get(struct_key)
-        c_score = (c_row[0] + 1.0) / (c_row[1] + 2.0) if c_row else 0.5
-        g_score = (g_row[0] + 1.0) / (g_row[1] + 2.0) if g_row else 0.5
-        return 0.7 * c_score + 0.3 * g_score if c_row else g_score
+        s_row = self.shape_stats.get(shape_key) if shape_key is not None else None
+        if c_row:
+            c_score = (c_row[0] + 1.0) / (c_row[1] + 2.0)
+            g_score = (g_row[0] + 1.0) / (g_row[1] + 2.0) if g_row else 0.5
+            return 0.7 * c_score + 0.3 * g_score
+        if g_row:
+            return (g_row[0] + 1.0) / (g_row[1] + 2.0)
+        if s_row:
+            return (s_row[0] + 1.0) / (s_row[1] + 2.0)
+        return 0.5
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "stats": {ck: dict(sv) for ck, sv in sorted(self.stats.items())},
             "global_stats": dict(self.global_stats),
+            "shape_stats": dict(self.shape_stats),
             "seen_events": sorted(self.seen_events),
             "dedup_events": self.dedup_events,
         }
@@ -414,6 +455,7 @@ class ContextualRelevanceStore:
         for ck, sv in data.get("stats", {}).items():
             store.stats[ck] = {sk: list(vals) for sk, vals in sv.items()}
         store.global_stats = {sk: list(vals) for sk, vals in data.get("global_stats", {}).items()}
+        store.shape_stats = {sk: list(vals) for sk, vals in data.get("shape_stats", {}).items()}
         store.seen_events = set(data.get("seen_events", ()))
         store.dedup_events = data.get("dedup_events", 0)
         return store
@@ -520,7 +562,8 @@ class GoalConditionedActivator:
             div_bonus = 1 if (ctx["has_nonint"] and "DIV" in rec.ops) else 0
             mul_bonus = 1 if (ctx["degree_bucket"] in ("nonlinear", "high_degree") and "MUL" in rec.ops) else 0
             if mode in ("contextual", "contextual_relational") and self.relevance is not None:
-                rel_s = self.relevance.score(ck, k)
+                sk = structural_shape_key(rec.expr, domain=rec.domain)
+                rel_s = self.relevance.score(ck, k, shape_key=sk)
                 return (-var_match, -div_bonus, -mul_bonus, -round(rel_s, 4), -rec.support_count, rec.node_count, k)
             return (-var_match, -div_bonus, -mul_bonus, -rec.support_count, rec.node_count, k)
 

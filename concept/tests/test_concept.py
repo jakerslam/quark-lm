@@ -2240,6 +2240,42 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertGreater(cum_ok, fresh_ok)
         self.assertGreater(lc["cumulative_hier_ctx"]["discoveries_per_1k_work"], lc["fresh"]["discoveries_per_1k_work"])
 
+    def test_autoresearch_cycle55_procedures_alpha_and_interleaving(self) -> None:
+        from concept.benchmarks.autoresearch_cycle55 import (
+            run_alpha_normalization_audit,
+            run_persistence_and_index_profile,
+            run_procedures_guards_and_recursion,
+            run_scheduling_longitudinal_tournament,
+        )
+
+        # 1. Alpha-normalized shape transfer & persistence
+        an = run_alpha_normalization_audit()
+        self.assertTrue(an["cube_s_eq_cube_a"])
+        self.assertTrue(an["sq_distinct_from_prod"])
+        self.assertTrue(an["transfer_positive"])
+        self.assertTrue(an["persistence_ok"])
+
+        # 2. Autonomous procedure extraction, guard enforcement/revision, selection & recursive held-out check
+        pg = run_procedures_guards_and_recursion()
+        self.assertTrue(pg["singularity_rejected"])
+        self.assertTrue(pg["zero_goal_allowed"])
+        self.assertTrue(pg["overrestrictive_guard_revised"])
+        self.assertTrue(pg["autonomous_selection_ok"])
+        self.assertEqual(pg["recursive_p_add_heldout"], "110/110")
+        self.assertEqual(pg["recursive_p_sub_heldout"], "110/110")
+        self.assertTrue(pg["persistence_ok"])
+
+        # 3. Lazy index refresh preserves exact execution parity
+        ip = run_persistence_and_index_profile()
+        self.assertTrue(ip["eager_index"]["parity_ok"])
+        self.assertTrue(ip["lazy_index"]["parity_ok"])
+        self.assertEqual(ip["lazy_index"]["behavior_index_rebuild_ms"], 0.0)
+
+        # 4. Interleaved scheduling beats stateless & frontloaded on 300-task longitudinal stream
+        l300 = run_scheduling_longitudinal_tournament(100, (61, 62, 63))
+        self.assertGreaterEqual(l300["C_interleaved_50_50"]["solved"], l300["A_stateless"]["solved"])
+        self.assertGreaterEqual(l300["E_interleaved_ctx_alpha"]["solved"], l300["B_frontloaded_hier"]["solved"])
+
 
 if __name__ == "__main__":
     unittest.main()

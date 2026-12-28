@@ -434,12 +434,14 @@ class Constructor:
 
 class ConsolidatingLearner:
     """Promote independently verified, distinct programs into the shared token graph."""
-    def __init__(self, graph=None, *, incremental=False):
+    def __init__(self, graph=None, *, incremental=False, lazy_index=False):
         self.incremental = incremental
+        self.lazy_index = lazy_index
+        self._index_dirty = bool(lazy_index)
         self.graph = graph or RecursiveLibrary()
         from concept.quantitative.behavior_index import BehaviorIndex
-        self.index = BehaviorIndex(self.graph.lib)
-        self.index_seconds = self.index.build_seconds
+        self.index = None if lazy_index else BehaviorIndex(self.graph.lib)
+        self.index_seconds = 0.0 if lazy_index else self.index.build_seconds
         self.events = []
         self.costs = {"validation_primitive_ops": 0, "validation_calls": 0}
         self.seconds = {"search": 0., "validation": 0., "promotion": 0., "consolidation": 0.}
@@ -447,6 +449,12 @@ class ConsolidatingLearner:
         self.implementations = {}
         self.org_store = None
         self.rebuild_implementations(incremental=incremental)
+
+    def ensure_index(self):
+        """Materialize `BehaviorIndex` lazily when dirty (safe zero-change default when `lazy_index=False`)."""
+        if self._index_dirty or self.index is None:
+            self.refresh()
+        return self.index
 
     @staticmethod
     def _canonical_dag_key(body, names, domain):
@@ -606,8 +614,9 @@ class ConsolidatingLearner:
     def solve(self, demos, names, domain="number", excluded=frozenset(), recent_reserve=0,
               recursive_compose=False, backward_acquired=False):
         t = time.perf_counter()
+        idx = self.ensure_index() if domain == "number" else self.index
         out = Constructor(
-            self.graph.lib, self.graph.domains, index=self.index,
+            self.graph.lib, self.graph.domains, index=idx,
             recent_reserve=recent_reserve,
             acquisition_order=getattr(self.graph, "acquisition_order", None),
             recursive_compose=recursive_compose,
@@ -685,7 +694,10 @@ class ConsolidatingLearner:
         self.graph.add_source(identity,body,domain,"verified_reasoning:"+identity,held,on_op=charge,
                               skip_expand_check=incremental,eval_max_depth=eval_max_depth,memo=memo)
         self.implementations[signature] = ident
-        self.refresh()
+        if self.lazy_index:
+            self._index_dirty = True
+        else:
+            self.refresh()
         if auto_abstract and domain == "number":
             from concept.tokens.higher_order import discover_recursive_abstractions
             new_ho = discover_recursive_abstractions(self.graph, min_support=2)
@@ -700,6 +712,7 @@ class ConsolidatingLearner:
         from concept.quantitative.behavior_index import BehaviorIndex
         self.index = BehaviorIndex(self.graph.lib)
         self.index_seconds += self.index.build_seconds
+        self._index_dirty = False
 
     def consolidate(self):
         t = time.perf_counter()

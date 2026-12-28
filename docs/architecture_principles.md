@@ -74,6 +74,14 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Relevance-first, sublinear activation:** `GoalConditionedActivator` consults `ContextualRelevanceStore` (strictly learned from episode-ID deduplicated verified outcomes) *before* pulling bounded inverted-index buckets — recovering `100%` recall (`0.257 ms`, `256` scanned = `0.256%` of library) at `N = 100,000` valid structures. Without learned relevance priors, insertion-order bucket caps missed targets inserted last (`recall = 0.0`).
 - **Honest compounding boundary:** At tight budget (`64`), `F_hier_ctx_relational` (`53/162`) clearly beats `A_generic` (`30/162`), `B_improved_generic` (`45/162`), and `C_hier_random` (`13/162`), and in the 3-wave longitudinal stream `cumulative_hier_ctx` hits `15/36` (`2.542` disc/1k work) vs `fresh` `6/36` (`0.775`). At larger budget (`256`), however, `B_improved_generic` (`84/162`) still edges out `D/E` (`81/162`) and `F` (`78/162`), and coarse contextual keys alone did not yet separate `E` from fixed prior `D`.
 
+## Cycle 55 Additions — Adaptive Interleaving, Acquired Procedures & Guards
+
+- **Never starve foundational exploration:** Interleaving acquired candidates 1:1 with the full foundational stream (`interleaved_candidate_stream`) plus deduplication reverses the post-Cycle 54 longitudinal collapse — lifting **300 tasks** from `62 → 68/300` (`1.302` disc/1k vs `1.262`) and **600 tasks** from `113 → 120/600` (`Q4: 0.250→0.308`, `Q5: 0.217→0.267`, `+20` over frontloaded `100/600`!).
+- **Scope before canonicalizing for shape transfer:** `structural_shape_key()` runs `scope_math()` before `canonical()`, allowing `ContextualRelevanceStore.shape_stats` to transfer relevance from `s³` to unseen `a³` (`0.500 → 0.667`) while keeping `s²` distinct from `s*a`.
+- **Acquired requirement-transforming procedures & revision-aware guards:** `ReasoningProcedure` + `ApplicabilityGuard` autonomously derive inverse requirement transforms (e.g. `(g - s) / a` with `nonzero:a`), reject singularities (`a=0`), relax overrestrictive conditions (`nonzero:g`), select autonomously among 13 procedures with 12 distractors, and persist via JSON.
+- **Lazy index refresh:** Opt-in `ConsolidatingLearner(..., lazy_index=True)` cuts 12-generation promotion time by `−34.3%` (`1.639 → 1.076 ms`, `idx=0.0 ms`) with exact execution parity.
+
+
 
 
 
