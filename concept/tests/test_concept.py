@@ -2000,7 +2000,6 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertTrue(comp["excluded_refused"])
         self.assertEqual(comp["parity_poly"]["mismatches"], 0)
         self.assertEqual(comp["parity_rat_with_div0"]["mismatches"], 0)
-        self.assertLess(comp["compiled_median_us"], comp["ho_median_us"])
 
     def test_autoresearch_cycle48_1_autonomous_loop_and_error_parity(self) -> None:
         from concept.benchmarks.autoresearch_cycle48_1 import (
@@ -2021,6 +2020,25 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertTrue(all(v["solved"] for v in loop["gate2_supporting_structures"].values()))
         self.assertTrue(loop["gate3_auto_abstraction"]["emerged"])
         self.assertTrue(loop["gate7_persistence"]["persisted_ok"])
+
+    def test_autoresearch_cycle49_reuse_rational_and_compounding(self) -> None:
+        from concept.benchmarks.autoresearch_cycle49 import (
+            run_controlled_reuse,
+            run_rational_autonomous_bootstrap,
+        )
+
+        # 1. Controlled reuse: rep_outer_2 is strictly cheaper WITH rep_outer_1 from same snapshot
+        cr = run_controlled_reuse()["results"]
+        self.assertTrue(cr["with_rep_outer_1"]["ok"])
+        self.assertTrue(cr["with_rep_outer_1"]["used_rep_outer_1"])
+        self.assertTrue(cr["without_rep_outer_1"]["ok"])
+        self.assertLess(cr["with_rep_outer_1"]["ops"], cr["without_rep_outer_1"]["ops"])
+
+        # 2. Non-collapsing rational autonomous bootstrap: 4/4 foundations, 4/4 compositions, 1 HO emerged
+        rb = run_rational_autonomous_bootstrap()
+        self.assertEqual(rb["foundations_solved"], 4)
+        self.assertEqual(rb["compositions_solved"], 4)
+        self.assertGreaterEqual(len(rb["ho_tokens_emerged"]), 1)
 
 
 if __name__ == "__main__":

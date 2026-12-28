@@ -1,0 +1,119 @@
+{
+  "experiment": "cycle49_rational_autonomous_bootstrap",
+  "foundations": {
+    "r1": {
+      "ok": true,
+      "program": "DIV(CONST(1), ADD(CONST(2), VAR('x')))",
+      "nested": false,
+      "evals": 26,
+      "ops": 625,
+      "calls": [],
+      "retrieved": 0,
+      "ho_used": false,
+      "ms": 2.05,
+      "promoted": true
+    },
+    "r2": {
+      "ok": true,
+      "program": "DIV(CONST(1), ADD(CONST(3), VAR('x')))",
+      "nested": false,
+      "evals": 41,
+      "ops": 932,
+      "calls": [],
+      "retrieved": 1,
+      "ho_used": false,
+      "ms": 3.77,
+      "promoted": true
+    },
+    "r3": {
+      "ok": true,
+      "program": "DIV(CONST(1), ADD(ADD(CONST(2), CONST(3)), VAR('x')))",
+      "nested": false,
+      "evals": 277,
+      "ops": 7429,
+      "calls": [],
+      "retrieved": 2,
+      "ho_used": false,
+      "ms": 22.56,
+      "promoted": true
+    },
+    "a1": {
+      "ok": true,
+      "program": "ADD(ADD(VAR('x'), VAR('x')), CONST(1))",
+      "nested": false,
+      "evals": 9,
+      "ops": 145,
+      "calls": [],
+      "retrieved": 3,
+      "ho_used": false,
+      "ms": 0.7,
+      "promoted": true
+    }
+  },
+  "compositions": {
+    "r1_a1": {
+      "ok": true,
+      "program": "DIV(CONST(1), ADD(CALL('tok:learn:794f85897bc94a2ab45e', VAR('x')), CONST(2)))",
+      "nested": false,
+      "evals": 91,
+      "ops": 4449,
+      "calls": [
+        "tok:learn:794f85897bc94a2ab45e"
+      ],
+      "retrieved": 4,
+      "ho_used": false,
+      "ms": 11.69,
+      "promoted": true
+    },
+    "r2_a1": {
+      "ok": true,
+      "program": "DIV(CALL('tok:learn:6dbfc4b4dbf284007dba', VAR('x')), CONST(2))",
+      "nested": false,
+      "evals": 7,
+      "ops": 125,
+      "calls": [
+        "tok:learn:6dbfc4b4dbf284007dba"
+      ],
+      "retrieved": 5,
+      "ho_used": false,
+      "ms": 0.63,
+      "promoted": true
+    },
+    "r1_plus_r2": {
+      "ok": true,
+      "program": "ADD(CALL('tok:learn:6dbfc4b4dbf284007dba', VAR('x')), CALL('tok:learn:47eb14879001a2cd80fb', VAR('x')))",
+      "nested": false,
+      "evals": 7,
+      "ops": 115,
+      "calls": [
+        "tok:learn:47eb14879001a2cd80fb",
+        "tok:learn:6dbfc4b4dbf284007dba"
+      ],
+      "retrieved": 6,
+      "ho_used": false,
+      "ms": 0.67,
+      "promoted": true
+    },
+    "r2_plus_r3": {
+      "ok": true,
+      "program": "ADD(CALL('tok:learn:3f912bd0630e3bc413a1', VAR('x')), CALL('tok:learn:47eb14879001a2cd80fb', VAR('x')))",
+      "nested": false,
+      "evals": 9,
+      "ops": 265,
+      "calls": [
+        "tok:learn:3f912bd0630e3bc413a1",
+        "tok:learn:47eb14879001a2cd80fb"
+      ],
+      "retrieved": 7,
+      "ho_used": false,
+      "ms": 1.37,
+      "promoted": true
+    }
+  },
+  "foundations_solved": 4,
+  "compositions_solved": 4,
+  "nested_discovered": 0,
+  "ho_tokens_emerged": [
+    "tok:ho:au:d38207c8b4e63a8bc49e"
+  ]
+}

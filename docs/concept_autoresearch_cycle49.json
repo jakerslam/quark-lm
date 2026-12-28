@@ -1,0 +1,317 @@
+{
+  "cycle": 49,
+  "controlled_reuse": {
+    "experiment": "cycle49_controlled_reuse",
+    "rep_outer_1_token": "tok:learn:aa4212cccc3df3f0daf8",
+    "results": {
+      "with_rep_outer_1": {
+        "ok": true,
+        "program": "MUL(DIV(CONST(2), CONST(3)), CALL('tok:learn:aa4212cccc3df3f0daf8', VAR('x')))",
+        "nested": false,
+        "evals": 49,
+        "ops": 3395,
+        "calls": [
+          "tok:learn:aa4212cccc3df3f0daf8"
+        ],
+        "retrieved": 5,
+        "ho_used": false,
+        "ms": 7.8,
+        "used_rep_outer_1": true
+      },
+      "without_rep_outer_1": {
+        "ok": true,
+        "program": "ADD(SUB(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), VAR('x')), SUB(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), VAR('x')))",
+        "nested": false,
+        "evals": 69,
+        "ops": 5151,
+        "calls": [
+          "tok:learn:ea12e9c79379613ec69d"
+        ],
+        "retrieved": 5,
+        "ho_used": false,
+        "ms": 11.19,
+        "used_rep_outer_1": false
+      }
+    }
+  },
+  "rational_bootstrap": {
+    "experiment": "cycle49_rational_autonomous_bootstrap",
+    "foundations": {
+      "r1": {
+        "ok": true,
+        "program": "DIV(CONST(1), ADD(CONST(2), VAR('x')))",
+        "nested": false,
+        "evals": 26,
+        "ops": 625,
+        "calls": [],
+        "retrieved": 0,
+        "ho_used": false,
+        "ms": 2.05,
+        "promoted": true
+      },
+      "r2": {
+        "ok": true,
+        "program": "DIV(CONST(1), ADD(CONST(3), VAR('x')))",
+        "nested": false,
+        "evals": 41,
+        "ops": 932,
+        "calls": [],
+        "retrieved": 1,
+        "ho_used": false,
+        "ms": 3.77,
+        "promoted": true
+      },
+      "r3": {
+        "ok": true,
+        "program": "DIV(CONST(1), ADD(ADD(CONST(2), CONST(3)), VAR('x')))",
+        "nested": false,
+        "evals": 277,
+        "ops": 7429,
+        "calls": [],
+        "retrieved": 2,
+        "ho_used": false,
+        "ms": 22.56,
+        "promoted": true
+      },
+      "a1": {
+        "ok": true,
+        "program": "ADD(ADD(VAR('x'), VAR('x')), CONST(1))",
+        "nested": false,
+        "evals": 9,
+        "ops": 145,
+        "calls": [],
+        "retrieved": 3,
+        "ho_used": false,
+        "ms": 0.7,
+        "promoted": true
+      }
+    },
+    "compositions": {
+      "r1_a1": {
+        "ok": true,
+        "program": "DIV(CONST(1), ADD(CALL('tok:learn:794f85897bc94a2ab45e', VAR('x')), CONST(2)))",
+        "nested": false,
+        "evals": 91,
+        "ops": 4449,
+        "calls": [
+          "tok:learn:794f85897bc94a2ab45e"
+        ],
+        "retrieved": 4,
+        "ho_used": false,
+        "ms": 11.69,
+        "promoted": true
+      },
+      "r2_a1": {
+        "ok": true,
+        "program": "DIV(CALL('tok:learn:6dbfc4b4dbf284007dba', VAR('x')), CONST(2))",
+        "nested": false,
+        "evals": 7,
+        "ops": 125,
+        "calls": [
+          "tok:learn:6dbfc4b4dbf284007dba"
+        ],
+        "retrieved": 5,
+        "ho_used": false,
+        "ms": 0.63,
+        "promoted": true
+      },
+      "r1_plus_r2": {
+        "ok": true,
+        "program": "ADD(CALL('tok:learn:6dbfc4b4dbf284007dba', VAR('x')), CALL('tok:learn:47eb14879001a2cd80fb', VAR('x')))",
+        "nested": false,
+        "evals": 7,
+        "ops": 115,
+        "calls": [
+          "tok:learn:47eb14879001a2cd80fb",
+          "tok:learn:6dbfc4b4dbf284007dba"
+        ],
+        "retrieved": 6,
+        "ho_used": false,
+        "ms": 0.67,
+        "promoted": true
+      },
+      "r2_plus_r3": {
+        "ok": true,
+        "program": "ADD(CALL('tok:learn:3f912bd0630e3bc413a1', VAR('x')), CALL('tok:learn:47eb14879001a2cd80fb', VAR('x')))",
+        "nested": false,
+        "evals": 9,
+        "ops": 265,
+        "calls": [
+          "tok:learn:3f912bd0630e3bc413a1",
+          "tok:learn:47eb14879001a2cd80fb"
+        ],
+        "retrieved": 7,
+        "ho_used": false,
+        "ms": 1.37,
+        "promoted": true
+      }
+    },
+    "foundations_solved": 4,
+    "compositions_solved": 4,
+    "nested_discovered": 0,
+    "ho_tokens_emerged": [
+      "tok:ho:au:d38207c8b4e63a8bc49e"
+    ]
+  },
+  "compounding_tournament": {
+    "experiment": "cycle49_compounding_tournament",
+    "checkpoints": [
+      0,
+      6,
+      12,
+      18
+    ],
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "summary": [
+      {
+        "condition": "A_fresh",
+        "episodes": 0,
+        "mean_acc": 0.5,
+        "mean_evals": 1331,
+        "mean_ops": 35850,
+        "mean_acq": 0,
+        "mean_ho": 0
+      },
+      {
+        "condition": "A_fresh",
+        "episodes": 6,
+        "mean_acc": 0.5,
+        "mean_evals": 1331,
+        "mean_ops": 35850,
+        "mean_acq": 0,
+        "mean_ho": 0
+      },
+      {
+        "condition": "A_fresh",
+        "episodes": 12,
+        "mean_acc": 0.5,
+        "mean_evals": 1331,
+        "mean_ops": 35850,
+        "mean_acq": 0,
+        "mean_ho": 0
+      },
+      {
+        "condition": "A_fresh",
+        "episodes": 18,
+        "mean_acc": 0.5,
+        "mean_evals": 1331,
+        "mean_ops": 35850,
+        "mean_acq": 0,
+        "mean_ho": 0
+      },
+      {
+        "condition": "B_frozen_6",
+        "episodes": 0,
+        "mean_acc": 0.5,
+        "mean_evals": 1331,
+        "mean_ops": 35850,
+        "mean_acq": 0,
+        "mean_ho": 0
+      },
+      {
+        "condition": "B_frozen_6",
+        "episodes": 6,
+        "mean_acc": 1.0,
+        "mean_evals": 217.3,
+        "mean_ops": 9363,
+        "mean_acq": 6,
+        "mean_ho": 0
+      },
+      {
+        "condition": "B_frozen_6",
+        "episodes": 12,
+        "mean_acc": 1.0,
+        "mean_evals": 217.3,
+        "mean_ops": 9363,
+        "mean_acq": 6,
+        "mean_ho": 0
+      },
+      {
+        "condition": "B_frozen_6",
+        "episodes": 18,
+        "mean_acc": 1.0,
+        "mean_evals": 217.3,
+        "mean_ops": 9363,
+        "mean_acq": 6,
+        "mean_ho": 0
+      },
+      {
+        "condition": "C_continual_fo",
+        "episodes": 0,
+        "mean_acc": 0.5,
+        "mean_evals": 1331,
+        "mean_ops": 35850,
+        "mean_acq": 0,
+        "mean_ho": 0
+      },
+      {
+        "condition": "C_continual_fo",
+        "episodes": 6,
+        "mean_acc": 1.0,
+        "mean_evals": 217.3,
+        "mean_ops": 9363,
+        "mean_acq": 6,
+        "mean_ho": 0
+      },
+      {
+        "condition": "C_continual_fo",
+        "episodes": 12,
+        "mean_acc": 1.0,
+        "mean_evals": 174,
+        "mean_ops": 10723.7,
+        "mean_acq": 12,
+        "mean_ho": 0
+      },
+      {
+        "condition": "C_continual_fo",
+        "episodes": 18,
+        "mean_acc": 1.0,
+        "mean_evals": 176.7,
+        "mean_ops": 10385,
+        "mean_acq": 14.3,
+        "mean_ho": 0
+      },
+      {
+        "condition": "D_continual_structural",
+        "episodes": 0,
+        "mean_acc": 0.5,
+        "mean_evals": 1331,
+        "mean_ops": 35850,
+        "mean_acq": 0,
+        "mean_ho": 0
+      },
+      {
+        "condition": "D_continual_structural",
+        "episodes": 6,
+        "mean_acc": 1.0,
+        "mean_evals": 221.3,
+        "mean_ops": 9363,
+        "mean_acq": 6,
+        "mean_ho": 0.3
+      },
+      {
+        "condition": "D_continual_structural",
+        "episodes": 12,
+        "mean_acc": 1.0,
+        "mean_evals": 186,
+        "mean_ops": 10783.7,
+        "mean_acq": 12,
+        "mean_ho": 2.7
+      },
+      {
+        "condition": "D_continual_structural",
+        "episodes": 18,
+        "mean_acc": 1.0,
+        "mean_evals": 191,
+        "mean_ops": 10456.7,
+        "mean_acq": 14.3,
+        "mean_ho": 3
+      }
+    ],
+    "persistence_continued_learning_ok": true
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "experiment": "cycle49_controlled_reuse",
+  "rep_outer_1_token": "tok:learn:aa4212cccc3df3f0daf8",
+  "results": {
+    "with_rep_outer_1": {
+      "ok": true,
+      "program": "MUL(DIV(CONST(2), CONST(3)), CALL('tok:learn:aa4212cccc3df3f0daf8', VAR('x')))",
+      "nested": false,
+      "evals": 49,
+      "ops": 3395,
+      "calls": [
+        "tok:learn:aa4212cccc3df3f0daf8"
+      ],
+      "retrieved": 5,
+      "ho_used": false,
+      "ms": 7.8,
+      "used_rep_outer_1": true
+    },
+    "without_rep_outer_1": {
+      "ok": true,
+      "program": "ADD(SUB(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), VAR('x')), SUB(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), VAR('x')))",
+      "nested": false,
+      "evals": 69,
+      "ops": 5151,
+      "calls": [
+        "tok:learn:ea12e9c79379613ec69d"
+      ],
+      "retrieved": 5,
+      "ho_used": false,
+      "ms": 11.19,
+      "used_rep_outer_1": false
+    }
+  }
+}

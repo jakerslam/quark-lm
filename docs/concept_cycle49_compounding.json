@@ -1,0 +1,161 @@
+{
+  "experiment": "cycle49_compounding_tournament",
+  "checkpoints": [
+    0,
+    6,
+    12,
+    18
+  ],
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "summary": [
+    {
+      "condition": "A_fresh",
+      "episodes": 0,
+      "mean_acc": 0.5,
+      "mean_evals": 1331,
+      "mean_ops": 35850,
+      "mean_acq": 0,
+      "mean_ho": 0
+    },
+    {
+      "condition": "A_fresh",
+      "episodes": 6,
+      "mean_acc": 0.5,
+      "mean_evals": 1331,
+      "mean_ops": 35850,
+      "mean_acq": 0,
+      "mean_ho": 0
+    },
+    {
+      "condition": "A_fresh",
+      "episodes": 12,
+      "mean_acc": 0.5,
+      "mean_evals": 1331,
+      "mean_ops": 35850,
+      "mean_acq": 0,
+      "mean_ho": 0
+    },
+    {
+      "condition": "A_fresh",
+      "episodes": 18,
+      "mean_acc": 0.5,
+      "mean_evals": 1331,
+      "mean_ops": 35850,
+      "mean_acq": 0,
+      "mean_ho": 0
+    },
+    {
+      "condition": "B_frozen_6",
+      "episodes": 0,
+      "mean_acc": 0.5,
+      "mean_evals": 1331,
+      "mean_ops": 35850,
+      "mean_acq": 0,
+      "mean_ho": 0
+    },
+    {
+      "condition": "B_frozen_6",
+      "episodes": 6,
+      "mean_acc": 1.0,
+      "mean_evals": 217.3,
+      "mean_ops": 9363,
+      "mean_acq": 6,
+      "mean_ho": 0
+    },
+    {
+      "condition": "B_frozen_6",
+      "episodes": 12,
+      "mean_acc": 1.0,
+      "mean_evals": 217.3,
+      "mean_ops": 9363,
+      "mean_acq": 6,
+      "mean_ho": 0
+    },
+    {
+      "condition": "B_frozen_6",
+      "episodes": 18,
+      "mean_acc": 1.0,
+      "mean_evals": 217.3,
+      "mean_ops": 9363,
+      "mean_acq": 6,
+      "mean_ho": 0
+    },
+    {
+      "condition": "C_continual_fo",
+      "episodes": 0,
+      "mean_acc": 0.5,
+      "mean_evals": 1331,
+      "mean_ops": 35850,
+      "mean_acq": 0,
+      "mean_ho": 0
+    },
+    {
+      "condition": "C_continual_fo",
+      "episodes": 6,
+      "mean_acc": 1.0,
+      "mean_evals": 217.3,
+      "mean_ops": 9363,
+      "mean_acq": 6,
+      "mean_ho": 0
+    },
+    {
+      "condition": "C_continual_fo",
+      "episodes": 12,
+      "mean_acc": 1.0,
+      "mean_evals": 174,
+      "mean_ops": 10723.7,
+      "mean_acq": 12,
+      "mean_ho": 0
+    },
+    {
+      "condition": "C_continual_fo",
+      "episodes": 18,
+      "mean_acc": 1.0,
+      "mean_evals": 176.7,
+      "mean_ops": 10385,
+      "mean_acq": 14.3,
+      "mean_ho": 0
+    },
+    {
+      "condition": "D_continual_structural",
+      "episodes": 0,
+      "mean_acc": 0.5,
+      "mean_evals": 1331,
+      "mean_ops": 35850,
+      "mean_acq": 0,
+      "mean_ho": 0
+    },
+    {
+      "condition": "D_continual_structural",
+      "episodes": 6,
+      "mean_acc": 1.0,
+      "mean_evals": 221.3,
+      "mean_ops": 9363,
+      "mean_acq": 6,
+      "mean_ho": 0.3
+    },
+    {
+      "condition": "D_continual_structural",
+      "episodes": 12,
+      "mean_acc": 1.0,
+      "mean_evals": 186,
+      "mean_ops": 10783.7,
+      "mean_acq": 12,
+      "mean_ho": 2.7
+    },
+    {
+      "condition": "D_continual_structural",
+      "episodes": 18,
+      "mean_acc": 1.0,
+      "mean_evals": 191,
+      "mean_ops": 10456.7,
+      "mean_acq": 14.3,
+      "mean_ho": 3
+    }
+  ],
+  "persistence_continued_learning_ok": true
+}
