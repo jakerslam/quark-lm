@@ -1,0 +1,846 @@
+{
+  "cycle": "post-54-campaign",
+  "wave0_audit": {
+    "fresh_6_generic": {
+      "total_ok": "6/36",
+      "total_work": 7737,
+      "disc_per_1k": 0.775,
+      "used_seed_hits": 6,
+      "by_wave": {
+        "0": {
+          "ok": "3/12",
+          "work": 2379
+        },
+        "1": {
+          "ok": "0/12",
+          "work": 3089
+        },
+        "2": {
+          "ok": "3/12",
+          "work": 2269
+        }
+      }
+    },
+    "fresh_0_empty": {
+      "total_ok": "12/36",
+      "total_work": 4744,
+      "disc_per_1k": 2.53,
+      "used_seed_hits": 0,
+      "by_wave": {
+        "0": {
+          "ok": "9/12",
+          "work": 709
+        },
+        "1": {
+          "ok": "0/12",
+          "work": 2102
+        },
+        "2": {
+          "ok": "3/12",
+          "work": 1933
+        }
+      }
+    },
+    "fresh_1_generic": {
+      "total_ok": "12/36",
+      "total_work": 4927,
+      "disc_per_1k": 2.436,
+      "used_seed_hits": 3,
+      "by_wave": {
+        "0": {
+          "ok": "9/12",
+          "work": 1257
+        },
+        "1": {
+          "ok": "0/12",
+          "work": 2074
+        },
+        "2": {
+          "ok": "3/12",
+          "work": 1596
+        }
+      }
+    },
+    "cum_between_waves_padded6": {
+      "total_ok": "6/36",
+      "total_work": 7737,
+      "disc_per_1k": 0.775,
+      "used_seed_hits": 6,
+      "by_wave": {
+        "0": {
+          "ok": "3/12",
+          "work": 2379
+        },
+        "1": {
+          "ok": "0/12",
+          "work": 3089
+        },
+        "2": {
+          "ok": "3/12",
+          "work": 2269
+        }
+      }
+    },
+    "cum_original_unpadded": {
+      "total_ok": "15/36",
+      "total_work": 5900,
+      "disc_per_1k": 2.542,
+      "used_seed_hits": 9,
+      "by_wave": {
+        "0": {
+          "ok": "9/12",
+          "work": 1122
+        },
+        "1": {
+          "ok": "3/12",
+          "work": 2159
+        },
+        "2": {
+          "ok": "3/12",
+          "work": 2619
+        }
+      }
+    }
+  },
+  "longitudinal_100": {
+    "A_stateless": {
+      "length": 100,
+      "seeds": 3,
+      "total_ok": "62/300",
+      "accuracy": 0.2067,
+      "search_work": 49122,
+      "verify_ops": 9000,
+      "total_evals": 25479,
+      "total_ms": 359.4,
+      "disc_per_1k_work": 1.262,
+      "quintiles": [
+        {
+          "q": 1,
+          "acc": 0.0,
+          "ok": 0,
+          "work": 11013
+        },
+        {
+          "q": 2,
+          "acc": 0.183,
+          "ok": 11,
+          "work": 9774
+        },
+        {
+          "q": 3,
+          "acc": 0.35,
+          "ok": 21,
+          "work": 9072
+        },
+        {
+          "q": 4,
+          "acc": 0.283,
+          "ok": 17,
+          "work": 9558
+        },
+        {
+          "q": 5,
+          "acc": 0.217,
+          "ok": 13,
+          "work": 9705
+        }
+      ]
+    },
+    "B_complete_only": {
+      "length": 100,
+      "seeds": 3,
+      "total_ok": "15/300",
+      "accuracy": 0.05,
+      "search_work": 50606,
+      "verify_ops": 9000,
+      "total_evals": 27726,
+      "total_ms": 372.9,
+      "disc_per_1k_work": 0.296,
+      "quintiles": [
+        {
+          "q": 1,
+          "acc": 0.0,
+          "ok": 0,
+          "work": 11013
+        },
+        {
+          "q": 2,
+          "acc": 0.1,
+          "ok": 6,
+          "work": 8888
+        },
+        {
+          "q": 3,
+          "acc": 0.05,
+          "ok": 3,
+          "work": 10471
+        },
+        {
+          "q": 4,
+          "acc": 0.033,
+          "ok": 2,
+          "work": 10107
+        },
+        {
+          "q": 5,
+          "acc": 0.067,
+          "ok": 4,
+          "work": 10127
+        }
+      ]
+    },
+    "C_hierarchical": {
+      "length": 100,
+      "seeds": 3,
+      "total_ok": "44/300",
+      "accuracy": 0.1467,
+      "search_work": 48641,
+      "verify_ops": 9000,
+      "total_evals": 26525,
+      "total_ms": 304.5,
+      "disc_per_1k_work": 0.905,
+      "quintiles": [
+        {
+          "q": 1,
+          "acc": 0.0,
+          "ok": 0,
+          "work": 11013
+        },
+        {
+          "q": 2,
+          "acc": 0.233,
+          "ok": 14,
+          "work": 8878
+        },
+        {
+          "q": 3,
+          "acc": 0.15,
+          "ok": 9,
+          "work": 9226
+        },
+        {
+          "q": 4,
+          "acc": 0.167,
+          "ok": 10,
+          "work": 9430
+        },
+        {
+          "q": 5,
+          "acc": 0.183,
+          "ok": 11,
+          "work": 10094
+        }
+      ]
+    },
+    "D_contextual": {
+      "length": 100,
+      "seeds": 3,
+      "total_ok": "44/300",
+      "accuracy": 0.1467,
+      "search_work": 48649,
+      "verify_ops": 9000,
+      "total_evals": 26525,
+      "total_ms": 195.4,
+      "disc_per_1k_work": 0.904,
+      "quintiles": [
+        {
+          "q": 1,
+          "acc": 0.0,
+          "ok": 0,
+          "work": 11013
+        },
+        {
+          "q": 2,
+          "acc": 0.233,
+          "ok": 14,
+          "work": 8878
+        },
+        {
+          "q": 3,
+          "acc": 0.15,
+          "ok": 9,
+          "work": 9227
+        },
+        {
+          "q": 4,
+          "acc": 0.167,
+          "ok": 10,
+          "work": 9437
+        },
+        {
+          "q": 5,
+          "acc": 0.183,
+          "ok": 11,
+          "work": 10094
+        }
+      ]
+    },
+    "E_procedural": {
+      "length": 100,
+      "seeds": 3,
+      "total_ok": "59/300",
+      "accuracy": 0.1967,
+      "search_work": 56209,
+      "verify_ops": 9000,
+      "total_evals": 25579,
+      "total_ms": 205.7,
+      "disc_per_1k_work": 1.05,
+      "quintiles": [
+        {
+          "q": 1,
+          "acc": 0.0,
+          "ok": 0,
+          "work": 11013
+        },
+        {
+          "q": 2,
+          "acc": 0.183,
+          "ok": 11,
+          "work": 10470
+        },
+        {
+          "q": 3,
+          "acc": 0.317,
+          "ok": 19,
+          "work": 10856
+        },
+        {
+          "q": 4,
+          "acc": 0.25,
+          "ok": 15,
+          "work": 11232
+        },
+        {
+          "q": 5,
+          "acc": 0.233,
+          "ok": 14,
+          "work": 12638
+        }
+      ]
+    }
+  },
+  "longitudinal_300": {
+    "A_stateless": {
+      "length": 300,
+      "seeds": 2,
+      "total_ok": "113/600",
+      "accuracy": 0.1883,
+      "search_work": 98123,
+      "verify_ops": 18000,
+      "total_evals": 50816,
+      "total_ms": 363.2,
+      "disc_per_1k_work": 1.152,
+      "quintiles": [
+        {
+          "q": 1,
+          "acc": 0.0,
+          "ok": 0,
+          "work": 21911
+        },
+        {
+          "q": 2,
+          "acc": 0.242,
+          "ok": 29,
+          "work": 18775
+        },
+        {
+          "q": 3,
+          "acc": 0.233,
+          "ok": 28,
+          "work": 18957
+        },
+        {
+          "q": 4,
+          "acc": 0.25,
+          "ok": 30,
+          "work": 19370
+        },
+        {
+          "q": 5,
+          "acc": 0.217,
+          "ok": 26,
+          "work": 19110
+        }
+      ]
+    },
+    "B_complete_only": {
+      "length": 300,
+      "seeds": 2,
+      "total_ok": "21/600",
+      "accuracy": 0.035,
+      "search_work": 98423,
+      "verify_ops": 18000,
+      "total_evals": 55794,
+      "total_ms": 367.8,
+      "disc_per_1k_work": 0.213,
+      "quintiles": [
+        {
+          "q": 1,
+          "acc": 0.0,
+          "ok": 0,
+          "work": 21911
+        },
+        {
+          "q": 2,
+          "acc": 0.075,
+          "ok": 9,
+          "work": 19166
+        },
+        {
+          "q": 3,
+          "acc": 0.033,
+          "ok": 4,
+          "work": 19429
+        },
+        {
+          "q": 4,
+          "acc": 0.058,
+          "ok": 7,
+          "work": 18764
+        },
+        {
+          "q": 5,
+          "acc": 0.008,
+          "ok": 1,
+          "work": 19153
+        }
+      ]
+    },
+    "C_hierarchical": {
+      "length": 300,
+      "seeds": 2,
+      "total_ok": "42/600",
+      "accuracy": 0.07,
+      "search_work": 108790,
+      "verify_ops": 18000,
+      "total_evals": 54398,
+      "total_ms": 389.1,
+      "disc_per_1k_work": 0.386,
+      "quintiles": [
+        {
+          "q": 1,
+          "acc": 0.0,
+          "ok": 0,
+          "work": 21911
+        },
+        {
+          "q": 2,
+          "acc": 0.108,
+          "ok": 13,
+          "work": 21234
+        },
+        {
+          "q": 3,
+          "acc": 0.067,
+          "ok": 8,
+          "work": 21893
+        },
+        {
+          "q": 4,
+          "acc": 0.108,
+          "ok": 13,
+          "work": 21565
+        },
+        {
+          "q": 5,
+          "acc": 0.067,
+          "ok": 8,
+          "work": 22187
+        }
+      ]
+    },
+    "D_contextual": {
+      "length": 300,
+      "seeds": 2,
+      "total_ok": "42/600",
+      "accuracy": 0.07,
+      "search_work": 108814,
+      "verify_ops": 18000,
+      "total_evals": 54401,
+      "total_ms": 411.6,
+      "disc_per_1k_work": 0.386,
+      "quintiles": [
+        {
+          "q": 1,
+          "acc": 0.0,
+          "ok": 0,
+          "work": 21911
+        },
+        {
+          "q": 2,
+          "acc": 0.108,
+          "ok": 13,
+          "work": 21237
+        },
+        {
+          "q": 3,
+          "acc": 0.067,
+          "ok": 8,
+          "work": 21902
+        },
+        {
+          "q": 4,
+          "acc": 0.108,
+          "ok": 13,
+          "work": 21569
+        },
+        {
+          "q": 5,
+          "acc": 0.067,
+          "ok": 8,
+          "work": 22195
+        }
+      ]
+    },
+    "E_procedural": {
+      "length": 300,
+      "seeds": 2,
+      "total_ok": "91/600",
+      "accuracy": 0.1517,
+      "search_work": 114371,
+      "verify_ops": 18000,
+      "total_evals": 51546,
+      "total_ms": 537.1,
+      "disc_per_1k_work": 0.796,
+      "quintiles": [
+        {
+          "q": 1,
+          "acc": 0.0,
+          "ok": 0,
+          "work": 21911
+        },
+        {
+          "q": 2,
+          "acc": 0.158,
+          "ok": 19,
+          "work": 21697
+        },
+        {
+          "q": 3,
+          "acc": 0.2,
+          "ok": 24,
+          "work": 21751
+        },
+        {
+          "q": 4,
+          "acc": 0.217,
+          "ok": 26,
+          "work": 24081
+        },
+        {
+          "q": 5,
+          "acc": 0.183,
+          "ok": 22,
+          "work": 24931
+        }
+      ]
+    }
+  },
+  "recursive_hierarchy": {
+    "direct_foundational": {
+      "64": {
+        "ok": "0/8",
+        "work": 472,
+        "solved": []
+      },
+      "128": {
+        "ok": "0/8",
+        "work": 1330,
+        "solved": []
+      }
+    },
+    "improved_generic": {
+      "64": {
+        "ok": "0/8",
+        "work": 898,
+        "solved": []
+      },
+      "128": {
+        "ok": "0/8",
+        "work": 1922,
+        "solved": []
+      }
+    },
+    "gen1_only": {
+      "64": {
+        "ok": "0/8",
+        "work": 1086,
+        "solved": []
+      },
+      "128": {
+        "ok": "0/8",
+        "work": 1961,
+        "solved": []
+      }
+    },
+    "gen2_multigen": {
+      "64": {
+        "ok": "3/8",
+        "work": 1400,
+        "solved": [
+          "h_t_s",
+          "h_m_a",
+          "u_t_s"
+        ]
+      },
+      "128": {
+        "ok": "3/8",
+        "work": 2466,
+        "solved": [
+          "h_t_s",
+          "h_m_a",
+          "u_t_s"
+        ]
+      }
+    }
+  },
+  "adaptive_strategy": {
+    "train_work": 1727,
+    "learned_policy": {
+      "number|a,s|high_degree": "hierarchical",
+      "number|a,s|low_degree": "empty_breadth",
+      "number|a|nonlinear": "hierarchical",
+      "number|s|linear": "empty_breadth"
+    },
+    "results": {
+      "always_generic": {
+        "ok": "1/8",
+        "work": 833,
+        "picks": [
+          [
+            "lin_e1",
+            "generic"
+          ],
+          [
+            "lin_e2",
+            "generic"
+          ],
+          [
+            "high_e1",
+            "generic"
+          ],
+          [
+            "high_e2",
+            "generic"
+          ],
+          [
+            "high_e3",
+            "generic"
+          ],
+          [
+            "low_e1",
+            "generic"
+          ],
+          [
+            "low_e2",
+            "generic"
+          ],
+          [
+            "low_e3",
+            "generic"
+          ]
+        ]
+      },
+      "always_hierarchical": {
+        "ok": "2/8",
+        "work": 871,
+        "picks": [
+          [
+            "lin_e1",
+            "hierarchical"
+          ],
+          [
+            "lin_e2",
+            "hierarchical"
+          ],
+          [
+            "high_e1",
+            "hierarchical"
+          ],
+          [
+            "high_e2",
+            "hierarchical"
+          ],
+          [
+            "high_e3",
+            "hierarchical"
+          ],
+          [
+            "low_e1",
+            "hierarchical"
+          ],
+          [
+            "low_e2",
+            "hierarchical"
+          ],
+          [
+            "low_e3",
+            "hierarchical"
+          ]
+        ]
+      },
+      "always_empty": {
+        "ok": "0/8",
+        "work": 484,
+        "picks": [
+          [
+            "lin_e1",
+            "empty_breadth"
+          ],
+          [
+            "lin_e2",
+            "empty_breadth"
+          ],
+          [
+            "high_e1",
+            "empty_breadth"
+          ],
+          [
+            "high_e2",
+            "empty_breadth"
+          ],
+          [
+            "high_e3",
+            "empty_breadth"
+          ],
+          [
+            "low_e1",
+            "empty_breadth"
+          ],
+          [
+            "low_e2",
+            "empty_breadth"
+          ],
+          [
+            "low_e3",
+            "empty_breadth"
+          ]
+        ]
+      },
+      "random": {
+        "ok": "2/8",
+        "work": 780,
+        "picks": [
+          [
+            "lin_e1",
+            "generic"
+          ],
+          [
+            "lin_e2",
+            "hierarchical"
+          ],
+          [
+            "high_e1",
+            "empty_breadth"
+          ],
+          [
+            "high_e2",
+            "hierarchical"
+          ],
+          [
+            "high_e3",
+            "hierarchical"
+          ],
+          [
+            "low_e1",
+            "hierarchical"
+          ],
+          [
+            "low_e2",
+            "hierarchical"
+          ],
+          [
+            "low_e3",
+            "generic"
+          ]
+        ]
+      },
+      "learned_selector": {
+        "ok": "2/8",
+        "work": 522,
+        "picks": [
+          [
+            "lin_e1",
+            "empty_breadth"
+          ],
+          [
+            "lin_e2",
+            "empty_breadth"
+          ],
+          [
+            "high_e1",
+            "hierarchical"
+          ],
+          [
+            "high_e2",
+            "hierarchical"
+          ],
+          [
+            "high_e3",
+            "hierarchical"
+          ],
+          [
+            "low_e1",
+            "empty_breadth"
+          ],
+          [
+            "low_e2",
+            "empty_breadth"
+          ],
+          [
+            "low_e3",
+            "empty_breadth"
+          ]
+        ]
+      },
+      "oracle_diag": {
+        "ok": "3/8",
+        "work": 420,
+        "picks": [
+          [
+            "lin_e1",
+            "empty_breadth"
+          ],
+          [
+            "lin_e2",
+            "empty_breadth"
+          ],
+          [
+            "high_e1",
+            "hierarchical"
+          ],
+          [
+            "high_e2",
+            "hierarchical"
+          ],
+          [
+            "high_e3",
+            "empty_breadth"
+          ],
+          [
+            "low_e1",
+            "empty_breadth"
+          ],
+          [
+            "low_e2",
+            "empty_breadth"
+          ],
+          [
+            "low_e3",
+            "generic"
+          ]
+        ]
+      }
+    }
+  },
+  "contextual_generalization": {
+    "ctx_s": "number|a,s|nonlinear",
+    "ctx_a": "number|a,s|nonlinear",
+    "exact_ctx_matches": true,
+    "exact_score_s": 0.667,
+    "exact_score_a_without_alpha": 0.5,
+    "shape_key_s": "MUL(VAR('s'), MUL(VAR('s'), VAR('s')))",
+    "shape_key_a": "MUL(VAR('a'), MUL(VAR('a'), VAR('a')))",
+    "alpha_normalized_shape_transfer": false
+  }
+}
