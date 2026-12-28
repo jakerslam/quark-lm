@@ -1,0 +1,57 @@
+{
+  "experiment": "cycle50_utility_confirmation",
+  "calibration": {
+    "sq": {
+      "token": "tok:learn:ea12e9c79379613ec69d",
+      "with": {
+        "solved": 3,
+        "evals": 21,
+        "ops": 275
+      },
+      "without": {
+        "solved": 3,
+        "evals": 33,
+        "ops": 875
+      },
+      "delta_solved": 0,
+      "delta_evals_saved": 12,
+      "delta_ops_saved": 600,
+      "keep_active": true,
+      "calibration_ms": 2.7
+    },
+    "dbl": {
+      "token": "tok:learn:e8365915a7fe2d41fb6a",
+      "with": {
+        "solved": 3,
+        "evals": 21,
+        "ops": 275
+      },
+      "without": {
+        "solved": 3,
+        "evals": 18,
+        "ops": 65
+      },
+      "delta_solved": 0,
+      "delta_evals_saved": -3,
+      "delta_ops_saved": -210,
+      "keep_active": false,
+      "calibration_ms": 1.87
+    }
+  },
+  "archived_by_utility": [
+    "tok:learn:e8365915a7fe2d41fb6a"
+  ],
+  "confirmation": {
+    "all_active": {
+      "solved": "5/6",
+      "evals": 611,
+      "ops": 27708
+    },
+    "utility_pruned": {
+      "solved": "5/6",
+      "evals": 584,
+      "ops": 13619
+    }
+  },
+  "ok": true
+}

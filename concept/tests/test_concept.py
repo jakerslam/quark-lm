@@ -2040,6 +2040,26 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertEqual(rb["compositions_solved"], 4)
         self.assertGreaterEqual(len(rb["ho_tokens_emerged"]), 1)
 
+    def test_autoresearch_cycle50_distill_and_utility(self) -> None:
+        from concept.benchmarks.autoresearch_cycle50 import (
+            run_extraction_and_restructure,
+            run_utility_confirmation,
+        )
+
+        # 1. Autonomous extraction (poly + rational) & transactional rewrite preserved across v32 restore
+        ext = run_extraction_and_restructure()
+        self.assertTrue(ext["ok"])
+        self.assertGreaterEqual(len(ext["poly_candidates"]), 1)
+        self.assertGreaterEqual(len(ext["rational_candidates"]), 1)
+        self.assertTrue(ext["poly_all_preserved_after_restore"])
+
+        # 2. Counterfactual utility keeps sq, archives dbl, cuts confirmation ops without losing accuracy
+        ut = run_utility_confirmation()
+        self.assertTrue(ut["ok"])
+        self.assertTrue(ut["calibration"]["sq"]["keep_active"])
+        self.assertFalse(ut["calibration"]["dbl"]["keep_active"])
+        self.assertLess(ut["confirmation"]["utility_pruned"]["ops"], ut["confirmation"]["all_active"]["ops"])
+
 
 if __name__ == "__main__":
     unittest.main()

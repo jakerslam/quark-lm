@@ -1,0 +1,23 @@
+{
+  "experiment": "cycle50_snowball_cadence",
+  "arms": {
+    "A_acquisition_only": {
+      "r1_ops": 770,
+      "distill_cal_ops": 0,
+      "r2_ops": 3418,
+      "r2_solved": "4/4",
+      "archived_count": 0,
+      "total_bytes_v32": 4483,
+      "ms": 18.11
+    },
+    "B_periodic_distill": {
+      "r1_ops": 770,
+      "distill_cal_ops": 840,
+      "r2_ops": 3418,
+      "r2_solved": "4/4",
+      "archived_count": 2,
+      "total_bytes_v32": 4964,
+      "ms": 23.27
+    }
+  }
+}

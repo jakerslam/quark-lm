@@ -1,0 +1,127 @@
+{
+  "experiment": "cycle50_extraction_and_restructure",
+  "poly_candidates": [
+    {
+      "pretty": "MUL(?x, ?x)",
+      "var_name": "x",
+      "nodes": 3,
+      "support_count": 3,
+      "support_sources": [
+        "p1",
+        "p2",
+        "p4"
+      ],
+      "est_nodes_saved": 2
+    },
+    {
+      "pretty": "ADD(?x, ?x)",
+      "var_name": "x",
+      "nodes": 3,
+      "support_count": 2,
+      "support_sources": [
+        "p1",
+        "p2"
+      ],
+      "est_nodes_saved": 1
+    }
+  ],
+  "poly_rewrites": [
+    {
+      "ok": true,
+      "status": "committed",
+      "token": "tok:distill:4a35011994f5bafe0157",
+      "expression": "MUL(?x, ?x)",
+      "rewritten_sources": [
+        "p1",
+        "p2",
+        "p4"
+      ],
+      "replacements": 3,
+      "ms": 0.1
+    },
+    {
+      "ok": true,
+      "status": "committed",
+      "token": "tok:distill:f281725d38f6d2346bd6",
+      "expression": "ADD(?x, ?x)",
+      "rewritten_sources": [
+        "p1",
+        "p2"
+      ],
+      "replacements": 2,
+      "ms": 0.08
+    }
+  ],
+  "poly_bytes_before": 2491,
+  "poly_bytes_after_total": 2977,
+  "poly_all_preserved_after_restore": true,
+  "rational_candidates": [
+    {
+      "pretty": "DIV(1, ADD(?x, 2))",
+      "var_name": "x",
+      "nodes": 5,
+      "support_count": 2,
+      "support_sources": [
+        "r12",
+        "r15"
+      ],
+      "est_nodes_saved": 3
+    },
+    {
+      "pretty": "DIV(1, ADD(?x, 3))",
+      "var_name": "x",
+      "nodes": 5,
+      "support_count": 2,
+      "support_sources": [
+        "r12",
+        "r35"
+      ],
+      "est_nodes_saved": 3
+    },
+    {
+      "pretty": "DIV(1, ADD(?x, 5))",
+      "var_name": "x",
+      "nodes": 5,
+      "support_count": 2,
+      "support_sources": [
+        "r15",
+        "r35"
+      ],
+      "est_nodes_saved": 3
+    },
+    {
+      "pretty": "ADD(?x, 2)",
+      "var_name": "x",
+      "nodes": 3,
+      "support_count": 2,
+      "support_sources": [
+        "r12",
+        "r15"
+      ],
+      "est_nodes_saved": 1
+    },
+    {
+      "pretty": "ADD(?x, 3)",
+      "var_name": "x",
+      "nodes": 3,
+      "support_count": 2,
+      "support_sources": [
+        "r12",
+        "r35"
+      ],
+      "est_nodes_saved": 1
+    },
+    {
+      "pretty": "ADD(?x, 5)",
+      "var_name": "x",
+      "nodes": 3,
+      "support_count": 2,
+      "support_sources": [
+        "r15",
+        "r35"
+      ],
+      "est_nodes_saved": 1
+    }
+  ],
+  "ok": true
+}
