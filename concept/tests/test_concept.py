@@ -2089,6 +2089,40 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertGreater(e_res["preserved_seen_exprs"], 0)
         self.assertLess(e_res["total_ops"], a_all["total_ops"])
 
+    def test_autoresearch_cycle51_1_integrity_requirements_and_org(self) -> None:
+        from concept.benchmarks.autoresearch_cycle51_1 import (
+            run_activation_integrity_audit,
+            run_cross_domain_check,
+            run_org_and_crossover_tournament,
+            run_requirement_and_intersection_audit,
+        )
+
+        # 1. HO activation leaks sealed, resumable HO reopens, exclusion semantics & stats intact
+        ai = run_activation_integrity_audit()
+        self.assertTrue(ai["all_ho_leaks_sealed"])
+        self.assertTrue(ai["resumable_ho_reopened_ok"])
+        self.assertTrue(ai["hard_exclude_blocks_parent"])
+        self.assertTrue(ai["search_deactivate_executes_dep"])
+        self.assertTrue(ai["stats_present_on_all_exits"])
+
+        # 2. Progressive intersection, coordinate mismatch safety + fallback, incremental add & dedup
+        ri = run_requirement_and_intersection_audit()
+        self.assertTrue(ri["incremental_add_ok"])
+        self.assertTrue(ri["matched_coord_hit"])
+        self.assertGreaterEqual(len(ri["matched_trace"]["intersection_trace"]), 4)
+        self.assertTrue(ri["mismatch_rejected_honestly"])
+        self.assertTrue(ri["mismatch_fallback_recovered"])
+        self.assertTrue(ri["dedup_hit"])
+
+        # 3. Passive org strategy acquisition, ID-bound rejection, JSON persistence & cross-domain logic
+        oc = run_org_and_crossover_tournament()
+        self.assertTrue(oc["training"]["id_bound_rejected_ok"])
+        self.assertTrue(oc["training"]["persistence_roundtrip_ok"])
+        self.assertGreaterEqual(len(oc["training"]["strategies_learned"]), 1)
+        self.assertEqual(oc["crossover"]["32"]["arms"]["D_passive_org"]["verified"], "8/8")
+        self.assertLess(oc["crossover"]["32"]["arms"]["D_passive_org"]["ops"], oc["crossover"]["32"]["arms"]["A_all_active"]["ops"])
+        self.assertTrue(run_cross_domain_check()["logic_xnor_ok"])
+
 
 if __name__ == "__main__":
     unittest.main()

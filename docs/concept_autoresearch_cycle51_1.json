@@ -1,0 +1,1671 @@
+{
+  "cycle": "51.1",
+  "activation_integrity": {
+    "ho_probes": {
+      "deact_template_no_expand": {
+        "ok": false,
+        "program": null,
+        "executed": [],
+        "expansions": 0,
+        "ho_reopened": 0,
+        "frontier_delta_queued": 0,
+        "frontier_delta_skipped_depth": 0,
+        "stats_present": true
+      },
+      "deact_bindings_no_expand": {
+        "ok": false,
+        "program": null,
+        "executed": [],
+        "expansions": 0,
+        "ho_reopened": 0,
+        "frontier_delta_queued": 0,
+        "frontier_delta_skipped_depth": 0,
+        "stats_present": true
+      },
+      "deact_both_no_expand": {
+        "ok": false,
+        "program": null,
+        "executed": [],
+        "expansions": 0,
+        "ho_reopened": 0,
+        "frontier_delta_queued": 0,
+        "frontier_delta_skipped_depth": 0,
+        "stats_present": true
+      },
+      "deact_both_resumable_reopen": {
+        "ok": true,
+        "program": "CALL('tok:ho:recip', VAR('x'), 'tok:learn:ea12e9c79379613ec69d', 'tok:learn:5818beba899de61088eb')",
+        "executed": [
+          "tok:ho:recip",
+          "tok:learn:5818beba899de61088eb",
+          "tok:learn:ea12e9c79379613ec69d"
+        ],
+        "expansions": 1,
+        "ho_reopened": 1,
+        "frontier_delta_queued": 140,
+        "frontier_delta_skipped_depth": 0,
+        "stats_present": true
+      }
+    },
+    "all_ho_leaks_sealed": true,
+    "resumable_ho_reopened_ok": true,
+    "hard_exclude_blocks_parent": true,
+    "search_deactivate_executes_dep": true,
+    "stats_present_on_all_exits": true
+  },
+  "requirements_and_intersection": {
+    "index_meta": {
+      "n": 32,
+      "offset": 41,
+      "base_ms": 6.264,
+      "bpi_build_ms": 0.921,
+      "bpi_build_ops": 192,
+      "bpi_build_calls": 96,
+      "incremental_adds": 32
+    },
+    "incremental_add_ok": true,
+    "matched_coord_hit": true,
+    "matched_trace": {
+      "req_id": "req:1",
+      "domain": "number",
+      "arity": 1,
+      "source_op": null,
+      "anchor": null,
+      "side": 0,
+      "branch": "root",
+      "status": "satisfied",
+      "failure_reason": null,
+      "intersection_trace": [
+        [
+          "indexed_domain_arity",
+          33
+        ],
+        [
+          "behavior_prefix",
+          1
+        ],
+        [
+          "domain",
+          1
+        ],
+        [
+          "arity",
+          1
+        ],
+        [
+          "validated",
+          1
+        ],
+        [
+          "not_hard_excluded",
+          1
+        ]
+      ],
+      "candidates": [
+        "tok:learn:877ac4005ff5f33cdd04"
+      ],
+      "attempted": [
+        "tok:learn:877ac4005ff5f33cdd04"
+      ],
+      "epistemic_basis": "finite_observation_match"
+    },
+    "mismatch_rejected_honestly": true,
+    "mismatch_fallback_recovered": true,
+    "mismatch_fallback_ops": 326,
+    "dedup_hit": true,
+    "store_summary": {
+      "requests_issued": 3,
+      "requests_deduped": 1,
+      "hits": 2,
+      "misses": 1,
+      "coord_fallbacks": 1,
+      "intersection_events": 2,
+      "inverse_deduped": 0,
+      "sample_traces": [
+        {
+          "req_id": "req:1",
+          "domain": "number",
+          "arity": 1,
+          "source_op": null,
+          "anchor": null,
+          "side": 0,
+          "branch": "root",
+          "status": "satisfied",
+          "failure_reason": null,
+          "intersection_trace": [
+            [
+              "indexed_domain_arity",
+              33
+            ],
+            [
+              "behavior_prefix",
+              1
+            ],
+            [
+              "domain",
+              1
+            ],
+            [
+              "arity",
+              1
+            ],
+            [
+              "validated",
+              1
+            ],
+            [
+              "not_hard_excluded",
+              1
+            ]
+          ],
+          "candidates": [
+            "tok:learn:877ac4005ff5f33cdd04"
+          ],
+          "attempted": [
+            "tok:learn:877ac4005ff5f33cdd04"
+          ],
+          "epistemic_basis": "finite_observation_match"
+        },
+        {
+          "req_id": "req:2",
+          "domain": "number",
+          "arity": 1,
+          "source_op": null,
+          "anchor": null,
+          "side": 0,
+          "branch": "root",
+          "status": "waiting",
+          "failure_reason": "incompatible_coords",
+          "intersection_trace": [
+            [
+              "indexed_domain_arity",
+              33
+            ]
+          ],
+          "candidates": [],
+          "attempted": [],
+          "epistemic_basis": "finite_observation_match"
+        },
+        {
+          "req_id": "req:3",
+          "domain": "number",
+          "arity": 1,
+          "source_op": null,
+          "anchor": null,
+          "side": 0,
+          "branch": "root",
+          "status": "satisfied",
+          "failure_reason": null,
+          "intersection_trace": [
+            [
+              "indexed_domain_arity",
+              33
+            ],
+            [
+              "coord_fallback_pool",
+              33
+            ],
+            [
+              "domain",
+              33
+            ],
+            [
+              "arity",
+              33
+            ],
+            [
+              "validated",
+              33
+            ],
+            [
+              "not_hard_excluded",
+              33
+            ]
+          ],
+          "candidates": [
+            "tok:learn:00c54198a93bb857e19f",
+            "tok:learn:0271a1b0e81b80cf3a38",
+            "tok:learn:123da5620e7d0cc4318f",
+            "tok:learn:1ec912d3352ff6233383",
+            "tok:learn:288567ef6dde856a0052",
+            "tok:learn:2f910cc851459e44d84f",
+            "tok:learn:326fcc8e50db2ba254bd",
+            "tok:learn:38c3af4f885ddad7a92d",
+            "tok:learn:4cd978e5702464044fed",
+            "tok:learn:51e84f8c49ff2f259317",
+            "tok:learn:57f2a21e33aeea8c8eb6",
+            "tok:learn:61762635bf99b5b1fff5",
+            "tok:learn:7bf620b997678fa87605",
+            "tok:learn:82c1f5bba84ae71a2a00",
+            "tok:learn:8459df5de27921f498e7",
+            "tok:learn:8c1ea0cce5314e2b1f61",
+            "tok:learn:9f74ad75f8853bbe9645",
+            "tok:learn:a30abe9973cfbab28f65",
+            "tok:learn:af7d01bf81f55022c3fb",
+            "tok:learn:b6eb91fb294334651b42",
+            "tok:learn:cba63280f31a22efad29",
+            "tok:learn:d825a6240f5e4fcc0d68",
+            "tok:learn:da30ff15f929c2f5875a",
+            "tok:learn:de68bb1f9ad9df28d268",
+            "tok:learn:e92ba4eac7e35ffabb00",
+            "tok:learn:eb5cf4bba552af9b8b8a",
+            "tok:learn:eb7b4dad1a244750eca9",
+            "tok:learn:ecae9cc0c9802b2b5f2b",
+            "tok:learn:ed9c58a5fc94349fe28c",
+            "tok:learn:eeb194d7df202951a42e",
+            "tok:learn:f27e989762e46cff81a0",
+            "tok:learn:fb49ba32484aa7bafcde",
+            "tok:learn:877ac4005ff5f33cdd04"
+          ],
+          "attempted": [
+            "tok:learn:00c54198a93bb857e19f",
+            "tok:learn:0271a1b0e81b80cf3a38",
+            "tok:learn:123da5620e7d0cc4318f",
+            "tok:learn:1ec912d3352ff6233383",
+            "tok:learn:288567ef6dde856a0052",
+            "tok:learn:2f910cc851459e44d84f",
+            "tok:learn:326fcc8e50db2ba254bd",
+            "tok:learn:38c3af4f885ddad7a92d",
+            "tok:learn:4cd978e5702464044fed",
+            "tok:learn:51e84f8c49ff2f259317",
+            "tok:learn:57f2a21e33aeea8c8eb6",
+            "tok:learn:61762635bf99b5b1fff5",
+            "tok:learn:7bf620b997678fa87605",
+            "tok:learn:82c1f5bba84ae71a2a00",
+            "tok:learn:8459df5de27921f498e7",
+            "tok:learn:877ac4005ff5f33cdd04",
+            "tok:learn:8c1ea0cce5314e2b1f61",
+            "tok:learn:9f74ad75f8853bbe9645",
+            "tok:learn:a30abe9973cfbab28f65",
+            "tok:learn:af7d01bf81f55022c3fb",
+            "tok:learn:b6eb91fb294334651b42",
+            "tok:learn:cba63280f31a22efad29",
+            "tok:learn:d825a6240f5e4fcc0d68",
+            "tok:learn:da30ff15f929c2f5875a",
+            "tok:learn:de68bb1f9ad9df28d268",
+            "tok:learn:e92ba4eac7e35ffabb00",
+            "tok:learn:eb5cf4bba552af9b8b8a",
+            "tok:learn:eb7b4dad1a244750eca9",
+            "tok:learn:ecae9cc0c9802b2b5f2b",
+            "tok:learn:ed9c58a5fc94349fe28c",
+            "tok:learn:eeb194d7df202951a42e",
+            "tok:learn:f27e989762e46cff81a0",
+            "tok:learn:fb49ba32484aa7bafcde"
+          ],
+          "epistemic_basis": "finite_observation_match"
+        }
+      ]
+    }
+  },
+  "org_and_crossover": {
+    "training": {
+      "episodes": [
+        {
+          "k": 12,
+          "ok": true,
+          "ops": 185,
+          "program": "SUB(MUL(VAR('x'), VAR('x')), CALL('tok:learn:5516d49955e8b97dd6a5', VAR('x')))",
+          "trace": [
+            {
+              "kind": "residual_join_req",
+              "step": 6,
+              "op": "SUB",
+              "side": 0,
+              "anchor": "MUL(VAR('x'), VAR('x'))",
+              "required": [
+                "1/9",
+                "1/11",
+                "1/13",
+                "1/14",
+                "1/16"
+              ],
+              "match": "CALL('tok:learn:5516d49955e8b97dd6a5', VAR('x'))",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "k": 14,
+          "ok": true,
+          "ops": 40,
+          "program": "SUB(MUL(VAR('x'), VAR('x')), CALL('tok:learn:4fff8a5c43c34d66b4eb', VAR('x')))",
+          "trace": [
+            {
+              "kind": "org_strategy_replay",
+              "strategy": "org:1",
+              "expr": "SUB(MUL(VAR('x'), VAR('x')), CALL('tok:learn:4fff8a5c43c34d66b4eb', VAR('x')))",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "k": 16,
+          "ok": true,
+          "ops": 40,
+          "program": "SUB(MUL(VAR('x'), VAR('x')), CALL('tok:learn:6671d79789d340fbb951', VAR('x')))",
+          "trace": [
+            {
+              "kind": "org_strategy_replay",
+              "strategy": "org:1",
+              "expr": "SUB(MUL(VAR('x'), VAR('x')), CALL('tok:learn:6671d79789d340fbb951', VAR('x')))",
+              "hit": true
+            }
+          ]
+        }
+      ],
+      "total_ops": 265,
+      "total_ms": 1.527,
+      "index_meta": {
+        "n": 6,
+        "offset": 11,
+        "base_ms": 0.704,
+        "bpi_build_ms": 0.168,
+        "bpi_build_ops": 36,
+        "bpi_build_calls": 18,
+        "incremental_adds": 6
+      },
+      "strategies_learned": [
+        {
+          "strategy_id": "org:1",
+          "domain": "number",
+          "arity": 1,
+          "context_tag": "unfit_or_general",
+          "anchor": {
+            "op": "MUL",
+            "args": [
+              {
+                "op": "VAR",
+                "args": [
+                  "x"
+                ]
+              },
+              {
+                "op": "VAR",
+                "args": [
+                  "x"
+                ]
+              }
+            ]
+          },
+          "op": "SUB",
+          "side": 0,
+          "support_count": 3,
+          "failure_count": 0,
+          "total_ops_spent": 265,
+          "total_ops_saved_est": 0,
+          "epistemic_status": "supported"
+        }
+      ],
+      "id_bound_rejected_ok": true,
+      "persistence_roundtrip_ok": true
+    },
+    "crossover": {
+      "2": {
+        "build": {
+          "n": 2,
+          "offset": 41,
+          "base_ms": 0.211,
+          "bpi_build_ms": 0.062,
+          "bpi_build_ops": 12,
+          "bpi_build_calls": 6,
+          "incremental_adds": 2
+        },
+        "arms": {
+          "A_all_active": {
+            "verified": "8/8",
+            "ops": 1550,
+            "evals": 83,
+            "total_ms": 5.039,
+            "org_replay_hits": 0,
+            "org_replay_misses": 0,
+            "tasks": [
+              {
+                "task": "same_sub",
+                "k": 41,
+                "ok": true,
+                "ops": 255,
+                "evals": 12,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "same_sub",
+                "k": 42,
+                "ok": true,
+                "ops": 255,
+                "evals": 12,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "changed_add",
+                "k": 41,
+                "ok": true,
+                "ops": 250,
+                "evals": 12,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "changed_add",
+                "k": 42,
+                "ok": true,
+                "ops": 250,
+                "evals": 12,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "easy_poly",
+                "k": 41,
+                "ok": true,
+                "ops": 240,
+                "evals": 12,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "easy_poly",
+                "k": 42,
+                "ok": true,
+                "ops": 240,
+                "evals": 12,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "direct_recip",
+                "k": 41,
+                "ok": true,
+                "ops": 10,
+                "evals": 5,
+                "hit_kind": "acquired_call"
+              },
+              {
+                "task": "direct_recip",
+                "k": 42,
+                "ok": true,
+                "ops": 50,
+                "evals": 6,
+                "hit_kind": "acquired_call"
+              }
+            ]
+          },
+          "B_global_resumable": {
+            "verified": "8/8",
+            "ops": 12620,
+            "evals": 513,
+            "total_ms": 37.796,
+            "org_replay_hits": 0,
+            "org_replay_misses": 0,
+            "tasks": [
+              {
+                "task": "same_sub",
+                "k": 41,
+                "ok": true,
+                "ops": 2045,
+                "evals": 82,
+                "hit_kind": "goal_complement_join"
+              },
+              {
+                "task": "same_sub",
+                "k": 42,
+                "ok": true,
+                "ops": 2085,
+                "evals": 83,
+                "hit_kind": "goal_complement_join"
+              },
+              {
+                "task": "changed_add",
+                "k": 41,
+                "ok": true,
+                "ops": 2035,
+                "evals": 82,
+                "hit_kind": "goal_complement_join"
+              },
+              {
+                "task": "changed_add",
+                "k": 42,
+                "ok": true,
+                "ops": 2075,
+                "evals": 83,
+                "hit_kind": "goal_complement_join"
+              },
+              {
+                "task": "easy_poly",
+                "k": 41,
+                "ok": true,
+                "ops": 160,
+                "evals": 10,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "easy_poly",
+                "k": 42,
+                "ok": true,
+                "ops": 160,
+                "evals": 10,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "direct_recip",
+                "k": 41,
+                "ok": true,
+                "ops": 2010,
+                "evals": 81,
+                "hit_kind": "goal_complement_direct"
+              },
+              {
+                "task": "direct_recip",
+                "k": 42,
+                "ok": true,
+                "ops": 2050,
+                "evals": 82,
+                "hit_kind": "goal_complement_direct"
+              }
+            ]
+          },
+          "C_req_driven": {
+            "verified": "8/8",
+            "ops": 5110,
+            "evals": 227,
+            "total_ms": 21.948,
+            "org_replay_hits": 0,
+            "org_replay_misses": 0,
+            "tasks": [
+              {
+                "task": "same_sub",
+                "k": 41,
+                "ok": true,
+                "ops": 185,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "same_sub",
+                "k": 42,
+                "ok": true,
+                "ops": 185,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "changed_add",
+                "k": 41,
+                "ok": true,
+                "ops": 180,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "changed_add",
+                "k": 42,
+                "ok": true,
+                "ops": 180,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "easy_poly",
+                "k": 41,
+                "ok": true,
+                "ops": 160,
+                "evals": 10,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "easy_poly",
+                "k": 42,
+                "ok": true,
+                "ops": 160,
+                "evals": 10,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "direct_recip",
+                "k": 41,
+                "ok": true,
+                "ops": 2010,
+                "evals": 81,
+                "hit_kind": "goal_complement_direct"
+              },
+              {
+                "task": "direct_recip",
+                "k": 42,
+                "ok": true,
+                "ops": 2050,
+                "evals": 82,
+                "hit_kind": "goal_complement_direct"
+              }
+            ]
+          },
+          "D_passive_org": {
+            "verified": "8/8",
+            "ops": 4680,
+            "evals": 221,
+            "total_ms": 19.463,
+            "org_replay_hits": 5,
+            "org_replay_misses": 9,
+            "tasks": [
+              {
+                "task": "same_sub",
+                "k": 41,
+                "ok": true,
+                "ops": 40,
+                "evals": 7,
+                "hit_kind": "org_strategy_replay"
+              },
+              {
+                "task": "same_sub",
+                "k": 42,
+                "ok": true,
+                "ops": 40,
+                "evals": 7,
+                "hit_kind": "org_strategy_replay"
+              },
+              {
+                "task": "changed_add",
+                "k": 41,
+                "ok": true,
+                "ops": 190,
+                "evals": 12,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "changed_add",
+                "k": 42,
+                "ok": true,
+                "ops": 50,
+                "evals": 8,
+                "hit_kind": "org_strategy_replay"
+              },
+              {
+                "task": "easy_poly",
+                "k": 41,
+                "ok": true,
+                "ops": 180,
+                "evals": 12,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "easy_poly",
+                "k": 42,
+                "ok": true,
+                "ops": 180,
+                "evals": 12,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "direct_recip",
+                "k": 41,
+                "ok": true,
+                "ops": 1980,
+                "evals": 81,
+                "hit_kind": "goal_complement_direct"
+              },
+              {
+                "task": "direct_recip",
+                "k": 42,
+                "ok": true,
+                "ops": 2020,
+                "evals": 82,
+                "hit_kind": "goal_complement_direct"
+              }
+            ]
+          },
+          "E_direct_plus_req": {
+            "verified": "8/8",
+            "ops": 1070,
+            "evals": 74,
+            "total_ms": 4.291,
+            "org_replay_hits": 0,
+            "org_replay_misses": 0,
+            "tasks": [
+              {
+                "task": "same_sub",
+                "k": 41,
+                "ok": true,
+                "ops": 185,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "same_sub",
+                "k": 42,
+                "ok": true,
+                "ops": 185,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "changed_add",
+                "k": 41,
+                "ok": true,
+                "ops": 180,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "changed_add",
+                "k": 42,
+                "ok": true,
+                "ops": 180,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "easy_poly",
+                "k": 41,
+                "ok": true,
+                "ops": 160,
+                "evals": 10,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "easy_poly",
+                "k": 42,
+                "ok": true,
+                "ops": 160,
+                "evals": 10,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "direct_recip",
+                "k": 41,
+                "ok": true,
+                "ops": 10,
+                "evals": 5,
+                "hit_kind": "direct_posting_probe"
+              },
+              {
+                "task": "direct_recip",
+                "k": 42,
+                "ok": true,
+                "ops": 10,
+                "evals": 5,
+                "hit_kind": "direct_posting_probe"
+              }
+            ]
+          }
+        }
+      },
+      "8": {
+        "build": {
+          "n": 8,
+          "offset": 41,
+          "base_ms": 1.019,
+          "bpi_build_ms": 0.224,
+          "bpi_build_ops": 48,
+          "bpi_build_calls": 24,
+          "incremental_adds": 8
+        },
+        "arms": {
+          "A_all_active": {
+            "verified": "8/8",
+            "ops": 3390,
+            "evals": 129,
+            "total_ms": 12.125,
+            "org_replay_hits": 0,
+            "org_replay_misses": 0,
+            "tasks": [
+              {
+                "task": "same_sub",
+                "k": 41,
+                "ok": true,
+                "ops": 495,
+                "evals": 18,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "same_sub",
+                "k": 48,
+                "ok": true,
+                "ops": 495,
+                "evals": 18,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "changed_add",
+                "k": 41,
+                "ok": true,
+                "ops": 490,
+                "evals": 18,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "changed_add",
+                "k": 48,
+                "ok": true,
+                "ops": 490,
+                "evals": 18,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "easy_poly",
+                "k": 41,
+                "ok": true,
+                "ops": 480,
+                "evals": 18,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "easy_poly",
+                "k": 48,
+                "ok": true,
+                "ops": 480,
+                "evals": 18,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "direct_recip",
+                "k": 41,
+                "ok": true,
+                "ops": 250,
+                "evals": 11,
+                "hit_kind": "acquired_call"
+              },
+              {
+                "task": "direct_recip",
+                "k": 48,
+                "ok": true,
+                "ops": 210,
+                "evals": 10,
+                "hit_kind": "acquired_call"
+              }
+            ]
+          },
+          "B_global_resumable": {
+            "verified": "8/8",
+            "ops": 13820,
+            "evals": 543,
+            "total_ms": 42.709,
+            "org_replay_hits": 0,
+            "org_replay_misses": 0,
+            "tasks": [
+              {
+                "task": "same_sub",
+                "k": 41,
+                "ok": true,
+                "ops": 2285,
+                "evals": 88,
+                "hit_kind": "goal_complement_join"
+              },
+              {
+                "task": "same_sub",
+                "k": 48,
+                "ok": true,
+                "ops": 2245,
+                "evals": 87,
+                "hit_kind": "goal_complement_join"
+              },
+              {
+                "task": "changed_add",
+                "k": 41,
+                "ok": true,
+                "ops": 2275,
+                "evals": 88,
+                "hit_kind": "goal_complement_join"
+              },
+              {
+                "task": "changed_add",
+                "k": 48,
+                "ok": true,
+                "ops": 2235,
+                "evals": 87,
+                "hit_kind": "goal_complement_join"
+              },
+              {
+                "task": "easy_poly",
+                "k": 41,
+                "ok": true,
+                "ops": 160,
+                "evals": 10,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "easy_poly",
+                "k": 48,
+                "ok": true,
+                "ops": 160,
+                "evals": 10,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "direct_recip",
+                "k": 41,
+                "ok": true,
+                "ops": 2250,
+                "evals": 87,
+                "hit_kind": "goal_complement_direct"
+              },
+              {
+                "task": "direct_recip",
+                "k": 48,
+                "ok": true,
+                "ops": 2210,
+                "evals": 86,
+                "hit_kind": "goal_complement_direct"
+              }
+            ]
+          },
+          "C_req_driven": {
+            "verified": "8/8",
+            "ops": 5510,
+            "evals": 237,
+            "total_ms": 22.358,
+            "org_replay_hits": 0,
+            "org_replay_misses": 0,
+            "tasks": [
+              {
+                "task": "same_sub",
+                "k": 41,
+                "ok": true,
+                "ops": 185,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "same_sub",
+                "k": 48,
+                "ok": true,
+                "ops": 185,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "changed_add",
+                "k": 41,
+                "ok": true,
+                "ops": 180,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "changed_add",
+                "k": 48,
+                "ok": true,
+                "ops": 180,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "easy_poly",
+                "k": 41,
+                "ok": true,
+                "ops": 160,
+                "evals": 10,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "easy_poly",
+                "k": 48,
+                "ok": true,
+                "ops": 160,
+                "evals": 10,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "direct_recip",
+                "k": 41,
+                "ok": true,
+                "ops": 2250,
+                "evals": 87,
+                "hit_kind": "goal_complement_direct"
+              },
+              {
+                "task": "direct_recip",
+                "k": 48,
+                "ok": true,
+                "ops": 2210,
+                "evals": 86,
+                "hit_kind": "goal_complement_direct"
+              }
+            ]
+          },
+          "D_passive_org": {
+            "verified": "8/8",
+            "ops": 5080,
+            "evals": 231,
+            "total_ms": 22.672,
+            "org_replay_hits": 5,
+            "org_replay_misses": 9,
+            "tasks": [
+              {
+                "task": "same_sub",
+                "k": 41,
+                "ok": true,
+                "ops": 40,
+                "evals": 7,
+                "hit_kind": "org_strategy_replay"
+              },
+              {
+                "task": "same_sub",
+                "k": 48,
+                "ok": true,
+                "ops": 40,
+                "evals": 7,
+                "hit_kind": "org_strategy_replay"
+              },
+              {
+                "task": "changed_add",
+                "k": 41,
+                "ok": true,
+                "ops": 190,
+                "evals": 12,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "changed_add",
+                "k": 48,
+                "ok": true,
+                "ops": 50,
+                "evals": 8,
+                "hit_kind": "org_strategy_replay"
+              },
+              {
+                "task": "easy_poly",
+                "k": 41,
+                "ok": true,
+                "ops": 180,
+                "evals": 12,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "easy_poly",
+                "k": 48,
+                "ok": true,
+                "ops": 180,
+                "evals": 12,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "direct_recip",
+                "k": 41,
+                "ok": true,
+                "ops": 2220,
+                "evals": 87,
+                "hit_kind": "goal_complement_direct"
+              },
+              {
+                "task": "direct_recip",
+                "k": 48,
+                "ok": true,
+                "ops": 2180,
+                "evals": 86,
+                "hit_kind": "goal_complement_direct"
+              }
+            ]
+          },
+          "E_direct_plus_req": {
+            "verified": "8/8",
+            "ops": 1070,
+            "evals": 74,
+            "total_ms": 4.467,
+            "org_replay_hits": 0,
+            "org_replay_misses": 0,
+            "tasks": [
+              {
+                "task": "same_sub",
+                "k": 41,
+                "ok": true,
+                "ops": 185,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "same_sub",
+                "k": 48,
+                "ok": true,
+                "ops": 185,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "changed_add",
+                "k": 41,
+                "ok": true,
+                "ops": 180,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "changed_add",
+                "k": 48,
+                "ok": true,
+                "ops": 180,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "easy_poly",
+                "k": 41,
+                "ok": true,
+                "ops": 160,
+                "evals": 10,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "easy_poly",
+                "k": 48,
+                "ok": true,
+                "ops": 160,
+                "evals": 10,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "direct_recip",
+                "k": 41,
+                "ok": true,
+                "ops": 10,
+                "evals": 5,
+                "hit_kind": "direct_posting_probe"
+              },
+              {
+                "task": "direct_recip",
+                "k": 48,
+                "ok": true,
+                "ops": 10,
+                "evals": 5,
+                "hit_kind": "direct_posting_probe"
+              }
+            ]
+          }
+        }
+      },
+      "32": {
+        "build": {
+          "n": 32,
+          "offset": 41,
+          "base_ms": 6.59,
+          "bpi_build_ms": 0.82,
+          "bpi_build_ops": 192,
+          "bpi_build_calls": 96,
+          "incremental_adds": 32
+        },
+        "arms": {
+          "A_all_active": {
+            "verified": "8/8",
+            "ops": 10447,
+            "evals": 354,
+            "total_ms": 91.764,
+            "org_replay_hits": 0,
+            "org_replay_misses": 0,
+            "tasks": [
+              {
+                "task": "same_sub",
+                "k": 41,
+                "ok": true,
+                "ops": 2499,
+                "evals": 84,
+                "hit_kind": "goal_complement_join"
+              },
+              {
+                "task": "same_sub",
+                "k": 72,
+                "ok": true,
+                "ops": 655,
+                "evals": 22,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "changed_add",
+                "k": 41,
+                "ok": true,
+                "ops": 2489,
+                "evals": 84,
+                "hit_kind": "goal_complement_join"
+              },
+              {
+                "task": "changed_add",
+                "k": 72,
+                "ok": true,
+                "ops": 650,
+                "evals": 22,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "easy_poly",
+                "k": 41,
+                "ok": true,
+                "ops": 640,
+                "evals": 22,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "easy_poly",
+                "k": 72,
+                "ok": true,
+                "ops": 640,
+                "evals": 22,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "direct_recip",
+                "k": 41,
+                "ok": true,
+                "ops": 2464,
+                "evals": 83,
+                "hit_kind": "goal_complement_direct"
+              },
+              {
+                "task": "direct_recip",
+                "k": 72,
+                "ok": true,
+                "ops": 410,
+                "evals": 15,
+                "hit_kind": "acquired_call"
+              }
+            ]
+          },
+          "B_global_resumable": {
+            "verified": "8/8",
+            "ops": 17300,
+            "evals": 630,
+            "total_ms": 54.113,
+            "org_replay_hits": 0,
+            "org_replay_misses": 0,
+            "tasks": [
+              {
+                "task": "same_sub",
+                "k": 41,
+                "ok": true,
+                "ops": 3245,
+                "evals": 112,
+                "hit_kind": "goal_complement_join"
+              },
+              {
+                "task": "same_sub",
+                "k": 72,
+                "ok": true,
+                "ops": 2445,
+                "evals": 92,
+                "hit_kind": "goal_complement_join"
+              },
+              {
+                "task": "changed_add",
+                "k": 41,
+                "ok": true,
+                "ops": 3235,
+                "evals": 112,
+                "hit_kind": "goal_complement_join"
+              },
+              {
+                "task": "changed_add",
+                "k": 72,
+                "ok": true,
+                "ops": 2435,
+                "evals": 92,
+                "hit_kind": "goal_complement_join"
+              },
+              {
+                "task": "easy_poly",
+                "k": 41,
+                "ok": true,
+                "ops": 160,
+                "evals": 10,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "easy_poly",
+                "k": 72,
+                "ok": true,
+                "ops": 160,
+                "evals": 10,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "direct_recip",
+                "k": 41,
+                "ok": true,
+                "ops": 3210,
+                "evals": 111,
+                "hit_kind": "goal_complement_direct"
+              },
+              {
+                "task": "direct_recip",
+                "k": 72,
+                "ok": true,
+                "ops": 2410,
+                "evals": 91,
+                "hit_kind": "goal_complement_direct"
+              }
+            ]
+          },
+          "C_req_driven": {
+            "verified": "8/8",
+            "ops": 6670,
+            "evals": 266,
+            "total_ms": 27.097,
+            "org_replay_hits": 0,
+            "org_replay_misses": 0,
+            "tasks": [
+              {
+                "task": "same_sub",
+                "k": 41,
+                "ok": true,
+                "ops": 185,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "same_sub",
+                "k": 72,
+                "ok": true,
+                "ops": 185,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "changed_add",
+                "k": 41,
+                "ok": true,
+                "ops": 180,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "changed_add",
+                "k": 72,
+                "ok": true,
+                "ops": 180,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "easy_poly",
+                "k": 41,
+                "ok": true,
+                "ops": 160,
+                "evals": 10,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "easy_poly",
+                "k": 72,
+                "ok": true,
+                "ops": 160,
+                "evals": 10,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "direct_recip",
+                "k": 41,
+                "ok": true,
+                "ops": 3210,
+                "evals": 111,
+                "hit_kind": "goal_complement_direct"
+              },
+              {
+                "task": "direct_recip",
+                "k": 72,
+                "ok": true,
+                "ops": 2410,
+                "evals": 91,
+                "hit_kind": "goal_complement_direct"
+              }
+            ]
+          },
+          "D_passive_org": {
+            "verified": "8/8",
+            "ops": 6240,
+            "evals": 260,
+            "total_ms": 24.67,
+            "org_replay_hits": 5,
+            "org_replay_misses": 9,
+            "tasks": [
+              {
+                "task": "same_sub",
+                "k": 41,
+                "ok": true,
+                "ops": 40,
+                "evals": 7,
+                "hit_kind": "org_strategy_replay"
+              },
+              {
+                "task": "same_sub",
+                "k": 72,
+                "ok": true,
+                "ops": 40,
+                "evals": 7,
+                "hit_kind": "org_strategy_replay"
+              },
+              {
+                "task": "changed_add",
+                "k": 41,
+                "ok": true,
+                "ops": 190,
+                "evals": 12,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "changed_add",
+                "k": 72,
+                "ok": true,
+                "ops": 50,
+                "evals": 8,
+                "hit_kind": "org_strategy_replay"
+              },
+              {
+                "task": "easy_poly",
+                "k": 41,
+                "ok": true,
+                "ops": 180,
+                "evals": 12,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "easy_poly",
+                "k": 72,
+                "ok": true,
+                "ops": 180,
+                "evals": 12,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "direct_recip",
+                "k": 41,
+                "ok": true,
+                "ops": 3180,
+                "evals": 111,
+                "hit_kind": "goal_complement_direct"
+              },
+              {
+                "task": "direct_recip",
+                "k": 72,
+                "ok": true,
+                "ops": 2380,
+                "evals": 91,
+                "hit_kind": "goal_complement_direct"
+              }
+            ]
+          },
+          "E_direct_plus_req": {
+            "verified": "8/8",
+            "ops": 1070,
+            "evals": 74,
+            "total_ms": 4.626,
+            "org_replay_hits": 0,
+            "org_replay_misses": 0,
+            "tasks": [
+              {
+                "task": "same_sub",
+                "k": 41,
+                "ok": true,
+                "ops": 185,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "same_sub",
+                "k": 72,
+                "ok": true,
+                "ops": 185,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "changed_add",
+                "k": 41,
+                "ok": true,
+                "ops": 180,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "changed_add",
+                "k": 72,
+                "ok": true,
+                "ops": 180,
+                "evals": 11,
+                "hit_kind": "residual_join_req"
+              },
+              {
+                "task": "easy_poly",
+                "k": 41,
+                "ok": true,
+                "ops": 160,
+                "evals": 10,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "easy_poly",
+                "k": 72,
+                "ok": true,
+                "ops": 160,
+                "evals": 10,
+                "hit_kind": "residual_join"
+              },
+              {
+                "task": "direct_recip",
+                "k": 41,
+                "ok": true,
+                "ops": 10,
+                "evals": 5,
+                "hit_kind": "direct_posting_probe"
+              },
+              {
+                "task": "direct_recip",
+                "k": 72,
+                "ok": true,
+                "ops": 10,
+                "evals": 5,
+                "hit_kind": "direct_posting_probe"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "economics": {
+      "passive_acquisition_ops": 265,
+      "astra_exhaustive_calibration_ops_ref": 41760,
+      "n32_ops_saved_org_vs_req": 430,
+      "n32_ops_saved_org_vs_all": 4207,
+      "note": "Passive extraction adds ZERO extra calibration solves; net lifetime advantage vs C_req_driven is measured honestly above."
+    }
+  },
+  "corrected_snowball": {
+    "A_all_active": {
+      "verified": "12/12",
+      "block_ok": [
+        4,
+        4,
+        4
+      ],
+      "block_ops": [
+        770,
+        3418,
+        835
+      ],
+      "search_ops": 5023,
+      "primitive_ops": 1448,
+      "inverse_ops": 3575,
+      "symbolic_ops": 0,
+      "held_ops": 114,
+      "promo_ops": 342,
+      "total_evals": 231,
+      "inverse_deduped": 0,
+      "lifecycle_ms": 29.95,
+      "serialize_ms": 5.24,
+      "serialized_bytes": 6521,
+      "bpi_build_ops": 171
+    },
+    "B_global_resumable": {
+      "verified": "12/12",
+      "block_ok": [
+        4,
+        4,
+        4
+      ],
+      "block_ops": [
+        720,
+        5098,
+        5282
+      ],
+      "search_ops": 11100,
+      "primitive_ops": 2745,
+      "inverse_ops": 8355,
+      "symbolic_ops": 0,
+      "held_ops": 100,
+      "promo_ops": 300,
+      "total_evals": 445,
+      "inverse_deduped": 0,
+      "lifecycle_ms": 40.12,
+      "serialize_ms": 1.28,
+      "serialized_bytes": 6479,
+      "bpi_build_ops": 150
+    },
+    "C_req_dedupe_inv": {
+      "verified": "12/12",
+      "block_ok": [
+        4,
+        4,
+        4
+      ],
+      "block_ops": [
+        720,
+        5088,
+        3576
+      ],
+      "search_ops": 9384,
+      "primitive_ops": 2429,
+      "inverse_ops": 6955,
+      "symbolic_ops": 0,
+      "held_ops": 104,
+      "promo_ops": 312,
+      "total_evals": 387,
+      "inverse_deduped": 0,
+      "lifecycle_ms": 44.42,
+      "serialize_ms": 1.3,
+      "serialized_bytes": 6504,
+      "bpi_build_ops": 156
+    },
+    "D_direct_req_dedupe": {
+      "verified": "12/12",
+      "block_ok": [
+        4,
+        4,
+        4
+      ],
+      "block_ops": [
+        720,
+        5088,
+        3576
+      ],
+      "search_ops": 9384,
+      "primitive_ops": 2429,
+      "inverse_ops": 6955,
+      "symbolic_ops": 0,
+      "held_ops": 104,
+      "promo_ops": 312,
+      "total_evals": 387,
+      "inverse_deduped": 0,
+      "lifecycle_ms": 45.95,
+      "serialize_ms": 1.64,
+      "serialized_bytes": 6504,
+      "bpi_build_ops": 156
+    }
+  },
+  "cross_domain": {
+    "logic_xnor_ok": true,
+    "program": "OR(NOT(OR(VAR('a'), VAR('b'))), AND(VAR('a'), VAR('b')))",
+    "ops": 272,
+    "evals": 43,
+    "inverse_deduped": 0,
+    "stats_present": true
+  }
+}

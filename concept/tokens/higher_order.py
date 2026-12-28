@@ -482,8 +482,17 @@ def discover_recursive_abstractions(
     return discovered
 
 
-def _eligible_unary_tokens(lib: Any, domains: dict[str, str], excluded: frozenset[str]) -> list[str]:
-    """Return all validated, non-higher-order unary numeric tokens eligible for binding."""
+def _eligible_unary_tokens(
+    lib: Any,
+    domains: dict[str, str],
+    excluded: frozenset[str],
+    deactivated: frozenset[str] = frozenset(),
+) -> list[str]:
+    """Return all validated, non-higher-order unary numeric tokens eligible for binding.
+
+    `excluded` propagates transitively across dependencies (hard block).
+    `deactivated` is non-transitive (keeps eligible parents executable even when a dependency is dormant).
+    """
     def _ok(tid: str, stack: frozenset[str] = frozenset()) -> bool:
         if tid in stack or tid in excluded or domains.get(tid) != "number":
             return False
@@ -494,6 +503,8 @@ def _eligible_unary_tokens(lib: Any, domains: dict[str, str], excluded: frozense
 
     out = []
     for tid in sorted(lib.tokens):
+        if tid in deactivated:
+            continue
         tok = lib.tokens[tid]
         if len(tok.param_names) != 1:
             continue
@@ -512,6 +523,7 @@ def bind_higher_order_autonomously(
     work: Work,
     *,
     excluded: frozenset[str] = frozenset(),
+    deactivated: frozenset[str] = frozenset(),
     specific_template: str | None = None,
     memo: dict[Any, Any] | None = None,
     eval_max_depth: int = 64,
@@ -530,9 +542,17 @@ def bind_higher_order_autonomously(
     if memo is None:
         memo = {}
 
+    def _ho_hard_blocked(tid: str, stack: frozenset[str] = frozenset()) -> bool:
+        if tid in stack or tid in excluded:
+            return True
+        tok = lib.tokens.get(tid)
+        if tok is None:
+            return True
+        return any(_ho_hard_blocked(d, stack | {tid}) for d in tok.dependencies if d.startswith("tok:"))
+
     ho_tokens = []
     for tid in sorted(lib.tokens):
-        if tid in excluded or domains.get(tid) != "number":
+        if tid in deactivated or _ho_hard_blocked(tid) or domains.get(tid) != "number":
             continue
         if specific_template is not None and tid != specific_template:
             continue
@@ -549,7 +569,7 @@ def bind_higher_order_autonomously(
     # Prioritize more-constrained templates (fewer free callable params, e.g. compose_self before compose_seq)
     ho_tokens.sort(key=lambda item: (len(item[2]), len(item[3]), item[0]))
 
-    unary_ids = _eligible_unary_tokens(lib, domains, excluded)
+    unary_ids = _eligible_unary_tokens(lib, domains, excluded, deactivated)
     if not unary_ids:
         return None, None
 

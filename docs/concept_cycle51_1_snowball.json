@@ -1,0 +1,102 @@
+{
+  "A_all_active": {
+    "verified": "12/12",
+    "block_ok": [
+      4,
+      4,
+      4
+    ],
+    "block_ops": [
+      770,
+      3418,
+      835
+    ],
+    "search_ops": 5023,
+    "primitive_ops": 1448,
+    "inverse_ops": 3575,
+    "symbolic_ops": 0,
+    "held_ops": 114,
+    "promo_ops": 342,
+    "total_evals": 231,
+    "inverse_deduped": 0,
+    "lifecycle_ms": 29.95,
+    "serialize_ms": 5.24,
+    "serialized_bytes": 6521,
+    "bpi_build_ops": 171
+  },
+  "B_global_resumable": {
+    "verified": "12/12",
+    "block_ok": [
+      4,
+      4,
+      4
+    ],
+    "block_ops": [
+      720,
+      5098,
+      5282
+    ],
+    "search_ops": 11100,
+    "primitive_ops": 2745,
+    "inverse_ops": 8355,
+    "symbolic_ops": 0,
+    "held_ops": 100,
+    "promo_ops": 300,
+    "total_evals": 445,
+    "inverse_deduped": 0,
+    "lifecycle_ms": 40.12,
+    "serialize_ms": 1.28,
+    "serialized_bytes": 6479,
+    "bpi_build_ops": 150
+  },
+  "C_req_dedupe_inv": {
+    "verified": "12/12",
+    "block_ok": [
+      4,
+      4,
+      4
+    ],
+    "block_ops": [
+      720,
+      5088,
+      3576
+    ],
+    "search_ops": 9384,
+    "primitive_ops": 2429,
+    "inverse_ops": 6955,
+    "symbolic_ops": 0,
+    "held_ops": 104,
+    "promo_ops": 312,
+    "total_evals": 387,
+    "inverse_deduped": 0,
+    "lifecycle_ms": 44.42,
+    "serialize_ms": 1.3,
+    "serialized_bytes": 6504,
+    "bpi_build_ops": 156
+  },
+  "D_direct_req_dedupe": {
+    "verified": "12/12",
+    "block_ok": [
+      4,
+      4,
+      4
+    ],
+    "block_ops": [
+      720,
+      5088,
+      3576
+    ],
+    "search_ops": 9384,
+    "primitive_ops": 2429,
+    "inverse_ops": 6955,
+    "symbolic_ops": 0,
+    "held_ops": 104,
+    "promo_ops": 312,
+    "total_evals": 387,
+    "inverse_deduped": 0,
+    "lifecycle_ms": 45.95,
+    "serialize_ms": 1.64,
+    "serialized_bytes": 6504,
+    "bpi_build_ops": 156
+  }
+}

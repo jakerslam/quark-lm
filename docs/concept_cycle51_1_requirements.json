@@ -1,0 +1,244 @@
+{
+  "index_meta": {
+    "n": 32,
+    "offset": 41,
+    "base_ms": 6.264,
+    "bpi_build_ms": 0.921,
+    "bpi_build_ops": 192,
+    "bpi_build_calls": 96,
+    "incremental_adds": 32
+  },
+  "incremental_add_ok": true,
+  "matched_coord_hit": true,
+  "matched_trace": {
+    "req_id": "req:1",
+    "domain": "number",
+    "arity": 1,
+    "source_op": null,
+    "anchor": null,
+    "side": 0,
+    "branch": "root",
+    "status": "satisfied",
+    "failure_reason": null,
+    "intersection_trace": [
+      [
+        "indexed_domain_arity",
+        33
+      ],
+      [
+        "behavior_prefix",
+        1
+      ],
+      [
+        "domain",
+        1
+      ],
+      [
+        "arity",
+        1
+      ],
+      [
+        "validated",
+        1
+      ],
+      [
+        "not_hard_excluded",
+        1
+      ]
+    ],
+    "candidates": [
+      "tok:learn:877ac4005ff5f33cdd04"
+    ],
+    "attempted": [
+      "tok:learn:877ac4005ff5f33cdd04"
+    ],
+    "epistemic_basis": "finite_observation_match"
+  },
+  "mismatch_rejected_honestly": true,
+  "mismatch_fallback_recovered": true,
+  "mismatch_fallback_ops": 326,
+  "dedup_hit": true,
+  "store_summary": {
+    "requests_issued": 3,
+    "requests_deduped": 1,
+    "hits": 2,
+    "misses": 1,
+    "coord_fallbacks": 1,
+    "intersection_events": 2,
+    "inverse_deduped": 0,
+    "sample_traces": [
+      {
+        "req_id": "req:1",
+        "domain": "number",
+        "arity": 1,
+        "source_op": null,
+        "anchor": null,
+        "side": 0,
+        "branch": "root",
+        "status": "satisfied",
+        "failure_reason": null,
+        "intersection_trace": [
+          [
+            "indexed_domain_arity",
+            33
+          ],
+          [
+            "behavior_prefix",
+            1
+          ],
+          [
+            "domain",
+            1
+          ],
+          [
+            "arity",
+            1
+          ],
+          [
+            "validated",
+            1
+          ],
+          [
+            "not_hard_excluded",
+            1
+          ]
+        ],
+        "candidates": [
+          "tok:learn:877ac4005ff5f33cdd04"
+        ],
+        "attempted": [
+          "tok:learn:877ac4005ff5f33cdd04"
+        ],
+        "epistemic_basis": "finite_observation_match"
+      },
+      {
+        "req_id": "req:2",
+        "domain": "number",
+        "arity": 1,
+        "source_op": null,
+        "anchor": null,
+        "side": 0,
+        "branch": "root",
+        "status": "waiting",
+        "failure_reason": "incompatible_coords",
+        "intersection_trace": [
+          [
+            "indexed_domain_arity",
+            33
+          ]
+        ],
+        "candidates": [],
+        "attempted": [],
+        "epistemic_basis": "finite_observation_match"
+      },
+      {
+        "req_id": "req:3",
+        "domain": "number",
+        "arity": 1,
+        "source_op": null,
+        "anchor": null,
+        "side": 0,
+        "branch": "root",
+        "status": "satisfied",
+        "failure_reason": null,
+        "intersection_trace": [
+          [
+            "indexed_domain_arity",
+            33
+          ],
+          [
+            "coord_fallback_pool",
+            33
+          ],
+          [
+            "domain",
+            33
+          ],
+          [
+            "arity",
+            33
+          ],
+          [
+            "validated",
+            33
+          ],
+          [
+            "not_hard_excluded",
+            33
+          ]
+        ],
+        "candidates": [
+          "tok:learn:00c54198a93bb857e19f",
+          "tok:learn:0271a1b0e81b80cf3a38",
+          "tok:learn:123da5620e7d0cc4318f",
+          "tok:learn:1ec912d3352ff6233383",
+          "tok:learn:288567ef6dde856a0052",
+          "tok:learn:2f910cc851459e44d84f",
+          "tok:learn:326fcc8e50db2ba254bd",
+          "tok:learn:38c3af4f885ddad7a92d",
+          "tok:learn:4cd978e5702464044fed",
+          "tok:learn:51e84f8c49ff2f259317",
+          "tok:learn:57f2a21e33aeea8c8eb6",
+          "tok:learn:61762635bf99b5b1fff5",
+          "tok:learn:7bf620b997678fa87605",
+          "tok:learn:82c1f5bba84ae71a2a00",
+          "tok:learn:8459df5de27921f498e7",
+          "tok:learn:8c1ea0cce5314e2b1f61",
+          "tok:learn:9f74ad75f8853bbe9645",
+          "tok:learn:a30abe9973cfbab28f65",
+          "tok:learn:af7d01bf81f55022c3fb",
+          "tok:learn:b6eb91fb294334651b42",
+          "tok:learn:cba63280f31a22efad29",
+          "tok:learn:d825a6240f5e4fcc0d68",
+          "tok:learn:da30ff15f929c2f5875a",
+          "tok:learn:de68bb1f9ad9df28d268",
+          "tok:learn:e92ba4eac7e35ffabb00",
+          "tok:learn:eb5cf4bba552af9b8b8a",
+          "tok:learn:eb7b4dad1a244750eca9",
+          "tok:learn:ecae9cc0c9802b2b5f2b",
+          "tok:learn:ed9c58a5fc94349fe28c",
+          "tok:learn:eeb194d7df202951a42e",
+          "tok:learn:f27e989762e46cff81a0",
+          "tok:learn:fb49ba32484aa7bafcde",
+          "tok:learn:877ac4005ff5f33cdd04"
+        ],
+        "attempted": [
+          "tok:learn:00c54198a93bb857e19f",
+          "tok:learn:0271a1b0e81b80cf3a38",
+          "tok:learn:123da5620e7d0cc4318f",
+          "tok:learn:1ec912d3352ff6233383",
+          "tok:learn:288567ef6dde856a0052",
+          "tok:learn:2f910cc851459e44d84f",
+          "tok:learn:326fcc8e50db2ba254bd",
+          "tok:learn:38c3af4f885ddad7a92d",
+          "tok:learn:4cd978e5702464044fed",
+          "tok:learn:51e84f8c49ff2f259317",
+          "tok:learn:57f2a21e33aeea8c8eb6",
+          "tok:learn:61762635bf99b5b1fff5",
+          "tok:learn:7bf620b997678fa87605",
+          "tok:learn:82c1f5bba84ae71a2a00",
+          "tok:learn:8459df5de27921f498e7",
+          "tok:learn:877ac4005ff5f33cdd04",
+          "tok:learn:8c1ea0cce5314e2b1f61",
+          "tok:learn:9f74ad75f8853bbe9645",
+          "tok:learn:a30abe9973cfbab28f65",
+          "tok:learn:af7d01bf81f55022c3fb",
+          "tok:learn:b6eb91fb294334651b42",
+          "tok:learn:cba63280f31a22efad29",
+          "tok:learn:d825a6240f5e4fcc0d68",
+          "tok:learn:da30ff15f929c2f5875a",
+          "tok:learn:de68bb1f9ad9df28d268",
+          "tok:learn:e92ba4eac7e35ffabb00",
+          "tok:learn:eb5cf4bba552af9b8b8a",
+          "tok:learn:eb7b4dad1a244750eca9",
+          "tok:learn:ecae9cc0c9802b2b5f2b",
+          "tok:learn:ed9c58a5fc94349fe28c",
+          "tok:learn:eeb194d7df202951a42e",
+          "tok:learn:f27e989762e46cff81a0",
+          "tok:learn:fb49ba32484aa7bafcde"
+        ],
+        "epistemic_basis": "finite_observation_match"
+      }
+    ]
+  }
+}

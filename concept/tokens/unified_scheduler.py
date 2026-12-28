@@ -153,6 +153,12 @@ class UnifiedScheduler:
         retrieval_rounds: int = 1,
         use_higher_order: bool = False,
         property_index: Any = None,
+        posting_index: Any = None,
+        direct_probe: bool = False,
+        req_driven_retrieval: bool = False,
+        dedupe_inverse: bool = False,
+        allow_coord_fallback: bool = False,
+        org_store: Any = None,
     ) -> None:
         self.lib = lib
         self.domains = domains or {}
@@ -173,6 +179,12 @@ class UnifiedScheduler:
         self.retrieval_rounds = max(1, retrieval_rounds)
         self.use_higher_order = use_higher_order
         self.property_index = property_index
+        self.posting_index = posting_index
+        self.direct_probe = direct_probe
+        self.req_driven_retrieval = req_driven_retrieval
+        self.dedupe_inverse = dedupe_inverse
+        self.allow_coord_fallback = allow_coord_fallback
+        self.org_store = org_store
         self._memo: dict[Any, Any] | None = None
         self._cost_memo: dict[Any, int] | None = None
 
@@ -368,9 +380,24 @@ class UnifiedScheduler:
             "later_activated": 0,
             "preserved_bank_terms": 0,
             "preserved_seen_exprs": 0,
-            "repeated_work_avoided": 0,
+            "evaluated_top_level": 0,
+            "skipped_seen_after_expand": 0,
+            "frontier_delta_queued": 0,
+            "frontier_delta_skipped_depth": 0,
+            "ho_reopened": 0,
             "resumable": resumable_activation,
         }
+        # Cycle 51.1: Shared per-query requirement store (immutable library revision)
+        req_store = None
+        if self.posting_index is not None or self.req_driven_retrieval or self.dedupe_inverse or self.org_store is not None:
+            from concept.tokens.requirements import RequirementStore
+            req_rev = getattr(self.posting_index, "version", 0)
+            req_store = RequirementStore(revision=req_rev)
+            activation_stats["requirements"] = {}
+
+        def _sync_req_stats() -> None:
+            if req_store is not None:
+                activation_stats["requirements"] = req_store.summary()
 
         # 2. Dynamic forward bank with EXPLICIT admission outcomes (Finding C!)
         bank_by_vals: dict[tuple[Any, ...], list[Term]] = {}
@@ -454,7 +481,39 @@ class UnifiedScheduler:
             w.constructed += 1
             w.evaluated += 1
             if _insert(lf) == "solution":
-                return self._finish(lf.expr, True, w, dup_rejected, constraints_pruned, inv_derivations, 0, goals_expanded, mim_hits, queue_peak, t_sched, t_start, [])
+                _sync_req_stats()
+                return self._finish(lf.expr, True, w, dup_rejected, constraints_pruned, inv_derivations, 0, goals_expanded, mim_hits, queue_peak, t_sched, t_start, [], activation_stats)
+
+        # Cycle 51.1: Cheap whole-target direct posting probe before search/expansion
+        if self.direct_probe and self.posting_index is not None and req_store is not None and domain == "number" and names:
+            direct_terms, _ = req_store.resolve(
+                target, domain=domain, arity=1, envs=envs, var_name=names[0],
+                lib=self.lib, domains=self.domains, posting_index=self.posting_index,
+                work=w, eval_fn=self._eval_expr,
+                cost_fn=lambda ex: expanded_op_cost(ex, self.lib, _memo=self._cost_memo),
+                excluded=excluded, hard_blocked_fn=blocked,
+                branch_context="direct_probe", allow_coord_fallback=self.allow_coord_fallback,
+            )
+            if direct_terms:
+                trace.append({"kind": "direct_posting_probe", "expr": direct_terms[0].expr.pretty(), "hit": True})
+                _sync_req_stats()
+                return self._finish(direct_terms[0].expr, True, w, dup_rejected, constraints_pruned, inv_derivations, 0, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace, activation_stats)
+
+        # Cycle 51.1: Optional passive organizational strategy replay under the SAME shared Work budget
+        if self.org_store is not None and self.posting_index is not None and req_store is not None and domain == "number" and names:
+            org_expr, org_strat = self.org_store.try_replay(
+                domain=domain, arity=1, context_tag="unfit_or_general",
+                demos=demos, var_name=names[0], lib=self.lib, domains=self.domains,
+                posting_index=self.posting_index, req_store=req_store, work=w,
+                eval_fn=self._eval_expr,
+                cost_fn=lambda ex: expanded_op_cost(ex, self.lib, _memo=self._cost_memo),
+                excluded=excluded, hard_blocked_fn=blocked,
+                allow_coord_fallback=self.allow_coord_fallback,
+            )
+            if org_expr is not None:
+                trace.append({"kind": "org_strategy_replay", "strategy": org_strat.strategy_id if org_strat else None, "expr": org_expr.pretty(), "hit": True})
+                _sync_req_stats()
+                return self._finish(org_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, 0, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace, activation_stats)
 
         def _select_peers(limit: int) -> list[Term]:
             """Finding B: cost- & deterministic-signature-ranked peer selection (not raw insertion slice!)."""
@@ -661,7 +720,8 @@ class UnifiedScheduler:
             from concept.tokens.higher_order import bind_higher_order_autonomously
             ho_expr, ho_trace = bind_higher_order_autonomously(
                 self.lib, self.domains, demos, names, w,
-                excluded=excluded, memo=self._memo, eval_max_depth=self.eval_max_depth,
+                excluded=excluded, deactivated=frozenset(active_deactivated),
+                memo=self._memo, eval_max_depth=self.eval_max_depth,
                 property_index=self.property_index,
             )
             if ho_expr is not None:
@@ -671,11 +731,14 @@ class UnifiedScheduler:
             return None
 
         def _expand_deactivated_in_place() -> bool:
-            """Cycle 51: Resumable requirement-driven expansion.
+            """Cycle 51/51.1: Resumable requirement-driven expansion with proper delta frontier.
 
             Preserves `bank_by_vals`, `seen_exprs`, `goal_parents`, `terms_list`,
             `prim_heap`, `acq_heap`, `_memo`, and remaining `Work` budget — NO restart!
+            Enforces `max_depth` on ALL queued deltas and regenerates both unary and binary
+            acquired opportunities over retained compatible terms.
             """
+            nonlocal ho_ran
             if not resumable_activation or not active_deactivated or self.lib is None:
                 return False
             pending_tids = sorted(
@@ -685,27 +748,60 @@ class UnifiedScheduler:
             active_deactivated.clear()
             if not pending_tids:
                 return False
+            # Determine if any newly activated token is HO template or unary callable binding
+            may_affect_ho = False
+            for tid in pending_tids:
+                tok = self.lib.tokens.get(tid)
+                if tok is None:
+                    continue
+                if len(tok.param_names) == 1 or any(t == "callable" for _, t in tok.template.variables_typed()):
+                    may_affect_ho = True
+                    break
+            prev_bin_set = {tid for tid, _ in binary_toks}
             new_unary = _register_tokens(pending_tids)
+            new_binary = [(tid, ec) for tid, ec in binary_toks if tid not in prev_bin_set]
             for tid in pending_tids:
                 if tid not in ids:
                     ids.append(tid)
                 if tid not in w.retrieved_ids:
                     w.retrieved_ids.append(tid)
             activation_stats["expansions"] += 1
-            activation_stats["later_activated"] += len(new_unary) + sum(
-                1 for tid in pending_tids
-                if tid in self.lib.tokens and len(self.lib.tokens[tid].param_names) == 2
-            )
+            activation_stats["later_activated"] += len(new_unary) + len(new_binary)
             activation_stats["preserved_bank_terms"] = len(terms_list)
             activation_stats["preserved_seen_exprs"] = len(seen_exprs)
-            activation_stats["repeated_work_avoided"] = len(seen_exprs)
-            # Enqueue only NEWLY activated unary/binary calls onto the EXISTING acq_heap
-            existing_terms = list(leaves) + [t for t in terms_list if t.depth > 0][:12]
+            # Delta frontier regeneration obeying max_depth for both unary & binary!
+            queued = 0
+            skipped_depth = 0
+            all_known = list(leaves) + [t for t in terms_list if t.depth > 0]
             for tid, ec in new_unary:
-                for t in existing_terms:
+                for t in all_known:
+                    if t.depth >= self.max_depth:
+                        skipped_depth += 1
+                        continue
                     p = 1 if t.depth == 0 else (ec + t.cost if self.policy != "fixed_interleave" else t.depth + 1)
                     p += self._stat_bonus(tid)
                     _push("acquired_call", p, t.depth + 1, (tid, (t,)))
+                    queued += 1
+            peers = _select_peers(6)
+            for tid, ec in sorted(new_binary, key=lambda x: (x[1], x[0]))[:6]:
+                for a in peers:
+                    if a.depth >= self.max_depth:
+                        skipped_depth += 1
+                        continue
+                    for b in peers:
+                        if b.depth >= self.max_depth:
+                            skipped_depth += 1
+                            continue
+                        p = 1 if (a.depth == 0 and b.depth == 0) else (
+                            ec + a.cost + b.cost if self.policy != "fixed_interleave" else a.depth + b.depth + 1
+                        )
+                        _push("acquired_call", p, 1 + max(a.depth, b.depth), (tid, (a, b)))
+                        queued += 1
+            activation_stats["frontier_delta_queued"] += queued
+            activation_stats["frontier_delta_skipped_depth"] += skipped_depth
+            if may_affect_ho and self.use_higher_order:
+                ho_ran = False
+                activation_stats["ho_reopened"] += 1
             if domain == "number" and inverses:
                 _push("backward_goal", 1, 0, (target, 0))
             return True
@@ -724,10 +820,12 @@ class UnifiedScheduler:
             if self.use_higher_order and not ho_ran and w.evaluated >= ho_trigger:
                 h_expr = _try_ho_wave()
                 if h_expr is not None:
+                    _sync_req_stats()
                     return self._finish(h_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace, activation_stats)
             if self.goal_directed_complement and not complement_ran and w.evaluated >= complement_trigger:
                 c_expr = _try_complement_wave()
                 if c_expr is not None:
+                    _sync_req_stats()
                     return self._finish(c_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits + 1, queue_peak, t_sched, t_start, trace, activation_stats)
             t0_s = time.perf_counter()
             if self.policy == "fixed_interleave":
@@ -769,7 +867,8 @@ class UnifiedScheduler:
                                 mim_hits += 1
                                 if len(trace) < 16:
                                     trace.append({"step": step_idx, "kind": "meet_in_middle_bwd", "tid": tid, "hit": True})
-                                return self._finish(cand_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace)
+                                _sync_req_stats()
+                                return self._finish(cand_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace, activation_stats)
                     if use_bwd and sub not in goal_seen:
                         goal_seen.add(sub)
                         _push("backward_goal", prio + ec, gdepth + 1, (sub, gdepth + 1))
@@ -789,10 +888,13 @@ class UnifiedScheduler:
 
             if _expr_signature(expr) in seen_exprs:
                 dup_rejected += 1
+                if expanded_once:
+                    activation_stats["skipped_seen_after_expand"] += 1
                 continue
 
             w.constructed += 1
             w.evaluated += 1
+            activation_stats["evaluated_top_level"] += 1
             vals = self._eval_expr(expr, envs, domain, w)
             if vals is None:
                 continue
@@ -803,7 +905,8 @@ class UnifiedScheduler:
             if outcome == "solution":
                 if len(trace) < 16:
                     trace.append({"step": step_idx, "kind": kind, "prio": prio, "expr": expr.pretty(), "hit": True})
-                return self._finish(expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace)
+                _sync_req_stats()
+                return self._finish(expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace, activation_stats)
 
             # Check immediate meet-in-the-middle against ANY active backward goal!
             if vals in goal_parents:
@@ -816,10 +919,10 @@ class UnifiedScheduler:
                         mim_hits += 1
                         if len(trace) < 16:
                             trace.append({"step": step_idx, "kind": "meet_in_middle_fwd", "expr": cand_expr.pretty(), "hit": True})
-                        return self._finish(cand_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace)
+                        _sync_req_stats()
+                        return self._finish(cand_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace, activation_stats)
 
-            # Generalized residual join (Cycle 36): matches exact complements against
-            # `target` AND active intermediate backward subgoals, across BOTH numeric & logic domains!
+            # Generalized residual join (Cycle 36) + Cycle 51.1 requirement-driven dormant retrieval
             if (self.residual_join and demos and outcome == "admitted" and d_v < self.max_depth):
                 join_goals: list[tuple[Any, ...]] = [target]
                 if goal_parents:
@@ -833,6 +936,9 @@ class UnifiedScheduler:
                         for side in ((0,) if sym else (0, 1)):
                             if w.evaluated >= w.limit or w.spent() + len(demos) > w.primitive_limit:
                                 break
+                            if self.dedupe_inverse and req_store is not None:
+                                if not req_store.record_inverse_query(op, g_vals, vals, side):
+                                    continue
                             w.inverse(len(demos))
                             inv_execs += 1
                             wanted_list = inverse(op, g_vals, vals, side, domain)
@@ -840,7 +946,31 @@ class UnifiedScheduler:
                                 continue
                             for wanted_vec in wanted_list:
                                 matches = bank_by_vals.get(wanted_vec)
-                                if not matches or matches[0].depth >= self.max_depth:
+                                req_retrieved = False
+                                if not matches and self.req_driven_retrieval and self.posting_index is not None and req_store is not None and domain == "number" and names:
+                                    req_found, _ = req_store.resolve(
+                                        wanted_vec, domain=domain, arity=1, envs=envs, var_name=names[0],
+                                        lib=self.lib, domains=self.domains, posting_index=self.posting_index,
+                                        work=w, eval_fn=self._eval_expr,
+                                        cost_fn=lambda ex: expanded_op_cost(ex, self.lib, _memo=self._cost_memo),
+                                        excluded=excluded, hard_blocked_fn=blocked,
+                                        source_op=op, anchor_expr=expr, side=side,
+                                        branch_context=f"residual:{op}:{side}",
+                                        allow_coord_fallback=self.allow_coord_fallback,
+                                    )
+                                    if req_found:
+                                        matches = req_found
+                                        req_retrieved = True
+                                        # Locally activate retrieved candidate(s) without expanding entire library!
+                                        for rf in req_found:
+                                            if isinstance(rf.expr, E) and rf.expr.op == "CALL" and rf.expr.args:
+                                                rtid = str(rf.expr.args[0])
+                                                if rtid in active_deactivated:
+                                                    active_deactivated.discard(rtid)
+                                                    if rtid not in w.retrieved_ids:
+                                                        w.retrieved_ids.append(rtid)
+                                                    activation_stats["later_activated"] += 1
+                                if not matches or (not req_retrieved and matches[0].depth >= self.max_depth):
                                     continue
                                 other = matches[0]
                                 args = (other, new_t) if side else (new_t, other)
@@ -853,12 +983,19 @@ class UnifiedScheduler:
                                 if self._eval_expr(candidate, envs, domain, w) != g_vals:
                                     continue
                                 if g_vals == target:
-                                    trace.append(dict(kind="residual_join", step=step_idx, op=op,
+                                    trace.append(dict(kind="residual_join_req" if req_retrieved else "residual_join",
+                                                      step=step_idx, op=op, side=side,
                                                       anchor=expr.pretty(), required=list(map(str, wanted_vec)),
                                                       match=other.expr.pretty(), hit=True))
+                                    if req_retrieved and self.org_store is not None:
+                                        self.org_store.observe_verified_request(
+                                            domain=domain, arity=1, context_tag="unfit_or_general",
+                                            anchor_expr=expr, op=op, side=side, ops_spent=w.spent(),
+                                        )
+                                    _sync_req_stats()
                                     return self._finish(candidate, True, w, dup_rejected, constraints_pruned,
                                                         inv_derivations, inv_execs, goals_expanded,
-                                                        mim_hits + 1, queue_peak, t_sched, t_start, trace)
+                                                        mim_hits + 1, queue_peak, t_sched, t_start, trace, activation_stats)
                                 full_expr = _reconstruct_from_meet(g_vals, candidate)
                                 if full_expr is not None:
                                     if w.evaluated >= w.limit or w.spent() + len(demos) > w.primitive_limit:
@@ -867,9 +1004,10 @@ class UnifiedScheduler:
                                     if self._eval_expr(full_expr, envs, domain, w) == target:
                                         trace.append(dict(kind="residual_join_intermediate", step=step_idx, op=op,
                                                           anchor=expr.pretty(), goal_match=full_expr.pretty(), hit=True))
+                                        _sync_req_stats()
                                         return self._finish(full_expr, True, w, dup_rejected, constraints_pruned,
                                                             inv_derivations, inv_execs, goals_expanded,
-                                                            mim_hits + 1, queue_peak, t_sched, t_start, trace)
+                                                            mim_hits + 1, queue_peak, t_sched, t_start, trace, activation_stats)
                                 break
 
             # Finding C: ONLY expand genuinely admitted/replaced terms!
@@ -882,13 +1020,16 @@ class UnifiedScheduler:
         if self.goal_directed_complement and not complement_ran and w.evaluated < w.limit and w.spent() < w.primitive_limit:
             c_expr = _try_complement_wave()
             if c_expr is not None:
+                _sync_req_stats()
                 return self._finish(c_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits + 1, queue_peak, t_sched, t_start, trace, activation_stats)
 
         # Cycle 40/41: If agenda exited early before trigger, run HO wave once
         h_expr = _try_ho_wave()
         if h_expr is not None:
+            _sync_req_stats()
             return self._finish(h_expr, True, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace, activation_stats)
 
+        _sync_req_stats()
         return self._finish(None, False, w, dup_rejected, constraints_pruned, inv_derivations, inv_execs, goals_expanded, mim_hits, queue_peak, t_sched, t_start, trace, activation_stats)
 
     def _finish(

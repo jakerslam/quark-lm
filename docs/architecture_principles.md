@@ -43,3 +43,12 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Semantic identity vs. executable representation:** Rewritten executable roots must retain verified deduplication aliases keyed by original canonical signatures across native `serialize()`/`restore()`, backed by explicit promotion evidence and exact `expand()` equality checks — never inferred from provenance strings.
 - **Minimum sufficient activation is scale-conditional:** On tiny libraries where all-active succeeds cheaply, gating tokens before expansion can *increase* total charged work (`5,023 → 11,100` ops in the 3×4 stream). Selective resumable activation earns its keep when distractors inflate exploratory search or when rare capabilities must be recovered without dropping accuracy.
 
+## Cycle 51.1 Additions — Persistent Requirements & Economical Organization
+
+- **Reasoning generates its own intellectual requirements:** An unresolved requirement (`Requirement`) carries desired values, domain, arity, input coordinates, hard exclusions, progressive intersection trace, candidate domain, failure reason, and revision — and drives targeted dormant retrieval via `RequirementStore` without globally expanding the library.
+- **Coordinate-safe behavioral retrieval:** Exact behavioral postings MUST match demonstration input coordinates (never silently hash across mismatched coordinates); mismatches report `incompatible_coords` unless an explicit fallback is enabled.
+- **Uniform eligibility across first-order & higher-order paths:** Both `UnifiedScheduler` and `bind_higher_order_autonomously()` enforce hard `excluded` transitively and search `deactivated` non-transitively. Resumable expansion reopens higher-order discovery when newly activated tokens include templates or unary callable bindings.
+- **Passive organizational learning before counterfactual calibration:** Reusable identity-independent strategies (`OrgStrategyStore`) are extracted directly from ordinary verified joins (rejecting anchors containing instance token IDs), persisted as JSON, and tentatively replayed under the same shared `Work` budget. Negative transfer increments failure counts rather than permanently banning intelligence.
+- **Preserved state ≠ avoided computation:** Telemetry reports `preserved_seen_exprs`, `evaluated_top_level`, `skipped_seen_after_expand`, `frontier_delta_queued`, `frontier_delta_skipped_depth`, and `ho_reopened` separately — never conflating retained set sizes with causal compute savings.
+
+
