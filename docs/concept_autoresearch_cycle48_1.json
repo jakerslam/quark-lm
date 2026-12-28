@@ -1,0 +1,119 @@
+{
+  "cycle": "48.1",
+  "autonomous_loop": {
+    "experiment": "cycle48_1_autonomous_loop_audit",
+    "elapsed_ms": 902.48,
+    "gate1_foundations": {
+      "passed": true,
+      "tasks": {
+        "a1": {
+          "solved": true,
+          "program": "ADD(ADD(VAR('x'), VAR('x')), CONST(3))",
+          "evals": 6,
+          "ops": 20,
+          "token": "tok:learn:cdcbf6ce53b81f343ef6"
+        },
+        "a2": {
+          "solved": true,
+          "program": "ADD(SUB(VAR('x'), CONST(2)), CALL('tok:learn:cdcbf6ce53b81f343ef6', VAR('x')))",
+          "evals": 9,
+          "ops": 235,
+          "token": "tok:learn:0520221982b1cfe57d2a"
+        },
+        "a3": {
+          "solved": true,
+          "program": "CALL('tok:learn:cdcbf6ce53b81f343ef6', SUB(SUB(VAR('x'), CONST(1)), CONST(3)))",
+          "evals": 10,
+          "ops": 388,
+          "token": "tok:learn:2eaf2df6b0055c9a9c56"
+        },
+        "sq": {
+          "solved": true,
+          "program": "MUL(VAR('x'), VAR('x'))",
+          "evals": 12,
+          "ops": 930,
+          "token": "tok:learn:ea12e9c79379613ec69d"
+        }
+      }
+    },
+    "gate2_supporting_structures": {
+      "rep_outer_1": {
+        "solved": true,
+        "promoted": true,
+        "nested_call_structure": false,
+        "program": "MUL(MUL(CONST(3), VAR('x')), SUB(VAR('x'), CONST(1)))",
+        "evals": 58,
+        "ops": 3901,
+        "total_available_concepts": 5,
+        "retrieved_concepts": 4,
+        "executed_concepts": 0,
+        "ms": 39.86
+      },
+      "rep_outer_2": {
+        "solved": true,
+        "promoted": true,
+        "nested_call_structure": false,
+        "program": "MUL(DIV(CONST(2), CONST(3)), CALL('tok:learn:aa4212cccc3df3f0daf8', VAR('x')))",
+        "evals": 49,
+        "ops": 3395,
+        "total_available_concepts": 6,
+        "retrieved_concepts": 5,
+        "executed_concepts": 1,
+        "ms": 40.7
+      },
+      "recip_1": {
+        "solved": true,
+        "promoted": true,
+        "nested_call_structure": false,
+        "program": "ADD(MUL(CALL('tok:learn:0520221982b1cfe57d2a', VAR('x')), CALL('tok:learn:cdcbf6ce53b81f343ef6', VAR('x'))), ADD(MUL(CONST(3), CONST(3)), VAR('x')))",
+        "evals": 589,
+        "ops": 39976,
+        "total_available_concepts": 7,
+        "retrieved_concepts": 6,
+        "executed_concepts": 2,
+        "ms": 362.63
+      },
+      "recip_2": {
+        "solved": true,
+        "promoted": true,
+        "nested_call_structure": false,
+        "program": "ADD(MUL(CALL('tok:learn:0520221982b1cfe57d2a', VAR('x')), CALL('tok:learn:0520221982b1cfe57d2a', VAR('x'))), ADD(CALL('tok:learn:0520221982b1cfe57d2a', VAR('x')), CALL('tok:learn:aa4212cccc3df3f0daf8', VAR('x'))))",
+        "evals": 602,
+        "ops": 43423,
+        "total_available_concepts": 9,
+        "retrieved_concepts": 7,
+        "executed_concepts": 3,
+        "ms": 413.4
+      }
+    },
+    "gate3_auto_abstraction": {
+      "ho_tokens_emerged": [
+        "tok:ho:au:e14113431020e3563939"
+      ],
+      "auto_events": [
+        {
+          "kind": "auto_abstracted",
+          "token": "tok:ho:au:e14113431020e3563939",
+          "template": "ADD(MUL(INVOKE(?operation_0, ?arg_0), INVOKE(?operation_1, ?arg_0)), ADD(?arg_1, ?arg_2))"
+        }
+      ],
+      "emerged": true
+    },
+    "gate7_persistence": {
+      "schema_v": 32,
+      "serialized_bytes": 5441,
+      "persisted_ok": true
+    }
+  },
+  "compile_audit": {
+    "experiment": "cycle48_1_compile_error_reason_audit",
+    "status": "compiled",
+    "parity": {
+      "checks": 6,
+      "error_cases": 2,
+      "mismatches": 0,
+      "ok": true
+    },
+    "ok": true
+  }
+}

@@ -2002,6 +2002,26 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertEqual(comp["parity_rat_with_div0"]["mismatches"], 0)
         self.assertLess(comp["compiled_median_us"], comp["ho_median_us"])
 
+    def test_autoresearch_cycle48_1_autonomous_loop_and_error_parity(self) -> None:
+        from concept.benchmarks.autoresearch_cycle48_1 import (
+            run_autonomous_loop_audit,
+            run_compile_error_reason_audit,
+        )
+
+        # 1. Exact MathError.reason parity on compiled HO rational/affine composition
+        ca = run_compile_error_reason_audit()
+        self.assertTrue(ca["ok"])
+        self.assertEqual(ca["parity"]["mismatches"], 0)
+        self.assertGreaterEqual(ca["parity"]["error_cases"], 2)
+
+        # 2. Uncontaminated autonomous loop (Gates 1, 2 solved, 3 auto-emerged, 7 persisted)
+        #    Note: NO noisy wall-clock assertions!
+        loop = run_autonomous_loop_audit()
+        self.assertTrue(loop["gate1_foundations"]["passed"])
+        self.assertTrue(all(v["solved"] for v in loop["gate2_supporting_structures"].values()))
+        self.assertTrue(loop["gate3_auto_abstraction"]["emerged"])
+        self.assertTrue(loop["gate7_persistence"]["persisted_ok"])
+
 
 if __name__ == "__main__":
     unittest.main()

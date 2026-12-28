@@ -1,0 +1,37 @@
+# Quark Concept — Permanent Architectural Doctrine & Hypothesis Register
+
+Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycles.
+
+## 1. Architectural Doctrine
+
+1. **Intellectual compounding:** Every useful acquisition should potentially reduce the cost of subsequent reasoning, discovery, or learning. Measure verified capability acquisition per unit of total computational expenditure.
+2. **Progressive intellectual distillation:** Allow temporary expansion during learning, then extract shared primitives, consolidate redundant structures, and preserve demonstrated capabilities.
+3. **Semantic transparency:** Composite concepts remain reusable shorthand retaining constituents, constraints, provenance, and dependencies. Compiled forms are derived optimizations, never the sole authoritative representation.
+4. **Variable-resolution reasoning:** Reason at the highest useful abstraction level; selectively expand concepts only when internal structure becomes relevant.
+5. **Minimum sufficient activation:** Activate the smallest sufficient subset of intelligence per task; expand adaptively when requirements remain unresolved.
+6. **Resource-adaptive intelligence:** Keep total stored, resident, active, compiled, and workspace intelligence independently scalable.
+7. **Modular specialization:** Keep canonical identities and dependencies explicit so specialist subgraphs can be extracted without retraining.
+8. **Multiple training modalities:** Problem solving, observation, state-transition prediction, experimentation, hypothesis generation, and distillation should converge on one shared conceptual representation.
+9. **Architectural simplicity:** Prefer unifying fundamental operations (`retrieve`, `intersect`, `bind`, `compose`, `decompose`, `propagate`, `abstract`, `verify`, `consolidate`) over adding specialized reasoning paths.
+
+## 2. Falsifiable Architectural Hypothesis Register
+
+| Hypothesis | Current Evidence | Contradictory / Limiting Evidence | Confidence | Next Falsification Experiment |
+|---|---|---|---|---|
+| **Intellectual compounding** | Cycle 42 frozen ladder: `B_frozen_10` stalls at `0.5833` (`70,123` ops) vs `C_frozen_20`/`D_continual_indexed` at `1.0000` (`26,536–27,358` ops). Cycle 43 acquired `H` autonomously from `A+B`/`C+D`. | Cycle 43's `8→1` eval gain vanished under matched entry points (`c9be9f6`). Simple additive `H` gave no speedup. | Medium-Low (local gains demonstrated; sustained accelerating growth unproven) | Cycle 49 unsaturated multi-family compounding tournament with frozen ladder & full lifecycle cost |
+| **Structural factorization** | Cycle 47/48: coupled `F(G(x))+G(F(x))` beat `A_without_H` on matched ordinary entry points (`49` vs `400` ev, `3,600` vs `30,557` ops); `pre48_factor`: repeated slots `8/8` (`28,846` ops) vs independent slots `4/8` (`136,315` ops). | Direct pair bank with supplied decomposition tied free vs reversed pair (`15.05` vs `14.86` ms). Stage C autonomous bootstrap of coupled structure remains open. | Medium (clear gain when structure is known; autonomous bootstrap unproven) | Cycle 48.1 autonomous supporting-program acquisition audit & Cycle 49 |
+| **Progressive distillation** | Schema v32 canonical DAG sharing removes repeated AST/evidence storage (`−41.5%` raw on Cycle 30 state); `compile_ho.py` lowers bound `INVOKE` → `CALL` (`1.42×` faster). | Incremental promotion skips automatic normalization/reuse. | Medium | Cycle 50 autonomous redundancy discovery & capability-preserving compression |
+| **Semantic transparency** | Every promoted token & HO abstraction preserves original source, validation evidence, provenance, and dependency edges across v32 save/restore. | Compiled forms are derived only and not yet auto-invalidated on library mutation. | High (representation); Medium (invalidation) | Dependency-aware invalidation tests in Cycle 50 |
+| **Selective activation** | Cycle 41 `HierarchicalPropertyIndex` holds constant `65` evals / `2,346` ops from `n=30` to `n=3,000` competing quadratics. | `VectorBackend` still scans eligible IDs linearly for non-polynomial capabilities. | Medium-High (polynomial); Low (non-polynomial) | Cycle 51 adaptive activation & non-polynomial indexing |
+| **Resource adaptability** | Context-safe `CALL` memoization, incremental promotion/restore (Cycle 39: `105×` faster `d=20` promo), strict `max_propagations`/`max_anchor_trials` bounds (Cycles 45–47). | Full master library still resides in RAM. | Medium | Cycle 52 memory-budgeted specialist extraction |
+| **Modular specialization** | `excluded` transitive dependency filtering enforced across `property_index`, `UnifiedScheduler`, and `compile_ho.py`. | End-to-end subgraph export/import across specialists not yet built. | Low-Medium | Cycle 52 dependency-complete subgraph extraction |
+| **Architectural simplicity** | Cycle 46 consolidated symbolic & contextual recursive propagation into one `_run_unified_core` with pluggable `SemanticBackend`s. | `UnifiedScheduler`, `BehaviorIndex`, `HierarchicalPropertyIndex`, and `req_solver` still share some overlapping responsibility. | Medium | Cycle 53 Astra-led architectural distillation |
+
+## 3. Provisional Subsequent Roadmap
+
+- **Cycle 49:** Intellectual Compounding Tournament (sustained learning efficiency under fixed budgets).
+- **Cycle 50:** Progressive Intellectual Distillation (autonomous redundancy discovery & compression).
+- **Cycle 51:** Minimum Sufficient Activation (adaptive expansion, independence from unrelated growth).
+- **Cycle 52:** Intelligence Extraction & Reconstruction (dependency-complete specialist subgraphs).
+- **Cycle 53:** Architectural Distillation (Astra-led consolidation & simplification).
+- **Cycle 54+:** Predictive & Self-Directed Intelligence (state-transition prediction, autonomous experimentation).

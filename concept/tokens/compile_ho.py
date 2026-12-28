@@ -94,7 +94,11 @@ def verify_compiled_parity(
     *,
     max_depth: int = 64,
 ) -> dict[str, Any]:
-    """Differentially verify generalized HO execution vs compiled first-order execution."""
+    """Differentially verify generalized HO execution vs compiled first-order execution.
+
+    Cycle 48.1 Fortify: compares exact `MathError.reason` categories, not merely whether
+    both executions failed.
+    """
     mismatches = 0
     errors = 0
     for env in envs:
@@ -102,7 +106,7 @@ def verify_compiled_parity(
         r_co = eval_math_expr(compiled_expr, env, lib, _max_depth=max_depth)
         if isinstance(r_ho, MathError) or isinstance(r_co, MathError):
             errors += 1
-            if not (isinstance(r_ho, MathError) and isinstance(r_co, MathError)):
+            if not (isinstance(r_ho, MathError) and isinstance(r_co, MathError) and r_ho.reason == r_co.reason):
                 mismatches += 1
         elif r_ho != r_co:
             mismatches += 1

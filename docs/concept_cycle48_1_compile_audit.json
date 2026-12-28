@@ -1,0 +1,11 @@
+{
+  "experiment": "cycle48_1_compile_error_reason_audit",
+  "status": "compiled",
+  "parity": {
+    "checks": 6,
+    "error_cases": 2,
+    "mismatches": 0,
+    "ok": true
+  },
+  "ok": true
+}
