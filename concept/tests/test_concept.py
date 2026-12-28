@@ -1853,6 +1853,37 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertTrue(rec["ok"])
         self.assertTrue(rec["novel_pairing_verified"])
 
+    def test_autoresearch_cycle43_autonomous_ho_and_weighted_binding(self) -> None:
+        from concept.benchmarks.autoresearch_cycle43 import (
+            run_end_to_end_autonomous_ho_pathway,
+            run_generalized_indexed_ho,
+            run_strengthened_exclusion,
+        )
+
+        # 1. End-to-end autonomous HO discovery, pre-target ablation, promotion & v32 restore
+        e2e = run_end_to_end_autonomous_ho_pathway()
+        self.assertTrue(e2e["all_gates_ok"])
+        self.assertEqual(len(e2e["ho_tokens_emerged"]), 1)
+        self.assertTrue(e2e["stage3_T1_ablations"]["complete_ho"]["ho_used"])
+        self.assertLess(
+            e2e["stage3_T1_ablations"]["complete_ho"]["ops"],
+            e2e["stage3_T1_ablations"]["without_H"]["ops"],
+        )
+        self.assertTrue(e2e["persistence"]["restored_ok"])
+
+        # 2. Generalized weighted ADD (F+2G) & operator-specific SUB (F-G) indexed HO binding
+        gen = run_generalized_indexed_ho()
+        self.assertTrue(gen["ok"])
+        self.assertEqual(gen["weighted_add"]["method"], "property_index_ho_weighted")
+        self.assertEqual(gen["weighted_add"]["evals"], 1)
+        self.assertEqual(gen["operator_specific_sub"]["evals"], 1)
+
+        # 3. Strengthened transitive exclusion: base & wrapper blocked, valid alternative discovered
+        ex = run_strengthened_exclusion()
+        self.assertTrue(ex["ok"])
+        self.assertFalse(ex["used_excluded_or_wrapper"])
+        self.assertTrue(ex["used_alt"])
+
 
 if __name__ == "__main__":
     unittest.main()

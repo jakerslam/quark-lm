@@ -1,0 +1,155 @@
+{
+  "cycle": 43,
+  "autonomous_ho_pathway": {
+    "experiment": "cycle43_autonomous_ho_pathway",
+    "elapsed_ms": 105.05,
+    "stage0_bases": {
+      "A": {
+        "token": "tok:learn:515670a7208f7a9f58ab",
+        "program": "MUL(ADD(CONST(1), VAR('x')), ADD(CONST(1), VAR('x')))",
+        "evals": 17,
+        "ops": 402
+      },
+      "B": {
+        "token": "tok:learn:23a6474c600fc967bfac",
+        "program": "MUL(ADD(CONST(2), VAR('x')), ADD(CONST(2), VAR('x')))",
+        "evals": 29,
+        "ops": 834
+      },
+      "C": {
+        "token": "tok:learn:3ef114ddd63efe1822fa",
+        "program": "SUB(MUL(CALL('tok:learn:23a6474c600fc967bfac', VAR('x')), CONST(2)), SUB(CALL('tok:learn:515670a7208f7a9f58ab', VAR('x')), CONST(2)))",
+        "evals": 73,
+        "ops": 2310
+      },
+      "D": {
+        "token": "tok:learn:e06ddc6314f27dddc003",
+        "program": "SUB(SUB(CALL('tok:learn:515670a7208f7a9f58ab', VAR('x')), VAR('x')), MUL(CONST(3), VAR('x')))",
+        "evals": 79,
+        "ops": 2505
+      }
+    },
+    "stage1_composites": {
+      "S1": {
+        "token": "tok:learn:eaa63dd6b6a04e934a46",
+        "program": "ADD(CALL('tok:learn:515670a7208f7a9f58ab', VAR('x')), CALL('tok:learn:23a6474c600fc967bfac', VAR('x')))",
+        "evals": 7,
+        "ops": 120
+      },
+      "S2": {
+        "token": "tok:learn:d3e9f5fdd916bdcf7daa",
+        "program": "ADD(CALL('tok:learn:3ef114ddd63efe1822fa', VAR('x')), CALL('tok:learn:e06ddc6314f27dddc003', VAR('x')))",
+        "evals": 10,
+        "ops": 378
+      }
+    },
+    "auto_abstracted_events": [
+      {
+        "kind": "auto_abstracted",
+        "token": "tok:ho:au:d38207c8b4e63a8bc49e",
+        "template": "ADD(INVOKE(?operation_0, ?arg_0), INVOKE(?operation_1, ?arg_0))"
+      }
+    ],
+    "ho_tokens_emerged": [
+      "tok:ho:au:d38207c8b4e63a8bc49e"
+    ],
+    "stage3_T1_ablations": {
+      "complete_ho": {
+        "ok": true,
+        "evals": 1,
+        "ops": 60,
+        "ho_used": true,
+        "trace": {
+          "token": "tok:ho:au:d38207c8b4e63a8bc49e",
+          "pattern": "parallel_diff_add_w1_indexed",
+          "bindings": {
+            "operation_0": "tok:learn:515670a7208f7a9f58ab",
+            "operation_1": "tok:learn:e06ddc6314f27dddc003"
+          },
+          "method": "property_index_ho_complement",
+          "index_entries_examined": 3
+        },
+        "calls": [
+          "tok:ho:au:d38207c8b4e63a8bc49e",
+          "tok:learn:515670a7208f7a9f58ab",
+          "tok:learn:e06ddc6314f27dddc003"
+        ]
+      },
+      "without_H": {
+        "ok": true,
+        "evals": 8,
+        "ops": 210,
+        "ho_used": false,
+        "calls": [
+          "tok:learn:515670a7208f7a9f58ab",
+          "tok:learn:e06ddc6314f27dddc003"
+        ]
+      },
+      "fresh": {
+        "ok": true,
+        "evals": 56,
+        "ops": 1656,
+        "ho_used": false,
+        "calls": []
+      }
+    },
+    "stage3_promoted_E": "tok:learn:7cf48848ec4130c0b927",
+    "stage4_T2_compounding": {
+      "with_E": {
+        "ok": true,
+        "evals": 11,
+        "ops": 516,
+        "calls": [
+          "tok:ho:au:d38207c8b4e63a8bc49e",
+          "tok:learn:23a6474c600fc967bfac",
+          "tok:learn:3ef114ddd63efe1822fa",
+          "tok:learn:515670a7208f7a9f58ab",
+          "tok:learn:7cf48848ec4130c0b927",
+          "tok:learn:e06ddc6314f27dddc003"
+        ]
+      },
+      "without_E": {
+        "ok": true,
+        "evals": 11,
+        "ops": 516,
+        "calls": [
+          "tok:learn:23a6474c600fc967bfac",
+          "tok:learn:3ef114ddd63efe1822fa",
+          "tok:learn:515670a7208f7a9f58ab",
+          "tok:learn:d3e9f5fdd916bdcf7daa",
+          "tok:learn:e06ddc6314f27dddc003"
+        ]
+      }
+    },
+    "persistence": {
+      "schema_v": 32,
+      "serialized_bytes": 5671,
+      "restored_ok": true
+    },
+    "all_gates_ok": true
+  },
+  "generalized_indexed_ho": {
+    "experiment": "cycle43_generalized_indexed_ho",
+    "weighted_add": {
+      "ok": true,
+      "evals": 1,
+      "ops": 48,
+      "method": "property_index_ho_weighted"
+    },
+    "operator_specific_sub": {
+      "ok": true,
+      "evals": 1,
+      "ops": 42,
+      "method": "property_index_ho_complement"
+    },
+    "ok": true
+  },
+  "strengthened_exclusion": {
+    "experiment": "cycle43_strengthened_exclusion",
+    "solved_via_alt": true,
+    "used_excluded_or_wrapper": false,
+    "used_alt": true,
+    "used_other": true,
+    "ok": true
+  }
+}

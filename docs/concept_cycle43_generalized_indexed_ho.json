@@ -1,0 +1,16 @@
+{
+  "experiment": "cycle43_generalized_indexed_ho",
+  "weighted_add": {
+    "ok": true,
+    "evals": 1,
+    "ops": 48,
+    "method": "property_index_ho_weighted"
+  },
+  "operator_specific_sub": {
+    "ok": true,
+    "evals": 1,
+    "ops": 42,
+    "method": "property_index_ho_complement"
+  },
+  "ok": true
+}

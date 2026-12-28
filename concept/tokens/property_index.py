@@ -233,42 +233,57 @@ class HierarchicalPropertyIndex:
         excluded: frozenset[str] = frozenset(),
         blocked_fn: Any = None,
         allow_mixed_degree: bool = True,
+        required_op: str | None = None,
+        right_weight: Fraction | int = 1,
     ) -> tuple[tuple[str, str, str] | None, dict[str, int]]:
-        """Exact polynomial complement lookup for T(x) = A(x) +/- B(x) with transitive exclusion safety.
+        """Exact polynomial complement lookup for T(x) = A(x) +/- c * B(x) with transitive exclusion safety.
 
-        Searches degree-matched candidates first, then falls back to other degrees when
-        `allow_mixed_degree=True` so affine+quadratic and cancellation cases are preserved.
+        Supports operator-specific filtering (`required_op="ADD"` or `"SUB"`) so a SUB template
+        never terminates early on an ADD match, and arbitrary nonzero `right_weight = c`.
         NEVER claims certainty without caller verifying against `eval_math_expr`.
         """
         stats = {"index_entries_examined": 0, "complement_lookups": 0, "exact_hit": 0}
+        w_f = Fraction(right_weight)
+        if w_f == 0:
+            return None, stats
+
         def _blocked(tid: str) -> bool:
             if tid in excluded:
                 return True
             return bool(blocked_fn(tid)) if blocked_fn is not None else False
 
+        def _scale(poly: tuple[Fraction, ...], inv_w: Fraction) -> tuple[Fraction, ...]:
+            if inv_w == 1:
+                return poly
+            scaled = tuple(c * inv_w for c in poly)
+            return scaled
+
         t_poly = fit_poly_hypothesis(demos, var_name, max_deg=2)
         if t_poly is None:
             return None, stats
+        inv_w = Fraction(1) / w_f
         deg = len(t_poly) - 1
         ordered_degs = [deg] + ([d for d in sorted(self.by_degree, reverse=True) if d != deg] if allow_mixed_degree else [])
+        check_add = required_op in (None, "ADD")
+        check_sub = required_op in (None, "SUB")
         for cur_deg in ordered_degs:
             for tid in self.by_degree.get(cur_deg, ()):
                 if _blocked(tid):
                     continue
                 stats["index_entries_examined"] += 1
                 p = self.poly_by_tid[tid]
-                # Check T = A + B -> B = T - A
-                want_add = _poly_sub(t_poly, p)
-                stats["complement_lookups"] += 1
-                for other in self.by_poly.get(want_add, ()):
-                    if not _blocked(other):
-                        stats["exact_hit"] = 1
-                        return ("ADD", tid, other), stats
-                # Check T = A - B -> B = A - T
-                want_sub = _poly_sub(p, t_poly)
-                stats["complement_lookups"] += 1
-                for other in self.by_poly.get(want_sub, ()):
-                    if not _blocked(other):
-                        stats["exact_hit"] = 1
-                        return ("SUB", tid, other), stats
+                if check_add:
+                    want_add = _scale(_poly_sub(t_poly, p), inv_w)
+                    stats["complement_lookups"] += 1
+                    for other in self.by_poly.get(want_add, ()):
+                        if not _blocked(other):
+                            stats["exact_hit"] = 1
+                            return ("ADD", tid, other), stats
+                if check_sub:
+                    want_sub = _scale(_poly_sub(p, t_poly), inv_w)
+                    stats["complement_lookups"] += 1
+                    for other in self.by_poly.get(want_sub, ()):
+                        if not _blocked(other):
+                            stats["exact_hit"] = 1
+                            return ("SUB", tid, other), stats
         return None, stats

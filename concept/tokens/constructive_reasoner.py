@@ -569,7 +569,7 @@ class ConsolidatingLearner:
         return out
 
     def promote(self, identity, expr, names, held, domain="number", *,
-                incremental=None, eval_max_depth=64, memoize=False):
+                incremental=None, eval_max_depth=64, memoize=False, auto_abstract=False):
         if incremental is None:
             incremental = self.incremental
         if len(set(names)) != len(names):
@@ -638,6 +638,12 @@ class ConsolidatingLearner:
                               skip_expand_check=incremental,eval_max_depth=eval_max_depth,memo=memo)
         self.implementations[signature] = ident
         self.refresh()
+        if auto_abstract and domain == "number":
+            from concept.tokens.higher_order import discover_recursive_abstractions
+            new_ho = discover_recursive_abstractions(self.graph, min_support=2)
+            for item in new_ho:
+                if item.get("status") == "promoted_validated":
+                    self.events.append({"kind": "auto_abstracted", "token": item["token"], "template": item["template"]})
         self.events.append({"kind":"promoted","source":identity,"token":ident,"validation":encode(held)})
         self.seconds["promotion"] += time.perf_counter()-t
         return ident
