@@ -1,0 +1,977 @@
+{
+  "parents": {
+    "p0": "ADD(MUL(VAR('x'), VAR('x')), ADD(VAR('x'), VAR('x')))",
+    "p1": "SUB(MUL(VAR('x'), VAR('x')), ADD(VAR('x'), VAR('x')))",
+    "p2": "ADD(ADD(ADD(VAR('x'), VAR('x')), CONST(1)), MUL(VAR('x'), VAR('x')))",
+    "p3": "SUB(MUL(VAR('x'), VAR('x')), CONST(1))"
+  },
+  "parts": {
+    "m0": "ADD(VAR('x'), VAR('x'))",
+    "m1": "MUL(VAR('x'), VAR('x'))"
+  },
+  "sources": {
+    "m0": [
+      "p0",
+      "p1",
+      "p2"
+    ],
+    "m1": [
+      "p0",
+      "p1",
+      "p2",
+      "p3"
+    ]
+  },
+  "acquisition_ns": 6304083,
+  "mining_ns": 207417,
+  "arms": {
+    "full": {
+      "ids": {
+        "p0": "tok:learn:542dbd5f8e7806313345",
+        "p1": "tok:learn:494fae2fe8a454d491b9",
+        "p2": "tok:learn:e9a9739cc92f479eaceb",
+        "p3": "tok:learn:a1fde9f767df49b538b7"
+      },
+      "bytes": 2483,
+      "build_ns": [
+        3964834,
+        1373875,
+        1331500,
+        2057459
+      ],
+      "tasks": {
+        "quartic": {
+          "ns": [
+            1456834,
+            1461875,
+            1372291,
+            1467333
+          ],
+          "program": "MUL(MUL(VAR('x'), VAR('x')), MUL(VAR('x'), VAR('x')))",
+          "ok": true,
+          "ops": 360,
+          "evals": 14,
+          "calls": [],
+          "retrieved": 4
+        },
+        "cubic": {
+          "ns": [
+            1488917,
+            1986625,
+            1629167,
+            1399291
+          ],
+          "program": "MUL(MUL(VAR('x'), VAR('x')), VAR('x'))",
+          "ok": true,
+          "ops": 355,
+          "evals": 14,
+          "calls": [],
+          "retrieved": 4
+        },
+        "double_square": {
+          "ns": [
+            862458,
+            930666,
+            1235459,
+            898792
+          ],
+          "program": "ADD(CALL('tok:learn:542dbd5f8e7806313345', VAR('x')), CALL('tok:learn:494fae2fe8a454d491b9', VAR('x')))",
+          "ok": true,
+          "ops": 140,
+          "evals": 8,
+          "calls": [
+            "tok:learn:494fae2fe8a454d491b9",
+            "tok:learn:542dbd5f8e7806313345"
+          ],
+          "retrieved": 4
+        },
+        "double_cube": {
+          "ns": [
+            1663750,
+            1827833,
+            1412333,
+            1389750
+          ],
+          "program": "MUL(MUL(VAR('x'), VAR('x')), ADD(VAR('x'), VAR('x')))",
+          "ok": true,
+          "ops": 360,
+          "evals": 14,
+          "calls": [],
+          "retrieved": 4
+        },
+        "shifted_cube": {
+          "ns": [
+            6798250,
+            6635625,
+            6610875,
+            7514042
+          ],
+          "program": "MUL(ADD(CALL('tok:learn:a1fde9f767df49b538b7', VAR('x')), CONST(2)), VAR('x'))",
+          "ok": true,
+          "ops": 1382,
+          "evals": 63,
+          "calls": [
+            "tok:learn:a1fde9f767df49b538b7"
+          ],
+          "retrieved": 4
+        },
+        "sum_powers": {
+          "ns": [
+            6901542,
+            7270333,
+            7053375,
+            6813416
+          ],
+          "program": "MUL(ADD(CALL('tok:learn:a1fde9f767df49b538b7', VAR('x')), CONST(2)), MUL(VAR('x'), VAR('x')))",
+          "ok": true,
+          "ops": 1387,
+          "evals": 63,
+          "calls": [
+            "tok:learn:a1fde9f767df49b538b7"
+          ],
+          "retrieved": 4
+        },
+        "linear": {
+          "ns": [
+            2403292,
+            2580583,
+            2364250,
+            2434875
+          ],
+          "program": "ADD(ADD(CONST(1), VAR('x')), ADD(VAR('x'), VAR('x')))",
+          "ok": true,
+          "ops": 572,
+          "evals": 25,
+          "calls": [],
+          "retrieved": 4
+        },
+        "rational": {
+          "ns": [
+            35939375,
+            33206625,
+            31569125,
+            31450375
+          ],
+          "program": null,
+          "ok": false,
+          "ops": 9351,
+          "evals": 400,
+          "calls": [],
+          "retrieved": 4
+        }
+      },
+      "chain": {
+        "promoted": "tok:learn:c7555be17015ca529024",
+        "used": true,
+        "ok": true,
+        "ops": 1627,
+        "program": "MUL(CALL('tok:learn:c7555be17015ca529024', VAR('x')), CALL('tok:learn:c7555be17015ca529024', VAR('x')))",
+        "ns": [
+          9743292,
+          8649417,
+          8476750,
+          8384791
+        ]
+      }
+    },
+    "empty": {
+      "ids": {},
+      "bytes": 334,
+      "build_ns": [
+        135042,
+        111459,
+        113667,
+        95292
+      ],
+      "tasks": {
+        "quartic": {
+          "ns": [
+            606208,
+            607667,
+            597958,
+            629833
+          ],
+          "program": "MUL(MUL(VAR('x'), VAR('x')), MUL(VAR('x'), VAR('x')))",
+          "ok": true,
+          "ops": 180,
+          "evals": 10,
+          "calls": [],
+          "retrieved": 0
+        },
+        "cubic": {
+          "ns": [
+            867208,
+            562625,
+            554000,
+            565458
+          ],
+          "program": "MUL(MUL(VAR('x'), VAR('x')), VAR('x'))",
+          "ok": true,
+          "ops": 175,
+          "evals": 10,
+          "calls": [],
+          "retrieved": 0
+        },
+        "double_square": {
+          "ns": [
+            434000,
+            227875,
+            216708,
+            218959
+          ],
+          "program": "MUL(ADD(VAR('x'), VAR('x')), VAR('x'))",
+          "ok": true,
+          "ops": 35,
+          "evals": 6,
+          "calls": [],
+          "retrieved": 0
+        },
+        "double_cube": {
+          "ns": [
+            1050584,
+            581292,
+            666000,
+            568333
+          ],
+          "program": "MUL(MUL(VAR('x'), VAR('x')), ADD(VAR('x'), VAR('x')))",
+          "ok": true,
+          "ops": 180,
+          "evals": 10,
+          "calls": [],
+          "retrieved": 0
+        },
+        "shifted_cube": {
+          "ns": [
+            9123208,
+            8841458,
+            7927708,
+            9246541
+          ],
+          "program": "ADD(MUL(MUL(VAR('x'), VAR('x')), VAR('x')), VAR('x'))",
+          "ok": true,
+          "ops": 2400,
+          "evals": 92,
+          "calls": [],
+          "retrieved": 0
+        },
+        "sum_powers": {
+          "ns": [
+            17153292,
+            14905834,
+            15273084,
+            15682042
+          ],
+          "program": "MUL(ADD(DIV(CONST(1), VAR('x')), VAR('x')), MUL(MUL(VAR('x'), VAR('x')), VAR('x')))",
+          "ok": true,
+          "ops": 4995,
+          "evals": 187,
+          "calls": [],
+          "retrieved": 0
+        },
+        "linear": {
+          "ns": [
+            1228125,
+            1081542,
+            1072833,
+            1130041
+          ],
+          "program": "ADD(ADD(CONST(1), VAR('x')), ADD(VAR('x'), VAR('x')))",
+          "ok": true,
+          "ops": 320,
+          "evals": 17,
+          "calls": [],
+          "retrieved": 0
+        },
+        "rational": {
+          "ns": [
+            34662416,
+            31426917,
+            30701667,
+            31554875
+          ],
+          "program": null,
+          "ok": false,
+          "ops": 10985,
+          "evals": 400,
+          "calls": [],
+          "retrieved": 0
+        }
+      },
+      "chain": {
+        "promoted": "tok:learn:edaf52c829488408d99a",
+        "used": true,
+        "ok": true,
+        "ops": 2455,
+        "program": "MUL(CALL('tok:learn:edaf52c829488408d99a', VAR('x')), CALL('tok:learn:edaf52c829488408d99a', VAR('x')))",
+        "ns": [
+          9722750,
+          9129791,
+          8716958,
+          8855250
+        ]
+      }
+    },
+    "drop_m1": {
+      "ids": {
+        "m0": "tok:learn:e8365915a7fe2d41fb6a"
+      },
+      "bytes": 978,
+      "build_ns": [
+        521541,
+        382875,
+        337292,
+        364333
+      ],
+      "tasks": {
+        "quartic": {
+          "ns": [
+            1372167,
+            865334,
+            834584,
+            853042
+          ],
+          "program": "MUL(MUL(VAR('x'), VAR('x')), MUL(VAR('x'), VAR('x')))",
+          "ok": true,
+          "ops": 310,
+          "evals": 11,
+          "calls": [],
+          "retrieved": 1
+        },
+        "cubic": {
+          "ns": [
+            891625,
+            796708,
+            807959,
+            964084
+          ],
+          "program": "MUL(MUL(VAR('x'), VAR('x')), VAR('x'))",
+          "ok": true,
+          "ops": 305,
+          "evals": 11,
+          "calls": [],
+          "retrieved": 1
+        },
+        "double_square": {
+          "ns": [
+            326459,
+            319709,
+            322291,
+            323875
+          ],
+          "program": "MUL(CALL('tok:learn:e8365915a7fe2d41fb6a', VAR('x')), VAR('x'))",
+          "ok": true,
+          "ops": 40,
+          "evals": 6,
+          "calls": [
+            "tok:learn:e8365915a7fe2d41fb6a"
+          ],
+          "retrieved": 1
+        },
+        "double_cube": {
+          "ns": [
+            981542,
+            805500,
+            1091833,
+            816292
+          ],
+          "program": "MUL(MUL(VAR('x'), VAR('x')), ADD(VAR('x'), VAR('x')))",
+          "ok": true,
+          "ops": 310,
+          "evals": 11,
+          "calls": [],
+          "retrieved": 1
+        },
+        "shifted_cube": {
+          "ns": [
+            13776833,
+            13172584,
+            12446083,
+            12668334
+          ],
+          "program": "ADD(MUL(MUL(VAR('x'), VAR('x')), VAR('x')), VAR('x'))",
+          "ok": true,
+          "ops": 5319,
+          "evals": 115,
+          "calls": [],
+          "retrieved": 1
+        },
+        "sum_powers": {
+          "ns": [
+            27234875,
+            23360625,
+            23021375,
+            23769959
+          ],
+          "program": "MUL(ADD(DIV(CONST(1), VAR('x')), VAR('x')), MUL(MUL(VAR('x'), VAR('x')), VAR('x')))",
+          "ok": true,
+          "ops": 11305,
+          "evals": 220,
+          "calls": [],
+          "retrieved": 1
+        },
+        "linear": {
+          "ns": [
+            1710208,
+            1810750,
+            1507709,
+            1541416
+          ],
+          "program": "ADD(ADD(CONST(1), VAR('x')), ADD(VAR('x'), VAR('x')))",
+          "ok": true,
+          "ops": 571,
+          "evals": 19,
+          "calls": [],
+          "retrieved": 1
+        },
+        "rational": {
+          "ns": [
+            50642416,
+            42247167,
+            44784333,
+            43403792
+          ],
+          "program": null,
+          "ok": false,
+          "ops": 20502,
+          "evals": 400,
+          "calls": [],
+          "retrieved": 1
+        }
+      },
+      "chain": {
+        "promoted": "tok:learn:edaf52c829488408d99a",
+        "used": true,
+        "ok": true,
+        "ops": 5444,
+        "program": "MUL(CALL('tok:learn:edaf52c829488408d99a', VAR('x')), CALL('tok:learn:edaf52c829488408d99a', VAR('x')))",
+        "ns": [
+          18373792,
+          13522208,
+          14304416,
+          13974000
+        ]
+      }
+    },
+    "drop_m0": {
+      "ids": {
+        "m1": "tok:learn:ea12e9c79379613ec69d"
+      },
+      "bytes": 978,
+      "build_ns": [
+        377333,
+        363083,
+        335250,
+        372375
+      ],
+      "tasks": {
+        "quartic": {
+          "ns": [
+            368041,
+            359000,
+            352500,
+            361541
+          ],
+          "program": "MUL(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')))",
+          "ok": true,
+          "ops": 35,
+          "evals": 6,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "retrieved": 1
+        },
+        "cubic": {
+          "ns": [
+            314625,
+            310167,
+            308208,
+            319125
+          ],
+          "program": "MUL(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), VAR('x'))",
+          "ok": true,
+          "ops": 35,
+          "evals": 6,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "retrieved": 1
+        },
+        "double_square": {
+          "ns": [
+            321750,
+            322625,
+            323542,
+            369833
+          ],
+          "program": "ADD(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')))",
+          "ok": true,
+          "ops": 20,
+          "evals": 6,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "retrieved": 1
+        },
+        "double_cube": {
+          "ns": [
+            720416,
+            415542,
+            426833,
+            430042
+          ],
+          "program": "MUL(ADD(VAR('x'), VAR('x')), CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')))",
+          "ok": true,
+          "ops": 75,
+          "evals": 7,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "retrieved": 1
+        },
+        "shifted_cube": {
+          "ns": [
+            5464458,
+            4730083,
+            4258584,
+            4404583
+          ],
+          "program": "MUL(ADD(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CONST(1)), VAR('x'))",
+          "ok": true,
+          "ops": 1061,
+          "evals": 50,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "retrieved": 1
+        },
+        "sum_powers": {
+          "ns": [
+            5221667,
+            4359000,
+            4213208,
+            4815125
+          ],
+          "program": "MUL(ADD(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CONST(1)), MUL(VAR('x'), VAR('x')))",
+          "ok": true,
+          "ops": 1066,
+          "evals": 50,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "retrieved": 1
+        },
+        "linear": {
+          "ns": [
+            1319125,
+            1288042,
+            1310500,
+            1276625
+          ],
+          "program": "ADD(ADD(CONST(1), VAR('x')), ADD(VAR('x'), VAR('x')))",
+          "ok": true,
+          "ops": 326,
+          "evals": 19,
+          "calls": [],
+          "retrieved": 1
+        },
+        "rational": {
+          "ns": [
+            32198167,
+            31440292,
+            30726792,
+            30997708
+          ],
+          "program": null,
+          "ok": false,
+          "ops": 9797,
+          "evals": 400,
+          "calls": [],
+          "retrieved": 1
+        }
+      },
+      "chain": {
+        "promoted": "tok:learn:69fc24be722741fdff85",
+        "used": true,
+        "ok": true,
+        "ops": 1151,
+        "program": "MUL(CALL('tok:learn:69fc24be722741fdff85', VAR('x')), CALL('tok:learn:69fc24be722741fdff85', VAR('x')))",
+        "ns": [
+          5749625,
+          5807792,
+          5355500,
+          5364875
+        ]
+      }
+    },
+    "parts": {
+      "ids": {
+        "m0": "tok:learn:e8365915a7fe2d41fb6a",
+        "m1": "tok:learn:ea12e9c79379613ec69d"
+      },
+      "bytes": 1474,
+      "build_ns": [
+        568708,
+        556375,
+        546208,
+        544833
+      ],
+      "tasks": {
+        "quartic": {
+          "ns": [
+            554583,
+            539709,
+            615833,
+            540625
+          ],
+          "program": "MUL(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')))",
+          "ok": true,
+          "ops": 105,
+          "evals": 7,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "retrieved": 2
+        },
+        "cubic": {
+          "ns": [
+            889667,
+            498500,
+            678375,
+            488625
+          ],
+          "program": "MUL(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), VAR('x'))",
+          "ok": true,
+          "ops": 105,
+          "evals": 7,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "retrieved": 2
+        },
+        "double_square": {
+          "ns": [
+            394625,
+            347292,
+            347583,
+            343083
+          ],
+          "program": "MUL(CALL('tok:learn:e8365915a7fe2d41fb6a', VAR('x')), VAR('x'))",
+          "ok": true,
+          "ops": 40,
+          "evals": 6,
+          "calls": [
+            "tok:learn:e8365915a7fe2d41fb6a"
+          ],
+          "retrieved": 2
+        },
+        "double_cube": {
+          "ns": [
+            561916,
+            541042,
+            538625,
+            536459
+          ],
+          "program": "MUL(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CALL('tok:learn:e8365915a7fe2d41fb6a', VAR('x')))",
+          "ok": true,
+          "ops": 110,
+          "evals": 7,
+          "calls": [
+            "tok:learn:e8365915a7fe2d41fb6a",
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "retrieved": 2
+        },
+        "shifted_cube": {
+          "ns": [
+            9166292,
+            8750666,
+            8611250,
+            8865833
+          ],
+          "program": "MUL(ADD(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CONST(1)), VAR('x'))",
+          "ok": true,
+          "ops": 2862,
+          "evals": 68,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "retrieved": 2
+        },
+        "sum_powers": {
+          "ns": [
+            9530458,
+            8296625,
+            8472417,
+            8857750
+          ],
+          "program": "MUL(ADD(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CONST(1)), MUL(VAR('x'), VAR('x')))",
+          "ok": true,
+          "ops": 2867,
+          "evals": 68,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "retrieved": 2
+        },
+        "linear": {
+          "ns": [
+            1679541,
+            1740375,
+            1726167,
+            1927625
+          ],
+          "program": "ADD(ADD(CONST(1), VAR('x')), ADD(VAR('x'), VAR('x')))",
+          "ok": true,
+          "ops": 577,
+          "evals": 21,
+          "calls": [],
+          "retrieved": 2
+        },
+        "rational": {
+          "ns": [
+            43305000,
+            42330875,
+            42301875,
+            43577208
+          ],
+          "program": null,
+          "ok": false,
+          "ops": 20135,
+          "evals": 400,
+          "calls": [],
+          "retrieved": 2
+        }
+      },
+      "chain": {
+        "promoted": "tok:learn:69fc24be722741fdff85",
+        "used": true,
+        "ok": true,
+        "ops": 3052,
+        "program": "MUL(CALL('tok:learn:69fc24be722741fdff85', VAR('x')), CALL('tok:learn:69fc24be722741fdff85', VAR('x')))",
+        "ns": [
+          9862792,
+          9854958,
+          9193708,
+          9649208
+        ]
+      }
+    },
+    "both": {
+      "ids": {
+        "p0": "tok:learn:542dbd5f8e7806313345",
+        "p1": "tok:learn:494fae2fe8a454d491b9",
+        "p2": "tok:learn:e9a9739cc92f479eaceb",
+        "p3": "tok:learn:a1fde9f767df49b538b7",
+        "m0": "tok:learn:e8365915a7fe2d41fb6a",
+        "m1": "tok:learn:ea12e9c79379613ec69d"
+      },
+      "bytes": 3412,
+      "build_ns": [
+        2199459,
+        2080709,
+        1778666,
+        2176250
+      ],
+      "tasks": {
+        "quartic": {
+          "ns": [
+            684208,
+            672000,
+            676958,
+            727125
+          ],
+          "program": "MUL(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')))",
+          "ok": true,
+          "ops": 105,
+          "evals": 7,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "retrieved": 6
+        },
+        "cubic": {
+          "ns": [
+            615375,
+            619333,
+            613583,
+            617250
+          ],
+          "program": "MUL(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), VAR('x'))",
+          "ok": true,
+          "ops": 105,
+          "evals": 7,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "retrieved": 6
+        },
+        "double_square": {
+          "ns": [
+            467375,
+            475250,
+            777750,
+            469584
+          ],
+          "program": "MUL(CALL('tok:learn:e8365915a7fe2d41fb6a', VAR('x')), VAR('x'))",
+          "ok": true,
+          "ops": 40,
+          "evals": 6,
+          "calls": [
+            "tok:learn:e8365915a7fe2d41fb6a"
+          ],
+          "retrieved": 6
+        },
+        "double_cube": {
+          "ns": [
+            664333,
+            667791,
+            1016750,
+            663875
+          ],
+          "program": "MUL(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CALL('tok:learn:e8365915a7fe2d41fb6a', VAR('x')))",
+          "ok": true,
+          "ops": 110,
+          "evals": 7,
+          "calls": [
+            "tok:learn:e8365915a7fe2d41fb6a",
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "retrieved": 6
+        },
+        "shifted_cube": {
+          "ns": [
+            10198916,
+            9936666,
+            10205042,
+            10353291
+          ],
+          "program": "MUL(ADD(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CONST(1)), VAR('x'))",
+          "ok": true,
+          "ops": 3414,
+          "evals": 84,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "retrieved": 6
+        },
+        "sum_powers": {
+          "ns": [
+            10574625,
+            10322833,
+            10502167,
+            10531834
+          ],
+          "program": "MUL(ADD(CALL('tok:learn:ea12e9c79379613ec69d', VAR('x')), CONST(1)), MUL(VAR('x'), VAR('x')))",
+          "ok": true,
+          "ops": 3419,
+          "evals": 84,
+          "calls": [
+            "tok:learn:ea12e9c79379613ec69d"
+          ],
+          "retrieved": 6
+        },
+        "linear": {
+          "ns": [
+            3152833,
+            3169500,
+            3564250,
+            3269458
+          ],
+          "program": "ADD(ADD(CONST(1), VAR('x')), ADD(VAR('x'), VAR('x')))",
+          "ok": true,
+          "ops": 1009,
+          "evals": 29,
+          "calls": [],
+          "retrieved": 6
+        },
+        "rational": {
+          "ns": [
+            43004917,
+            42745875,
+            43449000,
+            42797584
+          ],
+          "program": null,
+          "ok": false,
+          "ops": 18791,
+          "evals": 400,
+          "calls": [],
+          "retrieved": 6
+        }
+      },
+      "chain": {
+        "promoted": "tok:learn:69fc24be722741fdff85",
+        "used": true,
+        "ok": true,
+        "ops": 3824,
+        "program": "MUL(CALL('tok:learn:69fc24be722741fdff85', VAR('x')), CALL('tok:learn:69fc24be722741fdff85', VAR('x')))",
+        "ns": [
+          12586250,
+          13093250,
+          12240500,
+          13191375
+        ]
+      }
+    }
+  },
+  "chosen": "drop_m0",
+  "calibration": {
+    "empty": [
+      [
+        true,
+        160
+      ],
+      [
+        true,
+        160
+      ],
+      [
+        true,
+        165
+      ]
+    ],
+    "parts": [
+      [
+        true,
+        90
+      ],
+      [
+        true,
+        90
+      ],
+      [
+        true,
+        95
+      ]
+    ],
+    "drop_m0": [
+      [
+        true,
+        20
+      ],
+      [
+        true,
+        20
+      ],
+      [
+        true,
+        25
+      ]
+    ],
+    "drop_m1": [
+      [
+        true,
+        290
+      ],
+      [
+        true,
+        290
+      ],
+      [
+        true,
+        295
+      ]
+    ]
+  },
+  "selection_ns": 8928166
+}
