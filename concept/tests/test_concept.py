@@ -1963,6 +1963,29 @@ class TestQuarkConcept(unittest.TestCase):
         # 4. NONZERO domain restriction & explicit vector-length validation
         self.assertTrue(run_nonzero_and_length_checks()["all_ok"])
 
+    def test_autoresearch_cycle47_coupled_ho_causal_win(self) -> None:
+        from concept.benchmarks.autoresearch_cycle47 import (
+            run_coupled_ho_causal_tournament,
+            run_nonzero_and_boundary_checks,
+        )
+
+        # 1. Matched ordinary-entry-point causal HO win on F(G(x))+G(F(x)) and F(G(x))-F(x)
+        t = run_coupled_ho_causal_tournament()["tasks"]
+        recip = t[0]["arms"]
+        self.assertFalse(recip["A_scheduler_without_H"]["ok"])
+        self.assertTrue(recip["B_scheduler_with_H"]["ok"])
+        self.assertTrue(recip["B_scheduler_with_H"]["executed_H"])
+        self.assertLess(recip["B_scheduler_with_H"]["ops"], recip["A_scheduler_without_H"]["ops"])
+
+        rep_outer = t[1]["arms"]
+        self.assertTrue(rep_outer["A_scheduler_without_H"]["ok"])
+        self.assertTrue(rep_outer["B_scheduler_with_H"]["ok"])
+        self.assertTrue(rep_outer["B_scheduler_with_H"]["executed_H"])
+        self.assertLess(rep_outer["B_scheduler_with_H"]["ops"], rep_outer["A_scheduler_without_H"]["ops"])
+
+        # 2. NONZERO propagation through MUL/DIV & anchor boundary
+        self.assertTrue(run_nonzero_and_boundary_checks()["all_ok"])
+
 
 if __name__ == "__main__":
     unittest.main()

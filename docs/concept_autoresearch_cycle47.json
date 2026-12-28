@@ -1,0 +1,93 @@
+{
+  "cycle": 47,
+  "coupled_ho_causal": {
+    "experiment": "cycle47_coupled_ho_causal_tournament",
+    "tasks": [
+      {
+        "task": "F(G(x))+G(F(x))",
+        "ho_token": "tok:ho:recip",
+        "template": "ADD(INVOKE(?operation_0, INVOKE(?operation_1, ?arg_0)), INVOKE(?operation_1, INVOKE(?operation_0, ?arg_0)))",
+        "arms": {
+          "A_scheduler_without_H": {
+            "ok": false,
+            "evals": 400,
+            "ops": 30557,
+            "calls": 955,
+            "retrieved": 27,
+            "ho_used": false,
+            "ms": 42.79,
+            "executed_H": false
+          },
+          "B_scheduler_with_H": {
+            "ok": true,
+            "evals": 49,
+            "ops": 3600,
+            "calls": 100,
+            "retrieved": 14,
+            "ho_used": true,
+            "ms": 6.35,
+            "executed_H": true
+          },
+          "C_direct_ho_diagnostic": {
+            "ok": true,
+            "evals": 1,
+            "ops": 35,
+            "calls": 25,
+            "retrieved": 5,
+            "ho_used": true,
+            "ms": 0.44,
+            "executed_H": true
+          }
+        }
+      },
+      {
+        "task": "F(G(x))-F(x)",
+        "ho_token": "tok:ho:rep_outer",
+        "template": "SUB(INVOKE(?operation_0, INVOKE(?operation_1, ?arg_0)), INVOKE(?operation_0, ?arg_0))",
+        "arms": {
+          "A_scheduler_without_H": {
+            "ok": true,
+            "evals": 62,
+            "ops": 4369,
+            "calls": 100,
+            "retrieved": 9,
+            "ho_used": false,
+            "ms": 6.77,
+            "executed_H": false
+          },
+          "B_scheduler_with_H": {
+            "ok": true,
+            "evals": 49,
+            "ops": 3593,
+            "calls": 95,
+            "retrieved": 21,
+            "ho_used": true,
+            "ms": 5.57,
+            "executed_H": true
+          },
+          "C_direct_ho_diagnostic": {
+            "ok": true,
+            "evals": 1,
+            "ops": 28,
+            "calls": 20,
+            "retrieved": 12,
+            "ho_used": true,
+            "ms": 0.44,
+            "executed_H": true
+          }
+        }
+      }
+    ]
+  },
+  "nonzero_boundary": {
+    "experiment": "cycle47_nonzero_and_boundary",
+    "checks": {
+      "mul_preserves_nonzero": true,
+      "mul_zero_nonzero_contradiction": true,
+      "div_preserves_nonzero": true,
+      "div_zero_nonzero_contradiction": true,
+      "first_anchor_resolves": true
+    },
+    "all_ok": true
+  }
+}

@@ -130,7 +130,7 @@ def _run_unified_core(
     }
     trace: list[dict[str, Any]] = []
 
-    def _exhausted() -> bool:
+    def _exhausted_anchor() -> bool:
         if (
             stats["propagations"] >= max_propagations
             or stats["anchor_trials"] >= max_anchor_trials
@@ -140,12 +140,18 @@ def _run_unified_core(
             return True
         return False
 
-    def _select_var(unbound: list[str], counts: Counter[str]) -> str:
-        # Most-constrained (smallest domain D(P)), then highest occurrence count (MRV + degree!)
-        return sorted(unbound, key=lambda p: (len(domains.get(p, allowed_ids)), -counts[p], p))[0]
+    def _exhausted_prop() -> bool:
+        if stats["propagations"] >= max_propagations or work.spent() >= work.primitive_limit:
+            stats["budget_exhausted"] = 1
+            return True
+        return False
 
-    def _prop(cur: Any, req: Any, bindings: dict[str, str]) -> dict[str, str] | None:
-        if _exhausted():
+    def _select_var(unbound: list[str], counts: Counter[str], cur_domains: dict[str, list[str]]) -> str:
+        # Most-constrained (smallest domain D(P)), then highest occurrence count (MRV + degree!)
+        return sorted(unbound, key=lambda p: (len(cur_domains.get(p, allowed_ids)), -counts[p], p))[0]
+
+    def _prop(cur: Any, req: Any, bindings: dict[str, str], cur_domains: dict[str, list[str]]) -> dict[str, str] | None:
+        if _exhausted_prop():
             return None
         stats["propagations"] += 1
 
@@ -168,12 +174,16 @@ def _run_unified_core(
                 if pname in bindings:
                     actual = backend.eval_tok_on_arg(bindings[pname], arg_val)
                     return dict(bindings) if (actual is not None and backend.matches(actual, req)) else None
-                # Narrow candidate domain D(pname) via backend index lookup if available
-                narrowed = backend.lookup_for_req(req, arg_val, domains[pname], allowed_set)
+                # Narrow candidate domain D(pname) persistently inside this branch!
+                branch_dom = cur_domains[pname]
+                branch_set = set(branch_dom)
+                narrowed = backend.lookup_for_req(req, arg_val, branch_dom, branch_set)
                 if narrowed is not None:
+                    narrowed = [t for t in narrowed if t in branch_set]
                     stats["index_lookups"] += 1
+                    cur_domains[pname] = narrowed
                     stats["domain_snapshots"].append({
-                        "stage": f"index_lookup:{pname}", "size": len(narrowed),
+                        "stage": f"refine:{pname}", "size": len(narrowed),
                     })
                     for tid in narrowed:
                         nxt = dict(bindings)
@@ -181,17 +191,21 @@ def _run_unified_core(
                         trace.append({"step": "bind_from_req", "param": pname, "token": tid, "req": backend.format_req(req)})
                         return nxt
                     return None
-                # Contextual scan over D(pname)
-                for tid in domains[pname]:
-                    if _exhausted():
+                # Contextual scan over branch-local D(pname)
+                compatible: list[str] = []
+                for tid in branch_dom:
+                    if _exhausted_anchor():
                         return None
                     stats["anchor_trials"] += 1
                     actual = backend.eval_tok_on_arg(tid, arg_val)
                     if actual is not None and backend.matches(actual, req):
+                        compatible.append(tid)
                         nxt = dict(bindings)
                         nxt[pname] = tid
+                        cur_domains[pname] = compatible
                         trace.append({"step": "ctx_bind", "param": pname, "token": tid})
                         return nxt
+                cur_domains[pname] = []
                 return None
 
             # Argument expression itself contains an unresolved callable (e.g., F(G(x)))
@@ -199,14 +213,16 @@ def _run_unified_core(
             inner_unbound = [p for p in inner_counts if p not in bindings]
             if not inner_unbound:
                 return None
-            pick = _select_var(inner_unbound, inner_counts)
-            for tid in domains[pick]:
-                if _exhausted():
+            pick = _select_var(inner_unbound, inner_counts, cur_domains)
+            for tid in list(cur_domains[pick]):
+                if _exhausted_anchor():
                     return None
                 stats["anchor_trials"] += 1
                 nxt_b = dict(bindings)
                 nxt_b[pick] = tid
-                res = _prop(cur, req, nxt_b)
+                nxt_d = {k: list(v) for k, v in cur_domains.items()}
+                nxt_d[pick] = [tid]
+                res = _prop(cur, req, nxt_b, nxt_d)
                 if res is not None:
                     trace.append({"step": "anchor_inner", "param": pick, "token": tid})
                     return res
@@ -222,32 +238,34 @@ def _run_unified_core(
                 if sub_req is None:
                     return None
                 trace.append({"step": "propagate", "op": cur.op, "side": "right"})
-                return _prop(r_node, sub_req, bindings)
+                return _prop(r_node, sub_req, bindings, cur_domains)
             if r_val is not None and l_val is None:
                 sub_req = backend.derive_child_req(cur.op, req, r_val, "left")
                 if sub_req is None:
                     return None
                 trace.append({"step": "propagate", "op": cur.op, "side": "left"})
-                return _prop(l_node, sub_req, bindings)
+                return _prop(l_node, sub_req, bindings, cur_domains)
 
             counts = _collect_callable_counts(cur)
             unbound = [p for p in counts if p not in bindings]
             if not unbound:
                 return None
-            pick = _select_var(unbound, counts)
-            for tid in domains[pick]:
-                if _exhausted():
+            pick = _select_var(unbound, counts, cur_domains)
+            for tid in list(cur_domains[pick]):
+                if _exhausted_anchor():
                     return None
                 stats["anchor_trials"] += 1
                 nxt_b = dict(bindings)
                 nxt_b[pick] = tid
-                res = _prop(cur, req, nxt_b)
+                nxt_d = {k: list(v) for k, v in cur_domains.items()}
+                nxt_d[pick] = [tid]
+                res = _prop(cur, req, nxt_b, nxt_d)
                 if res is not None:
                     trace.append({"step": "anchor", "param": pick, "token": tid})
                     return res
         return None
 
-    result = _prop(node, root_req, {})
+    result = _prop(node, root_req, {}, {p: list(v) for p, v in domains.items()})
     work.retrieved += stats["anchor_trials"] + stats["index_lookups"]
     return result, stats, trace
 
@@ -366,7 +384,17 @@ def _inv_vec(op: str, req_vec: tuple[Any, ...], known_vec: tuple[Fraction, ...],
             out.append(UNCONSTRAINED)
             continue
         if t is NONZERO:
-            out.append(UNCONSTRAINED)
+            # Cycle 47: preserve NONZERO through MUL (k*b!=0 => b!=0) and DIV (k/b!=0 => b!=0, ?/k!=0 => ?!=0)
+            if op == "MUL":
+                if k == 0:
+                    return None  # contradiction: 0 * b != 0
+                out.append(NONZERO)
+            elif op == "DIV":
+                if k == 0:
+                    return None
+                out.append(NONZERO)
+            else:
+                out.append(UNCONSTRAINED)
             continue
         if op == "ADD":
             out.append(t - k)

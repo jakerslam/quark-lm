@@ -1,0 +1,11 @@
+{
+  "experiment": "cycle47_nonzero_and_boundary",
+  "checks": {
+    "mul_preserves_nonzero": true,
+    "mul_zero_nonzero_contradiction": true,
+    "div_preserves_nonzero": true,
+    "div_zero_nonzero_contradiction": true,
+    "first_anchor_resolves": true
+  },
+  "all_ok": true
+}

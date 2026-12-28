@@ -192,11 +192,11 @@ def run_budget_enforcement() -> dict[str, Any]:
     ho_tok = g.lib.tokens[ho_tid]
     pi = HierarchicalPropertyIndex(g.lib, g.domains)
 
-    # Tight budget (max_anchor_trials=1) MUST stop cleanly with no solution!
+    # Tight budget (max_anchor_trials=0) MUST stop cleanly with no solution!
     data = _samples_1d(lambda xv: 2 * (xv + 10) ** 2 - 3 * (xv + 13) ** 2)
     expr_tight, _ = solve_template_requirements(
         ho_tid, ho_tok, g.lib, g.domains, data[:5], ("x",), Work(10, 5000),
-        property_index=pi, allowed_ids=ids, max_anchor_trials=1,
+        property_index=pi, allowed_ids=ids, max_anchor_trials=0,
     )
     # Normal budget succeeds
     expr_full, tr_full = solve_template_requirements(
