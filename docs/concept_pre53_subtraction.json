@@ -1,0 +1,710 @@
+{
+  "conflict": {
+    "preflight_rejects": true,
+    "incompatible": [
+      "tok:learn:ea12e9c79379613ec69d"
+    ],
+    "committed": true,
+    "conflicts": [
+      {
+        "kind": "token_id_conflict",
+        "id": "tok:learn:ea12e9c79379613ec69d",
+        "source": "specialist"
+      }
+    ],
+    "parent_imported": true,
+    "values": [
+      {
+        "x": "6",
+        "expected": "37",
+        "actual": "13"
+      },
+      {
+        "x": "8",
+        "expected": "65",
+        "actual": "17"
+      }
+    ],
+    "preserved": false
+  },
+  "evidence": {
+    "storage": {
+      "active_bytes": 9232,
+      "archive_bytes": 8795,
+      "complete_bytes": 18049,
+      "original_bytes": 16870,
+      "unshared_bytes": 16846,
+      "round_trip": true
+    },
+    "graph_roundtrip": true,
+    "repeated_observation_support": 2,
+    "repeated_observation_status": "supported",
+    "unique_observations": 1
+  },
+  "subtraction": {
+    "all": {
+      "verified": 8,
+      "ops": 10447,
+      "median_ns": 440860458,
+      "runs": [
+        {
+          "ns": 440860458,
+          "records": [
+            {
+              "ok": true,
+              "ops": 2499,
+              "evals": 84,
+              "calls": 280
+            },
+            {
+              "ok": true,
+              "ops": 655,
+              "evals": 22,
+              "calls": 65
+            },
+            {
+              "ok": true,
+              "ops": 2489,
+              "evals": 84,
+              "calls": 280
+            },
+            {
+              "ok": true,
+              "ops": 650,
+              "evals": 22,
+              "calls": 65
+            },
+            {
+              "ok": true,
+              "ops": 640,
+              "evals": 22,
+              "calls": 60
+            },
+            {
+              "ok": true,
+              "ops": 640,
+              "evals": 22,
+              "calls": 60
+            },
+            {
+              "ok": true,
+              "ops": 2464,
+              "evals": 83,
+              "calls": 275
+            },
+            {
+              "ok": true,
+              "ops": 410,
+              "evals": 15,
+              "calls": 55
+            }
+          ]
+        },
+        {
+          "ns": 509480500,
+          "records": [
+            {
+              "ok": true,
+              "ops": 2499,
+              "evals": 84,
+              "calls": 280
+            },
+            {
+              "ok": true,
+              "ops": 655,
+              "evals": 22,
+              "calls": 65
+            },
+            {
+              "ok": true,
+              "ops": 2489,
+              "evals": 84,
+              "calls": 280
+            },
+            {
+              "ok": true,
+              "ops": 650,
+              "evals": 22,
+              "calls": 65
+            },
+            {
+              "ok": true,
+              "ops": 640,
+              "evals": 22,
+              "calls": 60
+            },
+            {
+              "ok": true,
+              "ops": 640,
+              "evals": 22,
+              "calls": 60
+            },
+            {
+              "ok": true,
+              "ops": 2464,
+              "evals": 83,
+              "calls": 275
+            },
+            {
+              "ok": true,
+              "ops": 410,
+              "evals": 15,
+              "calls": 55
+            }
+          ]
+        },
+        {
+          "ns": 256920458,
+          "records": [
+            {
+              "ok": true,
+              "ops": 2499,
+              "evals": 84,
+              "calls": 280
+            },
+            {
+              "ok": true,
+              "ops": 655,
+              "evals": 22,
+              "calls": 65
+            },
+            {
+              "ok": true,
+              "ops": 2489,
+              "evals": 84,
+              "calls": 280
+            },
+            {
+              "ok": true,
+              "ops": 650,
+              "evals": 22,
+              "calls": 65
+            },
+            {
+              "ok": true,
+              "ops": 640,
+              "evals": 22,
+              "calls": 60
+            },
+            {
+              "ok": true,
+              "ops": 640,
+              "evals": 22,
+              "calls": 60
+            },
+            {
+              "ok": true,
+              "ops": 2464,
+              "evals": 83,
+              "calls": 275
+            },
+            {
+              "ok": true,
+              "ops": 410,
+              "evals": 15,
+              "calls": 55
+            }
+          ]
+        }
+      ]
+    },
+    "requirements": {
+      "verified": 8,
+      "ops": 6670,
+      "median_ns": 133992084,
+      "runs": [
+        {
+          "ns": 133992084,
+          "records": [
+            {
+              "ok": true,
+              "ops": 185,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 185,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 180,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 180,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 160,
+              "evals": 10,
+              "calls": 0
+            },
+            {
+              "ok": true,
+              "ops": 160,
+              "evals": 10,
+              "calls": 0
+            },
+            {
+              "ok": true,
+              "ops": 3210,
+              "evals": 111,
+              "calls": 155
+            },
+            {
+              "ok": true,
+              "ops": 2410,
+              "evals": 91,
+              "calls": 55
+            }
+          ]
+        },
+        {
+          "ns": 98291333,
+          "records": [
+            {
+              "ok": true,
+              "ops": 185,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 185,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 180,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 180,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 160,
+              "evals": 10,
+              "calls": 0
+            },
+            {
+              "ok": true,
+              "ops": 160,
+              "evals": 10,
+              "calls": 0
+            },
+            {
+              "ok": true,
+              "ops": 3210,
+              "evals": 111,
+              "calls": 155
+            },
+            {
+              "ok": true,
+              "ops": 2410,
+              "evals": 91,
+              "calls": 55
+            }
+          ]
+        },
+        {
+          "ns": 139278750,
+          "records": [
+            {
+              "ok": true,
+              "ops": 185,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 185,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 180,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 180,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 160,
+              "evals": 10,
+              "calls": 0
+            },
+            {
+              "ok": true,
+              "ops": 160,
+              "evals": 10,
+              "calls": 0
+            },
+            {
+              "ok": true,
+              "ops": 3210,
+              "evals": 111,
+              "calls": 155
+            },
+            {
+              "ok": true,
+              "ops": 2410,
+              "evals": 91,
+              "calls": 55
+            }
+          ]
+        }
+      ]
+    },
+    "direct": {
+      "verified": 8,
+      "ops": 1070,
+      "median_ns": 27806500,
+      "runs": [
+        {
+          "ns": 27806500,
+          "records": [
+            {
+              "ok": true,
+              "ops": 185,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 185,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 180,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 180,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 160,
+              "evals": 10,
+              "calls": 0
+            },
+            {
+              "ok": true,
+              "ops": 160,
+              "evals": 10,
+              "calls": 0
+            },
+            {
+              "ok": true,
+              "ops": 10,
+              "evals": 5,
+              "calls": 5
+            },
+            {
+              "ok": true,
+              "ops": 10,
+              "evals": 5,
+              "calls": 5
+            }
+          ]
+        },
+        {
+          "ns": 44874334,
+          "records": [
+            {
+              "ok": true,
+              "ops": 185,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 185,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 180,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 180,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 160,
+              "evals": 10,
+              "calls": 0
+            },
+            {
+              "ok": true,
+              "ops": 160,
+              "evals": 10,
+              "calls": 0
+            },
+            {
+              "ok": true,
+              "ops": 10,
+              "evals": 5,
+              "calls": 5
+            },
+            {
+              "ok": true,
+              "ops": 10,
+              "evals": 5,
+              "calls": 5
+            }
+          ]
+        },
+        {
+          "ns": 22754917,
+          "records": [
+            {
+              "ok": true,
+              "ops": 185,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 185,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 180,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 180,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 160,
+              "evals": 10,
+              "calls": 0
+            },
+            {
+              "ok": true,
+              "ops": 160,
+              "evals": 10,
+              "calls": 0
+            },
+            {
+              "ok": true,
+              "ops": 10,
+              "evals": 5,
+              "calls": 5
+            },
+            {
+              "ok": true,
+              "ops": 10,
+              "evals": 5,
+              "calls": 5
+            }
+          ]
+        }
+      ]
+    },
+    "full": {
+      "verified": 8,
+      "ops": 1070,
+      "median_ns": 20315542,
+      "runs": [
+        {
+          "ns": 19642166,
+          "records": [
+            {
+              "ok": true,
+              "ops": 185,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 185,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 180,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 180,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 160,
+              "evals": 10,
+              "calls": 0
+            },
+            {
+              "ok": true,
+              "ops": 160,
+              "evals": 10,
+              "calls": 0
+            },
+            {
+              "ok": true,
+              "ops": 10,
+              "evals": 5,
+              "calls": 5
+            },
+            {
+              "ok": true,
+              "ops": 10,
+              "evals": 5,
+              "calls": 5
+            }
+          ]
+        },
+        {
+          "ns": 21470250,
+          "records": [
+            {
+              "ok": true,
+              "ops": 185,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 185,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 180,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 180,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 160,
+              "evals": 10,
+              "calls": 0
+            },
+            {
+              "ok": true,
+              "ops": 160,
+              "evals": 10,
+              "calls": 0
+            },
+            {
+              "ok": true,
+              "ops": 10,
+              "evals": 5,
+              "calls": 5
+            },
+            {
+              "ok": true,
+              "ops": 10,
+              "evals": 5,
+              "calls": 5
+            }
+          ]
+        },
+        {
+          "ns": 20315542,
+          "records": [
+            {
+              "ok": true,
+              "ops": 185,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 185,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 180,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 180,
+              "evals": 11,
+              "calls": 10
+            },
+            {
+              "ok": true,
+              "ops": 160,
+              "evals": 10,
+              "calls": 0
+            },
+            {
+              "ok": true,
+              "ops": 160,
+              "evals": 10,
+              "calls": 0
+            },
+            {
+              "ok": true,
+              "ops": 10,
+              "evals": 5,
+              "calls": 5
+            },
+            {
+              "ok": true,
+              "ops": 10,
+              "evals": 5,
+              "calls": 5
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
