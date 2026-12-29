@@ -442,12 +442,14 @@ def unpack_recursive_library(
         else:
             graph.expand(body)
         if verify_evidence:
+            # Structural archive replay verifies historical expressions mathematically (_trusted=False);
+            # authoritative epistemic status is synced & enforced immediately on restore for trusted CALLs.
             if incremental and domain == "number":
                 from concept.quantitative.engine import eval_math_expr
                 ev_memo: dict[Any, Any] = {}
-                if any(eval_math_expr(body, env, graph.lib, _max_depth=eval_max_depth, _memo=ev_memo) != expected for env, expected in val_dec):
+                if any(eval_math_expr(body, env, graph.lib, _max_depth=eval_max_depth, _memo=ev_memo, _trusted=False) != expected for env, expected in val_dec):
                     raise ValueError(f"invalid_source_evidence:{sid}")
-            elif any(run_expression(body, env, graph.lib, domain) != expected for env, expected in val_dec):
+            elif any(run_expression(body, env, graph.lib, domain, trusted=False) != expected for env, expected in val_dec):
                 raise ValueError(f"invalid_source_evidence:{sid}")
 
         graph.sources[sid] = Source(

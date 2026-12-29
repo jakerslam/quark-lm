@@ -107,10 +107,10 @@ def digest(n):
     return hashlib.sha256(key(n).encode()).hexdigest()[:20]
 
 
-def run_expression(expr, env, lib, domain="number", trace=None, on_op=None):
+def run_expression(expr, env, lib, domain="number", trace=None, on_op=None, *, trusted=True):
     """Execute supported domains using their existing primitive interpreters."""
     if domain == "number":
-        return eval_math_expr(expr, env, lib, _trace=trace, _max_depth=64, _on_op=on_op)
+        return eval_math_expr(expr, env, lib, _trace=trace, _max_depth=64, _on_op=on_op, _trusted=trusted)
     if domain == "spatial":
         from concept.perception.spatial_ops import SPATIAL_PRIMITIVES, apply_object_masked, InvalidOperation
         return execute_expr(expr, env["grid"], SPATIAL_PRIMITIVES, apply_object_masked, lib,
@@ -139,6 +139,8 @@ def run_expression(expr, env, lib, domain="number", trace=None, on_op=None):
             if tid in stack or tid not in lib.tokens:
                 raise ValueError("invalid_dependency")
             tok = lib.tokens[tid]
+            if trusted and tok.epistemic_status in ("contradicted", "refuted", "invalidated"):
+                raise ValueError(f"untrusted_token:{tid}:{tok.epistemic_status}")
             if len(n.args) - 1 != len(tok.param_names):
                 raise ValueError("invalid_arity")
             vals = [walk(a, scope, stack) for a in n.args[1:]]

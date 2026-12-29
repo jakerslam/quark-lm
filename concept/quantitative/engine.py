@@ -49,6 +49,7 @@ def eval_math_expr(
     _call_depth: int = 0,
     _memo=None,
     _observe=None,
+    _trusted: bool = True,
 ) -> Fraction | bool | MathError:
     """Evaluate a quantitative `ExprNode` with exact Fraction arithmetic and live CALL tracing."""
     if _depth > _max_depth:
@@ -66,7 +67,7 @@ def eval_math_expr(
     def evaluate(node, scope=env, call_depth=_call_depth):
         return eval_math_expr(node, scope, token_lib, _depth=_depth + 1, _max_depth=_max_depth,
                               _trace=_trace, _on_op=_on_op, _on_call=_on_call, _on_event=_on_event,
-                              _call_depth=call_depth, _memo=_memo, _observe=_observe)
+                              _call_depth=call_depth, _memo=_memo, _observe=_observe, _trusted=_trusted)
 
     arities = {"VAR": 1, "CONST": 1, "ADD": 2, "SUB": 2, "MUL": 2, "DIV": 2, "IF_GT": 4}
     if op in arities and len(expr.args) != arities[op] or op in ("CALL", "INVOKE") and not expr.args:
@@ -130,6 +131,8 @@ def eval_math_expr(
         if tid not in token_lib.tokens:
             return MathError(f"missing_dep:{tid}")
         tok = token_lib.tokens[tid]
+        if _trusted and tok.epistemic_status in ("contradicted", "refuted", "invalidated"):
+            return MathError(f"untrusted_token:{tid}:{tok.epistemic_status}")
         vals = expr.args[1:]
         if len(vals) != len(tok.param_names):
             return MathError(f"arity_mismatch:{tid}:{len(vals)}!={len(tok.param_names)}")

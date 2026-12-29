@@ -143,8 +143,13 @@ class Constructor:
 
     def blocked(self, tid, excluded, seen=frozenset()):
         if tid in excluded or tid in seen: return True
-        return bool(self.lib and any(self.blocked(d, excluded, seen | {tid})
-                    for d in self.lib.tokens[tid].dependencies if d in self.lib.tokens))
+        if self.lib and tid in self.lib.tokens:
+            tok = self.lib.tokens[tid]
+            if tok.epistemic_status in ("contradicted", "refuted", "invalidated"):
+                return True
+            return any(self.blocked(d, excluded, seen | {tid})
+                       for d in tok.dependencies if d in self.lib.tokens)
+        return False
 
     def solve(self, demos, names, domain="number", work=None, excluded=frozenset()):
         w = work or Work()
@@ -603,6 +608,7 @@ class ConsolidatingLearner:
                 if "dep_ledger" in metadata and metadata["dep_ledger"] is not None:
                     from concept.tokens.relations import DependencyLedger
                     learner.dep_ledger = DependencyLedger.from_dict(metadata["dep_ledger"])
+                    learner.dep_ledger.attach_library(learner.graph.lib)
                 # Migrate any legacy Cycle 60 rel_store properties into shared graph.lib as domain="relation"
                 if learner.rel_store is not None:
                     from concept.tokens.relations import sync_rel_store_to_lib
@@ -682,6 +688,11 @@ class ConsolidatingLearner:
             signature = self.implementation_key(body,tuple(names),domain)
         existing = self.implementations.get(signature)
         if existing:
+            ex_tok = self.graph.lib.tokens.get(existing)
+            if ex_tok is not None and ex_tok.epistemic_status in ("contradicted", "refuted", "invalidated"):
+                self.events.append({"kind":"blocked_untrusted","source":identity,"token":existing,"status":ex_tok.epistemic_status})
+                self.seconds["promotion"] += time.perf_counter()-t
+                return None
             args = tuple(P(n,"number" if domain == "number" else "bool") for n in names)
             self.graph.add_source(identity,E("CALL",(existing,*args)),domain,
                                   "verified_reuse:"+identity,held,on_op=charge,
@@ -712,6 +723,11 @@ class ConsolidatingLearner:
         if status != "promoted_validated": return None
         self.graph.domains[ident] = domain
         self.graph.record_acquisition(ident)
+        if self.dep_ledger is not None:
+            from concept.tokens.recursive_library import references
+            self.dep_ledger.register(ident, "valid")
+            for dep in references(body):
+                self.dep_ledger.record_execution_dep(ident, dep)
         self.graph.add_source(identity,body,domain,"verified_reasoning:"+identity,held,on_op=charge,
                               skip_expand_check=incremental,eval_max_depth=eval_max_depth,memo=memo)
         self.implementations[signature] = ident

@@ -64,7 +64,11 @@ def subst_rel(expr: E, target_name: str, replacement: E) -> E:
     return E(expr.op, tuple(subst_rel(a, target_name, replacement) if isinstance(a, E) else a for a in expr.args))
 
 
-def _generic_rel_terms(rel_name: str = "R", max_depth: int = 1) -> list[E]:
+def _generic_rel_terms(rel_name: str = "R", max_depth: int = 1, *, max_nodes: int = 5) -> list[E]:
+    """Generate unique relational terms over `{REL, ID, CONV, COMP}` without task-specific templates."""
+    def _nodes(expr: E) -> int:
+        return 1 + sum(_nodes(a) for a in expr.args if isinstance(a, E))
+
     level0: list[E] = [E("REL", (rel_name,)), E("ID", ())]
     all_terms = list(level0)
     seen = {t.pretty() for t in all_terms}
@@ -74,7 +78,7 @@ def _generic_rel_terms(rel_name: str = "R", max_depth: int = 1) -> list[E]:
         for t in frontier:
             if t.op not in ("CONV", "ID"):
                 c = E("CONV", (t,))
-                if c.pretty() not in seen:
+                if _nodes(c) <= max_nodes and c.pretty() not in seen:
                     seen.add(c.pretty())
                     nxt.append(c)
         cur_pool = list(all_terms)
@@ -82,10 +86,10 @@ def _generic_rel_terms(rel_name: str = "R", max_depth: int = 1) -> list[E]:
             for b in frontier:
                 if a.op == "ID" or b.op == "ID":
                     continue
-                comp = E("COMP", (a, b))
-                if comp.pretty() not in seen:
-                    seen.add(comp.pretty())
-                    nxt.append(comp)
+                for comp in (E("COMP", (a, b)), E("COMP", (b, a))):
+                    if _nodes(comp) <= max_nodes and comp.pretty() not in seen:
+                        seen.add(comp.pretty())
+                        nxt.append(comp)
         all_terms.extend(nxt)
         frontier = nxt
     return all_terms
@@ -243,14 +247,21 @@ class RelationalPropertyStore:
         return st
 
 
+BLOCKED_EPISTEMIC_STATUSES = frozenset({"contradicted", "refuted", "invalidated"})
+
+
 class DependencyLedger:
-    """Distinguishes **discovery provenance** from **logical justification** during revision!
+    """Authoritative grounding ledger separating discovery, execution, logical & evidence edges.
 
     Invariants:
-      - Discovery link `A --discovered--> B`: if A is contradicted, B is PRESERVED.
-      - Logical link `A --supports--> B`: if A is contradicted, B is invalidated ONLY if B has
-        no independent verification AND no alternative uncompromised logical justification.
-      - Unrelated intelligence is ALWAYS preserved.
+      - Discovery link `A --discovered--> B`: if A is contradicted, B is PRESERVED (provenance kept).
+      - Execution link `A --executes--> B`: recorded automatically from `CALL` AST references.
+      - Logical link `A --supports--> B`: well-founded least-fixed-point grounding eliminates cyclic
+        self-justification and invalidated alternative justifications. Empty premise sets are rejected.
+      - Independent evidence: adding independent evidence to an `invalidated` (not `contradicted`)
+        claim triggers grounded recovery automatically.
+      - Single authority sync: when attached to a `CognitiveTokenLibrary`, every status change
+        synchronizes `token.epistemic_status` immediately so execution and restoration agree.
     """
 
     def __init__(self) -> None:
@@ -260,9 +271,32 @@ class DependencyLedger:
         # conclusion -> list of set(premise_ids) (multiple independent conjunctive justifications!)
         self.justifications: dict[str, list[set[str]]] = defaultdict(list)
         self.independent_evidence: dict[str, set[str]] = defaultdict(set)
+        self._authority_lib: Any = None
+
+    def attach_library(self, lib: Any) -> None:
+        """Bind a `CognitiveTokenLibrary` as the synchronized runtime execution view."""
+        self._authority_lib = lib
+        self.sync_to_lib(lib)
+
+    def sync_to_lib(self, lib: Any) -> None:
+        """Push authoritative ledger status into `lib.tokens[*].epistemic_status` (never reviving refuted)."""
+        if lib is None:
+            return
+        for iid, st in self.items.items():
+            tok = lib.tokens.get(iid)
+            if tok is None:
+                continue
+            if st == "contradicted":
+                tok.epistemic_status = "refuted" if tok.epistemic_status == "refuted" else "contradicted"
+            elif st == "invalidated":
+                tok.epistemic_status = "invalidated"
+            elif st == "valid" and tok.epistemic_status in ("contradicted", "invalidated"):
+                tok.epistemic_status = "validated"
 
     def register(self, item_id: str, status: str = "valid") -> None:
         self.items[item_id] = status
+        if self._authority_lib is not None:
+            self.sync_to_lib(self._authority_lib)
 
     def record_discovery(self, helper_id: str, discovered_id: str) -> None:
         self.items.setdefault(helper_id, "valid")
@@ -275,19 +309,24 @@ class DependencyLedger:
         self.execution_edges[caller_id].add(callee_id)
 
     def record_logical_support(self, premises: list[str] | set[str], conclusion_id: str) -> None:
-        for p in premises:
+        pset = set(premises)
+        if not pset:
+            raise ValueError("empty_logical_justification")
+        for p in pset:
             self.items.setdefault(p, "valid")
         self.items.setdefault(conclusion_id, "valid")
-        pset = set(premises)
         if pset not in self.justifications[conclusion_id]:
             self.justifications[conclusion_id].append(pset)
 
     def add_independent_evidence(self, item_id: str, evidence_id: str) -> None:
-        self.items.setdefault(item_id, "valid")
+        prev = self.items.setdefault(item_id, "valid")
         self.independent_evidence[item_id].add(evidence_id)
+        # Automatically reconsider invalidated (non-contradicted) conclusions when new evidence arrives!
+        if prev == "invalidated":
+            self._apply_grounding([])
 
     def _compute_well_founded_grounding(self, contradicted: set[str]) -> set[str]:
-        """Least-fixed-point grounding: cyclic justifications CANNOT manufacture independent support!"""
+        """Least-fixed-point grounding: cyclic or empty justifications CANNOT manufacture support!"""
         grounded: set[str] = set()
         for iid in self.items:
             if iid in contradicted:
@@ -302,7 +341,7 @@ class DependencyLedger:
             for iid, jlist in self.justifications.items():
                 if iid in grounded or iid in contradicted or not jlist:
                     continue
-                if any(all(p in grounded for p in j) for j in jlist):
+                if any(bool(j) and all(p in grounded for p in j) for j in jlist):
                     grounded.add(iid)
                     changed = True
         return grounded
@@ -339,7 +378,7 @@ class DependencyLedger:
                 if jlist:
                     uses_bad = any(any(p not in grounded for p in j) for j in jlist)
                     if uses_bad:
-                        has_grounded_alt = any(all(p in grounded for p in j) for j in jlist)
+                        has_grounded_alt = any(bool(j) and all(p in grounded for p in j) for j in jlist)
                         if has_grounded_alt:
                             preserved_alt.append(iid)
                         elif self.independent_evidence.get(iid):
@@ -347,6 +386,9 @@ class DependencyLedger:
             else:
                 self.items[iid] = "invalidated"
                 invalidated.append(iid)
+
+        if self._authority_lib is not None:
+            self.sync_to_lib(self._authority_lib)
 
         unaffected = sorted(
             iid for iid, st in self.items.items()
@@ -434,7 +476,7 @@ def rel_tokens_in_lib(graph: Any, *, include_refuted: bool = False) -> list[Any]
     for tid, tok in sorted(graph.lib.tokens.items()):
         if graph.domains.get(tid) != "relation":
             continue
-        if not include_refuted and tok.epistemic_status == "refuted":
+        if not include_refuted and tok.epistemic_status in BLOCKED_EPISTEMIC_STATUSES:
             continue
         out.append(tok)
     return out
@@ -446,23 +488,32 @@ def _promote_rel_token(
     rel_name: str,
     support_graphs: int,
     episode_id: str | None = None,
-) -> tuple[str, bool]:
-    """Promote a relational property directly into `learner.graph.lib` as an ordinary `CognitiveToken`."""
+    dependencies: tuple[str, ...] = (),
+    provenance_prefix: str = "autonomous_rel",
+) -> tuple[str | None, bool, str]:
+    """Promote a relational property or construction into `learner.graph.lib`.
+
+    Returns `(token_id_or_None, created_new, status)` where `status` is one of:
+    `"created" | "existing_valid" | "blocked_refuted"`.
+    Refuted/contradicted/invalidated tokens are NEVER returned as successful synthesis!
+    """
     from concept.tokens.cognitive_token_lib import CognitiveToken
     from concept.tokens.recursive_library import digest
     ek = expr.pretty()
     for tok in rel_tokens_in_lib(learner.graph, include_refuted=True):
         if tok.template.pretty() == ek:
-            if tok.epistemic_status != "refuted":
-                tok.validation_count += support_graphs
-            return tok.immutable_id, False
+            if tok.epistemic_status in BLOCKED_EPISTEMIC_STATUSES:
+                return None, False, "blocked_refuted"
+            tok.validation_count += support_graphs
+            return tok.immutable_id, False, "existing_valid"
     tid = f"tok:rel:{digest((ek, rel_name))}"
     learner.graph.validate_tree(expr, "relation", {rel_name})
     tok = CognitiveToken(
         immutable_id=tid,
         template=expr,
         param_names=(rel_name,),
-        provenance=f"autonomous_rel:{episode_id or 'stream'}",
+        provenance=f"{provenance_prefix}:{episode_id or 'stream'}",
+        dependencies=dependencies,
         epistemic_status="validated",
         validation_count=support_graphs,
     )
@@ -471,27 +522,18 @@ def _promote_rel_token(
     learner.graph.record_acquisition(tid)
     if learner.dep_ledger is None:
         learner.dep_ledger = DependencyLedger()
+    learner.dep_ledger.attach_library(learner.graph.lib)
     learner.dep_ledger.register(tid, "valid")
-    return tid, True
+    for dep in dependencies:
+        learner.dep_ledger.record_execution_dep(tid, dep)
+    return tid, True, "created"
 
 
 def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
-    """Small, general, requirement-driven entry point over unified `ConsolidatingLearner`.
-
-    The caller supplies **observations and an unresolved requirement**, NEVER a target token ID
-    or which internal solver/reviser to call. Behavior emerges from the requirement shape:
-      1. Contradictory observation (`counterexample_graphs`) -> automatically locates all
-         validated relational tokens falsified by the observation, marks them `refuted`, and
-         triggers well-founded `DependencyLedger` revision.
-      2. Relational observation (`pos_graphs` / `neg_graphs`, optional `target_rel_expr`) ->
-         checks existing validated relational tokens in `graph.lib` first (reusing without
-         target IDs); returns `unknown` if evidence is insufficient; synthesizes and promotes
-         new `CognitiveToken(domain='relation')` only when existing intelligence does not suffice.
-      3. Functional observation (`demos`, `names`, optional `held`) -> delegates to existing
-         `learner.solve()` and `learner.promote()` on the exact same `graph.lib` and `dep_ledger`.
-    """
+    """Unified requirement-driven entry point enforcing one authoritative knowledge lifecycle."""
     if learner.dep_ledger is None:
         learner.dep_ledger = DependencyLedger()
+    learner.dep_ledger.attach_library(learner.graph.lib)
 
     # 1. Contradictory / counterexample evidence -> auto-locate refuted tokens & revise!
     if "counterexample_graphs" in req:
@@ -501,6 +543,8 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
         refuted_ids: list[str] = []
         exams = 0
         for tok in rel_tokens_in_lib(learner.graph, include_refuted=False):
+            if tok.template.op != "SUBSET":
+                continue
             role_var = tok.param_names[0] if tok.param_names else "R"
             inst = subst_rel(tok.template, role_var, target_rel_expr) if target_rel_expr is not None else tok.template
             if target_rel_expr is None and role_var != in_rel:
@@ -514,27 +558,39 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
         rev = learner.dep_ledger._apply_grounding(refuted_ids)
         return {"status": "revised", "refuted": refuted_ids, "revision": rev, "exams": exams}
 
-    # 2. Relational requirement -> reuse existing tokens first, else synthesize into shared graph.lib!
+    # 2. Relational requirement -> integrity checks, reuse, generalized construction, or synthesis!
     if "pos_graphs" in req or "neg_graphs" in req:
         pos_graphs = req.get("pos_graphs") or []
         neg_graphs = req.get("neg_graphs") or []
         if not pos_graphs or not neg_graphs:
             return {"status": "unknown", "reason": "insufficient_evidence", "exams": 0}
+        pos_keys = {(frozenset(ns), frozenset(es)) for ns, es in pos_graphs}
+        neg_keys = {(frozenset(ns), frozenset(es)) for ns, es in neg_graphs}
+        conflicts = pos_keys & neg_keys
+        if conflicts:
+            return {
+                "status": "contradictory_evidence",
+                "reason": "conflicting_graph_labels",
+                "conflict_count": len(conflicts),
+                "exams": 0,
+            }
+
         target_rel_expr = req.get("target_rel_expr")
         in_rel = req.get("input_rel_name", "B" if target_rel_expr is not None else "R")
         claim_id = req.get("claim_id")
         episode_id = req.get("episode_id")
 
-        active = rel_tokens_in_lib(learner.graph, include_refuted=False)
+        active = [t for t in rel_tokens_in_lib(learner.graph, include_refuted=False) if t.template.op == "SUBSET"]
+        unary_props = [t for t in active if not t.dependencies]
         has_2hop = False
-        if active:
+        if unary_props:
             probe_expr = target_rel_expr if target_rel_expr is not None else E("REL", (in_rel,))
             has_2hop = any(
                 len(eval_rel_expr(E("COMP", (probe_expr, probe_expr)), {in_rel: es}, ns)) > 0
                 for ns, es in pos_graphs[:2]
             )
         ordered = sorted(
-            active,
+            unary_props,
             key=lambda t: (
                 -(1 if (has_2hop and t.template.args[0].op == "COMP") else 0),
                 -(1 if t.template.args[1].op == "REL" else 0),
@@ -566,17 +622,94 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
                 "exams": exams,
             }
 
-        # No existing property resolved the requirement -> synthesize from generic ExprNode algebra!
+        max_depth = req.get("max_depth", 1)
+
+        # 2b. Autonomous relational construction when target_rel_expr is omitted!
+        if target_rel_expr is None and req.get("allow_construction", True) and max_depth >= 1 and unary_props:
+            base_expr = E("REL", (in_rel,))
+            base_key = base_expr.pretty()
+            c_depth = req.get("construct_depth", req.get("max_depth", 2))
+            derived_terms = [
+                t for t in _generic_rel_terms(in_rel, max_depth=c_depth, max_nodes=4)
+                if t.op != "ID" and t.pretty() != base_key
+            ]
+            # Behavioral deduplication on sample graphs prevents redundant equivalent terms
+            sample_graphs = pos_graphs[:2] + neg_graphs[:2]
+            raw_sig = tuple(frozenset(es) for _, es in sample_graphs)
+            seen_sigs: set[tuple[frozenset[tuple[str, str]], ...]] = set()
+            distinct_terms: list[E] = []
+            for dterm in derived_terms:
+                sig = tuple(frozenset(eval_rel_expr(dterm, {in_rel: es}, ns)) for ns, es in sample_graphs)
+                if all(len(s) == 0 for s in sig) or sig == raw_sig or sig in seen_sigs:
+                    continue
+                seen_sigs.add(sig)
+                distinct_terms.append(dterm)
+
+            exact_hits: list[tuple[E, Any, E]] = []
+            partial_hits: list[tuple[E, Any, E]] = []
+            for dterm in distinct_terms:
+                for tok in ordered:
+                    role_var = tok.param_names[0] if tok.param_names else "R"
+                    inst = subst_rel(tok.template, role_var, dterm)
+                    exams += 1
+                    if not all(eval_rel_expr(inst, {in_rel: es}, ns) for ns, es in pos_graphs):
+                        continue
+                    neg_fails = sum(1 for ns, es in neg_graphs if not eval_rel_expr(inst, {in_rel: es}, ns))
+                    if neg_fails == len(neg_graphs):
+                        exact_hits.append((dterm, tok, inst))
+                    elif neg_fails > 0:
+                        partial_hits.append((dterm, tok, inst))
+
+            hits = exact_hits if exact_hits else partial_hits
+            if hits:
+                def _expr_size(e: E) -> int:
+                    return 1 + sum(_expr_size(a) for a in e.args if isinstance(a, E))
+                hits.sort(key=lambda h: (_expr_size(h[0]), h[0].pretty(), h[1].immutable_id))
+                dterm0, prop0, stmt0 = hits[0]
+                c_tid, _, _ = _promote_rel_token(
+                    learner, dterm0, in_rel, len(pos_graphs),
+                    episode_id=episode_id, provenance_prefix="autonomous_construction",
+                )
+                s_deps = tuple(x for x in (prop0.immutable_id, c_tid) if x is not None)
+                s_tid, _, s_st = _promote_rel_token(
+                    learner, stmt0, in_rel, len(pos_graphs),
+                    episode_id=episode_id, dependencies=s_deps,
+                    provenance_prefix="derived_property",
+                )
+                if s_st == "blocked_refuted":
+                    return {"status": "blocked_refuted", "reason": "derived_statement_refuted", "exams": exams}
+                if s_tid and c_tid:
+                    learner.dep_ledger.record_logical_support([prop0.immutable_id, c_tid], s_tid)
+                    learner.dep_ledger.record_discovery(prop0.immutable_id, c_tid)
+                    if claim_id:
+                        learner.dep_ledger.record_logical_support([s_tid], claim_id)
+                return {
+                    "status": "resolved_by_construction",
+                    "token_id": prop0.immutable_id,
+                    "construction_id": c_tid,
+                    "construction_expr": dterm0.pretty(),
+                    "statement_id": s_tid,
+                    "statement_expr": stmt0.pretty(),
+                    "expr": prop0.template.pretty(),
+                    "separation": "exact" if exact_hits else "partial",
+                    "competing_constructions": [
+                        {"construction": h[0].pretty(), "property": h[1].template.pretty()}
+                        for h in hits[1:]
+                    ],
+                    "exams": exams,
+                }
+
+        # 2c. No existing property resolved the requirement -> synthesize from generic ExprNode algebra!
         target_name = in_rel
         synth_base = target_rel_expr if target_rel_expr is not None else E("REL", (target_name,))
         tk = synth_base.pretty()
-        max_depth = req.get("max_depth", 1)
         cands = [
             E("SUBSET", (t, E("REL", ("R",))))
             for t in _generic_rel_terms("R", max_depth=max_depth)
             if t.pretty() != "REL('R')" and t.op != "ID"
         ]
         found: list[tuple[str, E]] = []
+        blocked_hits: list[str] = []
         for pred in cands:
             exams += 1
             inst = subst_rel(pred, "R", synth_base)
@@ -585,8 +718,12 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
             if all(eval_rel_expr(inst, {target_name: es}, ns) for ns, es in pos_graphs) and any(
                 not eval_rel_expr(inst, {target_name: es}, ns) for ns, es in neg_graphs
             ):
-                tid, _ = _promote_rel_token(learner, pred, "R", len(pos_graphs), episode_id=episode_id)
-                found.append((tid, pred))
+                tid, _, st = _promote_rel_token(learner, pred, "R", len(pos_graphs), episode_id=episode_id)
+                if st == "blocked_refuted":
+                    blocked_hits.append(pred.pretty())
+                    continue
+                if tid is not None:
+                    found.append((tid, pred))
         if found:
             tid0, expr0 = found[0]
             if claim_id:
@@ -598,10 +735,20 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
                 "promoted_ids": [tid for tid, _ in found],
                 "exams": exams,
             }
+        if blocked_hits:
+            return {
+                "status": "blocked_refuted",
+                "reason": "matching_property_was_refuted",
+                "refuted_exprs": blocked_hits,
+                "exams": exams,
+            }
         return {"status": "unknown", "reason": "no_property_matched", "exams": exams}
 
-    # 3. Functional (number / logic) requirement -> ordinary ConsolidatingLearner.solve + promote!
+    # 3. Functional (number / logic) requirement -> ordinary ConsolidatingLearner.solve + strict verification!
     if "demos" in req and "names" in req:
+        from concept.quantitative.engine import MathError, eval_math_expr
+        from concept.tokens.recursive_library import references, run_expression
+
         domain = req.get("domain", "number")
         demos = req["demos"]
         names = req["names"]
@@ -611,11 +758,57 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
             return {"status": "unknown", "reason": "search_exhausted", "work": work.spent()}
         if not held:
             return {"status": "resolved_unverified", "expr": expr.pretty(), "work": work.spent()}
+
+        verified = True
+        fail_reason: str | None = None
+        for env, expected in held:
+            if domain == "number":
+                got = eval_math_expr(expr, env, learner.graph.lib, _max_depth=64, _trusted=True)
+                if isinstance(got, MathError):
+                    verified = False
+                    fail_reason = got.reason
+                    break
+            else:
+                try:
+                    got = run_expression(expr, env, learner.graph.lib, domain, trusted=True)
+                except ValueError as exc:
+                    verified = False
+                    fail_reason = str(exc)
+                    break
+            if got != expected:
+                verified = False
+                fail_reason = f"expected_{expected}_got_{got}"
+                break
+        if not verified:
+            return {
+                "status": "failed_verification",
+                "reason": fail_reason,
+                "expr": expr.pretty(),
+                "work": work.spent(),
+            }
+
         identity = req.get("identity") or f"auto:{domain}:{len(learner.graph.sources) + 1}"
         tid = learner.promote(identity, expr, names, held, domain=domain)
-        if tid is None:
-            return {"status": "resolved_by_reuse", "expr": expr.pretty(), "work": work.spent()}
-        learner.dep_ledger.register(tid, "valid")
-        return {"status": "resolved_by_synthesis", "token_id": tid, "expr": expr.pretty(), "work": work.spent()}
+        if tid is not None:
+            learner.dep_ledger.register(tid, "valid")
+            for dep in references(expr):
+                learner.dep_ledger.record_execution_dep(tid, dep)
+            return {"status": "resolved_by_synthesis", "token_id": tid, "expr": expr.pretty(), "work": work.spent()}
+
+        refs = [r for r in references(expr) if r in learner.graph.lib.tokens]
+        if any(learner.graph.lib.tokens[r].epistemic_status in BLOCKED_EPISTEMIC_STATUSES for r in refs):
+            return {"status": "blocked_untrusted", "expr": expr.pretty(), "work": work.spent()}
+        if learner.events and learner.events[-1].get("kind") == "blocked_untrusted" and learner.events[-1].get("source") == identity:
+            return {
+                "status": "blocked_untrusted",
+                "token_id": learner.events[-1]["token"],
+                "expr": expr.pretty(),
+                "work": work.spent(),
+            }
+        if identity in learner.graph.sources:
+            return {"status": "duplicate_verified", "expr": expr.pretty(), "work": work.spent()}
+        if expr.op == "CALL" and refs and learner.graph.lib.tokens[refs[0]].epistemic_status == "validated":
+            return {"status": "resolved_by_reuse", "token_id": refs[0], "expr": expr.pretty(), "work": work.spent()}
+        return {"status": "rejected", "reason": "promotion_declined", "expr": expr.pretty(), "work": work.spent()}
 
     return {"status": "unknown", "reason": "unrecognized_requirement"}
