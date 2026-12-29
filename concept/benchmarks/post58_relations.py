@@ -2,7 +2,7 @@
 import json
 from itertools import product
 from random import Random
-from functools import lru_cache
+from collections import defaultdict
 from concept.tokens.anti_unify import ExprNode as E
 from concept.benchmarks import autoresearch_cycle58 as pilot
 
@@ -10,16 +10,29 @@ R = E('VAR',('R',))
 
 
 def apply(x, env):
+    return _evaluate(x, env, {})
+
+
+def _evaluate(x, env, memo):
+    if x not in memo:
+        memo[x] = _compute(x, env, memo)
+    return memo[x]
+
+
+def _compute(x, env, memo):
     if x.op=='VAR':
         return env[x.args[0]]
-    a,*rest = [apply(y,env) for y in x.args]
+    a,*rest = [_evaluate(y,env,memo) for y in x.args]
     if x.op=='REV':
         return frozenset((j,i) for i,j in a)
     if x.op=='DOMAIN':
         return frozenset((i,) for i,j in a)
     b, = rest
     if x.op=='JOIN':
-        return frozenset((i,k) for i,j in a for h,k in b if h==j)
+        right = defaultdict(list)
+        for h,k in b:
+            right[h].append(k)
+        return frozenset((i,k) for i,j in a for k in right.get(j,()))
     if x.op=='SUBSET':
         return a <= b
     raise ValueError(x.op)
@@ -59,9 +72,10 @@ def mine(graphs,controls,budget,library=(),unfiltered=False):
     Reject nondiscriminating tests. Return every surviving property.
     """
     seen, passed = set(),[]
-    @lru_cache(None)
+    # Share subexpressions only within one search over immutable graphs.
+    memos = defaultdict(dict)
     def holds(x,g):
-        return apply(x,{'R':g})
+        return _evaluate(x,{'R':g},memos[g])
     def visit(terms,left):
         tests = [E('SUBSET',(x,y)) for x,y in product(terms,repeat=2) if x!=y]
         tests.extend(bind(p,x) for p in library for x in terms)
@@ -81,7 +95,7 @@ def mine(graphs,controls,budget,library=(),unfiltered=False):
                 if x not in terms:
                     visit(terms+(x,),left-1)
     visit((R,),budget)
-    holds.cache_clear()
+
     return len(seen),[restore(x) for _,x in sorted(passed,key=lambda t:(-t[0],t[1].pretty()))]
 
 

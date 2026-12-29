@@ -108,14 +108,23 @@ class UnifiedQuarkConceptModel(nn.Module):
             (node_states.size(0), len(self.graph.edges)), device=node_states.device
         )
         hops_used = 0
+        adaptive = adaptive_halt and not self.training
+        if adaptive:
+            active = torch.ones(node_states.size(0), dtype=torch.bool, device=node_states.device)
         for _ in range(steps):
-            h_next, last_gates = self.graph.propagate_contextual(
+            h_next, gates = self.graph.propagate_contextual(
                 h, q_ctx, top_k=top_k, straight_through=True
             )
             hops_used += 1
-            diff = (h_next - h).abs().mean().item()
-            h = h_next
-            if adaptive_halt and not self.training and diff < self.halt_threshold:
+            if not adaptive:
+                h, last_gates = h_next, gates
+                continue
+            # Freeze each example on its own stopping step. Hops used is the batch maximum.
+            diff = (h_next - h).abs().mean(dim=(1, 2))
+            h = torch.where(active[:, None, None], h_next, h)
+            last_gates = torch.where(active[:, None], gates, last_gates)
+            active = active & ~(diff < self.halt_threshold)
+            if not active.any():
                 break
         self.last_hops_used = hops_used
         return h, last_gates, hops_used

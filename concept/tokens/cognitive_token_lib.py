@@ -1,5 +1,6 @@
 """Persistent JSON CognitiveToken library (zero PyTorch dependency — Cycle 12, P1/P2)."""
 
+from collections import defaultdict, deque
 from dataclasses import dataclass, field
 import json
 from pathlib import Path
@@ -57,19 +58,40 @@ class CognitiveTokenLibrary:
     def register(self, token: CognitiveToken) -> None:
         self.tokens[token.immutable_id] = token
 
+    def fresh_id(self, prefix: str) -> str:
+        """Preserve legacy numbering without overwriting live tokens after removals."""
+        index = len(self.tokens)
+        while f"{prefix}_{index}" in self.tokens:
+            index += 1
+        return f"{prefix}_{index}"
+
     def invalidate_dependency(self, dep_id: str) -> list[str]:
         """Transitive cascade invalidation (A -> B -> C), cycle-safe."""
-        queue = [dep_id]
-        seen_deps = {dep_id}
-        removed: list[str] = []
-        while queue:
-            cur_dep = queue.pop(0)
-            direct = [tid for tid, tok in self.tokens.items() if cur_dep in tok.dependencies]
+        removed = [tid for tid, token in self.tokens.items() if dep_id in token.dependencies]
+        for tid in removed:
+            del self.tokens[tid]
+        if len(removed) == 1:
+            # Avoid allocating an index for a single leaf invalidation.
+            child = removed[0]
+            direct = [tid for tid, token in self.tokens.items() if child in token.dependencies]
             for tid in direct:
-                self.tokens.pop(tid, None)
-                removed.append(tid)
-                if tid not in seen_deps:
-                    seen_deps.add(tid)
+                del self.tokens[tid]
+            removed.extend(direct)
+            pending = direct
+        else:
+            pending = removed
+        if not pending or not self.tokens:
+            return removed
+        # Build once per cascade. Direct token mutations cannot leave a stale index.
+        dependents = defaultdict(list)
+        for tid, token in self.tokens.items():
+            for dep in token.dependencies:
+                dependents[dep].append(tid)
+        queue = deque(pending)
+        while queue:
+            for tid in dependents.pop(queue.popleft(), ()):
+                if self.tokens.pop(tid, None) is not None:
+                    removed.append(tid)
                     queue.append(tid)
         return removed
 

@@ -112,7 +112,7 @@ def discover_and_promote_abstractions(
             continue
 
         # Count how many discovered programs match this template via simple substitution
-        tid = f"tok:auto_{lgg.op.lower()}_{len(library.tokens)}"
+        tid = library.fresh_id(f"tok:auto_{lgg.op.lower()}")
         deps: list[str] = []
         if lgg.op == "APPLY" and isinstance(lgg.args[0], ExprNode) and lgg.args[0].op == "PRIM":
             deps.append(f"prim:{lgg.args[0].args[0]}")
