@@ -2622,6 +2622,47 @@ class TestQuarkConcept(unittest.TestCase):
         for arm_data in econ["arms"].values():
             self.assertTrue(arm_data["parity_ok"])
 
+    def test_autoresearch_cycle71_cache_proofs_and_economics(self) -> None:
+        from concept.benchmarks.autoresearch_cycle71 import (
+            run_cache_autopsy_and_scaling,
+            run_economics_equivalence_and_tournament,
+            run_mutation_coverage_and_sabotage,
+            run_proof_lifecycle_and_semantic_discrimination,
+        )
+
+        # 1. Exact scaling parity & step-count invariant (no flaky wall-clock assertions)
+        sc = run_cache_autopsy_and_scaling()
+        self.assertTrue(sc["all_parity"])
+        self.assertEqual([r["step_evals"] for r in sc["rows"]], [12, 16, 20, 24, 28])
+
+        # 2. All authoritative mutation paths + sabotage catch stale cache
+        mut = run_mutation_coverage_and_sabotage()
+        self.assertTrue(mut["passed_level_b"])
+        self.assertTrue(mut["authoritative_paths_passed"])
+        self.assertTrue(mut["sabotage_detected_stale_cache"])
+        self.assertTrue(mut["mutations"]["direct_field_epistemic_status_bypass"]["bypasses_rev"])
+
+        # 3. Unified proof lifecycle: auto-verify on restore, semantic group, 9/9 neg controls, goal relevance
+        pf = run_proof_lifecycle_and_semantic_discrimination()
+        self.assertTrue(pf["passed_level_c_d"])
+        self.assertEqual(pf["subprocess_auto_restore"]["exact"], 512)
+        self.assertEqual(pf["subprocess_auto_restore"]["excl_total"], 1705)
+        self.assertEqual(pf["proof_removal_ablation"]["excluded_total"], 0)
+        self.assertTrue(pf["all_9_negative_controls_passed"])
+        self.assertTrue(pf["goal_relevance_separation_ok"])
+        self.assertTrue(pf["unfamiliar_group_ok"])
+
+        # 4. Matched equivalence control (0 mismatches), real-episode synthesis & context-conditioned gain
+        ec = run_economics_equivalence_and_tournament()
+        self.assertTrue(ec["equivalence_control"]["exact_equivalence_proven"])
+        self.assertEqual(ec["equivalence_control"]["decision_mismatches"], 0)
+        self.assertEqual(ec["experience_derived_synthesis"]["real_episodes_expr"], "SUB(MUL(VAR('p'), VAR('s')), VAR('g'))")
+        self.assertFalse(ec["experience_derived_synthesis"]["noisy_obs_exact_fit"])
+        arms = ec["tournament"]["arms"]
+        self.assertEqual(arms["ewma_adaptive"]["ops"], arms["acquired_cost_expr"]["ops"])
+        self.assertLess(arms["context_conditioned"]["ops"], arms["ewma_adaptive"]["ops"])
+        self.assertEqual(ec["cross_family_transfer"]["acquired_diff_vs_cold_ewma"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

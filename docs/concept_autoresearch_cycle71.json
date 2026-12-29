@@ -1,0 +1,277 @@
+{
+  "cycle": 71,
+  "baseline": "73642ba (Cycle 70) + origin/astra/prerequisites69 (5372d97, read-only)",
+  "cache_scaling": {
+    "rows": [
+      {
+        "tokens": 64,
+        "length": 3,
+        "cold_build_ms": 9.44,
+        "peak_build_kb": 132.6,
+        "direct_ms": 0.0149,
+        "rev_resolve_ms": 0.0169,
+        "fp_resolve_ms": 0.1853,
+        "fp_over_rev_ratio": 10.99,
+        "step_evals": 12,
+        "auth_checks": 1,
+        "leaf_checks": 1,
+        "parity_ok": true
+      },
+      {
+        "tokens": 256,
+        "length": 4,
+        "cold_build_ms": 44.085,
+        "peak_build_kb": 413.1,
+        "direct_ms": 0.0172,
+        "rev_resolve_ms": 0.0185,
+        "fp_resolve_ms": 0.7851,
+        "fp_over_rev_ratio": 42.4,
+        "step_evals": 16,
+        "auth_checks": 1,
+        "leaf_checks": 1,
+        "parity_ok": true
+      },
+      {
+        "tokens": 1024,
+        "length": 5,
+        "cold_build_ms": 218.014,
+        "peak_build_kb": 1858.7,
+        "direct_ms": 0.0205,
+        "rev_resolve_ms": 0.0214,
+        "fp_resolve_ms": 3.6161,
+        "fp_over_rev_ratio": 169.01,
+        "step_evals": 20,
+        "auth_checks": 1,
+        "leaf_checks": 1,
+        "parity_ok": true
+      },
+      {
+        "tokens": 4096,
+        "length": 6,
+        "cold_build_ms": 1021.321,
+        "peak_build_kb": 8323.7,
+        "direct_ms": 0.0257,
+        "rev_resolve_ms": 0.0254,
+        "fp_resolve_ms": 17.4955,
+        "fp_over_rev_ratio": 689.25,
+        "step_evals": 24,
+        "auth_checks": 1,
+        "leaf_checks": 1,
+        "parity_ok": true
+      },
+      {
+        "tokens": 16384,
+        "length": 7,
+        "cold_build_ms": 4934.2,
+        "peak_build_kb": 36763.9,
+        "direct_ms": 0.0279,
+        "rev_resolve_ms": 0.0302,
+        "fp_resolve_ms": 128.8945,
+        "fp_over_rev_ratio": 4269.19,
+        "step_evals": 28,
+        "auth_checks": 1,
+        "leaf_checks": 1,
+        "parity_ok": true
+      }
+    ],
+    "library_growth_x": 256,
+    "rev_resolve_growth_x": 1.79,
+    "fp_resolve_growth_x": 695.6,
+    "all_parity": true,
+    "passed_level_a": true
+  },
+  "mutation_coverage": {
+    "mutations": {
+      "register": {
+        "ok": true,
+        "bypasses_rev": false
+      },
+      "dict_replace": {
+        "ok": true,
+        "bypasses_rev": false
+      },
+      "dict_pop": {
+        "ok": true,
+        "bypasses_rev": false
+      },
+      "invalidate_dependency": {
+        "ok": true,
+        "bypasses_rev": false
+      },
+      "contradiction_and_recovery": {
+        "ok": true,
+        "bypasses_rev": false
+      },
+      "alt_justification_and_evidence": {
+        "ok": true,
+        "bypasses_rev": false
+      },
+      "scope_change": {
+        "ok": true,
+        "bypasses_rev": false
+      },
+      "domain_change": {
+        "ok": true,
+        "bypasses_rev": false
+      },
+      "proof_cert_add_and_invalidate": {
+        "ok": true,
+        "bypasses_rev": false
+      },
+      "serialize_and_restore": {
+        "ok": true,
+        "bypasses_rev": false
+      },
+      "direct_field_epistemic_status_bypass": {
+        "ok": false,
+        "bypasses_rev": true,
+        "rev_unchanged": true,
+        "stale_cache_observed": false,
+        "note": "Direct dataclass field writes bypass _rev; authoritative mutations must use DependencyLedger/register/pop."
+      }
+    },
+    "authoritative_paths_passed": true,
+    "sabotage_detected_stale_cache": true,
+    "passed_level_b": true
+  },
+  "proof_lifecycle": {
+    "subprocess_auto_restore": {
+      "exact": 512,
+      "excl_total": 1705,
+      "guard_rej_graphs": 341,
+      "certs_len": 5
+    },
+    "proof_removal_ablation": {
+      "exact_512": 512,
+      "excluded_total": 0
+    },
+    "goal_relevance_separation_ok": true,
+    "negative_controls": {
+      "corrupted_rule": true,
+      "corrupted_conclusion": true,
+      "changed_premise_expr": true,
+      "wrong_param_binding": true,
+      "wrong_scope": true,
+      "missing_proof_dep": true,
+      "unauthorized_premise_separated": true,
+      "invalid_canon_premise": true,
+      "restore_auto_drops_tampered": true
+    },
+    "all_9_negative_controls_passed": true,
+    "unfamiliar_group_ok": true,
+    "passed_level_c_d": true
+  },
+  "economics": {
+    "equivalence_control": {
+      "tasks": 400,
+      "decision_mismatches": 0,
+      "exact_equivalence_proven": true
+    },
+    "cycle70_mask_misattribution_count": 0,
+    "experience_derived_synthesis": {
+      "real_episodes_expr": "SUB(MUL(VAR('p'), VAR('s')), VAR('g'))",
+      "real_episodes_exact_fit": true,
+      "real_episodes_exams": 28,
+      "synth_ms": 0.256,
+      "det_total_diff_expr": "SUB(MUL(VAR('p'), VAR('s')), VAR('g'))",
+      "det_exact_fit": true,
+      "noisy_obs_exact_fit": false
+    },
+    "tournament": {
+      "total_tasks": 2700,
+      "arms": {
+        "never_guard": {
+          "ops": 505800,
+          "regret": 147489,
+          "guard_used": 0,
+          "parity_ok": true,
+          "decision_ops": 0
+        },
+        "always_guard": {
+          "ops": 669933,
+          "regret": 311622,
+          "guard_used": 2700,
+          "parity_ok": true,
+          "decision_ops": 0
+        },
+        "fixed_threshold": {
+          "ops": 505800,
+          "regret": 147489,
+          "guard_used": 0,
+          "parity_ok": true,
+          "decision_ops": 2700
+        },
+        "running_avg": {
+          "ops": 506077,
+          "regret": 147766,
+          "guard_used": 1625,
+          "parity_ok": true,
+          "decision_ops": 2700
+        },
+        "ewma_adaptive": {
+          "ops": 447746,
+          "regret": 89435,
+          "guard_used": 734,
+          "parity_ok": true,
+          "decision_ops": 2700
+        },
+        "sliding_window": {
+          "ops": 440406,
+          "regret": 82095,
+          "guard_used": 948,
+          "parity_ok": true,
+          "decision_ops": 2700
+        },
+        "direct_marginal_est": {
+          "ops": 447746,
+          "regret": 89435,
+          "guard_used": 734,
+          "parity_ok": true,
+          "decision_ops": 2700
+        },
+        "context_conditioned": {
+          "ops": 416338,
+          "regret": 58027,
+          "guard_used": 956,
+          "parity_ok": true,
+          "decision_ops": 2700
+        },
+        "acquired_cost_expr": {
+          "ops": 447746,
+          "regret": 89435,
+          "guard_used": 734,
+          "parity_ok": true,
+          "decision_ops": 2700
+        },
+        "offline_oracle": {
+          "ops": 358311,
+          "regret": 0,
+          "guard_used": 1719,
+          "parity_ok": true,
+          "decision_ops": 0
+        }
+      },
+      "decision_time_ms": {
+        "never_guard": 0.0,
+        "always_guard": 0.0,
+        "fixed_threshold": 0.226,
+        "running_avg": 0.672,
+        "ewma_adaptive": 0.305,
+        "sliding_window": 8.794,
+        "direct_marginal_est": 0.323,
+        "context_conditioned": 0.582,
+        "acquired_cost_expr": 24.33,
+        "offline_oracle": 0.0
+      }
+    },
+    "cross_family_transfer": {
+      "tasks": 300,
+      "oracle_ops": 12855,
+      "never_guard_ops": 22328,
+      "cold_ewma_ops": 14452,
+      "acquired_expr_ops": 14452,
+      "acquired_beats_never_guard": true,
+      "acquired_diff_vs_cold_ewma": 0
+    }
+  }
+}
