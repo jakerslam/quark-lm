@@ -1,0 +1,1314 @@
+{
+ "meaning": {
+  "two_names": [
+   [
+    "a",
+    "c"
+   ]
+  ],
+  "partial": false,
+  "completed": true,
+  "empty": true,
+  "open_world_query": {
+   "status": "unknown",
+   "reason": "insufficient_evidence",
+   "exams": 0
+  },
+  "worlds": [
+   {
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "a",
+      "c"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ],
+    "intervention_truth": true,
+    "output": true
+   },
+   {
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "a",
+      "c"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ],
+    "intervention_truth": false,
+    "output": true
+   }
+  ]
+ },
+ "parity": [
+  {
+   "seed": 121,
+   "first": {
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "before": [
+    [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:5fb86caffd5da59903c8"
+    ],
+    [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:5fb86caffd5da59903c8"
+    ]
+   ],
+   "after": [
+    [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:5fb86caffd5da59903c8"
+    ],
+    [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:5fb86caffd5da59903c8"
+    ]
+   ],
+   "live": {
+    "ops": 535,
+    "terms": 7,
+    "scanned": 2,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:e220a03a5b485ae756c1",
+    "tid": "tok:rel:832a27d354e12809c8dd",
+    "valid": true
+   },
+   "cold": {
+    "ops": 535,
+    "terms": 7,
+    "scanned": 2,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:e220a03a5b485ae756c1",
+    "tid": "tok:rel:832a27d354e12809c8dd",
+    "valid": true
+   }
+  },
+  {
+   "seed": 122,
+   "first": {
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "before": [
+    [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:5fb86caffd5da59903c8"
+    ],
+    [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:5fb86caffd5da59903c8"
+    ]
+   ],
+   "after": [
+    [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:5fb86caffd5da59903c8"
+    ],
+    [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:5fb86caffd5da59903c8"
+    ]
+   ],
+   "live": {
+    "ops": 535,
+    "terms": 7,
+    "scanned": 2,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:e220a03a5b485ae756c1",
+    "tid": "tok:rel:832a27d354e12809c8dd",
+    "valid": true
+   },
+   "cold": {
+    "ops": 535,
+    "terms": 7,
+    "scanned": 2,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:e220a03a5b485ae756c1",
+    "tid": "tok:rel:832a27d354e12809c8dd",
+    "valid": true
+   }
+  },
+  {
+   "seed": 123,
+   "first": {
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "before": [
+    [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:5fb86caffd5da59903c8"
+    ],
+    [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:5fb86caffd5da59903c8"
+    ]
+   ],
+   "after": [
+    [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:5fb86caffd5da59903c8"
+    ],
+    [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:5fb86caffd5da59903c8"
+    ]
+   ],
+   "live": {
+    "ops": 535,
+    "terms": 7,
+    "scanned": 2,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:e220a03a5b485ae756c1",
+    "tid": "tok:rel:832a27d354e12809c8dd",
+    "valid": true
+   },
+   "cold": {
+    "ops": 535,
+    "terms": 7,
+    "scanned": 2,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:e220a03a5b485ae756c1",
+    "tid": "tok:rel:832a27d354e12809c8dd",
+    "valid": true
+   }
+  },
+  {
+   "seed": 124,
+   "first": {
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "before": [
+    [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:5fb86caffd5da59903c8"
+    ],
+    [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:5fb86caffd5da59903c8"
+    ]
+   ],
+   "after": [
+    [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:5fb86caffd5da59903c8"
+    ],
+    [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:5fb86caffd5da59903c8"
+    ]
+   ],
+   "live": {
+    "ops": 535,
+    "terms": 7,
+    "scanned": 2,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:e220a03a5b485ae756c1",
+    "tid": "tok:rel:832a27d354e12809c8dd",
+    "valid": true
+   },
+   "cold": {
+    "ops": 535,
+    "terms": 7,
+    "scanned": 2,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:e220a03a5b485ae756c1",
+    "tid": "tok:rel:832a27d354e12809c8dd",
+    "valid": true
+   }
+  },
+  {
+   "seed": 125,
+   "first": {
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "before": [
+    [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:5fb86caffd5da59903c8"
+    ],
+    [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:5fb86caffd5da59903c8"
+    ]
+   ],
+   "after": [
+    [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:5fb86caffd5da59903c8"
+    ],
+    [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:5fb86caffd5da59903c8"
+    ]
+   ],
+   "live": {
+    "ops": 535,
+    "terms": 7,
+    "scanned": 2,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:e220a03a5b485ae756c1",
+    "tid": "tok:rel:832a27d354e12809c8dd",
+    "valid": true
+   },
+   "cold": {
+    "ops": 535,
+    "terms": 7,
+    "scanned": 2,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:e220a03a5b485ae756c1",
+    "tid": "tok:rel:832a27d354e12809c8dd",
+    "valid": true
+   }
+  }
+ ],
+ "transfer": [
+  {
+   "numbers": {
+    "ops": 223,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:0a53a3ac85c32bbb22ce",
+    "valid": true
+   },
+   "graph": {
+    "ops": 223,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:0a53a3ac85c32bbb22ce",
+    "valid": true
+   },
+   "none": {
+    "ops": 48,
+    "terms": 10,
+    "scanned": 0,
+    "status": "unknown",
+    "parent": null,
+    "tid": null,
+    "valid": false
+   }
+  },
+  {
+   "numbers": {
+    "ops": 245,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:0a53a3ac85c32bbb22ce",
+    "valid": true
+   },
+   "graph": {
+    "ops": 245,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:0a53a3ac85c32bbb22ce",
+    "valid": true
+   },
+   "none": {
+    "ops": 76,
+    "terms": 10,
+    "scanned": 0,
+    "status": "unknown",
+    "parent": null,
+    "tid": null,
+    "valid": false
+   }
+  },
+  {
+   "numbers": {
+    "ops": 376,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:0a53a3ac85c32bbb22ce",
+    "valid": true
+   },
+   "graph": {
+    "ops": 376,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:0a53a3ac85c32bbb22ce",
+    "valid": true
+   },
+   "none": {
+    "ops": 48,
+    "terms": 10,
+    "scanned": 0,
+    "status": "unknown",
+    "parent": null,
+    "tid": null,
+    "valid": false
+   }
+  },
+  {
+   "numbers": {
+    "ops": 234,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:0a53a3ac85c32bbb22ce",
+    "valid": true
+   },
+   "graph": {
+    "ops": 234,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:0a53a3ac85c32bbb22ce",
+    "valid": true
+   },
+   "none": {
+    "ops": 48,
+    "terms": 10,
+    "scanned": 0,
+    "status": "unknown",
+    "parent": null,
+    "tid": null,
+    "valid": false
+   }
+  },
+  {
+   "numbers": {
+    "ops": 206,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:0a53a3ac85c32bbb22ce",
+    "valid": true
+   },
+   "graph": {
+    "ops": 206,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:0a53a3ac85c32bbb22ce",
+    "valid": true
+   },
+   "none": {
+    "ops": 62,
+    "terms": 10,
+    "scanned": 0,
+    "status": "unknown",
+    "parent": null,
+    "tid": null,
+    "valid": false
+   }
+  }
+ ],
+ "topology": [
+  {
+   "seed": 121,
+   "ledger": [
+    "tok:rel:1c7bddfe77b2e41a978e",
+    "tok:rel:423c957f36a76e8ab8b9",
+    "tok:rel:43ef6d16c6bc556208bb",
+    "tok:rel:5f09167737b051fc1c77",
+    "tok:rel:840117c9213f869e68e5",
+    "tok:rel:89e4c2550886d124464d",
+    "tok:rel:9c9ae6343530408e5d00",
+    "tok:rel:f17e1be1f11fe57fb368",
+    "tok:rel:fe2839bee8db457c27e4"
+   ],
+   "tokens": [
+    "tok:rel:1c7bddfe77b2e41a978e",
+    "tok:rel:423c957f36a76e8ab8b9",
+    "tok:rel:43ef6d16c6bc556208bb",
+    "tok:rel:5f09167737b051fc1c77",
+    "tok:rel:840117c9213f869e68e5",
+    "tok:rel:89e4c2550886d124464d",
+    "tok:rel:9c9ae6343530408e5d00",
+    "tok:rel:f17e1be1f11fe57fb368",
+    "tok:rel:fe2839bee8db457c27e4"
+   ],
+   "build": 4375,
+   "on_demand100": 104500,
+   "copy100": 4958,
+   "after": {
+    "tok:rel:1c7bddfe77b2e41a978e": "invalidated",
+    "tok:rel:423c957f36a76e8ab8b9": "valid",
+    "tok:rel:43ef6d16c6bc556208bb": "invalidated",
+    "tok:rel:5f09167737b051fc1c77": "contradicted",
+    "tok:rel:840117c9213f869e68e5": "invalidated",
+    "tok:rel:89e4c2550886d124464d": "valid",
+    "tok:rel:9c9ae6343530408e5d00": "valid",
+    "tok:rel:f17e1be1f11fe57fb368": "valid",
+    "tok:rel:fe2839bee8db457c27e4": "invalidated"
+   }
+  },
+  {
+   "seed": 122,
+   "ledger": [
+    "tok:rel:1c7bddfe77b2e41a978e",
+    "tok:rel:423c957f36a76e8ab8b9",
+    "tok:rel:43ef6d16c6bc556208bb",
+    "tok:rel:5f09167737b051fc1c77",
+    "tok:rel:840117c9213f869e68e5",
+    "tok:rel:89e4c2550886d124464d",
+    "tok:rel:9c9ae6343530408e5d00",
+    "tok:rel:f17e1be1f11fe57fb368",
+    "tok:rel:fe2839bee8db457c27e4"
+   ],
+   "tokens": [
+    "tok:rel:1c7bddfe77b2e41a978e",
+    "tok:rel:423c957f36a76e8ab8b9",
+    "tok:rel:43ef6d16c6bc556208bb",
+    "tok:rel:5f09167737b051fc1c77",
+    "tok:rel:840117c9213f869e68e5",
+    "tok:rel:89e4c2550886d124464d",
+    "tok:rel:9c9ae6343530408e5d00",
+    "tok:rel:f17e1be1f11fe57fb368",
+    "tok:rel:fe2839bee8db457c27e4"
+   ],
+   "build": 3000,
+   "on_demand100": 105458,
+   "copy100": 5209,
+   "after": {
+    "tok:rel:1c7bddfe77b2e41a978e": "invalidated",
+    "tok:rel:423c957f36a76e8ab8b9": "valid",
+    "tok:rel:43ef6d16c6bc556208bb": "invalidated",
+    "tok:rel:5f09167737b051fc1c77": "contradicted",
+    "tok:rel:840117c9213f869e68e5": "invalidated",
+    "tok:rel:89e4c2550886d124464d": "valid",
+    "tok:rel:9c9ae6343530408e5d00": "valid",
+    "tok:rel:f17e1be1f11fe57fb368": "valid",
+    "tok:rel:fe2839bee8db457c27e4": "invalidated"
+   }
+  },
+  {
+   "seed": 123,
+   "ledger": [
+    "tok:rel:1c7bddfe77b2e41a978e",
+    "tok:rel:423c957f36a76e8ab8b9",
+    "tok:rel:43ef6d16c6bc556208bb",
+    "tok:rel:5f09167737b051fc1c77",
+    "tok:rel:840117c9213f869e68e5",
+    "tok:rel:89e4c2550886d124464d",
+    "tok:rel:9c9ae6343530408e5d00",
+    "tok:rel:f17e1be1f11fe57fb368",
+    "tok:rel:fe2839bee8db457c27e4"
+   ],
+   "tokens": [
+    "tok:rel:1c7bddfe77b2e41a978e",
+    "tok:rel:423c957f36a76e8ab8b9",
+    "tok:rel:43ef6d16c6bc556208bb",
+    "tok:rel:5f09167737b051fc1c77",
+    "tok:rel:840117c9213f869e68e5",
+    "tok:rel:89e4c2550886d124464d",
+    "tok:rel:9c9ae6343530408e5d00",
+    "tok:rel:f17e1be1f11fe57fb368",
+    "tok:rel:fe2839bee8db457c27e4"
+   ],
+   "build": 2916,
+   "on_demand100": 108334,
+   "copy100": 5333,
+   "after": {
+    "tok:rel:1c7bddfe77b2e41a978e": "invalidated",
+    "tok:rel:423c957f36a76e8ab8b9": "valid",
+    "tok:rel:43ef6d16c6bc556208bb": "invalidated",
+    "tok:rel:5f09167737b051fc1c77": "contradicted",
+    "tok:rel:840117c9213f869e68e5": "invalidated",
+    "tok:rel:89e4c2550886d124464d": "valid",
+    "tok:rel:9c9ae6343530408e5d00": "valid",
+    "tok:rel:f17e1be1f11fe57fb368": "valid",
+    "tok:rel:fe2839bee8db457c27e4": "invalidated"
+   }
+  },
+  {
+   "seed": 124,
+   "ledger": [
+    "tok:rel:1c7bddfe77b2e41a978e",
+    "tok:rel:423c957f36a76e8ab8b9",
+    "tok:rel:43ef6d16c6bc556208bb",
+    "tok:rel:5f09167737b051fc1c77",
+    "tok:rel:840117c9213f869e68e5",
+    "tok:rel:89e4c2550886d124464d",
+    "tok:rel:9c9ae6343530408e5d00",
+    "tok:rel:f17e1be1f11fe57fb368",
+    "tok:rel:fe2839bee8db457c27e4"
+   ],
+   "tokens": [
+    "tok:rel:1c7bddfe77b2e41a978e",
+    "tok:rel:423c957f36a76e8ab8b9",
+    "tok:rel:43ef6d16c6bc556208bb",
+    "tok:rel:5f09167737b051fc1c77",
+    "tok:rel:840117c9213f869e68e5",
+    "tok:rel:89e4c2550886d124464d",
+    "tok:rel:9c9ae6343530408e5d00",
+    "tok:rel:f17e1be1f11fe57fb368",
+    "tok:rel:fe2839bee8db457c27e4"
+   ],
+   "build": 2708,
+   "on_demand100": 105542,
+   "copy100": 4458,
+   "after": {
+    "tok:rel:1c7bddfe77b2e41a978e": "invalidated",
+    "tok:rel:423c957f36a76e8ab8b9": "valid",
+    "tok:rel:43ef6d16c6bc556208bb": "invalidated",
+    "tok:rel:5f09167737b051fc1c77": "contradicted",
+    "tok:rel:840117c9213f869e68e5": "invalidated",
+    "tok:rel:89e4c2550886d124464d": "valid",
+    "tok:rel:9c9ae6343530408e5d00": "valid",
+    "tok:rel:f17e1be1f11fe57fb368": "valid",
+    "tok:rel:fe2839bee8db457c27e4": "invalidated"
+   }
+  },
+  {
+   "seed": 125,
+   "ledger": [
+    "tok:rel:1c7bddfe77b2e41a978e",
+    "tok:rel:423c957f36a76e8ab8b9",
+    "tok:rel:43ef6d16c6bc556208bb",
+    "tok:rel:5f09167737b051fc1c77",
+    "tok:rel:840117c9213f869e68e5",
+    "tok:rel:89e4c2550886d124464d",
+    "tok:rel:9c9ae6343530408e5d00",
+    "tok:rel:f17e1be1f11fe57fb368",
+    "tok:rel:fe2839bee8db457c27e4"
+   ],
+   "tokens": [
+    "tok:rel:1c7bddfe77b2e41a978e",
+    "tok:rel:423c957f36a76e8ab8b9",
+    "tok:rel:43ef6d16c6bc556208bb",
+    "tok:rel:5f09167737b051fc1c77",
+    "tok:rel:840117c9213f869e68e5",
+    "tok:rel:89e4c2550886d124464d",
+    "tok:rel:9c9ae6343530408e5d00",
+    "tok:rel:f17e1be1f11fe57fb368",
+    "tok:rel:fe2839bee8db457c27e4"
+   ],
+   "build": 2750,
+   "on_demand100": 103875,
+   "copy100": 4917,
+   "after": {
+    "tok:rel:1c7bddfe77b2e41a978e": "invalidated",
+    "tok:rel:423c957f36a76e8ab8b9": "valid",
+    "tok:rel:43ef6d16c6bc556208bb": "invalidated",
+    "tok:rel:5f09167737b051fc1c77": "contradicted",
+    "tok:rel:840117c9213f869e68e5": "invalidated",
+    "tok:rel:89e4c2550886d124464d": "valid",
+    "tok:rel:9c9ae6343530408e5d00": "valid",
+    "tok:rel:f17e1be1f11fe57fb368": "valid",
+    "tok:rel:fe2839bee8db457c27e4": "invalidated"
+   }
+  }
+ ],
+ "pressure": [
+  {
+   "seed": 121,
+   "count": 0,
+   "build": 48417,
+   "serialize": 103083,
+   "restore": 56292,
+   "cold": 566708,
+   "warm": 519750,
+   "revision": 6792,
+   "total": 1301042,
+   "bytes": 727,
+   "peak": 34111488,
+   "cold_result": {
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "warm_result": {
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "selected": true,
+   "precision": 1.0
+  },
+  {
+   "seed": 122,
+   "count": 0,
+   "build": 43667,
+   "serialize": 98917,
+   "restore": 55958,
+   "cold": 446125,
+   "warm": 670792,
+   "revision": 6125,
+   "total": 1321584,
+   "bytes": 727,
+   "peak": 34111488,
+   "cold_result": {
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "warm_result": {
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "selected": true,
+   "precision": 1.0
+  },
+  {
+   "seed": 123,
+   "count": 0,
+   "build": 43875,
+   "serialize": 98500,
+   "restore": 56250,
+   "cold": 507541,
+   "warm": 461667,
+   "revision": 5625,
+   "total": 1173458,
+   "bytes": 728,
+   "peak": 34111488,
+   "cold_result": {
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "warm_result": {
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "selected": true,
+   "precision": 1.0
+  },
+  {
+   "seed": 124,
+   "count": 0,
+   "build": 40958,
+   "serialize": 95084,
+   "restore": 54375,
+   "cold": 411083,
+   "warm": 376417,
+   "revision": 5291,
+   "total": 983208,
+   "bytes": 728,
+   "peak": 34111488,
+   "cold_result": {
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "warm_result": {
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "selected": true,
+   "precision": 1.0
+  },
+  {
+   "seed": 125,
+   "count": 0,
+   "build": 40750,
+   "serialize": 94000,
+   "restore": 53959,
+   "cold": 497750,
+   "warm": 460833,
+   "revision": 5625,
+   "total": 1152917,
+   "bytes": 727,
+   "peak": 34111488,
+   "cold_result": {
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "warm_result": {
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "selected": true,
+   "precision": 1.0
+  },
+  {
+   "seed": 121,
+   "count": 10,
+   "build": 123625,
+   "serialize": 343708,
+   "restore": 272542,
+   "cold": 1150250,
+   "warm": 1097458,
+   "revision": 9708,
+   "total": 2997291,
+   "bytes": 1948,
+   "peak": 34111488,
+   "cold_result": {
+    "ops": 1664,
+    "terms": 7,
+    "scanned": 11,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "warm_result": {
+    "ops": 1664,
+    "terms": 7,
+    "scanned": 11,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "selected": true,
+   "precision": 0.09090909090909091
+  },
+  {
+   "seed": 122,
+   "count": 10,
+   "build": 120542,
+   "serialize": 344667,
+   "restore": 458375,
+   "cold": 1020458,
+   "warm": 984167,
+   "revision": 9833,
+   "total": 2938042,
+   "bytes": 1949,
+   "peak": 34144256,
+   "cold_result": {
+    "ops": 1664,
+    "terms": 7,
+    "scanned": 11,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "warm_result": {
+    "ops": 1664,
+    "terms": 7,
+    "scanned": 11,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "selected": true,
+   "precision": 0.09090909090909091
+  },
+  {
+   "seed": 123,
+   "count": 10,
+   "build": 118542,
+   "serialize": 335625,
+   "restore": 269875,
+   "cold": 1105000,
+   "warm": 1054125,
+   "revision": 9583,
+   "total": 2892750,
+   "bytes": 1948,
+   "peak": 34144256,
+   "cold_result": {
+    "ops": 1664,
+    "terms": 7,
+    "scanned": 11,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "warm_result": {
+    "ops": 1664,
+    "terms": 7,
+    "scanned": 11,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "selected": true,
+   "precision": 0.09090909090909091
+  },
+  {
+   "seed": 124,
+   "count": 10,
+   "build": 118584,
+   "serialize": 345666,
+   "restore": 274209,
+   "cold": 1206791,
+   "warm": 967709,
+   "revision": 9208,
+   "total": 2922167,
+   "bytes": 1949,
+   "peak": 34177024,
+   "cold_result": {
+    "ops": 1664,
+    "terms": 7,
+    "scanned": 11,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "warm_result": {
+    "ops": 1664,
+    "terms": 7,
+    "scanned": 11,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "selected": true,
+   "precision": 0.09090909090909091
+  },
+  {
+   "seed": 125,
+   "count": 10,
+   "build": 118167,
+   "serialize": 340458,
+   "restore": 275834,
+   "cold": 1090083,
+   "warm": 1047417,
+   "revision": 9833,
+   "total": 2881792,
+   "bytes": 1950,
+   "peak": 34177024,
+   "cold_result": {
+    "ops": 1664,
+    "terms": 7,
+    "scanned": 11,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "warm_result": {
+    "ops": 1664,
+    "terms": 7,
+    "scanned": 11,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "selected": true,
+   "precision": 0.09090909090909091
+  },
+  {
+   "seed": 121,
+   "count": 100,
+   "build": 959709,
+   "serialize": 2681000,
+   "restore": 2393458,
+   "cold": 5980750,
+   "warm": 5898083,
+   "revision": 48209,
+   "total": 17961209,
+   "bytes": 13816,
+   "peak": 34603008,
+   "cold_result": {
+    "ops": 13964,
+    "terms": 7,
+    "scanned": 101,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "warm_result": {
+    "ops": 13964,
+    "terms": 7,
+    "scanned": 101,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "selected": true,
+   "precision": 0.009900990099009901
+  },
+  {
+   "seed": 122,
+   "count": 100,
+   "build": 766416,
+   "serialize": 3311292,
+   "restore": 2289667,
+   "cold": 5922625,
+   "warm": 5798125,
+   "revision": 48166,
+   "total": 18136291,
+   "bytes": 13886,
+   "peak": 34717696,
+   "cold_result": {
+    "ops": 13964,
+    "terms": 7,
+    "scanned": 101,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "warm_result": {
+    "ops": 13964,
+    "terms": 7,
+    "scanned": 101,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "selected": true,
+   "precision": 0.009900990099009901
+  },
+  {
+   "seed": 123,
+   "count": 100,
+   "build": 760250,
+   "serialize": 2845334,
+   "restore": 2272125,
+   "cold": 6004458,
+   "warm": 5862750,
+   "revision": 46917,
+   "total": 17791834,
+   "bytes": 13881,
+   "peak": 34897920,
+   "cold_result": {
+    "ops": 13964,
+    "terms": 7,
+    "scanned": 101,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "warm_result": {
+    "ops": 13964,
+    "terms": 7,
+    "scanned": 101,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "selected": true,
+   "precision": 0.009900990099009901
+  },
+  {
+   "seed": 124,
+   "count": 100,
+   "build": 773917,
+   "serialize": 2857416,
+   "restore": 2294042,
+   "cold": 5900625,
+   "warm": 5816000,
+   "revision": 47000,
+   "total": 17689000,
+   "bytes": 13885,
+   "peak": 35291136,
+   "cold_result": {
+    "ops": 13964,
+    "terms": 7,
+    "scanned": 101,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "warm_result": {
+    "ops": 13964,
+    "terms": 7,
+    "scanned": 101,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "selected": true,
+   "precision": 0.009900990099009901
+  },
+  {
+   "seed": 125,
+   "count": 100,
+   "build": 766791,
+   "serialize": 3739709,
+   "restore": 2282000,
+   "cold": 6019000,
+   "warm": 5872916,
+   "revision": 46209,
+   "total": 18726625,
+   "bytes": 13882,
+   "peak": 35373056,
+   "cold_result": {
+    "ops": 13964,
+    "terms": 7,
+    "scanned": 101,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "warm_result": {
+    "ops": 13964,
+    "terms": 7,
+    "scanned": 101,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "selected": true,
+   "precision": 0.009900990099009901
+  },
+  {
+   "seed": 121,
+   "count": 1000,
+   "build": 10621333,
+   "serialize": 36092542,
+   "restore": 23210916,
+   "cold": 53973667,
+   "warm": 53411500,
+   "revision": 441833,
+   "total": 177751791,
+   "bytes": 143805,
+   "peak": 40648704,
+   "cold_result": {
+    "ops": 136964,
+    "terms": 7,
+    "scanned": 1001,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "warm_result": {
+    "ops": 136964,
+    "terms": 7,
+    "scanned": 1001,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "selected": true,
+   "precision": 0.000999000999000999
+  },
+  {
+   "seed": 122,
+   "count": 1000,
+   "build": 10655916,
+   "serialize": 35062875,
+   "restore": 23521542,
+   "cold": 61377833,
+   "warm": 53757542,
+   "revision": 446000,
+   "total": 184821708,
+   "bytes": 143802,
+   "peak": 45072384,
+   "cold_result": {
+    "ops": 136964,
+    "terms": 7,
+    "scanned": 1001,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "warm_result": {
+    "ops": 136964,
+    "terms": 7,
+    "scanned": 1001,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "selected": true,
+   "precision": 0.000999000999000999
+  },
+  {
+   "seed": 123,
+   "count": 1000,
+   "build": 10635208,
+   "serialize": 35319250,
+   "restore": 23498417,
+   "cold": 53499125,
+   "warm": 53354500,
+   "revision": 435125,
+   "total": 176741625,
+   "bytes": 144442,
+   "peak": 45154304,
+   "cold_result": {
+    "ops": 136964,
+    "terms": 7,
+    "scanned": 1001,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "warm_result": {
+    "ops": 136964,
+    "terms": 7,
+    "scanned": 1001,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "selected": true,
+   "precision": 0.000999000999000999
+  },
+  {
+   "seed": 124,
+   "count": 1000,
+   "build": 10669917,
+   "serialize": 34952333,
+   "restore": 23461500,
+   "cold": 53989667,
+   "warm": 53600125,
+   "revision": 440000,
+   "total": 177113542,
+   "bytes": 143783,
+   "peak": 46776320,
+   "cold_result": {
+    "ops": 136964,
+    "terms": 7,
+    "scanned": 1001,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "warm_result": {
+    "ops": 136964,
+    "terms": 7,
+    "scanned": 1001,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "selected": true,
+   "precision": 0.000999000999000999
+  },
+  {
+   "seed": 125,
+   "count": 1000,
+   "build": 10604125,
+   "serialize": 35618833,
+   "restore": 23782792,
+   "cold": 53649958,
+   "warm": 53501375,
+   "revision": 437708,
+   "total": 177594791,
+   "bytes": 143781,
+   "peak": 49496064,
+   "cold_result": {
+    "ops": 136964,
+    "terms": 7,
+    "scanned": 1001,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "warm_result": {
+    "ops": 136964,
+    "terms": 7,
+    "scanned": 1001,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "tid": "tok:rel:e220a03a5b485ae756c1",
+    "valid": true
+   },
+   "selected": true,
+   "precision": 0.000999000999000999
+  }
+ ]
+}

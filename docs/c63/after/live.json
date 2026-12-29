@@ -1,0 +1,1232 @@
+[
+ {
+  "seed": 121,
+  "arm": "stock",
+  "rows": [
+   {
+    "k": 1,
+    "ops": 24,
+    "terms": 10,
+    "scanned": 0,
+    "total": 1032708,
+    "correct": true,
+    "status": "resolved_by_synthesis",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "deps": []
+   },
+   {
+    "k": 2,
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "total": 933875,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "deps": [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:ef714ffb0b8b124ce99a"
+    ]
+   },
+   {
+    "k": 4,
+    "ops": 535,
+    "terms": 7,
+    "scanned": 2,
+    "total": 2024500,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:dc7ebd212acd2608dd9e",
+    "deps": [
+     "tok:rel:dc7ebd212acd2608dd9e",
+     "tok:rel:d375ff2cdf76468d0c55"
+    ]
+   },
+   {
+    "k": 8,
+    "ops": 1215,
+    "terms": 7,
+    "scanned": 3,
+    "total": 5952042,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:4a4070adb3b7438a2370",
+    "deps": [
+     "tok:rel:4a4070adb3b7438a2370",
+     "tok:rel:01886fccf80e8d8e63b2"
+    ]
+   },
+   {
+    "k": 16,
+    "ops": 2585,
+    "terms": 7,
+    "scanned": 4,
+    "total": 15928833,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:0b5924e59fc3ae6b0878",
+    "deps": [
+     "tok:rel:0b5924e59fc3ae6b0878",
+     "tok:rel:2d624ad56c7f365dec37"
+    ]
+   }
+  ]
+ },
+ {
+  "seed": 121,
+  "arm": "all",
+  "rows": [
+   {
+    "k": 1,
+    "ops": 24,
+    "terms": 10,
+    "scanned": 0,
+    "total": 393000,
+    "correct": true,
+    "status": "resolved_by_synthesis",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "deps": [],
+    "equal_power": {
+     "ops": 20,
+     "terms": 1,
+     "role": "x121_0",
+     "status": "direct",
+     "exams": 1,
+     "parent": null,
+     "tid": "tok:rel:e292af585b478d70f042",
+     "deps": [],
+     "expr": "SUBSET(COMP(REL('x121_0'), REL('x121_0')), REL('x121_0'))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 732,
+     "restore": 2667,
+     "resolve": 41958,
+     "validate": 32000,
+     "persist": 96417,
+     "audit": 117375,
+     "total": 290417
+    }
+   },
+   {
+    "k": 2,
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "total": 862417,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "deps": [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:ef714ffb0b8b124ce99a"
+    ],
+    "equal_power": {
+     "ops": 53,
+     "terms": 3,
+     "role": "x121_1",
+     "status": "direct",
+     "exams": 3,
+     "parent": null,
+     "tid": "tok:rel:dc7ebd212acd2608dd9e",
+     "deps": [],
+     "expr": "SUBSET(COMP(COMP(REL('x121_1'), REL('x121_1')), COMP(REL('x121_1'), REL('x121_1'))), COMP(REL('x121_1'), REL('x121_1')))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 741,
+     "restore": 2833,
+     "resolve": 58958,
+     "validate": 107167,
+     "persist": 114292,
+     "audit": 312291,
+     "total": 595541
+    }
+   },
+   {
+    "k": 4,
+    "ops": 535,
+    "terms": 7,
+    "scanned": 2,
+    "total": 2119542,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:dc7ebd212acd2608dd9e",
+    "deps": [
+     "tok:rel:dc7ebd212acd2608dd9e",
+     "tok:rel:d375ff2cdf76468d0c55"
+    ],
+    "equal_power": {
+     "ops": 149,
+     "terms": 7,
+     "role": "x121_2",
+     "status": "direct",
+     "exams": 7,
+     "parent": null,
+     "tid": "tok:rel:2ad863ed239ee75e07cd",
+     "deps": [],
+     "expr": "SUBSET(COMP(COMP(COMP(COMP(REL('x121_2'), REL('x121_2')), REL('x121_2')), REL('x121_2')), COMP(COMP(COMP(REL('x121_2'), REL('x121_2')), REL('x121_2')), REL('x121_2'))), COMP(COMP(COMP(REL('x121_2'), REL('x121_2')), REL('x121_2')), REL('x121_2')))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 757,
+     "restore": 2833,
+     "resolve": 140959,
+     "validate": 361875,
+     "persist": 155583,
+     "audit": 769000,
+     "total": 1430250
+    }
+   },
+   {
+    "k": 8,
+    "ops": 1215,
+    "terms": 7,
+    "scanned": 3,
+    "total": 5822542,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:4a4070adb3b7438a2370",
+    "deps": [
+     "tok:rel:4a4070adb3b7438a2370",
+     "tok:rel:01886fccf80e8d8e63b2"
+    ],
+    "equal_power": {
+     "ops": 461,
+     "terms": 15,
+     "role": "x121_3",
+     "status": "direct",
+     "exams": 15,
+     "parent": null,
+     "tid": "tok:rel:ba0b3a940f3eaf191c56",
+     "deps": [],
+     "expr": "SUBSET(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x121_3'), REL('x121_3')), REL('x121_3')), REL('x121_3')), REL('x121_3')), REL('x121_3')), REL('x121_3')), REL('x121_3')), COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x121_3'), REL('x121_3')), REL('x121_3')), REL('x121_3')), REL('x121_3')), REL('x121_3')), REL('x121_3')), REL('x121_3'))), COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x121_3'), REL('x121_3')), REL('x121_3')), REL('x121_3')), REL('x121_3')), REL('x121_3')), REL('x121_3')), REL('x121_3')))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 789,
+     "restore": 2917,
+     "resolve": 541208,
+     "validate": 904500,
+     "persist": 229917,
+     "audit": 2809083,
+     "total": 4487625
+    }
+   },
+   {
+    "k": 16,
+    "ops": 2585,
+    "terms": 7,
+    "scanned": 4,
+    "total": 16010875,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:0b5924e59fc3ae6b0878",
+    "deps": [
+     "tok:rel:0b5924e59fc3ae6b0878",
+     "tok:rel:2d624ad56c7f365dec37"
+    ],
+    "equal_power": {
+     "ops": 1565,
+     "terms": 31,
+     "role": "x121_4",
+     "status": "direct",
+     "exams": 31,
+     "parent": null,
+     "tid": "tok:rel:0959591fa734b42c101d",
+     "deps": [],
+     "expr": "SUBSET(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x121_4'), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x121_4'), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4'))), COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x121_4'), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')), REL('x121_4')))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 863,
+     "restore": 12833,
+     "resolve": 3148417,
+     "validate": 3161750,
+     "persist": 391958,
+     "audit": 5811833,
+     "total": 12526791
+    }
+   }
+  ]
+ },
+ {
+  "seed": 122,
+  "arm": "stock",
+  "rows": [
+   {
+    "k": 1,
+    "ops": 24,
+    "terms": 10,
+    "scanned": 0,
+    "total": 388417,
+    "correct": true,
+    "status": "resolved_by_synthesis",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "deps": []
+   },
+   {
+    "k": 2,
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "total": 745375,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "deps": [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:c2f9e2739fc3ab2ea736"
+    ]
+   },
+   {
+    "k": 4,
+    "ops": 535,
+    "terms": 7,
+    "scanned": 2,
+    "total": 2130458,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:f494e762bf06f8ca230a",
+    "deps": [
+     "tok:rel:f494e762bf06f8ca230a",
+     "tok:rel:cd816bf25a3ef309e9be"
+    ]
+   },
+   {
+    "k": 8,
+    "ops": 1215,
+    "terms": 7,
+    "scanned": 3,
+    "total": 5857541,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:bbf8636650bd6017aa0f",
+    "deps": [
+     "tok:rel:bbf8636650bd6017aa0f",
+     "tok:rel:b014fe4a8b03620f9ab7"
+    ]
+   },
+   {
+    "k": 16,
+    "ops": 2585,
+    "terms": 7,
+    "scanned": 4,
+    "total": 15508417,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:d6e40b10613d905e30a0",
+    "deps": [
+     "tok:rel:d6e40b10613d905e30a0",
+     "tok:rel:91bca990a72c1f753b73"
+    ]
+   }
+  ]
+ },
+ {
+  "seed": 122,
+  "arm": "all",
+  "rows": [
+   {
+    "k": 1,
+    "ops": 24,
+    "terms": 10,
+    "scanned": 0,
+    "total": 365958,
+    "correct": true,
+    "status": "resolved_by_synthesis",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "deps": [],
+    "equal_power": {
+     "ops": 20,
+     "terms": 1,
+     "role": "x122_0",
+     "status": "direct",
+     "exams": 1,
+     "parent": null,
+     "tid": "tok:rel:7c1715967481de6a497e",
+     "deps": [],
+     "expr": "SUBSET(COMP(REL('x122_0'), REL('x122_0')), REL('x122_0'))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 732,
+     "restore": 2500,
+     "resolve": 38250,
+     "validate": 31041,
+     "persist": 95709,
+     "audit": 99583,
+     "total": 267083
+    }
+   },
+   {
+    "k": 2,
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "total": 736833,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "deps": [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:c2f9e2739fc3ab2ea736"
+    ],
+    "equal_power": {
+     "ops": 53,
+     "terms": 3,
+     "role": "x122_1",
+     "status": "direct",
+     "exams": 3,
+     "parent": null,
+     "tid": "tok:rel:f494e762bf06f8ca230a",
+     "deps": [],
+     "expr": "SUBSET(COMP(COMP(REL('x122_1'), REL('x122_1')), COMP(REL('x122_1'), REL('x122_1'))), COMP(REL('x122_1'), REL('x122_1')))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 741,
+     "restore": 2542,
+     "resolve": 55667,
+     "validate": 68833,
+     "persist": 112292,
+     "audit": 234416,
+     "total": 473750
+    }
+   },
+   {
+    "k": 4,
+    "ops": 535,
+    "terms": 7,
+    "scanned": 2,
+    "total": 2097792,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:f494e762bf06f8ca230a",
+    "deps": [
+     "tok:rel:f494e762bf06f8ca230a",
+     "tok:rel:cd816bf25a3ef309e9be"
+    ],
+    "equal_power": {
+     "ops": 149,
+     "terms": 7,
+     "role": "x122_2",
+     "status": "direct",
+     "exams": 7,
+     "parent": null,
+     "tid": "tok:rel:582745e6dcf962fc769c",
+     "deps": [],
+     "expr": "SUBSET(COMP(COMP(COMP(COMP(REL('x122_2'), REL('x122_2')), REL('x122_2')), REL('x122_2')), COMP(COMP(COMP(REL('x122_2'), REL('x122_2')), REL('x122_2')), REL('x122_2'))), COMP(COMP(COMP(REL('x122_2'), REL('x122_2')), REL('x122_2')), REL('x122_2')))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 757,
+     "restore": 2667,
+     "resolve": 137875,
+     "validate": 346583,
+     "persist": 150000,
+     "audit": 937708,
+     "total": 1574833
+    }
+   },
+   {
+    "k": 8,
+    "ops": 1215,
+    "terms": 7,
+    "scanned": 3,
+    "total": 6980375,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:bbf8636650bd6017aa0f",
+    "deps": [
+     "tok:rel:bbf8636650bd6017aa0f",
+     "tok:rel:b014fe4a8b03620f9ab7"
+    ],
+    "equal_power": {
+     "ops": 461,
+     "terms": 15,
+     "role": "x122_3",
+     "status": "direct",
+     "exams": 15,
+     "parent": null,
+     "tid": "tok:rel:6b320362ee39c2e35fb9",
+     "deps": [],
+     "expr": "SUBSET(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x122_3'), REL('x122_3')), REL('x122_3')), REL('x122_3')), REL('x122_3')), REL('x122_3')), REL('x122_3')), REL('x122_3')), COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x122_3'), REL('x122_3')), REL('x122_3')), REL('x122_3')), REL('x122_3')), REL('x122_3')), REL('x122_3')), REL('x122_3'))), COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x122_3'), REL('x122_3')), REL('x122_3')), REL('x122_3')), REL('x122_3')), REL('x122_3')), REL('x122_3')), REL('x122_3')))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 790,
+     "restore": 3041,
+     "resolve": 540834,
+     "validate": 886416,
+     "persist": 230000,
+     "audit": 2951209,
+     "total": 4611500
+    }
+   },
+   {
+    "k": 16,
+    "ops": 2585,
+    "terms": 7,
+    "scanned": 4,
+    "total": 15189416,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:d6e40b10613d905e30a0",
+    "deps": [
+     "tok:rel:d6e40b10613d905e30a0",
+     "tok:rel:91bca990a72c1f753b73"
+    ],
+    "equal_power": {
+     "ops": 1565,
+     "terms": 31,
+     "role": "x122_4",
+     "status": "direct",
+     "exams": 31,
+     "parent": null,
+     "tid": "tok:rel:e57f49a0871f6f13d60d",
+     "deps": [],
+     "expr": "SUBSET(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x122_4'), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x122_4'), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4'))), COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x122_4'), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')), REL('x122_4')))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 864,
+     "restore": 2833,
+     "resolve": 3169209,
+     "validate": 2614750,
+     "persist": 374250,
+     "audit": 5865333,
+     "total": 12026375
+    }
+   }
+  ]
+ },
+ {
+  "seed": 123,
+  "arm": "stock",
+  "rows": [
+   {
+    "k": 1,
+    "ops": 24,
+    "terms": 10,
+    "scanned": 0,
+    "total": 363541,
+    "correct": true,
+    "status": "resolved_by_synthesis",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "deps": []
+   },
+   {
+    "k": 2,
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "total": 804708,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "deps": [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:b802e25e7caf057d44e9"
+    ]
+   },
+   {
+    "k": 4,
+    "ops": 535,
+    "terms": 7,
+    "scanned": 2,
+    "total": 2121625,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:69f4411f21406b1aa05a",
+    "deps": [
+     "tok:rel:69f4411f21406b1aa05a",
+     "tok:rel:46e986bd439ba03bfc91"
+    ]
+   },
+   {
+    "k": 8,
+    "ops": 1215,
+    "terms": 7,
+    "scanned": 3,
+    "total": 5649791,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:93349dd67e2b70a420ce",
+    "deps": [
+     "tok:rel:93349dd67e2b70a420ce",
+     "tok:rel:e5193c5406320f0ad616"
+    ]
+   },
+   {
+    "k": 16,
+    "ops": 2585,
+    "terms": 7,
+    "scanned": 4,
+    "total": 16954541,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:e758276b40a6a92add56",
+    "deps": [
+     "tok:rel:e758276b40a6a92add56",
+     "tok:rel:05d7c2d4cea28f0fbdd8"
+    ]
+   }
+  ]
+ },
+ {
+  "seed": 123,
+  "arm": "all",
+  "rows": [
+   {
+    "k": 1,
+    "ops": 24,
+    "terms": 10,
+    "scanned": 0,
+    "total": 369833,
+    "correct": true,
+    "status": "resolved_by_synthesis",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "deps": [],
+    "equal_power": {
+     "ops": 20,
+     "terms": 1,
+     "role": "x123_0",
+     "status": "direct",
+     "exams": 1,
+     "parent": null,
+     "tid": "tok:rel:dafcfd3fd00eb19878ad",
+     "deps": [],
+     "expr": "SUBSET(COMP(REL('x123_0'), REL('x123_0')), REL('x123_0'))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 733,
+     "restore": 2334,
+     "resolve": 39083,
+     "validate": 33083,
+     "persist": 94250,
+     "audit": 103917,
+     "total": 272667
+    }
+   },
+   {
+    "k": 2,
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "total": 818959,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "deps": [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:b802e25e7caf057d44e9"
+    ],
+    "equal_power": {
+     "ops": 53,
+     "terms": 3,
+     "role": "x123_1",
+     "status": "direct",
+     "exams": 3,
+     "parent": null,
+     "tid": "tok:rel:69f4411f21406b1aa05a",
+     "deps": [],
+     "expr": "SUBSET(COMP(COMP(REL('x123_1'), REL('x123_1')), COMP(REL('x123_1'), REL('x123_1'))), COMP(REL('x123_1'), REL('x123_1')))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 740,
+     "restore": 2542,
+     "resolve": 55667,
+     "validate": 98833,
+     "persist": 112542,
+     "audit": 275708,
+     "total": 545292
+    }
+   },
+   {
+    "k": 4,
+    "ops": 535,
+    "terms": 7,
+    "scanned": 2,
+    "total": 2105584,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:69f4411f21406b1aa05a",
+    "deps": [
+     "tok:rel:69f4411f21406b1aa05a",
+     "tok:rel:46e986bd439ba03bfc91"
+    ],
+    "equal_power": {
+     "ops": 149,
+     "terms": 7,
+     "role": "x123_2",
+     "status": "direct",
+     "exams": 7,
+     "parent": null,
+     "tid": "tok:rel:23466c71f870eded302c",
+     "deps": [],
+     "expr": "SUBSET(COMP(COMP(COMP(COMP(REL('x123_2'), REL('x123_2')), REL('x123_2')), REL('x123_2')), COMP(COMP(COMP(REL('x123_2'), REL('x123_2')), REL('x123_2')), REL('x123_2'))), COMP(COMP(COMP(REL('x123_2'), REL('x123_2')), REL('x123_2')), REL('x123_2')))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 756,
+     "restore": 2583,
+     "resolve": 135875,
+     "validate": 386583,
+     "persist": 152750,
+     "audit": 883000,
+     "total": 1560791
+    }
+   },
+   {
+    "k": 8,
+    "ops": 1215,
+    "terms": 7,
+    "scanned": 3,
+    "total": 5947500,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:93349dd67e2b70a420ce",
+    "deps": [
+     "tok:rel:93349dd67e2b70a420ce",
+     "tok:rel:e5193c5406320f0ad616"
+    ],
+    "equal_power": {
+     "ops": 461,
+     "terms": 15,
+     "role": "x123_3",
+     "status": "direct",
+     "exams": 15,
+     "parent": null,
+     "tid": "tok:rel:88a6aa2190f65771622f",
+     "deps": [],
+     "expr": "SUBSET(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x123_3'), REL('x123_3')), REL('x123_3')), REL('x123_3')), REL('x123_3')), REL('x123_3')), REL('x123_3')), REL('x123_3')), COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x123_3'), REL('x123_3')), REL('x123_3')), REL('x123_3')), REL('x123_3')), REL('x123_3')), REL('x123_3')), REL('x123_3'))), COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x123_3'), REL('x123_3')), REL('x123_3')), REL('x123_3')), REL('x123_3')), REL('x123_3')), REL('x123_3')), REL('x123_3')))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 790,
+     "restore": 2791,
+     "resolve": 543209,
+     "validate": 1081666,
+     "persist": 226875,
+     "audit": 2489125,
+     "total": 4343666
+    }
+   },
+   {
+    "k": 16,
+    "ops": 2585,
+    "terms": 7,
+    "scanned": 4,
+    "total": 17354625,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:e758276b40a6a92add56",
+    "deps": [
+     "tok:rel:e758276b40a6a92add56",
+     "tok:rel:05d7c2d4cea28f0fbdd8"
+    ],
+    "equal_power": {
+     "ops": 1565,
+     "terms": 31,
+     "role": "x123_4",
+     "status": "direct",
+     "exams": 31,
+     "parent": null,
+     "tid": "tok:rel:9cdd2104e70d99e9d381",
+     "deps": [],
+     "expr": "SUBSET(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x123_4'), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x123_4'), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4'))), COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x123_4'), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')), REL('x123_4')))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 865,
+     "restore": 8041,
+     "resolve": 3258959,
+     "validate": 3115791,
+     "persist": 400584,
+     "audit": 6901333,
+     "total": 13684708
+    }
+   }
+  ]
+ },
+ {
+  "seed": 124,
+  "arm": "stock",
+  "rows": [
+   {
+    "k": 1,
+    "ops": 24,
+    "terms": 10,
+    "scanned": 0,
+    "total": 382584,
+    "correct": true,
+    "status": "resolved_by_synthesis",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "deps": []
+   },
+   {
+    "k": 2,
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "total": 727417,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "deps": [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:3f3157f856d9fa6fac73"
+    ]
+   },
+   {
+    "k": 4,
+    "ops": 535,
+    "terms": 7,
+    "scanned": 2,
+    "total": 1777334,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:f69611b90190cb039ece",
+    "deps": [
+     "tok:rel:f69611b90190cb039ece",
+     "tok:rel:772d8c32ad21541204aa"
+    ]
+   },
+   {
+    "k": 8,
+    "ops": 1215,
+    "terms": 7,
+    "scanned": 3,
+    "total": 5542917,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:26a6865cf815261e16a5",
+    "deps": [
+     "tok:rel:26a6865cf815261e16a5",
+     "tok:rel:1d1273ad32ec7a66237d"
+    ]
+   },
+   {
+    "k": 16,
+    "ops": 2585,
+    "terms": 7,
+    "scanned": 4,
+    "total": 15262208,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:28fd2c1ce7bc75d8276a",
+    "deps": [
+     "tok:rel:28fd2c1ce7bc75d8276a",
+     "tok:rel:e331f810e8f61ff85865"
+    ]
+   }
+  ]
+ },
+ {
+  "seed": 124,
+  "arm": "all",
+  "rows": [
+   {
+    "k": 1,
+    "ops": 24,
+    "terms": 10,
+    "scanned": 0,
+    "total": 368834,
+    "correct": true,
+    "status": "resolved_by_synthesis",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "deps": [],
+    "equal_power": {
+     "ops": 20,
+     "terms": 1,
+     "role": "x124_0",
+     "status": "direct",
+     "exams": 1,
+     "parent": null,
+     "tid": "tok:rel:d6291d42d183f4a7e4d7",
+     "deps": [],
+     "expr": "SUBSET(COMP(REL('x124_0'), REL('x124_0')), REL('x124_0'))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 732,
+     "restore": 2458,
+     "resolve": 38167,
+     "validate": 26542,
+     "persist": 95083,
+     "audit": 109708,
+     "total": 271958
+    }
+   },
+   {
+    "k": 2,
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "total": 724000,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "deps": [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:3f3157f856d9fa6fac73"
+    ],
+    "equal_power": {
+     "ops": 53,
+     "terms": 3,
+     "role": "x124_1",
+     "status": "direct",
+     "exams": 3,
+     "parent": null,
+     "tid": "tok:rel:f69611b90190cb039ece",
+     "deps": [],
+     "expr": "SUBSET(COMP(COMP(REL('x124_1'), REL('x124_1')), COMP(REL('x124_1'), REL('x124_1'))), COMP(REL('x124_1'), REL('x124_1')))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 740,
+     "restore": 2375,
+     "resolve": 55000,
+     "validate": 78667,
+     "persist": 113833,
+     "audit": 204959,
+     "total": 454834
+    }
+   },
+   {
+    "k": 4,
+    "ops": 535,
+    "terms": 7,
+    "scanned": 2,
+    "total": 1753916,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:f69611b90190cb039ece",
+    "deps": [
+     "tok:rel:f69611b90190cb039ece",
+     "tok:rel:772d8c32ad21541204aa"
+    ],
+    "equal_power": {
+     "ops": 149,
+     "terms": 7,
+     "role": "x124_2",
+     "status": "direct",
+     "exams": 7,
+     "parent": null,
+     "tid": "tok:rel:46faac8b6837833b0169",
+     "deps": [],
+     "expr": "SUBSET(COMP(COMP(COMP(COMP(REL('x124_2'), REL('x124_2')), REL('x124_2')), REL('x124_2')), COMP(COMP(COMP(REL('x124_2'), REL('x124_2')), REL('x124_2')), REL('x124_2'))), COMP(COMP(COMP(REL('x124_2'), REL('x124_2')), REL('x124_2')), REL('x124_2')))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 756,
+     "restore": 2459,
+     "resolve": 138500,
+     "validate": 367041,
+     "persist": 153167,
+     "audit": 536083,
+     "total": 1197250
+    }
+   },
+   {
+    "k": 8,
+    "ops": 1215,
+    "terms": 7,
+    "scanned": 3,
+    "total": 5784750,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:26a6865cf815261e16a5",
+    "deps": [
+     "tok:rel:26a6865cf815261e16a5",
+     "tok:rel:1d1273ad32ec7a66237d"
+    ],
+    "equal_power": {
+     "ops": 461,
+     "terms": 15,
+     "role": "x124_3",
+     "status": "direct",
+     "exams": 15,
+     "parent": null,
+     "tid": "tok:rel:d3fec9d6c0ef808939e8",
+     "deps": [],
+     "expr": "SUBSET(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x124_3'), REL('x124_3')), REL('x124_3')), REL('x124_3')), REL('x124_3')), REL('x124_3')), REL('x124_3')), REL('x124_3')), COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x124_3'), REL('x124_3')), REL('x124_3')), REL('x124_3')), REL('x124_3')), REL('x124_3')), REL('x124_3')), REL('x124_3'))), COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x124_3'), REL('x124_3')), REL('x124_3')), REL('x124_3')), REL('x124_3')), REL('x124_3')), REL('x124_3')), REL('x124_3')))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 789,
+     "restore": 2792,
+     "resolve": 544958,
+     "validate": 950834,
+     "persist": 227833,
+     "audit": 2454208,
+     "total": 4180625
+    }
+   },
+   {
+    "k": 16,
+    "ops": 2585,
+    "terms": 7,
+    "scanned": 4,
+    "total": 15025458,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:28fd2c1ce7bc75d8276a",
+    "deps": [
+     "tok:rel:28fd2c1ce7bc75d8276a",
+     "tok:rel:e331f810e8f61ff85865"
+    ],
+    "equal_power": {
+     "ops": 1565,
+     "terms": 31,
+     "role": "x124_4",
+     "status": "direct",
+     "exams": 31,
+     "parent": null,
+     "tid": "tok:rel:51795721de90a28dc0c1",
+     "deps": [],
+     "expr": "SUBSET(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x124_4'), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x124_4'), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4'))), COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x124_4'), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')), REL('x124_4')))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 864,
+     "restore": 3000,
+     "resolve": 3209833,
+     "validate": 2825417,
+     "persist": 414791,
+     "audit": 5485667,
+     "total": 11938708
+    }
+   }
+  ]
+ },
+ {
+  "seed": 125,
+  "arm": "stock",
+  "rows": [
+   {
+    "k": 1,
+    "ops": 24,
+    "terms": 10,
+    "scanned": 0,
+    "total": 403250,
+    "correct": true,
+    "status": "resolved_by_synthesis",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "deps": []
+   },
+   {
+    "k": 2,
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "total": 832750,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "deps": [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:993e3275b7714f7bcfe0"
+    ]
+   },
+   {
+    "k": 4,
+    "ops": 535,
+    "terms": 7,
+    "scanned": 2,
+    "total": 1964708,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:e8d9ed4008554d45ff1c",
+    "deps": [
+     "tok:rel:e8d9ed4008554d45ff1c",
+     "tok:rel:9dd9a886a97fef69af3d"
+    ]
+   },
+   {
+    "k": 8,
+    "ops": 1215,
+    "terms": 7,
+    "scanned": 3,
+    "total": 5395000,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:bc8f566830bf05940927",
+    "deps": [
+     "tok:rel:bc8f566830bf05940927",
+     "tok:rel:4c86532202c39de61392"
+    ]
+   },
+   {
+    "k": 16,
+    "ops": 2585,
+    "terms": 7,
+    "scanned": 4,
+    "total": 14805208,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:c1f63b0310ee60acfa4d",
+    "deps": [
+     "tok:rel:c1f63b0310ee60acfa4d",
+     "tok:rel:201c4abfb958152e7079"
+    ]
+   }
+  ]
+ },
+ {
+  "seed": 125,
+  "arm": "all",
+  "rows": [
+   {
+    "k": 1,
+    "ops": 24,
+    "terms": 10,
+    "scanned": 0,
+    "total": 376042,
+    "correct": true,
+    "status": "resolved_by_synthesis",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "deps": [],
+    "equal_power": {
+     "ops": 20,
+     "terms": 1,
+     "role": "x125_0",
+     "status": "direct",
+     "exams": 1,
+     "parent": null,
+     "tid": "tok:rel:2315d8ee7a709eae68ad",
+     "deps": [],
+     "expr": "SUBSET(COMP(REL('x125_0'), REL('x125_0')), REL('x125_0'))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 734,
+     "restore": 2542,
+     "resolve": 38583,
+     "validate": 25958,
+     "persist": 97834,
+     "audit": 111416,
+     "total": 276333
+    }
+   },
+   {
+    "k": 2,
+    "ops": 200,
+    "terms": 7,
+    "scanned": 1,
+    "total": 808667,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:5f09167737b051fc1c77",
+    "deps": [
+     "tok:rel:5f09167737b051fc1c77",
+     "tok:rel:993e3275b7714f7bcfe0"
+    ],
+    "equal_power": {
+     "ops": 53,
+     "terms": 3,
+     "role": "x125_1",
+     "status": "direct",
+     "exams": 3,
+     "parent": null,
+     "tid": "tok:rel:e8d9ed4008554d45ff1c",
+     "deps": [],
+     "expr": "SUBSET(COMP(COMP(REL('x125_1'), REL('x125_1')), COMP(REL('x125_1'), REL('x125_1'))), COMP(REL('x125_1'), REL('x125_1')))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 740,
+     "restore": 2500,
+     "resolve": 56208,
+     "validate": 103500,
+     "persist": 113167,
+     "audit": 264791,
+     "total": 540166
+    }
+   },
+   {
+    "k": 4,
+    "ops": 535,
+    "terms": 7,
+    "scanned": 2,
+    "total": 1943709,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:e8d9ed4008554d45ff1c",
+    "deps": [
+     "tok:rel:e8d9ed4008554d45ff1c",
+     "tok:rel:9dd9a886a97fef69af3d"
+    ],
+    "equal_power": {
+     "ops": 149,
+     "terms": 7,
+     "role": "x125_2",
+     "status": "direct",
+     "exams": 7,
+     "parent": null,
+     "tid": "tok:rel:1efcda02713427c2f87e",
+     "deps": [],
+     "expr": "SUBSET(COMP(COMP(COMP(COMP(REL('x125_2'), REL('x125_2')), REL('x125_2')), REL('x125_2')), COMP(COMP(COMP(REL('x125_2'), REL('x125_2')), REL('x125_2')), REL('x125_2'))), COMP(COMP(COMP(REL('x125_2'), REL('x125_2')), REL('x125_2')), REL('x125_2')))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 757,
+     "restore": 2750,
+     "resolve": 136167,
+     "validate": 342000,
+     "persist": 154875,
+     "audit": 755750,
+     "total": 1391542
+    }
+   },
+   {
+    "k": 8,
+    "ops": 1215,
+    "terms": 7,
+    "scanned": 3,
+    "total": 5673042,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:bc8f566830bf05940927",
+    "deps": [
+     "tok:rel:bc8f566830bf05940927",
+     "tok:rel:4c86532202c39de61392"
+    ],
+    "equal_power": {
+     "ops": 461,
+     "terms": 15,
+     "role": "x125_3",
+     "status": "direct",
+     "exams": 15,
+     "parent": null,
+     "tid": "tok:rel:2c8474afc3b3928d3c5f",
+     "deps": [],
+     "expr": "SUBSET(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x125_3'), REL('x125_3')), REL('x125_3')), REL('x125_3')), REL('x125_3')), REL('x125_3')), REL('x125_3')), REL('x125_3')), COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x125_3'), REL('x125_3')), REL('x125_3')), REL('x125_3')), REL('x125_3')), REL('x125_3')), REL('x125_3')), REL('x125_3'))), COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x125_3'), REL('x125_3')), REL('x125_3')), REL('x125_3')), REL('x125_3')), REL('x125_3')), REL('x125_3')), REL('x125_3')))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 790,
+     "restore": 2916,
+     "resolve": 536959,
+     "validate": 900333,
+     "persist": 231750,
+     "audit": 2485250,
+     "total": 4157208
+    }
+   },
+   {
+    "k": 16,
+    "ops": 2585,
+    "terms": 7,
+    "scanned": 4,
+    "total": 14480083,
+    "correct": true,
+    "status": "resolved_by_construction",
+    "parent": "tok:rel:c1f63b0310ee60acfa4d",
+    "deps": [
+     "tok:rel:c1f63b0310ee60acfa4d",
+     "tok:rel:201c4abfb958152e7079"
+    ],
+    "equal_power": {
+     "ops": 1565,
+     "terms": 31,
+     "role": "x125_4",
+     "status": "direct",
+     "exams": 31,
+     "parent": null,
+     "tid": "tok:rel:57d6ccb3bfa11810d00b",
+     "deps": [],
+     "expr": "SUBSET(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x125_4'), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x125_4'), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4'))), COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(COMP(REL('x125_4'), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')), REL('x125_4')))",
+     "accepted": true,
+     "correct": true,
+     "bytes": 864,
+     "restore": 2916,
+     "resolve": 3154792,
+     "validate": 2560917,
+     "persist": 377583,
+     "audit": 5427708,
+     "total": 11523916
+    }
+   }
+  ]
+ }
+]
