@@ -1102,4 +1102,233 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
             return {"status": "resolved_by_reuse", "token_id": refs[0], "expr": expr.pretty(), "work": work.spent()}
         return {"status": "rejected", "reason": "promotion_declined", "expr": expr.pretty(), "work": work.spent()}
 
+    # 4. Derived prerequisite-indexed selection over actual authorized `CognitiveToken`s (Cycle 69)
+    if req.get("mode") == "select_applicable" or ("target_edges" in req and "env" in req and "nodes" in req):
+        idx = build_prereq_index(learner.graph, scope=scope)
+        return query_prereq_index(
+            idx,
+            learner.graph.lib,
+            req["target_edges"],
+            req["env"],
+            req["nodes"],
+            target_var=req.get("target_var", "X"),
+            ledger=learner.dep_ledger,
+            scope=scope,
+            use_guards=req.get("use_guards", True),
+        )
+
     return {"status": "unknown", "reason": "unrecognized_requirement"}
+
+
+# ---------------------------------------------------------------------------
+# Cycle 69 — Derived, Non-Authoritative Prerequisite Decomposition & Trie
+# ZERO hardcoded `X <= ID` guards; ZERO researcher-supplied `rule_words`!
+# ---------------------------------------------------------------------------
+
+def _extract_conjuncts(expr: E) -> list[E]:
+    if expr.op == "INTER":
+        return _extract_conjuncts(expr.args[0]) + _extract_conjuncts(expr.args[1])
+    return [expr]
+
+
+def _flatten_comp(expr: E) -> list[E]:
+    if expr.op == "COMP":
+        return _flatten_comp(expr.args[0]) + _flatten_comp(expr.args[1])
+    return [expr]
+
+
+def _is_step_atom(e: E) -> bool:
+    return e.op == "REL" or (e.op == "CONV" and e.args[0].op == "REL")
+
+
+def build_prereq_index(graph: Any, *, scope: str = "") -> dict[str, Any]:
+    """Automatically derive common guards + prefix trie directly from `graph.lib` ASTs.
+
+    This index is strictly derived & rebuildable — NEVER an independent epistemic authority.
+    Every returned token is still checked against `graph.lib.authorized(tid)` at query time.
+    """
+    memo: dict[E, E] = {}
+    entries: list[tuple[str, E, list[E]]] = []
+    ledger = getattr(graph.lib, "ledger", None)
+    for tid, tok in sorted(graph.lib.tokens.items()):
+        if graph.domains.get(tid) != "relation":
+            continue
+        if not graph.lib.authorized(tid):
+            continue
+        if ledger is not None and ledger.scopes.get(tid, "") != scope:
+            continue
+        ct = canon_rel_expr(tok.template, memo)
+        if ct.op != "SUBSET" or ct.args[0].op != "REL":
+            continue
+        conjs = _extract_conjuncts(ct.args[1])
+        entries.append((tid, ct.args[0], conjs))
+
+    if not entries:
+        return {"common_guards": [], "trie": {}, "fallback": [], "token_count": 0, "lhs_var": "X"}
+
+    # Automatically discover common `INTER` conjuncts shared by ALL entries (NO hardcoded guard!)
+    lhs_var = entries[0][1].args[0]
+    common_keys = set.intersection(*({c.pretty() for c in conjs} for _, _, conjs in entries))
+    # Preserve deterministic canonical E objects for common guards
+    first_by_key = {c.pretty(): c for c in entries[0][2]}
+    common_guards = [first_by_key[k] for k in sorted(common_keys)]
+
+    trie: dict[str, Any] = {}
+    fallback: list[tuple[str, list[E]]] = []
+    for tid, lhs_e, conjs in entries:
+        rem = [c for c in conjs if c.pretty() not in common_keys]
+        if lhs_e.args[0] == lhs_var and len(rem) == 1:
+            steps = _flatten_comp(rem[0])
+            if steps and all(_is_step_atom(s) for s in steps):
+                node = trie
+                for s in steps:
+                    node = node.setdefault(s, {})
+                node.setdefault("__tids__", []).append(tid)
+                continue
+        fallback.append((tid, rem))
+
+    return {
+        "common_guards": common_guards,
+        "trie": trie,
+        "fallback": fallback,
+        "token_count": len(entries),
+        "lhs_var": lhs_var,
+    }
+
+
+def query_prereq_index(
+    index: dict[str, Any],
+    lib: Any,
+    target_edges: set[tuple[Any, Any]],
+    env: dict[str, set[tuple[Any, Any]]],
+    nodes: set[Any],
+    *,
+    target_var: str = "X",
+    ledger: Any = None,
+    scope: str = "",
+    use_guards: bool = True,
+) -> dict[str, Any]:
+    """Multi-source, authorization-checked progressive query over a derived prerequisite index."""
+    if not index["token_count"]:
+        return {"applicable": [], "vacuous": not target_edges, "guard_checks": 0, "step_evals": 0, "leaf_checks": 0, "auth_checks": 0}
+
+    guard_checks = 0
+    step_evals = 0
+    leaf_checks = 0
+    auth_checks = 0
+    lhs_var = index["lhs_var"]
+    full_env = {**env, lhs_var: target_edges}
+    if target_var != lhs_var:
+        full_env[target_var] = target_edges
+
+    # 1. Check automatically derived common guards (e.g. X <= ID) when enabled!
+    common_guards: list[E] = index["common_guards"]
+    if use_guards and common_guards:
+        for g in common_guards:
+            guard_checks += 1
+            g_pred = E("SUBSET", (E("REL", (lhs_var,)), g))
+            if not eval_rel_expr(g_pred, full_env, nodes):
+                return {
+                    "applicable": [],
+                    "vacuous": False,
+                    "rejected_by_guard": g_pred.pretty(),
+                    "guard_checks": guard_checks,
+                    "step_evals": 0,
+                    "leaf_checks": 0,
+                    "auth_checks": 0,
+                }
+
+    def _authorized_ok(tid: str) -> bool:
+        nonlocal auth_checks
+        auth_checks += 1
+        if not lib.authorized(tid):
+            return False
+        if ledger is not None and ledger.scopes.get(tid, "") != scope:
+            return False
+        return True
+
+    def _guards_hold_all() -> bool:
+        if not common_guards:
+            return True
+        for g in common_guards:
+            if not eval_rel_expr(E("SUBSET", (E("REL", (lhs_var,)), g)), full_env, nodes):
+                return False
+        return True
+
+    # Build adjacency maps per step atom lazily on demand (works for arbitrary node IDs & CONV!)
+    adj_cache: dict[E, dict[Any, list[Any]]] = {}
+    def _adj(atom: E) -> dict[Any, list[Any]]:
+        cached = adj_cache.get(atom)
+        if cached is not None:
+            return cached
+        m: dict[Any, list[Any]] = defaultdict(list)
+        if atom.op == "REL":
+            for s, d in env.get(atom.args[0], ()):
+                m[s].append(d)
+        elif atom.op == "CONV":
+            for s, d in env.get(atom.args[0].args[0], ()):
+                m[d].append(s)
+        adj_cache[atom] = m
+        return m
+
+    applicable: list[str] = []
+    # Track ALL (src, dst) pairs in target_edges — fixes Cycle 68's single-start-node defect!
+    pairs = tuple(sorted(target_edges, key=lambda p: (repr(p[0]), repr(p[1]))))
+    # Initialize reachability state per distinct pair: start -> current reachable set
+    init_state = {p[0]: {p[0]} for p in pairs}
+    # Check non-identity target destinations explicitly at leaves!
+    def _check_node(node: dict[str, Any], state: dict[Any, set[Any]]) -> None:
+        nonlocal step_evals, leaf_checks
+        tids = node.get("__tids__")
+        if tids:
+            for tid in tids:
+                leaf_checks += 1
+                if not _authorized_ok(tid):
+                    continue
+                if not use_guards and not _guards_hold_all():
+                    continue
+                if all(dst in state[src] for src, dst in pairs):
+                    applicable.append(tid)
+        for key, child in node.items():
+            if key == "__tids__":
+                continue
+            step_evals += 1
+            if not pairs:
+                _check_node(child, state)
+                continue
+            am = _adj(key)
+            nxt_state: dict[Any, set[Any]] = {}
+            ok = True
+            for src, cur_set in state.items():
+                ns = set()
+                for u in cur_set:
+                    for v in am.get(u, ()):
+                        ns.add(v)
+                if not ns:
+                    ok = False
+                    break
+                nxt_state[src] = ns
+            if ok:
+                _check_node(child, nxt_state)
+
+    if index["trie"]:
+        _check_node(index["trie"], init_state)
+
+    # Check fallback tokens whose prerequisites did not fit a pure COMP chain
+    for tid, rem in index["fallback"]:
+        leaf_checks += 1
+        if not _authorized_ok(tid):
+            continue
+        if not use_guards and not _guards_hold_all():
+            continue
+        if all(eval_rel_expr(E("SUBSET", (E("REL", (lhs_var,)), c)), full_env, nodes) for c in rem):
+            applicable.append(tid)
+
+    return {
+        "applicable": sorted(applicable),
+        "vacuous": not target_edges,
+        "guard_checks": guard_checks,
+        "step_evals": step_evals,
+        "leaf_checks": leaf_checks,
+        "auth_checks": auth_checks,
+    }
