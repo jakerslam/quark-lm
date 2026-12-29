@@ -1,0 +1,204 @@
+{
+  "cycle": 72,
+  "baseline": "516c541 (Cycle 71) + origin/astra/prerequisites69 (5372d97, read-only)",
+  "gate1_foundation": {
+    "direct_status_invalidated": true,
+    "direct_template_invalidated": true,
+    "nested_copy_isolated": true,
+    "self_ref_ok": true,
+    "conflict_rejected": true,
+    "missing_reported": true,
+    "renamed_var_ok": true,
+    "multi_source_ok": true,
+    "revoked_inactive": true,
+    "recovered_active": true,
+    "passed_gate1": true
+  },
+  "gate2_autonomous_discovery": {
+    "strategy_comparison": {
+      "none": {
+        "goals_considered": 0,
+        "proof_attempts": 0,
+        "failed_attempts": 0,
+        "verified_certs": 0,
+        "selected_goal": null,
+        "top_group_size": 0,
+        "ms": 0.01
+      },
+      "exhaustive": {
+        "goals_considered": 12,
+        "proof_attempts": 32,
+        "failed_attempts": 9,
+        "verified_certs": 23,
+        "selected_goal": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))",
+        "top_group_size": 5,
+        "ms": 445.55
+      },
+      "random": {
+        "goals_considered": 12,
+        "proof_attempts": 32,
+        "failed_attempts": 9,
+        "verified_certs": 23,
+        "selected_goal": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))",
+        "top_group_size": 5,
+        "ms": 471.43
+      },
+      "structural_similarity": {
+        "goals_considered": 12,
+        "proof_attempts": 32,
+        "failed_attempts": 9,
+        "verified_certs": 23,
+        "selected_goal": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))",
+        "top_group_size": 5,
+        "ms": 417.99
+      },
+      "requirement_conditioned": {
+        "goals_considered": 12,
+        "proof_attempts": 32,
+        "failed_attempts": 9,
+        "verified_certs": 23,
+        "selected_goal": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))",
+        "top_group_size": 5,
+        "ms": 390.89
+      },
+      "economic": {
+        "goals_considered": 12,
+        "proof_attempts": 32,
+        "failed_attempts": 9,
+        "verified_certs": 23,
+        "selected_goal": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))",
+        "top_group_size": 5,
+        "ms": 463.17
+      }
+    },
+    "diagnostic_auto_discover": {
+      "selected_goal": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))",
+      "proof_attempts": 32,
+      "verified_certs": 23,
+      "composed_reuses": 6,
+      "ms": 457.03
+    },
+    "subprocess_auto_restore": {
+      "exact": 512,
+      "excl": 1705,
+      "rej_g": 341,
+      "certs": 23
+    },
+    "discovery_sabotage_ok": true,
+    "synthesized_artifacts": {
+      "acquired_exprs": {
+        "empty": "SUBSET(REL('R'), EMPTY())",
+        "corefl": "SUBSET(REL('R'), ID())",
+        "rect": "SUBSET(COMP(COMP(REL('R'), TOP()), REL('R')), REL('R'))",
+        "sym": "SUBSET(CONV(REL('R')), REL('R'))"
+      },
+      "selected_goal": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))",
+      "excluded_on_chain": 3,
+      "ok": true
+    },
+    "passed_gate2": true
+  },
+  "gate3_recursive_organization": {
+    "gen2_discovery": {
+      "selected_goal": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))",
+      "verified_certs": 7,
+      "proof_attempts": 8
+    },
+    "gen3_with_retained_reuse": {
+      "verified_certs": 30,
+      "composed_reuses": 21,
+      "primitive_proofs": 9,
+      "proof_attempts": 48,
+      "composition_links": [
+        {
+          "helper": "tok:g1:corefl",
+          "member": "tok:g3:corefl_inter",
+          "goal": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))"
+        },
+        {
+          "helper": "tok:g1:corefl",
+          "member": "tok:g3:empty",
+          "goal": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))"
+        },
+        {
+          "helper": "tok:g1:corefl",
+          "member": "tok:g3:empty_inter",
+          "goal": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))"
+        },
+        {
+          "helper": "tok:g1:rect",
+          "member": "tok:g3:right_ideal",
+          "goal": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))"
+        },
+        {
+          "helper": "tok:g1:left_ideal",
+          "member": "tok:g3:empty",
+          "goal": "SUBSET(COMP(CONV(REL('R')), REL('R')), REL('R'))"
+        }
+      ],
+      "ms": 491.79
+    },
+    "gen3_primitive_only": {
+      "verified_certs": 26,
+      "composed_reuses": 0,
+      "primitive_proofs": 26,
+      "proof_attempts": 48,
+      "ms": 888.36
+    },
+    "ablation_relevant_removed": {
+      "composed_reuses": 20,
+      "primitive_proofs": 10
+    },
+    "control_unrelated_removed": {
+      "composed_reuses": 20,
+      "primitive_proofs": 8
+    },
+    "discovery_aid_independent_of_revocation": true,
+    "direct_2hop_composition_verified": true,
+    "gen5_512_exact": 512,
+    "gen5_512_excluded": 2387,
+    "no_useful_prereq_control_clean": true,
+    "passed_gate3": true
+  },
+  "gate4_adaptive_scaling_and_economics": {
+    "adaptive_guard_512_exact": 512,
+    "guards_used": 114,
+    "guards_bypassed": 398,
+    "discovery_ms": 793.44,
+    "adaptive_512_ms": 50.91,
+    "scaling_with_proof_noise": [
+      {
+        "tokens": 71,
+        "warm_ms": 0.0181,
+        "step_evals": 12,
+        "hits": 1
+      },
+      {
+        "tokens": 263,
+        "warm_ms": 0.022,
+        "step_evals": 16,
+        "hits": 1
+      },
+      {
+        "tokens": 1031,
+        "warm_ms": 0.0239,
+        "step_evals": 20,
+        "hits": 1
+      },
+      {
+        "tokens": 4103,
+        "warm_ms": 0.0273,
+        "step_evals": 24,
+        "hits": 1
+      },
+      {
+        "tokens": 16391,
+        "warm_ms": 0.0293,
+        "step_evals": 28,
+        "hits": 1
+      }
+    ],
+    "growth_256x": 1.62,
+    "passed_gate4": true
+  }
+}

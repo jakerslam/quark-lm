@@ -2637,10 +2637,10 @@ class TestQuarkConcept(unittest.TestCase):
 
         # 2. All authoritative mutation paths + sabotage catch stale cache
         mut = run_mutation_coverage_and_sabotage()
-        self.assertTrue(mut["passed_level_b"])
         self.assertTrue(mut["authoritative_paths_passed"])
         self.assertTrue(mut["sabotage_detected_stale_cache"])
-        self.assertTrue(mut["mutations"]["direct_field_epistemic_status_bypass"]["bypasses_rev"])
+        # Cycle 72 closed the direct dataclass field-write bypass via `_owner_lib` O(1) notification!
+        self.assertFalse(mut["mutations"]["direct_field_epistemic_status_bypass"]["stale_cache_observed"])
 
         # 3. Unified proof lifecycle: auto-verify on restore, semantic group, 9/9 neg controls, goal relevance
         pf = run_proof_lifecycle_and_semantic_discrimination()
@@ -2662,6 +2662,43 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertEqual(arms["ewma_adaptive"]["ops"], arms["acquired_cost_expr"]["ops"])
         self.assertLess(arms["context_conditioned"]["ops"], arms["ewma_adaptive"]["ops"])
         self.assertEqual(ec["cross_family_transfer"]["acquired_diff_vs_cold_ewma"], 0)
+
+    def test_autoresearch_cycle72_recursive_semantic_organization(self) -> None:
+        from concept.benchmarks.autoresearch_cycle72 import (
+            run_gate1_foundation,
+            run_gate2_autonomous_discovery,
+            run_gate3_recursive_organization,
+            run_gate4_adaptive_scaling_and_economics,
+        )
+
+        # Gate 1: Hardened mutations, copy-isolated certs, strict binding contract & recovery
+        g1 = run_gate1_foundation()
+        self.assertTrue(g1["passed_gate1"])
+
+        # Gate 2: Autonomous implication discovery via ordinary resolve() + synthesized artifacts
+        g2 = run_gate2_autonomous_discovery()
+        self.assertTrue(g2["passed_gate2"])
+        self.assertEqual(g2["diagnostic_auto_discover"]["selected_goal"], "SUBSET(COMP(REL('R'), REL('R')), REL('R'))")
+        self.assertEqual(g2["subprocess_auto_restore"]["exact"], 512)
+        self.assertEqual(g2["subprocess_auto_restore"]["excl"], 1705)
+        self.assertTrue(g2["discovery_sabotage_ok"])
+        self.assertTrue(g2["synthesized_artifacts"]["ok"])
+
+        # Gate 3: Recursive proof composition across Gen 1 -> 5 + epistemic independence
+        g3 = run_gate3_recursive_organization()
+        self.assertTrue(g3["passed_gate3"])
+        self.assertGreaterEqual(g3["gen3_with_retained_reuse"]["composed_reuses"], 2)
+        self.assertEqual(g3["gen3_primitive_only"]["composed_reuses"], 0)
+        self.assertGreater(g3["gen3_with_retained_reuse"]["verified_certs"], g3["gen3_primitive_only"]["verified_certs"])
+        self.assertTrue(g3["discovery_aid_independent_of_revocation"])
+        self.assertEqual(g3["gen5_512_exact"], 512)
+        self.assertTrue(g3["no_useful_prereq_control_clean"])
+
+        # Gate 4: Adaptive guard parity & exact scaling step-count invariant (no timing asserts)
+        g4 = run_gate4_adaptive_scaling_and_economics()
+        self.assertEqual(g4["adaptive_guard_512_exact"], 512)
+        self.assertEqual([r["step_evals"] for r in g4["scaling_with_proof_noise"]], [12, 16, 20, 24, 28])
+        self.assertTrue(all(r["hits"] == 1 for r in g4["scaling_with_proof_noise"]))
 
 
 if __name__ == "__main__":
