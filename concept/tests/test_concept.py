@@ -2276,6 +2276,46 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertGreaterEqual(l300["C_interleaved_50_50"]["solved"], l300["A_stateless"]["solved"])
         self.assertGreaterEqual(l300["E_interleaved_ctx_alpha"]["solved"], l300["B_frontloaded_hier"]["solved"])
 
+    def test_autoresearch_cycle58_relational_intelligence(self) -> None:
+        from concept.benchmarks.autoresearch_cycle58 import (
+            run_cross_domain_invariant_audit,
+            run_domain_general_diversity_audit,
+            run_identical_topology_tournament,
+            run_logical_and_causal_audit,
+            run_selection_and_quantification_audit,
+        )
+
+        # 1. Identical topology, different meaning + leakage check + ablation + dedup
+        it = run_identical_topology_tournament()
+        self.assertTrue(it["stage1_no_evidence_abstains"])
+        self.assertTrue(it["stage3_unseen_transfer"]["all_correct"])
+        self.assertTrue(it["stage4_ablation_drop"]["dropped_to_unknown"])
+        self.assertTrue(it["stage6_3hop_derived"])
+        self.assertTrue(it["evidence_dedup_ok"])
+
+        # 2. Cross-domain shared invariant & unseen domain transfer
+        cd = run_cross_domain_invariant_audit()
+        self.assertTrue(cd["all_3_positive_grouped_and_2_negatives_excluded"])
+        self.assertTrue(cd["boyle_transfer_ok"])
+        self.assertTrue(cd["zero_boundary_rejected"])
+
+        # 3. Order-independent quantification & direction-preserving lookup
+        sq = run_selection_and_quantification_audit()
+        self.assertTrue(sq["order_invariant_quantifiers"])
+        self.assertTrue(sq["unique_one_ambiguous"])
+        self.assertTrue(sq["role_direction_preserved"])
+
+        # 4. Logical integrity & autonomous causal intervention
+        lc = run_logical_and_causal_audit()
+        self.assertTrue(lc["logic_integrity_ok"])
+        self.assertTrue(lc["causal_underdetermined_detected"])
+        self.assertTrue(lc["causal_disjoint_ok"])
+
+        # 5. Domain-general behavioral diversity gain
+        dg = run_domain_general_diversity_audit()
+        self.assertTrue(dg["strictly_improved"])
+        self.assertEqual(dg["behavior_dedup_unique_behaviors"], 96)
+
 
 if __name__ == "__main__":
     unittest.main()

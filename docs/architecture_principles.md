@@ -81,6 +81,14 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Acquired requirement-transforming procedures & revision-aware guards:** `ReasoningProcedure` + `ApplicabilityGuard` autonomously derive inverse requirement transforms (e.g. `(g - s) / a` with `nonzero:a`), reject singularities (`a=0`), relax overrestrictive conditions (`nonzero:g`), select autonomously among 13 procedures with 12 distractors, and persist via JSON.
 - **Lazy index refresh:** Opt-in `ConsolidatingLearner(..., lazy_index=True)` cuts 12-generation promotion time by `−34.3%` (`1.639 → 1.076 ms`, `idx=0.0 ms`) with exact execution parity.
 
+## Cycle 58 Additions — Emergent Relational Intelligence (Experimental Findings)
+
+- **Operational definition:** *A relationship is a constraint or correspondence among distinguishable roles, operating under explicit conditions and supported by deduplicated evidence.* Connection adjacency alone never licenses inference.
+- **Encoding finding (Hypotheses A–D):** Prefer **B + D with C as a derived view** (typed addressable facts/tokens + acquired scoped `RelationPropertyRecord` data describing transitivity/symmetry/reflexivity/converse rights). Topology alone cannot distinguish identical chains with conflicting semantics (`alpha` vs `beta`).
+- **Logical & causal integrity:** Missing reverse/composed observations are `unknown`, never implicit `false`. An implication's unlicensed converse is `unknown`. Order-independent quantification (`ANY`, `ALL`, `UNIQUE_ONE` returning `ambiguous`) eliminates `rel_via`'s insertion-order defect.
+- **Domain-general behavioral diversity:** Skipping candidates with duplicate observed truth vectors lifts 3-var Boolean diversity from **`26/96 → 96/96` (`3.69×`)** without any Boolean-specific synthesis rules.
+
+
 
 
 

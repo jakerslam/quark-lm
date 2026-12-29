@@ -1,0 +1,164 @@
+{
+  "cycle": 58,
+  "identical_topology": {
+    "stage1_no_evidence_abstains": true,
+    "stage2_learned_properties": {
+      "rel:alpha": {
+        "relation_id": "rel:alpha",
+        "transitive": "supported",
+        "symmetric": "refuted",
+        "converse_licensed": "refuted",
+        "reflexive": "unknown",
+        "pos_trans": 3,
+        "neg_trans": 0,
+        "pos_sym": 0,
+        "neg_sym": 2,
+        "epistemic_status": "hypothesis",
+        "scope_note": "finite_sample_only"
+      },
+      "rel:beta": {
+        "relation_id": "rel:beta",
+        "transitive": "refuted",
+        "symmetric": "refuted",
+        "converse_licensed": "refuted",
+        "reflexive": "unknown",
+        "pos_trans": 0,
+        "neg_trans": 3,
+        "pos_sym": 0,
+        "neg_sym": 2,
+        "epistemic_status": "hypothesis",
+        "scope_note": "finite_sample_only"
+      },
+      "rel:gamma": {
+        "relation_id": "rel:gamma",
+        "transitive": "unknown",
+        "symmetric": "unknown",
+        "converse_licensed": "unknown",
+        "reflexive": "unknown",
+        "pos_trans": 0,
+        "neg_trans": 0,
+        "pos_sym": 0,
+        "neg_sym": 0,
+        "epistemic_status": "hypothesis",
+        "scope_note": "finite_sample_only"
+      }
+    },
+    "stage3_unseen_transfer": {
+      "alpha_R(x,z)": [
+        "true",
+        "learned_transitivity"
+      ],
+      "alpha_converse": [
+        "false",
+        "refuted_converse"
+      ],
+      "beta_R(x,z)": [
+        "false",
+        "refuted_transitivity"
+      ],
+      "beta_converse": [
+        "false",
+        "refuted_converse"
+      ],
+      "gamma_R(x,z)": [
+        "unknown",
+        "unverified_transitivity"
+      ],
+      "all_correct": true
+    },
+    "stage4_ablation_drop": {
+      "with_property": "true",
+      "without_property": "unknown",
+      "dropped_to_unknown": true
+    },
+    "stage5_topology_only_distinguishes": false,
+    "stage6_3hop_derived": true,
+    "evidence_dedup_ok": true
+  },
+  "cross_domain_invariant": {
+    "invariants": {
+      "ohms_law_I_vs_R": {
+        "monotonicity": "monotone_dec",
+        "product_constant": true,
+        "ratio_constant": false
+      },
+      "fraction_y_vs_x": {
+        "monotonicity": "monotone_dec",
+        "product_constant": true,
+        "ratio_constant": false
+      },
+      "travel_t_vs_s": {
+        "monotonicity": "monotone_dec",
+        "product_constant": true,
+        "ratio_constant": false
+      },
+      "neg_ctrl_linear": {
+        "monotonicity": "monotone_inc",
+        "product_constant": false,
+        "ratio_constant": true
+      },
+      "neg_ctrl_quadratic_signed": {
+        "monotonicity": "non_monotone",
+        "product_constant": false,
+        "ratio_constant": false
+      }
+    },
+    "discovered_cluster": [
+      "fraction_y_vs_x",
+      "ohms_law_I_vs_R",
+      "travel_t_vs_s"
+    ],
+    "all_3_positive_grouped_and_2_negatives_excluded": true,
+    "boyle_unseen_domain_pred": "4",
+    "boyle_transfer_ok": true,
+    "zero_boundary_rejected": true
+  },
+  "selection_and_quantification": {
+    "order_invariant_quantifiers": true,
+    "any_result": "true",
+    "all_result": "false",
+    "unique_one_ambiguous": true,
+    "who_contains_sugar": [
+      "cake"
+    ],
+    "what_sugar_contains": [
+      "sucrose"
+    ],
+    "lookup_10k_us": 0.25,
+    "role_direction_preserved": true
+  },
+  "logical_and_causal": {
+    "logic_forward_v_to_z": "true",
+    "logic_converse_z_to_v": "unknown",
+    "logic_integrity_ok": true,
+    "causal_consistent_from_obs": [
+      "Y=U",
+      "Y=X",
+      "Y=X_and_U",
+      "Y=X_or_U"
+    ],
+    "causal_underdetermined_detected": true,
+    "causal_chosen_intervention_U_doX": [
+      0,
+      1
+    ],
+    "causal_survivors_WorldA": [
+      "Y=X",
+      "Y=X_or_U"
+    ],
+    "causal_survivors_WorldB": [
+      "Y=U",
+      "Y=X_and_U"
+    ],
+    "causal_disjoint_ok": true,
+    "causal_rivals_still_pending_2nd_probe": true
+  },
+  "domain_general_diversity": {
+    "raw_emitted": 96,
+    "raw_unique_behaviors": 26,
+    "behavior_dedup_emitted": 96,
+    "behavior_dedup_unique_behaviors": 96,
+    "diversity_gain_ratio": 3.69,
+    "strictly_improved": true
+  }
+}
