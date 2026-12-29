@@ -1,0 +1,182 @@
+{
+ "acquired": {
+  "cold_ms": 2.307231999999999,
+  "aux_ms": 0.00851999999997588,
+  "rows": [
+   {
+    "id": "tok:rel:e1446c3280b93074142f",
+    "remove": false,
+    "delta_ms": 0.32821400000000267,
+    "warm_ms": 1.5929380000000037,
+    "rebuild_query_ms": 3.017286000000013,
+    "goals": 2
+   },
+   {
+    "id": "tok:rel:9e2c12da52fee63fa3e2",
+    "remove": false,
+    "delta_ms": 0.5613839999999755,
+    "warm_ms": 1.8951819999998634,
+    "rebuild_query_ms": 3.1723120000000335,
+    "goals": 2
+   },
+   {
+    "id": "tok:rel:be5497db255c30a373c8",
+    "remove": false,
+    "delta_ms": 0.260742999999934,
+    "warm_ms": 1.55318699999998,
+    "rebuild_query_ms": 3.4333709999999655,
+    "goals": 2
+   },
+   {
+    "id": "tok:rel:3650e2c42cb08ffae9a9",
+    "remove": false,
+    "delta_ms": 0.3096540000001369,
+    "warm_ms": 1.7196399999997993,
+    "rebuild_query_ms": 4.080314000000044,
+    "goals": 2
+   },
+   {
+    "id": "tok:rel:88c88c21445f1486f873",
+    "remove": false,
+    "delta_ms": 0.3042470000002595,
+    "warm_ms": 1.9191619999996874,
+    "rebuild_query_ms": 5.35055199999988,
+    "goals": 2
+   },
+   {
+    "id": "tok:rel:9b8814a74281991b2b0c",
+    "remove": false,
+    "delta_ms": 0.35554000000001906,
+    "warm_ms": 1.7068729999998595,
+    "rebuild_query_ms": 5.818293000000267,
+    "goals": 2
+   },
+   {
+    "id": "tok:rel:d5357a4ee2031bd19b4a",
+    "remove": false,
+    "delta_ms": 0.7377179999998589,
+    "warm_ms": 2.0261139999997795,
+    "rebuild_query_ms": 5.458627999999862,
+    "goals": 2
+   },
+   {
+    "id": "tok:rel:848c29a1693610671cbe",
+    "remove": false,
+    "delta_ms": 0.3364080000001195,
+    "warm_ms": 1.8802880000000641,
+    "rebuild_query_ms": 6.404939000000013,
+    "goals": 2
+   },
+   {
+    "id": "tok:rel:2119465bf00e2c448100",
+    "remove": false,
+    "delta_ms": 0.31100800000012896,
+    "warm_ms": 1.6371040000003632,
+    "rebuild_query_ms": 6.460862000000361,
+    "goals": 2
+   },
+   {
+    "id": "tok:rel:d77db2b5b36c51cca70f",
+    "remove": false,
+    "delta_ms": 0.3657940000002782,
+    "warm_ms": 1.7657669999998689,
+    "rebuild_query_ms": 6.925689000000148,
+    "goals": 2
+   },
+   {
+    "id": "tok:rel:666e3cb924b4358e74fa",
+    "remove": false,
+    "delta_ms": 0.401843000000099,
+    "warm_ms": 1.5651490000004742,
+    "rebuild_query_ms": 7.051975000000311,
+    "goals": 2
+   },
+   {
+    "id": "tok:rel:88a7df60874f12153920",
+    "remove": false,
+    "delta_ms": 0.4139479999998912,
+    "warm_ms": 1.649359000000004,
+    "rebuild_query_ms": 9.956266000000142,
+    "goals": 2
+   },
+   {
+    "id": "tok:rel:bd68131b23299bc575e2",
+    "remove": false,
+    "delta_ms": 0.5149659999997311,
+    "warm_ms": 1.7026280000000042,
+    "rebuild_query_ms": 9.124031000000286,
+    "goals": 2
+   },
+   {
+    "id": "tok:rel:4592f0108182c5ec6534",
+    "remove": false,
+    "delta_ms": 0.42471400000022186,
+    "warm_ms": 1.5676189999999224,
+    "rebuild_query_ms": 10.902984000000288,
+    "goals": 2
+   },
+   {
+    "id": "tok:rel:81eca819e1cf9ea95f78",
+    "remove": false,
+    "delta_ms": 0.48470799999995506,
+    "warm_ms": 4.863697000000684,
+    "rebuild_query_ms": 11.304493000000548,
+    "goals": 2
+   }
+  ]
+ },
+ "wide": {
+  "cold_ms": 2955.7686429999994,
+  "aux_ms": 26.849104000000807,
+  "rows": [
+   {
+    "id": "tok:z:001000",
+    "remove": false,
+    "delta_ms": 1.093218000001798,
+    "warm_ms": 107.25159500000154,
+    "rebuild_query_ms": 2416.800709999996,
+    "goals": 2
+   },
+   {
+    "id": "tok:z:001001",
+    "remove": false,
+    "delta_ms": 1.7115829999966081,
+    "warm_ms": 123.78631999999925,
+    "rebuild_query_ms": 2127.4295490000004,
+    "goals": 2
+   },
+   {
+    "id": "tok:z:001002",
+    "remove": false,
+    "delta_ms": 1.2554099999979371,
+    "warm_ms": 106.71884200000204,
+    "rebuild_query_ms": 2340.964552999998,
+    "goals": 2
+   },
+   {
+    "id": "tok:z:001003",
+    "remove": false,
+    "delta_ms": 0.9151889999920968,
+    "warm_ms": 158.114029999997,
+    "rebuild_query_ms": 2512.8885569999984,
+    "goals": 2
+   },
+   {
+    "id": "tok:z:001003",
+    "remove": true,
+    "delta_ms": 0.8132819999955245,
+    "warm_ms": 115.88507999999274,
+    "rebuild_query_ms": 2097.2126810000045,
+    "goals": 2
+   },
+   {
+    "id": "tok:z:001003",
+    "remove": false,
+    "delta_ms": 1.3887879999965662,
+    "warm_ms": 109.96356800000649,
+    "rebuild_query_ms": 1954.2167649999974,
+    "goals": 2
+   }
+  ]
+ }
+}

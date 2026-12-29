@@ -1,0 +1,1492 @@
+{
+ "cold_ms": {
+  "proof": 11.50031399999989,
+  "without_q": 6.750090999998974,
+  "syntax": 6.357948000000761,
+  "primary": 5.203817999999956,
+  "primary_q": 5.492944999999963,
+  "endpoints": 8.102968000000146
+ },
+ "acquired": [
+  {
+   "word": "+-",
+   "tid": "tok:rel:e1446c3280b93074142f",
+   "exact": true,
+   "errors": 0,
+   "status": "promoted"
+  },
+  {
+   "word": "-+",
+   "tid": "tok:rel:9e2c12da52fee63fa3e2",
+   "exact": true,
+   "errors": 0,
+   "status": "promoted"
+  },
+  {
+   "word": "--",
+   "tid": "tok:rel:be5497db255c30a373c8",
+   "exact": true,
+   "errors": 0,
+   "status": "promoted"
+  },
+  {
+   "word": "++-",
+   "tid": "tok:rel:3650e2c42cb08ffae9a9",
+   "exact": true,
+   "errors": 0,
+   "status": "promoted"
+  },
+  {
+   "word": "+--",
+   "tid": "tok:rel:88c88c21445f1486f873",
+   "exact": true,
+   "errors": 0,
+   "status": "promoted"
+  },
+  {
+   "word": "-++",
+   "tid": "tok:rel:9b8814a74281991b2b0c",
+   "exact": true,
+   "errors": 0,
+   "status": "promoted"
+  },
+  {
+   "word": "-+-",
+   "tid": "tok:rel:d5357a4ee2031bd19b4a",
+   "exact": true,
+   "errors": 0,
+   "status": "promoted"
+  },
+  {
+   "word": "--+",
+   "tid": "tok:rel:848c29a1693610671cbe",
+   "exact": true,
+   "errors": 0,
+   "status": "promoted"
+  },
+  {
+   "word": "---",
+   "tid": "tok:rel:2119465bf00e2c448100",
+   "exact": true,
+   "errors": 0,
+   "status": "promoted"
+  },
+  {
+   "word": "+-+-",
+   "tid": "tok:rel:d77db2b5b36c51cca70f",
+   "exact": true,
+   "errors": 0,
+   "status": "promoted"
+  },
+  {
+   "word": "-++-",
+   "tid": "tok:rel:666e3cb924b4358e74fa",
+   "exact": true,
+   "errors": 0,
+   "status": "promoted"
+  },
+  {
+   "word": "-+-+",
+   "tid": "tok:rel:88a7df60874f12153920",
+   "exact": true,
+   "errors": 0,
+   "status": "promoted"
+  },
+  {
+   "word": "-+--",
+   "tid": "tok:rel:bd68131b23299bc575e2",
+   "exact": true,
+   "errors": 0,
+   "status": "promoted"
+  },
+  {
+   "word": "--+-",
+   "tid": "tok:rel:4592f0108182c5ec6534",
+   "exact": true,
+   "errors": 0,
+   "status": "promoted"
+  },
+  {
+   "word": "----",
+   "tid": "tok:rel:81eca819e1cf9ea95f78",
+   "exact": true,
+   "errors": 0,
+   "status": "promoted"
+  }
+ ],
+ "discovery_ms": 2694.9136660000004,
+ "calls": 128,
+ "verified": 29,
+ "secondary": [
+  "-+",
+  "--",
+  "-++",
+  "-+-",
+  "--+",
+  "---",
+  "-++-",
+  "-+-+",
+  "-+--",
+  "--+-",
+  "----"
+ ],
+ "directly_verified": [
+  "-+",
+  "--",
+  "-++",
+  "-+-",
+  "--+",
+  "---",
+  "-++-",
+  "-+-+",
+  "-+--",
+  "--+-",
+  "----"
+ ],
+ "runs": {
+  "True": {
+   "answer": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "exhaustive": 23,
+   "arms": {
+    "proof": {
+     "atoms_excluded_by_prereq": 28,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 16,
+     "candidate_exams": 1,
+     "ms": [
+      3.239698000000317,
+      2.788531000000148,
+      2.7485790000000634,
+      2.95699599999989,
+      3.235802000000149
+     ]
+    },
+    "without_q": {
+     "atoms_excluded_by_prereq": 28,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 15,
+     "candidate_exams": 1,
+     "ms": [
+      3.1030450000007477,
+      2.5571549999995113,
+      2.51360300000033,
+      2.781003000000055,
+      3.1233339999989767
+     ]
+    },
+    "syntax": {
+     "atoms_excluded_by_prereq": 28,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 16,
+     "candidate_exams": 1,
+     "ms": [
+      2.8801629999998113,
+      2.426991000000271,
+      2.712217000000237,
+      2.7017789999990782,
+      3.2073600000003353
+     ]
+    },
+    "primary": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 22,
+     "prereqs_evaluated": 1,
+     "candidate_exams": 1,
+     "ms": [
+      2.9507099999991624,
+      2.5947329999999056,
+      2.882790999999088,
+      2.679988000000776,
+      2.81120699999974
+     ]
+    },
+    "primary_q": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 21,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      2.939723999999842,
+      2.6550900000002002,
+      2.857867000000624,
+      2.5401319999991756,
+      2.946925000000192
+     ]
+    },
+    "endpoints": {
+     "atoms_excluded_by_prereq": 28,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 7,
+     "candidate_exams": 1,
+     "ms": [
+      2.4959829999997964,
+      2.092153999999937,
+      1.977231999999276,
+      1.8133719999996174,
+      2.0814810000010766
+     ]
+    }
+   }
+  },
+  "False": {
+   "answer": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "exhaustive": 23,
+   "arms": {
+    "proof": {
+     "atoms_excluded_by_prereq": 31,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 5,
+     "candidate_exams": 1,
+     "ms": [
+      7.118577999999616,
+      11.658226999999897,
+      1.997695999998541,
+      1.0646789999991597,
+      1.24666199999956
+     ]
+    },
+    "without_q": {
+     "atoms_excluded_by_prereq": 29,
+     "atoms_evaluated_on_pos": 8,
+     "prereqs_evaluated": 14,
+     "candidate_exams": 1,
+     "ms": [
+      1.4880689999999959,
+      1.2613589999991746,
+      1.9217520000001969,
+      1.5267379999995683,
+      1.3797519999998258
+     ]
+    },
+    "syntax": {
+     "atoms_excluded_by_prereq": 30,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 16,
+     "candidate_exams": 1,
+     "ms": [
+      5.300764000000527,
+      8.468433999999434,
+      1.359059000000343,
+      1.6667300000008254,
+      1.1530159999992975
+     ]
+    },
+    "primary": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 22,
+     "prereqs_evaluated": 1,
+     "candidate_exams": 1,
+     "ms": [
+      1.2157749999987573,
+      6.186630999999579,
+      1.3316949999998542,
+      1.4868720000004032,
+      1.2690069999989646
+     ]
+    },
+    "primary_q": {
+     "atoms_excluded_by_prereq": 12,
+     "atoms_evaluated_on_pos": 21,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      1.6521650000004229,
+      6.338958000000275,
+      1.5008649999999761,
+      1.4387479999995776,
+      1.3103580000006332
+     ]
+    },
+    "endpoints": {
+     "atoms_excluded_by_prereq": 31,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      0.969438000000082,
+      6.448104000000058,
+      1.182599000000664,
+      1.1374009999999544,
+      0.922577999999703
+     ]
+    }
+   }
+  },
+  "True-1": {
+   "answer": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "exhaustive": 23,
+   "arms": {
+    "proof": {
+     "atoms_excluded_by_prereq": 24,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 16,
+     "candidate_exams": 1,
+     "ms": [
+      3.9646099999999933,
+      4.9574450000009165,
+      3.7764390000002095,
+      4.4347829999996975,
+      5.981380000000172
+     ]
+    },
+    "without_q": {
+     "atoms_excluded_by_prereq": 24,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 15,
+     "candidate_exams": 1,
+     "ms": [
+      4.280738000000383,
+      4.174062999999478,
+      3.551805000000968,
+      3.8788499999991473,
+      4.569569999999658
+     ]
+    },
+    "syntax": {
+     "atoms_excluded_by_prereq": 24,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 16,
+     "candidate_exams": 1,
+     "ms": [
+      6.850419000000329,
+      4.3959670000003825,
+      3.456310000000485,
+      3.8147680000001856,
+      4.690714999999727
+     ]
+    },
+    "primary": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 22,
+     "prereqs_evaluated": 1,
+     "candidate_exams": 1,
+     "ms": [
+      3.8751320000001215,
+      4.072659999999814,
+      3.9081770000002507,
+      4.8997950000002675,
+      4.854812000000493
+     ]
+    },
+    "primary_q": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 21,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      3.8880269999999655,
+      3.936562999999296,
+      4.057612999999947,
+      4.081617999999253,
+      3.9942049999999654
+     ]
+    },
+    "endpoints": {
+     "atoms_excluded_by_prereq": 24,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 7,
+     "candidate_exams": 1,
+     "ms": [
+      3.072758000000249,
+      3.460562000000209,
+      2.891805000000204,
+      3.2302669999999125,
+      4.534185999999863
+     ]
+    }
+   }
+  },
+  "True-2": {
+   "answer": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "exhaustive": 23,
+   "arms": {
+    "proof": {
+     "atoms_excluded_by_prereq": 22,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 18,
+     "candidate_exams": 1,
+     "ms": [
+      4.684766000000309,
+      5.555215999999746,
+      5.012277999999242,
+      4.596822000001339,
+      5.185526999999638
+     ]
+    },
+    "without_q": {
+     "atoms_excluded_by_prereq": 22,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 17,
+     "candidate_exams": 1,
+     "ms": [
+      4.821649999999863,
+      5.475638000000799,
+      5.437737000000197,
+      4.992920000000595,
+      5.31796199999917
+     ]
+    },
+    "syntax": {
+     "atoms_excluded_by_prereq": 22,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 16,
+     "candidate_exams": 1,
+     "ms": [
+      4.404775000000882,
+      4.633012000000235,
+      4.364401999999245,
+      4.217096000000311,
+      5.089699999999539
+     ]
+    },
+    "primary": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 22,
+     "prereqs_evaluated": 1,
+     "candidate_exams": 1,
+     "ms": [
+      4.445802000000185,
+      4.794844000000921,
+      4.248129000000517,
+      4.2458770000002914,
+      4.632045999999718
+     ]
+    },
+    "primary_q": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 21,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      4.439069000000018,
+      4.8276599999999235,
+      4.202535999999782,
+      4.04587199999969,
+      4.319507000000158
+     ]
+    },
+    "endpoints": {
+     "atoms_excluded_by_prereq": 22,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 18,
+     "candidate_exams": 1,
+     "ms": [
+      4.655994000000646,
+      4.259414000000106,
+      5.0057389999992665,
+      4.577078999999685,
+      5.198561000000154
+     ]
+    }
+   }
+  },
+  "True-3": {
+   "answer": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "exhaustive": 23,
+   "arms": {
+    "proof": {
+     "atoms_excluded_by_prereq": 28,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 16,
+     "candidate_exams": 1,
+     "ms": [
+      3.822704999999587,
+      2.4767910000000484,
+      2.590049999999792,
+      2.4029969999992318,
+      2.903951999999663
+     ]
+    },
+    "without_q": {
+     "atoms_excluded_by_prereq": 28,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 15,
+     "candidate_exams": 1,
+     "ms": [
+      2.6542899999994916,
+      2.917461999999432,
+      2.6656910000001517,
+      3.4189219999998386,
+      2.561641000000236
+     ]
+    },
+    "syntax": {
+     "atoms_excluded_by_prereq": 28,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 16,
+     "candidate_exams": 1,
+     "ms": [
+      2.4413480000011987,
+      2.7003829999994196,
+      2.7493350000004284,
+      3.23566000000028,
+      2.274477000000843
+     ]
+    },
+    "primary": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 22,
+     "prereqs_evaluated": 1,
+     "candidate_exams": 1,
+     "ms": [
+      2.801107000000229,
+      2.429087999999865,
+      2.9896200000002864,
+      3.6756659999991825,
+      2.567559000000074
+     ]
+    },
+    "primary_q": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 21,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      2.8263029999998253,
+      2.2778870000001916,
+      3.0390619999998307,
+      2.9781169999996564,
+      2.4841990000004444
+     ]
+    },
+    "endpoints": {
+     "atoms_excluded_by_prereq": 28,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 7,
+     "candidate_exams": 1,
+     "ms": [
+      2.737924000000021,
+      2.0363939999997456,
+      4.391130999999405,
+      2.1095619999996416,
+      1.872562000000471
+     ]
+    }
+   }
+  },
+  "True-4": {
+   "answer": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "exhaustive": 23,
+   "arms": {
+    "proof": {
+     "atoms_excluded_by_prereq": 10,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 18,
+     "candidate_exams": 1,
+     "ms": [
+      7.399193999999625,
+      7.20313299999998,
+      7.602190000000519,
+      7.246519999999691,
+      7.285283000000163
+     ]
+    },
+    "without_q": {
+     "atoms_excluded_by_prereq": 10,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 17,
+     "candidate_exams": 1,
+     "ms": [
+      7.222092000000885,
+      11.010477999999239,
+      7.461326999999983,
+      7.461645000000317,
+      7.371119999999792
+     ]
+    },
+    "syntax": {
+     "atoms_excluded_by_prereq": 10,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 16,
+     "candidate_exams": 1,
+     "ms": [
+      7.3443459999998595,
+      143.27496800000063,
+      7.704294000000118,
+      11.25991999999951,
+      7.118319000000156
+     ]
+    },
+    "primary": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 22,
+     "prereqs_evaluated": 1,
+     "candidate_exams": 1,
+     "ms": [
+      8.280965000000833,
+      6.297160999999505,
+      7.3344609999994645,
+      6.584051000000727,
+      6.128466000000117
+     ]
+    },
+    "primary_q": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 21,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      8.396639999999934,
+      6.671715999999833,
+      7.008166999999048,
+      6.517512000000352,
+      6.515476999999919
+     ]
+    },
+    "endpoints": {
+     "atoms_excluded_by_prereq": 10,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 18,
+     "candidate_exams": 1,
+     "ms": [
+      7.349744000000101,
+      7.570730999999796,
+      6.428146999999626,
+      6.487387000000126,
+      8.32952800000021
+     ]
+    }
+   }
+  },
+  "True-5": {
+   "answer": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "exhaustive": 23,
+   "arms": {
+    "proof": {
+     "atoms_excluded_by_prereq": 24,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 16,
+     "candidate_exams": 1,
+     "ms": [
+      3.2912310000001526,
+      3.3895030000003317,
+      3.238658000000214,
+      3.2976030000008905,
+      3.292221000000609
+     ]
+    },
+    "without_q": {
+     "atoms_excluded_by_prereq": 24,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 15,
+     "candidate_exams": 1,
+     "ms": [
+      3.509933999999703,
+      3.669955999999729,
+      3.065842999999404,
+      3.2631800000008298,
+      3.042153999999755
+     ]
+    },
+    "syntax": {
+     "atoms_excluded_by_prereq": 24,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 16,
+     "candidate_exams": 1,
+     "ms": [
+      3.528244000000086,
+      3.530621999999312,
+      3.1960959999996703,
+      3.1010710000009567,
+      3.100920999999289
+     ]
+    },
+    "primary": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 22,
+     "prereqs_evaluated": 1,
+     "candidate_exams": 1,
+     "ms": [
+      6.328465999999025,
+      6.4891860000007,
+      2.9887750000007145,
+      2.9247359999990294,
+      3.0753480000003037
+     ]
+    },
+    "primary_q": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 21,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      4.7569320000002335,
+      4.3874589999995806,
+      3.2994109999999637,
+      2.960866000000351,
+      3.1734150000002046
+     ]
+    },
+    "endpoints": {
+     "atoms_excluded_by_prereq": 24,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 7,
+     "candidate_exams": 1,
+     "ms": [
+      3.3411059999998542,
+      3.161004000000503,
+      3.0181360000005952,
+      2.802940999999919,
+      3.4817579999989903
+     ]
+    }
+   }
+  },
+  "True-6": {
+   "answer": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "exhaustive": 23,
+   "arms": {
+    "proof": {
+     "atoms_excluded_by_prereq": 26,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 16,
+     "candidate_exams": 1,
+     "ms": [
+      2.7077220000001034,
+      2.466215999999804,
+      2.83444099999997,
+      3.0145030000003317,
+      2.9306440000000293
+     ]
+    },
+    "without_q": {
+     "atoms_excluded_by_prereq": 26,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 15,
+     "candidate_exams": 1,
+     "ms": [
+      2.6651399999991554,
+      2.6946379999990313,
+      2.5223019999993994,
+      2.7357069999989108,
+      2.8566439999995055
+     ]
+    },
+    "syntax": {
+     "atoms_excluded_by_prereq": 26,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 16,
+     "candidate_exams": 1,
+     "ms": [
+      3.323852999999872,
+      2.7620679999999993,
+      2.624652999999853,
+      2.733604999999443,
+      2.7570819999991727
+     ]
+    },
+    "primary": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 22,
+     "prereqs_evaluated": 1,
+     "candidate_exams": 1,
+     "ms": [
+      2.8399469999994835,
+      2.3927209999992556,
+      3.739574999999604,
+      2.7216860000007728,
+      2.7907739999991463
+     ]
+    },
+    "primary_q": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 21,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      2.4079099999999016,
+      2.4064410000009957,
+      3.1413129999991725,
+      3.1312479999996867,
+      2.6990740000001097
+     ]
+    },
+    "endpoints": {
+     "atoms_excluded_by_prereq": 26,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 7,
+     "candidate_exams": 1,
+     "ms": [
+      2.421024000000216,
+      2.500374000001102,
+      2.504124000000047,
+      2.7525919999998223,
+      2.3819800000001123
+     ]
+    }
+   }
+  },
+  "True-7": {
+   "answer": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "exhaustive": 23,
+   "arms": {
+    "proof": {
+     "atoms_excluded_by_prereq": 26,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 16,
+     "candidate_exams": 1,
+     "ms": [
+      2.7638910000005126,
+      2.9461920000003374,
+      3.0886619999992035,
+      2.6702470000000176,
+      2.5651840000000448
+     ]
+    },
+    "without_q": {
+     "atoms_excluded_by_prereq": 26,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 15,
+     "candidate_exams": 1,
+     "ms": [
+      2.9125480000002426,
+      2.6703740000002654,
+      2.7014849999986836,
+      2.7459609999996246,
+      2.887533000000076
+     ]
+    },
+    "syntax": {
+     "atoms_excluded_by_prereq": 26,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 16,
+     "candidate_exams": 1,
+     "ms": [
+      3.101397000000361,
+      2.7961599999998725,
+      2.7421070000000327,
+      3.069029999999657,
+      2.9045200000000477
+     ]
+    },
+    "primary": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 22,
+     "prereqs_evaluated": 1,
+     "candidate_exams": 1,
+     "ms": [
+      3.5817010000000664,
+      2.6674949999996898,
+      2.890397000000121,
+      2.869542999999794,
+      2.7186369999999442
+     ]
+    },
+    "primary_q": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 21,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      3.04047300000002,
+      2.4529640000000654,
+      2.7801110000000335,
+      2.957820999999967,
+      3.4209200000004785
+     ]
+    },
+    "endpoints": {
+     "atoms_excluded_by_prereq": 26,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 7,
+     "candidate_exams": 1,
+     "ms": [
+      2.569195000000036,
+      2.3519130000004225,
+      2.6686540000000605,
+      2.6089560000000347,
+      2.897247000000789
+     ]
+    }
+   }
+  },
+  "False-1": {
+   "answer": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "exhaustive": 23,
+   "arms": {
+    "proof": {
+     "atoms_excluded_by_prereq": 31,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 5,
+     "candidate_exams": 1,
+     "ms": [
+      1.316791000000194,
+      1.4693940000006478,
+      1.4307079999998678,
+      1.750267000000349,
+      1.4665549999999712
+     ]
+    },
+    "without_q": {
+     "atoms_excluded_by_prereq": 29,
+     "atoms_evaluated_on_pos": 8,
+     "prereqs_evaluated": 14,
+     "candidate_exams": 1,
+     "ms": [
+      1.4163659999994707,
+      1.6758499999996275,
+      1.5447239999994054,
+      1.8249000000005253,
+      1.839919000000009
+     ]
+    },
+    "syntax": {
+     "atoms_excluded_by_prereq": 30,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 16,
+     "candidate_exams": 1,
+     "ms": [
+      1.712045000001126,
+      1.9153839999999036,
+      1.3882560000001831,
+      1.5982909999993353,
+      1.566726000000017
+     ]
+    },
+    "primary": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 22,
+     "prereqs_evaluated": 1,
+     "candidate_exams": 1,
+     "ms": [
+      2.274764000000687,
+      1.8806979999999385,
+      1.5995260000008784,
+      1.510098000000653,
+      1.4509690000004412
+     ]
+    },
+    "primary_q": {
+     "atoms_excluded_by_prereq": 12,
+     "atoms_evaluated_on_pos": 21,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      1.7022859999997308,
+      1.847046999999293,
+      1.4896570000000793,
+      1.445679000000382,
+      1.6094870000006267
+     ]
+    },
+    "endpoints": {
+     "atoms_excluded_by_prereq": 31,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      1.0370080000002417,
+      1.0924589999995078,
+      1.4753989999990154,
+      0.960505999999441,
+      1.0894539999999324
+     ]
+    }
+   }
+  },
+  "False-2": {
+   "answer": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "exhaustive": 23,
+   "arms": {
+    "proof": {
+     "atoms_excluded_by_prereq": 31,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 5,
+     "candidate_exams": 1,
+     "ms": [
+      1.1870980000003328,
+      2.4906479999999647,
+      1.1460379999998622,
+      1.4650979999996707,
+      1.232653000000937
+     ]
+    },
+    "without_q": {
+     "atoms_excluded_by_prereq": 29,
+     "atoms_evaluated_on_pos": 8,
+     "prereqs_evaluated": 14,
+     "candidate_exams": 1,
+     "ms": [
+      1.3454510000010487,
+      4.579075999999986,
+      5.51459800000066,
+      1.2702680000002147,
+      1.9765609999994922
+     ]
+    },
+    "syntax": {
+     "atoms_excluded_by_prereq": 30,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 16,
+     "candidate_exams": 1,
+     "ms": [
+      1.3140590000002703,
+      2.2295469999999113,
+      2.9583070000007865,
+      3.524978999999803,
+      1.4512839999997595
+     ]
+    },
+    "primary": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 22,
+     "prereqs_evaluated": 1,
+     "candidate_exams": 1,
+     "ms": [
+      1.3580429999992703,
+      2.507545000000391,
+      3.0245379999996658,
+      1.5603089999995063,
+      1.3652019999999538
+     ]
+    },
+    "primary_q": {
+     "atoms_excluded_by_prereq": 12,
+     "atoms_evaluated_on_pos": 21,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      1.485120000000279,
+      1.5952449999995224,
+      2.6960860000008324,
+      2.8132550000000265,
+      1.8186459999988074
+     ]
+    },
+    "endpoints": {
+     "atoms_excluded_by_prereq": 31,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      3.1621329999998125,
+      1.8211729999993622,
+      3.388286999999764,
+      1.741635000000315,
+      1.1960100000005696
+     ]
+    }
+   }
+  },
+  "False-3": {
+   "answer": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "exhaustive": 23,
+   "arms": {
+    "proof": {
+     "atoms_excluded_by_prereq": 31,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 5,
+     "candidate_exams": 1,
+     "ms": [
+      1.5529829999995854,
+      1.7814579999994749,
+      1.3022920000003069,
+      1.8036980000006224,
+      2.025963999999476
+     ]
+    },
+    "without_q": {
+     "atoms_excluded_by_prereq": 29,
+     "atoms_evaluated_on_pos": 8,
+     "prereqs_evaluated": 14,
+     "candidate_exams": 1,
+     "ms": [
+      2.1311020000002827,
+      1.547048999999788,
+      1.5327300000008108,
+      1.6617710000009538,
+      1.5392639999990934
+     ]
+    },
+    "syntax": {
+     "atoms_excluded_by_prereq": 30,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 16,
+     "candidate_exams": 1,
+     "ms": [
+      1.5723369999996066,
+      1.4666999999999462,
+      1.4678299999995943,
+      1.799659000000247,
+      1.6053010000005088
+     ]
+    },
+    "primary": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 22,
+     "prereqs_evaluated": 1,
+     "candidate_exams": 1,
+     "ms": [
+      1.8317970000007335,
+      2.398261000000275,
+      1.4222620000009556,
+      1.6440769999999247,
+      1.4747819999993226
+     ]
+    },
+    "primary_q": {
+     "atoms_excluded_by_prereq": 12,
+     "atoms_evaluated_on_pos": 21,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      1.806883000000198,
+      1.3598179999999047,
+      1.780439999999544,
+      1.560487999999168,
+      1.8105240000004414
+     ]
+    },
+    "endpoints": {
+     "atoms_excluded_by_prereq": 31,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      1.3613540000005742,
+      1.2301109999998516,
+      1.0383600000004662,
+      1.0555300000005445,
+      1.479616999999962
+     ]
+    }
+   }
+  },
+  "False-4": {
+   "answer": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "exhaustive": 23,
+   "arms": {
+    "proof": {
+     "atoms_excluded_by_prereq": 31,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 5,
+     "candidate_exams": 1,
+     "ms": [
+      1.4879009999995105,
+      1.1829029999998966,
+      1.1199150000002192,
+      1.3398170000000391,
+      1.0313200000000506
+     ]
+    },
+    "without_q": {
+     "atoms_excluded_by_prereq": 29,
+     "atoms_evaluated_on_pos": 8,
+     "prereqs_evaluated": 14,
+     "candidate_exams": 1,
+     "ms": [
+      1.3360700000002907,
+      1.5829619999994975,
+      2.512858000000051,
+      1.520622000000003,
+      1.1259889999992083
+     ]
+    },
+    "syntax": {
+     "atoms_excluded_by_prereq": 30,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 16,
+     "candidate_exams": 1,
+     "ms": [
+      1.3951560000004974,
+      1.5386340000004566,
+      1.266950000000179,
+      1.2909359999994194,
+      1.2112370000004375
+     ]
+    },
+    "primary": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 22,
+     "prereqs_evaluated": 1,
+     "candidate_exams": 1,
+     "ms": [
+      1.4716859999998633,
+      1.4060490000001664,
+      1.2014110000000073,
+      1.4162459999997736,
+      1.1454750000002605
+     ]
+    },
+    "primary_q": {
+     "atoms_excluded_by_prereq": 12,
+     "atoms_evaluated_on_pos": 21,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      1.7019290000007459,
+      2.0687950000001365,
+      1.457300999999461,
+      1.187087000000247,
+      1.3676890000006097
+     ]
+    },
+    "endpoints": {
+     "atoms_excluded_by_prereq": 31,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      1.0771319999994375,
+      1.091124000000491,
+      1.0975379999990764,
+      1.0167550000005576,
+      1.1231460000008155
+     ]
+    }
+   }
+  },
+  "False-5": {
+   "answer": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "exhaustive": 23,
+   "arms": {
+    "proof": {
+     "atoms_excluded_by_prereq": 31,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 5,
+     "candidate_exams": 1,
+     "ms": [
+      1.1716219999989335,
+      1.4254960000007486,
+      1.312898999999561,
+      1.3264980000003561,
+      1.1781660000006013
+     ]
+    },
+    "without_q": {
+     "atoms_excluded_by_prereq": 29,
+     "atoms_evaluated_on_pos": 8,
+     "prereqs_evaluated": 14,
+     "candidate_exams": 1,
+     "ms": [
+      1.2666210000006686,
+      1.4773370000002615,
+      1.713937000000442,
+      1.3553529999999228,
+      1.6580170000006547
+     ]
+    },
+    "syntax": {
+     "atoms_excluded_by_prereq": 30,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 16,
+     "candidate_exams": 1,
+     "ms": [
+      1.1811980000002222,
+      1.2476060000008147,
+      1.2619620000004943,
+      1.1921169999995982,
+      1.2612290000006396
+     ]
+    },
+    "primary": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 22,
+     "prereqs_evaluated": 1,
+     "candidate_exams": 1,
+     "ms": [
+      1.1379440000000614,
+      1.493429000001015,
+      1.5262849999990067,
+      1.211674999999559,
+      1.4699340000006487
+     ]
+    },
+    "primary_q": {
+     "atoms_excluded_by_prereq": 12,
+     "atoms_evaluated_on_pos": 21,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      1.2634060000000318,
+      1.1778449999992517,
+      1.404497999999876,
+      1.3474659999992582,
+      2.4681310000005396
+     ]
+    },
+    "endpoints": {
+     "atoms_excluded_by_prereq": 31,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      0.9268739999997706,
+      0.988591000001179,
+      1.3431229999996503,
+      1.1139899999989211,
+      1.1488119999994524
+     ]
+    }
+   }
+  },
+  "False-6": {
+   "answer": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "exhaustive": 23,
+   "arms": {
+    "proof": {
+     "atoms_excluded_by_prereq": 31,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 5,
+     "candidate_exams": 1,
+     "ms": [
+      1.3562160000001313,
+      1.1887120000001232,
+      1.1100209999995059,
+      1.1103689999999915,
+      1.1165740000005826
+     ]
+    },
+    "without_q": {
+     "atoms_excluded_by_prereq": 29,
+     "atoms_evaluated_on_pos": 8,
+     "prereqs_evaluated": 14,
+     "candidate_exams": 1,
+     "ms": [
+      1.1895720000002257,
+      1.5298210000000836,
+      1.4645439999994778,
+      1.4082180000004882,
+      2.2766340000007403
+     ]
+    },
+    "syntax": {
+     "atoms_excluded_by_prereq": 30,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 16,
+     "candidate_exams": 1,
+     "ms": [
+      1.2864919999992708,
+      1.400328000000627,
+      1.418908999999985,
+      1.4090910000004442,
+      1.5968349999993734
+     ]
+    },
+    "primary": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 22,
+     "prereqs_evaluated": 1,
+     "candidate_exams": 1,
+     "ms": [
+      1.4170640000002095,
+      1.2228759999998147,
+      1.419398000000001,
+      1.6769060000005993,
+      1.2758110000004308
+     ]
+    },
+    "primary_q": {
+     "atoms_excluded_by_prereq": 12,
+     "atoms_evaluated_on_pos": 21,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      1.230939999999464,
+      1.172287000000324,
+      1.604725000000144,
+      1.5775489999996353,
+      1.4909710000001724
+     ]
+    },
+    "endpoints": {
+     "atoms_excluded_by_prereq": 31,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      0.949055000000044,
+      0.9539879999992991,
+      1.0701659999995172,
+      1.155268999999862,
+      0.9631089999993492
+     ]
+    }
+   }
+  },
+  "False-7": {
+   "answer": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "exhaustive": 23,
+   "arms": {
+    "proof": {
+     "atoms_excluded_by_prereq": 31,
+     "atoms_evaluated_on_pos": 6,
+     "prereqs_evaluated": 5,
+     "candidate_exams": 1,
+     "ms": [
+      2.1069509999997535,
+      1.315944999999374,
+      1.798384000000624,
+      1.4892339999996693,
+      1.5486439999995127
+     ]
+    },
+    "without_q": {
+     "atoms_excluded_by_prereq": 29,
+     "atoms_evaluated_on_pos": 8,
+     "prereqs_evaluated": 14,
+     "candidate_exams": 1,
+     "ms": [
+      2.0753440000007686,
+      1.8166019999998753,
+      1.7950100000007296,
+      1.710268000000724,
+      1.6440779999993538
+     ]
+    },
+    "syntax": {
+     "atoms_excluded_by_prereq": 30,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 16,
+     "candidate_exams": 1,
+     "ms": [
+      1.800995000000512,
+      1.8770030000005136,
+      1.7373610000004192,
+      1.6572220000007292,
+      1.5327540000016597
+     ]
+    },
+    "primary": {
+     "atoms_excluded_by_prereq": 0,
+     "atoms_evaluated_on_pos": 22,
+     "prereqs_evaluated": 1,
+     "candidate_exams": 1,
+     "ms": [
+      1.6633230000006733,
+      2.2497999999995955,
+      1.7325140000011743,
+      1.4622840000001815,
+      1.95011599999998
+     ]
+    },
+    "primary_q": {
+     "atoms_excluded_by_prereq": 12,
+     "atoms_evaluated_on_pos": 21,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      1.5501600000006874,
+      1.831714999999349,
+      1.5791680000011183,
+      1.7879130000010264,
+      1.6585990000012316
+     ]
+    },
+    "endpoints": {
+     "atoms_excluded_by_prereq": 31,
+     "atoms_evaluated_on_pos": 7,
+     "prereqs_evaluated": 2,
+     "candidate_exams": 1,
+     "ms": [
+      1.1667010000001028,
+      1.2008859999996275,
+      1.1363490000012462,
+      0.9881109999996625,
+      1.0131589999991775
+     ]
+    }
+   }
+  }
+ }
+}
