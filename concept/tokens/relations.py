@@ -120,17 +120,34 @@ def _rel_ast_size(e: E) -> int:
     return 1 + sum(_rel_ast_size(a) for a in e.args if isinstance(a, E))
 
 
-def reassoc_proof_transform(premise: E, direction: str) -> tuple[E, list[ProofStep]]:
-    """Apply a proof-producing associative regrouping using ONLY existing `verify_proof()` axioms.
+ATOMIC_STRATEGY_OPS: tuple[str, ...] = (
+    "identity", "reassoc_left", "reassoc_right", "inter_proj_l", "inter_proj_r",
+)
 
-    Directions: `"identity" | "reassoc_left" | "reassoc_right"`.
+
+def reassoc_proof_transform(premise: E, direction: str) -> tuple[E, list[ProofStep]]:
+    """Apply a single proof-producing transformation using ONLY existing `verify_proof()` axioms.
+
+    Supported atomic ops: `"identity" | "reassoc_left" | "reassoc_right" | "inter_proj_l" | "inter_proj_r"`.
     Always returns `(transformed_premise, prefix_steps)` where `prefix_steps` starts from `premise`.
     """
     steps: list[ProofStep] = [ProofStep("PREMISE", premise)]
-    if direction == "identity" or premise.op != "SUBSET" or premise.args[1].op != "COMP":
+    if direction == "identity" or premise.op != "SUBSET":
         return premise, steps
     lhs = premise.args[0]
     term = premise.args[1]
+    if direction == "inter_proj_l" and term.op == "INTER":
+        nxt = term.args[0]
+        steps.append(ProofStep("INTER_LE_L", E("SUBSET", (term, nxt))))
+        steps.append(ProofStep("TRANS", E("SUBSET", (lhs, nxt)), (0, 1)))
+        return steps[-1].conclusion, steps
+    if direction == "inter_proj_r" and term.op == "INTER":
+        nxt = term.args[1]
+        steps.append(ProofStep("INTER_LE_R", E("SUBSET", (term, nxt))))
+        steps.append(ProofStep("TRANS", E("SUBSET", (lhs, nxt)), (0, 1)))
+        return steps[-1].conclusion, steps
+    if term.op != "COMP":
+        return premise, steps
     if direction == "reassoc_left":
         # COMP_ASSOC_R2L exposes the rightmost/trailing factor of a COMP chain.
         while term.op == "COMP" and term.args[1].op == "COMP":
@@ -152,6 +169,101 @@ def reassoc_proof_transform(premise: E, direction: str) -> tuple[E, list[ProofSt
             steps.append(ProofStep("TRANS", E("SUBSET", (lhs, nxt)), (i - 1, i)))
             term = nxt
     return steps[-1].conclusion, steps
+
+
+def goal_conditioned_reassoc_direction(goal: E) -> str:
+    """Strong conventional baseline: inspect goal TOP placement directly (zero training!)."""
+    if goal.op == "SUBSET" and len(goal.args) == 2 and goal.args[1].op == "COMP":
+        if goal.args[1].args[0].op == "TOP":
+            return "reassoc_left"
+    return "identity"
+
+
+def apply_strategy_seq(premise: E, ops: tuple[str, ...]) -> tuple[E, list[ProofStep]]:
+    """Compose a sequence of proof-producing atomic ops into one valid prefix proof."""
+    cur = premise
+    full: list[ProofStep] = [ProofStep("PREMISE", premise)]
+    for op in ops:
+        nxt, stps = reassoc_proof_transform(cur, op)
+        if nxt == cur:
+            continue
+        offset = len(full) - 1
+        full.extend(
+            ProofStep(s.rule, s.conclusion, tuple(ref + offset for ref in s.refs))
+            for s in stps[1:]
+        )
+        cur = nxt
+    return cur, full
+
+
+def derive_with_strategy_seq(
+    premise: E,
+    goal: E,
+    ops: tuple[str, ...],
+    *,
+    max_steps: int = 200,
+) -> tuple[list[ProofStep] | None, int]:
+    """Execute a multi-op strategy sequence and verify end-to-end from ORIGINAL premise.
+
+    Returns `(verified_steps_or_None, ops_applied_count)`.
+    """
+    transformed, prefix = apply_strategy_seq(premise, ops)
+    tail = derive_implication_proof(transformed, goal, max_steps=max_steps)
+    if tail is None:
+        return None, len(ops)
+    offset = len(prefix) - 1
+    full = list(prefix)
+    full.extend(
+        ProofStep(s.rule, s.conclusion, tuple(ref + offset for ref in s.refs))
+        for s in tail[1:]
+    )
+    ok, _ = verify_proof(premise, goal, full)
+    return (full if ok else None), len(ops)
+
+
+def discover_strategy_seq(
+    premise: E,
+    goal: E,
+    *,
+    atomic_ops: tuple[str, ...] = ("reassoc_left", "reassoc_right", "inter_proj_l", "inter_proj_r"),
+    acquired_macros: tuple[tuple[str, ...], ...] = (),
+    max_depth: int = 2,
+    max_steps: int = 200,
+    max_prover_calls: int = 40,
+) -> dict[str, Any]:
+    """Bounded BFS over atomic ops (+ previously acquired macro sequences) with ZERO hardcoded solutions."""
+    from collections import deque
+    prover_calls = 0
+    seen_terms: set[E] = set()
+    # Queue holds (transformed_expr, atomic_op_sequence, macro_steps_used)
+    q: deque[tuple[E, tuple[str, ...], int]] = deque()
+    q.append((premise, (), 0))
+    seen_terms.add(premise)
+
+    # Available transitions: acquired macros FIRST (when provided), then atomic ops
+    transitions: list[tuple[str, ...]] = list(acquired_macros) + [(op,) for op in atomic_ops]
+    while q and prover_calls < max_prover_calls:
+        cur, seq, depth = q.popleft()
+        prover_calls += 1
+        pf, _ = derive_with_strategy_seq(premise, goal, seq, max_steps=max_steps)
+        if pf is not None:
+            return {
+                "found": True,
+                "ops": list(seq),
+                "depth": depth,
+                "prover_calls": prover_calls,
+                "proof_steps": len(pf),
+                "steps": pf,
+            }
+        if depth >= max_depth:
+            continue
+        for trans in transitions:
+            nxt, _ = apply_strategy_seq(cur, trans)
+            if nxt == cur or nxt in seen_terms:
+                continue
+            seen_terms.add(nxt)
+            q.append((nxt, seq + trans, depth + 1))
+    return {"found": False, "ops": None, "depth": max_depth, "prover_calls": prover_calls, "proof_steps": 0, "steps": None}
 
 
 def proof_strategy_signature(premise: E, goal: E) -> tuple[str, str, bool, bool]:
@@ -557,6 +669,7 @@ def discover_semantic_prerequisites(
     include_converse_orientations: bool = False,
     match_live_atoms_only: bool = False,
     include_rel_lhs: bool = False,
+    promote_discovered_goals: bool = False,
     retain: bool = True,
     discovery_only_deps: bool = False,
 ) -> dict[str, Any]:
@@ -1039,6 +1152,12 @@ def discover_semantic_prerequisites(
                         failures[ct.pretty(), gk] = [ledger.failed_proofs[-1]]
 
         if len(proved_members) >= min_group_size:
+            if retain and promote_discovered_goals and g not in tok_exprs:
+                from concept.tokens.recursive_library import digest
+                ptid = "tok:org:" + digest((gk, rel_var, scope) if scope else (gk, rel_var))
+                if ptid not in lib.tokens:
+                    _register_relation(learner, ptid, g, (rel_var,), "autonomous_org_discovery", 1, scope, ())
+                    tok_exprs.add(g)
             groups_formed.append({
                 "goal": gk,
                 "members": sorted(proved_members),
@@ -1634,6 +1753,8 @@ class DependencyLedger:
         self._org_overflow: bool = False
         # Cycle 77: persistent failed-investigation scheduling memory (NEVER epistemic authority!)
         self.failed_proofs: list[dict[str, Any]] = []
+        # Cycle 84: persistent acquired strategy records (STRICTLY scheduling metadata — NEVER bypasses verify_proof!)
+        self.strategy_records: list[dict[str, Any]] = []
         self._authority_lib: Any = None
 
     def _bump_rev(self) -> None:
@@ -2051,6 +2172,8 @@ class DependencyLedger:
             out["proof_certs"] = copy.deepcopy(self.proof_certs)
         if self.failed_proofs:
             out["failed_proofs"] = copy.deepcopy(self.failed_proofs)
+        if self.strategy_records:
+            out["strategy_records"] = copy.deepcopy(self.strategy_records)
         return out
 
     @classmethod
@@ -2084,6 +2207,23 @@ class DependencyLedger:
                     rec["helper_sig"] = f["helper_sig"]
                 cleaned_fp.append(rec)
         dl.failed_proofs = cleaned_fp
+        raw_sr = data.get("strategy_records", ())
+        cleaned_sr: list[dict[str, Any]] = []
+        if isinstance(raw_sr, list):
+            for sr in raw_sr:
+                if not isinstance(sr, dict):
+                    continue
+                ops = sr.get("ops")
+                sig = sr.get("sig")
+                if not (isinstance(sig, str) and isinstance(ops, list) and all(isinstance(o, str) and o in ATOMIC_STRATEGY_OPS for o in ops)):
+                    continue
+                cleaned_sr.append({
+                    "sig": sig,
+                    "ops": list(ops),
+                    "succ": int(sr["succ"]) if isinstance(sr.get("succ"), (int, float)) else 0,
+                    "att": int(sr["att"]) if isinstance(sr.get("att"), (int, float)) else 0,
+                })
+        dl.strategy_records = cleaned_sr
         for k, v in data.get("discovery_edges", {}).items():
             dl.discovery_edges[k] = set(v)
         for k, v in data.get("execution_edges", {}).items():
@@ -3478,6 +3618,7 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
             include_converse_orientations=req.get("include_converse_orientations", False),
             match_live_atoms_only=req.get("match_live_atoms_only", False),
             include_rel_lhs=req.get("include_rel_lhs", False),
+            promote_discovered_goals=req.get("promote_discovered_goals", False),
             retain=req.get("retain", True),
             discovery_only_deps=req.get("discovery_only_deps", False),
         )
@@ -3556,6 +3697,7 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
                     max_proof_attempts=req.get("max_proof_attempts", 24),
                     max_internal_prover_calls=req.get("max_internal_prover_calls", 24),
                     include_rel_lhs=req.get("include_rel_lhs", False),
+                    promote_discovered_goals=req.get("promote_discovered_goals", False),
                     retain=True,
                 )
                 res["auto_discovery_triggered"] = True

@@ -1,0 +1,98 @@
+{
+  "cycle": 84,
+  "baseline_commit": "bbd39a5",
+  "gate1_goal_conditioned_challenge": {
+    "native": {
+      "verified": 10,
+      "total": 20,
+      "cpu_ms": 128.1,
+      "wall_ms": 129.12
+    },
+    "fixed_left": {
+      "verified": 10,
+      "total": 20,
+      "cpu_ms": 133.15,
+      "wall_ms": 133.99
+    },
+    "fixed_right": {
+      "verified": 10,
+      "total": 20,
+      "cpu_ms": 126.27,
+      "wall_ms": 126.74
+    },
+    "goal_conditioned_conventional": {
+      "verified": 20,
+      "total": 20,
+      "cpu_ms": 12.01,
+      "wall_ms": 12.02
+    }
+  },
+  "gate3_condition_c_construction": {
+    "depth1_fails_as_expected": {
+      "m1_found": false,
+      "m2_found": false
+    },
+    "condition_c_m1": {
+      "ops": [
+        "inter_proj_r",
+        "reassoc_left"
+      ],
+      "depth": 2,
+      "calls": 5,
+      "cpu_ms": 65.53,
+      "wall_ms": 65.59
+    },
+    "condition_c_m2": {
+      "ops": [
+        "inter_proj_l",
+        "reassoc_left"
+      ],
+      "depth": 2,
+      "calls": 4,
+      "cpu_ms": 47.16,
+      "wall_ms": 47.23
+    },
+    "subprocess_restore_and_deeper_transfer": {
+      "count": 2,
+      "m1_ok": true,
+      "m2_ok": true
+    }
+  },
+  "gate6_condition_d_recursive": {
+    "without_s1_atomic_only": {
+      "found": false,
+      "calls": 6,
+      "cpu_ms": 117.26
+    },
+    "with_acquired_s1": {
+      "found": true,
+      "ops": [
+        "inter_proj_r",
+        "reassoc_left",
+        "inter_proj_r",
+        "reassoc_left"
+      ],
+      "depth": 2,
+      "calls": 4,
+      "cpu_ms": 95.11,
+      "independently_verified": true
+    },
+    "irrelevant_macro_control": {
+      "found": false,
+      "calls": 6,
+      "cpu_ms": 125.64
+    },
+    "causal_recursive_gain": true
+  },
+  "gate7_ordinary_auto_promote": {
+    "before_org_tokens": 0,
+    "after_org_tokens": 3,
+    "promoted_org_ids": [
+      "tok:org:308e24e33faf01f7981a",
+      "tok:org:ce964540080621e4a822",
+      "tok:org:e3f78980ddd5b8ad51ed"
+    ],
+    "verified_certs": 17,
+    "auto_promoted_successfully": true
+  }
+}

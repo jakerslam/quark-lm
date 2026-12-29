@@ -229,6 +229,12 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Autonomous strategy selection beats every fixed normalizer:** From `96.27 ms` of unlabeled training on lengths `2 & 3`, Concept selected `reassoc_left` for left-`TOP` goals and `identity` for right-`TOP` goals — achieving **`20/20` (`13.31 ms`; `109.58 ms` incl. full training)** on unseen deeper mixed workloads (lengths `4 & 5`) vs. `native` (`10/20`, `131.50 ms`), `fixed_left` (`10/20`, `140.83 ms`), and `fixed_right` (`10/20`, `132.33 ms`).
 - **Ordinary initiation fixes:** `auto_discover_on_cost` now counts `leaf_checks` in `cum_ops` (triggering at query `5`), and `include_rel_lhs` forwards cleanly through `resolve_requirement()`.
 
+## Cycle 84 Additions — Knowledge Scaling Siege VI: Multi-Op & Recursive Strategy Construction
+
+- **Honest challenge to Cycle 83:** Zero-training `goal_conditioned_reassoc_direction()` achieves **`20/20` (`12.01 ms` CPU)** on `mixed_suffix_and_prefix`, fully reproducing Cycle 83's learned selector.
+- **Condition C (multi-op construction) & Condition D (causal recursive composition):** Added atomic `inter_proj_l` / `inter_proj_r`, `apply_strategy_seq()`, `derive_with_strategy_seq()`, bounded BFS `discover_strategy_seq()`, and persisted non-authoritative `DependencyLedger.strategy_records` (sanitized on load, never bypasses `verify_proof()`). Constructed `M1 = ["inter_proj_r", "reassoc_left"]` (`65.5 ms` CPU) and `M2 = ["inter_proj_l", "reassoc_left"]` (`47.2 ms` CPU) with zero supplied sequences, restored & transferred to deeper `++++` paths in a fresh subprocess, and demonstrated **`causal_recursive_gain = true`** on depth-3 `M3` (`without_s1=false`, `irrelevant_macro=false`, `with_acquired_s1=true` in `4` calls / `95.1 ms` CPU, `verify_proof()=true`).
+- **Closed Astra's 3rd initiation blocker:** `promote_discovered_goals=True` inside ordinary `resolve()` autonomously promoted `3` novel `tok:org:...` tokens (`17` certs).
+
 
 
 
