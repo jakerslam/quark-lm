@@ -1,0 +1,285 @@
+{
+  "cycle": 67,
+  "baseline": "main (1377ee7) + Astra audit66 (76fc936, read-only reference)",
+  "repeated_reuse_regression": {
+    "arith_first": "resolved_by_synthesis",
+    "arith_repeat": "resolved_by_reuse",
+    "arith_restored_repeat": "resolved_by_reuse",
+    "bool_first": "failed_verification",
+    "bool_repeat": "failed_verification",
+    "rel_first": "resolved_by_synthesis",
+    "rel_repeat": "resolved_by_reuse",
+    "arith_after_contradict": "blocked_untrusted",
+    "arith_after_recover": "resolved_by_reuse",
+    "all_passed": true
+  },
+  "semantic_equivalence_and_proof_transport": {
+    "equiv_pairs_ok": {
+      "assoc_rect": true,
+      "id_elim": true,
+      "empty_annih": true,
+      "double_conv": true,
+      "conv_comp_rev": true,
+      "inter_comm_idemp": true
+    },
+    "negative_pairs_distinct": {
+      "noncomm_comp": true,
+      "wrong_conv_comp": true,
+      "conv_not_self": true,
+      "top_not_id": true
+    },
+    "raw_left_rect_proved": false,
+    "raw_right_rect_proved": true,
+    "transport_left_rect_proved": true,
+    "transport_reason": "verified_with_canon_transport",
+    "transport_steps": 12,
+    "graphs_300": {
+      "goal_true": 198,
+      "certified_without_transport": 85,
+      "certified_with_transport": 184,
+      "recovered_by_transport": 99,
+      "wrong": 0
+    },
+    "passed_level_b": true
+  },
+  "recursive_traversal_and_collisions": {
+    "proved_implication_edges": 6,
+    "sufficient_for_trans_all": [
+      "SUBSET(COMP(REL('R'), COMP(TOP(), REL('R'))), REL('R'))",
+      "SUBSET(REL('R'), EMPTY())",
+      "SUBSET(REL('R'), ID())"
+    ],
+    "sufficient_without_direct_empty_edge": [
+      "SUBSET(COMP(REL('R'), COMP(TOP(), REL('R'))), REL('R'))",
+      "SUBSET(REL('R'), EMPTY())",
+      "SUBSET(REL('R'), ID())"
+    ],
+    "indirect_recovery_ok": true,
+    "collision_4096_shared_guard": {
+      "guard_expr": "SUBSET(REL('X'), ID())",
+      "edge_01_rejected_by_guard": true,
+      "edge_01_guard_ms": 0.00108,
+      "edge_01_scan_ms": 0.471,
+      "edge_01_applicable": 0,
+      "edge_00_guard_passes_all_4096_survive": true
+    },
+    "passed_level_d_e": true
+  },
+  "cross_domain_active_disambiguation": {
+    "workshop_init_hyps": [
+      "and_or",
+      "and_xor"
+    ],
+    "workshop_by_strategy": {
+      "fixed_order": {
+        "status": "uniquely_identified",
+        "hypothesis": "and_or",
+        "queries": 2,
+        "remaining": 1,
+        "chosen_inputs": [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "obs_cost": 2
+      },
+      "random": {
+        "status": "uniquely_identified",
+        "hypothesis": "and_or",
+        "queries": 2,
+        "remaining": 1,
+        "chosen_inputs": [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "obs_cost": 2
+      },
+      "first_disagreement": {
+        "status": "uniquely_identified",
+        "hypothesis": "and_or",
+        "queries": 1,
+        "remaining": 1,
+        "chosen_inputs": [
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "obs_cost": 1
+      },
+      "max_discrimination": {
+        "status": "uniquely_identified",
+        "hypothesis": "and_or",
+        "queries": 1,
+        "remaining": 1,
+        "chosen_inputs": [
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "obs_cost": 1
+      }
+    },
+    "workshop_loo_8": "8/8",
+    "rental_init_hyps": [
+      "linear",
+      "cap_5",
+      "cap_6"
+    ],
+    "rental_max_disc": {
+      "status": "uniquely_identified",
+      "hypothesis": "linear",
+      "queries": 1,
+      "remaining": 1,
+      "chosen_inputs": [
+        [
+          7,
+          8,
+          4
+        ]
+      ],
+      "obs_cost": 1
+    },
+    "rental_cost_aware": {
+      "status": "uniquely_identified",
+      "hypothesis": "linear",
+      "queries": 2,
+      "remaining": 1,
+      "chosen_inputs": [
+        [
+          6,
+          8,
+          4
+        ],
+        [
+          7,
+          8,
+          4
+        ]
+      ],
+      "obs_cost": 101
+    },
+    "relational_active": {
+      "status": "uniquely_identified",
+      "hypothesis": "rect",
+      "queries": 2,
+      "remaining": 1,
+      "chosen_inputs": [
+        [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ]
+      ],
+      "obs_cost": 2
+    },
+    "passed_level_f_g": true
+  },
+  "equal_answer_economic_controls": {
+    "rows": [
+      {
+        "n_nodes": 20,
+        "workload": "planted",
+        "survivors": 0,
+        "exact_parity": true,
+        "primitive_ms": 3.16,
+        "first_factor_ms": 2.28,
+        "speedup": 1.39
+      },
+      {
+        "n_nodes": 20,
+        "workload": "random",
+        "survivors": 0,
+        "exact_parity": true,
+        "primitive_ms": 7.54,
+        "first_factor_ms": 7.42,
+        "speedup": 1.02
+      },
+      {
+        "n_nodes": 20,
+        "workload": "sparse",
+        "survivors": 4,
+        "exact_parity": true,
+        "primitive_ms": 1.98,
+        "first_factor_ms": 2.07,
+        "speedup": 0.95
+      },
+      {
+        "n_nodes": 40,
+        "workload": "planted",
+        "survivors": 0,
+        "exact_parity": true,
+        "primitive_ms": 20.98,
+        "first_factor_ms": 13.42,
+        "speedup": 1.56
+      },
+      {
+        "n_nodes": 40,
+        "workload": "random",
+        "survivors": 0,
+        "exact_parity": true,
+        "primitive_ms": 51.23,
+        "first_factor_ms": 51.71,
+        "speedup": 0.99
+      }
+    ],
+    "all_exact_parity": true,
+    "passed_level_h": true
+  }
+}

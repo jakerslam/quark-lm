@@ -128,6 +128,13 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Nonvacuous verification & valid ablations:** Always report `premise_satisfied`, `premise_not_satisfied`, `conclusions_evaluated`, and `violations`. Ablations MUST run the exact same discovery code, varying only the acquired knowledge state.
 - **Autonomous requirement-derived retrieval:** Deriving the consequence key structurally from the goal AST (`goal.args[0].op`) without passing a target ID or signature held `100×` library growth (`1k → 100k`) to `1.36×` lookup time (`1` scanned, `recall = 1.0`).
 
+## Cycle 67 Additions — Canonical Equivalence, Reuse Parity & Active Disambiguation
+
+- **Sound noncommutative canonicalization:** `canon_rel_expr()` in `relations.py` normalizes Tarski identities (associative right-nested `COMP` keeping strict left-to-right order, `ID` elim, `EMPTY` annihilation, double `CONV`, converse reversal of `COMP`, `TOP ∘ TOP = TOP`, `INTER` commutativity/idempotence) while preserving noncommutativity (`A∘B ≠ B∘A`). Enables proof transport across equivalent representations (`85 → 184 / 198` valid certifications, `0` wrong).
+- **Canonical reuse parity:** `ConsolidatingLearner.resolve()` checks `promote()`'s `reused` event (after `blocked_untrusted` guards and `authorized()` checks) so repeated non-`CALL` expressions (e.g., `ADD(c, MUL(a,b))`) report `resolved_by_reuse` live, restored, and post-recovery.
+- **Equal-answer economic doctrine:** Timing comparisons MUST verify exact surviving-candidate decision-vector parity against an independent oracle. First-factor pruning yields `~2.1×` on planted factor-heavy batches and `0.96×–1.01×` on unfamiliar sparse/random batches.
+- **Domain-general active disambiguation:** A single `active_disambiguate()` loop resolves incomplete evidence across Boolean (workshop `4/8 → 8/8`), Arithmetic (rental cap in `1` query), and Relational (`rect` in `2` queries) without domain-specific solvers. Greedy cheap-first cost weighting is not minimax-optimal (`101 vs 100` on rental cap control).
+
 
 
 

@@ -2513,6 +2513,38 @@ class TestQuarkConcept(unittest.TestCase):
         cr = run_computational_crossover()
         self.assertLess(cr["rows"][-1]["lazy_ops"], cr["rows"][-1]["partial_ops"])
 
+    def test_autoresearch_cycle67_equivalence_and_active_disambiguation(self) -> None:
+        from concept.benchmarks.autoresearch_cycle67 import (
+            run_cross_domain_active_disambiguation,
+            run_equal_answer_economic_controls,
+            run_recursive_traversal_and_collisions,
+            run_repeated_reuse_regression,
+            run_semantic_equivalence_and_proof_transport,
+        )
+
+        # 1. Repeated arithmetic/relational reuse, contradiction block & recovery
+        rr = run_repeated_reuse_regression()
+        self.assertTrue(rr["all_passed"])
+
+        # 2. Canonical equivalence, noncommutativity safety & proof transport recovery
+        eq = run_semantic_equivalence_and_proof_transport()
+        self.assertTrue(eq["passed_level_b"])
+        self.assertEqual(eq["graphs_300"]["wrong"], 0)
+        self.assertGreater(eq["graphs_300"]["recovered_by_transport"], 0)
+
+        # 3. Recursive implication traversal & 4,096 common-guard discrimination
+        tr = run_recursive_traversal_and_collisions()
+        self.assertTrue(tr["passed_level_d_e"])
+
+        # 4. Cross-domain active disambiguation (Boolean 8/8, Arithmetic, Relational)
+        ad = run_cross_domain_active_disambiguation()
+        self.assertTrue(ad["passed_level_f_g"])
+        self.assertEqual(ad["workshop_loo_8"], "8/8")
+
+        # 5. Equal-answer decision-vector parity across all workloads (no wall-clock asserts)
+        ec = run_equal_answer_economic_controls()
+        self.assertTrue(ec["all_exact_parity"])
+
 
 if __name__ == "__main__":
     unittest.main()
