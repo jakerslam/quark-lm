@@ -290,7 +290,7 @@ def compose_implication_proof(
     return composed if ok_all else None
 
 
-def _enumerate_candidate_goals(rel_name: str = "R", max_size: int = 5) -> list[E]:
+def _enumerate_candidate_goals(rel_name: str = "R", max_size: int = 5, *, include_rel_lhs: bool = False) -> list[E]:
     """Generic bounded candidate consequence generator over `{REL, ID, TOP, EMPTY, CONV, COMP}`.
 
     ZERO hardcoded target properties (`TRANS`, `RECT`, `SYM`, etc.)!
@@ -348,6 +348,16 @@ def _enumerate_candidate_goals(rel_name: str = "R", max_size: int = 5) -> list[E
             if lhs.op == "TOP" and rhs.op == "EMPTY":
                 continue
             g = canon_rel_expr(E("SUBSET", (lhs, rhs)))
+            gk = g.pretty()
+            if gk not in seen_g:
+                seen_g.add(gk)
+                goals.append(g)
+    if include_rel_lhs:
+        r_var = E("REL", (rel_name,))
+        for rhs in all_terms:
+            if rhs == r_var or rhs.op in ("TOP", "ID", "EMPTY"):
+                continue
+            g = canon_rel_expr(E("SUBSET", (r_var, rhs)))
             gk = g.pretty()
             if gk not in seen_g:
                 seen_g.add(gk)

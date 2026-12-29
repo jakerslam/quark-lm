@@ -1,0 +1,177 @@
+{
+  "cycle": 82,
+  "baseline_commit": "8a9c3c6",
+  "gate2_condition_b_retrieved": {
+    "random": {
+      "policy": "random",
+      "total_ms": 1332.15,
+      "candidates_total": 5,
+      "candidates_scored": 5,
+      "prover_calls": 52,
+      "new_certs": 28,
+      "promoted_org_tokens": [],
+      "propagation_ms": 0.684,
+      "discovered": [
+        {
+          "expr": "SUBSET(COMP(REL('R'), REL('R')), ID())",
+          "score": 0.0,
+          "est_cov": 2,
+          "est_rej": 668,
+          "verified_members": 2,
+          "newly_promoted": false
+        },
+        {
+          "expr": "SUBSET(REL('R'), COMP(CONV(REL('R')), TOP()))",
+          "score": 0.0,
+          "est_cov": 23,
+          "est_rej": 262,
+          "verified_members": 21,
+          "newly_promoted": false
+        },
+        {
+          "expr": "SUBSET(REL('R'), COMP(TOP(), CONV(REL('R'))))",
+          "score": 0.0,
+          "est_cov": 23,
+          "est_rej": 270,
+          "verified_members": 5,
+          "newly_promoted": false
+        }
+      ],
+      "selected_q": true
+    },
+    "smallest": {
+      "policy": "smallest",
+      "total_ms": 206.39,
+      "candidates_total": 5,
+      "candidates_scored": 5,
+      "prover_calls": 2,
+      "new_certs": 2,
+      "promoted_org_tokens": [],
+      "propagation_ms": 0.81,
+      "discovered": [
+        {
+          "expr": "SUBSET(COMP(REL('R'), REL('R')), ID())",
+          "score": -5.0,
+          "est_cov": 2,
+          "est_rej": 668,
+          "verified_members": 2,
+          "newly_promoted": false
+        }
+      ],
+      "selected_q": false
+    },
+    "info_gain": {
+      "policy": "info_gain",
+      "total_ms": 1009.52,
+      "candidates_total": 5,
+      "candidates_scored": 5,
+      "prover_calls": 23,
+      "new_certs": 5,
+      "promoted_org_tokens": [],
+      "propagation_ms": 0.454,
+      "discovered": [
+        {
+          "expr": "SUBSET(REL('R'), COMP(TOP(), CONV(REL('R'))))",
+          "score": 1035.0,
+          "est_cov": 23,
+          "est_rej": 270,
+          "verified_members": 5,
+          "newly_promoted": false
+        }
+      ],
+      "selected_q": false
+    },
+    "exhaustive": {
+      "policy": "exhaustive",
+      "total_ms": 1209.35,
+      "candidates_total": 5,
+      "candidates_scored": 5,
+      "prover_calls": 52,
+      "new_certs": 28,
+      "promoted_org_tokens": [],
+      "propagation_ms": 0.636,
+      "discovered": [
+        {
+          "expr": "SUBSET(REL('R'), COMP(CONV(REL('R')), TOP()))",
+          "score": 0.0,
+          "est_cov": 23,
+          "est_rej": 262,
+          "verified_members": 21,
+          "newly_promoted": false
+        },
+        {
+          "expr": "SUBSET(REL('R'), COMP(TOP(), CONV(REL('R'))))",
+          "score": 0.0,
+          "est_cov": 23,
+          "est_rej": 270,
+          "verified_members": 5,
+          "newly_promoted": false
+        },
+        {
+          "expr": "SUBSET(COMP(REL('R'), REL('R')), ID())",
+          "score": 0.0,
+          "est_cov": 2,
+          "est_rej": 668,
+          "verified_members": 2,
+          "newly_promoted": false
+        }
+      ],
+      "selected_q": true
+    }
+  },
+  "gate3_and_4_condition_c_missing": {
+    "condition_c_acquisition": {
+      "policy": "info_gain",
+      "total_ms": 853.05,
+      "candidates_total": 33,
+      "candidates_scored": 12,
+      "prover_calls": 23,
+      "new_certs": 5,
+      "promoted_org_tokens": [
+        "tok:org:ce964540080621e4a822"
+      ],
+      "propagation_ms": 0.308,
+      "discovered": [
+        {
+          "expr": "SUBSET(REL('R'), COMP(TOP(), CONV(REL('R'))))",
+          "score": 1035.0,
+          "est_cov": 23,
+          "est_rej": 270,
+          "verified_members": 5,
+          "newly_promoted": true
+        }
+      ]
+    },
+    "before_on_q_violated": {
+      "prereqs": 13,
+      "excluded": 24,
+      "evals": 9
+    },
+    "after_on_q_violated": {
+      "prereqs": 12,
+      "excluded": 26,
+      "evals": 8
+    },
+    "ablation_certs_removed": {
+      "prereqs": 13,
+      "excluded": 24,
+      "evals": 10
+    },
+    "subprocess_restore": {
+      "valid": 29,
+      "dropped": 0,
+      "org_toks": [
+        "tok:org:ce964540080621e4a822"
+      ]
+    },
+    "sustained_128_economics": {
+      "baseline_ms": 300.35,
+      "acquired_incl_discovery_ms": 1148.31,
+      "baseline_prereqs": 1664,
+      "acquired_prereqs": 1536,
+      "baseline_evals": 1152,
+      "acquired_evals": 1024,
+      "break_even_req": null
+    }
+  }
+}
