@@ -22,7 +22,7 @@ class ConceptRegistry:
         self.edges: list[RelationshipEdge] = []
         self.rules: dict[str, Rule] = {}
         self.version: int = 1
-        self._derivation_cache: dict[tuple[str, str], list[DerivedFact]] = {}
+        self._derivation_cache: dict[tuple[str, frozenset[str]], list[DerivedFact]] = {}
 
     def _invalidate(self) -> None:
         self.version += 1
@@ -58,7 +58,7 @@ class ConceptRegistry:
 
     def derive_for_concept(self, uid: str, context_primitives: set[str] | None = None) -> list[DerivedFact]:
         """Apply rules to a concept + optional context, caching by registry version."""
-        ctx_key = ",".join(sorted(context_primitives or ()))
+        ctx_key = frozenset(context_primitives or ())
         cache_key = (uid, ctx_key)
         cached = self._derivation_cache.get(cache_key)
         if cached is not None and all(f.registry_version == self.version for f in cached):
