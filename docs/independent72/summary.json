@@ -1,0 +1,768 @@
+{
+  "ladder": {
+    "direct": {
+      "cpu_ms": [
+        3036.973536,
+        2987.784101,
+        2128.953283
+      ],
+      "median_ms": 2987.784101,
+      "max_transitions": 0,
+      "transitions_by_case": [
+        0,
+        0,
+        0
+      ],
+      "charges": {
+        "250": [
+          12,
+          12,
+          15
+        ],
+        "500": [
+          23,
+          23,
+          27
+        ],
+        "1000": [
+          37,
+          37,
+          42
+        ],
+        "2000": [
+          42,
+          42,
+          42
+        ]
+      },
+      "stages": [
+        290.168714,
+        1013.6165189999999,
+        1025.973777,
+        444.53360799999996
+      ],
+      "init_ms": 71.49285499999999,
+      "counts": [
+        {
+          "requests": 14,
+          "search": 14,
+          "failed": 0
+        },
+        {
+          "requests": 14,
+          "search": 14,
+          "failed": 0
+        },
+        {
+          "requests": 14,
+          "search": 14,
+          "failed": 0
+        }
+      ]
+    },
+    "graph": {
+      "cpu_ms": [
+        2520.167327,
+        2664.984984,
+        2133.073581
+      ],
+      "median_ms": 2520.167327,
+      "max_transitions": 0,
+      "transitions_by_case": [
+        0,
+        0,
+        0
+      ],
+      "charges": {
+        "250": [
+          15,
+          12,
+          15
+        ],
+        "500": [
+          23,
+          23,
+          27
+        ],
+        "1000": [
+          37,
+          37,
+          42
+        ],
+        "2000": [
+          42,
+          42,
+          42
+        ]
+      },
+      "stages": [
+        254.717129,
+        757.515956,
+        981.926911,
+        440.76782099999997
+      ],
+      "init_ms": 56.733287,
+      "counts": [
+        {
+          "requests": 14,
+          "search": 14,
+          "failed": 0
+        },
+        {
+          "requests": 14,
+          "search": 14,
+          "failed": 0
+        },
+        {
+          "requests": 14,
+          "search": 14,
+          "failed": 0
+        }
+      ]
+    },
+    "memo": {
+      "cpu_ms": [
+        2718.79911,
+        2833.263811,
+        2143.684657
+      ],
+      "median_ms": 2718.79911,
+      "max_transitions": 0,
+      "transitions_by_case": [
+        0,
+        0,
+        0
+      ],
+      "charges": {
+        "250": [
+          9,
+          12,
+          15
+        ],
+        "500": [
+          23,
+          23,
+          27
+        ],
+        "1000": [
+          37,
+          37,
+          42
+        ],
+        "2000": [
+          42,
+          42,
+          42
+        ]
+      },
+      "stages": [
+        275.23512800000003,
+        929.866839,
+        965.9345539999999,
+        448.047702
+      ],
+      "init_ms": 74.516358,
+      "counts": [
+        {
+          "requests": 14,
+          "search": 14,
+          "failed": 0
+        },
+        {
+          "requests": 14,
+          "search": 14,
+          "failed": 0
+        },
+        {
+          "requests": 14,
+          "search": 14,
+          "failed": 0
+        }
+      ]
+    },
+    "native": {
+      "cpu_ms": [
+        2713.292138,
+        2820.663227,
+        2220.869561
+      ],
+      "median_ms": 2713.292138,
+      "max_transitions": 1,
+      "transitions_by_case": [
+        1,
+        1,
+        1
+      ],
+      "charges": {
+        "250": [
+          12,
+          12,
+          15
+        ],
+        "500": [
+          23,
+          23,
+          27
+        ],
+        "1000": [
+          37,
+          37,
+          42
+        ],
+        "2000": [
+          42,
+          42,
+          42
+        ]
+      },
+      "stages": [
+        301.584458,
+        965.926712,
+        869.33199,
+        462.79742500000003
+      ],
+      "init_ms": 73.924295,
+      "counts": [
+        {
+          "requests": 14,
+          "search": 11,
+          "failed": 0,
+          "splice_calls": 9
+        },
+        {
+          "requests": 14,
+          "search": 11,
+          "failed": 0,
+          "splice_calls": 9
+        },
+        {
+          "requests": 14,
+          "search": 11,
+          "failed": 0,
+          "splice_calls": 9
+        }
+      ]
+    },
+    "no1": {
+      "cpu_ms": [
+        2935.522013,
+        2572.999112,
+        2587.748239
+      ],
+      "median_ms": 2587.748239,
+      "max_transitions": 2,
+      "transitions_by_case": [
+        2,
+        2,
+        2
+      ],
+      "charges": {
+        "250": [
+          12,
+          12,
+          12
+        ],
+        "500": [
+          23,
+          23,
+          23
+        ],
+        "1000": [
+          37,
+          37,
+          37
+        ],
+        "2000": [
+          42,
+          42,
+          42
+        ]
+      },
+      "stages": [
+        297.774811,
+        900.4347290000001,
+        922.4632200000001,
+        442.59799499999997
+      ],
+      "init_ms": 66.18906,
+      "counts": [
+        {
+          "requests": 16,
+          "search": 10,
+          "failed": 0,
+          "splice_calls": 9,
+          "blocked": 2
+        },
+        {
+          "requests": 16,
+          "search": 10,
+          "failed": 0,
+          "splice_calls": 9,
+          "blocked": 2
+        },
+        {
+          "requests": 16,
+          "search": 10,
+          "failed": 0,
+          "splice_calls": 9,
+          "blocked": 2
+        }
+      ]
+    },
+    "no2": {
+      "cpu_ms": [
+        2705.669935,
+        2572.3613459999997,
+        2634.423221
+      ],
+      "median_ms": 2634.423221,
+      "max_transitions": 2,
+      "transitions_by_case": [
+        2,
+        2,
+        2
+      ],
+      "charges": {
+        "250": [
+          12,
+          12,
+          12
+        ],
+        "500": [
+          23,
+          23,
+          23
+        ],
+        "1000": [
+          37,
+          37,
+          37
+        ],
+        "2000": [
+          42,
+          42,
+          42
+        ]
+      },
+      "stages": [
+        301.409584,
+        911.694314,
+        979.516135,
+        420.238901
+      ],
+      "init_ms": 65.507712,
+      "counts": [
+        {
+          "requests": 17,
+          "search": 10,
+          "failed": 0,
+          "splice_calls": 11,
+          "blocked": 3
+        },
+        {
+          "requests": 17,
+          "search": 10,
+          "failed": 0,
+          "splice_calls": 11,
+          "blocked": 3
+        },
+        {
+          "requests": 17,
+          "search": 10,
+          "failed": 0,
+          "splice_calls": 11,
+          "blocked": 3
+        }
+      ]
+    },
+    "no3": {
+      "cpu_ms": [
+        2683.093763,
+        2891.665244,
+        2494.010825
+      ],
+      "median_ms": 2683.093763,
+      "max_transitions": 2,
+      "transitions_by_case": [
+        2,
+        2,
+        2
+      ],
+      "charges": {
+        "250": [
+          12,
+          12,
+          12
+        ],
+        "500": [
+          23,
+          20,
+          23
+        ],
+        "1000": [
+          37,
+          37,
+          37
+        ],
+        "2000": [
+          42,
+          42,
+          42
+        ]
+      },
+      "stages": [
+        303.62696800000003,
+        919.1188089999999,
+        925.3131799999999,
+        451.274923
+      ],
+      "init_ms": 63.818382,
+      "counts": [
+        {
+          "requests": 18,
+          "search": 10,
+          "failed": 0,
+          "splice_calls": 12,
+          "blocked": 4
+        },
+        {
+          "requests": 18,
+          "search": 10,
+          "failed": 0,
+          "splice_calls": 12,
+          "blocked": 4
+        },
+        {
+          "requests": 18,
+          "search": 10,
+          "failed": 0,
+          "splice_calls": 12,
+          "blocked": 4
+        }
+      ]
+    },
+    "recent": {
+      "cpu_ms": [
+        2638.175814,
+        2568.215615,
+        2783.163787
+      ],
+      "median_ms": 2638.175814,
+      "max_transitions": 3,
+      "transitions_by_case": [
+        3,
+        3,
+        3
+      ],
+      "charges": {
+        "250": [
+          12,
+          12,
+          12
+        ],
+        "500": [
+          23,
+          23,
+          23
+        ],
+        "1000": [
+          37,
+          37,
+          37
+        ],
+        "2000": [
+          42,
+          42,
+          42
+        ]
+      },
+      "stages": [
+        287.033742,
+        838.969298,
+        998.581194,
+        453.92549099999997
+      ],
+      "init_ms": 63.013264,
+      "counts": [
+        {
+          "requests": 14,
+          "search": 8,
+          "failed": 0,
+          "splice_calls": 9
+        },
+        {
+          "requests": 14,
+          "search": 8,
+          "failed": 0,
+          "splice_calls": 9
+        },
+        {
+          "requests": 14,
+          "search": 8,
+          "failed": 0,
+          "splice_calls": 9
+        }
+      ]
+    },
+    "shallow": {
+      "cpu_ms": [
+        2744.9977289999997,
+        2689.879272,
+        2723.049314
+      ],
+      "median_ms": 2723.049314,
+      "max_transitions": 1,
+      "transitions_by_case": [
+        1,
+        1,
+        1
+      ],
+      "charges": {
+        "250": [
+          9,
+          12,
+          12
+        ],
+        "500": [
+          19,
+          23,
+          23
+        ],
+        "1000": [
+          37,
+          37,
+          37
+        ],
+        "2000": [
+          42,
+          42,
+          42
+        ]
+      },
+      "stages": [
+        318.597261,
+        853.831053,
+        988.2765449999999,
+        467.600476
+      ],
+      "init_ms": 68.204888,
+      "counts": [
+        {
+          "requests": 21,
+          "search": 11,
+          "failed": 0,
+          "splice_calls": 16,
+          "blocked": 7
+        },
+        {
+          "requests": 21,
+          "search": 11,
+          "failed": 0,
+          "splice_calls": 16,
+          "blocked": 7
+        },
+        {
+          "requests": 21,
+          "search": 11,
+          "failed": 0,
+          "splice_calls": 16,
+          "blocked": 7
+        }
+      ]
+    }
+  },
+  "traversal": {
+    "graph": {
+      "cpu_ms": [
+        2474.210571,
+        2568.979307,
+        2496.019915
+      ],
+      "median_ms": 2496.019915,
+      "max_transitions": 0,
+      "transitions_by_case": [
+        0,
+        0,
+        0
+      ],
+      "charges": {
+        "250": [
+          12,
+          12,
+          12
+        ],
+        "500": [
+          23,
+          23,
+          23
+        ],
+        "1000": [
+          37,
+          37,
+          37
+        ],
+        "2000": [
+          42,
+          42,
+          42
+        ]
+      },
+      "stages": [
+        287.146058,
+        747.069579,
+        940.052462,
+        470.90880400000003
+      ],
+      "init_ms": 59.786222,
+      "counts": [
+        {
+          "requests": 14,
+          "search": 14,
+          "failed": 0
+        },
+        {
+          "requests": 14,
+          "search": 14,
+          "failed": 0
+        },
+        {
+          "requests": 14,
+          "search": 14,
+          "failed": 0
+        }
+      ]
+    },
+    "native": {
+      "cpu_ms": [
+        2766.3011229999997,
+        2622.784137,
+        2759.745314
+      ],
+      "median_ms": 2759.745314,
+      "max_transitions": 1,
+      "transitions_by_case": [
+        1,
+        1,
+        1
+      ],
+      "charges": {
+        "250": [
+          12,
+          12,
+          12
+        ],
+        "500": [
+          23,
+          23,
+          23
+        ],
+        "1000": [
+          37,
+          37,
+          37
+        ],
+        "2000": [
+          42,
+          42,
+          42
+        ]
+      },
+      "stages": [
+        290.63370899999995,
+        852.2813140000001,
+        1029.316232,
+        468.288392
+      ],
+      "init_ms": 60.604983,
+      "counts": [
+        {
+          "requests": 14,
+          "search": 11,
+          "failed": 0,
+          "splice_calls": 9
+        },
+        {
+          "requests": 14,
+          "search": 11,
+          "failed": 0,
+          "splice_calls": 9
+        },
+        {
+          "requests": 14,
+          "search": 11,
+          "failed": 0,
+          "splice_calls": 9
+        }
+      ]
+    },
+    "traversal": {
+      "cpu_ms": [
+        2681.830908,
+        2460.89523,
+        2454.877766
+      ],
+      "median_ms": 2460.89523,
+      "max_transitions": 0,
+      "transitions_by_case": [
+        0,
+        0,
+        0
+      ],
+      "charges": {
+        "250": [
+          15,
+          12,
+          12
+        ],
+        "500": [
+          23,
+          23,
+          23
+        ],
+        "1000": [
+          37,
+          37,
+          37
+        ],
+        "2000": [
+          42,
+          42,
+          42
+        ]
+      },
+      "stages": [
+        289.772112,
+        726.488514,
+        945.0736380000001,
+        438.446228
+      ],
+      "init_ms": 65.82822,
+      "counts": [
+        {
+          "requests": 14,
+          "search": 14,
+          "expanded": 69,
+          "failed": 0,
+          "splice_calls": 29,
+          "shortcut": 28
+        },
+        {
+          "requests": 14,
+          "search": 14,
+          "expanded": 67,
+          "failed": 0,
+          "splice_calls": 29,
+          "shortcut": 28
+        },
+        {
+          "requests": 14,
+          "search": 14,
+          "expanded": 68,
+          "failed": 0,
+          "splice_calls": 29,
+          "shortcut": 28
+        }
+      ]
+    }
+  }
+}

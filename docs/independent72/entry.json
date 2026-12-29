@@ -1,0 +1,379 @@
+{
+  "autonomy": {
+    "plain": {
+      "exact": 1024,
+      "guarded": 0,
+      "excluded": 0,
+      "certificates": 0
+    },
+    "adaptive": {
+      "exact": 1024,
+      "guarded": 0,
+      "excluded": 0,
+      "certificates": 0
+    },
+    "goal_adaptive": {
+      "exact": 1024,
+      "guarded": 0,
+      "excluded": 0,
+      "certificates": 0
+    },
+    "instructed": {
+      "discovery_calls": 1,
+      "exact": 1024,
+      "guarded": 57,
+      "excluded": 78,
+      "certificates": 8
+    }
+  },
+  "domains": {
+    "logic_retain": {
+      "episodes": [
+        {
+          "status": "resolved_by_synthesis",
+          "token_id": "tok:learn:3f2a95bdff23c12c7e9a",
+          "expr": "VAR('a')",
+          "work": 0
+        },
+        {
+          "status": "resolved_by_synthesis",
+          "token_id": "tok:learn:f4fa9351a4be5211ef8c",
+          "expr": "AND(VAR('a'), VAR('b'))",
+          "work": 30
+        },
+        {
+          "status": "resolved_by_synthesis",
+          "token_id": "tok:learn:c629897f09719e0e4080",
+          "expr": "NOT(OR(NOT(VAR('a')), NOT(OR(NOT(VAR('a')), AND(VAR('b'), VAR('c'))))))",
+          "work": 22740
+        },
+        {
+          "status": "resolved_by_synthesis",
+          "token_id": "tok:learn:792d77f93b7e898028bb",
+          "expr": "AND(AND(VAR('c'), VAR('d')), AND(VAR('a'), VAR('b')))",
+          "work": 14580
+        }
+      ],
+      "discovery": {
+        "strategy": "requirement_conditioned",
+        "goals_considered": 0,
+        "proof_attempts": 0,
+        "failed_attempts": 0,
+        "verified_certs": 0,
+        "composed_reuses": 0,
+        "primitive_proofs": 0,
+        "groups_formed": [],
+        "composition_links": [],
+        "selected_goal": null
+      },
+      "manual_boolean_lift": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "2",
+          "0"
+        ],
+        [
+          "2",
+          "1"
+        ],
+        [
+          "3",
+          "0"
+        ],
+        [
+          "3",
+          "1"
+        ],
+        [
+          "3",
+          "2"
+        ]
+      ]
+    },
+    "logic_cold": {
+      "episodes": [
+        {
+          "status": "resolved_by_synthesis",
+          "token_id": "tok:learn:3f2a95bdff23c12c7e9a",
+          "expr": "VAR('a')",
+          "work": 0
+        },
+        {
+          "status": "resolved_by_synthesis",
+          "token_id": "tok:learn:f4fa9351a4be5211ef8c",
+          "expr": "AND(VAR('a'), VAR('b'))",
+          "work": 30
+        },
+        {
+          "status": "resolved_by_synthesis",
+          "token_id": "tok:learn:c629897f09719e0e4080",
+          "expr": "NOT(OR(NOT(VAR('a')), NOT(OR(NOT(VAR('a')), AND(VAR('b'), VAR('c'))))))",
+          "work": 22740
+        },
+        {
+          "status": "resolved_by_synthesis",
+          "token_id": "tok:learn:792d77f93b7e898028bb",
+          "expr": "AND(AND(VAR('c'), VAR('d')), AND(VAR('a'), VAR('b')))",
+          "work": 14580
+        }
+      ]
+    },
+    "iterate_retain": {
+      "episodes": [
+        {
+          "status": "resolved_by_synthesis",
+          "token_id": "tok:learn:427863b034c0f2457088",
+          "expr": "ADD(CONST(1), MUL(VAR('x'), VAR('x')))",
+          "work": 396
+        },
+        {
+          "status": "unknown",
+          "reason": "search_exhausted",
+          "work": 7344
+        },
+        {
+          "status": "unknown",
+          "reason": "search_exhausted",
+          "work": 7344
+        },
+        {
+          "status": "unknown",
+          "reason": "search_exhausted",
+          "work": 7344
+        }
+      ],
+      "discovery": {
+        "strategy": "requirement_conditioned",
+        "goals_considered": 0,
+        "proof_attempts": 0,
+        "failed_attempts": 0,
+        "verified_certs": 0,
+        "composed_reuses": 0,
+        "primitive_proofs": 0,
+        "groups_formed": [],
+        "composition_links": [],
+        "selected_goal": null
+      }
+    },
+    "iterate_cold": {
+      "episodes": [
+        {
+          "status": "resolved_by_synthesis",
+          "token_id": "tok:learn:427863b034c0f2457088",
+          "expr": "ADD(CONST(1), MUL(VAR('x'), VAR('x')))",
+          "work": 396
+        },
+        {
+          "status": "unknown",
+          "reason": "search_exhausted",
+          "work": 7296
+        },
+        {
+          "status": "unknown",
+          "reason": "search_exhausted",
+          "work": 7296
+        },
+        {
+          "status": "unknown",
+          "reason": "search_exhausted",
+          "work": 7296
+        }
+      ]
+    },
+    "powers_retain": {
+      "episodes": [
+        {
+          "status": "resolved_by_synthesis",
+          "token_id": "tok:learn:ea12e9c79379613ec69d",
+          "expr": "MUL(VAR('x'), VAR('x'))",
+          "work": 198
+        },
+        {
+          "status": "unknown",
+          "reason": "search_exhausted",
+          "work": 7320
+        },
+        {
+          "status": "unknown",
+          "reason": "search_exhausted",
+          "work": 7320
+        },
+        {
+          "status": "unknown",
+          "reason": "search_exhausted",
+          "work": 7320
+        }
+      ],
+      "discovery": {
+        "strategy": "requirement_conditioned",
+        "goals_considered": 0,
+        "proof_attempts": 0,
+        "failed_attempts": 0,
+        "verified_certs": 0,
+        "composed_reuses": 0,
+        "primitive_proofs": 0,
+        "groups_formed": [],
+        "composition_links": [],
+        "selected_goal": null
+      }
+    },
+    "powers_cold": {
+      "episodes": [
+        {
+          "status": "resolved_by_synthesis",
+          "token_id": "tok:learn:ea12e9c79379613ec69d",
+          "expr": "MUL(VAR('x'), VAR('x'))",
+          "work": 198
+        },
+        {
+          "status": "unknown",
+          "reason": "search_exhausted",
+          "work": 7296
+        },
+        {
+          "status": "unknown",
+          "reason": "search_exhausted",
+          "work": 7296
+        },
+        {
+          "status": "unknown",
+          "reason": "search_exhausted",
+          "work": 7296
+        }
+      ]
+    },
+    "doubling_retain": {
+      "episodes": [
+        {
+          "status": "resolved_by_synthesis",
+          "token_id": "tok:learn:ea12e9c79379613ec69d",
+          "expr": "MUL(VAR('x'), VAR('x'))",
+          "work": 198
+        },
+        {
+          "status": "unknown",
+          "reason": "search_exhausted",
+          "work": 7320
+        },
+        {
+          "status": "unknown",
+          "reason": "search_exhausted",
+          "work": 7320
+        },
+        {
+          "status": "unknown",
+          "reason": "search_exhausted",
+          "work": 7320
+        }
+      ],
+      "discovery": {
+        "strategy": "requirement_conditioned",
+        "goals_considered": 0,
+        "proof_attempts": 0,
+        "failed_attempts": 0,
+        "verified_certs": 0,
+        "composed_reuses": 0,
+        "primitive_proofs": 0,
+        "groups_formed": [],
+        "composition_links": [],
+        "selected_goal": null
+      }
+    },
+    "doubling_cold": {
+      "episodes": [
+        {
+          "status": "resolved_by_synthesis",
+          "token_id": "tok:learn:ea12e9c79379613ec69d",
+          "expr": "MUL(VAR('x'), VAR('x'))",
+          "work": 198
+        },
+        {
+          "status": "unknown",
+          "reason": "search_exhausted",
+          "work": 7296
+        },
+        {
+          "status": "unknown",
+          "reason": "search_exhausted",
+          "work": 7296
+        },
+        {
+          "status": "unknown",
+          "reason": "search_exhausted",
+          "work": 7296
+        }
+      ]
+    },
+    "offset_retain": {
+      "episodes": [
+        {
+          "status": "resolved_by_synthesis",
+          "token_id": "tok:learn:0d7242ec6b9229adb574",
+          "expr": "ADD(VAR('x'), CONST(1))",
+          "work": 12
+        },
+        {
+          "status": "resolved_by_synthesis",
+          "token_id": "tok:learn:5bdec3ec1dae69578ddf",
+          "expr": "ADD(VAR('x'), CONST(2))",
+          "work": 42
+        },
+        {
+          "status": "resolved_by_synthesis",
+          "token_id": "tok:learn:913256e55b86748ae7b3",
+          "expr": "ADD(VAR('x'), CONST(3))",
+          "work": 72
+        },
+        {
+          "status": "resolved_by_synthesis",
+          "token_id": "tok:learn:6940a2eb113611249f45",
+          "expr": "ADD(CONST(1), ADD(VAR('x'), CONST(3)))",
+          "work": 468
+        }
+      ],
+      "discovery": {
+        "strategy": "requirement_conditioned",
+        "goals_considered": 0,
+        "proof_attempts": 0,
+        "failed_attempts": 0,
+        "verified_certs": 0,
+        "composed_reuses": 0,
+        "primitive_proofs": 0,
+        "groups_formed": [],
+        "composition_links": [],
+        "selected_goal": null
+      }
+    },
+    "offset_cold": {
+      "episodes": [
+        {
+          "status": "resolved_by_synthesis",
+          "token_id": "tok:learn:0d7242ec6b9229adb574",
+          "expr": "ADD(VAR('x'), CONST(1))",
+          "work": 12
+        },
+        {
+          "status": "resolved_by_synthesis",
+          "token_id": "tok:learn:5bdec3ec1dae69578ddf",
+          "expr": "ADD(VAR('x'), CONST(2))",
+          "work": 18
+        },
+        {
+          "status": "resolved_by_synthesis",
+          "token_id": "tok:learn:913256e55b86748ae7b3",
+          "expr": "ADD(VAR('x'), CONST(3))",
+          "work": 24
+        },
+        {
+          "status": "resolved_by_synthesis",
+          "token_id": "tok:learn:6940a2eb113611249f45",
+          "expr": "ADD(CONST(1), ADD(VAR('x'), CONST(3)))",
+          "work": 396
+        }
+      ]
+    }
+  }
+}

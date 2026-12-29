@@ -1,0 +1,120 @@
+[
+  {
+    "gen2_discovery": {
+      "selected_goal": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))",
+      "verified_certs": 7,
+      "proof_attempts": 8
+    },
+    "gen3_with_retained_reuse": {
+      "verified_certs": 30,
+      "composed_reuses": 21,
+      "primitive_proofs": 9,
+      "proof_attempts": 48,
+      "composition_links": [
+        {
+          "helper": "tok:g1:corefl",
+          "member": "tok:g3:corefl_inter",
+          "goal": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))"
+        },
+        {
+          "helper": "tok:g1:corefl",
+          "member": "tok:g3:empty",
+          "goal": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))"
+        },
+        {
+          "helper": "tok:g1:corefl",
+          "member": "tok:g3:empty_inter",
+          "goal": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))"
+        },
+        {
+          "helper": "tok:g1:rect",
+          "member": "tok:g3:right_ideal",
+          "goal": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))"
+        },
+        {
+          "helper": "tok:g1:left_ideal",
+          "member": "tok:g3:empty",
+          "goal": "SUBSET(COMP(CONV(REL('R')), REL('R')), REL('R'))"
+        }
+      ],
+      "ms": 657.06
+    },
+    "gen3_primitive_only": {
+      "verified_certs": 26,
+      "composed_reuses": 0,
+      "primitive_proofs": 26,
+      "proof_attempts": 48,
+      "ms": 1175.58
+    },
+    "ablation_relevant_removed": {
+      "composed_reuses": 20,
+      "primitive_proofs": 10
+    },
+    "control_unrelated_removed": {
+      "composed_reuses": 20,
+      "primitive_proofs": 8
+    },
+    "discovery_aid_independent_of_revocation": true,
+    "direct_2hop_composition_verified": true,
+    "gen5_512_exact": 512,
+    "gen5_512_excluded": 2387,
+    "no_useful_prereq_control_clean": true,
+    "passed_gate3": true
+  },
+  [
+    {
+      "before": 0,
+      "after": 7,
+      "outer": 8,
+      "calls": 14,
+      "success": 7
+    },
+    {
+      "before": 7,
+      "after": 37,
+      "outer": 48,
+      "calls": 51,
+      "success": 21
+    },
+    {
+      "before": 0,
+      "after": 26,
+      "outer": 48,
+      "calls": 48,
+      "success": 26
+    },
+    {
+      "before": 0,
+      "after": 7,
+      "outer": 8,
+      "calls": 14,
+      "success": 7
+    },
+    {
+      "before": 5,
+      "after": 35,
+      "outer": 48,
+      "calls": 54,
+      "success": 22
+    },
+    {
+      "before": 0,
+      "after": 7,
+      "outer": 8,
+      "calls": 14,
+      "success": 7
+    },
+    {
+      "before": 7,
+      "after": 35,
+      "outer": 48,
+      "calls": 50,
+      "success": 20
+    },
+    {
+      "before": 0,
+      "after": 0,
+      "outer": 0
+    }
+  ]
+]
