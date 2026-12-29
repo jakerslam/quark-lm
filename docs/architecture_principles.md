@@ -147,6 +147,14 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Multi-source correctness & live authorization:** `query_prereq_index()` tracks ALL `(src, dst)` pairs simultaneously (fixing Cycle 68's single-start-node defect) and checks `lib.authorized(tid)` + `scope` at every leaf so revocation/dependency invalidation takes effect immediately without rebuilding the derived trie.
 - **Verified `O(log₄ N)` scaling & rapid amortization:** Across `64 → 16,384` real tokens (`256×` growth), steps grew `12 → 28` (`2.33×`), query latency grew `0.045 → 0.062 ms` (`1.38×`), `4,096`-token query speedup was `1,181×` vs. direct oracle (`0.059 ms` vs. `69.65 ms`), and full index rebuild amortized in `2.3–5.2` queries. Pure shared suffixes remain a documented boundary for prefix-only tries.
 
+## Cycle 70 Additions — Complete Coverage, Cached Derived Indexing, Unified v32 Proofs & Adaptive Economics
+
+- **Optimization structures must never silently drop valid tokens:** `build_prereq_index()` partitions authorized relation tokens into `same_lhs`, `other_lhs`, and `fallback_full`. Common guards apply strictly to `same_lhs` entries, each fallback entry keeps its own `own_lhs_var`, and non-`SUBSET(REL(X), ...)` predicates are evaluated faithfully via `fallback_full` (`374/512 → 512/512` exact matches, `0` missing, `0` extra).
+- **Exact state-fingerprinted index caching:** `get_cached_prereq_index(learner, scope)` caches the derived index on `ConsolidatingLearner`, invalidated immediately by any change in `(tid, epistemic_status, authorized, template, param_names)` within `scope`.
+- **Self-contained v32 proof certificates:** `DependencyLedger.proof_certs` stores canonicalized verified proof steps inside ordinary schema v32 JSON (omitted when empty; no external proof archive). `verify_proof_certs()` checks live authorization and independently re-verifies every step on restore, pruning tampered or revoked certificates (`5/5` subprocess verified, `1/1` tampered dropped, revoked premise dropped).
+- **Adaptive applicability economics caveat:** Generic synthesis discovered `SUB(MUL(VAR('p'), VAR('s')), VAR('g'))` from opaque observations and transferred cleanly to unfamiliar cost scales (`g=25, s=200`). On a fixed-cost-ratio 6-regime stream (`3,600` tasks), it beat `ewma_adaptive` (`482,820` vs. `492,494`), `never_guard` (`521,302`), `running_avg` (`531,050`), and `always_guard` (`666,078`), yet trailed a pilot-calibrated `fixed_threshold` (`469,121`) because total path costs (`ops_yes`/`ops_no`) are noisy proxies for isolated marginal guard cost vs. savings.
+
+
 
 
 

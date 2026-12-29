@@ -2595,6 +2595,33 @@ class TestQuarkConcept(unittest.TestCase):
         st = run_continual_stream_and_amortization()
         self.assertTrue(st["all_parity"])
 
+    def test_autoresearch_cycle70_coverage_proofs_and_economics(self) -> None:
+        from concept.benchmarks.autoresearch_cycle70 import (
+            run_adaptive_economics_tournament,
+            run_seven_predicate_coverage_and_v32_proofs,
+        )
+
+        # 1. Exact 512/512 coverage, live cache invalidation & unified v32 proof re-verification
+        cov = run_seven_predicate_coverage_and_v32_proofs()
+        self.assertTrue(cov["passed_levels_a_b_c_d"])
+        self.assertEqual(cov["exact_512"], 512)
+        self.assertEqual(cov["missing_512"], 0)
+        self.assertEqual(cov["extra_512"], 0)
+        self.assertTrue(cov["rev_cache_ok"])
+        self.assertEqual(cov["subprocess_reverified_count"], 5)
+        self.assertEqual(cov["subprocess_dropped"], [])
+        self.assertEqual(cov["tampered_dropped_count"], 1)
+        self.assertTrue(cov["revoked_rect_dropped"])
+
+        # 2. Autonomous economic expression synthesis, transfer & exact parity (no wall-clock asserts)
+        econ = run_adaptive_economics_tournament()
+        self.assertEqual(econ["acquired_expr"], "SUB(MUL(VAR('p'), VAR('s')), VAR('g'))")
+        self.assertTrue(econ["transfer_unfamiliar_scale_ok"])
+        self.assertTrue(econ["beats_both_fixed"])
+        self.assertTrue(econ["beats_running_avg"])
+        for arm_data in econ["arms"].values():
+            self.assertTrue(arm_data["parity_ok"])
+
 
 if __name__ == "__main__":
     unittest.main()

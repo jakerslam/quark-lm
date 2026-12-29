@@ -1,0 +1,119 @@
+{
+  "cycle": 70,
+  "baseline": "main (abedaac, Cycle 69) + Astra prerequisites69 (5372d97, read-only reference)",
+  "coverage_and_v32_proofs": {
+    "exact_512": 512,
+    "missing_512": 0,
+    "extra_512": 0,
+    "cold_index_ms": 0.086,
+    "warm_512_resolve_ms": 40.5,
+    "rev_cache_ok": true,
+    "certified_trans_premises": [
+      "tok:p:empty",
+      "tok:p:corefl",
+      "tok:p:rect",
+      "tok:p:left_ideal",
+      "tok:p:right_ideal"
+    ],
+    "v32_bytes_with_proofs": 9065,
+    "subprocess_reverified_count": 5,
+    "subprocess_dropped": [],
+    "tampered_dropped_count": 1,
+    "revoked_rect_dropped": true,
+    "passed_levels_a_b_c_d": true
+  },
+  "adaptive_economics_tournament": {
+    "total_tasks": 3600,
+    "acquired_expr": "SUB(MUL(VAR('p'), VAR('s')), VAR('g'))",
+    "transfer_unfamiliar_scale_ok": true,
+    "arms": {
+      "never_guard": {
+        "ops": 521302,
+        "regret": 116851,
+        "guard_used": 0,
+        "parity_ok": true,
+        "per_regime": {
+          "mixed_12": 82436,
+          "sparse_0": 217444,
+          "rich_60": 92242,
+          "rich_100": 129180
+        }
+      },
+      "always_guard": {
+        "ops": 666078,
+        "regret": 261627,
+        "guard_used": 3600,
+        "parity_ok": true,
+        "per_regime": {
+          "mixed_12": 70377,
+          "sparse_0": 137392,
+          "rich_60": 146511,
+          "rich_100": 311798
+        }
+      },
+      "fixed_threshold": {
+        "ops": 469121,
+        "regret": 64670,
+        "guard_used": 1805,
+        "parity_ok": true,
+        "per_regime": {
+          "mixed_12": 72960,
+          "sparse_0": 163371,
+          "rich_60": 97138,
+          "rich_100": 135652
+        }
+      },
+      "running_avg": {
+        "ops": 531050,
+        "regret": 126599,
+        "guard_used": 1034,
+        "parity_ok": true,
+        "per_regime": {
+          "mixed_12": 81343,
+          "sparse_0": 188306,
+          "rich_60": 119411,
+          "rich_100": 141990
+        }
+      },
+      "ewma_adaptive": {
+        "ops": 492494,
+        "regret": 88043,
+        "guard_used": 967,
+        "parity_ok": true,
+        "per_regime": {
+          "mixed_12": 81278,
+          "sparse_0": 180209,
+          "rich_60": 95187,
+          "rich_100": 135820
+        }
+      },
+      "acquired_cost_expr": {
+        "ops": 482820,
+        "regret": 78369,
+        "guard_used": 1276,
+        "parity_ok": true,
+        "per_regime": {
+          "mixed_12": 80311,
+          "sparse_0": 168081,
+          "rich_60": 97373,
+          "rich_100": 137055
+        }
+      },
+      "offline_oracle": {
+        "ops": 404451,
+        "regret": 0,
+        "guard_used": 0,
+        "parity_ok": true,
+        "per_regime": {
+          "mixed_12": 57229,
+          "sparse_0": 137392,
+          "rich_60": 80650,
+          "rich_100": 129180
+        }
+      }
+    },
+    "beats_both_fixed": true,
+    "beats_running_avg": true,
+    "matches_ewma_conventional": true
+  }
+}
