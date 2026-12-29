@@ -60,6 +60,7 @@ class IndexedRuleEngine:
         old = self.rules.pop(rule_id, None)
         if old is None:
             return
+        self.macro_deps.pop(rule_id, None)
         for p in old.pos_preconditions:
             lst = self.pred_to_rules.get(p)
             if lst and rule_id in lst:
