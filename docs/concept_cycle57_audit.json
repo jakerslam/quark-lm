@@ -1,0 +1,1533 @@
+{
+ "fingerprints": {
+  "logic": {
+   "structures": 110,
+   "functions": 85
+  },
+  "number": {
+   "structures": 314,
+   "functions": 214
+  }
+ },
+ "legacy": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  true,
+  true,
+  true,
+  true,
+  true,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "generations": [
+  [
+   12,
+   12
+  ],
+  [
+   12,
+   12
+  ],
+  [
+   12,
+   12
+  ]
+ ],
+ "tournament": [
+  {
+   "71/fresh": {
+    "ns": 48972709,
+    "correct": 64
+   },
+   "71/double": {
+    "ns": 80100378,
+    "correct": 65
+   },
+   "71/whole": {
+    "ns": 44925121,
+    "correct": 108
+   },
+   "71/hier": {
+    "ns": 46450871,
+    "correct": 109
+   },
+   "71/constraint": {
+    "ns": 50400171,
+    "correct": 109
+   },
+   "71/generic": {
+    "ns": 58026369,
+    "correct": 57
+   },
+   "71/matched": {
+    "correct": 64,
+    "evals": 6866,
+    "work": 15411,
+    "ns": 52203626,
+    "search_ns": 46055457
+   },
+   "72/fresh": {
+    "ns": 52968417,
+    "correct": 56
+   },
+   "72/double": {
+    "ns": 89600456,
+    "correct": 56
+   },
+   "72/whole": {
+    "ns": 46329214,
+    "correct": 104
+   },
+   "72/hier": {
+    "ns": 47461038,
+    "correct": 104
+   },
+   "72/constraint": {
+    "ns": 52206793,
+    "correct": 104
+   },
+   "72/generic": {
+    "ns": 60603583,
+    "correct": 45
+   },
+   "72/matched": {
+    "correct": 56,
+    "evals": 7460,
+    "work": 16433,
+    "ns": 56577416,
+    "search_ns": 51317623
+   },
+   "73/fresh": {
+    "ns": 57981621,
+    "correct": 57
+   },
+   "73/double": {
+    "ns": 95916580,
+    "correct": 59
+   },
+   "73/whole": {
+    "ns": 48607212,
+    "correct": 113
+   },
+   "73/hier": {
+    "ns": 51368086,
+    "correct": 113
+   },
+   "73/constraint": {
+    "ns": 56244667,
+    "correct": 113
+   },
+   "73/generic": {
+    "ns": 64333957,
+    "correct": 50
+   },
+   "73/matched": {
+    "correct": 57,
+    "evals": 8014,
+    "work": 19151,
+    "ns": 59601871,
+    "search_ns": 54726582
+   },
+   "74/fresh": {
+    "ns": 54222963,
+    "correct": 60
+   },
+   "74/double": {
+    "ns": 89159502,
+    "correct": 61
+   },
+   "74/whole": {
+    "ns": 49711790,
+    "correct": 108
+   },
+   "74/hier": {
+    "ns": 51171538,
+    "correct": 108
+   },
+   "74/constraint": {
+    "ns": 53437708,
+    "correct": 108
+   },
+   "74/generic": {
+    "ns": 63335875,
+    "correct": 47
+   },
+   "74/matched": {
+    "correct": 60,
+    "evals": 7640,
+    "work": 17510,
+    "ns": 57590041,
+    "search_ns": 52514750
+   },
+   "75/fresh": {
+    "ns": 49286294,
+    "correct": 59
+   },
+   "75/double": {
+    "ns": 82716635,
+    "correct": 60
+   },
+   "75/whole": {
+    "ns": 46657376,
+    "correct": 107
+   },
+   "75/hier": {
+    "ns": 48071675,
+    "correct": 107
+   },
+   "75/constraint": {
+    "ns": 53283383,
+    "correct": 107
+   },
+   "75/generic": {
+    "ns": 61083298,
+    "correct": 55
+   },
+   "75/matched": {
+    "correct": 59,
+    "evals": 6998,
+    "work": 15888,
+    "ns": 52957953,
+    "search_ns": 47890958
+   }
+  },
+  {
+   "71/fresh": {
+    "ns": 49940710,
+    "correct": 64
+   },
+   "71/double": {
+    "ns": 82592168,
+    "correct": 65
+   },
+   "71/whole": {
+    "ns": 45340880,
+    "correct": 108
+   },
+   "71/hier": {
+    "ns": 47680008,
+    "correct": 109
+   },
+   "71/constraint": {
+    "ns": 50726746,
+    "correct": 109
+   },
+   "71/generic": {
+    "ns": 59211248,
+    "correct": 57
+   },
+   "71/matched": {
+    "correct": 64,
+    "evals": 6821,
+    "work": 15319,
+    "ns": 52040384,
+    "search_ns": 46662007
+   },
+   "72/fresh": {
+    "ns": 53631085,
+    "correct": 56
+   },
+   "72/double": {
+    "ns": 89192929,
+    "correct": 56
+   },
+   "72/whole": {
+    "ns": 46812413,
+    "correct": 104
+   },
+   "72/hier": {
+    "ns": 47874996,
+    "correct": 104
+   },
+   "72/constraint": {
+    "ns": 51549830,
+    "correct": 104
+   },
+   "72/generic": {
+    "ns": 61381334,
+    "correct": 45
+   },
+   "72/matched": {
+    "correct": 56,
+    "evals": 7408,
+    "work": 16353,
+    "ns": 55218288,
+    "search_ns": 50253668
+   },
+   "73/fresh": {
+    "ns": 55793122,
+    "correct": 57
+   },
+   "73/double": {
+    "ns": 102273040,
+    "correct": 59
+   },
+   "73/whole": {
+    "ns": 49434915,
+    "correct": 113
+   },
+   "73/hier": {
+    "ns": 51396779,
+    "correct": 113
+   },
+   "73/constraint": {
+    "ns": 57744037,
+    "correct": 113
+   },
+   "73/generic": {
+    "ns": 65303083,
+    "correct": 50
+   },
+   "73/matched": {
+    "correct": 57,
+    "evals": 7969,
+    "work": 18977,
+    "ns": 60806747,
+    "search_ns": 56093039
+   },
+   "74/fresh": {
+    "ns": 54010381,
+    "correct": 60
+   },
+   "74/double": {
+    "ns": 89397793,
+    "correct": 61
+   },
+   "74/whole": {
+    "ns": 49828833,
+    "correct": 108
+   },
+   "74/hier": {
+    "ns": 50843753,
+    "correct": 108
+   },
+   "74/constraint": {
+    "ns": 53007499,
+    "correct": 108
+   },
+   "74/generic": {
+    "ns": 63221617,
+    "correct": 47
+   },
+   "74/matched": {
+    "correct": 60,
+    "evals": 7631,
+    "work": 17490,
+    "ns": 57543086,
+    "search_ns": 52315004
+   },
+   "75/fresh": {
+    "ns": 49359863,
+    "correct": 59
+   },
+   "75/double": {
+    "ns": 81986917,
+    "correct": 60
+   },
+   "75/whole": {
+    "ns": 48280416,
+    "correct": 107
+   },
+   "75/hier": {
+    "ns": 50957413,
+    "correct": 107
+   },
+   "75/constraint": {
+    "ns": 54810663,
+    "correct": 107
+   },
+   "75/generic": {
+    "ns": 58432951,
+    "correct": 55
+   },
+   "75/matched": {
+    "correct": 59,
+    "evals": 7014,
+    "work": 15924,
+    "ns": 52246162,
+    "search_ns": 47240290
+   }
+  },
+  {
+   "71/fresh": {
+    "ns": 49450005,
+    "correct": 64
+   },
+   "71/double": {
+    "ns": 81351041,
+    "correct": 65
+   },
+   "71/whole": {
+    "ns": 45150581,
+    "correct": 108
+   },
+   "71/hier": {
+    "ns": 46072498,
+    "correct": 109
+   },
+   "71/constraint": {
+    "ns": 50466076,
+    "correct": 109
+   },
+   "71/generic": {
+    "ns": 58830702,
+    "correct": 57
+   },
+   "71/matched": {
+    "correct": 64,
+    "evals": 6875,
+    "work": 15453,
+    "ns": 51538998,
+    "search_ns": 46057168
+   },
+   "72/fresh": {
+    "ns": 55615291,
+    "correct": 56
+   },
+   "72/double": {
+    "ns": 91640293,
+    "correct": 56
+   },
+   "72/whole": {
+    "ns": 48373204,
+    "correct": 104
+   },
+   "72/hier": {
+    "ns": 48690166,
+    "correct": 104
+   },
+   "72/constraint": {
+    "ns": 54687047,
+    "correct": 104
+   },
+   "72/generic": {
+    "ns": 63169413,
+    "correct": 45
+   },
+   "72/matched": {
+    "correct": 56,
+    "evals": 7552,
+    "work": 16633,
+    "ns": 57814084,
+    "search_ns": 52501584
+   },
+   "73/fresh": {
+    "ns": 56556329,
+    "correct": 57
+   },
+   "73/double": {
+    "ns": 97873369,
+    "correct": 59
+   },
+   "73/whole": {
+    "ns": 49692370,
+    "correct": 113
+   },
+   "73/hier": {
+    "ns": 54292419,
+    "correct": 113
+   },
+   "73/constraint": {
+    "ns": 56613659,
+    "correct": 113
+   },
+   "73/generic": {
+    "ns": 66390628,
+    "correct": 50
+   },
+   "73/matched": {
+    "correct": 57,
+    "evals": 7936,
+    "work": 18891,
+    "ns": 60816660,
+    "search_ns": 55747088
+   },
+   "74/fresh": {
+    "ns": 55524458,
+    "correct": 60
+   },
+   "74/double": {
+    "ns": 92046000,
+    "correct": 61
+   },
+   "74/whole": {
+    "ns": 51292924,
+    "correct": 108
+   },
+   "74/hier": {
+    "ns": 52152578,
+    "correct": 108
+   },
+   "74/constraint": {
+    "ns": 54176170,
+    "correct": 108
+   },
+   "74/generic": {
+    "ns": 65193327,
+    "correct": 47
+   },
+   "74/matched": {
+    "correct": 60,
+    "evals": 7589,
+    "work": 17412,
+    "ns": 59131673,
+    "search_ns": 53711758
+   },
+   "75/fresh": {
+    "ns": 50183251,
+    "correct": 59
+   },
+   "75/double": {
+    "ns": 83958294,
+    "correct": 60
+   },
+   "75/whole": {
+    "ns": 48156334,
+    "correct": 107
+   },
+   "75/hier": {
+    "ns": 49081008,
+    "correct": 107
+   },
+   "75/constraint": {
+    "ns": 53998498,
+    "correct": 107
+   },
+   "75/generic": {
+    "ns": 59624747,
+    "correct": 55
+   },
+   "75/matched": {
+    "correct": 59,
+    "evals": 6949,
+    "work": 15782,
+    "ns": 54139993,
+    "search_ns": 48927623
+   }
+  }
+ ],
+ "stress": [
+  {
+   "retrieved": 1,
+   "retrieve_ns": 2167,
+   "proposals": 25,
+   "found": 20,
+   "acq": 5,
+   "via_requirement": 0,
+   "work": 65,
+   "evals": 25,
+   "search_ns": 230167,
+   "stage": "before",
+   "n": 0,
+   "placement": "first",
+   "bytes": 466,
+   "build_ns": 46375,
+   "correct": true,
+   "ns": 362166
+  },
+  {
+   "retrieved": 1,
+   "retrieve_ns": 1833,
+   "proposals": 25,
+   "found": 20,
+   "acq": 5,
+   "via_requirement": 0,
+   "work": 65,
+   "evals": 25,
+   "search_ns": 239833,
+   "stage": "restored",
+   "n": 0,
+   "placement": "first",
+   "bytes": 466,
+   "build_ns": 46375,
+   "correct": true,
+   "ns": 681250
+  },
+  {
+   "retrieved": 1,
+   "retrieve_ns": 2000,
+   "proposals": 25,
+   "found": 20,
+   "acq": 5,
+   "via_requirement": 0,
+   "work": 65,
+   "evals": 25,
+   "search_ns": 246791,
+   "stage": "before",
+   "n": 0,
+   "placement": "last",
+   "bytes": 466,
+   "build_ns": 35584,
+   "correct": true,
+   "ns": 369375
+  },
+  {
+   "retrieved": 1,
+   "retrieve_ns": 1791,
+   "proposals": 25,
+   "found": 20,
+   "acq": 5,
+   "via_requirement": 0,
+   "work": 65,
+   "evals": 25,
+   "search_ns": 247708,
+   "stage": "restored",
+   "n": 0,
+   "placement": "last",
+   "bytes": 466,
+   "build_ns": 35584,
+   "correct": true,
+   "ns": 694875
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 4875,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 815125,
+   "stage": "before",
+   "n": 10,
+   "placement": "first",
+   "bytes": 4467,
+   "build_ns": 213542,
+   "correct": false,
+   "ns": 1049667
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 3583,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 822292,
+   "stage": "restored",
+   "n": 10,
+   "placement": "first",
+   "bytes": 4467,
+   "build_ns": 213542,
+   "correct": false,
+   "ns": 1882042
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 3834,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 814292,
+   "stage": "before",
+   "n": 10,
+   "placement": "last",
+   "bytes": 4467,
+   "build_ns": 199500,
+   "correct": false,
+   "ns": 1035250
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 3250,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 813750,
+   "stage": "restored",
+   "n": 10,
+   "placement": "last",
+   "bytes": 4467,
+   "build_ns": 199500,
+   "correct": false,
+   "ns": 1859167
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 7583,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 818875,
+   "stage": "before",
+   "n": 100,
+   "placement": "first",
+   "bytes": 40568,
+   "build_ns": 1851958,
+   "correct": false,
+   "ns": 2697708
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 5375,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 825958,
+   "stage": "restored",
+   "n": 100,
+   "placement": "first",
+   "bytes": 40568,
+   "build_ns": 1851958,
+   "correct": false,
+   "ns": 3534417
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 6709,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 778250,
+   "stage": "before",
+   "n": 100,
+   "placement": "last",
+   "bytes": 40568,
+   "build_ns": 1849417,
+   "correct": false,
+   "ns": 2667000
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 5125,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 779333,
+   "stage": "restored",
+   "n": 100,
+   "placement": "last",
+   "bytes": 40568,
+   "build_ns": 1849417,
+   "correct": false,
+   "ns": 3456459
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 7250,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 757041,
+   "stage": "before",
+   "n": 1000,
+   "placement": "first",
+   "bytes": 403279,
+   "build_ns": 18750291,
+   "correct": false,
+   "ns": 19572250
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 4875,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 778333,
+   "stage": "restored",
+   "n": 1000,
+   "placement": "first",
+   "bytes": 403279,
+   "build_ns": 18750291,
+   "correct": false,
+   "ns": 20366291
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 8625,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 779500,
+   "stage": "before",
+   "n": 1000,
+   "placement": "last",
+   "bytes": 403279,
+   "build_ns": 20780417,
+   "correct": false,
+   "ns": 21782375
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 5208,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 773458,
+   "stage": "restored",
+   "n": 1000,
+   "placement": "last",
+   "bytes": 403279,
+   "build_ns": 20780417,
+   "correct": false,
+   "ns": 22571542
+  }
+ ],
+ "procedures": {
+  "derived": [
+   12,
+   2
+  ],
+  "native": [
+   95,
+   6
+  ],
+  "generic": [
+   120,
+   6
+  ],
+  "fixed": [
+   40,
+   3
+  ],
+  "matched": [
+   9,
+   1
+  ]
+ },
+ "autopsy": [
+  {
+   "pool_hit": true,
+   "rank": 1,
+   "retrieved": 1,
+   "retrieve_ns": 8708,
+   "proposals": 25,
+   "found": 20,
+   "acq": 5,
+   "via_requirement": 0,
+   "work": 65,
+   "evals": 25,
+   "search_ns": 279083,
+   "n": 0,
+   "last": true,
+   "mode": "actual",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": true,
+   "rank": 1,
+   "retrieved": 1,
+   "retrieve_ns": 5250,
+   "proposals": 25,
+   "found": 20,
+   "acq": 5,
+   "via_requirement": 0,
+   "work": 65,
+   "evals": 25,
+   "search_ns": 239084,
+   "n": 0,
+   "last": true,
+   "mode": "pool",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": true,
+   "rank": 1,
+   "retrieved": 1,
+   "retrieve_ns": 4084,
+   "proposals": 25,
+   "found": 20,
+   "acq": 5,
+   "via_requirement": 0,
+   "work": 65,
+   "evals": 25,
+   "search_ns": 233500,
+   "n": 0,
+   "last": true,
+   "mode": "rank",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": true,
+   "rank": 1,
+   "retrieved": 1,
+   "retrieve_ns": 3583,
+   "proposals": 25,
+   "found": 20,
+   "acq": 5,
+   "via_requirement": 0,
+   "work": 65,
+   "evals": 25,
+   "search_ns": 230333,
+   "n": 0,
+   "last": true,
+   "mode": "both",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": true,
+   "rank": 1,
+   "retrieved": 1,
+   "retrieve_ns": 3459,
+   "proposals": 19,
+   "found": 17,
+   "acq": 2,
+   "via_requirement": 0,
+   "work": 50,
+   "evals": 19,
+   "search_ns": 178000,
+   "n": 0,
+   "last": true,
+   "mode": "binding",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": true,
+   "rank": 1,
+   "retrieved": 1,
+   "retrieve_ns": 2584,
+   "proposals": 25,
+   "found": 20,
+   "acq": 5,
+   "via_requirement": 0,
+   "work": 65,
+   "evals": 25,
+   "search_ns": 228584,
+   "n": 0,
+   "last": false,
+   "mode": "actual",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": true,
+   "rank": 1,
+   "retrieved": 1,
+   "retrieve_ns": 2583,
+   "proposals": 25,
+   "found": 20,
+   "acq": 5,
+   "via_requirement": 0,
+   "work": 65,
+   "evals": 25,
+   "search_ns": 227708,
+   "n": 0,
+   "last": false,
+   "mode": "pool",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": true,
+   "rank": 1,
+   "retrieved": 1,
+   "retrieve_ns": 2708,
+   "proposals": 25,
+   "found": 20,
+   "acq": 5,
+   "via_requirement": 0,
+   "work": 65,
+   "evals": 25,
+   "search_ns": 228625,
+   "n": 0,
+   "last": false,
+   "mode": "rank",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": true,
+   "rank": 1,
+   "retrieved": 1,
+   "retrieve_ns": 2792,
+   "proposals": 25,
+   "found": 20,
+   "acq": 5,
+   "via_requirement": 0,
+   "work": 65,
+   "evals": 25,
+   "search_ns": 228042,
+   "n": 0,
+   "last": false,
+   "mode": "both",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": true,
+   "rank": 1,
+   "retrieved": 1,
+   "retrieve_ns": 2584,
+   "proposals": 19,
+   "found": 17,
+   "acq": 2,
+   "via_requirement": 0,
+   "work": 50,
+   "evals": 19,
+   "search_ns": 174125,
+   "n": 0,
+   "last": false,
+   "mode": "binding",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": true,
+   "rank": 11,
+   "retrieved": 8,
+   "retrieve_ns": 7958,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 768500,
+   "n": 10,
+   "last": true,
+   "mode": "actual",
+   "answer": null,
+   "correct": false
+  },
+  {
+   "pool_hit": true,
+   "rank": 11,
+   "retrieved": 8,
+   "retrieve_ns": 7208,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 762542,
+   "n": 10,
+   "last": true,
+   "mode": "pool",
+   "answer": null,
+   "correct": false
+  },
+  {
+   "pool_hit": true,
+   "rank": 1,
+   "retrieved": 8,
+   "retrieve_ns": 6292,
+   "proposals": 81,
+   "found": 48,
+   "acq": 33,
+   "via_requirement": 0,
+   "work": 198,
+   "evals": 81,
+   "search_ns": 696584,
+   "n": 10,
+   "last": true,
+   "mode": "rank",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": true,
+   "rank": 1,
+   "retrieved": 8,
+   "retrieve_ns": 6167,
+   "proposals": 81,
+   "found": 48,
+   "acq": 33,
+   "via_requirement": 0,
+   "work": 198,
+   "evals": 81,
+   "search_ns": 696417,
+   "n": 10,
+   "last": true,
+   "mode": "both",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": true,
+   "rank": 1,
+   "retrieved": 8,
+   "retrieve_ns": 6167,
+   "proposals": 33,
+   "found": 24,
+   "acq": 9,
+   "via_requirement": 0,
+   "work": 78,
+   "evals": 33,
+   "search_ns": 279917,
+   "n": 10,
+   "last": true,
+   "mode": "binding",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": true,
+   "rank": 11,
+   "retrieved": 8,
+   "retrieve_ns": 5666,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 765333,
+   "n": 10,
+   "last": false,
+   "mode": "actual",
+   "answer": null,
+   "correct": false
+  },
+  {
+   "pool_hit": true,
+   "rank": 11,
+   "retrieved": 8,
+   "retrieve_ns": 5291,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 759208,
+   "n": 10,
+   "last": false,
+   "mode": "pool",
+   "answer": null,
+   "correct": false
+  },
+  {
+   "pool_hit": true,
+   "rank": 1,
+   "retrieved": 8,
+   "retrieve_ns": 5542,
+   "proposals": 81,
+   "found": 48,
+   "acq": 33,
+   "via_requirement": 0,
+   "work": 198,
+   "evals": 81,
+   "search_ns": 696125,
+   "n": 10,
+   "last": false,
+   "mode": "rank",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": true,
+   "rank": 1,
+   "retrieved": 8,
+   "retrieve_ns": 5375,
+   "proposals": 81,
+   "found": 48,
+   "acq": 33,
+   "via_requirement": 0,
+   "work": 198,
+   "evals": 81,
+   "search_ns": 697083,
+   "n": 10,
+   "last": false,
+   "mode": "both",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": true,
+   "rank": 1,
+   "retrieved": 8,
+   "retrieve_ns": 5333,
+   "proposals": 33,
+   "found": 24,
+   "acq": 9,
+   "via_requirement": 0,
+   "work": 78,
+   "evals": 33,
+   "search_ns": 279333,
+   "n": 10,
+   "last": false,
+   "mode": "binding",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": false,
+   "rank": null,
+   "retrieved": 8,
+   "retrieve_ns": 11458,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 765833,
+   "n": 100,
+   "last": true,
+   "mode": "actual",
+   "answer": null,
+   "correct": false
+  },
+  {
+   "pool_hit": false,
+   "rank": 32,
+   "retrieved": 8,
+   "retrieve_ns": 14792,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 775125,
+   "n": 100,
+   "last": true,
+   "mode": "pool",
+   "answer": null,
+   "correct": false
+  },
+  {
+   "pool_hit": false,
+   "rank": null,
+   "retrieved": 8,
+   "retrieve_ns": 12542,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 770875,
+   "n": 100,
+   "last": true,
+   "mode": "rank",
+   "answer": null,
+   "correct": false
+  },
+  {
+   "pool_hit": false,
+   "rank": 1,
+   "retrieved": 8,
+   "retrieve_ns": 12667,
+   "proposals": 81,
+   "found": 48,
+   "acq": 33,
+   "via_requirement": 0,
+   "work": 198,
+   "evals": 81,
+   "search_ns": 706375,
+   "n": 100,
+   "last": true,
+   "mode": "both",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": false,
+   "rank": 1,
+   "retrieved": 8,
+   "retrieve_ns": 12291,
+   "proposals": 33,
+   "found": 24,
+   "acq": 9,
+   "via_requirement": 0,
+   "work": 78,
+   "evals": 33,
+   "search_ns": 287375,
+   "n": 100,
+   "last": true,
+   "mode": "binding",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": true,
+   "rank": 32,
+   "retrieved": 8,
+   "retrieve_ns": 11042,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 764667,
+   "n": 100,
+   "last": false,
+   "mode": "actual",
+   "answer": null,
+   "correct": false
+  },
+  {
+   "pool_hit": true,
+   "rank": 32,
+   "retrieved": 8,
+   "retrieve_ns": 11083,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 766375,
+   "n": 100,
+   "last": false,
+   "mode": "pool",
+   "answer": null,
+   "correct": false
+  },
+  {
+   "pool_hit": true,
+   "rank": 1,
+   "retrieved": 8,
+   "retrieve_ns": 11000,
+   "proposals": 81,
+   "found": 48,
+   "acq": 33,
+   "via_requirement": 0,
+   "work": 198,
+   "evals": 81,
+   "search_ns": 708209,
+   "n": 100,
+   "last": false,
+   "mode": "rank",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": true,
+   "rank": 1,
+   "retrieved": 8,
+   "retrieve_ns": 10375,
+   "proposals": 81,
+   "found": 48,
+   "acq": 33,
+   "via_requirement": 0,
+   "work": 198,
+   "evals": 81,
+   "search_ns": 706500,
+   "n": 100,
+   "last": false,
+   "mode": "both",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": true,
+   "rank": 1,
+   "retrieved": 8,
+   "retrieve_ns": 10625,
+   "proposals": 33,
+   "found": 24,
+   "acq": 9,
+   "via_requirement": 0,
+   "work": 78,
+   "evals": 33,
+   "search_ns": 289667,
+   "n": 100,
+   "last": false,
+   "mode": "binding",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": false,
+   "rank": null,
+   "retrieved": 8,
+   "retrieve_ns": 17583,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 849375,
+   "n": 1000,
+   "last": true,
+   "mode": "actual",
+   "answer": null,
+   "correct": false
+  },
+  {
+   "pool_hit": false,
+   "rank": 32,
+   "retrieved": 8,
+   "retrieve_ns": 16875,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 770416,
+   "n": 1000,
+   "last": true,
+   "mode": "pool",
+   "answer": null,
+   "correct": false
+  },
+  {
+   "pool_hit": false,
+   "rank": null,
+   "retrieved": 8,
+   "retrieve_ns": 13292,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 768792,
+   "n": 1000,
+   "last": true,
+   "mode": "rank",
+   "answer": null,
+   "correct": false
+  },
+  {
+   "pool_hit": false,
+   "rank": 1,
+   "retrieved": 8,
+   "retrieve_ns": 13666,
+   "proposals": 81,
+   "found": 48,
+   "acq": 33,
+   "via_requirement": 0,
+   "work": 198,
+   "evals": 81,
+   "search_ns": 707000,
+   "n": 1000,
+   "last": true,
+   "mode": "both",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": false,
+   "rank": 1,
+   "retrieved": 8,
+   "retrieve_ns": 13042,
+   "proposals": 33,
+   "found": 24,
+   "acq": 9,
+   "via_requirement": 0,
+   "work": 78,
+   "evals": 33,
+   "search_ns": 290750,
+   "n": 1000,
+   "last": true,
+   "mode": "binding",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": true,
+   "rank": 32,
+   "retrieved": 8,
+   "retrieve_ns": 11625,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 764042,
+   "n": 1000,
+   "last": false,
+   "mode": "actual",
+   "answer": null,
+   "correct": false
+  },
+  {
+   "pool_hit": true,
+   "rank": 32,
+   "retrieved": 8,
+   "retrieve_ns": 11125,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 764666,
+   "n": 1000,
+   "last": false,
+   "mode": "pool",
+   "answer": null,
+   "correct": false
+  },
+  {
+   "pool_hit": true,
+   "rank": 1,
+   "retrieved": 8,
+   "retrieve_ns": 11458,
+   "proposals": 81,
+   "found": 48,
+   "acq": 33,
+   "via_requirement": 0,
+   "work": 198,
+   "evals": 81,
+   "search_ns": 707000,
+   "n": 1000,
+   "last": false,
+   "mode": "rank",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": true,
+   "rank": 1,
+   "retrieved": 8,
+   "retrieve_ns": 10917,
+   "proposals": 81,
+   "found": 48,
+   "acq": 33,
+   "via_requirement": 0,
+   "work": 198,
+   "evals": 81,
+   "search_ns": 709000,
+   "n": 1000,
+   "last": false,
+   "mode": "both",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  },
+  {
+   "pool_hit": true,
+   "rank": 1,
+   "retrieved": 8,
+   "retrieve_ns": 11209,
+   "proposals": 33,
+   "found": 24,
+   "acq": 9,
+   "via_requirement": 0,
+   "work": 78,
+   "evals": 33,
+   "search_ns": 286417,
+   "n": 1000,
+   "last": false,
+   "mode": "binding",
+   "answer": "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+   "correct": true
+  }
+ ]
+}
