@@ -90,8 +90,8 @@ def subst_rel(expr: E, target_name: str, replacement: E) -> E:
     return E(expr.op, tuple(subst_rel(a, target_name, replacement) if isinstance(a, E) else a for a in expr.args))
 
 
-def canon_rel_expr(expr: E) -> E:
-    """Sound canonical normalizer over Tarski relation-algebra identities (preserves noncommutativity!).
+def canon_rel_expr(expr: E, _memo: dict[E, E] | None = None) -> E:
+    """Sound memoized canonical normalizer over Tarski relation-algebra identities (preserves noncommutativity!).
 
     Applies only universally valid laws:
       - Associativity of `COMP` (right-associated flat chain)
@@ -102,61 +102,140 @@ def canon_rel_expr(expr: E) -> E:
       - `COMP(TOP, TOP) = TOP`
       - Commutativity & idempotence of `INTER`
     """
+    memo = {} if _memo is None else _memo
+    cached = memo.get(expr)
+    if cached is not None:
+        return cached
     op = expr.op
     if op in ("REL", "ID", "TOP", "EMPTY"):
+        memo[expr] = expr
         return expr
     if op == "SUBSET":
-        return E("SUBSET", (canon_rel_expr(expr.args[0]), canon_rel_expr(expr.args[1])))
-    if op == "CONV":
-        a = canon_rel_expr(expr.args[0])
+        res = E("SUBSET", (canon_rel_expr(expr.args[0], memo), canon_rel_expr(expr.args[1], memo)))
+    elif op == "CONV":
+        a = canon_rel_expr(expr.args[0], memo)
         if a.op in ("ID", "TOP", "EMPTY"):
-            return a
-        if a.op == "CONV":
-            return a.args[0]
-        if a.op == "COMP":
+            res = a
+        elif a.op == "CONV":
+            res = a.args[0]
+        elif a.op == "COMP":
             # Reverses order: (A o B)^-1 = B^-1 o A^-1
-            return canon_rel_expr(E("COMP", (E("CONV", (a.args[1],)), E("CONV", (a.args[0],)))))
-        return E("CONV", (a,))
-    if op == "COMP":
-        # Flatten associative chain preserving strict left-to-right order!
+            res = canon_rel_expr(E("COMP", (E("CONV", (a.args[1],)), E("CONV", (a.args[0],)))), memo)
+        else:
+            res = E("CONV", (a,))
+    elif op == "COMP":
+        # Flatten associative chain preserving strict left-to-right order (already normalized!)
         def _flat(n: E) -> list[E]:
-            cn = canon_rel_expr(n)
+            cn = canon_rel_expr(n, memo)
             if cn.op == "COMP":
                 return _flat(cn.args[0]) + _flat(cn.args[1])
             return [cn]
         parts: list[E] = []
         for p in _flat(expr.args[0]) + _flat(expr.args[1]):
             if p.op == "EMPTY":
-                return E("EMPTY", ())
+                memo[expr] = E("EMPTY", ())
+                return memo[expr]
             if p.op == "ID":
                 continue
             if parts and parts[-1].op == "TOP" and p.op == "TOP":
                 continue
             parts.append(p)
         if not parts:
-            return E("ID", ())
-        acc = parts[-1]
-        for p in reversed(parts[:-1]):
-            acc = E("COMP", (p, acc))
-        return acc
-    if op == "INTER":
+            res = E("ID", ())
+        else:
+            acc = parts[-1]
+            for p in reversed(parts[:-1]):
+                acc = E("COMP", (p, acc))
+            res = acc
+    elif op == "INTER":
         def _flat_i(n: E) -> list[E]:
-            cn = canon_rel_expr(n)
+            cn = canon_rel_expr(n, memo)
             if cn.op == "INTER":
                 return _flat_i(cn.args[0]) + _flat_i(cn.args[1])
             return [cn]
         uniq = {p.pretty(): p for p in _flat_i(expr.args[0]) + _flat_i(expr.args[1])}
         if any(p.op == "EMPTY" for p in uniq.values()):
-            return E("EMPTY", ())
+            memo[expr] = E("EMPTY", ())
+            return memo[expr]
         items = [p for p in uniq.values() if p.op != "TOP"]
         if not items:
-            return E("TOP", ())
-        items.sort(key=lambda e: e.pretty())
-        acc = items[-1]
-        for p in reversed(items[:-1]):
-            acc = E("INTER", (p, acc))
-        return acc
-    return expr
+            res = E("TOP", ())
+        else:
+            items.sort(key=lambda e: e.pretty())
+            acc = items[-1]
+            for p in reversed(items[:-1]):
+                acc = E("INTER", (p, acc))
+            res = acc
+    else:
+        res = expr
+    memo[expr] = res
+    return res
+
+
+def active_disambiguate(
+    hypotheses: list[Any],
+    candidate_inputs: list[Any],
+    eval_fn: Any,
+    oracle_fn: Any,
+    *,
+    strategy: str = "max_discrimination",
+    max_queries: int = 8,
+    obs_cost_fn: Any = None,
+) -> dict[str, Any]:
+    """Domain-general active disambiguation loop shared across Boolean, Arithmetic, and Relational domains."""
+    if not hypotheses:
+        return {"status": "no_compatible_hypothesis", "queries": 0, "remaining": 0, "chosen_inputs": [], "obs_cost": 0}
+
+    live = list(hypotheses)
+    remaining_inputs = list(candidate_inputs)
+    chosen: list[Any] = []
+    total_obs_cost = 0
+    from random import Random
+    rng = Random(6801)
+
+    while len(live) > 1 and remaining_inputs and len(chosen) < max_queries:
+        if strategy == "fixed_order":
+            pick = remaining_inputs[0]
+        elif strategy == "random":
+            pick = remaining_inputs[rng.randrange(len(remaining_inputs))]
+        elif strategy == "first_disagreement":
+            pick = None
+            for inp in remaining_inputs:
+                if len({eval_fn(h, inp) for h in live}) > 1:
+                    pick = inp
+                    break
+            if pick is None:
+                return {"status": "indistinguishable", "queries": len(chosen), "remaining": len(live), "chosen_inputs": chosen, "obs_cost": total_obs_cost}
+        else:
+            best_score = None
+            pick = None
+            for inp in remaining_inputs:
+                counts: dict[Any, int] = defaultdict(int)
+                for h in live:
+                    counts[eval_fn(h, inp)] += 1
+                if len(counts) <= 1:
+                    continue
+                worst_bucket = max(counts.values())
+                elim = len(live) - worst_bucket
+                cost = obs_cost_fn(inp) if (obs_cost_fn and strategy == "cost_aware") else 1
+                score = (elim / cost, -cost)
+                if best_score is None or score > best_score:
+                    best_score = score
+                    pick = inp
+            if pick is None:
+                return {"status": "indistinguishable", "queries": len(chosen), "remaining": len(live), "chosen_inputs": chosen, "obs_cost": total_obs_cost}
+
+        remaining_inputs.remove(pick)
+        chosen.append(pick)
+        total_obs_cost += obs_cost_fn(pick) if obs_cost_fn else 1
+        label = oracle_fn(pick)
+        live = [h for h in live if eval_fn(h, pick) == label]
+
+    if not live:
+        return {"status": "contradictory_evidence", "queries": len(chosen), "remaining": 0, "chosen_inputs": chosen, "obs_cost": total_obs_cost}
+    if len(live) == 1:
+        return {"status": "uniquely_identified", "hypothesis": live[0], "queries": len(chosen), "remaining": 1, "chosen_inputs": chosen, "obs_cost": total_obs_cost}
+    return {"status": "multiple_compatible_hypotheses", "remaining_hypotheses": live, "queries": len(chosen), "remaining": len(live), "chosen_inputs": chosen, "obs_cost": total_obs_cost}
 
 
 
