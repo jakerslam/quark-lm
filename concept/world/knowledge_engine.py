@@ -375,6 +375,7 @@ class MultiDomainKnowledgeEngine:
         *,
         _visiting: frozenset[tuple[str, str]] = frozenset(),
         detect_contradictions: bool = True,
+        _root_principle: str | None = None,
     ) -> KnowledgeQueryResult:
         key = (entity_id, goal)
         if key in _visiting:
@@ -382,7 +383,7 @@ class MultiDomainKnowledgeEngine:
 
         # 1. Direct entity fact
         props = self.entities.get(entity_id, {})
-        if goal in props:
+        if goal in props and _root_principle is None:
             pv = props[goal]
             if pv.status == "unknown":
                 return KnowledgeQueryResult(entity_id, goal, "unknown", None, None, [goal], None, 0, [], [])
@@ -390,6 +391,8 @@ class MultiDomainKnowledgeEngine:
 
         # 2. Output-indexed O(1) principle lookup!
         pids = self.principles_by_output.get(goal, [])
+        if _root_principle is not None:
+            pids = [pid for pid in pids if pid == _root_principle]
         if not pids:
             return KnowledgeQueryResult(entity_id, goal, "unknown", None, None, [goal], None, 0, [], [])
 
@@ -569,7 +572,10 @@ class MultiDomainKnowledgeEngine:
                 trace=sub_traces + [step],
                 tokens_called=list(dict.fromkeys(toks_used)),
             )
-            return res
+            if not detect_contradictions:
+                return res
+            successes.append(res)
+            best_cost = p.cost
 
         if successes:
             if detect_contradictions and len(successes) > 1:
@@ -587,6 +593,7 @@ class MultiDomainKnowledgeEngine:
                         trace=[t for s in successes for t in s.trace],
                         tokens_called=list(dict.fromkeys(tc for s in successes for tc in s.tokens_called)),
                     )
+            successes[0].principles_examined = examined
             return successes[0]
 
         if unsupported_cond_seen and not missing_all:
@@ -659,12 +666,8 @@ class MultiDomainKnowledgeEngine:
         rejected: list[dict[str, Any]] = []
         for pid in sorted(pids):
             p = self.principles[pid]
-            tmp = MultiDomainKnowledgeEngine(self.lib)
-            tmp.entities = self.entities
-            tmp.relations = self.relations
-            tmp.multi_relations = self.multi_relations
-            tmp.register_principle(p)
-            r = tmp.query(entity_id, goal, detect_contradictions=False)
+            # Restrict only the root. Subgoals still need the complete principle graph.
+            r = self.query(entity_id, goal, _root_principle=pid)
             if r.status in ("derived", "conditional") and r.value is not None:
                 derived.append({"principle_id": pid, "cost": p.cost, "value": str(r.value.value), "unit": r.value.unit})
             else:
