@@ -2316,6 +2316,42 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertTrue(dg["strictly_improved"])
         self.assertEqual(dg["behavior_dedup_unique_behaviors"], 96)
 
+    def test_autoresearch_cycle59_recursive_relational_acquisition(self) -> None:
+        from concept.benchmarks.autoresearch_cycle59 import (
+            run_boolean_utilization_autopsy,
+            run_epistemic_integrity_audit,
+            run_invariant_synthesis,
+            run_recursive_relational_acquisition,
+        )
+
+        # 1. Epistemic integrity fix (refuted universal != universal negation, contradictory detected)
+        ei = run_epistemic_integrity_audit()
+        self.assertTrue(ei["all_passed"])
+
+        # 2. Pure ExprNode relational synthesis & 5-seed autonomous selection beating primitive search
+        rr = run_recursive_relational_acquisition()
+        self.assertEqual(rr["gen1_synthesized_property"], "SUBSET(COMP(REL('R'), REL('R')), REL('R'))")
+        self.assertEqual(rr["heldout_200_pos_passed"], "200/200")
+        self.assertEqual(rr["heldout_200_neg_rejected"], "200/200")
+        self.assertEqual(rr["arms"]["A_no_prop_ablation"]["ok_seeds"], 0)
+        self.assertEqual(rr["arms"]["E_autonomous_req_select"]["ok_seeds"], 5)
+        self.assertLess(
+            rr["arms"]["E_autonomous_req_select"]["target_exams"] + rr["arms"]["E_autonomous_req_select"]["source_exams"],
+            rr["arms"]["F_wider_primitive_B"]["target_exams"],
+        )
+
+        # 3. Autonomous invariant synthesis without supplied templates
+        inv = run_invariant_synthesis()
+        self.assertEqual(inv["inv_k_over_x"]["invariant"], "MUL(VAR('x'), VAR('y'))")
+        self.assertTrue(inv["inv_k_over_x"]["holds_on_unseen_point"])
+        self.assertEqual(inv["inv_k_over_x_minus_x"]["invariant"], "MUL(VAR('x'), ADD(VAR('x'), VAR('y')))")
+        self.assertTrue(inv["inv_k_over_x_minus_x"]["holds_on_unseen_point"])
+
+        # 4. Boolean diversity autopsy matches expected ordering
+        ba = run_boolean_utilization_autopsy()
+        self.assertGreater(ba["behavior_dedup_96"]["unique_funcs"], ba["raw_96"]["unique_funcs"])
+        self.assertEqual(ba["wider_raw_200"]["direct_hit_30"], 30)
+
 
 if __name__ == "__main__":
     unittest.main()

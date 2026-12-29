@@ -88,6 +88,13 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Logical & causal integrity:** Missing reverse/composed observations are `unknown`, never implicit `false`. An implication's unlicensed converse is `unknown`. Order-independent quantification (`ANY`, `ALL`, `UNIQUE_ONE` returning `ambiguous`) eliminates `rel_via`'s insertion-order defect.
 - **Domain-general behavioral diversity:** Skipping candidates with duplicate observed truth vectors lifts 3-var Boolean diversity from **`26/96 → 96/96` (`3.69×`)** without any Boolean-specific synthesis rules.
 
+## Cycle 59 Additions — Relational Algebra Synthesis & Epistemic States
+
+- **Refuted universal ≠ universal negation:** Counterexamples to transitivity or symmetry refute only the *universal* rule. Unrelated chains/reverses MUST return `unknown`, never implicit `false`. Direct conflicting evidence returns `contradictory`.
+- **Properties as ordinary executable `ExprNode` formulas:** A tiny relational algebra (`REL`, `ID`, `CONV`, `COMP`, `INTER`, `SUBSET`) synthesizes `SUBSET(COMP(R,R), R)` without any predefined transitivity detector (`200/200` pos, `200/200` neg), and autonomous requirement-conditioned selection reuses it on derived `C = B ∘ B⁻¹` (`15` total exams incl. source cost vs `225` primitive search: **`−93.3%`**).
+- **Generic invariant synthesis:** A depth-2 `ExprNode` grammar over `(x, y, ADD, SUB, MUL)` autonomously discovers `xy = 12` (`7` evals), `x(x+y) = 12` (`42` evals), and `2x-y = -1` (`12` evals) without supplied templates.
+
+
 
 
 

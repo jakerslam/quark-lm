@@ -100,25 +100,35 @@ class RelationPropertyRecord:
         self.reflexive = "refuted" if self.neg_refl > 0 else ("supported" if self.pos_refl >= 2 else "unknown")
 
     def query_pair(self, edges: set[tuple[str, str]], explicit_neg: set[tuple[str, str]], x: str, y: str) -> tuple[str, str]:
-        """Return `(judgment, basis)` without asserting unlicensed converse or transitivity!"""
-        if (x, y) in edges:
+        """Return `(judgment, basis)` preserving epistemic integrity.
+
+        Cycle 59 fix:
+          - Both positive AND negative evidence on `(x, y)` -> `"contradictory"`.
+          - Refuting universal transitivity or symmetry NEVER proves an unrelated pair is `"false"`;
+            it yields `"unknown"` (absence of universal rule != universal negation!).
+        """
+        in_pos = (x, y) in edges
+        in_neg = (x, y) in explicit_neg
+        if in_pos and in_neg:
+            return "contradictory", "conflicting_direct_evidence"
+        if in_pos:
             return "true", "direct_edge"
-        if (x, y) in explicit_neg:
+        if in_neg:
             return "false", "explicit_negative"
-        # Converse requires supported symmetry!
+        # Converse requires supported symmetry; refuted universal symmetry yields `unknown` (NOT `false`!)
         if (y, x) in edges:
             if self.converse_licensed == "supported":
                 return "true", "learned_symmetry"
             if self.converse_licensed == "refuted":
-                return "false", "refuted_converse"
+                return "unknown", "universal_symmetry_refuted"
             return "unknown", "unverified_converse"
-        # Transitive chain requires supported transitivity!
+        # Transitive chain requires supported transitivity; refuted universal transitivity yields `unknown` (NOT `false`!)
         has_chain = any((x, m) in edges and (m, y) in edges for m in {b for a, b in edges if a == x})
         if has_chain:
             if self.transitive == "supported":
                 return "true", "learned_transitivity"
             if self.transitive == "refuted":
-                return "false", "refuted_transitivity"
+                return "unknown", "universal_transitivity_refuted"
             return "unknown", "unverified_transitivity"
         return "unknown", "insufficient_evidence"
 
@@ -233,8 +243,8 @@ def run_identical_topology_tournament() -> dict:
             "beta_converse": [b_conv, b_cbasis],
             "gamma_R(x,z)": [g_pred, g_basis],
             "all_correct": (
-                a_pred == "true" and a_conv == "false"
-                and b_pred == "false" and b_conv == "false"
+                a_pred == "true" and a_conv == "unknown"
+                and b_pred == "unknown" and b_conv == "unknown"
                 and g_pred == "unknown"
             ),
         },

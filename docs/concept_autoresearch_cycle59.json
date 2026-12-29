@@ -1,0 +1,109 @@
+{
+  "cycle": 59,
+  "post58_artifacts_present_in_workspace": false,
+  "recursive_relational": {
+    "gen1_synthesized_property": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))",
+    "heldout_200_pos_passed": "200/200",
+    "heldout_200_neg_rejected": "200/200",
+    "arms": {
+      "A_no_prop_ablation": {
+        "ok_seeds": 0,
+        "target_exams": 10,
+        "source_exams": 0
+      },
+      "B_wrong_sym_prop": {
+        "ok_seeds": 0,
+        "target_exams": 10,
+        "source_exams": 0
+      },
+      "C_reuse_acquired_trans": {
+        "ok_seeds": 5,
+        "target_exams": 5,
+        "source_exams": 10
+      },
+      "D_all_short_props": {
+        "ok_seeds": 5,
+        "target_exams": 20,
+        "source_exams": 10
+      },
+      "E_autonomous_req_select": {
+        "ok_seeds": 5,
+        "target_exams": 5,
+        "source_exams": 10
+      },
+      "F_wider_primitive_B": {
+        "ok_seeds": 5,
+        "target_exams": 225,
+        "source_exams": 0
+      }
+    },
+    "gen3_derived_closure_seeds": "2/5",
+    "honest_note": "Target-only exam drop (e.g. C vs F) excludes Gen-1 source_exams; both totals are reported above."
+  },
+  "invariant_synthesis": {
+    "inv_k_over_x": {
+      "invariant": "MUL(VAR('x'), VAR('y'))",
+      "constant_val": "12",
+      "candidates_checked": 7,
+      "holds_on_unseen_point": true
+    },
+    "inv_k_over_x_minus_x": {
+      "invariant": "MUL(VAR('x'), ADD(VAR('x'), VAR('y')))",
+      "constant_val": "12",
+      "candidates_checked": 42,
+      "holds_on_unseen_point": true
+    },
+    "neg_ctrl_linear": {
+      "invariant": "ADD(VAR('x'), SUB(VAR('x'), VAR('y')))",
+      "constant_val": "-1",
+      "candidates_checked": 12,
+      "holds_on_unseen_point": true
+    }
+  },
+  "boolean_autopsy": {
+    "raw_96": {
+      "unique_funcs": 26,
+      "direct_hit_30": 24,
+      "1join_reachable_30": 30
+    },
+    "behavior_dedup_96": {
+      "unique_funcs": 96,
+      "direct_hit_30": 30,
+      "1join_reachable_30": 30
+    },
+    "wider_raw_200": {
+      "unique_funcs": 44,
+      "direct_hit_30": 30,
+      "1join_reachable_30": 30
+    }
+  },
+  "epistemic_integrity": {
+    "refuted_universal_trans_unrelated_is_unknown": [
+      true,
+      "unknown",
+      "universal_transitivity_refuted"
+    ],
+    "refuted_universal_sym_unrelated_is_unknown": [
+      true,
+      "unknown",
+      "universal_symmetry_refuted"
+    ],
+    "contradictory_detected": [
+      true,
+      "contradictory",
+      "conflicting_direct_evidence"
+    ],
+    "explicit_negative_is_false": [
+      true,
+      "false",
+      "explicit_negative"
+    ],
+    "direct_positive_is_true": [
+      true,
+      "true",
+      "direct_edge"
+    ],
+    "finite_sample_not_universal_proof": true,
+    "all_passed": true
+  }
+}
