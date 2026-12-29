@@ -1996,6 +1996,115 @@ def _extract_verified_implications(learner: Any, scope: str) -> dict[E, set[E]]:
     return implies
 
 
+def _construction_inter_proof(premise: E, target_leaf: E) -> list[ProofStep] | None:
+    """Derive a minimal `PREMISE` -> `INTER_LE_L/R` -> `TRANS` proof for a conjunct leaf.
+
+    Uses only existing `verify_proof()` axioms (zero proof search). Always verify with
+    `verify_proof(premise, goal, steps)` before retaining.
+    """
+    if premise.op != "SUBSET" or target_leaf.op != "SUBSET" or premise.args[0] != target_leaf.args[0]:
+        return None
+    lhs = premise.args[0]
+    goal_rhs = target_leaf.args[1]
+
+    def _find_path(node: E) -> list[tuple[str, E, E]] | None:
+        if node == goal_rhs:
+            return []
+        if node.op == "INTER":
+            lp = _find_path(node.args[0])
+            if lp is not None:
+                return [("INTER_LE_L", node, node.args[0])] + lp
+            rp = _find_path(node.args[1])
+            if rp is not None:
+                return [("INTER_LE_R", node, node.args[1])] + rp
+        return None
+
+    path = _find_path(premise.args[1])
+    if not path:
+        return None
+    steps: list[ProofStep] = [ProofStep("PREMISE", premise)]
+    cur_idx = 0
+    for rule, parent, child in path:
+        s_elim = ProofStep(rule, E("SUBSET", (parent, child)))
+        elim_idx = len(steps)
+        steps.append(s_elim)
+        s_tr = ProofStep("TRANS", E("SUBSET", (lhs, child)), (cur_idx, elim_idx))
+        cur_idx = len(steps)
+        steps.append(s_tr)
+    return steps
+
+
+def _record_construction_inherited_certs(
+    learner: Any,
+    tid: str,
+    comb_expr: E,
+    matched_conj: tuple[E, ...],
+    scope: str,
+) -> tuple[int, int]:
+    """Incrementally verify & retain construction-inherited certs (+ transitive compositions).
+
+    Returns `(direct_construction_certs, composed_certs)` added to `dep_ledger.proof_certs`.
+    Zero global proof search; every certificate is independently checked by `verify_proof()`.
+    """
+    ledger = learner.dep_ledger
+    lib = learner.graph.lib
+    if ledger is None or len(matched_conj) < 2 or comb_expr.op != "SUBSET":
+        return 0, 0
+    prem_c = canon_rel_expr(comb_expr)
+    existing_goals = {
+        canon_rel_expr(decode(c["goal"])).pretty()
+        for c in getattr(ledger, "proof_certs", ())
+        if c.get("premise_id") == tid and c.get("scope", "") == scope and c.get("status", "verified") == "verified"
+    }
+    # Match only existing authorized certificates whose premise is one of `matched_conj` leaves!
+    leaf_set = {canon_rel_expr(leaf) for leaf in matched_conj}
+    leaf_enc_list = [encode(lf) for lf in leaf_set]
+    by_prem: dict[E, list[tuple[E, list[ProofStep]]]] = defaultdict(list)
+    for c in list(getattr(ledger, "proof_certs", ())):
+        if c.get("status", "verified") != "verified" or c.get("scope", "") != scope:
+            continue
+        pid = c.get("premise_id")
+        if pid not in lib.tokens or not lib.authorized(pid):
+            continue
+        enc_p = c.get("canon_premise")
+        if enc_p is not None and enc_p not in leaf_enc_list:
+            continue
+        try:
+            cp = canon_rel_expr(lib.tokens[pid].template)
+            if cp not in leaf_set:
+                continue
+            cg = canon_rel_expr(decode(c["goal"]))
+            stps = [ProofStep(s["rule"], decode(s["conclusion"]), tuple(s["refs"])) for s in c["steps"]]
+            by_prem[cp].append((cg, stps))
+        except Exception:
+            continue
+
+    direct_added = 0
+    composed_added = 0
+    for leaf in matched_conj:
+        leaf_c = canon_rel_expr(leaf)
+        if leaf_c == prem_c:
+            continue
+        lk = leaf_c.pretty()
+        pf = _construction_inter_proof(prem_c, leaf_c)
+        if pf is None:
+            continue
+        if lk not in existing_goals:
+            if ledger.record_proof_cert(tid, leaf_c, pf, verify_proof, scope=scope):
+                existing_goals.add(lk)
+                direct_added += 1
+        # Chain onto any existing verified certificate `leaf_c => super_goal` (hierarchical organization!)
+        for super_g, super_steps in by_prem.get(leaf_c, ()):
+            sgk = super_g.pretty()
+            if sgk in existing_goals or super_g == prem_c:
+                continue
+            comp_pf = compose_implication_proof(prem_c, leaf_c, super_g, pf, super_steps)
+            if comp_pf is not None and ledger.record_proof_cert(tid, super_g, comp_pf, verify_proof, scope=scope):
+                existing_goals.add(sgk)
+                composed_added += 1
+    return direct_added, composed_added
+
+
 def _synthesize_conjunction_guided(
     learner: Any,
     pos_graphs: list[tuple[set[Any], set[tuple[Any, Any]]]],
@@ -2005,6 +2114,9 @@ def _synthesize_conjunction_guided(
     in_rel: str = "R",
     max_arity: int = 3,
     use_implication_pruning: bool = True,
+    use_prereq_screening: bool = True,
+    derive_compound_bits: bool = True,
+    inherit_construction_certs: bool = True,
     verify_graphs: list[tuple[set[Any], set[tuple[Any, Any]]]] | None = None,
     promote: bool = False,
     discover_after_promote: bool = False,
@@ -2048,7 +2160,7 @@ def _synthesize_conjunction_guided(
             seen_atoms.add(ex)
             atom_exprs.append(ex)
 
-    implies = _extract_verified_implications(learner, scope) if use_implication_pruning else {}
+    implies = _extract_verified_implications(learner, scope) if (use_implication_pruning or use_prereq_screening) else {}
     # Normalize implication variable names into `in_rel` (preserving exact equivalence!)
     norm_implies: dict[E, set[E]] = {}
     if implies:
@@ -2070,15 +2182,18 @@ def _synthesize_conjunction_guided(
             p_n = canon_rel_expr(subst_rel(p_e, pv, E("REL", (in_rel,))))
             norm_implies.setdefault(p_n, set()).update(canon_rel_expr(subst_rel(g, pv, E("REL", (in_rel,)))) for g in gs)
 
-    # Cycle 77-78: positive-observation short-circuit pre-filtering + sound early negative-observation rejection!
-    # Every constituent of a conjunction MUST satisfy ALL pos_graphs (100% sound!).
-    # If there exists a negative graph n where ALL surviving atoms evaluate True, NO conjunction of
-    # surviving atoms can reject n (sound failure witness for the current conjunction search space!).
+    # Cycle 77-79: hierarchical verified prerequisite screening + shared compound derivation
+    # + positive-observation short-circuit pre-filtering + sound early negative rejection!
     n_pos = len(pos_graphs)
     full_pos_mask = (1 << n_pos) - 1
     atom_bits: dict[E, int] = {}
     filtered_atoms: list[E] = []
     atoms_eliminated_by_pos = 0
+    prereqs_evaluated = 0
+    atoms_excluded_by_prereq = 0
+    atoms_evaluated_on_pos = 0
+    atoms_derived_from_components = 0
+    atoms_eliminated_by_component = 0
     early_neg_rejected = False
     neg_graphs_evaluated = 0
     witness_cache_hit = False
@@ -2096,17 +2211,114 @@ def _synthesize_conjunction_guided(
         witness_cache = wc
 
     if pos_prefilter:
-        for a in atom_exprs:
+        atom_set = set(atom_exprs)
+        eliminated_atoms: set[E] = set()
+        passed_prereqs: set[E] = set()
+
+        # Gate 1 (Cycle 79): Evaluate shared verified prerequisites BEFORE member atoms!
+        # Transitive closure allows `A => P => Q` where rejecting `Q` eliminates `P` AND all `A`.
+        if use_prereq_screening and norm_implies and pos_graphs:
+            prereq_to_members: dict[E, set[E]] = defaultdict(set)
+            for a in atom_exprs:
+                if a not in norm_implies:
+                    continue
+                # BFS over verified implications (sound transitivity)
+                seen_p: set[E] = set()
+                stack = list(norm_implies[a])
+                while stack:
+                    p = stack.pop()
+                    if p == a or p in seen_p:
+                        continue
+                    seen_p.add(p)
+                    prereq_to_members[p].add(a)
+                    if p in atom_set:
+                        prereq_to_members[p].add(p)
+                    if p in norm_implies:
+                        stack.extend(norm_implies[p])
+            # Rank highest-fan-in shared prerequisites first (must cover >= 2 live atoms!)
+            shared_prereqs = [
+                (p, members) for p, members in prereq_to_members.items() if len(members) >= 2
+            ]
+            shared_prereqs.sort(key=lambda item: (-len(item[1]), _rel_ast_size(item[0]), item[0].pretty()))
+            for p, members in shared_prereqs:
+                alive_members = [m for m in members if m not in eliminated_atoms]
+                if len(alive_members) < 2 or p in passed_prereqs:
+                    continue
+                if p in eliminated_atoms:
+                    continue
+                prereqs_evaluated += 1
+                p_ok = True
+                for ns, es in pos_graphs:
+                    if not eval_rel_expr(p, {in_rel: es}, ns):
+                        p_ok = False
+                        break
+                if not p_ok:
+                    eliminated_atoms.add(p)
+                    for m in alive_members:
+                        if m not in eliminated_atoms:
+                            eliminated_atoms.add(m)
+                            if m in atom_set:
+                                atoms_excluded_by_prereq += 1
+                else:
+                    passed_prereqs.add(p)
+
+        # Gate 3 (Cycle 79): Evaluate primitive/smaller atoms first so compounds derive B(A & C) = B(A) & B(C)!
+        def _atom_comps(a: E) -> tuple[E, ...] | None:
+            if not derive_compound_bits or a.op != "SUBSET" or a.args[1].op != "INTER":
+                return None
+            conjs = _extract_conjuncts(a.args[1])
+            if len(conjs) < 2:
+                return None
+            return tuple(canon_rel_expr(E("SUBSET", (a.args[0], c))) for c in conjs)
+
+        ordered_atoms = (
+            sorted(
+                atom_exprs,
+                key=lambda a: (len(_extract_conjuncts(a.args[1])) if a.op == "SUBSET" else 1, _rel_ast_size(a), a.pretty()),
+            )
+            if derive_compound_bits
+            else atom_exprs
+        )
+        derived_comp_map: dict[E, tuple[E, ...]] = {}
+        pos_survivors_set: set[E] = set()
+        for a in ordered_atoms:
+            if a in eliminated_atoms:
+                continue
+            comps = _atom_comps(a)
+            if comps is not None:
+                if any(c in eliminated_atoms for c in comps):
+                    eliminated_atoms.add(a)
+                    atoms_eliminated_by_component += 1
+                    continue
+                if all(c in pos_survivors_set for c in comps):
+                    derived_comp_map[a] = comps
+                    pos_survivors_set.add(a)
+                    atom_bits[a] = full_pos_mask
+                    filtered_atoms.append(a)
+                    atoms_derived_from_components += 1
+                    continue
+            if a in passed_prereqs:
+                pos_survivors_set.add(a)
+                atom_bits[a] = full_pos_mask
+                filtered_atoms.append(a)
+                continue
+            atoms_evaluated_on_pos += 1
             pos_ok = True
             for ns, es in pos_graphs:
                 if not eval_rel_expr(a, {in_rel: es}, ns):
                     pos_ok = False
                     break
             if not pos_ok:
+                eliminated_atoms.add(a)
                 atoms_eliminated_by_pos += 1
                 continue
+            pos_survivors_set.add(a)
             atom_bits[a] = full_pos_mask
             filtered_atoms.append(a)
+
+        # Keep primitive atoms evaluated before derived compounds during negative evaluation
+        base_neg_atoms = [a for a in filtered_atoms if a not in derived_comp_map]
+        derived_neg_atoms = [a for a in filtered_atoms if a in derived_comp_map]
 
         if not filtered_atoms:
             failure_kind = "no_positive_survivor"
@@ -2120,13 +2332,19 @@ def _synthesize_conjunction_guided(
             if cached_w is not None and 0 <= cached_w < len(neg_graphs):
                 neg_indices.remove(cached_w)
                 neg_indices.insert(0, cached_w)
-            for pos_i, j in enumerate(neg_indices):
+            for j in neg_indices:
                 ns, es = neg_graphs[j]
                 neg_graphs_evaluated += 1
                 covered_by_all = True
                 bit = 1 << (n_pos + j)
-                for a in filtered_atoms:
+                for a in base_neg_atoms:
                     if eval_rel_expr(a, {in_rel: es}, ns):
+                        atom_bits[a] |= bit
+                    else:
+                        covered_by_all = False
+                # Derive compound truth value via exact bitwise AND over component bits (ZERO eval_rel_expr!)
+                for a in derived_neg_atoms:
+                    if all(atom_bits[c] & bit for c in derived_comp_map[a]):
                         atom_bits[a] |= bit
                     else:
                         covered_by_all = False
@@ -2147,11 +2365,16 @@ def _synthesize_conjunction_guided(
                     witness_invalidated = True
                     witness_cache.pop(obs_pair_key, None)
         else:
-            for a in filtered_atoms:
+            for a in base_neg_atoms:
                 b = full_pos_mask
                 for j, (ns, es) in enumerate(neg_graphs):
                     if eval_rel_expr(a, {in_rel: es}, ns):
                         b |= (1 << (n_pos + j))
+                atom_bits[a] = b
+            for a in derived_neg_atoms:
+                b = full_pos_mask
+                for c in derived_comp_map[a]:
+                    b &= atom_bits[c]
                 atom_bits[a] = b
             neg_graphs_evaluated = len(neg_graphs)
     else:
@@ -2224,6 +2447,8 @@ def _synthesize_conjunction_guided(
     promoted_token_id: str | None = None
     promotion_status: str | None = None
     discovery_report: dict[str, Any] | None = None
+    construction_certs_added = 0
+    composed_certs_added = 0
     if matched_conj is not None and len(matched_conj) >= 1 and pos_graphs and neg_graphs:
         all_subset = all(a.op == "SUBSET" and a.args[0] == matched_conj[0].args[0] for a in matched_conj)
         if all_subset and len(matched_conj) >= 2:
@@ -2271,6 +2496,10 @@ def _synthesize_conjunction_guided(
                 ledger = learner.dep_ledger
                 promoted_token_id = tid
                 promotion_status = "promoted"
+            if inherit_construction_certs and promoted_token_id is not None and promotion_status == "promoted" and len(matched_conj) >= 2:
+                construction_certs_added, composed_certs_added = _record_construction_inherited_certs(
+                    learner, promoted_token_id, comb_expr, matched_conj, scope,
+                )
             should_disc = (
                 discover_after_promote
                 and promoted_token_id is not None
@@ -2308,6 +2537,13 @@ def _synthesize_conjunction_guided(
         "promotion_status": promotion_status,
         "atoms_available": len(atom_exprs),
         "atoms_eliminated_by_pos": atoms_eliminated_by_pos,
+        "prereqs_evaluated": prereqs_evaluated,
+        "atoms_excluded_by_prereq": atoms_excluded_by_prereq,
+        "atoms_evaluated_on_pos": atoms_evaluated_on_pos,
+        "atoms_derived_from_components": atoms_derived_from_components,
+        "atoms_eliminated_by_component": atoms_eliminated_by_component,
+        "construction_certs_added": construction_certs_added,
+        "composed_certs_added": composed_certs_added,
         "total_candidates": total_cands,
         "pruned_by_implication": pruned_count,
         "candidate_exams": candidate_exams,
