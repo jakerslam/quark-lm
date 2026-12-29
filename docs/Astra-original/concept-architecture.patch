@@ -1,0 +1,813 @@
+diff --git a/concept/architecture/indexed_engine.py b/concept/architecture/indexed_engine.py
+index 05595e9..20a5e16 100644
+--- a/concept/architecture/indexed_engine.py
++++ b/concept/architecture/indexed_engine.py
+@@ -42,7 +42,7 @@ class IndexedRuleEngine:
+ 
+     def __init__(self) -> None:
+         self.rules: dict[str, PersistentRule] = {}
+-        self.pred_to_rules: dict[str, list[str]] = {}
++        self.pred_to_rules: dict[str | None, list[str]] = {}
+         self.conseq_to_rules: dict[str, list[str]] = {}
+         # Macro dependency tracking: macro_id -> set of constituent base rule IDs
+         self.macro_deps: dict[str, set[str]] = {}
+@@ -51,7 +51,7 @@ class IndexedRuleEngine:
+         if rule.rule_id in self.rules:
+             self.remove_rule(rule.rule_id)
+         self.rules[rule.rule_id] = rule
+-        for p in rule.pos_preconditions:
++        for p in rule.pos_preconditions or (None,):
+             self.pred_to_rules.setdefault(p, []).append(rule.rule_id)
+         if rule.consequence:
+             self.conseq_to_rules.setdefault(rule.consequence, []).append(rule.rule_id)
+@@ -60,7 +60,8 @@ class IndexedRuleEngine:
+         old = self.rules.pop(rule_id, None)
+         if old is None:
+             return
+-        for p in old.pos_preconditions:
++        self.macro_deps.pop(rule_id, None)
++        for p in old.pos_preconditions or (None,):
+             lst = self.pred_to_rules.get(p)
+             if lst and rule_id in lst:
+                 lst.remove(rule_id)
+@@ -156,7 +157,10 @@ class IndexedRuleEngine:
+             st = "disputed" if target in neg_set else "true"
+             return IndexedDeductionResult(st, (), frozenset(facts), counters)
+ 
+-        agenda: deque[str] = deque(facts)
++        agenda: deque[str | None] = deque(sorted(facts))
++        # Rules without positive premises cannot be triggered by a newly derived fact.
++        if self.pred_to_rules.get(None):
++            agenda.appendleft(None)
+         fired_rules: set[str] = set()
+ 
+         while agenda:
+diff --git a/concept/architecture/unified.py b/concept/architecture/unified.py
+index 9bf6c70..d2a4a18 100644
+--- a/concept/architecture/unified.py
++++ b/concept/architecture/unified.py
+@@ -108,14 +108,23 @@ class UnifiedQuarkConceptModel(nn.Module):
+             (node_states.size(0), len(self.graph.edges)), device=node_states.device
+         )
+         hops_used = 0
++        adaptive = adaptive_halt and not self.training
++        if adaptive:
++            active = torch.ones(node_states.size(0), dtype=torch.bool, device=node_states.device)
+         for _ in range(steps):
+-            h_next, last_gates = self.graph.propagate_contextual(
++            h_next, gates = self.graph.propagate_contextual(
+                 h, q_ctx, top_k=top_k, straight_through=True
+             )
+             hops_used += 1
+-            diff = (h_next - h).abs().mean().item()
+-            h = h_next
+-            if adaptive_halt and not self.training and diff < self.halt_threshold:
++            if not adaptive:
++                h, last_gates = h_next, gates
++                continue
++            # Freeze each example on its own stopping step. Hops used is the batch maximum.
++            diff = (h_next - h).abs().mean(dim=(1, 2))
++            h = torch.where(active[:, None, None], h_next, h)
++            last_gates = torch.where(active[:, None], gates, last_gates)
++            active = active & ~(diff < self.halt_threshold)
++            if not active.any():
+                 break
+         self.last_hops_used = hops_used
+         return h, last_gates, hops_used
+diff --git a/concept/benchmarks/architecture_audit.py b/concept/benchmarks/architecture_audit.py
+new file mode 100644
+index 0000000..2a08e70
+--- /dev/null
++++ b/concept/benchmarks/architecture_audit.py
+@@ -0,0 +1,50 @@
++"""Cost of invalidating a dependency with varying fan-out and depth."""
++import json
++from statistics import median
++from time import perf_counter_ns
++from concept.tokens.cognitive_token_lib import CognitiveTokenLibrary, CognitiveToken
++from concept.tokens.anti_unify import ExprNode
++
++
++def reference(lib, dep):
++    queue, seen, removed = [dep], {dep}, []
++    while queue:
++        key = queue.pop(0)
++        direct = [tid for tid,t in lib.tokens.items() if key in t.dependencies]
++        for tid in direct:
++            lib.tokens.pop(tid)
++            removed.append(tid)
++            if tid not in seen:
++                seen.add(tid)
++                queue.append(tid)
++    return removed
++
++
++def run():
++    rows = []
++    for shape in ('miss','single','chain','fan'):
++        for n in (100,1000,4000):
++            tokens = {}
++            for i in range(n):
++                dep = 'root' if shape=='fan' or (i==0 and shape!='miss') else (
++                    str(i-1) if shape=='chain' else 'other')
++                tokens[str(i)] = CognitiveToken(str(i),ExprNode('CONST',(i,)),(),dependencies=(dep,))
++            arms = dict(scan=reference,reverse=CognitiveTokenLibrary.invalidate_dependency)
++            samples = {k:[] for k in arms}
++            for rep in range(6):
++                outputs = []
++                for name in list(arms)[::(-1)**rep]:
++                    lib = CognitiveTokenLibrary()
++                    lib.tokens.update(tokens)
++                    start = perf_counter_ns()
++                    removed = arms[name](lib,'root')
++                    samples[name].append(perf_counter_ns()-start)
++                    outputs.append((removed,list(lib.tokens)))
++                assert outputs[0]==outputs[1]
++            rows.append(dict(shape=shape,n=n,removed=len(removed),
++                             median_ns={k:median(v) for k,v in samples.items()}))
++    return rows
++
++
++if __name__=='__main__':
++    print(json.dumps(run(),indent=2))
+diff --git a/concept/benchmarks/post58_relations.py b/concept/benchmarks/post58_relations.py
+index db0d539..08b506d 100644
+--- a/concept/benchmarks/post58_relations.py
++++ b/concept/benchmarks/post58_relations.py
+@@ -2,7 +2,7 @@
+ import json
+ from itertools import product
+ from random import Random
+-from functools import lru_cache
++from collections import defaultdict
+ from concept.tokens.anti_unify import ExprNode as E
+ from concept.benchmarks import autoresearch_cycle58 as pilot
+ 
+@@ -10,16 +10,29 @@ R = E('VAR',('R',))
+ 
+ 
+ def apply(x, env):
++    return _evaluate(x, env, {})
++
++
++def _evaluate(x, env, memo):
++    if x not in memo:
++        memo[x] = _compute(x, env, memo)
++    return memo[x]
++
++
++def _compute(x, env, memo):
+     if x.op=='VAR':
+         return env[x.args[0]]
+-    a,*rest = [apply(y,env) for y in x.args]
++    a,*rest = [_evaluate(y,env,memo) for y in x.args]
+     if x.op=='REV':
+         return frozenset((j,i) for i,j in a)
+     if x.op=='DOMAIN':
+         return frozenset((i,) for i,j in a)
+     b, = rest
+     if x.op=='JOIN':
+-        return frozenset((i,k) for i,j in a for h,k in b if h==j)
++        right = defaultdict(list)
++        for h,k in b:
++            right[h].append(k)
++        return frozenset((i,k) for i,j in a for k in right.get(j,()))
+     if x.op=='SUBSET':
+         return a <= b
+     raise ValueError(x.op)
+@@ -59,9 +72,10 @@ def mine(graphs,controls,budget,library=(),unfiltered=False):
+     Reject nondiscriminating tests. Return every surviving property.
+     """
+     seen, passed = set(),[]
+-    @lru_cache(None)
++    # Share subexpressions only within one search over immutable graphs.
++    memos = defaultdict(dict)
+     def holds(x,g):
+-        return apply(x,{'R':g})
++        return _evaluate(x,{'R':g},memos[g])
+     def visit(terms,left):
+         tests = [E('SUBSET',(x,y)) for x,y in product(terms,repeat=2) if x!=y]
+         tests.extend(bind(p,x) for p in library for x in terms)
+@@ -81,7 +95,7 @@ def mine(graphs,controls,budget,library=(),unfiltered=False):
+                 if x not in terms:
+                     visit(terms+(x,),left-1)
+     visit((R,),budget)
+-    holds.cache_clear()
++
+     return len(seen),[restore(x) for _,x in sorted(passed,key=lambda t:(-t[0],t[1].pretty()))]
+ 
+ 
+diff --git a/concept/ontology/registry.py b/concept/ontology/registry.py
+index a54d661..9287d29 100644
+--- a/concept/ontology/registry.py
++++ b/concept/ontology/registry.py
+@@ -22,7 +22,7 @@ class ConceptRegistry:
+         self.edges: list[RelationshipEdge] = []
+         self.rules: dict[str, Rule] = {}
+         self.version: int = 1
+-        self._derivation_cache: dict[tuple[str, str], list[DerivedFact]] = {}
++        self._derivation_cache: dict[tuple[str, frozenset[str]], tuple[DerivedFact, ...]] = {}
+ 
+     def _invalidate(self) -> None:
+         self.version += 1
+@@ -58,11 +58,11 @@ class ConceptRegistry:
+ 
+     def derive_for_concept(self, uid: str, context_primitives: set[str] | None = None) -> list[DerivedFact]:
+         """Apply rules to a concept + optional context, caching by registry version."""
+-        ctx_key = ",".join(sorted(context_primitives or ()))
++        ctx_key = frozenset(context_primitives or ())
+         cache_key = (uid, ctx_key)
+         cached = self._derivation_cache.get(cache_key)
+         if cached is not None and all(f.registry_version == self.version for f in cached):
+-            return cached
++            return list(cached)
+ 
+         concept = self.concepts[uid]
+         active = set(concept.primitive_ids) | set(context_primitives or ())
+@@ -84,7 +84,7 @@ class ConceptRegistry:
+                         registry_version=self.version,
+                     )
+                 )
+-        self._derivation_cache[cache_key] = derived
++        self._derivation_cache[cache_key] = tuple(derived)
+         return derived
+ 
+ 
+diff --git a/concept/representations/resolution.py b/concept/representations/resolution.py
+index 1a82923..159cddd 100644
+--- a/concept/representations/resolution.py
++++ b/concept/representations/resolution.py
+@@ -49,7 +49,7 @@ class SemanticResolver:
+     def __init__(self, registry: ConceptRegistry) -> None:
+         self.registry = registry
+         self.set_engine = ConceptualSetEngine(registry)
+-        self._composite_cache: dict[tuple[str, ...], CompositeConcept] = {}
++        self._composite_cache: dict[tuple[str, bool, tuple[str, ...]], CompositeConcept] = {}
+ 
+     def resolve(
+         self,
+@@ -112,7 +112,7 @@ class SemanticResolver:
+         return AdaptiveDescription(concept_id, level, tuple(active[:max_primitives]), facts, 0, truncated)
+ 
+     def compose(self, uid: str, *components: str, ordered: bool = False) -> CompositeConcept:
+-        key = tuple(components) if ordered else tuple(sorted(components))
++        key = (uid, ordered, components if ordered else tuple(sorted(components)))
+         if key in self._composite_cache:
+             return self._composite_cache[key]
+         comp = CompositeConcept(uid=uid, components=tuple(components), ordered=ordered)
+diff --git a/concept/tests/test_architecture_audit.py b/concept/tests/test_architecture_audit.py
+new file mode 100644
+index 0000000..8064484
+--- /dev/null
++++ b/concept/tests/test_architecture_audit.py
+@@ -0,0 +1,152 @@
++import unittest
++from fractions import Fraction
++from tempfile import TemporaryDirectory
++
++import torch
++
++from concept.architecture.unified import UnifiedQuarkConceptModel
++from concept.connectivity.edges import TypedEdge
++from concept.ontology.registry import build_genesis_registry
++from concept.ontology.schema import RelationType, Rule
++from concept.representations.resolution import SemanticResolver
++from concept.tokens.anti_unify import ExprNode as E
++from concept.world.knowledge_engine import (ExactQty, MultiDomainKnowledgeEngine,
++                                            PrincipleInput, PrincipleSpec)
++
++
++def principle(pid, output, source, via=None, cost=1):
++    return PrincipleSpec(pid, 'probe', output, 'm', (PrincipleInput(source,'m',via),),
++                         expr=E('VAR',(source,)), cost=cost)
++
++
++class Audit(unittest.TestCase):
++    def setUp(self):
++        self.engine = MultiDomainKnowledgeEngine()
++        self.engine.add_entity('item', {'x':ExactQty(Fraction(1),'m'),'y':ExactQty(Fraction(2),'m')})
++
++    def test_cache_context(self):
++        r = build_genesis_registry()
++        r.add_rule(Rule('probe','probe',('a,b',),consequence_primitive='result'))
++        uid = 'concept:basketball'
++        r.derive_for_concept(uid,{'a','b'})
++        self.assertIn('probe',[f.rule_id for f in r.derive_for_concept(uid,{'a,b'})])
++
++    def test_cache_mutation(self):
++        r = build_genesis_registry()
++        facts = r.derive_for_concept('concept:basketball')
++        facts.append(None)
++        self.assertNotIn(None,r.derive_for_concept('concept:basketball'))
++
++    def test_composite_identity(self):
++        r = SemanticResolver(build_genesis_registry())
++        x = r.compose('one','a','b')
++        self.assertIs(x,r.compose('one','b','a'))
++        self.assertTrue(r.compose('one','a','b',ordered=True).ordered)
++        self.assertEqual(r.compose('two','a','b').uid,'two')
++
++    def test_binding(self):
++        for ids in [('a','b'),('b','a')]:
++            w = MultiDomainKnowledgeEngine()
++            w.register_principle(principle('p','z','x','has'))
++            for i in ids:
++                w.add_entity(i,{'x':ExactQty(Fraction(1 if i=='a' else 2),'m')})
++                w.add_relation('item','has',i)
++                w.add_relation('item','has',i)
++            self.assertEqual(w.query_related_agg('item','has','x','sum')['value'],'3')
++            with TemporaryDirectory() as d:
++                w.save_package(d+'/w.json')
++                other = w.load_package(d+'/w.json')
++            for obj in (w,other):
++                answer = obj.query('item','z')
++                self.assertEqual(answer.status,'unknown')
++                self.assertIn('ambiguous',answer.missing[0])
++
++    def test_agreement(self):
++        w = self.engine
++        for pid in ('a','b'):
++            w.register_principle(principle(pid,'z','x'))
++        self.assertEqual(w.query('item','z').principles_examined,2)
++        w.register_principle(principle('b','z','y'))
++        self.assertEqual(w.query('item','z').status,'contradicted')
++        self.assertEqual(w.query('item','z',detect_contradictions=False).status,'derived')
++
++    def test_output_change(self):
++        w = self.engine
++        w.register_principle(principle('p','z','x'))
++        w.register_principle(principle('p','other','y'))
++        self.assertEqual(w.query('item','z').status,'unknown')
++        self.assertEqual(w.query('item','other').value.value,2)
++
++    def test_strict_dependencies(self):
++        w = self.engine
++        w.register_principle(principle('a','mid','x'))
++        w.register_principle(principle('b','z','mid'))
++        w.register_principle(principle('c','z','y',cost=2))
++        self.assertEqual(w.query('item','z').value.value,1)
++        self.assertTrue(w.query_strict_contradictions('item','z')['contradicted'])
++
++    def test_independent_halting(self):
++        tree = build_genesis_registry().primitives
++        model = UnifiedQuarkConceptModel(tree,{p.uid:i for i,p in enumerate(tree.all_primitives())},
++            1,[TypedEdge(0,1,RelationType.CAUSES)],num_nodes=2,dim=4,max_hops=3,halt_threshold=.1).eval()
++        with torch.no_grad():
++            model.graph.query_proj.weight.zero_()
++            for op in model.graph.rel_ops:
++                op.weight.copy_(torch.eye(4))
++            states = torch.zeros(2,2,4)
++            states[:,0,:] = torch.tensor([[.4],[1.]])
++            ids = torch.zeros(2,dtype=torch.long)
++            single = torch.cat([model.forward_propagate(x[None],ids[:1])[0] for x in states])
++            batch = model.forward_propagate(states,ids)[0]
++            torch.testing.assert_close(batch,single)
++
++    def test_cascade(self):
++        from concept.tokens.cognitive_token_lib import CognitiveToken, CognitiveTokenLibrary
++        lib = CognitiveTokenLibrary()
++        for tid,deps in [('a',('p','p','c')),('b',('p',)),('c',('a','b')),('d',('q',))]:
++            lib.register(CognitiveToken(tid,E('CONST',(1,)),(),dependencies=deps))
++        self.assertEqual(lib.invalidate_dependency('p'),['a','b','c'])
++        self.assertEqual(list(lib.tokens),['d'])
++
++    def test_promotion_after_deletion(self):
++        from concept.tokens.cognitive_token_lib import CognitiveToken, CognitiveTokenLibrary
++        from concept.tokens.compositional_solver import promote_fortified
++        lib = CognitiveTokenLibrary()
++        for i in range(2):
++            lib.register(CognitiveToken(f'tok:p_{i}',E('PRIM',('rot90',)),(),dependencies=(str(i),)))
++        old = lib.tokens['tok:p_1']
++        lib.invalidate_dependency('0')
++        cases = [E('APPLY',(E('PRIM',('rot90',)),E('SELECT_COLOR',(i,)))) for i in (1,2,3)]
++        result = promote_fortified(cases,lib,prefix='tok:p')
++        self.assertEqual(len(result.promoted),1)
++        self.assertIs(lib.tokens['tok:p_1'],old)
++
++    def test_replacing_macro_detaches_old_parents(self):
++        from concept.architecture.indexed_engine import IndexedRuleEngine, PersistentRule
++        engine = IndexedRuleEngine()
++        for name,src,dst in [('one','a','b'),('two','b','c')]:
++            engine.add_rule(PersistentRule(name,name,frozenset([src]),consequence=dst))
++        engine.consolidate_two_step_macro('one','two','m')
++        engine.add_rule(PersistentRule('m','replacement',frozenset(['p']),consequence='q'))
++        engine.remove_rule('one')
++        self.assertIn('m',engine.rules)
++
++    def test_indexed_empty_premise(self):
++        from concept.architecture.indexed_engine import IndexedRuleEngine, PersistentRule
++        engine = IndexedRuleEngine()
++        engine.add_rule(PersistentRule('a','seed',frozenset(),consequence='start'))
++        engine.add_rule(PersistentRule('b','step',frozenset(['start']),consequence='goal'))
++        self.assertEqual(engine.query_full_scan([], 'goal').status,'true')
++        self.assertEqual(engine.query_indexed([], 'goal').status,'true')
++        engine.remove_rule('a')
++        self.assertEqual(engine.query_indexed([], 'goal').status,'unknown')
++
++    def test_missing_evidence_cannot_credit_a_solution(self):
++        from concept.tokens.autonomous_reasoner import AutonomousReasoner
++        demos = [({'x':Fraction(x)},Fraction(2*x)) for x in range(1,5)]
++        for promote in (True,False):
++            reasoner = AutonomousReasoner(guide=True)
++            with self.assertRaisesRegex(ValueError,'missing_evidence'):
++                reasoner.experience('empty',demos,[],('x',),promote=promote)
++            self.assertFalse(reasoner.validated)
++            self.assertFalse(reasoner.graph.sources)
+diff --git a/concept/tokens/acquisition_loop.py b/concept/tokens/acquisition_loop.py
+index 43a0bbb..bd78860 100644
+--- a/concept/tokens/acquisition_loop.py
++++ b/concept/tokens/acquisition_loop.py
+@@ -112,7 +112,7 @@ def discover_and_promote_abstractions(
+             continue
+ 
+         # Count how many discovered programs match this template via simple substitution
+-        tid = f"tok:auto_{lgg.op.lower()}_{len(library.tokens)}"
++        tid = library.fresh_id(f"tok:auto_{lgg.op.lower()}")
+         deps: list[str] = []
+         if lgg.op == "APPLY" and isinstance(lgg.args[0], ExprNode) and lgg.args[0].op == "PRIM":
+             deps.append(f"prim:{lgg.args[0].args[0]}")
+diff --git a/concept/tokens/autonomous_reasoner.py b/concept/tokens/autonomous_reasoner.py
+index edd00e3..eb8e3ef 100644
+--- a/concept/tokens/autonomous_reasoner.py
++++ b/concept/tokens/autonomous_reasoner.py
+@@ -94,6 +94,10 @@ class AutonomousReasoner:
+         return expression, budget, ctx, ids
+ 
+     def experience(self, sid, demos, held, names, promote=True):
++        # Reject missing evidence before awarding validation credit or updating guidance.
++        held = list(held) if held is not None else []
++        if not held:
++            raise ValueError("missing_evidence")
+         start = time.perf_counter()
+         expr, budget, ctx, activated = self.solve(demos, names, scope=sid)
+         calls = []
+diff --git a/concept/tokens/cognitive_token_lib.py b/concept/tokens/cognitive_token_lib.py
+index ec14af7..94f7f3c 100644
+--- a/concept/tokens/cognitive_token_lib.py
++++ b/concept/tokens/cognitive_token_lib.py
+@@ -1,5 +1,6 @@
+ """Persistent JSON CognitiveToken library (zero PyTorch dependency — Cycle 12, P1/P2)."""
+ 
++from collections import defaultdict, deque
+ from dataclasses import dataclass, field
+ import json
+ from pathlib import Path
+@@ -57,19 +58,40 @@ class CognitiveTokenLibrary:
+     def register(self, token: CognitiveToken) -> None:
+         self.tokens[token.immutable_id] = token
+ 
++    def fresh_id(self, prefix: str) -> str:
++        """Preserve legacy numbering without overwriting live tokens after removals."""
++        index = len(self.tokens)
++        while f"{prefix}_{index}" in self.tokens:
++            index += 1
++        return f"{prefix}_{index}"
++
+     def invalidate_dependency(self, dep_id: str) -> list[str]:
+         """Transitive cascade invalidation (A -> B -> C), cycle-safe."""
+-        queue = [dep_id]
+-        seen_deps = {dep_id}
+-        removed: list[str] = []
+-        while queue:
+-            cur_dep = queue.pop(0)
+-            direct = [tid for tid, tok in self.tokens.items() if cur_dep in tok.dependencies]
++        removed = [tid for tid, token in self.tokens.items() if dep_id in token.dependencies]
++        for tid in removed:
++            del self.tokens[tid]
++        if len(removed) == 1:
++            # Avoid allocating an index for a single leaf invalidation.
++            child = removed[0]
++            direct = [tid for tid, token in self.tokens.items() if child in token.dependencies]
+             for tid in direct:
+-                self.tokens.pop(tid, None)
+-                removed.append(tid)
+-                if tid not in seen_deps:
+-                    seen_deps.add(tid)
++                del self.tokens[tid]
++            removed.extend(direct)
++            pending = direct
++        else:
++            pending = removed
++        if not pending or not self.tokens:
++            return removed
++        # Build once per cascade. Direct token mutations cannot leave a stale index.
++        dependents = defaultdict(list)
++        for tid, token in self.tokens.items():
++            for dep in token.dependencies:
++                dependents[dep].append(tid)
++        queue = deque(pending)
++        while queue:
++            for tid in dependents.pop(queue.popleft(), ()):
++                if self.tokens.pop(tid, None) is not None:
++                    removed.append(tid)
+                     queue.append(tid)
+         return removed
+ 
+diff --git a/concept/tokens/compositional_solver.py b/concept/tokens/compositional_solver.py
+index d7c82fc..619caf5 100644
+--- a/concept/tokens/compositional_solver.py
++++ b/concept/tokens/compositional_solver.py
+@@ -332,7 +332,7 @@ def promote_fortified(
+                         _collect_deps(a)
+             _collect_deps(lgg)
+ 
+-            tid = f"{prefix}_{len(library.tokens)}"
++            tid = library.fresh_id(prefix)
+             tok = CognitiveToken(
+                 immutable_id=tid,
+                 template=lgg,
+diff --git a/concept/world/knowledge_engine.py b/concept/world/knowledge_engine.py
+index 20c9cae..9aaeb15 100644
+--- a/concept/world/knowledge_engine.py
++++ b/concept/world/knowledge_engine.py
+@@ -221,7 +221,10 @@ class MultiDomainKnowledgeEngine:
+         return list(self.multi_relations.get((subject_id, predicate), ()))
+ 
+     def register_principle(self, spec: PrincipleSpec) -> None:
+-        if spec.principle_id not in self.principles:
++        previous = self.principles.get(spec.principle_id)
++        if previous and previous.output_name != spec.output_name:
++            self.principles_by_output[previous.output_name].remove(spec.principle_id)
++        if previous is None or previous.output_name != spec.output_name:
+             self.principles_by_output[spec.output_name].append(spec.principle_id)
+         self.principles[spec.principle_id] = spec
+ 
+@@ -369,6 +372,7 @@ class MultiDomainKnowledgeEngine:
+         *,
+         _visiting: frozenset[tuple[str, str]] = frozenset(),
+         detect_contradictions: bool = True,
++        _root_principle: str | None = None,
+     ) -> KnowledgeQueryResult:
+         key = (entity_id, goal)
+         if key in _visiting:
+@@ -376,7 +380,7 @@ class MultiDomainKnowledgeEngine:
+ 
+         # 1. Direct entity fact
+         props = self.entities.get(entity_id, {})
+-        if goal in props:
++        if goal in props and _root_principle is None:
+             pv = props[goal]
+             if pv.status == "unknown":
+                 return KnowledgeQueryResult(entity_id, goal, "unknown", None, None, [goal], None, 0, [], [])
+@@ -384,6 +388,8 @@ class MultiDomainKnowledgeEngine:
+ 
+         # 2. Output-indexed O(1) principle lookup!
+         pids = self.principles_by_output.get(goal, [])
++        if _root_principle is not None:
++            pids = [pid for pid in pids if pid == _root_principle]
+         if not pids:
+             return KnowledgeQueryResult(entity_id, goal, "unknown", None, None, [goal], None, 0, [], [])
+ 
+@@ -408,7 +414,13 @@ class MultiDomainKnowledgeEngine:
+ 
+             for inp in p.inputs:
+                 key_name = inp.env_name
+-                target_ent = self.relations.get((entity_id, inp.rel_via)) if inp.rel_via else entity_id
++                target_ent = entity_id
++                if inp.rel_via:
++                    targets = self.multi_relations.get((entity_id, inp.rel_via), ())
++                    if len(targets) > 1:
++                        missing_here.append(f"ambiguous_rel:{entity_id}--{inp.rel_via}-->{len(targets)}")
++                        continue
++                    target_ent = targets[0] if targets else None
+                 if target_ent is None:
+                     missing_here.append(f"rel:{entity_id}--{inp.rel_via}-->?")
+                     continue
+@@ -563,7 +575,10 @@ class MultiDomainKnowledgeEngine:
+                 trace=sub_traces + [step],
+                 tokens_called=list(dict.fromkeys(toks_used)),
+             )
+-            return res
++            if not detect_contradictions:
++                return res
++            successes.append(res)
++            best_cost = p.cost
+ 
+         if successes:
+             if detect_contradictions and len(successes) > 1:
+@@ -581,6 +596,7 @@ class MultiDomainKnowledgeEngine:
+                         trace=[t for s in successes for t in s.trace],
+                         tokens_called=list(dict.fromkeys(tc for s in successes for tc in s.tokens_called)),
+                     )
++            successes[0].principles_examined = examined
+             return successes[0]
+ 
+         if unsupported_cond_seen and not missing_all:
+@@ -653,12 +669,8 @@ class MultiDomainKnowledgeEngine:
+         rejected: list[dict[str, Any]] = []
+         for pid in sorted(pids):
+             p = self.principles[pid]
+-            tmp = MultiDomainKnowledgeEngine(self.lib)
+-            tmp.entities = self.entities
+-            tmp.relations = self.relations
+-            tmp.multi_relations = self.multi_relations
+-            tmp.register_principle(p)
+-            r = tmp.query(entity_id, goal, detect_contradictions=False)
++            # Restrict only the root. Subgoals still need the complete principle graph.
++            r = self.query(entity_id, goal, _root_principle=pid)
+             if r.status in ("derived", "conditional") and r.value is not None:
+                 derived.append({"principle_id": pid, "cost": p.cost, "value": str(r.value.value), "unit": r.value.unit})
+             else:
+diff --git a/docs/concept_architecture_audit.md b/docs/concept_architecture_audit.md
+new file mode 100644
+index 0000000..91cfdbd
+--- /dev/null
++++ b/docs/concept_architecture_audit.md
+@@ -0,0 +1,61 @@
++# Concept architecture audit
++
++Baseline 47edc5d. Scope is the Concept package alone. This review combines a package import inventory, source inspection, targeted counterexamples, regression tests and CPU measurements. It does not evaluate trained model accuracy. The proposed changes live in a separate worktree.
++
++## Main finding
++
++Concept has several working ways to represent or discover knowledge. It lacks a common way to decide when that knowledge is reliable enough to reuse. A counterexample to a universal rule, a missing observation, a low neural score and an exhausted search currently have incompatible interpretations across components. Reusing an unreliable result can multiply that error across later generations.
++
++The highest-value change is to share **evidence and dependency tracking** across the existing solvers. Keep their execution models specialized. Start with a single vertical test from discovery to a verified answer, restoration and selective retraction.
++
++## Where information flows
++
++| Layer | Existing implementation | Consequence |
++|---|---|---|
++| Ontology and semantics | ConceptRegistry, ConceptualSetEngine and SemanticResolver use primitive IDs, rules and typed edges. | The registry invalidates its local cache on version changes. A downstream acquired token has no general link to this version. |
++| Perception and language | relational_engine.select_object explicitly marks ties. semantic_codec_v2 translates rules through PersistentRule and renders TruthStatus. | These are useful precedents for ambiguity and explicit negatives. The scalar world query originally picked the first target. |
++| Learned representations | UnifiedQuarkConceptModel exposes separate binding, rules and propagation calls. IntegratedQuarkConcept combines edge scoring and a learned pair classifier. | The former's docstring includes a resolver that is never instantiated. Its halt_head is counted but unused. The latter's scene score is not a symbolic proof. |
++| Connectivity | ContextualSparseGraph scores all edges, masks gates, then vectorizes over live edges. GenuineSparseGraph gathers selected pairs. | A top-k counter on the first path measures routing choices, not actual transforms. Hook the operators before claiming savings. |
++| Rules and deduction | IndexedRuleEngine, WatchedRuleEngine and registry derivation use different premises, exception handling and budget semantics. | Compare full-scan and indexed results on their common monotone subset. Specify explicit negation separately from absence before compiling exceptions. |
++| Search and acquisition | ContinuousLearner works on grids, AutonomousReasoner on numbers, ConsolidatingLearner on numeric and Boolean expressions. UnifiedScheduler uses domain-specific evaluators. | ExprNode is a useful common syntax. Numeric, graph, Boolean and grid operations still require distinct validation. |
++| Memory and persistence | SQLiteKnowledgeStore stores sourced rows, CognitiveTokenLibrary stores procedures, RecursiveLibrary stores sources and executable dependencies. World packages serialize another view. | A package load and a validated replay are different guarantees. State and derived indexes can drift after replacement or retraction. |
++| Relational discovery | post58_relations uses a local closed-world evaluator and inline substitution. | It has no durable parent call after expansion. Removing a library before discovery demonstrates search dependence, not revocation of a stored descendant. |
++| Evaluation | The benchmark layer imports across all these systems. The architecture package imports ontology, representations and connectivity, while world imports quantitative and tokens. | The benchmark can glue these paths together without a reusable end-to-end learner. Static import edges alone cannot establish runtime integration. |
++
++## Tested changes in the proposed patch
++
++| Priority | Failure or cost | Change and scope |
++|---|---|---|
++| High | A deleted token left a hole. The next synthesized ID overwrote a surviving procedure. | Both grid promotion paths now pick an unused ID. This protects live entries. A durable generation ID remains necessary to prevent reuse of historical IDs. |
++| High | Empty held evidence could credit a numeric solution before storage rejected it, or silently count as success with promotion disabled. | AutonomousReasoner.experience rejects missing evidence before mutating state. Use solve for unverified exploration. |
++| High | Quantitative query returned the first success despite enabled contradiction detection. Strict checks dropped prerequisite rules. Changing an output left the old index populated. | Evaluate equal-cost alternatives, restrict only the root in strict mode, and maintain the output index on replacement. Strict checks cover root cost tiers, not every possible subproof. |
++| High | A scalar relation with two targets depended on insertion order. | Return unknown with an ambiguity reason for that input. Explicit aggregation still works. Single-valued applications relying on first insertion must disambiguate. |
++| High | A graph example changed output when batched with an example that converged earlier. | Freeze each example's states and gates independently. The public hop count is the batch maximum. Finished rows still consume compute. Training skips the unused convergence reduction. |
++| Medium | Identical comma-joined context keys collided and callers could mutate cached lists. Composite identity ignored UID and ordering mode. | Use immutable context keys and cache snapshots, isolate returned lists, and distinguish ordered and named composites. |
++| Medium | A replaced macro could be deleted by a former parent. Empty-premise rules never fired in indexed deduction. | Detach obsolete dependencies and seed the agenda once for rules without positive premises. Sort initial facts for reproducibility. |
++| Performance | Dependency removal repeatedly scanned the remaining library. Relational joins used a Cartesian product and repeated subtree work. | Use a temporary reverse index for deep cascades and a queue. Index the right side of each join and share subexpressions within each immutable graph and mining call. |
++
++## Measurements and limitations
++
++At 4,000 stored tokens, median invalidation across six alternating trials fell from 267.37 to 2.69 ms for a chain and from 19.80 to 0.24 ms for a fan-out. A single removal took 0.196 versus 0.204 ms. Measurements include reverse-index construction and exclude fixture generation. Each case checks removal order and surviving IDs. The chain is synthetic. No end-to-end learning speedup is inferred.
++
++The five-seed relational replay compared all serialized results against the checked-in post58_relations.json, including controls and rejection counts. Four alternating CPU runs per version took a median 7.31 seconds at baseline and 1.19 seconds with the changes. The suite was running concurrently for part of the comparison, so these are indicative timings. The optimized evaluator exchanges memory for speed. Scope caches to an immutable search and measure peak memory before larger runs. Exact reproduction retains the historical pilot's known negative-inference flaw. Refuting transitivity or symmetry does not refute an unseen pair. Keep that pilot out of open-world inference.
++
++## Next changes in order
++
++1. **Prove safe reuse across layers.** Persist a learned property with stable identity, version, domain and role types, evidence IDs, positive and negative observations, validation scope, and parent versions. Store both the executable expression and the derivation. A parent that merely suggested a candidate is different from a parent required for its proof. On withdrawal, invalidate dependent proofs and attempt independent verification before removing the result.
++2. **Make missing information explicit.** Reuse TruthStatus for assertions, with a separate execution outcome for ambiguity, unsupported input and exhausted budgets. Keep exact values typed with units. World contradiction comparison still stringifies values. Registry derivation can consume a disputed positive primitive. ContinuousLearner's color validation can skip an example when no changed color is available. Test these before automatic cross-domain promotion.
++3. **Separate retrieval from verification.** Let neural scores and prior success nominate a bounded set of reusable expressions. Check every candidate with the existing domain evaluator. Compare against equally funded primitive and unfiltered libraries. Use held-out families, independent seeds and shuffled presentation order. Meter source discovery, retrieval, validation, saving and restoration together.
++4. **Measure actual sparse work.** Count transformed example-edge pairs, index construction, memory and synchronization. Compare the contextual and selected-only paths on identical weights, gates and inputs before changing the training backend. The current straight-through formula in contextual_graph gives selected gates an extra gradient contribution. Establish the intended estimator before changing it.
++
++A decisive acceptance test starts with a learned relation, discovers a second property, saves and restores it, uses it in a world query, then withdraws a premise. Dependent answers should lose support, independently verified answers should survive, and unrelated answers must stay unchanged. Run the same test with incomplete graphs and contradictory evidence.
++
++## Reproduction
++
++The full run passed 131 tests, including 13 new audit cases, and three subtests. One third-party pytest plugin issued a deprecation warning. From the audit worktree with CPU PyTorch and pytest installed, run the following commands.
++
++```
++OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m pytest -q concept/tests
++python -m concept.benchmarks.architecture_audit
++python -m concept.benchmarks.post58_relations
++```
+diff --git a/docs/concept_architecture_costs.json b/docs/concept_architecture_costs.json
+new file mode 100644
+index 0000000..7eaf137
+--- /dev/null
++++ b/docs/concept_architecture_costs.json
+@@ -0,0 +1,110 @@
++[
++  {
++    "shape": "miss",
++    "n": 100,
++    "removed": 0,
++    "median_ns": {
++      "scan": 3131.0,
++      "reverse": 2920.0
++    }
++  },
++  {
++    "shape": "miss",
++    "n": 1000,
++    "removed": 0,
++    "median_ns": {
++      "scan": 24425.0,
++      "reverse": 24274.0
++    }
++  },
++  {
++    "shape": "miss",
++    "n": 4000,
++    "removed": 0,
++    "median_ns": {
++      "scan": 114659.5,
++      "reverse": 97973.0
++    }
++  },
++  {
++    "shape": "single",
++    "n": 100,
++    "removed": 1,
++    "median_ns": {
++      "scan": 5923.0,
++      "reverse": 5622.0
++    }
++  },
++  {
++    "shape": "single",
++    "n": 1000,
++    "removed": 1,
++    "median_ns": {
++      "scan": 47400.5,
++      "reverse": 47040.0
++    }
++  },
++  {
++    "shape": "single",
++    "n": 4000,
++    "removed": 1,
++    "median_ns": {
++      "scan": 195561.0,
++      "reverse": 203707.0
++    }
++  },
++  {
++    "shape": "chain",
++    "n": 100,
++    "removed": 100,
++    "median_ns": {
++      "scan": 176813.0,
++      "reverse": 35041.5
++    }
++  },
++  {
++    "shape": "chain",
++    "n": 1000,
++    "removed": 1000,
++    "median_ns": {
++      "scan": 16088432.5,
++      "reverse": 444347.5
++    }
++  },
++  {
++    "shape": "chain",
++    "n": 4000,
++    "removed": 4000,
++    "median_ns": {
++      "scan": 267372719.5,
++      "reverse": 2690361.5
++    }
++  },
++  {
++    "shape": "fan",
++    "n": 100,
++    "removed": 100,
++    "median_ns": {
++      "scan": 37608.0,
++      "reverse": 6394.0
++    }
++  },
++  {
++    "shape": "fan",
++    "n": 1000,
++    "removed": 1000,
++    "median_ns": {
++      "scan": 1451348.0,
++      "reverse": 55783.5
++    }
++  },
++  {
++    "shape": "fan",
++    "n": 4000,
++    "removed": 4000,
++    "median_ns": {
++      "scan": 19804629.0,
++      "reverse": 242360.5
++    }
++  }
++]
+diff --git a/docs/concept_architecture_relations.json b/docs/concept_architecture_relations.json
+new file mode 100644
+index 0000000..3c46eeb
+--- /dev/null
++++ b/docs/concept_architecture_relations.json
+@@ -0,0 +1,14 @@
++{
++  "baseline": [
++    8.345183493998775,
++    6.273974832000022,
++    8.471970264999982,
++    5.443532977000359
++  ],
++  "updated": [
++    1.641193507000935,
++    1.4854720929997711,
++    0.9012091320000764,
++    0.8598539359991264
++  ]
++}
