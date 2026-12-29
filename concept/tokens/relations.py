@@ -500,6 +500,7 @@ class DependencyLedger:
         self.justifications: dict[str, list[set[str]]] = defaultdict(list)
         self.independent_evidence: dict[str, set[str]] = defaultdict(set)
         self.scopes: dict[str, str] = {}
+        self.proof_certs: list[dict[str, Any]] = []
         self._authority_lib: Any = None
 
     def attach_library(self, lib: Any) -> None:
@@ -659,8 +660,49 @@ class DependencyLedger:
                 self._authority_lib.tokens[item_id].epistemic_status = "validated"
         return self._apply_grounding([])
 
+    def record_proof_cert(self, premise_id: str, goal: E, steps: list[Any], verify_fn: Any) -> bool:
+        """Verify and retain a proof certificate inside the authoritative ledger (v32 persisted)."""
+        if self._authority_lib is None or premise_id not in self._authority_lib.tokens:
+            return False
+        prem_expr = canon_rel_expr(self._authority_lib.tokens[premise_id].template)
+        goal_c = canon_rel_expr(goal)
+        ok, _ = verify_fn(prem_expr, goal_c, steps)
+        if not ok:
+            return False
+        cert = {
+            "premise_id": premise_id,
+            "goal": encode(goal_c),
+            "steps": [{"rule": s.rule, "conclusion": encode(s.conclusion), "refs": list(s.refs)} for s in steps],
+        }
+        self.proof_certs = [c for c in self.proof_certs if not (c["premise_id"] == premise_id and c["goal"] == cert["goal"])]
+        self.proof_certs.append(cert)
+        return True
+
+    def verify_proof_certs(self, verify_fn: Any, step_cls: Any) -> dict[str, list[str]]:
+        """Re-verify every retained proof certificate on restore; drop any tampered/corrupted certs!"""
+        valid: list[dict[str, Any]] = []
+        dropped: list[str] = []
+        for c in self.proof_certs:
+            pid = c.get("premise_id")
+            if self._authority_lib is None or pid not in self._authority_lib.tokens or not self._authority_lib.authorized(pid):
+                dropped.append(str(pid))
+                continue
+            try:
+                prem_expr = canon_rel_expr(self._authority_lib.tokens[pid].template)
+                goal_expr = decode(c["goal"])
+                steps = [step_cls(s["rule"], decode(s["conclusion"]), tuple(s["refs"])) for s in c["steps"]]
+                ok, _ = verify_fn(prem_expr, goal_expr, steps)
+            except Exception:
+                ok = False
+            if ok:
+                valid.append(c)
+            else:
+                dropped.append(str(pid))
+        self.proof_certs = valid
+        return {"valid_premises": [c["premise_id"] for c in valid], "dropped": dropped}
+
     def to_dict(self) -> dict[str, Any]:
-        return {
+        out: dict[str, Any] = {
             "items": dict(self.items),
             "scopes": dict(self.scopes),
             "discovery_edges": {k: sorted(v) for k, v in sorted(self.discovery_edges.items())},
@@ -668,12 +710,16 @@ class DependencyLedger:
             "justifications": {k: [sorted(j) for j in v] for k, v in sorted(self.justifications.items())},
             "independent_evidence": {k: sorted(v) for k, v in sorted(self.independent_evidence.items())},
         }
+        if self.proof_certs:
+            out["proof_certs"] = list(self.proof_certs)
+        return out
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "DependencyLedger":
         dl = cls()
         dl.items = dict(data.get("items", {}))
         dl.scopes = dict(data.get("scopes", {}))
+        dl.proof_certs = list(data.get("proof_certs", ()))
         for k, v in data.get("discovery_edges", {}).items():
             dl.discovery_edges[k] = set(v)
         for k, v in data.get("execution_edges", {}).items():
@@ -1102,9 +1148,9 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
             return {"status": "resolved_by_reuse", "token_id": refs[0], "expr": expr.pretty(), "work": work.spent()}
         return {"status": "rejected", "reason": "promotion_declined", "expr": expr.pretty(), "work": work.spent()}
 
-    # 4. Derived prerequisite-indexed selection over actual authorized `CognitiveToken`s (Cycle 69)
+    # 4. Derived prerequisite-indexed selection over actual authorized `CognitiveToken`s (Cycle 69-70)
     if req.get("mode") == "select_applicable" or ("target_edges" in req and "env" in req and "nodes" in req):
-        idx = build_prereq_index(learner.graph, scope=scope)
+        idx = get_cached_prereq_index(learner, scope=scope)
         return query_prereq_index(
             idx,
             learner.graph.lib,
@@ -1141,14 +1187,46 @@ def _is_step_atom(e: E) -> bool:
     return e.op == "REL" or (e.op == "CONV" and e.args[0].op == "REL")
 
 
-def build_prereq_index(graph: Any, *, scope: str = "") -> dict[str, Any]:
-    """Automatically derive common guards + prefix trie directly from `graph.lib` ASTs.
+def _prereq_index_fingerprint(graph: Any, scope: str) -> tuple[Any, ...]:
+    """Exact lightweight state fingerprint so cached derived index never goes stale."""
+    ledger = getattr(graph.lib, "ledger", None)
+    items = []
+    for tid in sorted(graph.lib.tokens):
+        if graph.domains.get(tid) != "relation":
+            continue
+        tok = graph.lib.tokens[tid]
+        sc = ledger.scopes.get(tid, "") if ledger is not None else ""
+        if sc != scope:
+            continue
+        items.append((tid, tok.epistemic_status, graph.lib.authorized(tid), tok.template.pretty(), tok.param_names))
+    return (scope, tuple(items))
 
-    This index is strictly derived & rebuildable — NEVER an independent epistemic authority.
-    Every returned token is still checked against `graph.lib.authorized(tid)` at query time.
+
+def get_cached_prereq_index(learner: Any, *, scope: str = "") -> dict[str, Any]:
+    """Reuse derived `build_prereq_index()` when authoritative relation state has not changed."""
+    fp = _prereq_index_fingerprint(learner.graph, scope)
+    cache = getattr(learner, "_prereq_index_cache", None)
+    if cache is None:
+        cache = {}
+        learner._prereq_index_cache = cache
+    hit = cache.get(scope)
+    if hit is not None and hit[0] == fp:
+        return hit[1]
+    idx = build_prereq_index(learner.graph, scope=scope)
+    cache[scope] = (fp, idx)
+    return idx
+
+
+def build_prereq_index(graph: Any, *, scope: str = "") -> dict[str, Any]:
+    """Automatically derive common guards + prefix trie + general fallback directly from `graph.lib` ASTs.
+
+    Cycle 70 fix: NEVER silently drop authorized relational predicates whose LHS is not a bare `REL(X)`
+    (e.g. `SUBSET(COMP(R,R), R)`, `SUBSET(COMP(TOP,R), R)`, `SUBSET(CONV(R), R)`). Unsupported optimization
+    shapes go cleanly into `fallback_full` with their own exact parameter bindings!
     """
     memo: dict[E, E] = {}
-    entries: list[tuple[str, E, list[E]]] = []
+    chain_entries: list[tuple[str, str, list[E]]] = []  # (tid, lhs_var, conjuncts)
+    fallback_full: list[tuple[str, E, tuple[str, ...]]] = []  # (tid, canon_template, param_names)
     ledger = getattr(graph.lib, "ledger", None)
     for tid, tok in sorted(graph.lib.tokens.items()):
         if graph.domains.get(tid) != "relation":
@@ -1158,26 +1236,33 @@ def build_prereq_index(graph: Any, *, scope: str = "") -> dict[str, Any]:
         if ledger is not None and ledger.scopes.get(tid, "") != scope:
             continue
         ct = canon_rel_expr(tok.template, memo)
-        if ct.op != "SUBSET" or ct.args[0].op != "REL":
-            continue
-        conjs = _extract_conjuncts(ct.args[1])
-        entries.append((tid, ct.args[0], conjs))
+        if ct.op == "SUBSET" and ct.args[0].op == "REL":
+            conjs = _extract_conjuncts(ct.args[1])
+            chain_entries.append((tid, ct.args[0].args[0], conjs))
+        else:
+            fallback_full.append((tid, ct, tok.param_names))
 
-    if not entries:
-        return {"common_guards": [], "trie": {}, "fallback": [], "token_count": 0, "lhs_var": "X"}
+    total_count = len(chain_entries) + len(fallback_full)
+    if not total_count:
+        return {"common_guards": [], "trie": {}, "fallback": [], "fallback_full": [], "token_count": 0, "lhs_var": "X"}
 
-    # Automatically discover common `INTER` conjuncts shared by ALL entries (NO hardcoded guard!)
-    lhs_var = entries[0][1].args[0]
-    common_keys = set.intersection(*({c.pretty() for c in conjs} for _, _, conjs in entries))
-    # Preserve deterministic canonical E objects for common guards
-    first_by_key = {c.pretty(): c for c in entries[0][2]}
+    if not chain_entries:
+        return {"common_guards": [], "trie": {}, "fallback": [], "fallback_full": fallback_full, "token_count": total_count, "lhs_var": "R"}
+
+    # Only derive common guards across `chain_entries` sharing the same lhs_var!
+    lhs_var = chain_entries[0][1]
+    same_lhs = [(tid, lv, conjs) for tid, lv, conjs in chain_entries if lv == lhs_var]
+    other_lhs = [(tid, lv, conjs) for tid, lv, conjs in chain_entries if lv != lhs_var]
+
+    common_keys = set.intersection(*({c.pretty() for c in conjs} for _, _, conjs in same_lhs)) if same_lhs else set()
+    first_by_key = {c.pretty(): c for c in same_lhs[0][2]} if same_lhs else {}
     common_guards = [first_by_key[k] for k in sorted(common_keys)]
 
-    trie: dict[str, Any] = {}
-    fallback: list[tuple[str, list[E]]] = []
-    for tid, lhs_e, conjs in entries:
+    trie: dict[Any, Any] = {}
+    fallback: list[tuple[str, str, list[E]]] = []  # (tid, own_lhs_var, conjuncts)
+    for tid, lv, conjs in same_lhs:
         rem = [c for c in conjs if c.pretty() not in common_keys]
-        if lhs_e.args[0] == lhs_var and len(rem) == 1:
+        if len(rem) == 1:
             steps = _flatten_comp(rem[0])
             if steps and all(_is_step_atom(s) for s in steps):
                 node = trie
@@ -1185,13 +1270,18 @@ def build_prereq_index(graph: Any, *, scope: str = "") -> dict[str, Any]:
                     node = node.setdefault(s, {})
                 node.setdefault("__tids__", []).append(tid)
                 continue
-        fallback.append((tid, rem))
+        fallback.append((tid, lv, rem))
+
+    # Any chain entry with a DIFFERENT lhs_var goes cleanly to general fallback (never inherits first lhs_var!)
+    for tid, lv, conjs in other_lhs:
+        fallback.append((tid, lv, conjs))
 
     return {
         "common_guards": common_guards,
         "trie": trie,
         "fallback": fallback,
-        "token_count": len(entries),
+        "fallback_full": fallback_full,
+        "token_count": total_count,
         "lhs_var": lhs_var,
     }
 
@@ -1221,22 +1311,16 @@ def query_prereq_index(
     if target_var != lhs_var:
         full_env[target_var] = target_edges
 
-    # 1. Check automatically derived common guards (e.g. X <= ID) when enabled!
+    # 1. Check automatically derived common guards ONLY for trie/same-lhs entries — NEVER drop fallback_full!
     common_guards: list[E] = index["common_guards"]
+    trie_rejected_by_guard: str | None = None
     if use_guards and common_guards:
         for g in common_guards:
             guard_checks += 1
             g_pred = E("SUBSET", (E("REL", (lhs_var,)), g))
             if not eval_rel_expr(g_pred, full_env, nodes):
-                return {
-                    "applicable": [],
-                    "vacuous": False,
-                    "rejected_by_guard": g_pred.pretty(),
-                    "guard_checks": guard_checks,
-                    "step_evals": 0,
-                    "leaf_checks": 0,
-                    "auth_checks": 0,
-                }
+                trie_rejected_by_guard = g_pred.pretty()
+                break
 
     def _authorized_ok(tid: str) -> bool:
         nonlocal auth_checks
@@ -1311,20 +1395,36 @@ def query_prereq_index(
             if ok:
                 _check_node(child, nxt_state)
 
-    if index["trie"]:
+    if index["trie"] and trie_rejected_by_guard is None:
         _check_node(index["trie"], init_state)
 
-    # Check fallback tokens whose prerequisites did not fit a pure COMP chain
-    for tid, rem in index["fallback"]:
+    # Check fallback tokens whose prerequisites did not fit a pure COMP chain (using EACH token's own lhs_var!)
+    for tid, own_lv, rem in index["fallback"]:
+        if own_lv == lhs_var and trie_rejected_by_guard is not None:
+            continue
         leaf_checks += 1
         if not _authorized_ok(tid):
             continue
-        if not use_guards and not _guards_hold_all():
+        if own_lv == lhs_var and not use_guards and not _guards_hold_all():
             continue
-        if all(eval_rel_expr(E("SUBSET", (E("REL", (lhs_var,)), c)), full_env, nodes) for c in rem):
+        fb_env = {**full_env, own_lv: target_edges} if own_lv not in full_env else full_env
+        if all(eval_rel_expr(E("SUBSET", (E("REL", (own_lv,)), c)), fb_env, nodes) for c in rem):
             applicable.append(tid)
 
-    return {
+    # Check general relational predicates (e.g. SUBSET(COMP(R,R), R), SUBSET(CONV(R), R), etc.)
+    for tid, ct, pnames in index.get("fallback_full", ()):
+        leaf_checks += 1
+        if not _authorized_ok(tid):
+            continue
+        f_env = dict(env)
+        if len(pnames) == 1 and pnames[0] not in f_env:
+            f_env[pnames[0]] = target_edges
+        elif target_var not in f_env:
+            f_env[target_var] = target_edges
+        if eval_rel_expr(ct, f_env, nodes):
+            applicable.append(tid)
+
+    res = {
         "applicable": sorted(applicable),
         "vacuous": not target_edges,
         "guard_checks": guard_checks,
@@ -1332,3 +1432,6 @@ def query_prereq_index(
         "leaf_checks": leaf_checks,
         "auth_checks": auth_checks,
     }
+    if trie_rejected_by_guard is not None:
+        res["rejected_by_guard"] = trie_rejected_by_guard
+    return res
