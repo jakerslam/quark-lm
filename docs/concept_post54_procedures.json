@@ -1,0 +1,1039 @@
+{
+  "original": {
+    "root": "ADD(MUL(VAR('a'), VAR('a')), VAR('s'))",
+    "cuts": {
+      "0": {
+        "passive": {
+          "program": "SUB(VAR('g'), VAR('s'))",
+          "proposals": 26,
+          "valid": 351,
+          "recovered": 351,
+          "simple": "always",
+          "simple_missed": 0,
+          "guard": "always",
+          "unsafe": 0,
+          "missed": 0
+        },
+        "active": {
+          "program": "SUB(VAR('g'), VAR('s'))",
+          "proposals": 26,
+          "valid": 351,
+          "recovered": 351,
+          "simple": "always",
+          "simple_missed": 0,
+          "guard": "always",
+          "unsafe": 0,
+          "missed": 0
+        }
+      },
+      "00": {
+        "passive": {
+          "program": "ADD(VAR('a'), SUB(VAR('g'), VAR('g')))",
+          "proposals": 249,
+          "valid": 330,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 330,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 330
+        },
+        "active": {
+          "program": "DIV(SUB(VAR('g'), VAR('s')), VAR('a'))",
+          "proposals": 560,
+          "valid": 330,
+          "recovered": 330,
+          "simple": "a!=0",
+          "simple_missed": 0,
+          "guard": "a!=0",
+          "unsafe": 0,
+          "missed": 0
+        }
+      },
+      "01": {
+        "passive": {
+          "program": "ADD(VAR('a'), SUB(VAR('g'), VAR('g')))",
+          "proposals": 249,
+          "valid": 330,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 330,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 330
+        },
+        "active": {
+          "program": "DIV(SUB(VAR('g'), VAR('s')), VAR('a'))",
+          "proposals": 560,
+          "valid": 330,
+          "recovered": 330,
+          "simple": "a!=0",
+          "simple_missed": 0,
+          "guard": "a!=0",
+          "unsafe": 0,
+          "missed": 0
+        }
+      },
+      "1": {
+        "passive": {
+          "program": "ADD(VAR('s'), SUB(VAR('g'), VAR('g')))",
+          "proposals": 137,
+          "valid": 351,
+          "recovered": 2,
+          "simple": "never",
+          "simple_missed": 351,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 351
+        },
+        "active": {
+          "program": "SUB(VAR('g'), MUL(VAR('a'), VAR('a')))",
+          "proposals": 294,
+          "valid": 351,
+          "recovered": 351,
+          "simple": "always",
+          "simple_missed": 0,
+          "guard": "always",
+          "unsafe": 0,
+          "missed": 0
+        }
+      }
+    }
+  },
+  "product": null,
+  "reverse": {
+    "root": "SUB(ADD(VAR('a'), VAR('s')), ADD(VAR('s'), VAR('s')))",
+    "cuts": {
+      "0": {
+        "passive": {
+          "program": "ADD(VAR('s'), ADD(VAR('s'), VAR('g')))",
+          "proposals": 69,
+          "valid": 351,
+          "recovered": 351,
+          "simple": "always",
+          "simple_missed": 0,
+          "guard": "always",
+          "unsafe": 0,
+          "missed": 0
+        },
+        "active": {
+          "program": "ADD(VAR('s'), ADD(VAR('s'), VAR('g')))",
+          "proposals": 69,
+          "valid": 351,
+          "recovered": 351,
+          "simple": "always",
+          "simple_missed": 0,
+          "guard": "always",
+          "unsafe": 0,
+          "missed": 0
+        }
+      },
+      "00": {
+        "passive": {
+          "program": "ADD(VAR('s'), VAR('g'))",
+          "proposals": 9,
+          "valid": 351,
+          "recovered": 351,
+          "simple": "always",
+          "simple_missed": 0,
+          "guard": "always",
+          "unsafe": 0,
+          "missed": 0
+        },
+        "active": {
+          "program": "ADD(VAR('s'), VAR('g'))",
+          "proposals": 9,
+          "valid": 351,
+          "recovered": 351,
+          "simple": "always",
+          "simple_missed": 0,
+          "guard": "always",
+          "unsafe": 0,
+          "missed": 0
+        }
+      },
+      "01": {
+        "passive": {
+          "program": "SUB(VAR('a'), VAR('g'))",
+          "proposals": 22,
+          "valid": 351,
+          "recovered": 2,
+          "simple": "never",
+          "simple_missed": 351,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 351
+        },
+        "active": {
+          "program": null,
+          "proposals": 708,
+          "valid": 351,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 351,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 351
+        }
+      },
+      "1": {
+        "passive": {
+          "program": "ADD(VAR('s'), SUB(VAR('a'), VAR('g')))",
+          "proposals": 105,
+          "valid": 351,
+          "recovered": 351,
+          "simple": "always",
+          "simple_missed": 0,
+          "guard": "always",
+          "unsafe": 0,
+          "missed": 0
+        },
+        "active": {
+          "program": "ADD(VAR('s'), SUB(VAR('a'), VAR('g')))",
+          "proposals": 101,
+          "valid": 351,
+          "recovered": 351,
+          "simple": "always",
+          "simple_missed": 0,
+          "guard": "always",
+          "unsafe": 0,
+          "missed": 0
+        }
+      },
+      "10": {
+        "passive": {
+          "program": "SUB(VAR('a'), VAR('g'))",
+          "proposals": 22,
+          "valid": 351,
+          "recovered": 351,
+          "simple": "always",
+          "simple_missed": 0,
+          "guard": "always",
+          "unsafe": 0,
+          "missed": 0
+        },
+        "active": {
+          "program": "SUB(VAR('a'), VAR('g'))",
+          "proposals": 22,
+          "valid": 351,
+          "recovered": 351,
+          "simple": "always",
+          "simple_missed": 0,
+          "guard": "always",
+          "unsafe": 0,
+          "missed": 0
+        }
+      },
+      "11": {
+        "passive": {
+          "program": "SUB(VAR('a'), VAR('g'))",
+          "proposals": 22,
+          "valid": 351,
+          "recovered": 351,
+          "simple": "always",
+          "simple_missed": 0,
+          "guard": "always",
+          "unsafe": 0,
+          "missed": 0
+        },
+        "active": {
+          "program": "SUB(VAR('a'), VAR('g'))",
+          "proposals": 22,
+          "valid": 351,
+          "recovered": 351,
+          "simple": "always",
+          "simple_missed": 0,
+          "guard": "always",
+          "unsafe": 0,
+          "missed": 0
+        }
+      }
+    }
+  },
+  "square_difference": {
+    "root": "MUL(SUB(VAR('s'), VAR('a')), SUB(VAR('s'), VAR('a')))",
+    "cuts": {
+      "0": {
+        "passive": {
+          "program": "DIV(VAR('g'), SUB(VAR('s'), VAR('a')))",
+          "proposals": 284,
+          "valid": 333,
+          "recovered": 333,
+          "simple": "g!=0",
+          "simple_missed": 111,
+          "guard": "s!=a",
+          "unsafe": 0,
+          "missed": 0
+        },
+        "active": {
+          "program": "DIV(VAR('g'), SUB(VAR('s'), VAR('a')))",
+          "proposals": 284,
+          "valid": 333,
+          "recovered": 333,
+          "simple": "g!=0",
+          "simple_missed": 111,
+          "guard": "s!=a",
+          "unsafe": 0,
+          "missed": 0
+        }
+      },
+      "00": {
+        "passive": {
+          "program": "ADD(VAR('s'), SUB(VAR('g'), VAR('g')))",
+          "proposals": 137,
+          "valid": 333,
+          "recovered": 2,
+          "simple": "never",
+          "simple_missed": 333,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 333
+        },
+        "active": {
+          "program": null,
+          "proposals": 708,
+          "valid": 333,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 333,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 333
+        }
+      },
+      "01": {
+        "passive": {
+          "program": "ADD(VAR('a'), SUB(VAR('g'), VAR('g')))",
+          "proposals": 249,
+          "valid": 333,
+          "recovered": 7,
+          "simple": "never",
+          "simple_missed": 333,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 333
+        },
+        "active": {
+          "program": null,
+          "proposals": 708,
+          "valid": 333,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 333,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 333
+        }
+      },
+      "1": {
+        "passive": {
+          "program": "DIV(VAR('g'), SUB(VAR('s'), VAR('a')))",
+          "proposals": 284,
+          "valid": 333,
+          "recovered": 333,
+          "simple": "g!=0",
+          "simple_missed": 111,
+          "guard": "s!=a",
+          "unsafe": 0,
+          "missed": 0
+        },
+        "active": {
+          "program": "DIV(VAR('g'), SUB(VAR('s'), VAR('a')))",
+          "proposals": 284,
+          "valid": 333,
+          "recovered": 333,
+          "simple": "g!=0",
+          "simple_missed": 111,
+          "guard": "s!=a",
+          "unsafe": 0,
+          "missed": 0
+        }
+      },
+      "10": {
+        "passive": {
+          "program": "ADD(VAR('s'), SUB(VAR('g'), VAR('g')))",
+          "proposals": 137,
+          "valid": 333,
+          "recovered": 2,
+          "simple": "never",
+          "simple_missed": 333,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 333
+        },
+        "active": {
+          "program": null,
+          "proposals": 708,
+          "valid": 333,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 333,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 333
+        }
+      },
+      "11": {
+        "passive": {
+          "program": "ADD(VAR('a'), SUB(VAR('g'), VAR('g')))",
+          "proposals": 249,
+          "valid": 333,
+          "recovered": 7,
+          "simple": "never",
+          "simple_missed": 333,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 333
+        },
+        "active": {
+          "program": null,
+          "proposals": 708,
+          "valid": 333,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 333,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 333
+        }
+      }
+    }
+  },
+  "interaction": {
+    "root": "MUL(SUB(VAR('s'), VAR('a')), VAR('a'))",
+    "cuts": {
+      "0": {
+        "passive": {
+          "program": "DIV(VAR('g'), VAR('a'))",
+          "proposals": 32,
+          "valid": 330,
+          "recovered": 330,
+          "simple": "a!=0",
+          "simple_missed": 0,
+          "guard": "a!=0",
+          "unsafe": 0,
+          "missed": 0
+        },
+        "active": {
+          "program": "DIV(VAR('g'), VAR('a'))",
+          "proposals": 32,
+          "valid": 330,
+          "recovered": 330,
+          "simple": "a!=0",
+          "simple_missed": 0,
+          "guard": "a!=0",
+          "unsafe": 0,
+          "missed": 0
+        }
+      },
+      "00": {
+        "passive": {
+          "program": "ADD(VAR('s'), SUB(VAR('g'), VAR('g')))",
+          "proposals": 137,
+          "valid": 330,
+          "recovered": 2,
+          "simple": "never",
+          "simple_missed": 330,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 330
+        },
+        "active": {
+          "program": "ADD(VAR('a'), DIV(VAR('g'), VAR('a')))",
+          "proposals": 241,
+          "valid": 330,
+          "recovered": 330,
+          "simple": "a!=0",
+          "simple_missed": 0,
+          "guard": "a!=0",
+          "unsafe": 0,
+          "missed": 0
+        }
+      },
+      "01": {
+        "passive": {
+          "program": "SUB(VAR('s'), DIV(VAR('g'), VAR('a')))",
+          "proposals": 130,
+          "valid": 330,
+          "recovered": 330,
+          "simple": "a!=0",
+          "simple_missed": 0,
+          "guard": "a!=0",
+          "unsafe": 0,
+          "missed": 0
+        },
+        "active": {
+          "program": "SUB(VAR('s'), DIV(VAR('g'), VAR('a')))",
+          "proposals": 130,
+          "valid": 330,
+          "recovered": 330,
+          "simple": "a!=0",
+          "simple_missed": 0,
+          "guard": "a!=0",
+          "unsafe": 0,
+          "missed": 0
+        }
+      },
+      "1": {
+        "passive": {
+          "program": "SUB(VAR('s'), DIV(VAR('g'), VAR('a')))",
+          "proposals": 130,
+          "valid": 333,
+          "recovered": 6,
+          "simple": "s=0",
+          "simple_missed": 327,
+          "guard": "s=0",
+          "unsafe": 0,
+          "missed": 327
+        },
+        "active": {
+          "program": "DIV(VAR('g'), SUB(VAR('s'), VAR('a')))",
+          "proposals": 284,
+          "valid": 333,
+          "recovered": 333,
+          "simple": "g!=0",
+          "simple_missed": 111,
+          "guard": "s!=a",
+          "unsafe": 0,
+          "missed": 0
+        }
+      }
+    }
+  },
+  "cubic": {
+    "root": "ADD(MUL(MUL(VAR('a'), VAR('a')), VAR('a')), VAR('s'))",
+    "cuts": {
+      "0": {
+        "passive": {
+          "program": "SUB(VAR('g'), VAR('s'))",
+          "proposals": 26,
+          "valid": 351,
+          "recovered": 351,
+          "simple": "always",
+          "simple_missed": 0,
+          "guard": "always",
+          "unsafe": 0,
+          "missed": 0
+        },
+        "active": {
+          "program": "SUB(VAR('g'), VAR('s'))",
+          "proposals": 26,
+          "valid": 351,
+          "recovered": 351,
+          "simple": "always",
+          "simple_missed": 0,
+          "guard": "always",
+          "unsafe": 0,
+          "missed": 0
+        }
+      },
+      "00": {
+        "passive": {
+          "program": "DIV(SUB(VAR('g'), VAR('s')), VAR('a'))",
+          "proposals": 620,
+          "valid": 330,
+          "recovered": 330,
+          "simple": "a!=0",
+          "simple_missed": 0,
+          "guard": "a!=0",
+          "unsafe": 0,
+          "missed": 0
+        },
+        "active": {
+          "program": "DIV(SUB(VAR('g'), VAR('s')), VAR('a'))",
+          "proposals": 560,
+          "valid": 330,
+          "recovered": 330,
+          "simple": "a!=0",
+          "simple_missed": 0,
+          "guard": "a!=0",
+          "unsafe": 0,
+          "missed": 0
+        }
+      },
+      "000": {
+        "passive": {
+          "program": "ADD(VAR('a'), SUB(VAR('g'), VAR('g')))",
+          "proposals": 249,
+          "valid": 330,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 330,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 330
+        },
+        "active": {
+          "program": null,
+          "proposals": 708,
+          "valid": 330,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 330,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 330
+        }
+      },
+      "001": {
+        "passive": {
+          "program": "ADD(VAR('a'), SUB(VAR('g'), VAR('g')))",
+          "proposals": 249,
+          "valid": 330,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 330,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 330
+        },
+        "active": {
+          "program": null,
+          "proposals": 708,
+          "valid": 330,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 330,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 330
+        }
+      },
+      "01": {
+        "passive": {
+          "program": "ADD(VAR('a'), SUB(VAR('g'), VAR('g')))",
+          "proposals": 249,
+          "valid": 330,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 330,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 330
+        },
+        "active": {
+          "program": null,
+          "proposals": 708,
+          "valid": 330,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 330,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 330
+        }
+      },
+      "1": {
+        "passive": {
+          "program": "ADD(VAR('s'), SUB(VAR('g'), VAR('g')))",
+          "proposals": 137,
+          "valid": 351,
+          "recovered": 2,
+          "simple": "never",
+          "simple_missed": 351,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 351
+        },
+        "active": {
+          "program": null,
+          "proposals": 708,
+          "valid": 351,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 351,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 351
+        }
+      }
+    }
+  },
+  "coupled": {
+    "root": "SUB(MUL(VAR('s'), VAR('s')), MUL(VAR('a'), VAR('a')))",
+    "cuts": {
+      "0": {
+        "passive": {
+          "program": "ADD(VAR('g'), MUL(VAR('a'), VAR('a')))",
+          "proposals": 293,
+          "valid": 351,
+          "recovered": 351,
+          "simple": "always",
+          "simple_missed": 0,
+          "guard": "always",
+          "unsafe": 0,
+          "missed": 0
+        },
+        "active": {
+          "program": "ADD(VAR('g'), MUL(VAR('a'), VAR('a')))",
+          "proposals": 321,
+          "valid": 351,
+          "recovered": 351,
+          "simple": "always",
+          "simple_missed": 0,
+          "guard": "always",
+          "unsafe": 0,
+          "missed": 0
+        }
+      },
+      "00": {
+        "passive": {
+          "program": "ADD(VAR('s'), SUB(VAR('g'), VAR('g')))",
+          "proposals": 129,
+          "valid": 345,
+          "recovered": 0,
+          "simple": "g=0",
+          "simple_missed": 338,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 345
+        },
+        "active": {
+          "program": null,
+          "proposals": 708,
+          "valid": 345,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 345,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 345
+        }
+      },
+      "01": {
+        "passive": {
+          "program": "ADD(VAR('s'), SUB(VAR('g'), VAR('g')))",
+          "proposals": 129,
+          "valid": 345,
+          "recovered": 0,
+          "simple": "g=0",
+          "simple_missed": 338,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 345
+        },
+        "active": {
+          "program": null,
+          "proposals": 708,
+          "valid": 345,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 345,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 345
+        }
+      },
+      "1": {
+        "passive": {
+          "program": "SUB(MUL(VAR('s'), VAR('s')), VAR('g'))",
+          "proposals": 370,
+          "valid": 351,
+          "recovered": 351,
+          "simple": "always",
+          "simple_missed": 0,
+          "guard": "always",
+          "unsafe": 0,
+          "missed": 0
+        },
+        "active": {
+          "program": "SUB(MUL(VAR('s'), VAR('s')), VAR('g'))",
+          "proposals": 406,
+          "valid": 351,
+          "recovered": 351,
+          "simple": "always",
+          "simple_missed": 0,
+          "guard": "always",
+          "unsafe": 0,
+          "missed": 0
+        }
+      },
+      "10": {
+        "passive": {
+          "program": "ADD(VAR('a'), SUB(VAR('g'), VAR('g')))",
+          "proposals": 229,
+          "valid": 330,
+          "recovered": 0,
+          "simple": "g=0",
+          "simple_missed": 328,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 330
+        },
+        "active": {
+          "program": null,
+          "proposals": 708,
+          "valid": 330,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 330,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 330
+        }
+      },
+      "11": {
+        "passive": {
+          "program": "ADD(VAR('a'), SUB(VAR('g'), VAR('g')))",
+          "proposals": 229,
+          "valid": 330,
+          "recovered": 0,
+          "simple": "g=0",
+          "simple_missed": 328,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 330
+        },
+        "active": {
+          "program": null,
+          "proposals": 708,
+          "valid": 330,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 330,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 330
+        }
+      }
+    }
+  },
+  "branch": null,
+  "nested": {
+    "root": "ADD(MUL(SUB(VAR('s'), VAR('a')), VAR('a')), VAR('s'))",
+    "cuts": {
+      "0": {
+        "passive": {
+          "program": "SUB(VAR('g'), VAR('s'))",
+          "proposals": 26,
+          "valid": 351,
+          "recovered": 351,
+          "simple": "always",
+          "simple_missed": 0,
+          "guard": "always",
+          "unsafe": 0,
+          "missed": 0
+        },
+        "active": {
+          "program": "SUB(VAR('g'), VAR('s'))",
+          "proposals": 26,
+          "valid": 351,
+          "recovered": 351,
+          "simple": "always",
+          "simple_missed": 0,
+          "guard": "always",
+          "unsafe": 0,
+          "missed": 0
+        }
+      },
+      "00": {
+        "passive": {
+          "program": "DIV(SUB(VAR('g'), VAR('s')), VAR('a'))",
+          "proposals": 620,
+          "valid": 330,
+          "recovered": 330,
+          "simple": "a!=0",
+          "simple_missed": 0,
+          "guard": "a!=0",
+          "unsafe": 0,
+          "missed": 0
+        },
+        "active": {
+          "program": "DIV(SUB(VAR('g'), VAR('s')), VAR('a'))",
+          "proposals": 560,
+          "valid": 330,
+          "recovered": 330,
+          "simple": "a!=0",
+          "simple_missed": 0,
+          "guard": "a!=0",
+          "unsafe": 0,
+          "missed": 0
+        }
+      },
+      "000": {
+        "passive": {
+          "program": "ADD(VAR('s'), SUB(VAR('g'), VAR('g')))",
+          "proposals": 137,
+          "valid": 330,
+          "recovered": 2,
+          "simple": "never",
+          "simple_missed": 330,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 330
+        },
+        "active": {
+          "program": null,
+          "proposals": 708,
+          "valid": 330,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 330,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 330
+        },
+        "reuse": {
+          "program": "ADD(VAR('a'), DIV(SUB(VAR('g'), VAR('s')), VAR('a')))",
+          "proposals": 154,
+          "valid": 330,
+          "recovered": 330,
+          "simple": "a!=0",
+          "simple_missed": 0,
+          "guard": "a!=0",
+          "unsafe": 0,
+          "missed": 0
+        },
+        "control": {
+          "program": null,
+          "proposals": 709,
+          "valid": 330,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 330,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 330
+        },
+        "unrelated": {
+          "program": null,
+          "proposals": 733,
+          "valid": 330,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 330,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 330
+        },
+        "larger": {
+          "program": "SUB(VAR('a'), DIV(SUB(VAR('s'), VAR('g')), VAR('a')))",
+          "proposals": 2834,
+          "valid": 330,
+          "recovered": 330,
+          "simple": "a!=0",
+          "simple_missed": 0,
+          "guard": "a!=0",
+          "unsafe": 0,
+          "missed": 0
+        }
+      },
+      "001": {
+        "passive": {
+          "program": "ADD(VAR('a'), SUB(VAR('g'), VAR('g')))",
+          "proposals": 249,
+          "valid": 330,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 330,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 330
+        },
+        "active": {
+          "program": null,
+          "proposals": 708,
+          "valid": 330,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 330,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 330
+        },
+        "reuse": {
+          "program": "SUB(VAR('s'), DIV(SUB(VAR('g'), VAR('s')), VAR('a')))",
+          "proposals": 39,
+          "valid": 330,
+          "recovered": 330,
+          "simple": "a!=0",
+          "simple_missed": 0,
+          "guard": "a!=0",
+          "unsafe": 0,
+          "missed": 0
+        },
+        "control": {
+          "program": null,
+          "proposals": 709,
+          "valid": 330,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 330,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 330
+        },
+        "unrelated": {
+          "program": null,
+          "proposals": 733,
+          "valid": 330,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 330,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 330
+        },
+        "larger": {
+          "program": "ADD(VAR('s'), DIV(SUB(VAR('s'), VAR('g')), VAR('a')))",
+          "proposals": 1657,
+          "valid": 330,
+          "recovered": 330,
+          "simple": "a!=0",
+          "simple_missed": 0,
+          "guard": "a!=0",
+          "unsafe": 0,
+          "missed": 0
+        }
+      },
+      "01": {
+        "passive": {
+          "program": "ADD(VAR('a'), SUB(VAR('g'), VAR('g')))",
+          "proposals": 249,
+          "valid": 333,
+          "recovered": 7,
+          "simple": "never",
+          "simple_missed": 333,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 333
+        },
+        "active": {
+          "program": null,
+          "proposals": 636,
+          "valid": 333,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 333,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 333
+        }
+      },
+      "1": {
+        "passive": {
+          "program": "ADD(VAR('s'), SUB(VAR('g'), VAR('g')))",
+          "proposals": 137,
+          "valid": 351,
+          "recovered": 2,
+          "simple": "never",
+          "simple_missed": 351,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 351
+        },
+        "active": {
+          "program": null,
+          "proposals": 708,
+          "valid": 351,
+          "recovered": 0,
+          "simple": "never",
+          "simple_missed": 351,
+          "guard": "never",
+          "unsafe": 0,
+          "missed": 351
+        }
+      }
+    }
+  }
+}

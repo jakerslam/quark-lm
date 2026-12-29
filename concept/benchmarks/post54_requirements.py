@@ -189,13 +189,17 @@ def chain(seed,mode,learned,depth=64,programs=()):
             rows[-1]['bypass'] = True
             break
         held = [(env(*p),y) for p,y in zip(VERIFY,ys[len(PTS):])]
+        before_promote = clock()
         tid = learner.promote(f'g{gen}',expr,NAMES,held)
         if not tid:
             rows[-1]['rejected'] = True
             break
         bank.append(E('CALL',(tid,S,A)))
+        before_save = clock()
         blob = learner.serialize()
+        before_restore = clock()
         learner = ConsolidatingLearner.restore(blob,incremental=True)
+        before_check = clock()
         w = Work(1000,100000)
         outputs = vector(bank[-1],HELD,learner.graph.lib,w,depth)
         correct = outputs==tuple(ys[-len(HELD):])
@@ -203,6 +207,8 @@ def chain(seed,mode,learned,depth=64,programs=()):
             rows[-1]['error'] = str(outputs[0])
         rows[-1].update(token=tid,correct=correct,bytes=len(blob.encode()),calls=w.calls,
                         primitives=w.spent(),ns=clock()-start)
+        rows[-1].update(promote_ns=before_save-before_promote, save_ns=before_restore-before_save,
+                        restore_ns=before_check-before_restore, check_ns=start+rows[-1]['ns']-before_check)
         if not correct:
             break
     return rows
