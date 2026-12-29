@@ -434,6 +434,8 @@ def discover_semantic_prerequisites(
     use_bridge_filtering: bool = True,
     use_bitmask_signatures: bool = True,
     use_failed_proof_memory: bool = True,
+    use_preflight: bool = True,
+    lazy_signatures: bool = True,
     include_converse_orientations: bool = False,
     match_live_atoms_only: bool = False,
     retain: bool = True,
@@ -458,7 +460,7 @@ def discover_semantic_prerequisites(
         "signature_cache_hits": 0, "skipped_known_failed": 0, "verification_calls": 0,
         "failed_attempts": 0, "budget_exhausted": False, "verified_certs": 0, "composed_reuses": 0,
         "primitive_proofs": 0, "groups_formed": [], "composition_links": [],
-        "selected_goal": None,
+        "selected_goal": None, "preflight_skipped": False, "unresolved_pairs_preflight": 0,
     }
     if strategy == "none":
         return empty_out
@@ -512,24 +514,161 @@ def discover_semantic_prerequisites(
 
     # Avoid upfront O(N_competitors * N_graphs) signature precomputation in `direct_first`/`direct_only`!
     skip_upfront_vecs = proof_strategy in ("direct_first", "direct_only") and candidate_goals is not None
+    # Cycle 78 Gate 1: build certificate, helper & failure metadata BEFORE any graph evaluation!
+    retained_by_prem: dict[E, list[tuple[E, list[ProofStep], str]]] = defaultdict(list)
+    if use_retained_composition and getattr(ledger, "proof_certs", None):
+        for c in ledger.proof_certs:
+            if c.get("status", "verified") != "verified" or c.get("scope", "") != scope:
+                continue
+            pid = c.get("premise_id")
+            if pid not in lib.tokens or not lib.authorized(pid):
+                continue
+            try:
+                p_expr = canon_rel_expr(decode(c["canon_premise"])) if "canon_premise" in c else canon_rel_expr(lib.tokens[pid].template)
+                g_expr = canon_rel_expr(decode(c["goal"]))
+                stps = [ProofStep(s["rule"], decode(s["conclusion"]), tuple(s["refs"])) for s in c["steps"]]
+                retained_by_prem[p_expr].append((g_expr, stps, pid))
+            except Exception:
+                continue
+
+    helpers_by_goal: dict[E, list[tuple[E, list[ProofStep], str]]] = defaultdict(list)
+    if use_retained_composition and proof_strategy != "direct_only":
+        for m_expr, m_list in retained_by_prem.items():
+            for g_ret, stps, h_pid in m_list:
+                helpers_by_goal[g_ret].append((m_expr, stps, h_pid))
+
+    helper_sigs: dict[E, str] = {}
+    def _hsig(g: E) -> str:
+        s = helper_sigs.get(g)
+        if s is None:
+            s = _goal_helper_sig(helpers_by_goal.get(g, ())) if (use_retained_composition and proof_strategy != "direct_only") else ""
+            helper_sigs[g] = s
+        return s
+
+    eff_strategy = "direct_only" if (proof_strategy == "direct_only" or not use_retained_composition) else proof_strategy
+
+    # Derived only for this synchronous discovery. The ledger remains authoritative.
+    failures = None
+    already_proved: set[tuple[str, str]] = {
+        (c["premise_id"], canon_rel_expr(decode(c["goal"])).pretty())
+        for c in getattr(ledger, "proof_certs", ())
+        if c.get("status", "verified") == "verified" and c.get("scope", "") == scope
+    }
+
     # Compute exact collision-proof observation key once if needed (Cycle 76 fix!)
     obs_key: str | None = (
         _obs_collection_key(counterexample_graphs, rel_var)
         if (counterexample_graphs and use_bitmask_signatures)
         else None
     )
+    warm_preflight_bits = (
+        getattr(learner, "_rel_sig_cache", {}).get(obs_key, {})
+        if (obs_key is not None and not skip_upfront_vecs)
+        else {}
+    )
+
+    skipped_known_failed = 0
+    preflight_skipped = False
+    unresolved_pairs_preflight = 0
+    unresolved_by_goal: dict[E, list[tuple[str, E]]] | None = None
+    active_pool = pool
+    if use_preflight:
+        pool_keys = {g.pretty() for g in pool}
+        if use_failed_proof_memory and type(ledger) is DependencyLedger and ledger.failed_proofs:
+            failures = ledger._failure_index(scope, pool_keys)
+        unresolved_by_goal = {}
+        preflight_groups: list[dict[str, Any]] = []
+        for g in pool:
+            gk = g.pretty()
+            g_warm = warm_preflight_bits.get(g) if warm_preflight_bits else None
+            cur_hcnt = len(helpers_by_goal.get(g, ())) if use_retained_composition and proof_strategy != "direct_only" else 0
+            cur_hs = _hsig(g)
+            proved_for_g: list[str] = []
+            unres_for_g: list[tuple[str, E]] = []
+            for tid, ct in same_var_toks:
+                if ct == g:
+                    continue
+                if (tid, gk) in already_proved:
+                    proved_for_g.append(tid)
+                    continue
+                # O(1) warm counterexample skip: (ct_bits & ~g_bits) != 0 disproves ct => g soundly!
+                if g_warm is not None:
+                    ct_warm = warm_preflight_bits.get(ct)
+                    if ct_warm is not None and (ct_warm & ~g_warm) != 0:
+                        continue
+                skip = False
+                if use_failed_proof_memory and hasattr(ledger, "should_skip_failed_proof"):
+                    if type(ledger) is DependencyLedger and (failures is not None or ledger.failed_proofs):
+                        if failures is None:
+                            failures = ledger._failure_index(scope, pool_keys)
+                        skip = _failed_at_budget(
+                            failures.get((ct.pretty(), gk), ()),
+                            max_direct_steps, cur_hcnt,
+                            proof_strategy=eff_strategy, cur_helper_sig=cur_hs,
+                        )
+                    else:
+                        skip = ledger.should_skip_failed_proof(
+                            ct.pretty(), gk, scope, max_direct_steps, cur_hcnt,
+                            proof_strategy=eff_strategy, cur_helper_sig=cur_hs,
+                        )
+                if skip:
+                    skipped_known_failed += 1
+                    continue
+                unres_for_g.append((tid, ct))
+            if unres_for_g:
+                unresolved_by_goal[g] = unres_for_g
+                unresolved_pairs_preflight += len(unres_for_g)
+            elif len(proved_for_g) >= min_group_size:
+                preflight_groups.append({
+                    "goal": gk,
+                    "members": sorted(proved_for_g),
+                    "est_rejects": 0,
+                    "score": len(proved_for_g),
+                })
+        if not unresolved_by_goal:
+            preflight_groups.sort(key=lambda x: (-x["score"], len(x["goal"]), x["goal"]))
+            return {
+                **empty_out,
+                "goals_considered": len(pool),
+                "skipped_known_failed": skipped_known_failed,
+                "groups_formed": preflight_groups,
+                "selected_goal": preflight_groups[0]["goal"] if preflight_groups else None,
+                "preflight_skipped": True,
+                "unresolved_pairs_preflight": 0,
+            }
+        if lazy_signatures:
+            active_pool = [g for g in pool if g in unresolved_by_goal]
 
     signatures: dict[E, int] = {}
     tok_bits: dict[str, int] = {}
+    universe = (1 << len(counterexample_graphs)) - 1 if counterexample_graphs else 0
     if counterexample_graphs and not skip_upfront_vecs:
         warm = getattr(learner, "_rel_sig_cache", {}).get(obs_key, {}) if obs_key is not None else {}
-        signatures = _graph_signatures([ct for _, ct in same_var_toks] + pool,
-                                       counterexample_graphs, rel_var, warm)
-        tok_bits = {tid: signatures[ct] for tid, ct in same_var_toks}
-        universe = (1 << len(counterexample_graphs)) - 1
+        if use_preflight and lazy_signatures and unresolved_by_goal is not None:
+            sig_exprs: list[E] = list(active_pool)
+            needed_toks = {ct for g in active_pool for _, ct in unresolved_by_goal[g]}
+            sig_exprs.extend(needed_toks)
+            # Also include already-proved members of active_pool only if needed for group size check
+            for g in active_pool:
+                gk = g.pretty()
+                for tid, ct in same_var_toks:
+                    if (tid, gk) in already_proved:
+                        sig_exprs.append(ct)
+            signatures = _graph_signatures(sig_exprs, counterexample_graphs, rel_var, warm)
+            tok_bits = {tid: signatures[ct] for tid, ct in same_var_toks if ct in signatures}
+        else:
+            signatures = _graph_signatures([ct for _, ct in same_var_toks] + active_pool,
+                                           counterexample_graphs, rel_var, warm)
+            tok_bits = {tid: signatures[ct] for tid, ct in same_var_toks}
+        if use_bitmask_signatures and obs_key is not None and signatures:
+            all_sc = getattr(learner, "_rel_sig_cache", None)
+            if all_sc is None:
+                all_sc = {}
+                learner._rel_sig_cache = all_sc
+            all_sc.setdefault(obs_key, {}).update(signatures)
 
     filtered: list[tuple[E, int, int]] = []
-    for g in pool:
+    for g in active_pool:
         est_cov = len(same_var_toks)
         est_rej = 0
         if counterexample_graphs and not skip_upfront_vecs:
@@ -537,7 +676,7 @@ def discover_semantic_prerequisites(
             if gv == universe or not gv:
                 continue
             missing = universe ^ gv
-            est_cov = sum(not (bits & missing) for bits in tok_bits.values())
+            est_cov = sum(not (tok_bits[tid] & missing) for tid, _ in same_var_toks if tid in tok_bits)
             if est_cov < min_group_size:
                 continue
             est_rej = missing.bit_count()
@@ -565,30 +704,6 @@ def discover_semantic_prerequisites(
 
     ranked = ranked[:max_goals]
 
-    retained_by_prem: dict[E, list[tuple[E, list[ProofStep], str]]] = defaultdict(list)
-    if use_retained_composition and getattr(ledger, "proof_certs", None):
-        for c in ledger.proof_certs:
-            if c.get("status", "verified") != "verified" or c.get("scope", "") != scope:
-                continue
-            pid = c.get("premise_id")
-            if pid not in lib.tokens or not lib.authorized(pid):
-                continue
-            try:
-                p_expr = canon_rel_expr(decode(c["canon_premise"])) if "canon_premise" in c else canon_rel_expr(lib.tokens[pid].template)
-                g_expr = canon_rel_expr(decode(c["goal"]))
-                stps = [ProofStep(s["rule"], decode(s["conclusion"]), tuple(s["refs"])) for s in c["steps"]]
-                retained_by_prem[p_expr].append((g_expr, stps, pid))
-            except Exception:
-                continue
-
-    # Derived only for this synchronous discovery. The ledger remains authoritative.
-    failures = None
-    already_proved: set[tuple[str, str]] = {
-        (c["premise_id"], canon_rel_expr(decode(c["goal"])).pretty())
-        for c in getattr(ledger, "proof_certs", ())
-        if c.get("status", "verified") == "verified" and c.get("scope", "") == scope
-    }
-
     proof_attempts = 0
     internal_prover_calls = 0
     helper_probes_failed = 0
@@ -596,7 +711,6 @@ def discover_semantic_prerequisites(
     helper_exams = 0
     signature_evals = 0
     signature_cache_hits = 0
-    skipped_known_failed = 0
     verification_calls = 0
     failed_attempts = 0
     budget_exhausted = False
@@ -635,13 +749,6 @@ def discover_semantic_prerequisites(
         for tid, ct in same_var_toks:
             if tid in tok_bits:
                 derived_bits_cache.setdefault(ct, tok_bits[tid])
-
-    # Pre-index retained helpers by goal for O(1) goal lookup instead of scanning all helpers!
-    helpers_by_goal: dict[E, list[tuple[E, list[ProofStep], str]]] = defaultdict(list)
-    if use_retained_composition and proof_strategy != "direct_only":
-        for m_expr, m_list in retained_by_prem.items():
-            for g_ret, stps, h_pid in m_list:
-                helpers_by_goal[g_ret].append((m_expr, stps, h_pid))
 
     def _helper_conjunct_overlap(ct: E, mid_expr: E) -> tuple[int, int]:
         if ct == mid_expr:
@@ -699,7 +806,7 @@ def discover_semantic_prerequisites(
         gk = g.pretty()
         if counterexample_graphs and not skip_upfront_vecs:
             missing = universe ^ signatures[g]
-            eligible = [(tid, ct) for tid, ct in same_var_toks if not (tok_bits[tid] & missing)]
+            eligible = [(tid, ct) for tid, ct in same_var_toks if tid in tok_bits and not (tok_bits[tid] & missing)]
         else:
             eligible = list(same_var_toks)
         if len(eligible) < min_group_size:
@@ -717,19 +824,31 @@ def discover_semantic_prerequisites(
             if (tid, gk) in already_proved:
                 proved_members.append(tid)
                 continue
-            cur_helper_cnt = len(helpers_by_goal.get(g, ())) if use_retained_composition else 0
+            cur_helper_cnt = len(helpers_by_goal.get(g, ())) if use_retained_composition and proof_strategy != "direct_only" else 0
+            cur_hs = _hsig(g)
             skip = False
             if use_failed_proof_memory and hasattr(ledger, "should_skip_failed_proof"):
-                if type(ledger) is DependencyLedger and (failures is not None or ledger.failed_proofs):
+                if use_preflight and unresolved_by_goal is not None:
+                    # Preflight already checked initial failure state; recheck only if helper_sig changed mid-loop
+                    if (tid, ct) not in unresolved_by_goal.get(g, ()):
+                        skip = True
+                elif type(ledger) is DependencyLedger and (failures is not None or ledger.failed_proofs):
                     if failures is None:
                         failures = ledger._failure_index(scope, {goal.pretty() for goal, _, _ in ranked})
-                    skip = _failed_at_budget(failures.get((ct.pretty(), gk), ()),
-                                             max_direct_steps, cur_helper_cnt)
+                    skip = _failed_at_budget(
+                        failures.get((ct.pretty(), gk), ()),
+                        max_direct_steps, cur_helper_cnt,
+                        proof_strategy=eff_strategy, cur_helper_sig=cur_hs,
+                    )
                 else:
-                    skip = ledger.should_skip_failed_proof(ct.pretty(), gk, scope, max_direct_steps, cur_helper_cnt)
-            if skip:
-                skipped_known_failed += 1
-                continue
+                    skip = ledger.should_skip_failed_proof(
+                        ct.pretty(), gk, scope, max_direct_steps, cur_helper_cnt,
+                        proof_strategy=eff_strategy, cur_helper_sig=cur_hs,
+                    )
+                if skip:
+                    if not (use_preflight and unresolved_by_goal is not None):
+                        skipped_known_failed += 1
+                    continue
             proof_attempts += 1
             pf: list[ProofStep] | None = None
             used_comp = False
@@ -778,6 +897,7 @@ def discover_semantic_prerequisites(
                         already_proved.add((tid, gk))
                         retained_by_prem[ct].append((g, pf, tid))
                         helpers_by_goal[g].append((ct, pf, tid))
+                        helper_sigs.pop(g, None)
                         if used_comp and helper_pid and discovery_only_deps:
                             ledger.record_discovery(helper_pid, tid)
                 else:
@@ -792,7 +912,10 @@ def discover_semantic_prerequisites(
             else:
                 failed_attempts += 1
                 if retain and use_failed_proof_memory and not budget_exhausted and hasattr(ledger, "record_failed_proof"):
-                    ledger.record_failed_proof(ct.pretty(), gk, scope, max_direct_steps, cur_helper_cnt)
+                    ledger.record_failed_proof(
+                        ct.pretty(), gk, scope, max_direct_steps, cur_helper_cnt,
+                        proof_strategy=eff_strategy, helper_sig=cur_hs,
+                    )
                     if failures is not None:
                         failures[ct.pretty(), gk] = [ledger.failed_proofs[-1]]
 
@@ -804,6 +927,7 @@ def discover_semantic_prerequisites(
                 "score": len(proved_members) * max(est_rej, 1),
             })
 
+    groups_formed.extend(preflight_groups) if (use_preflight and unresolved_by_goal is not None) else None
     groups_formed.sort(key=lambda x: (-x["score"], len(x["goal"]), x["goal"]))
     epistemic_status = (
         "verified" if verified_certs > 0
@@ -831,6 +955,8 @@ def discover_semantic_prerequisites(
         "groups_formed": groups_formed,
         "composition_links": composition_links,
         "selected_goal": groups_formed[0]["goal"] if groups_formed else None,
+        "preflight_skipped": preflight_skipped,
+        "unresolved_pairs_preflight": unresolved_pairs_preflight,
     }
 
 
@@ -1310,11 +1436,46 @@ class RelationalPropertyStore:
 BLOCKED_EPISTEMIC_STATUSES = frozenset({"contradicted", "refuted", "invalidated"})
 
 
-def _failed_at_budget(rows, max_steps, cur_helper_count):
+def _goal_helper_sig(helpers_for_goal: list[tuple[E, list[Any], str]] | tuple[Any, ...]) -> str:
+    """Stable canonical digest of authorized helper identities & premises for a goal."""
+    if not helpers_for_goal:
+        return ""
+    import hashlib
+    h = hashlib.sha256()
+    for pid, prem_s in sorted((str(h_pid), m_expr.pretty()) for m_expr, _, h_pid in helpers_for_goal):
+        h.update(pid.encode("utf-8"))
+        h.update(b"\x00")
+        h.update(prem_s.encode("utf-8"))
+        h.update(b"\x01")
+    return h.hexdigest()[:16]
+
+
+def _failed_at_budget(rows, max_steps, cur_helper_count, *, proof_strategy=None, cur_helper_sig=None):
+    """Scheduling-only check: True iff an unresolved attempt already covered this budget & helper state.
+
+    Never establishes mathematical falsity. If `helper_sig` is present in a record for a
+    helper-using strategy, exact authorized helper-set identity must match (so replacing,
+    revoking, or restoring a helper at unchanged cardinality triggers reconsideration).
+    """
     for row in rows:
         try:
-            if (int(row.get("max_steps", 0)) >= max_steps
-                    and cur_helper_count <= int(row.get("helper_count", 0))):
+            if int(row.get("max_steps", 0)) < max_steps:
+                continue
+            r_strat = row.get("proof_strategy")
+            if proof_strategy is not None and r_strat:
+                # A direct_only failure never suppresses helper-assisted search.
+                if r_strat == "direct_only" and proof_strategy != "direct_only":
+                    continue
+                if r_strat != proof_strategy and proof_strategy == "direct_only":
+                    continue
+            if proof_strategy == "direct_only":
+                return True
+            r_hsig = row.get("helper_sig")
+            if r_hsig is not None and cur_helper_sig is not None:
+                if r_hsig == cur_helper_sig:
+                    return True
+                continue
+            if cur_helper_count <= int(row.get("helper_count", 0)):
                 return True
         except (TypeError, ValueError):
             continue
@@ -1640,27 +1801,59 @@ class DependencyLedger:
             "dropped": dropped,
         }
 
-    def record_failed_proof(self, premise_key: str, goal_key: str, scope: str, max_steps: int, helper_count: int) -> None:
+    def record_failed_proof(
+        self,
+        premise_key: str,
+        goal_key: str,
+        scope: str,
+        max_steps: int,
+        helper_count: int,
+        *,
+        proof_strategy: str = "",
+        helper_sig: str | None = None,
+    ) -> None:
         """Record an unresolved bounded proof attempt strictly for scheduling (NOT mathematical falsity!)."""
-        entry = {
+        entry: dict[str, Any] = {
             "premise_key": str(premise_key),
             "goal_key": str(goal_key),
             "scope": str(scope),
             "max_steps": int(max_steps),
             "helper_count": int(helper_count),
         }
+        if proof_strategy:
+            entry["proof_strategy"] = str(proof_strategy)
+        if helper_sig is not None:
+            entry["helper_sig"] = str(helper_sig)
         self.failed_proofs = [
             f for f in self.failed_proofs
-            if not (f.get("premise_key") == entry["premise_key"] and f.get("goal_key") == entry["goal_key"] and f.get("scope") == entry["scope"])
+            if not (
+                f.get("premise_key") == entry["premise_key"]
+                and f.get("goal_key") == entry["goal_key"]
+                and f.get("scope") == entry["scope"]
+                and f.get("proof_strategy", "") == entry.get("proof_strategy", "")
+            )
         ]
         self.failed_proofs.append(entry)
 
-    def should_skip_failed_proof(self, premise_key: str, goal_key: str, scope: str, max_steps: int, cur_helper_count: int) -> bool:
-        """Return True ONLY when the same (premise, goal, scope) already failed at >= max_steps with no new helpers."""
+    def should_skip_failed_proof(
+        self,
+        premise_key: str,
+        goal_key: str,
+        scope: str,
+        max_steps: int,
+        cur_helper_count: int,
+        *,
+        proof_strategy: str | None = None,
+        cur_helper_sig: str | None = None,
+    ) -> bool:
+        """Return True ONLY when the same (premise, goal, scope) already failed at >= max_steps with unchanged helpers."""
         rows = (f for f in self.failed_proofs if isinstance(f, dict)
                 and f.get("premise_key") == premise_key and f.get("goal_key") == goal_key
                 and f.get("scope") == scope)
-        return _failed_at_budget(rows, max_steps, cur_helper_count)
+        return _failed_at_budget(
+            rows, max_steps, cur_helper_count,
+            proof_strategy=proof_strategy, cur_helper_sig=cur_helper_sig,
+        )
 
     def _failure_index(self, scope, goals):
         index = defaultdict(list)
@@ -1693,10 +1886,30 @@ class DependencyLedger:
         dl.scopes = TrackedDict(dl._bump_rev, data.get("scopes", {}))
         dl.proof_certs = copy.deepcopy(list(data.get("proof_certs", ())))
         raw_fp = data.get("failed_proofs", ())
-        dl.failed_proofs = [
-            copy.deepcopy(f) for f in raw_fp
-            if isinstance(f, dict) and {"premise_key", "goal_key", "scope", "max_steps"}.issubset(f.keys())
-        ] if isinstance(raw_fp, list) else []
+        cleaned_fp: list[dict[str, Any]] = []
+        if isinstance(raw_fp, list):
+            for f in raw_fp:
+                if not (isinstance(f, dict) and {"premise_key", "goal_key", "scope", "max_steps"}.issubset(f.keys())):
+                    continue
+                if not (isinstance(f["premise_key"], str) and isinstance(f["goal_key"], str) and isinstance(f["scope"], str)):
+                    continue
+                try:
+                    ms = int(f["max_steps"])
+                except (TypeError, ValueError):
+                    continue
+                rec: dict[str, Any] = {
+                    "premise_key": f["premise_key"],
+                    "goal_key": f["goal_key"],
+                    "scope": f["scope"],
+                    "max_steps": ms,
+                    "helper_count": int(f["helper_count"]) if isinstance(f.get("helper_count"), (int, float)) else 0,
+                }
+                if isinstance(f.get("proof_strategy"), str) and f["proof_strategy"]:
+                    rec["proof_strategy"] = f["proof_strategy"]
+                if isinstance(f.get("helper_sig"), str):
+                    rec["helper_sig"] = f["helper_sig"]
+                cleaned_fp.append(rec)
+        dl.failed_proofs = cleaned_fp
         for k, v in data.get("discovery_edges", {}).items():
             dl.discovery_edges[k] = set(v)
         for k, v in data.get("execution_edges", {}).items():
@@ -1799,8 +2012,14 @@ def _synthesize_conjunction_guided(
     max_proof_attempts: int = 24,
     max_internal_prover_calls: int | None = None,
     pos_prefilter: bool = True,
+    early_neg_reject: bool = True,
+    neg_order: str = "witness_first",
+    use_witness_cache: bool = True,
+    neg_seed: int = 7801,
     dedup_canonical: bool = True,
     force_discover_on_reuse: bool = False,
+    match_live_atoms_only: bool = False,
+    include_converse_orientations: bool = False,
 ) -> dict[str, Any]:
     """Ordinary production conjunction synthesis guided by ACTUAL retained `dep_ledger.proof_certs`!
 
@@ -1851,13 +2070,31 @@ def _synthesize_conjunction_guided(
             p_n = canon_rel_expr(subst_rel(p_e, pv, E("REL", (in_rel,))))
             norm_implies.setdefault(p_n, set()).update(canon_rel_expr(subst_rel(g, pv, E("REL", (in_rel,)))) for g in gs)
 
-    # Cycle 77: positive-observation short-circuit pre-filtering!
+    # Cycle 77-78: positive-observation short-circuit pre-filtering + sound early negative-observation rejection!
     # Every constituent of a conjunction MUST satisfy ALL pos_graphs (100% sound!).
+    # If there exists a negative graph n where ALL surviving atoms evaluate True, NO conjunction of
+    # surviving atoms can reject n (sound failure witness for the current conjunction search space!).
     n_pos = len(pos_graphs)
     full_pos_mask = (1 << n_pos) - 1
     atom_bits: dict[E, int] = {}
     filtered_atoms: list[E] = []
     atoms_eliminated_by_pos = 0
+    early_neg_rejected = False
+    neg_graphs_evaluated = 0
+    witness_cache_hit = False
+    witness_invalidated = False
+    witness_neg_index: int | None = None
+    failure_kind: str | None = None
+    obs_pair_key: str | None = None
+    witness_cache: dict[str, int] = {}
+    if use_witness_cache and pos_graphs and neg_graphs:
+        obs_pair_key = _obs_collection_key(pos_graphs, in_rel) + ":" + _obs_collection_key(neg_graphs, in_rel)
+        wc = getattr(learner, "_conj_witness_cache", None)
+        if wc is None:
+            wc = {}
+            learner._conj_witness_cache = wc
+        witness_cache = wc
+
     if pos_prefilter:
         for a in atom_exprs:
             pos_ok = True
@@ -1868,12 +2105,55 @@ def _synthesize_conjunction_guided(
             if not pos_ok:
                 atoms_eliminated_by_pos += 1
                 continue
-            b = full_pos_mask
-            for j, (ns, es) in enumerate(neg_graphs):
-                if eval_rel_expr(a, {in_rel: es}, ns):
-                    b |= (1 << (n_pos + j))
-            atom_bits[a] = b
+            atom_bits[a] = full_pos_mask
             filtered_atoms.append(a)
+
+        if not filtered_atoms:
+            failure_kind = "no_positive_survivor"
+        elif early_neg_reject and neg_graphs:
+            # Determine negative-observation evaluation order
+            neg_indices = list(range(len(neg_graphs)))
+            if neg_order == "random":
+                from random import Random as _Rand
+                _Rand(neg_seed).shuffle(neg_indices)
+            cached_w = witness_cache.get(obs_pair_key) if (use_witness_cache and obs_pair_key is not None and neg_order == "witness_first") else None
+            if cached_w is not None and 0 <= cached_w < len(neg_graphs):
+                neg_indices.remove(cached_w)
+                neg_indices.insert(0, cached_w)
+            for pos_i, j in enumerate(neg_indices):
+                ns, es = neg_graphs[j]
+                neg_graphs_evaluated += 1
+                covered_by_all = True
+                bit = 1 << (n_pos + j)
+                for a in filtered_atoms:
+                    if eval_rel_expr(a, {in_rel: es}, ns):
+                        atom_bits[a] |= bit
+                    else:
+                        covered_by_all = False
+                if covered_by_all:
+                    early_neg_rejected = True
+                    witness_neg_index = j
+                    failure_kind = "conjunction_witness_impossible"
+                    if cached_w is not None and j == cached_w:
+                        witness_cache_hit = True
+                    if use_witness_cache and obs_pair_key is not None:
+                        if len(witness_cache) >= 256:
+                            witness_cache.pop(next(iter(witness_cache)))
+                        witness_cache[obs_pair_key] = j
+                    filtered_atoms = []
+                    break
+                elif cached_w is not None and j == cached_w:
+                    # A newly acquired atom falsified the cached witness — automatically invalidate!
+                    witness_invalidated = True
+                    witness_cache.pop(obs_pair_key, None)
+        else:
+            for a in filtered_atoms:
+                b = full_pos_mask
+                for j, (ns, es) in enumerate(neg_graphs):
+                    if eval_rel_expr(a, {in_rel: es}, ns):
+                        b |= (1 << (n_pos + j))
+                atom_bits[a] = b
+            neg_graphs_evaluated = len(neg_graphs)
     else:
         all_obs = list(pos_graphs) + list(neg_graphs)
         for a in atom_exprs:
@@ -1883,6 +2163,7 @@ def _synthesize_conjunction_guided(
                     b |= (1 << i)
             atom_bits[a] = b
         filtered_atoms = list(atom_exprs)
+        neg_graphs_evaluated = len(neg_graphs)
 
     total_cands = 0
     pruned_count = 0
@@ -2005,11 +2286,22 @@ def _synthesize_conjunction_guided(
                     max_goals=16,
                     max_proof_attempts=max_proof_attempts,
                     max_internal_prover_calls=max_internal_prover_calls,
+                    include_converse_orientations=include_converse_orientations,
+                    match_live_atoms_only=match_live_atoms_only,
                     retain=True,
                 )
 
+    if matched_conj is None and failure_kind is None:
+        failure_kind = "arity_or_search_unresolved"
+
     out_syn: dict[str, Any] = {
         "status": "resolved_by_conjunction_synthesis" if matched_conj is not None else "unresolved",
+        "failure_kind": failure_kind,
+        "early_neg_rejected": early_neg_rejected,
+        "neg_graphs_evaluated": neg_graphs_evaluated,
+        "witness_neg_index": witness_neg_index,
+        "witness_cache_hit": witness_cache_hit,
+        "witness_invalidated": witness_invalidated,
         "conjunction": [a.pretty() for a in matched_conj] if matched_conj is not None else None,
         "combined_expr": comb_expr.pretty() if comb_expr is not None else None,
         "promoted_token_id": promoted_token_id,

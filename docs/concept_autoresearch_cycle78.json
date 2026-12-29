@@ -1,0 +1,588 @@
+{
+  "cycle": 78,
+  "baseline_commit": "fdd8c6c",
+  "gate1": {
+    "tournament": {
+      "baseline_no_preflight": {
+        "call1": {
+          "ms": 414.503,
+          "prover_calls": 24,
+          "certs": 13,
+          "graph_sig_pairs": 30720,
+          "preflight_skipped": false
+        },
+        "repeat_call2": {
+          "ms": 36.122,
+          "prover_calls": 8,
+          "certs": 2,
+          "skipped_known_failed": 5,
+          "graph_sig_pairs": 0,
+          "preflight_skipped": false
+        },
+        "settled_repeat_call3": {
+          "ms": 16.626,
+          "prover_calls": 0,
+          "certs": 0,
+          "skipped_known_failed": 11,
+          "graph_sig_pairs": 0,
+          "preflight_skipped": false
+        }
+      },
+      "preflight_only": {
+        "call1": {
+          "ms": 699.577,
+          "prover_calls": 24,
+          "certs": 13,
+          "graph_sig_pairs": 30720,
+          "preflight_skipped": false
+        },
+        "repeat_call2": {
+          "ms": 24.985,
+          "prover_calls": 8,
+          "certs": 2,
+          "skipped_known_failed": 5,
+          "graph_sig_pairs": 0,
+          "preflight_skipped": false
+        },
+        "settled_repeat_call3": {
+          "ms": 12.959,
+          "prover_calls": 0,
+          "certs": 0,
+          "skipped_known_failed": 11,
+          "graph_sig_pairs": 0,
+          "preflight_skipped": false
+        }
+      },
+      "combined_c78": {
+        "call1": {
+          "ms": 503.17,
+          "prover_calls": 24,
+          "certs": 13,
+          "graph_sig_pairs": 30720,
+          "preflight_skipped": false
+        },
+        "repeat_call2": {
+          "ms": 22.587,
+          "prover_calls": 8,
+          "certs": 2,
+          "skipped_known_failed": 5,
+          "graph_sig_pairs": 0,
+          "preflight_skipped": false
+        },
+        "settled_repeat_call3": {
+          "ms": 13.797,
+          "prover_calls": 0,
+          "certs": 0,
+          "skipped_known_failed": 11,
+          "graph_sig_pairs": 0,
+          "preflight_skipped": false
+        }
+      },
+      "no_failed_memory": {
+        "call1": {
+          "ms": 568.132,
+          "prover_calls": 24,
+          "certs": 13,
+          "graph_sig_pairs": 30720,
+          "preflight_skipped": false
+        },
+        "repeat_call2": {
+          "ms": 786.858,
+          "prover_calls": 13,
+          "certs": 2,
+          "skipped_known_failed": 0,
+          "graph_sig_pairs": 0,
+          "preflight_skipped": false
+        },
+        "settled_repeat_call3": {
+          "ms": 143.278,
+          "prover_calls": 11,
+          "certs": 0,
+          "skipped_known_failed": 0,
+          "graph_sig_pairs": 0,
+          "preflight_skipped": false
+        }
+      }
+    },
+    "history_2000_stress": {
+      "baseline_no_preflight": {
+        "ms": 141.776,
+        "graph_sig_pairs": 29696,
+        "prover_calls": 12
+      },
+      "combined_c78": {
+        "ms": 73.978,
+        "graph_sig_pairs": 29696,
+        "prover_calls": 2,
+        "preflight_skipped": false
+      }
+    },
+    "controls": {
+      "1_identical_repeat": true,
+      "2_unrelated_token_keeps_skips": true,
+      "3_relevant_token_reconsiders": true,
+      "4_same_cardinality_helper_replacement": true,
+      "5_increased_budget_reconsiders": true,
+      "6_changed_strategy_reconsiders": true,
+      "7_revoked_helper_reconsiders": true,
+      "8_restored_helper_matches": true,
+      "9_changed_obs_distinct_key": true,
+      "10_subprocess_restore_preflight_skip": true
+    },
+    "all_controls_passed": true,
+    "subprocess_detail": {
+      "r1_calls": 0,
+      "r1_graph_sig_pairs": 5632,
+      "r2_preflight_skipped": true,
+      "r2_calls": 0,
+      "r2_graph_sig_pairs": 0
+    }
+  },
+  "gate2": {
+    "workloads": {
+      "hard_sym_dense_even": {
+        "post_polish_no_early": {
+          "status": "unresolved",
+          "failure_kind": "arity_or_search_unresolved",
+          "candidate_exams": 377,
+          "early_neg_rejected": false,
+          "neg_graphs_evaluated_last": 200,
+          "witness_cache_hit_last": false,
+          "evals_first": 2943,
+          "evals_repeat": 2943,
+          "total_ms_3x": 43.865
+        },
+        "early_fixed": {
+          "status": "unresolved",
+          "failure_kind": "conjunction_witness_impossible",
+          "candidate_exams": 0,
+          "early_neg_rejected": true,
+          "neg_graphs_evaluated_last": 38,
+          "witness_cache_hit_last": false,
+          "evals_first": 837,
+          "evals_repeat": 837,
+          "total_ms_3x": 12.856
+        },
+        "early_random": {
+          "status": "unresolved",
+          "failure_kind": "conjunction_witness_impossible",
+          "candidate_exams": 0,
+          "early_neg_rejected": true,
+          "neg_graphs_evaluated_last": 13,
+          "witness_cache_hit_last": false,
+          "evals_first": 512,
+          "evals_repeat": 512,
+          "total_ms_3x": 7.566
+        },
+        "early_witness_cache": {
+          "status": "unresolved",
+          "failure_kind": "conjunction_witness_impossible",
+          "candidate_exams": 0,
+          "early_neg_rejected": true,
+          "neg_graphs_evaluated_last": 1,
+          "witness_cache_hit_last": true,
+          "evals_first": 837,
+          "evals_repeat": 356,
+          "total_ms_3x": 8.369
+        }
+      },
+      "disj_sym_or_dense": {
+        "post_polish_no_early": {
+          "status": "unresolved",
+          "failure_kind": "arity_or_search_unresolved",
+          "candidate_exams": 14,
+          "early_neg_rejected": false,
+          "neg_graphs_evaluated_last": 164,
+          "witness_cache_hit_last": false,
+          "evals_first": 1517,
+          "evals_repeat": 1517,
+          "total_ms_3x": 21.566
+        },
+        "early_fixed": {
+          "status": "unresolved",
+          "failure_kind": "conjunction_witness_impossible",
+          "candidate_exams": 0,
+          "early_neg_rejected": true,
+          "neg_graphs_evaluated_last": 1,
+          "witness_cache_hit_last": false,
+          "evals_first": 865,
+          "evals_repeat": 865,
+          "total_ms_3x": 11.713
+        },
+        "early_random": {
+          "status": "unresolved",
+          "failure_kind": "conjunction_witness_impossible",
+          "candidate_exams": 0,
+          "early_neg_rejected": true,
+          "neg_graphs_evaluated_last": 1,
+          "witness_cache_hit_last": false,
+          "evals_first": 865,
+          "evals_repeat": 865,
+          "total_ms_3x": 12.777
+        },
+        "early_witness_cache": {
+          "status": "unresolved",
+          "failure_kind": "conjunction_witness_impossible",
+          "candidate_exams": 0,
+          "early_neg_rejected": true,
+          "neg_graphs_evaluated_last": 1,
+          "witness_cache_hit_last": true,
+          "evals_first": 865,
+          "evals_repeat": 865,
+          "total_ms_3x": 14.677
+        }
+      },
+      "solvable_sym_and_dense": {
+        "post_polish_no_early": {
+          "status": "resolved_by_conjunction_synthesis",
+          "failure_kind": null,
+          "candidate_exams": 19,
+          "early_neg_rejected": false,
+          "neg_graphs_evaluated_last": 200,
+          "witness_cache_hit_last": false,
+          "evals_first": 3242,
+          "evals_repeat": 3242,
+          "total_ms_3x": 46.748
+        },
+        "early_fixed": {
+          "status": "resolved_by_conjunction_synthesis",
+          "failure_kind": null,
+          "candidate_exams": 19,
+          "early_neg_rejected": false,
+          "neg_graphs_evaluated_last": 200,
+          "witness_cache_hit_last": false,
+          "evals_first": 3242,
+          "evals_repeat": 3242,
+          "total_ms_3x": 49.408
+        },
+        "early_random": {
+          "status": "resolved_by_conjunction_synthesis",
+          "failure_kind": null,
+          "candidate_exams": 19,
+          "early_neg_rejected": false,
+          "neg_graphs_evaluated_last": 200,
+          "witness_cache_hit_last": false,
+          "evals_first": 3242,
+          "evals_repeat": 3242,
+          "total_ms_3x": 52.658
+        },
+        "early_witness_cache": {
+          "status": "resolved_by_conjunction_synthesis",
+          "failure_kind": null,
+          "candidate_exams": 19,
+          "early_neg_rejected": false,
+          "neg_graphs_evaluated_last": 200,
+          "witness_cache_hit_last": false,
+          "evals_first": 3242,
+          "evals_repeat": 3242,
+          "total_ms_3x": 53.759
+        }
+      },
+      "late_witness_hard": {
+        "post_polish_no_early": {
+          "status": "unresolved",
+          "failure_kind": "arity_or_search_unresolved",
+          "candidate_exams": 377,
+          "early_neg_rejected": false,
+          "neg_graphs_evaluated_last": 191,
+          "witness_cache_hit_last": false,
+          "evals_first": 2826,
+          "evals_repeat": 2826,
+          "total_ms_3x": 43.223
+        },
+        "early_fixed": {
+          "status": "unresolved",
+          "failure_kind": "conjunction_witness_impossible",
+          "candidate_exams": 0,
+          "early_neg_rejected": true,
+          "neg_graphs_evaluated_last": 191,
+          "witness_cache_hit_last": false,
+          "evals_first": 2826,
+          "evals_repeat": 2826,
+          "total_ms_3x": 42.38
+        },
+        "early_random": {
+          "status": "unresolved",
+          "failure_kind": "conjunction_witness_impossible",
+          "candidate_exams": 0,
+          "early_neg_rejected": true,
+          "neg_graphs_evaluated_last": 186,
+          "witness_cache_hit_last": false,
+          "evals_first": 2761,
+          "evals_repeat": 2761,
+          "total_ms_3x": 41.904
+        },
+        "early_witness_cache": {
+          "status": "unresolved",
+          "failure_kind": "conjunction_witness_impossible",
+          "candidate_exams": 0,
+          "early_neg_rejected": true,
+          "neg_graphs_evaluated_last": 1,
+          "witness_cache_hit_last": true,
+          "evals_first": 2826,
+          "evals_repeat": 356,
+          "total_ms_3x": 19.785
+        }
+      }
+    },
+    "witness_invalidation_control": {
+      "miss1_rejected": true,
+      "miss2_cache_hit": true,
+      "after_new_atom_invalidated": true,
+      "after_new_atom_solved": true
+    },
+    "arity_control": {
+      "status": "unresolved",
+      "failure_kind": "arity_or_search_unresolved",
+      "not_mislabeled_impossible": true
+    },
+    "all_controls_passed": true
+  },
+  "gate3": {
+    "high_reuse_128": {
+      "arms": {
+        "primitive_only": {
+          "total_ms": 6212.722,
+          "total_exams": 672,
+          "total_pruned": 0,
+          "prover_calls": 0,
+          "preflight_skips": 0,
+          "correct": 96,
+          "unresolved": 32,
+          "final_tokens": 18,
+          "final_certs": 0,
+          "checkpoints_ms": {
+            "16": 431.14,
+            "32": 1173.45,
+            "64": 2891.35,
+            "96": 3976.39,
+            "128": 6212.72
+          }
+        },
+        "retained_no_discovery": {
+          "total_ms": 4117.978,
+          "total_exams": 331,
+          "total_pruned": 0,
+          "prover_calls": 0,
+          "preflight_skips": 0,
+          "correct": 96,
+          "unresolved": 32,
+          "final_tokens": 19,
+          "final_certs": 0,
+          "checkpoints_ms": {
+            "16": 237.7,
+            "32": 493.53,
+            "64": 1445.9,
+            "96": 2496.04,
+            "128": 4117.98
+          }
+        },
+        "retained_selective_disc": {
+          "total_ms": 4856.887,
+          "total_exams": 331,
+          "total_pruned": 0,
+          "prover_calls": 16,
+          "preflight_skips": 0,
+          "correct": 96,
+          "unresolved": 32,
+          "final_tokens": 19,
+          "final_certs": 4,
+          "checkpoints_ms": {
+            "16": 998.82,
+            "32": 1341.04,
+            "64": 2143.56,
+            "96": 3910.11,
+            "128": 4856.89
+          }
+        },
+        "retained_plus_pruning": {
+          "total_ms": 4062.897,
+          "total_exams": 331,
+          "total_pruned": 0,
+          "prover_calls": 16,
+          "preflight_skips": 0,
+          "correct": 96,
+          "unresolved": 32,
+          "final_tokens": 19,
+          "final_certs": 4,
+          "checkpoints_ms": {
+            "16": 1288.17,
+            "32": 2000.07,
+            "64": 2856.35,
+            "96": 3579.02,
+            "128": 4062.9
+          }
+        }
+      },
+      "break_even_req_vs_primitive": {
+        "retained_no_discovery": 1,
+        "retained_selective_disc": 33,
+        "retained_plus_pruning": 42
+      }
+    },
+    "low_reuse_128": {
+      "arms": {
+        "primitive_only": {
+          "total_ms": 3803.73,
+          "total_exams": 1504,
+          "total_pruned": 0,
+          "prover_calls": 0,
+          "preflight_skips": 0,
+          "correct": 128,
+          "unresolved": 0,
+          "final_tokens": 18,
+          "final_certs": 0,
+          "checkpoints_ms": {
+            "16": 422.35,
+            "32": 802.13,
+            "64": 1630.02,
+            "96": 2425.45,
+            "128": 3803.73
+          }
+        },
+        "retained_no_discovery": {
+          "total_ms": 7896.488,
+          "total_exams": 786,
+          "total_pruned": 0,
+          "prover_calls": 0,
+          "preflight_skips": 0,
+          "correct": 128,
+          "unresolved": 0,
+          "final_tokens": 27,
+          "final_certs": 0,
+          "checkpoints_ms": {
+            "16": 816.92,
+            "32": 1816.58,
+            "64": 3461.5,
+            "96": 5531.27,
+            "128": 7896.49
+          }
+        },
+        "retained_selective_disc": {
+          "total_ms": 17849.185,
+          "total_exams": 786,
+          "total_pruned": 0,
+          "prover_calls": 144,
+          "preflight_skips": 0,
+          "correct": 128,
+          "unresolved": 0,
+          "final_tokens": 27,
+          "final_certs": 17,
+          "checkpoints_ms": {
+            "16": 7907.24,
+            "32": 9688.36,
+            "64": 12183.52,
+            "96": 14264.75,
+            "128": 17849.18
+          }
+        },
+        "retained_plus_pruning": {
+          "total_ms": 16575.96,
+          "total_exams": 786,
+          "total_pruned": 0,
+          "prover_calls": 144,
+          "preflight_skips": 0,
+          "correct": 128,
+          "unresolved": 0,
+          "final_tokens": 27,
+          "final_certs": 17,
+          "checkpoints_ms": {
+            "16": 6795.22,
+            "32": 8181.74,
+            "64": 12019.78,
+            "96": 14547.79,
+            "128": 16575.96
+          }
+        }
+      },
+      "break_even_req_vs_primitive": {
+        "retained_no_discovery": null,
+        "retained_selective_disc": null,
+        "retained_plus_pruning": null,
+        "note": "transient req-1 noise omitted; final 128-req CPU worse on all retaining arms"
+      }
+    },
+    "mixed_128": {
+      "arms": {
+        "primitive_only": {
+          "total_ms": 5881.164,
+          "total_exams": 992,
+          "total_pruned": 0,
+          "prover_calls": 0,
+          "preflight_skips": 0,
+          "correct": 104,
+          "unresolved": 24,
+          "final_tokens": 18,
+          "final_certs": 0,
+          "checkpoints_ms": {
+            "16": 835.18,
+            "32": 1741.01,
+            "64": 3490.48,
+            "96": 5343.18,
+            "128": 5881.16
+          }
+        },
+        "retained_no_discovery": {
+          "total_ms": 9590.301,
+          "total_exams": 535,
+          "total_pruned": 0,
+          "prover_calls": 0,
+          "preflight_skips": 0,
+          "correct": 104,
+          "unresolved": 24,
+          "final_tokens": 24,
+          "final_certs": 0,
+          "checkpoints_ms": {
+            "16": 431.11,
+            "32": 1174.53,
+            "64": 4814.58,
+            "96": 6823.72,
+            "128": 9590.3
+          }
+        },
+        "retained_selective_disc": {
+          "total_ms": 9678.71,
+          "total_exams": 535,
+          "total_pruned": 0,
+          "prover_calls": 96,
+          "preflight_skips": 0,
+          "correct": 104,
+          "unresolved": 24,
+          "final_tokens": 24,
+          "final_certs": 12,
+          "checkpoints_ms": {
+            "16": 5620.01,
+            "32": 6780.76,
+            "64": 8099.02,
+            "96": 8932.63,
+            "128": 9678.71
+          }
+        },
+        "retained_plus_pruning": {
+          "total_ms": 8322.957,
+          "total_exams": 535,
+          "total_pruned": 0,
+          "prover_calls": 96,
+          "preflight_skips": 0,
+          "correct": 104,
+          "unresolved": 24,
+          "final_tokens": 24,
+          "final_certs": 12,
+          "checkpoints_ms": {
+            "16": 2441.52,
+            "32": 3233.91,
+            "64": 4786.92,
+            "96": 6428.1,
+            "128": 8322.96
+          }
+        }
+      },
+      "break_even_req_vs_primitive": {
+        "retained_no_discovery": null,
+        "retained_selective_disc": null,
+        "retained_plus_pruning": null,
+        "note": "transient req-1 noise omitted; final 128-req CPU worse on all retaining arms"
+      }
+    }
+  }
+}
