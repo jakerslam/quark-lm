@@ -34,3 +34,44 @@ def test_finite():
         assert eval_rel_expr(expr, env, set("ab")) == eval_rel_expr(
             expr, env, set("ab"), shared=False
         )
+
+
+def test_verified_steps_and_revocation():
+    import pytest
+    from concept.tokens.relations import eval_rel_token
+    from concept.benchmarks.astra62.integrity import seed, Learner
+    from concept.benchmarks.astra62.pressure import task, probe
+
+    lr, root = seed()
+    for k in (2, 4, 8):
+        data = task(64291, k)
+        key = probe(lr, data, str(k))["tid"]
+        lr = Learner.restore(lr.serialize())
+        token = lr.graph.lib.tokens[key]
+        for n, e, b in sum(data, []):
+            stats = Counter()
+            assert (
+                eval_rel_token(lr, key, e, n, stats=stats)
+                == b
+                == eval_rel_expr(token.template, {str(k): e}, n, shared=False)
+            )
+            assert stats["steps"] == k.bit_length()
+        with pytest.raises(ValueError):
+            eval_rel_token(lr, key, e, n, scope="other")
+    p, c = token.dependencies
+    token.dependencies = (root, c)
+    stats = Counter()
+    assert eval_rel_token(lr, key, e, n, stats=stats) == b
+    assert stats["steps"] == 1
+    token.dependencies = (p, c)
+    lr.dep_ledger.revise_on_contradiction(root)
+    with pytest.raises(ValueError):
+        eval_rel_token(lr, key, e, n)
+    lr.dep_ledger.add_independent_evidence(key, "independent")
+    stats = Counter()
+    assert eval_rel_token(lr, key, e, n, stats=stats) == b
+    assert stats["steps"] == 1
+    lr.dep_ledger.revise_on_contradiction("independent")
+    with pytest.raises(ValueError):
+        eval_rel_token(Learner.restore(lr.serialize()), key, e, n)
+    assert eval_rel_expr(token.template, {str(k): e}, n) == b

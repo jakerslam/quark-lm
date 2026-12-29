@@ -86,6 +86,60 @@ def subst_rel(expr: E, target_name: str, replacement: E) -> E:
     return E(expr.op, tuple(subst_rel(a, target_name, replacement) if isinstance(a, E) else a for a in expr.args))
 
 
+
+def _checked_steps(learner, tid, scope):
+    """Prove exact unary substitutions for this read only. Edges alone prove nothing."""
+    graph = learner.graph
+    lib = graph.lib
+    ledger = learner.dep_ledger
+
+    def eligible(key):
+        return (
+            ledger is not None and lib.ledger is ledger
+            and graph.domains.get(key) == "relation"
+            and lib.authorized(key)
+            and ledger.scopes.get(key, "") == scope
+            and len(lib.tokens[key].param_names) == 1
+            and lib.tokens[key].validation_count > 0
+        )
+
+    if not eligible(tid):
+        raise ValueError(f"untrusted_relation:{tid}")
+    current = lib.tokens[tid]
+    seen = set()
+    steps = []
+    while len(current.dependencies) == 2:
+        seen.add(current.immutable_id)
+        parent_id, constructor_id = current.dependencies
+        if parent_id in seen or not eligible(parent_id) or not eligible(constructor_id):
+            break
+        parent, constructor = lib.tokens[parent_id], lib.tokens[constructor_id]
+        if (parent.template.op != "SUBSET" or constructor.template.op == "SUBSET"
+                or constructor.param_names != current.param_names):
+            break
+        expanded = subst_rel(parent.template, parent.param_names[0], constructor.template)
+        if expanded != current.template:
+            break
+        steps.append(constructor)
+        current = parent
+    return (*steps, current)
+
+
+def eval_rel_token(learner, tid, edges, nodes, *, scope="", shared=True, stats=None):
+    """Trusted unary evaluation. Use eval_rel_expr for hypothetical raw expressions.
+
+    The caller must serialize mutations with this read, as for learner snapshots.
+    No authorization decision, compiled path or result survives the call.
+    """
+    value = edges
+    for token in _checked_steps(learner, tid, scope):
+        if stats is not None:
+            stats["steps"] += 1
+        value = eval_rel_expr(token.template, {token.param_names[0]: value}, nodes,
+                              shared=shared, stats=stats)
+    return value
+
+
 def _generic_rel_terms(rel_name: str = "R", max_depth: int = 1, *, max_nodes: int = 5) -> list[E]:
     """Generate unique relational terms over `{REL, ID, CONV, COMP}` without task-specific templates."""
     def _nodes(expr: E) -> int:
