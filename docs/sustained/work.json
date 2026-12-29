@@ -1,0 +1,47 @@
+[
+ {
+  "target": [
+   "dense",
+   "w"
+  ],
+  "evaluations": 46080,
+  "tokens": 16,
+  "proofs": 7,
+  "prover_calls": 16,
+  "skipped": 0
+ },
+ {
+  "target": [
+   "dense",
+   "x"
+  ],
+  "evaluations": 49920,
+  "tokens": 17,
+  "proofs": 8,
+  "prover_calls": 14,
+  "skipped": 5
+ },
+ {
+  "target": [
+   "y",
+   "z"
+  ],
+  "evaluations": 50560,
+  "tokens": 18,
+  "proofs": 0,
+  "prover_calls": 2,
+  "skipped": 9
+ },
+ {
+  "target": [
+   "rc_r",
+   "r_rc",
+   "x"
+  ],
+  "evaluations": 51200,
+  "tokens": 19,
+  "proofs": 0,
+  "prover_calls": 0,
+  "skipped": 11
+ }
+]

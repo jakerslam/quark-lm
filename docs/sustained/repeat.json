@@ -1,0 +1,1058 @@
+{
+ "restart=False,force=False": [
+  {
+   "cpu": 152.47876799999997,
+   "status": "promoted",
+   "new": 7,
+   "skipped": 0,
+   "proofs": 7,
+   "calls": [
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(CONV(REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(CONV(REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), CONV(REL('R')))",
+     "SUBSET(CONV(REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), INTER(COMP(REL('R'), REL('R')), CONV(REL('R'))))",
+     "SUBSET(CONV(REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(REL('R'), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(CONV(REL('R')), ID())",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(CONV(REL('R')), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(CONV(REL('R')), REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(COMP(CONV(REL('R')), REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(REL('R'), CONV(REL('R'))), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(COMP(REL('R'), CONV(REL('R'))), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(CONV(REL('R')), CONV(REL('R'))), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(COMP(CONV(REL('R')), CONV(REL('R'))), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(REL('R'), REL('R')), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(REL('R'), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(CONV(REL('R')), CONV(REL('R'))), ID())",
+     {
+      "max_steps": 200
+     },
+     false
+    ]
+   ]
+  },
+  {
+   "cpu": 5.420606000000021,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 0,
+   "proofs": 7,
+   "calls": []
+  },
+  {
+   "cpu": 5.238550000000032,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 0,
+   "proofs": 7,
+   "calls": []
+  },
+  {
+   "cpu": 6.00487099999998,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 0,
+   "proofs": 7,
+   "calls": []
+  },
+  {
+   "cpu": 6.041495999999995,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 0,
+   "proofs": 7,
+   "calls": []
+  },
+  {
+   "cpu": 6.087239999999952,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 0,
+   "proofs": 7,
+   "calls": []
+  },
+  {
+   "cpu": 6.5975010000000225,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 0,
+   "proofs": 7,
+   "calls": []
+  },
+  {
+   "cpu": 5.724671999999998,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 0,
+   "proofs": 7,
+   "calls": []
+  }
+ ],
+ "restart=False,force=True": [
+  {
+   "cpu": 142.59402800000004,
+   "status": "promoted",
+   "new": 7,
+   "skipped": 0,
+   "proofs": 7,
+   "calls": [
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(CONV(REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(CONV(REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), CONV(REL('R')))",
+     "SUBSET(CONV(REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), INTER(COMP(REL('R'), REL('R')), CONV(REL('R'))))",
+     "SUBSET(CONV(REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(REL('R'), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(CONV(REL('R')), ID())",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(CONV(REL('R')), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(CONV(REL('R')), REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(COMP(CONV(REL('R')), REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(REL('R'), CONV(REL('R'))), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(COMP(REL('R'), CONV(REL('R'))), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(CONV(REL('R')), CONV(REL('R'))), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(COMP(CONV(REL('R')), CONV(REL('R'))), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(REL('R'), REL('R')), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(REL('R'), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(CONV(REL('R')), CONV(REL('R'))), ID())",
+     {
+      "max_steps": 200
+     },
+     false
+    ]
+   ]
+  },
+  {
+   "cpu": 107.92718200000002,
+   "status": "resolved_by_reuse",
+   "new": 8,
+   "skipped": 5,
+   "proofs": 15,
+   "calls": [
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(CONV(REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(CONV(REL('R')), ID())",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(CONV(REL('R')), REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(REL('R'), CONV(REL('R'))), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(COMP(CONV(REL('R')), CONV(REL('R'))), ID())",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(REL('R'), COMP(REL('R'), REL('R'))), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(REL('R'), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(CONV(REL('R')), REL('R')), ID())",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(COMP(CONV(REL('R')), REL('R')), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(REL('R'), CONV(REL('R'))), ID())",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(COMP(REL('R'), CONV(REL('R'))), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(REL('R'), REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(REL('R'), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(REL('R'), COMP(REL('R'), REL('R'))), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(REL('R'), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ]
+   ]
+  },
+  {
+   "cpu": 61.82300600000008,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 10,
+   "proofs": 15,
+   "calls": [
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(CONV(REL('R')), REL('R')), ID())",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(REL('R'), CONV(REL('R'))), ID())",
+     {
+      "max_steps": 200
+     },
+     false
+    ]
+   ]
+  },
+  {
+   "cpu": 57.19226200000003,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 12,
+   "proofs": 15,
+   "calls": []
+  },
+  {
+   "cpu": 53.51674800000001,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 12,
+   "proofs": 15,
+   "calls": []
+  },
+  {
+   "cpu": 56.589864000000034,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 12,
+   "proofs": 15,
+   "calls": []
+  },
+  {
+   "cpu": 57.1433760000001,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 12,
+   "proofs": 15,
+   "calls": []
+  },
+  {
+   "cpu": 65.98037999999997,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 12,
+   "proofs": 15,
+   "calls": []
+  }
+ ],
+ "restart=True,force=False": [
+  {
+   "cpu": 175.95558700000004,
+   "status": "promoted",
+   "new": 7,
+   "skipped": 0,
+   "proofs": 7,
+   "calls": [
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(CONV(REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(CONV(REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), CONV(REL('R')))",
+     "SUBSET(CONV(REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), INTER(COMP(REL('R'), REL('R')), CONV(REL('R'))))",
+     "SUBSET(CONV(REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(REL('R'), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(CONV(REL('R')), ID())",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(CONV(REL('R')), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(CONV(REL('R')), REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(COMP(CONV(REL('R')), REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(REL('R'), CONV(REL('R'))), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(COMP(REL('R'), CONV(REL('R'))), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(CONV(REL('R')), CONV(REL('R'))), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(COMP(CONV(REL('R')), CONV(REL('R'))), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(REL('R'), REL('R')), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(REL('R'), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(CONV(REL('R')), CONV(REL('R'))), ID())",
+     {
+      "max_steps": 200
+     },
+     false
+    ]
+   ]
+  },
+  {
+   "cpu": 9.24049500000001,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 0,
+   "proofs": 7,
+   "calls": []
+  },
+  {
+   "cpu": 5.578205000000025,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 0,
+   "proofs": 7,
+   "calls": []
+  },
+  {
+   "cpu": 5.751121000000012,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 0,
+   "proofs": 7,
+   "calls": []
+  },
+  {
+   "cpu": 6.129670999999917,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 0,
+   "proofs": 7,
+   "calls": []
+  },
+  {
+   "cpu": 5.948120999999901,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 0,
+   "proofs": 7,
+   "calls": []
+  },
+  {
+   "cpu": 7.059477999999899,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 0,
+   "proofs": 7,
+   "calls": []
+  },
+  {
+   "cpu": 5.71899099999996,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 0,
+   "proofs": 7,
+   "calls": []
+  }
+ ],
+ "restart=True,force=True": [
+  {
+   "cpu": 152.78092400000014,
+   "status": "promoted",
+   "new": 7,
+   "skipped": 0,
+   "proofs": 7,
+   "calls": [
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(CONV(REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(CONV(REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), CONV(REL('R')))",
+     "SUBSET(CONV(REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), INTER(COMP(REL('R'), REL('R')), CONV(REL('R'))))",
+     "SUBSET(CONV(REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(REL('R'), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(CONV(REL('R')), ID())",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(CONV(REL('R')), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(CONV(REL('R')), REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(COMP(CONV(REL('R')), REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(REL('R'), CONV(REL('R'))), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(COMP(REL('R'), CONV(REL('R'))), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(CONV(REL('R')), CONV(REL('R'))), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(COMP(CONV(REL('R')), CONV(REL('R'))), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(REL('R'), REL('R')), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(REL('R'), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(CONV(REL('R')), CONV(REL('R'))), ID())",
+     {
+      "max_steps": 200
+     },
+     false
+    ]
+   ]
+  },
+  {
+   "cpu": 116.67593699999998,
+   "status": "resolved_by_reuse",
+   "new": 8,
+   "skipped": 5,
+   "proofs": 15,
+   "calls": [
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(CONV(REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(CONV(REL('R')), ID())",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(CONV(REL('R')), REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(REL('R'), CONV(REL('R'))), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(COMP(CONV(REL('R')), CONV(REL('R'))), ID())",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(REL('R'), COMP(REL('R'), REL('R'))), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(REL('R'), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(CONV(REL('R')), REL('R')), ID())",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(COMP(CONV(REL('R')), REL('R')), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(REL('R'), CONV(REL('R'))), ID())",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(COMP(REL('R'), CONV(REL('R'))), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(REL('R'), REL('R')), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(REL('R'), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(REL('R'), COMP(REL('R'), REL('R'))), REL('R'))",
+     {
+      "max_steps": 200
+     },
+     true
+    ],
+    [
+     "SUBSET(REL('R'), EMPTY())",
+     "SUBSET(REL('R'), ID())",
+     {
+      "max_steps": 200
+     },
+     true
+    ]
+   ]
+  },
+  {
+   "cpu": 58.185935999999856,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 10,
+   "proofs": 15,
+   "calls": [
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(CONV(REL('R')), REL('R')), ID())",
+     {
+      "max_steps": 200
+     },
+     false
+    ],
+    [
+     "SUBSET(REL('R'), ID())",
+     "SUBSET(COMP(REL('R'), CONV(REL('R'))), ID())",
+     {
+      "max_steps": 200
+     },
+     false
+    ]
+   ]
+  },
+  {
+   "cpu": 62.17638299999999,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 12,
+   "proofs": 15,
+   "calls": []
+  },
+  {
+   "cpu": 58.14226000000008,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 12,
+   "proofs": 15,
+   "calls": []
+  },
+  {
+   "cpu": 60.43828200000007,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 12,
+   "proofs": 15,
+   "calls": []
+  },
+  {
+   "cpu": 59.80796499999997,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 12,
+   "proofs": 15,
+   "calls": []
+  },
+  {
+   "cpu": 65.91099400000007,
+   "status": "resolved_by_reuse",
+   "new": 0,
+   "skipped": 12,
+   "proofs": 15,
+   "calls": []
+  }
+ ]
+}

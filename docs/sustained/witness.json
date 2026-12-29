@@ -1,0 +1,1482 @@
+{
+ "760": [
+  {
+   "kind": "new",
+   "target": [
+    "dense",
+    "w"
+   ],
+   "positives": 162,
+   "survivors": 9,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "dense",
+    "x"
+   ],
+   "positives": 158,
+   "survivors": 10,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "y",
+    "z"
+   ],
+   "positives": 371,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "rc_r",
+    "r_rc",
+    "x"
+   ],
+   "positives": 137,
+   "survivors": 12,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "dense",
+    "w"
+   ],
+   "positives": 162,
+   "survivors": 9,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "base",
+   "target": [
+    "dense"
+   ],
+   "positives": 403,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "dense",
+    "w"
+   ],
+   "positives": 162,
+   "survivors": 9,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "miss",
+   "target": [
+    "union"
+   ],
+   "positives": 419,
+   "survivors": 3,
+   "witnesses": 119,
+   "first": 14
+  },
+  {
+   "kind": "new",
+   "target": [
+    "rc_r",
+    "r3"
+   ],
+   "positives": 322,
+   "survivors": 6,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "u",
+    "v"
+   ],
+   "positives": 343,
+   "survivors": 7,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "dense",
+    "u"
+   ],
+   "positives": 321,
+   "survivors": 6,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "dense",
+    "rc_r",
+    "r_rc"
+   ],
+   "positives": 222,
+   "survivors": 10,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "rc_r",
+    "r3"
+   ],
+   "positives": 322,
+   "survivors": 6,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "base",
+   "target": [
+    "dense"
+   ],
+   "positives": 403,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "dense",
+    "w"
+   ],
+   "positives": 162,
+   "survivors": 9,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "miss",
+   "target": [
+    "union"
+   ],
+   "positives": 419,
+   "survivors": 3,
+   "witnesses": 119,
+   "first": 14
+  },
+  {
+   "kind": "new",
+   "target": [
+    "sym",
+    "dense"
+   ],
+   "positives": 55,
+   "survivors": 13,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "rc_r",
+    "z"
+   ],
+   "positives": 262,
+   "survivors": 6,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "r3",
+    "x"
+   ],
+   "positives": 172,
+   "survivors": 9,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "r3",
+    "y",
+    "z"
+   ],
+   "positives": 360,
+   "survivors": 5,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "sym",
+    "dense"
+   ],
+   "positives": 55,
+   "survivors": 13,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "base",
+   "target": [
+    "dense"
+   ],
+   "positives": 403,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "dense",
+    "w"
+   ],
+   "positives": 162,
+   "survivors": 9,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "miss",
+   "target": [
+    "union"
+   ],
+   "positives": 419,
+   "survivors": 3,
+   "witnesses": 119,
+   "first": 14
+  },
+  {
+   "kind": "new",
+   "target": [
+    "y",
+    "v"
+   ],
+   "positives": 345,
+   "survivors": 6,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "r_rc",
+    "y"
+   ],
+   "positives": 257,
+   "survivors": 7,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "r3",
+    "y"
+   ],
+   "positives": 441,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "dense",
+    "y",
+    "v"
+   ],
+   "positives": 260,
+   "survivors": 8,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "y",
+    "v"
+   ],
+   "positives": 345,
+   "survivors": 6,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "base",
+   "target": [
+    "dense"
+   ],
+   "positives": 403,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "dense",
+    "w"
+   ],
+   "positives": 162,
+   "survivors": 9,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "miss",
+   "target": [
+    "union"
+   ],
+   "positives": 419,
+   "survivors": 3,
+   "witnesses": 119,
+   "first": 14
+  }
+ ],
+ "761": [
+  {
+   "kind": "new",
+   "target": [
+    "rc_r",
+    "w"
+   ],
+   "positives": 166,
+   "survivors": 9,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "r_rc",
+    "w"
+   ],
+   "positives": 164,
+   "survivors": 8,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "r3",
+    "v"
+   ],
+   "positives": 428,
+   "survivors": 5,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "dense",
+    "r_rc",
+    "x"
+   ],
+   "positives": 143,
+   "survivors": 11,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "rc_r",
+    "w"
+   ],
+   "positives": 166,
+   "survivors": 9,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "base",
+   "target": [
+    "dense"
+   ],
+   "positives": 403,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "rc_r",
+    "w"
+   ],
+   "positives": 166,
+   "survivors": 9,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "miss",
+   "target": [
+    "union"
+   ],
+   "positives": 419,
+   "survivors": 3,
+   "witnesses": 119,
+   "first": 14
+  },
+  {
+   "kind": "new",
+   "target": [
+    "r3",
+    "y"
+   ],
+   "positives": 441,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "dense",
+    "v"
+   ],
+   "positives": 322,
+   "survivors": 6,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "u",
+    "v"
+   ],
+   "positives": 343,
+   "survivors": 7,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "rc_r",
+    "r_rc",
+    "w"
+   ],
+   "positives": 142,
+   "survivors": 10,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "r3",
+    "y"
+   ],
+   "positives": 441,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "base",
+   "target": [
+    "dense"
+   ],
+   "positives": 403,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "rc_r",
+    "w"
+   ],
+   "positives": 166,
+   "survivors": 9,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "miss",
+   "target": [
+    "union"
+   ],
+   "positives": 419,
+   "survivors": 3,
+   "witnesses": 119,
+   "first": 14
+  },
+  {
+   "kind": "new",
+   "target": [
+    "dense",
+    "w"
+   ],
+   "positives": 162,
+   "survivors": 9,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "r_rc",
+    "u"
+   ],
+   "positives": 255,
+   "survivors": 8,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "rc_r",
+    "r3"
+   ],
+   "positives": 322,
+   "survivors": 6,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "dense",
+    "rc_r",
+    "z"
+   ],
+   "positives": 239,
+   "survivors": 9,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "dense",
+    "w"
+   ],
+   "positives": 162,
+   "survivors": 9,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "base",
+   "target": [
+    "dense"
+   ],
+   "positives": 403,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "rc_r",
+    "w"
+   ],
+   "positives": 166,
+   "survivors": 9,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "miss",
+   "target": [
+    "union"
+   ],
+   "positives": 419,
+   "survivors": 3,
+   "witnesses": 119,
+   "first": 14
+  },
+  {
+   "kind": "new",
+   "target": [
+    "dense",
+    "x"
+   ],
+   "positives": 158,
+   "survivors": 10,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "z",
+    "u"
+   ],
+   "positives": 345,
+   "survivors": 5,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "r3",
+    "u"
+   ],
+   "positives": 425,
+   "survivors": 5,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "dense",
+    "rc_r",
+    "x"
+   ],
+   "positives": 144,
+   "survivors": 11,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "dense",
+    "x"
+   ],
+   "positives": 158,
+   "survivors": 10,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "base",
+   "target": [
+    "dense"
+   ],
+   "positives": 403,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "rc_r",
+    "w"
+   ],
+   "positives": 166,
+   "survivors": 9,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "miss",
+   "target": [
+    "union"
+   ],
+   "positives": 419,
+   "survivors": 3,
+   "witnesses": 119,
+   "first": 14
+  }
+ ],
+ "770": [
+  {
+   "kind": "new",
+   "target": [
+    "r3",
+    "v"
+   ],
+   "positives": 400,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "rc_r",
+    "x"
+   ],
+   "positives": 155,
+   "survivors": 10,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "y",
+    "v"
+   ],
+   "positives": 318,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "rc_r",
+    "r_rc",
+    "w"
+   ],
+   "positives": 138,
+   "survivors": 11,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "r3",
+    "v"
+   ],
+   "positives": 400,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "base",
+   "target": [
+    "dense"
+   ],
+   "positives": 410,
+   "survivors": 5,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "r3",
+    "v"
+   ],
+   "positives": 400,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "miss",
+   "target": [
+    "union"
+   ],
+   "positives": 426,
+   "survivors": 3,
+   "witnesses": 113,
+   "first": 14
+  },
+  {
+   "kind": "hard",
+   "target": [
+    "hard"
+   ],
+   "positives": 29,
+   "survivors": 13,
+   "witnesses": 26,
+   "first": 1
+  },
+  {
+   "kind": "new",
+   "target": [
+    "x",
+    "y"
+   ],
+   "positives": 181,
+   "survivors": 7,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "z",
+    "v"
+   ],
+   "positives": 393,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "u",
+    "v"
+   ],
+   "positives": 331,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "dense",
+    "r_rc",
+    "x"
+   ],
+   "positives": 144,
+   "survivors": 11,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "x",
+    "y"
+   ],
+   "positives": 181,
+   "survivors": 7,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "base",
+   "target": [
+    "dense"
+   ],
+   "positives": 410,
+   "survivors": 5,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "r3",
+    "v"
+   ],
+   "positives": 400,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "miss",
+   "target": [
+    "union"
+   ],
+   "positives": 426,
+   "survivors": 3,
+   "witnesses": 113,
+   "first": 14
+  },
+  {
+   "kind": "hard",
+   "target": [
+    "hard"
+   ],
+   "positives": 29,
+   "survivors": 13,
+   "witnesses": 26,
+   "first": 1
+  },
+  {
+   "kind": "new",
+   "target": [
+    "dense",
+    "x"
+   ],
+   "positives": 159,
+   "survivors": 10,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "r3",
+    "u"
+   ],
+   "positives": 394,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "sym",
+    "y"
+   ],
+   "positives": 61,
+   "survivors": 9,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "r3",
+    "y",
+    "u"
+   ],
+   "positives": 312,
+   "survivors": 6,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "dense",
+    "x"
+   ],
+   "positives": 159,
+   "survivors": 10,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "base",
+   "target": [
+    "dense"
+   ],
+   "positives": 410,
+   "survivors": 5,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "r3",
+    "v"
+   ],
+   "positives": 400,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "miss",
+   "target": [
+    "union"
+   ],
+   "positives": 426,
+   "survivors": 3,
+   "witnesses": 113,
+   "first": 14
+  },
+  {
+   "kind": "hard",
+   "target": [
+    "hard"
+   ],
+   "positives": 29,
+   "survivors": 13,
+   "witnesses": 26,
+   "first": 1
+  },
+  {
+   "kind": "new",
+   "target": [
+    "rc_r",
+    "r3"
+   ],
+   "positives": 324,
+   "survivors": 6,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "r3",
+    "w"
+   ],
+   "positives": 220,
+   "survivors": 6,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "r_rc",
+    "u"
+   ],
+   "positives": 256,
+   "survivors": 8,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "r3",
+    "z",
+    "u"
+   ],
+   "positives": 380,
+   "survivors": 5,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "rc_r",
+    "r3"
+   ],
+   "positives": 324,
+   "survivors": 6,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "base",
+   "target": [
+    "dense"
+   ],
+   "positives": 410,
+   "survivors": 5,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "r3",
+    "v"
+   ],
+   "positives": 400,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "miss",
+   "target": [
+    "union"
+   ],
+   "positives": 426,
+   "survivors": 3,
+   "witnesses": 113,
+   "first": 14
+  },
+  {
+   "kind": "hard",
+   "target": [
+    "hard"
+   ],
+   "positives": 29,
+   "survivors": 13,
+   "witnesses": 26,
+   "first": 1
+  }
+ ],
+ "771": [
+  {
+   "kind": "new",
+   "target": [
+    "r3",
+    "v"
+   ],
+   "positives": 391,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "rc_r",
+    "r_rc"
+   ],
+   "positives": 215,
+   "survivors": 10,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "rc_r",
+    "x"
+   ],
+   "positives": 137,
+   "survivors": 10,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "rc_r",
+    "r_rc",
+    "w"
+   ],
+   "positives": 131,
+   "survivors": 11,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "r3",
+    "v"
+   ],
+   "positives": 391,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "base",
+   "target": [
+    "dense"
+   ],
+   "positives": 408,
+   "survivors": 5,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "r3",
+    "v"
+   ],
+   "positives": 391,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "miss",
+   "target": [
+    "union"
+   ],
+   "positives": 423,
+   "survivors": 3,
+   "witnesses": 110,
+   "first": 14
+  },
+  {
+   "kind": "hard",
+   "target": [
+    "hard"
+   ],
+   "positives": 29,
+   "survivors": 13,
+   "witnesses": 26,
+   "first": 1
+  },
+  {
+   "kind": "new",
+   "target": [
+    "y",
+    "v"
+   ],
+   "positives": 312,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "v",
+    "w"
+   ],
+   "positives": 219,
+   "survivors": 5,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "dense",
+    "rc_r"
+   ],
+   "positives": 296,
+   "survivors": 7,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "dense",
+    "rc_r",
+    "y"
+   ],
+   "positives": 232,
+   "survivors": 8,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "y",
+    "v"
+   ],
+   "positives": 312,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "base",
+   "target": [
+    "dense"
+   ],
+   "positives": 408,
+   "survivors": 5,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "r3",
+    "v"
+   ],
+   "positives": 391,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "miss",
+   "target": [
+    "union"
+   ],
+   "positives": 423,
+   "survivors": 3,
+   "witnesses": 110,
+   "first": 14
+  },
+  {
+   "kind": "hard",
+   "target": [
+    "hard"
+   ],
+   "positives": 29,
+   "survivors": 13,
+   "witnesses": 26,
+   "first": 1
+  },
+  {
+   "kind": "new",
+   "target": [
+    "u",
+    "v"
+   ],
+   "positives": 324,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "z",
+    "v"
+   ],
+   "positives": 385,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "r_rc",
+    "u"
+   ],
+   "positives": 246,
+   "survivors": 8,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "r3",
+    "y",
+    "v"
+   ],
+   "positives": 303,
+   "survivors": 6,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "u",
+    "v"
+   ],
+   "positives": 324,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "base",
+   "target": [
+    "dense"
+   ],
+   "positives": 408,
+   "survivors": 5,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "r3",
+    "v"
+   ],
+   "positives": 391,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "miss",
+   "target": [
+    "union"
+   ],
+   "positives": 423,
+   "survivors": 3,
+   "witnesses": 110,
+   "first": 14
+  },
+  {
+   "kind": "hard",
+   "target": [
+    "hard"
+   ],
+   "positives": 29,
+   "survivors": 13,
+   "witnesses": 26,
+   "first": 1
+  },
+  {
+   "kind": "new",
+   "target": [
+    "dense",
+    "x"
+   ],
+   "positives": 147,
+   "survivors": 10,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "r_rc",
+    "y"
+   ],
+   "positives": 249,
+   "survivors": 7,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "z",
+    "w"
+   ],
+   "positives": 200,
+   "survivors": 6,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "new",
+   "target": [
+    "r3",
+    "y",
+    "u"
+   ],
+   "positives": 306,
+   "survivors": 6,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "dense",
+    "x"
+   ],
+   "positives": 147,
+   "survivors": 10,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "base",
+   "target": [
+    "dense"
+   ],
+   "positives": 408,
+   "survivors": 5,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "repeat",
+   "target": [
+    "r3",
+    "v"
+   ],
+   "positives": 391,
+   "survivors": 4,
+   "witnesses": 0,
+   "first": null
+  },
+  {
+   "kind": "miss",
+   "target": [
+    "union"
+   ],
+   "positives": 423,
+   "survivors": 3,
+   "witnesses": 110,
+   "first": 14
+  },
+  {
+   "kind": "hard",
+   "target": [
+    "hard"
+   ],
+   "positives": 29,
+   "survivors": 13,
+   "witnesses": 26,
+   "first": 1
+  }
+ ]
+}
