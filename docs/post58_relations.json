@@ -1,0 +1,272 @@
+{
+  "counterexamples": [
+    [
+      "false",
+      "refuted_transitivity"
+    ],
+    [
+      "false",
+      "refuted_converse"
+    ]
+  ],
+  "diversity": {
+    "raw_emitted": 96,
+    "raw_unique_behaviors": 26,
+    "behavior_dedup_emitted": 96,
+    "behavior_dedup_unique_behaviors": 96,
+    "diversity_gain_ratio": 3.69,
+    "strictly_improved": true
+  },
+  "trials": [
+    {
+      "seed": 101,
+      "source": [
+        "SUBSET(JOIN(VAR('R'), VAR('R')), VAR('R'))"
+      ],
+      "unrelated": [
+        "SUBSET(REV(VAR('R')), VAR('R'))",
+        "SUBSET(VAR('R'), REV(VAR('R')))"
+      ],
+      "arms": {
+        "removed": {
+          "tests": 38,
+          "properties": []
+        },
+        "transfer": {
+          "tests": 46,
+          "properties": [
+            {
+              "rule": "SUBSET(JOIN(JOIN(VAR('R'), REV(VAR('R'))), JOIN(VAR('R'), REV(VAR('R')))), JOIN(VAR('R'), REV(VAR('R'))))",
+              "accepted": 40,
+              "rejected": 40
+            }
+          ]
+        },
+        "unrelated": {
+          "tests": 54,
+          "properties": []
+        },
+        "all": {
+          "tests": 70,
+          "properties": [
+            {
+              "rule": "SUBSET(JOIN(JOIN(VAR('R'), REV(VAR('R'))), JOIN(VAR('R'), REV(VAR('R')))), JOIN(VAR('R'), REV(VAR('R'))))",
+              "accepted": 40,
+              "rejected": 40
+            }
+          ]
+        },
+        "expanded": {
+          "tests": 378,
+          "properties": [
+            {
+              "rule": "SUBSET(JOIN(JOIN(VAR('R'), REV(VAR('R'))), JOIN(VAR('R'), REV(VAR('R')))), JOIN(VAR('R'), REV(VAR('R'))))",
+              "accepted": 40,
+              "rejected": 40
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 102,
+      "source": [
+        "SUBSET(JOIN(VAR('R'), VAR('R')), VAR('R'))"
+      ],
+      "unrelated": [
+        "SUBSET(REV(VAR('R')), VAR('R'))",
+        "SUBSET(VAR('R'), REV(VAR('R')))"
+      ],
+      "arms": {
+        "removed": {
+          "tests": 38,
+          "properties": []
+        },
+        "transfer": {
+          "tests": 46,
+          "properties": [
+            {
+              "rule": "SUBSET(JOIN(JOIN(VAR('R'), REV(VAR('R'))), JOIN(VAR('R'), REV(VAR('R')))), JOIN(VAR('R'), REV(VAR('R'))))",
+              "accepted": 40,
+              "rejected": 40
+            }
+          ]
+        },
+        "unrelated": {
+          "tests": 54,
+          "properties": []
+        },
+        "all": {
+          "tests": 70,
+          "properties": [
+            {
+              "rule": "SUBSET(JOIN(JOIN(VAR('R'), REV(VAR('R'))), JOIN(VAR('R'), REV(VAR('R')))), JOIN(VAR('R'), REV(VAR('R'))))",
+              "accepted": 40,
+              "rejected": 40
+            }
+          ]
+        },
+        "expanded": {
+          "tests": 378,
+          "properties": [
+            {
+              "rule": "SUBSET(JOIN(JOIN(VAR('R'), REV(VAR('R'))), JOIN(VAR('R'), REV(VAR('R')))), JOIN(VAR('R'), REV(VAR('R'))))",
+              "accepted": 40,
+              "rejected": 40
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 103,
+      "source": [
+        "SUBSET(JOIN(VAR('R'), VAR('R')), VAR('R'))"
+      ],
+      "unrelated": [
+        "SUBSET(REV(VAR('R')), VAR('R'))",
+        "SUBSET(VAR('R'), REV(VAR('R')))"
+      ],
+      "arms": {
+        "removed": {
+          "tests": 38,
+          "properties": []
+        },
+        "transfer": {
+          "tests": 46,
+          "properties": [
+            {
+              "rule": "SUBSET(JOIN(JOIN(VAR('R'), REV(VAR('R'))), JOIN(VAR('R'), REV(VAR('R')))), JOIN(VAR('R'), REV(VAR('R'))))",
+              "accepted": 40,
+              "rejected": 40
+            }
+          ]
+        },
+        "unrelated": {
+          "tests": 54,
+          "properties": []
+        },
+        "all": {
+          "tests": 70,
+          "properties": [
+            {
+              "rule": "SUBSET(JOIN(JOIN(VAR('R'), REV(VAR('R'))), JOIN(VAR('R'), REV(VAR('R')))), JOIN(VAR('R'), REV(VAR('R'))))",
+              "accepted": 40,
+              "rejected": 40
+            }
+          ]
+        },
+        "expanded": {
+          "tests": 378,
+          "properties": [
+            {
+              "rule": "SUBSET(JOIN(JOIN(VAR('R'), REV(VAR('R'))), JOIN(VAR('R'), REV(VAR('R')))), JOIN(VAR('R'), REV(VAR('R'))))",
+              "accepted": 40,
+              "rejected": 40
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 104,
+      "source": [
+        "SUBSET(JOIN(VAR('R'), VAR('R')), VAR('R'))"
+      ],
+      "unrelated": [
+        "SUBSET(REV(VAR('R')), VAR('R'))",
+        "SUBSET(VAR('R'), REV(VAR('R')))"
+      ],
+      "arms": {
+        "removed": {
+          "tests": 38,
+          "properties": []
+        },
+        "transfer": {
+          "tests": 46,
+          "properties": [
+            {
+              "rule": "SUBSET(JOIN(JOIN(VAR('R'), REV(VAR('R'))), JOIN(VAR('R'), REV(VAR('R')))), JOIN(VAR('R'), REV(VAR('R'))))",
+              "accepted": 40,
+              "rejected": 40
+            }
+          ]
+        },
+        "unrelated": {
+          "tests": 54,
+          "properties": []
+        },
+        "all": {
+          "tests": 70,
+          "properties": [
+            {
+              "rule": "SUBSET(JOIN(JOIN(VAR('R'), REV(VAR('R'))), JOIN(VAR('R'), REV(VAR('R')))), JOIN(VAR('R'), REV(VAR('R'))))",
+              "accepted": 40,
+              "rejected": 40
+            }
+          ]
+        },
+        "expanded": {
+          "tests": 378,
+          "properties": [
+            {
+              "rule": "SUBSET(JOIN(JOIN(VAR('R'), REV(VAR('R'))), JOIN(VAR('R'), REV(VAR('R')))), JOIN(VAR('R'), REV(VAR('R'))))",
+              "accepted": 40,
+              "rejected": 40
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 105,
+      "source": [
+        "SUBSET(JOIN(VAR('R'), VAR('R')), VAR('R'))"
+      ],
+      "unrelated": [
+        "SUBSET(REV(VAR('R')), VAR('R'))",
+        "SUBSET(VAR('R'), REV(VAR('R')))"
+      ],
+      "arms": {
+        "removed": {
+          "tests": 38,
+          "properties": []
+        },
+        "transfer": {
+          "tests": 46,
+          "properties": [
+            {
+              "rule": "SUBSET(JOIN(JOIN(VAR('R'), REV(VAR('R'))), JOIN(VAR('R'), REV(VAR('R')))), JOIN(VAR('R'), REV(VAR('R'))))",
+              "accepted": 40,
+              "rejected": 40
+            }
+          ]
+        },
+        "unrelated": {
+          "tests": 54,
+          "properties": []
+        },
+        "all": {
+          "tests": 70,
+          "properties": [
+            {
+              "rule": "SUBSET(JOIN(JOIN(VAR('R'), REV(VAR('R'))), JOIN(VAR('R'), REV(VAR('R')))), JOIN(VAR('R'), REV(VAR('R'))))",
+              "accepted": 40,
+              "rejected": 40
+            }
+          ]
+        },
+        "expanded": {
+          "tests": 378,
+          "properties": [
+            {
+              "rule": "SUBSET(JOIN(JOIN(VAR('R'), REV(VAR('R'))), JOIN(VAR('R'), REV(VAR('R')))), JOIN(VAR('R'), REV(VAR('R'))))",
+              "accepted": 40,
+              "rejected": 40
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

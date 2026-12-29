@@ -1,0 +1,496 @@
+[
+  {
+    "tasks": 16,
+    "ops": 2184,
+    "slots": 814,
+    "audit": 5,
+    "accepted": 5,
+    "acquire_ns": 8545099,
+    "seed": 81,
+    "arm": "original",
+    "solutions": [
+      "OR(VAR('y'), VAR('w'))",
+      "OR(VAR('x'), VAR('u'))",
+      "AND(VAR('x'), VAR('u'))",
+      "AND(AND(VAR('x'), VAR('w')), VAR('u'))",
+      "AND(VAR('w'), VAR('v'))"
+    ],
+    "correct": [],
+    "used": []
+  },
+  {
+    "tasks": 16,
+    "scanned": 814,
+    "slots": 814,
+    "ops": 10290,
+    "unique": 358,
+    "audit": 5,
+    "accepted": 5,
+    "acquire_ns": 6321868,
+    "seed": 81,
+    "arm": "cached",
+    "solutions": [
+      "OR(VAR('y'), VAR('w'))",
+      "OR(VAR('x'), VAR('u'))",
+      "AND(VAR('x'), VAR('u'))",
+      "AND(AND(VAR('x'), VAR('w')), VAR('u'))",
+      "AND(VAR('w'), VAR('v'))"
+    ],
+    "correct": [],
+    "used": []
+  },
+  {
+    "tasks": 16,
+    "scanned": 1796,
+    "slots": 475,
+    "ops": 23996,
+    "unique": 475,
+    "audit": 8,
+    "exhausted": 3,
+    "accepted": 8,
+    "acquire_ns": 15703149,
+    "seed": 81,
+    "arm": "diverse",
+    "solutions": [
+      "AND(AND(VAR('y'), VAR('w')), VAR('v'))",
+      "OR(VAR('y'), VAR('w'))",
+      "OR(OR(VAR('w'), VAR('v')), VAR('u'))",
+      "OR(VAR('x'), VAR('u'))",
+      "AND(VAR('x'), VAR('u'))",
+      "AND(AND(VAR('x'), VAR('w')), VAR('u'))",
+      "AND(OR(VAR('x'), VAR('v')), VAR('w'))",
+      "AND(VAR('w'), VAR('v'))"
+    ],
+    "correct": [
+      1,
+      11
+    ],
+    "used": [
+      1,
+      11
+    ]
+  },
+  {
+    "tasks": 16,
+    "scanned": 1796,
+    "slots": 1793,
+    "ops": 23996,
+    "unique": 475,
+    "audit": 8,
+    "exhausted": 3,
+    "accepted": 8,
+    "acquire_ns": 16583622,
+    "seed": 81,
+    "arm": "wide",
+    "solutions": [
+      "AND(AND(VAR('y'), VAR('w')), VAR('v'))",
+      "OR(VAR('y'), VAR('w'))",
+      "OR(OR(VAR('w'), VAR('v')), VAR('u'))",
+      "OR(VAR('x'), VAR('u'))",
+      "AND(VAR('x'), VAR('u'))",
+      "AND(AND(VAR('x'), VAR('w')), VAR('u'))",
+      "AND(OR(VAR('x'), VAR('v')), VAR('w'))",
+      "AND(VAR('w'), VAR('v'))"
+    ],
+    "correct": [
+      1,
+      11
+    ],
+    "used": [
+      1,
+      11
+    ]
+  },
+  {
+    "tasks": 16,
+    "ops": 5301,
+    "slots": 1196,
+    "audit": 2,
+    "accepted": 3,
+    "acquire_ns": 16151725,
+    "seed": 82,
+    "arm": "original",
+    "solutions": [
+      "AND(VAR('x'), VAR('w'))",
+      "AND(VAR('y'), VAR('u'))",
+      "AND(VAR('x'), VAR('w'))"
+    ],
+    "correct": [],
+    "used": []
+  },
+  {
+    "tasks": 16,
+    "scanned": 1196,
+    "slots": 1196,
+    "ops": 15638,
+    "unique": 442,
+    "audit": 2,
+    "accepted": 3,
+    "acquire_ns": 9921883,
+    "seed": 82,
+    "arm": "cached",
+    "solutions": [
+      "AND(VAR('x'), VAR('w'))",
+      "AND(VAR('y'), VAR('u'))",
+      "AND(VAR('x'), VAR('w'))"
+    ],
+    "correct": [],
+    "used": []
+  },
+  {
+    "tasks": 16,
+    "scanned": 2436,
+    "slots": 646,
+    "ops": 32970,
+    "unique": 646,
+    "audit": 10,
+    "exhausted": 2,
+    "accepted": 11,
+    "acquire_ns": 20921416,
+    "seed": 82,
+    "arm": "diverse",
+    "solutions": [
+      "OR(OR(VAR('x'), VAR('v')), VAR('u'))",
+      "AND(OR(VAR('w'), VAR('u')), VAR('v'))",
+      "AND(VAR('x'), VAR('w'))",
+      "OR(AND(VAR('w'), VAR('u')), VAR('v'))",
+      "AND(OR(VAR('x'), VAR('w')), VAR('v'))",
+      "OR(OR(VAR('x'), VAR('w')), VAR('v'))",
+      "AND(VAR('y'), VAR('u'))",
+      "AND(VAR('x'), VAR('w'))",
+      "OR(OR(VAR('y'), VAR('x')), VAR('u'))",
+      "AND(OR(VAR('y'), VAR('x')), VAR('w'))",
+      "AND(OR(VAR('y'), VAR('u')), VAR('v'))"
+    ],
+    "correct": [
+      0
+    ],
+    "used": [
+      0
+    ]
+  },
+  {
+    "tasks": 16,
+    "scanned": 2436,
+    "slots": 2434,
+    "ops": 32970,
+    "unique": 646,
+    "audit": 10,
+    "exhausted": 2,
+    "accepted": 11,
+    "acquire_ns": 20173102,
+    "seed": 82,
+    "arm": "wide",
+    "solutions": [
+      "OR(OR(VAR('x'), VAR('v')), VAR('u'))",
+      "AND(OR(VAR('w'), VAR('u')), VAR('v'))",
+      "AND(VAR('x'), VAR('w'))",
+      "OR(AND(VAR('w'), VAR('u')), VAR('v'))",
+      "AND(OR(VAR('x'), VAR('w')), VAR('v'))",
+      "OR(OR(VAR('x'), VAR('w')), VAR('v'))",
+      "AND(VAR('y'), VAR('u'))",
+      "AND(VAR('x'), VAR('w'))",
+      "OR(OR(VAR('y'), VAR('x')), VAR('u'))",
+      "AND(OR(VAR('y'), VAR('x')), VAR('w'))",
+      "AND(OR(VAR('y'), VAR('u')), VAR('v'))"
+    ],
+    "correct": [
+      0
+    ],
+    "used": [
+      0
+    ]
+  },
+  {
+    "tasks": 16,
+    "ops": 3003,
+    "slots": 1019,
+    "audit": 2,
+    "accepted": 3,
+    "acquire_ns": 9419036,
+    "seed": 83,
+    "arm": "original",
+    "solutions": [
+      "OR(VAR('w'), VAR('u'))",
+      "AND(VAR('y'), VAR('u'))",
+      "OR(VAR('w'), VAR('v'))"
+    ],
+    "correct": [],
+    "used": []
+  },
+  {
+    "tasks": 16,
+    "scanned": 1019,
+    "slots": 1019,
+    "ops": 13174,
+    "unique": 366,
+    "audit": 2,
+    "accepted": 3,
+    "acquire_ns": 7029895,
+    "seed": 83,
+    "arm": "cached",
+    "solutions": [
+      "OR(VAR('w'), VAR('u'))",
+      "AND(VAR('y'), VAR('u'))",
+      "OR(VAR('w'), VAR('v'))"
+    ],
+    "correct": [],
+    "used": []
+  },
+  {
+    "tasks": 16,
+    "scanned": 2083,
+    "slots": 545,
+    "ops": 28042,
+    "unique": 545,
+    "audit": 8,
+    "exhausted": 2,
+    "accepted": 9,
+    "acquire_ns": 14255028,
+    "seed": 83,
+    "arm": "diverse",
+    "solutions": [
+      "OR(OR(VAR('x'), VAR('w')), VAR('v'))",
+      "OR(AND(VAR('y'), VAR('w')), VAR('u'))",
+      "OR(VAR('w'), VAR('u'))",
+      "OR(AND(VAR('y'), VAR('x')), VAR('u'))",
+      "OR(OR(VAR('y'), VAR('v')), VAR('u'))",
+      "AND(VAR('y'), VAR('u'))",
+      "OR(AND(VAR('y'), VAR('u')), VAR('v'))",
+      "OR(OR(VAR('y'), VAR('x')), VAR('u'))",
+      "OR(VAR('w'), VAR('v'))"
+    ],
+    "correct": [],
+    "used": []
+  },
+  {
+    "tasks": 16,
+    "scanned": 2083,
+    "slots": 2081,
+    "ops": 28042,
+    "unique": 545,
+    "audit": 8,
+    "exhausted": 2,
+    "accepted": 9,
+    "acquire_ns": 15734265,
+    "seed": 83,
+    "arm": "wide",
+    "solutions": [
+      "OR(OR(VAR('x'), VAR('w')), VAR('v'))",
+      "OR(AND(VAR('y'), VAR('w')), VAR('u'))",
+      "OR(VAR('w'), VAR('u'))",
+      "OR(AND(VAR('y'), VAR('x')), VAR('u'))",
+      "OR(OR(VAR('y'), VAR('v')), VAR('u'))",
+      "AND(VAR('y'), VAR('u'))",
+      "OR(AND(VAR('y'), VAR('u')), VAR('v'))",
+      "OR(OR(VAR('y'), VAR('x')), VAR('u'))",
+      "OR(VAR('w'), VAR('v'))"
+    ],
+    "correct": [],
+    "used": []
+  },
+  {
+    "tasks": 16,
+    "ops": 5033,
+    "slots": 1267,
+    "audit": 3,
+    "accepted": 3,
+    "acquire_ns": 14881328,
+    "seed": 84,
+    "arm": "original",
+    "solutions": [
+      "OR(VAR('y'), VAR('v'))",
+      "AND(AND(VAR('x'), VAR('v')), VAR('u'))",
+      "OR(VAR('w'), VAR('v'))"
+    ],
+    "correct": [],
+    "used": []
+  },
+  {
+    "tasks": 16,
+    "scanned": 1267,
+    "slots": 1267,
+    "ops": 16618,
+    "unique": 494,
+    "audit": 3,
+    "accepted": 3,
+    "acquire_ns": 9863799,
+    "seed": 84,
+    "arm": "cached",
+    "solutions": [
+      "OR(VAR('y'), VAR('v'))",
+      "AND(AND(VAR('x'), VAR('v')), VAR('u'))",
+      "OR(VAR('w'), VAR('v'))"
+    ],
+    "correct": [],
+    "used": []
+  },
+  {
+    "tasks": 16,
+    "scanned": 3027,
+    "slots": 756,
+    "ops": 41202,
+    "unique": 756,
+    "audit": 9,
+    "exhausted": 4,
+    "accepted": 9,
+    "acquire_ns": 22584364,
+    "seed": 84,
+    "arm": "diverse",
+    "solutions": [
+      "AND(OR(VAR('w'), VAR('u')), VAR('v'))",
+      "AND(AND(VAR('y'), VAR('x')), VAR('v'))",
+      "OR(VAR('y'), VAR('v'))",
+      "OR(AND(VAR('y'), VAR('w')), VAR('u'))",
+      "AND(OR(VAR('v'), VAR('u')), VAR('w'))",
+      "AND(AND(VAR('x'), VAR('v')), VAR('u'))",
+      "OR(VAR('w'), VAR('v'))",
+      "AND(OR(VAR('y'), VAR('x')), VAR('w'))",
+      "OR(OR(VAR('x'), VAR('w')), VAR('v'))"
+    ],
+    "correct": [
+      11
+    ],
+    "used": [
+      11
+    ]
+  },
+  {
+    "tasks": 16,
+    "scanned": 3027,
+    "slots": 3023,
+    "ops": 41202,
+    "unique": 756,
+    "audit": 9,
+    "exhausted": 4,
+    "accepted": 9,
+    "acquire_ns": 21028315,
+    "seed": 84,
+    "arm": "wide",
+    "solutions": [
+      "AND(OR(VAR('w'), VAR('u')), VAR('v'))",
+      "AND(AND(VAR('y'), VAR('x')), VAR('v'))",
+      "OR(VAR('y'), VAR('v'))",
+      "OR(AND(VAR('y'), VAR('w')), VAR('u'))",
+      "AND(OR(VAR('v'), VAR('u')), VAR('w'))",
+      "AND(AND(VAR('x'), VAR('v')), VAR('u'))",
+      "OR(VAR('w'), VAR('v'))",
+      "AND(OR(VAR('y'), VAR('x')), VAR('w'))",
+      "OR(OR(VAR('x'), VAR('w')), VAR('v'))"
+    ],
+    "correct": [
+      11
+    ],
+    "used": [
+      11
+    ]
+  },
+  {
+    "tasks": 16,
+    "ops": 4146,
+    "slots": 1087,
+    "audit": 4,
+    "accepted": 4,
+    "acquire_ns": 13676871,
+    "seed": 85,
+    "arm": "original",
+    "solutions": [
+      "AND(VAR('y'), VAR('v'))",
+      "AND(VAR('v'), VAR('u'))",
+      "AND(AND(VAR('x'), VAR('v')), VAR('u'))",
+      "AND(AND(VAR('w'), VAR('v')), VAR('u'))"
+    ],
+    "correct": [
+      4,
+      8
+    ],
+    "used": [
+      4
+    ]
+  },
+  {
+    "tasks": 16,
+    "scanned": 1087,
+    "slots": 1087,
+    "ops": 14140,
+    "unique": 422,
+    "audit": 4,
+    "accepted": 4,
+    "acquire_ns": 7377684,
+    "seed": 85,
+    "arm": "cached",
+    "solutions": [
+      "AND(VAR('y'), VAR('v'))",
+      "AND(VAR('v'), VAR('u'))",
+      "AND(AND(VAR('x'), VAR('v')), VAR('u'))",
+      "AND(AND(VAR('w'), VAR('v')), VAR('u'))"
+    ],
+    "correct": [
+      4,
+      8
+    ],
+    "used": [
+      4
+    ]
+  },
+  {
+    "tasks": 16,
+    "scanned": 2622,
+    "slots": 549,
+    "ops": 35560,
+    "unique": 549,
+    "audit": 8,
+    "exhausted": 5,
+    "accepted": 8,
+    "acquire_ns": 19717706,
+    "seed": 85,
+    "arm": "diverse",
+    "solutions": [
+      "AND(AND(VAR('y'), VAR('w')), VAR('v'))",
+      "AND(VAR('y'), VAR('v'))",
+      "OR(OR(VAR('x'), VAR('w')), VAR('u'))",
+      "OR(AND(VAR('y'), VAR('x')), VAR('u'))",
+      "AND(VAR('v'), VAR('u'))",
+      "AND(AND(VAR('x'), VAR('v')), VAR('u'))",
+      "AND(AND(VAR('w'), VAR('v')), VAR('u'))",
+      "OR(AND(VAR('y'), VAR('u')), VAR('w'))"
+    ],
+    "correct": [
+      4,
+      8
+    ],
+    "used": [
+      4
+    ]
+  },
+  {
+    "tasks": 16,
+    "scanned": 2622,
+    "slots": 2617,
+    "ops": 35560,
+    "unique": 549,
+    "audit": 8,
+    "exhausted": 5,
+    "accepted": 8,
+    "acquire_ns": 20262435,
+    "seed": 85,
+    "arm": "wide",
+    "solutions": [
+      "AND(AND(VAR('y'), VAR('w')), VAR('v'))",
+      "AND(VAR('y'), VAR('v'))",
+      "OR(OR(VAR('x'), VAR('w')), VAR('u'))",
+      "OR(AND(VAR('y'), VAR('x')), VAR('u'))",
+      "AND(VAR('v'), VAR('u'))",
+      "AND(AND(VAR('x'), VAR('v')), VAR('u'))",
+      "AND(AND(VAR('w'), VAR('v')), VAR('u'))",
+      "OR(AND(VAR('y'), VAR('u')), VAR('w'))"
+    ],
+    "correct": [
+      4,
+      8
+    ],
+    "used": [
+      4
+    ]
+  }
+]
