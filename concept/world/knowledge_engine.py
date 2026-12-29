@@ -417,7 +417,13 @@ class MultiDomainKnowledgeEngine:
 
             for inp in p.inputs:
                 key_name = inp.env_name
-                target_ent = self.relations.get((entity_id, inp.rel_via)) if inp.rel_via else entity_id
+                target_ent = entity_id
+                if inp.rel_via:
+                    targets = self.multi_relations.get((entity_id, inp.rel_via), ())
+                    if len(targets) > 1:
+                        missing_here.append(f"ambiguous_rel:{entity_id}--{inp.rel_via}-->{len(targets)}")
+                        continue
+                    target_ent = targets[0] if targets else None
                 if target_ent is None:
                     missing_here.append(f"rel:{entity_id}--{inp.rel_via}-->?")
                     continue
