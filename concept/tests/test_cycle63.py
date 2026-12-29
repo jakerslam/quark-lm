@@ -71,11 +71,38 @@ def test_repeated_restart(s):
         )
         ledger.add_independent_evidence("dependent", "measurement")
         assert ledger.items["dependent"] == "valid"
-        assert Learner.restore(learner.serialize()).dep_ledger.to_dict() == ledger.to_dict()
+        assert (
+            Learner.restore(learner.serialize()).dep_ledger.to_dict()
+            == ledger.to_dict()
+        )
 
 
 def test_partial_restore():
     lr, root = seed()
     del lr.dep_ledger.items[root]
     with pytest.raises(ValueError, match="missing_relational_authority"):
+        Learner.restore(lr.serialize())
+
+
+def test_validation_partition_and_scope_restore():
+    lr = Learner(incremental=True)
+    req = dict(pos_graphs=[POS], neg_graphs=[NEG], scope="x")
+    assert (
+        lr.resolve(dict(req, validation_graphs=[(*POS, True)]))["status"]
+        == "failed_verification"
+    )
+    assert not lr.graph.lib.tokens
+    assert (
+        lr.resolve(dict(req, validation_graphs=[(set("ab"), set(), False)]))["status"]
+        == "failed_verification"
+    )
+    assert not lr.graph.lib.tokens
+    tid = lr.resolve(dict(req, validation_graphs=[(set("ab"), set(), True)]))[
+        "token_id"
+    ]
+    del lr.dep_ledger.scopes[tid]
+    with pytest.raises(ValueError, match="inconsistent_relational_identity"):
+        Learner.restore(lr.serialize())
+    lr.dep_ledger = None
+    with pytest.raises(ValueError, match="missing_relational_ledger"):
         Learner.restore(lr.serialize())

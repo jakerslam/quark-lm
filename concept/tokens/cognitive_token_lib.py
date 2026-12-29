@@ -53,7 +53,6 @@ class CognitiveTokenLibrary:
 
     def __init__(self) -> None:
         self.tokens: dict[str, CognitiveToken] = {}
-
         self.ledger = None
 
     def register(self, token: CognitiveToken) -> bool:
@@ -69,7 +68,6 @@ class CognitiveTokenLibrary:
         if self.ledger is None:
             return True
         return tok.epistemic_status == "validated" and self.ledger.items.get(tid) == "valid"
-
 
     def fresh_id(self, prefix: str) -> str:
         """Preserve legacy numbering without overwriting live tokens after removals."""

@@ -341,7 +341,7 @@ class DependencyLedger:
                 continue
             jlist = self.justifications.get(iid)
             # Base axiom (no logical justifications) OR independently verified conclusion
-            if not jlist or self.independent_evidence.get(iid, set()) - contradicted:
+            if not jlist:
                 grounded.add(iid)
         changed = True
         while changed:
@@ -349,7 +349,10 @@ class DependencyLedger:
             for iid, jlist in self.justifications.items():
                 if iid in grounded or iid in contradicted or not jlist:
                     continue
-                if any(bool(j) and all(p in grounded for p in j) for j in jlist):
+                evidence = self.independent_evidence.get(iid, ())
+                if any(e not in self.items or e in grounded for e in evidence) or any(
+                    bool(j) and all(p in grounded for p in j) for j in jlist
+                ):
                     grounded.add(iid)
                     changed = True
         return grounded
@@ -611,7 +614,23 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
         target_rel_expr = req.get("target_rel_expr")
         in_rel = req.get("input_rel_name", "B" if target_rel_expr is not None else "R")
         claim_id = req.get("claim_id")
-        episode_id = req.get("episode_id")
+        from concept.tokens.recursive_library import digest
+        validation = req.get("validation_graphs")
+        if "validation_graphs" in req:
+            if not validation or any(type(label) is not bool or
+                    (frozenset(ns), frozenset(es)) in pos_keys | neg_keys
+                    for ns, es, label in validation):
+                return {"status": "failed_verification", "reason": "invalid_validation_partition", "exams": 0}
+        # A reproducible reference to the supplied batch, not an independent proof.
+        def observation(ns, es, label):
+            return (sorted(ns), sorted(es), label)
+
+        fingerprint = digest((
+            sorted(observation(ns, es, label) for rows, label in
+                   ((pos_graphs, True), (neg_graphs, False)) for ns, es in rows),
+            sorted(observation(*example) for example in validation or ()),
+        ))
+        episode_id = f"{req.get('episode_id') or 'stream'}:{fingerprint}"
 
         active = [t for t in rel_tokens_in_lib(learner.graph, include_refuted=False) if t.template.op == "SUBSET" and applicable(t)]
         unary_props = [t for t in active if len(t.param_names) == 1]
@@ -687,9 +706,8 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
                 if t.op != "ID" and t.pretty() != base_key
             ]
             # Finite prefix agreement is not proof of equivalence.
-            distinct_terms = derived_terms
             exact_hits: list[tuple[E, Any, E]] = []
-            for dterm in distinct_terms:
+            for dterm in derived_terms:
                 for tok in ordered:
                     inst = subst_rel(tok.template, tok.param_names[0], dterm)
                     exams += 1

@@ -594,6 +594,10 @@ class ConsolidatingLearner:
             for tid, tok in graph.lib.tokens.items():
                 tok.template = graph.intern(tok.template)
             learner = cls(graph, incremental=incremental)
+            if any(tid.startswith("tok:rel:") for tid in graph.lib.tokens) and not (
+                metadata and metadata.get("dep_ledger")
+            ):
+                raise ValueError("missing_relational_ledger")
             if metadata is not None:
                 learner.events = metadata["events"]
                 learner.seconds = metadata["seconds"]
@@ -614,6 +618,13 @@ class ConsolidatingLearner:
                             continue
                         if tid not in ledger.items:
                             raise ValueError("missing_relational_authority")
+                        scope = ledger.scopes.get(tid, "")
+                        role, = token.param_names
+                        identity = (token.template.pretty(), role)
+                        if scope:
+                            identity += (scope,)
+                        if tid != "tok:rel:" + digest(identity):
+                            raise ValueError("inconsistent_relational_identity")
                         support = ledger.execution_edges.get(tid, set())
                         if set(token.dependencies) != support:
                             # Legacy snapshots may have lost inlined support on a prior restart.
