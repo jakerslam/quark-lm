@@ -332,7 +332,7 @@ def promote_fortified(
                         _collect_deps(a)
             _collect_deps(lgg)
 
-            tid = f"{prefix}_{len(library.tokens)}"
+            tid = library.fresh_id(prefix)
             tok = CognitiveToken(
                 immutable_id=tid,
                 template=lgg,
