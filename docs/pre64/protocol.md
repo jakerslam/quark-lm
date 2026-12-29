@@ -1,0 +1,7 @@
+# Pre-64 composite experiment
+
+Pin 5e6614c. No production changes. Source question limited to unary relational discovery, not all Concept domains.
+
+Compare unchanged resolution, exact links through acquired parent and constructor, evaluation with local structural memoization, late binding a parameterized property to its argument once, and combined binding plus sharing. Use existing predicate choices, checks, order, materialization of promoted winners, persistence, revision fork and independent audit. Count operations separately from uninstrumented time. Compare strong supplied forward and direction-word enumeration with and without equivalent sharing. Exact link interpretation requires checked substitution equality. No cross-input answer caching.
+
+Seeds 64021–64025. Controlled 1,2,4,8,16,32 and alternate sequence 1,sym,origin,destination,2,3,5 using the Cycle 63 audit generators. Fix the forward length ceiling at 32 for equal opportunity. Warm up and shuffle five repetitions. Report matched coverage, summed seed medians, peak Python allocations separately. Look for a reproducible 15% advantage on four seeds at equal accuracy, distinguish improvement over stock from beating equally optimized primitive search. Verify all optimized arms against stock selections, held-out results and independent finite operator checks. Probe selection using shallow metadata and ablating access to details. No tuning against outcomes.
