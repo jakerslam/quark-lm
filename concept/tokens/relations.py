@@ -398,35 +398,40 @@ def discover_semantic_prerequisites(
     candidate_goals: list[E] | None = None,
     max_goals: int = 40,
     max_proof_attempts: int = 80,
+    max_internal_prover_calls: int | None = None,
     min_group_size: int = 2,
     rng_seed: int = 7201,
     use_retained_composition: bool = True,
+    use_bridge_filtering: bool = True,
     retain: bool = True,
     discovery_only_deps: bool = False,
 ) -> dict[str, Any]:
     """Autonomously discover, verify & retain shared semantic prerequisites (ZERO hardcoded `TRANS`!).
 
-    Supports Cycle 72 Gate 2/3 strategy comparison (`exhaustive`, `random`, `structural_similarity`,
-    `requirement_conditioned`, `economic`, `none`) AND genuine recursive proof composition reusing
-    already-retained verified `proof_certs` before falling back to primitive forward-chaining.
+    Cycle 73 fixes (Gates 1-2):
+      - Strictly enforces `max_internal_prover_calls` (defaults to `max_proof_attempts`) across ALL
+        nested helper-bridge probes AND direct primitive proofs — eliminates Astra's 129-call defect!
+      - Applies counterexample-based bridge discrimination (`ct == True` and `mid == False` sounds
+        out incompatible helpers BEFORE invoking the prover) + structural conjunct overlap ranking.
     """
     from random import Random
 
+    empty_out = {
+        "strategy": strategy, "goals_considered": 0, "proof_attempts": 0,
+        "internal_prover_calls": 0, "helper_probes_failed": 0, "helper_probes_filtered": 0,
+        "verification_calls": 0, "failed_attempts": 0, "budget_exhausted": False,
+        "verified_certs": 0, "composed_reuses": 0, "primitive_proofs": 0,
+        "groups_formed": [], "composition_links": [], "selected_goal": None,
+    }
     if strategy == "none":
-        return {
-            "strategy": "none", "goals_considered": 0, "proof_attempts": 0, "failed_attempts": 0,
-            "verified_certs": 0, "composed_reuses": 0, "primitive_proofs": 0,
-            "groups_formed": [], "composition_links": [], "selected_goal": None,
-        }
+        return empty_out
 
     lib = learner.graph.lib
     ledger = learner.dep_ledger
     if ledger is None:
-        return {
-            "strategy": strategy, "goals_considered": 0, "proof_attempts": 0, "failed_attempts": 0,
-            "verified_certs": 0, "composed_reuses": 0, "primitive_proofs": 0,
-            "groups_formed": [], "composition_links": [], "selected_goal": None,
-        }
+        return empty_out
+
+    internal_cap = max_proof_attempts if max_internal_prover_calls is None else max_internal_prover_calls
 
     toks = []
     for tid in sorted(lib.tokens):
@@ -441,11 +446,7 @@ def discover_semantic_prerequisites(
             toks.append((tid, canon_rel_expr(tok.template), tok.param_names[0]))
 
     if len(toks) < min_group_size:
-        return {
-            "strategy": strategy, "goals_considered": 0, "proof_attempts": 0, "failed_attempts": 0,
-            "verified_certs": 0, "composed_reuses": 0, "primitive_proofs": 0,
-            "groups_formed": [], "composition_links": [], "selected_goal": None,
-        }
+        return empty_out
 
     rel_var = toks[0][2]
     same_var_toks = [(tid, ct) for tid, ct, pv in toks if pv == rel_var]
@@ -519,15 +520,52 @@ def discover_semantic_prerequisites(
     }
 
     proof_attempts = 0
+    internal_prover_calls = 0
+    helper_probes_failed = 0
+    helper_probes_filtered = 0
+    verification_calls = 0
     failed_attempts = 0
+    budget_exhausted = False
     verified_certs = 0
     composed_reuses = 0
     primitive_proofs = 0
     groups_formed: list[dict[str, Any]] = []
     composition_links: list[dict[str, str]] = []
+    # Cache truth vectors for helper premises on `counterexample_graphs` (elimination ONLY!)
+    sig_cache: dict[E, tuple[bool, ...]] = {}
+    if counterexample_graphs:
+        for tid, ct in same_var_toks:
+            sig_cache[ct] = tok_vecs[tid]
+
+    # Pre-index retained helpers by goal for O(1) goal lookup instead of scanning all helpers!
+    helpers_by_goal: dict[E, list[tuple[E, list[ProofStep], str]]] = defaultdict(list)
+    if use_retained_composition:
+        for m_expr, m_list in retained_by_prem.items():
+            for g_ret, stps, h_pid in m_list:
+                helpers_by_goal[g_ret].append((m_expr, stps, h_pid))
+
+    def _helper_conjunct_overlap(ct: E, mid_expr: E) -> tuple[int, int]:
+        if ct == mid_expr:
+            return (1, 10**6)
+        if ct.op == "SUBSET" and mid_expr.op == "SUBSET" and ct.args[0] == mid_expr.args[0]:
+            c_set = {c.pretty() for c in _extract_conjuncts(ct.args[1])}
+            m_set = {c.pretty() for c in _extract_conjuncts(mid_expr.args[1])}
+            if m_set and m_set.issubset(c_set):
+                return (1, len(m_set))
+            return (0, len(c_set & m_set))
+        return (0, 0)
+
+    def _sig_of(e: E) -> tuple[bool, ...]:
+        s = sig_cache.get(e)
+        if s is None:
+            s = _eval_goal_sig(e)
+            sig_cache[e] = s
+        return s
 
     for g, est_cov, est_rej in ranked:
-        if proof_attempts >= max_proof_attempts:
+        if proof_attempts >= max_proof_attempts or internal_prover_calls >= internal_cap:
+            if internal_prover_calls >= internal_cap:
+                budget_exhausted = True
             break
         gk = g.pretty()
         gv = _eval_goal_sig(g) if counterexample_graphs else None
@@ -540,7 +578,9 @@ def discover_semantic_prerequisites(
 
         proved_members: list[str] = []
         for tid, ct in eligible:
-            if proof_attempts >= max_proof_attempts:
+            if proof_attempts >= max_proof_attempts or internal_prover_calls >= internal_cap:
+                if internal_prover_calls >= internal_cap:
+                    budget_exhausted = True
                 break
             if (tid, gk) in already_proved:
                 proved_members.append(tid)
@@ -550,37 +590,66 @@ def discover_semantic_prerequisites(
             used_comp = False
             helper_pid: str | None = None
 
-            if use_retained_composition:
-                for mid_expr, mid_list in list(retained_by_prem.items()):
-                    for g_ret, steps_mid_g, h_pid in mid_list:
-                        if g_ret != g:
-                            continue
-                        if ct == mid_expr:
-                            pf = steps_mid_g
-                            used_comp = True
-                            helper_pid = h_pid
+            if use_retained_composition and g in helpers_by_goal:
+                raw_helpers = list(helpers_by_goal[g])
+                # 1. Exact premise match requires ZERO prover calls!
+                for mid_expr, steps_mid_g, h_pid in raw_helpers:
+                    if ct == mid_expr:
+                        pf = steps_mid_g
+                        used_comp = True
+                        helper_pid = h_pid
+                        break
+                # 2. Filter incompatible helpers via counterexamples & rank by conjunct overlap!
+                if pf is None:
+                    ct_sig = _sig_of(ct) if (use_bridge_filtering and counterexample_graphs) else None
+                    compatible_helpers = []
+                    for mid_expr, steps_mid_g, h_pid in raw_helpers:
+                        if use_bridge_filtering and ct_sig is not None:
+                            mid_sig = _sig_of(mid_expr)
+                            # Sound counterexample: ct TRUE & mid FALSE disproves ct => mid!
+                            if any(t_b and (not m_b) for t_b, m_b in zip(ct_sig, mid_sig)):
+                                helper_probes_filtered += 1
+                                continue
+                        compatible_helpers.append((mid_expr, steps_mid_g, h_pid))
+                    if use_bridge_filtering:
+                        compatible_helpers.sort(key=lambda item: _helper_conjunct_overlap(ct, item[0]), reverse=True)
+                    for mid_expr, steps_mid_g, h_pid in compatible_helpers:
+                        if internal_prover_calls >= internal_cap:
+                            budget_exhausted = True
                             break
+                        internal_prover_calls += 1
                         pf_pre = derive_implication_proof(ct, mid_expr)
                         if pf_pre is not None:
+                            verification_calls += 1
                             comp_pf = compose_implication_proof(ct, mid_expr, g, pf_pre, steps_mid_g)
                             if comp_pf is not None:
                                 pf = comp_pf
                                 used_comp = True
                                 helper_pid = h_pid
                                 break
-                    if pf is not None:
-                        break
+                        helper_probes_failed += 1
 
+            # Fallback to direct primitive forward-chaining proof search ONLY if budget remains!
             if pf is None:
+                if internal_prover_calls >= internal_cap:
+                    budget_exhausted = True
+                    break
+                internal_prover_calls += 1
                 pf = derive_implication_proof(ct, g)
 
-            if pf is not None and verify_proof(ct, g, pf)[0]:
+            if pf is not None:
+                verification_calls += 1
+                v_ok, _ = verify_proof(ct, g, pf)
+            else:
+                v_ok = False
+            if pf is not None and v_ok:
                 if retain:
                     ok_rec = ledger.record_proof_cert(tid, g, pf, verify_proof, scope=scope)
                     if ok_rec:
                         verified_certs += 1
                         already_proved.add((tid, gk))
                         retained_by_prem[ct].append((g, pf, tid))
+                        helpers_by_goal[g].append((ct, pf, tid))
                         if used_comp and helper_pid and discovery_only_deps:
                             ledger.record_discovery(helper_pid, tid)
                 else:
@@ -608,7 +677,12 @@ def discover_semantic_prerequisites(
         "strategy": strategy,
         "goals_considered": len(ranked),
         "proof_attempts": proof_attempts,
+        "internal_prover_calls": internal_prover_calls,
+        "helper_probes_failed": helper_probes_failed,
+        "helper_probes_filtered": helper_probes_filtered,
+        "verification_calls": verification_calls,
         "failed_attempts": failed_attempts,
+        "budget_exhausted": budget_exhausted,
         "verified_certs": verified_certs,
         "composed_reuses": composed_reuses,
         "primitive_proofs": primitive_proofs,
@@ -1836,7 +1910,7 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
             return {"status": "resolved_by_reuse", "token_id": refs[0], "expr": expr.pretty(), "work": work.spent()}
         return {"status": "rejected", "reason": "promotion_declined", "expr": expr.pretty(), "work": work.spent()}
 
-    # 4. Autonomous prerequisite discovery + derived prerequisite-indexed selection (Cycle 69-72)
+    # 4. Autonomous prerequisite discovery + derived prerequisite-indexed selection (Cycle 69-73)
     if req.get("mode") == "discover_prerequisites":
         return discover_semantic_prerequisites(
             learner,
@@ -1846,9 +1920,11 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
             candidate_goals=req.get("candidate_goals"),
             max_goals=req.get("max_goals", 40),
             max_proof_attempts=req.get("max_proof_attempts", 80),
+            max_internal_prover_calls=req.get("max_internal_prover_calls"),
             min_group_size=req.get("min_group_size", 2),
             rng_seed=req.get("rng_seed", 7201),
             use_retained_composition=req.get("use_retained_composition", True),
+            use_bridge_filtering=req.get("use_bridge_filtering", True),
             retain=req.get("retain", True),
             discovery_only_deps=req.get("discovery_only_deps", False),
         )
@@ -1864,7 +1940,9 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
                 candidate_goals=req.get("candidate_goals"),
                 max_goals=req.get("max_goals", 40),
                 max_proof_attempts=req.get("max_proof_attempts", 80),
+                max_internal_prover_calls=req.get("max_internal_prover_calls"),
                 use_retained_composition=req.get("use_retained_composition", True),
+                use_bridge_filtering=req.get("use_bridge_filtering", True),
                 retain=req.get("retain", True),
             )
         use_fp = bool(req.get("use_fingerprint_validation", False))
@@ -1891,7 +1969,38 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
             use_guards=use_guards,
             goal=req.get("goal"),
             strict_bindings=req.get("strict_bindings", True),
+            shared_eval=req.get("shared_eval", True),
         )
+        # Gate 4: Autonomous bounded discovery triggered by recurring observed selection cost (zero explicit call!)
+        if (
+            req.get("auto_discover_on_cost")
+            and not req.get("disable_auto_discovery", False)
+            and disc_report is None
+            and not idx.get("semantic_groups")
+            and idx.get("token_count", 0) >= 3
+        ):
+            ad_state = getattr(learner, "_auto_disc_state", None)
+            if ad_state is None:
+                ad_state = {}
+                learner._auto_disc_state = ad_state
+            st_key = scope
+            rec = ad_state.setdefault(st_key, {"cum_ops": 0, "last_rev": -1})
+            rec["cum_ops"] += res.get("covered_eval_ops", 0) + res.get("uncovered_eval_ops", 0)
+            thresh = req.get("discovery_cost_threshold", 150)
+            cur_rev = getattr(learner.graph.lib, "_rev", 0)
+            if rec["cum_ops"] >= thresh and rec["last_rev"] != cur_rev:
+                rec["last_rev"] = cur_rev
+                disc_report = discover_semantic_prerequisites(
+                    learner,
+                    scope=scope,
+                    strategy="requirement_conditioned",
+                    counterexample_graphs=req.get("observed_graphs"),
+                    max_goals=req.get("max_goals", 16),
+                    max_proof_attempts=req.get("max_proof_attempts", 24),
+                    max_internal_prover_calls=req.get("max_internal_prover_calls", 24),
+                    retain=True,
+                )
+                res["auto_discovery_triggered"] = True
         if econ_est is not None and econ_ctx is not None:
             econ_est.observe(
                 econ_ctx,
@@ -2138,6 +2247,7 @@ def query_prereq_index(
     use_guards: bool = True,
     goal: E | None = None,
     strict_bindings: bool = True,
+    shared_eval: bool = True,
 ) -> dict[str, Any]:
     """Multi-source, authorization-checked progressive query over a derived prerequisite index.
 
@@ -2310,30 +2420,43 @@ def query_prereq_index(
         if all(eval_rel_expr(E("SUBSET", (E("REL", (own_lv,)), c)), fb_env, nodes) for c in rem):
             applicable.append(tid)
 
-    # 2. Check proof-derived semantic guard groups (Cycle 71 — ZERO hardcoded TRANS!)
-    def _eval_member(tid: str, ct: E, pnames: tuple[str, ...]) -> bool:
-        f_env = dict(env)
-        if len(pnames) == 1 and pnames[0] not in f_env:
-            f_env[pnames[0]] = target_edges
-        elif target_var not in f_env:
-            f_env[target_var] = target_edges
-        return bool(eval_rel_expr(ct, f_env, nodes))
+    # 2. Check proof-derived semantic guard groups (Cycle 71-73 — ZERO hardcoded TRANS!)
+    # Synchronous single-invocation shared memo per bound variable (safe: env & nodes fixed!)
+    shared_memos: dict[str | None, dict[E, Any]] = {}
+    shared_envs: dict[str | None, dict[str, Any]] = {}
+    shared_memo_hits = 0
+
+    def _get_env_and_memo(bind_var: str | None) -> tuple[dict[str, Any], dict[E, Any] | None]:
+        fe = shared_envs.get(bind_var)
+        if fe is None:
+            if bind_var is not None and bind_var not in env:
+                fe = {**env, bind_var: target_edges}
+            else:
+                fe = env
+            shared_envs[bind_var] = fe
+        if not shared_eval:
+            return fe, None
+        mm = shared_memos.get(bind_var)
+        if mm is None:
+            mm = {}
+            shared_memos[bind_var] = mm
+        return fe, mm
 
     sem_groups = index.get("semantic_groups", ())
     uncovered_fb = index.get("uncovered_fallback_full", index.get("fallback_full", ()))
+    stats_buf: dict[str, int] = defaultdict(int)
 
     for grp in sem_groups:
         g_expr: E = grp["goal"]
         g_var: str = grp["goal_var"]
         members = grp["members"]
+        g_env, g_memo = _get_env_and_memo(g_var)
         if use_guards:
             guard_checks += 1
-            g_stats: dict[str, int] = defaultdict(int)
-            g_env = dict(env)
-            if g_var not in g_env:
-                g_env[g_var] = target_edges
-            g_ok = bool(eval_rel_expr(g_expr, g_env, nodes, stats=g_stats))
-            guard_eval_ops += max(1, sum(v for k, v in g_stats.items() if k != "hits"))
+            stats_buf.clear()
+            g_ok = bool(_eval_rel(g_expr, g_env, nodes, g_memo, stats_buf))
+            shared_memo_hits += stats_buf.get("hits", 0)
+            guard_eval_ops += max(1, sum(v for k, v in stats_buf.items() if k != "hits"))
             if not g_ok:
                 guard_rejected_groups.append(g_expr.pretty())
                 semantic_excluded_count += len(members)
@@ -2342,14 +2465,12 @@ def query_prereq_index(
             leaf_checks += 1
             if not _authorized_ok(tid):
                 continue
-            m_stats: dict[str, int] = defaultdict(int)
-            f_env = dict(env)
-            if len(pnames) == 1 and pnames[0] not in f_env:
-                f_env[pnames[0]] = target_edges
-            elif target_var not in f_env:
-                f_env[target_var] = target_edges
-            ok_m = bool(eval_rel_expr(ct, f_env, nodes, stats=m_stats))
-            covered_eval_ops += max(1, sum(v for k, v in m_stats.items() if k != "hits"))
+            bvar = pnames[0] if (len(pnames) == 1 and pnames[0] not in env) else (target_var if target_var not in env else None)
+            f_env, f_memo = _get_env_and_memo(bvar)
+            stats_buf.clear()
+            ok_m = bool(_eval_rel(ct, f_env, nodes, f_memo, stats_buf))
+            shared_memo_hits += stats_buf.get("hits", 0)
+            covered_eval_ops += max(1, sum(v for k, v in stats_buf.items() if k != "hits"))
             if ok_m:
                 applicable.append(tid)
 
@@ -2358,14 +2479,12 @@ def query_prereq_index(
         leaf_checks += 1
         if not _authorized_ok(tid):
             continue
-        u_stats: dict[str, int] = defaultdict(int)
-        f_env = dict(env)
-        if len(pnames) == 1 and pnames[0] not in f_env:
-            f_env[pnames[0]] = target_edges
-        elif target_var not in f_env:
-            f_env[target_var] = target_edges
-        ok_u = bool(eval_rel_expr(ct, f_env, nodes, stats=u_stats))
-        uncovered_eval_ops += max(1, sum(v for k, v in u_stats.items() if k != "hits"))
+        bvar = pnames[0] if (len(pnames) == 1 and pnames[0] not in env) else (target_var if target_var not in env else None)
+        f_env, f_memo = _get_env_and_memo(bvar)
+        stats_buf.clear()
+        ok_u = bool(_eval_rel(ct, f_env, nodes, f_memo, stats_buf))
+        shared_memo_hits += stats_buf.get("hits", 0)
+        uncovered_eval_ops += max(1, sum(v for k, v in stats_buf.items() if k != "hits"))
         if ok_u:
             applicable.append(tid)
 
@@ -2382,6 +2501,7 @@ def query_prereq_index(
         "guard_eval_ops": guard_eval_ops,
         "covered_eval_ops": covered_eval_ops,
         "uncovered_eval_ops": uncovered_eval_ops,
+        "shared_memo_hits": shared_memo_hits,
     }
     if missing_bindings:
         res["missing_bindings"] = sorted(set(missing_bindings))
