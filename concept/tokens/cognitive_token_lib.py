@@ -48,12 +48,71 @@ class CognitiveToken:
         )
 
 
+class TrackedDict(dict):
+    """Lightweight dict subclass that notifies `on_change()` on mutating operations (Cycle 71)."""
+
+    def __init__(self, on_change: Any, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self._on_change = on_change
+
+    def __setitem__(self, key: Any, value: Any) -> None:
+        super().__setitem__(key, value)
+        self._on_change()
+
+    def __delitem__(self, key: Any) -> None:
+        super().__delitem__(key)
+        self._on_change()
+
+    def pop(self, key: Any, *args: Any) -> Any:
+        had = key in self
+        out = super().pop(key, *args)
+        if had:
+            self._on_change()
+        return out
+
+    def popitem(self) -> Any:
+        out = super().popitem()
+        self._on_change()
+        return out
+
+    def clear(self) -> None:
+        if self:
+            super().clear()
+            self._on_change()
+
+    def update(self, *args: Any, **kwargs: Any) -> None:
+        super().update(*args, **kwargs)
+        self._on_change()
+
+    def setdefault(self, key: Any, default: Any = None) -> Any:
+        had = key in self
+        out = super().setdefault(key, default)
+        if not had:
+            self._on_change()
+        return out
+
+    def __deepcopy__(self, memo: dict[int, Any]) -> "TrackedDict":
+        import copy
+        # Copy owner callback WITHOUT triggering `_on_change()` while owner state is half-copied.
+        cls = type(self)
+        new = cls.__new__(cls)
+        memo[id(self)] = new
+        for k, v in self.items():
+            dict.__setitem__(new, copy.deepcopy(k, memo), copy.deepcopy(v, memo))
+        new._on_change = copy.deepcopy(self._on_change, memo)
+        return new
+
+
 class CognitiveTokenLibrary:
     """Pure-JSON serializable library of acquired parameterized CognitiveTokens."""
 
     def __init__(self) -> None:
-        self.tokens: dict[str, CognitiveToken] = {}
+        self._rev: int = 0
+        self.tokens: dict[str, CognitiveToken] = TrackedDict(self.bump_rev)
         self.ledger = None
+
+    def bump_rev(self) -> None:
+        self._rev = getattr(self, "_rev", 0) + 1
 
     def register(self, token: CognitiveToken) -> bool:
         if token.immutable_id in self.tokens:

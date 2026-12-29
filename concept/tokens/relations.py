@@ -22,7 +22,94 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from concept.tokens.anti_unify import ExprNode as E
+from concept.tokens.cognitive_token_lib import TrackedDict
 from concept.tokens.recursive_library import decode, encode
+
+
+# ---------------------------------------------------------------------------
+# Cycle 71 — Minimal Pure-Python Tarski Proof Representation & Independent Verifier
+# (Promoted from Cycle 66 so production restore() and semantic indexing need ZERO benchmark imports!)
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class ProofStep:
+    rule: str
+    conclusion: E  # Always SUBSET(lhs, rhs)
+    refs: tuple[int, ...] = ()
+
+
+def verify_proof(premise: E, goal: E, steps: list[ProofStep]) -> tuple[bool, str]:
+    """Independent proof checker over general Tarski relation-algebra axioms.
+
+    Does NOT recognize any target theorem string! Checks every single step locally.
+    """
+    if not steps:
+        return False, "empty_proof"
+    proved: list[E] = []
+    for idx, st in enumerate(steps):
+        c = st.conclusion
+        if c.op != "SUBSET" or len(c.args) != 2:
+            return False, f"step_{idx}_not_subset"
+        l, r = c.args
+        if any(ref < 0 or ref >= idx for ref in st.refs):
+            return False, f"step_{idx}_circular_or_invalid_ref"
+        rl = st.rule
+        ok = False
+        if rl == "PREMISE":
+            ok = (c == premise and not st.refs)
+        elif rl == "REFL":
+            ok = (l == r and not st.refs)
+        elif rl == "ID_LE_TOP":
+            ok = (l == E("ID", ()) and r == E("TOP", ()))
+        elif rl == "ANY_LE_TOP":
+            ok = (r == E("TOP", ()))
+        elif rl == "EMPTY_LE_ANY":
+            ok = (l == E("EMPTY", ()))
+        elif rl == "COMP_EMPTY_L":
+            ok = (l.op == "COMP" and l.args[0] == E("EMPTY", ()) and r == E("EMPTY", ()))
+        elif rl == "COMP_EMPTY_R":
+            ok = (l.op == "COMP" and l.args[1] == E("EMPTY", ()) and r == E("EMPTY", ()))
+        elif rl == "CONV_EMPTY":
+            ok = (l == E("CONV", (E("EMPTY", ()),)) and r == E("EMPTY", ()))
+        elif rl == "COMP_ID_R_INTRO":
+            ok = (r.op == "COMP" and r.args[0] == l and r.args[1] == E("ID", ()))
+        elif rl == "COMP_ID_R_ELIM":
+            ok = (l.op == "COMP" and l.args[1] == E("ID", ()) and r == l.args[0])
+        elif rl == "COMP_ID_L_ELIM":
+            ok = (l.op == "COMP" and l.args[0] == E("ID", ()) and r == l.args[1])
+        elif rl == "COMP_ASSOC_L2R":
+            ok = (
+                l.op == "COMP" and l.args[0].op == "COMP"
+                and r == E("COMP", (l.args[0].args[0], E("COMP", (l.args[0].args[1], l.args[1]))))
+            )
+        elif rl == "COMP_ASSOC_R2L":
+            ok = (
+                l.op == "COMP" and l.args[1].op == "COMP"
+                and r == E("COMP", (E("COMP", (l.args[0], l.args[1].args[0])), l.args[1].args[1]))
+            )
+        elif rl == "TOP_IDEMP":
+            ok = (l == E("COMP", (E("TOP", ()), E("TOP", ()))) and r == E("TOP", ()))
+        elif rl == "TOP_ABSORB_L":
+            ok = (r == E("TOP", ()))
+        elif rl == "COMP_MONO" and len(st.refs) == 2:
+            p1, p2 = proved[st.refs[0]], proved[st.refs[1]]
+            ok = (l == E("COMP", (p1.args[0], p2.args[0])) and r == E("COMP", (p1.args[1], p2.args[1])))
+        elif rl == "CONV_MONO" and len(st.refs) == 1:
+            p1 = proved[st.refs[0]]
+            ok = (l == E("CONV", (p1.args[0],)) and r == E("CONV", (p1.args[1],)))
+        elif rl == "TRANS" and len(st.refs) == 2:
+            p1, p2 = proved[st.refs[0]], proved[st.refs[1]]
+            ok = (p1.args[1] == p2.args[0] and l == p1.args[0] and r == p2.args[1])
+        elif rl == "INTER_LE_L":
+            ok = (l.op == "INTER" and r == l.args[0])
+        elif rl == "INTER_LE_R":
+            ok = (l.op == "INTER" and r == l.args[1])
+        if not ok:
+            return False, f"step_{idx}_invalid_{rl}"
+        proved.append(c)
+    if proved[-1] != goal:
+        return False, "conclusion_mismatch"
+    return True, "verified"
 
 
 def eval_rel_expr(expr: E, env: dict[str, set[tuple[str, str]]], nodes: set[str],
@@ -493,15 +580,19 @@ class DependencyLedger:
     """
 
     def __init__(self) -> None:
+        self._rev: int = 0
         self.items: dict[str, str] = {}  # item_id -> "valid" | "contradicted" | "invalidated"
         self.discovery_edges: dict[str, set[str]] = defaultdict(set)  # src -> {dst}
         self.execution_edges: dict[str, set[str]] = defaultdict(set)  # caller -> {callee}
         # conclusion -> list of set(premise_ids) (multiple independent conjunctive justifications!)
         self.justifications: dict[str, list[set[str]]] = defaultdict(list)
         self.independent_evidence: dict[str, set[str]] = defaultdict(set)
-        self.scopes: dict[str, str] = {}
+        self.scopes: dict[str, str] = TrackedDict(self._bump_rev)
         self.proof_certs: list[dict[str, Any]] = []
         self._authority_lib: Any = None
+
+    def _bump_rev(self) -> None:
+        self._rev += 1
 
     def attach_library(self, lib: Any) -> None:
         """Bind a `CognitiveTokenLibrary` as the synchronized runtime execution view."""
@@ -513,22 +604,30 @@ class DependencyLedger:
         """Push authoritative ledger status into `lib.tokens[*].epistemic_status` (never reviving refuted)."""
         if lib is None:
             return
+        changed = False
         for iid, st in self.items.items():
             tok = lib.tokens.get(iid)
             if tok is None:
                 continue
+            prev_st = tok.epistemic_status
             if st == "contradicted":
                 tok.epistemic_status = "refuted" if tok.epistemic_status == "refuted" else "contradicted"
             elif st == "invalidated":
                 tok.epistemic_status = "invalidated"
             elif st == "valid" and tok.epistemic_status in ("contradicted", "invalidated"):
                 tok.epistemic_status = "validated"
+            if tok.epistemic_status != prev_st:
+                changed = True
+        if changed and hasattr(lib, "bump_rev"):
+            lib.bump_rev()
 
     def register(self, item_id: str, status: str = "valid") -> None:
         if self.items.get(item_id) in ("contradicted", "invalidated") and status == "valid":
             return
         previous = self.items.get(item_id)
         self.items[item_id] = status
+        if previous != status:
+            self._bump_rev()
         if self._authority_lib is not None and (previous or status != "valid"):
             self.sync_to_lib(self._authority_lib)
 
@@ -629,6 +728,8 @@ class DependencyLedger:
 
         if self._authority_lib is not None:
             self.sync_to_lib(self._authority_lib)
+        if contradicted_ids or invalidated or revalidated:
+            self._bump_rev()
 
         unaffected = sorted(
             iid for iid, st in self.items.items()
@@ -654,52 +755,132 @@ class DependencyLedger:
 
     def revalidate(self, item_id: str | None = None) -> dict[str, list[str]]:
         """Restore `item_id` (if given) from contradicted state and recompute well-founded support."""
+        restored = False
         if item_id is not None and item_id in self.items and self.items[item_id] == "contradicted":
             self.items[item_id] = "valid"
+            restored = True
             if self._authority_lib and item_id in self._authority_lib.tokens:
                 self._authority_lib.tokens[item_id].epistemic_status = "validated"
+                if hasattr(self._authority_lib, "bump_rev"):
+                    self._authority_lib.bump_rev()
+        if restored:
+            self._bump_rev()
         return self._apply_grounding([])
 
-    def record_proof_cert(self, premise_id: str, goal: E, steps: list[Any], verify_fn: Any) -> bool:
-        """Verify and retain a proof certificate inside the authoritative ledger (v32 persisted)."""
+    def record_proof_cert(
+        self,
+        premise_id: str,
+        goal: E,
+        steps: list[Any],
+        verify_fn: Any,
+        *,
+        scope: str | None = None,
+        proof_deps: tuple[str, ...] = (),
+    ) -> bool:
+        """Verify and retain a rich proof certificate inside the authoritative ledger (v32 persisted).
+
+        Separates: (1) mathematical implication validity, (2) premise availability,
+        (3) premise authorization (`lib.authorized`), and (4) scope validity.
+        """
         if self._authority_lib is None or premise_id not in self._authority_lib.tokens:
             return False
-        prem_expr = canon_rel_expr(self._authority_lib.tokens[premise_id].template)
+        tok = self._authority_lib.tokens[premise_id]
+        tok_scope = self.scopes.get(premise_id, "")
+        cert_scope = tok_scope if scope is None else scope
+        if cert_scope != tok_scope:
+            return False
+        # Require all declared proof dependencies to exist
+        if any(d not in self._authority_lib.tokens for d in proof_deps):
+            return False
+        orig_prem = tok.template
+        prem_expr = canon_rel_expr(orig_prem)
         goal_c = canon_rel_expr(goal)
         ok, _ = verify_fn(prem_expr, goal_c, steps)
         if not ok:
             return False
         cert = {
             "premise_id": premise_id,
+            "orig_premise": encode(orig_prem),
+            "canon_premise": encode(prem_expr),
+            "orig_goal": encode(goal),
             "goal": encode(goal_c),
+            "param_names": list(tok.param_names),
+            "scope": cert_scope,
+            "proof_deps": list(proof_deps),
             "steps": [{"rule": s.rule, "conclusion": encode(s.conclusion), "refs": list(s.refs)} for s in steps],
+            "status": "verified" if self._authority_lib.authorized(premise_id) else "valid_math_unauthorized",
         }
         self.proof_certs = [c for c in self.proof_certs if not (c["premise_id"] == premise_id and c["goal"] == cert["goal"])]
         self.proof_certs.append(cert)
+        self._bump_rev()
         return True
 
     def verify_proof_certs(self, verify_fn: Any, step_cls: Any) -> dict[str, list[str]]:
-        """Re-verify every retained proof certificate on restore; drop any tampered/corrupted certs!"""
-        valid: list[dict[str, Any]] = []
+        """Re-verify every retained proof certificate on restore or on demand.
+
+        - Mathematically invalid / tampered / mismatched-premise / wrong-param / missing-dep certs
+          are permanently DROPPED from `self.proof_certs`.
+        - Mathematically valid certs whose premise is currently unauthorized/contradicted are NOT
+          executed as active guards (`valid_math_unauthorized`, also listed in `dropped` for audit).
+        """
+        retained: list[dict[str, Any]] = []
+        valid_premises: list[str] = []
+        math_valid_unauth: list[str] = []
         dropped: list[str] = []
+        prev_sig = [(c.get("premise_id"), c.get("status")) for c in self.proof_certs]
         for c in self.proof_certs:
             pid = c.get("premise_id")
-            if self._authority_lib is None or pid not in self._authority_lib.tokens or not self._authority_lib.authorized(pid):
+            if self._authority_lib is None or pid not in self._authority_lib.tokens:
+                dropped.append(str(pid))
+                continue
+            tok = self._authority_lib.tokens[pid]
+            tok_scope = self.scopes.get(pid, "")
+            cert_scope = c.get("scope", tok_scope)
+            if cert_scope != tok_scope:
+                dropped.append(str(pid))
+                continue
+            if "param_names" in c and tuple(c["param_names"]) != tuple(tok.param_names):
+                dropped.append(str(pid))
+                continue
+            pdeps = tuple(c.get("proof_deps", ()))
+            if any(d not in self._authority_lib.tokens or not self._authority_lib.authorized(d) for d in pdeps):
                 dropped.append(str(pid))
                 continue
             try:
-                prem_expr = canon_rel_expr(self._authority_lib.tokens[pid].template)
+                prem_expr = canon_rel_expr(tok.template)
+                # Ensure stored premise matches live token template (prevents premise-swap attacks!)
+                if "canon_premise" in c and decode(c["canon_premise"]) != prem_expr:
+                    dropped.append(str(pid))
+                    continue
+                if "orig_premise" in c and decode(c["orig_premise"]) != tok.template:
+                    dropped.append(str(pid))
+                    continue
                 goal_expr = decode(c["goal"])
                 steps = [step_cls(s["rule"], decode(s["conclusion"]), tuple(s["refs"])) for s in c["steps"]]
                 ok, _ = verify_fn(prem_expr, goal_expr, steps)
             except Exception:
                 ok = False
-            if ok:
-                valid.append(c)
-            else:
+            if not ok:
                 dropped.append(str(pid))
-        self.proof_certs = valid
-        return {"valid_premises": [c["premise_id"] for c in valid], "dropped": dropped}
+                continue
+            if not self._authority_lib.authorized(pid):
+                c = {**c, "status": "valid_math_unauthorized"}
+                retained.append(c)
+                math_valid_unauth.append(str(pid))
+                dropped.append(str(pid))
+                continue
+            c = {**c, "status": "verified"}
+            retained.append(c)
+            valid_premises.append(str(pid))
+        self.proof_certs = retained
+        new_sig = [(c.get("premise_id"), c.get("status")) for c in self.proof_certs]
+        if new_sig != prev_sig:
+            self._bump_rev()
+        return {
+            "valid_premises": valid_premises,
+            "mathematically_valid_unauthorized": math_valid_unauth,
+            "dropped": dropped,
+        }
 
     def to_dict(self) -> dict[str, Any]:
         out: dict[str, Any] = {
@@ -718,7 +899,7 @@ class DependencyLedger:
     def from_dict(cls, data: dict[str, Any]) -> "DependencyLedger":
         dl = cls()
         dl.items = dict(data.get("items", {}))
-        dl.scopes = dict(data.get("scopes", {}))
+        dl.scopes = TrackedDict(dl._bump_rev, data.get("scopes", {}))
         dl.proof_certs = list(data.get("proof_certs", ()))
         for k, v in data.get("discovery_edges", {}).items():
             dl.discovery_edges[k] = set(v)
@@ -834,7 +1015,8 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
                 learner.dep_ledger.register(tid)
                 for dep in references(token.template):
                     learner.dep_ledger.record_execution_dep(tid, dep)
-    learner.dep_ledger.attach_library(learner.graph.lib)
+    if learner.graph.lib.ledger is not learner.dep_ledger or learner.dep_ledger._authority_lib is not learner.graph.lib:
+        learner.dep_ledger.attach_library(learner.graph.lib)
 
     scope = req.get("scope", "")
     if not isinstance(scope, str):
@@ -1148,9 +1330,10 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
             return {"status": "resolved_by_reuse", "token_id": refs[0], "expr": expr.pretty(), "work": work.spent()}
         return {"status": "rejected", "reason": "promotion_declined", "expr": expr.pretty(), "work": work.spent()}
 
-    # 4. Derived prerequisite-indexed selection over actual authorized `CognitiveToken`s (Cycle 69-70)
+    # 4. Derived prerequisite-indexed selection over actual authorized `CognitiveToken`s (Cycle 69-71)
     if req.get("mode") == "select_applicable" or ("target_edges" in req and "env" in req and "nodes" in req):
-        idx = get_cached_prereq_index(learner, scope=scope)
+        use_fp = bool(req.get("use_fingerprint_validation", False))
+        idx = get_cached_prereq_index(learner, scope=scope, use_fingerprint=use_fp)
         return query_prereq_index(
             idx,
             learner.graph.lib,
@@ -1161,6 +1344,7 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
             ledger=learner.dep_ledger,
             scope=scope,
             use_guards=req.get("use_guards", True),
+            goal=req.get("goal"),
         )
 
     return {"status": "unknown", "reason": "unrecognized_requirement"}
@@ -1202,31 +1386,110 @@ def _prereq_index_fingerprint(graph: Any, scope: str) -> tuple[Any, ...]:
     return (scope, tuple(items))
 
 
-def get_cached_prereq_index(learner: Any, *, scope: str = "") -> dict[str, Any]:
-    """Reuse derived `build_prereq_index()` when authoritative relation state has not changed."""
-    fp = _prereq_index_fingerprint(learner.graph, scope)
+def _prereq_index_rev_key(learner: Any, scope: str) -> tuple[Any, ...]:
+    """O(1) revision-gated cache key using existing authoritative mutation counters (Cycle 71)."""
+    lib = learner.graph.lib
+    ledger = getattr(learner, "dep_ledger", None)
+    return (
+        scope,
+        getattr(lib, "_rev", -1),
+        getattr(ledger, "_rev", -1) if ledger is not None else -1,
+        getattr(learner.graph, "_domains_rev", -1),
+    )
+
+
+def get_cached_prereq_index(learner: Any, *, scope: str = "", use_fingerprint: bool = False) -> dict[str, Any]:
+    """Reuse derived `build_prereq_index()` in O(1) via authoritative mutation counters.
+
+    Pass `use_fingerprint=True` strictly for Cycle 70 O(N) ablation comparisons.
+    """
+    key = _prereq_index_fingerprint(learner.graph, scope) if use_fingerprint else _prereq_index_rev_key(learner, scope)
     cache = getattr(learner, "_prereq_index_cache", None)
     if cache is None:
         cache = {}
         learner._prereq_index_cache = cache
-    hit = cache.get(scope)
-    if hit is not None and hit[0] == fp:
+    cache_slot = (scope, use_fingerprint)
+    hit = cache.get(cache_slot)
+    if hit is not None and hit[0] == key:
         return hit[1]
     idx = build_prereq_index(learner.graph, scope=scope)
-    cache[scope] = (fp, idx)
+    cache[cache_slot] = (key, idx)
     return idx
 
 
-def build_prereq_index(graph: Any, *, scope: str = "") -> dict[str, Any]:
-    """Automatically derive common guards + prefix trie + general fallback directly from `graph.lib` ASTs.
+def _build_semantic_groups(
+    all_candidates: list[tuple[str, E, tuple[str, ...]]],
+    lib: Any,
+    ledger: Any,
+    scope: str,
+) -> tuple[list[dict[str, Any]], set[str], dict[str, set[E]]]:
+    """Automatically derive disjoint semantic guard groups from verified retained `proof_certs`!
 
-    Cycle 70 fix: NEVER silently drop authorized relational predicates whose LHS is not a bare `REL(X)`
-    (e.g. `SUBSET(COMP(R,R), R)`, `SUBSET(COMP(TOP,R), R)`, `SUBSET(CONV(R), R)`). Unsupported optimization
-    shapes go cleanly into `fallback_full` with their own exact parameter bindings!
+    ZERO hardcoded `TRANS` group: groups are formed strictly from retained verified implications.
+    Also returns `(groups, grouped_tids, implies_map)` where `implies_map[tid] = {canon_goal, ...}`
+    covers ALL authorized relation tokens for goal-relevance separation.
+    """
+    implies_map: dict[str, set[E]] = defaultdict(set)
+    if ledger is None or not getattr(ledger, "proof_certs", None):
+        return [], set(), implies_map
+
+    cand_by_tid = {tid: (tid, ct, pnames) for tid, ct, pnames in all_candidates}
+    by_goal_var: dict[tuple[E, str], list[str]] = defaultdict(list)
+
+    for c in ledger.proof_certs:
+        if c.get("status", "verified") != "verified":
+            continue
+        pid = c.get("premise_id")
+        if pid not in cand_by_tid or not lib.authorized(pid):
+            continue
+        if c.get("scope", "") != scope or ledger.scopes.get(pid, "") != scope:
+            continue
+        pdeps = tuple(c.get("proof_deps", ()))
+        if any(d not in lib.tokens or not lib.authorized(d) for d in pdeps):
+            continue
+        try:
+            goal_c = canon_rel_expr(decode(c["goal"]))
+            _, ct, pnames = cand_by_tid[pid]
+            if "canon_premise" in c and canon_rel_expr(decode(c["canon_premise"])) != ct:
+                continue
+        except Exception:
+            continue
+        implies_map[pid].add(goal_c)
+        if len(pnames) == 1:
+            gvar = pnames[0]
+            if pid not in by_goal_var[(goal_c, gvar)]:
+                by_goal_var[(goal_c, gvar)].append(pid)
+
+    # Greedily select largest disjoint semantic groups (min 2 members), smallest goal AST on ties
+    used: set[str] = set()
+    groups: list[dict[str, Any]] = []
+    ranked = sorted(
+        by_goal_var.items(),
+        key=lambda kv: (-len(kv[1]), len(kv[0][0].pretty()), kv[0][0].pretty()),
+    )
+    for (goal_c, gvar), tids in ranked:
+        avail = [t for t in tids if t not in used]
+        if len(avail) >= 2:
+            groups.append({
+                "goal": goal_c,
+                "goal_var": gvar,
+                "members": [cand_by_tid[t] for t in avail],
+            })
+            used.update(avail)
+
+    return groups, used, implies_map
+
+
+def build_prereq_index(graph: Any, *, scope: str = "") -> dict[str, Any]:
+    """Automatically derive common guards + prefix trie + proof-backed semantic groups + fallback.
+
+    Cycle 70-71: NEVER silently drop authorized relational predicates; derive semantic guard groups
+    automatically from verified `ledger.proof_certs` (ZERO hardcoded `TRANS`!).
     """
     memo: dict[E, E] = {}
     chain_entries: list[tuple[str, str, list[E]]] = []  # (tid, lhs_var, conjuncts)
     fallback_full: list[tuple[str, E, tuple[str, ...]]] = []  # (tid, canon_template, param_names)
+    all_auth_rel: list[tuple[str, E, tuple[str, ...]]] = []
     ledger = getattr(graph.lib, "ledger", None)
     for tid, tok in sorted(graph.lib.tokens.items()):
         if graph.domains.get(tid) != "relation":
@@ -1236,18 +1499,33 @@ def build_prereq_index(graph: Any, *, scope: str = "") -> dict[str, Any]:
         if ledger is not None and ledger.scopes.get(tid, "") != scope:
             continue
         ct = canon_rel_expr(tok.template, memo)
+        all_auth_rel.append((tid, ct, tok.param_names))
         if ct.op == "SUBSET" and ct.args[0].op == "REL":
             conjs = _extract_conjuncts(ct.args[1])
             chain_entries.append((tid, ct.args[0].args[0], conjs))
         else:
             fallback_full.append((tid, ct, tok.param_names))
 
-    total_count = len(chain_entries) + len(fallback_full)
+    total_count = len(all_auth_rel)
     if not total_count:
-        return {"common_guards": [], "trie": {}, "fallback": [], "fallback_full": [], "token_count": 0, "lhs_var": "X"}
+        return {
+            "common_guards": [], "trie": {}, "fallback": [], "fallback_full": [],
+            "semantic_groups": [], "uncovered_fallback_full": [], "implies_map": {},
+            "token_count": 0, "lhs_var": "X",
+        }
+
+    # Build proof-backed semantic groups over ALL authorized relation tokens (incl. bare REL(R)
+    # predicates like empty/corefl when they carry verified proof certificates!)
+    sem_groups, grouped_tids, implies_map = _build_semantic_groups(all_auth_rel, graph.lib, ledger, scope)
+    chain_entries = [e for e in chain_entries if e[0] not in grouped_tids]
+    uncovered_fb = [e for e in fallback_full if e[0] not in grouped_tids]
 
     if not chain_entries:
-        return {"common_guards": [], "trie": {}, "fallback": [], "fallback_full": fallback_full, "token_count": total_count, "lhs_var": "R"}
+        return {
+            "common_guards": [], "trie": {}, "fallback": [], "fallback_full": fallback_full,
+            "semantic_groups": sem_groups, "uncovered_fallback_full": uncovered_fb, "implies_map": implies_map,
+            "token_count": total_count, "lhs_var": "R",
+        }
 
     # Only derive common guards across `chain_entries` sharing the same lhs_var!
     lhs_var = chain_entries[0][1]
@@ -1281,6 +1559,9 @@ def build_prereq_index(graph: Any, *, scope: str = "") -> dict[str, Any]:
         "trie": trie,
         "fallback": fallback,
         "fallback_full": fallback_full,
+        "semantic_groups": sem_groups,
+        "uncovered_fallback_full": uncovered_fb,
+        "implies_map": implies_map,
         "token_count": total_count,
         "lhs_var": lhs_var,
     }
@@ -1297,15 +1578,36 @@ def query_prereq_index(
     ledger: Any = None,
     scope: str = "",
     use_guards: bool = True,
+    goal: E | None = None,
 ) -> dict[str, Any]:
-    """Multi-source, authorization-checked progressive query over a derived prerequisite index."""
+    """Multi-source, authorization-checked progressive query over a derived prerequisite index.
+
+    Cycle 71 additions:
+      - Evaluates proof-derived `semantic_groups` automatically (zero hardcoded `TRANS`), tracking
+        actual `guard_rejected_groups`, `semantic_excluded_count`, and isolated marginal op counts.
+      - When `goal` is supplied, separates `relevant` from `applicable_but_irrelevant` without
+        dropping full `applicable` parity.
+    """
     if not index["token_count"]:
-        return {"applicable": [], "vacuous": not target_edges, "guard_checks": 0, "step_evals": 0, "leaf_checks": 0, "auth_checks": 0}
+        out0: dict[str, Any] = {
+            "applicable": [], "vacuous": not target_edges,
+            "guard_checks": 0, "step_evals": 0, "leaf_checks": 0, "auth_checks": 0,
+            "semantic_excluded_count": 0, "guard_rejected_groups": [],
+        }
+        if goal is not None:
+            out0["relevant"] = []
+            out0["applicable_but_irrelevant"] = []
+        return out0
 
     guard_checks = 0
     step_evals = 0
     leaf_checks = 0
     auth_checks = 0
+    semantic_excluded_count = 0
+    guard_rejected_groups: list[str] = []
+    guard_eval_ops = 0
+    covered_eval_ops = 0
+    uncovered_eval_ops = 0
     lhs_var = index["lhs_var"]
     full_env = {**env, lhs_var: target_edges}
     if target_var != lhs_var:
@@ -1317,6 +1619,7 @@ def query_prereq_index(
     if use_guards and common_guards:
         for g in common_guards:
             guard_checks += 1
+            guard_eval_ops += 1
             g_pred = E("SUBSET", (E("REL", (lhs_var,)), g))
             if not eval_rel_expr(g_pred, full_env, nodes):
                 trie_rejected_by_guard = g_pred.pretty()
@@ -1358,9 +1661,8 @@ def query_prereq_index(
     applicable: list[str] = []
     # Track ALL (src, dst) pairs in target_edges — fixes Cycle 68's single-start-node defect!
     pairs = tuple(sorted(target_edges, key=lambda p: (repr(p[0]), repr(p[1]))))
-    # Initialize reachability state per distinct pair: start -> current reachable set
     init_state = {p[0]: {p[0]} for p in pairs}
-    # Check non-identity target destinations explicitly at leaves!
+
     def _check_node(node: dict[str, Any], state: dict[Any, set[Any]]) -> None:
         nonlocal step_evals, leaf_checks
         tids = node.get("__tids__")
@@ -1411,27 +1713,95 @@ def query_prereq_index(
         if all(eval_rel_expr(E("SUBSET", (E("REL", (own_lv,)), c)), fb_env, nodes) for c in rem):
             applicable.append(tid)
 
-    # Check general relational predicates (e.g. SUBSET(COMP(R,R), R), SUBSET(CONV(R), R), etc.)
-    for tid, ct, pnames in index.get("fallback_full", ()):
-        leaf_checks += 1
-        if not _authorized_ok(tid):
-            continue
+    # 2. Check proof-derived semantic guard groups (Cycle 71 — ZERO hardcoded TRANS!)
+    def _eval_member(tid: str, ct: E, pnames: tuple[str, ...]) -> bool:
         f_env = dict(env)
         if len(pnames) == 1 and pnames[0] not in f_env:
             f_env[pnames[0]] = target_edges
         elif target_var not in f_env:
             f_env[target_var] = target_edges
-        if eval_rel_expr(ct, f_env, nodes):
+        return bool(eval_rel_expr(ct, f_env, nodes))
+
+    sem_groups = index.get("semantic_groups", ())
+    uncovered_fb = index.get("uncovered_fallback_full", index.get("fallback_full", ()))
+
+    for grp in sem_groups:
+        g_expr: E = grp["goal"]
+        g_var: str = grp["goal_var"]
+        members = grp["members"]
+        if use_guards:
+            guard_checks += 1
+            g_stats: dict[str, int] = defaultdict(int)
+            g_env = dict(env)
+            if g_var not in g_env:
+                g_env[g_var] = target_edges
+            g_ok = bool(eval_rel_expr(g_expr, g_env, nodes, stats=g_stats))
+            guard_eval_ops += max(1, sum(v for k, v in g_stats.items() if k != "hits"))
+            if not g_ok:
+                guard_rejected_groups.append(g_expr.pretty())
+                semantic_excluded_count += len(members)
+                continue
+        for tid, ct, pnames in members:
+            leaf_checks += 1
+            if not _authorized_ok(tid):
+                continue
+            m_stats: dict[str, int] = defaultdict(int)
+            f_env = dict(env)
+            if len(pnames) == 1 and pnames[0] not in f_env:
+                f_env[pnames[0]] = target_edges
+            elif target_var not in f_env:
+                f_env[target_var] = target_edges
+            ok_m = bool(eval_rel_expr(ct, f_env, nodes, stats=m_stats))
+            covered_eval_ops += max(1, sum(v for k, v in m_stats.items() if k != "hits"))
+            if ok_m:
+                applicable.append(tid)
+
+    # 3. Always evaluate uncovered general relational predicates (e.g. sym, func, unrelated!)
+    for tid, ct, pnames in uncovered_fb:
+        leaf_checks += 1
+        if not _authorized_ok(tid):
+            continue
+        u_stats: dict[str, int] = defaultdict(int)
+        f_env = dict(env)
+        if len(pnames) == 1 and pnames[0] not in f_env:
+            f_env[pnames[0]] = target_edges
+        elif target_var not in f_env:
+            f_env[target_var] = target_edges
+        ok_u = bool(eval_rel_expr(ct, f_env, nodes, stats=u_stats))
+        uncovered_eval_ops += max(1, sum(v for k, v in u_stats.items() if k != "hits"))
+        if ok_u:
             applicable.append(tid)
 
-    res = {
-        "applicable": sorted(applicable),
+    applicable_sorted = sorted(applicable)
+    res: dict[str, Any] = {
+        "applicable": applicable_sorted,
         "vacuous": not target_edges,
         "guard_checks": guard_checks,
         "step_evals": step_evals,
         "leaf_checks": leaf_checks,
         "auth_checks": auth_checks,
+        "semantic_excluded_count": semantic_excluded_count,
+        "guard_rejected_groups": guard_rejected_groups,
+        "guard_eval_ops": guard_eval_ops,
+        "covered_eval_ops": covered_eval_ops,
+        "uncovered_eval_ops": uncovered_eval_ops,
     }
     if trie_rejected_by_guard is not None:
         res["rejected_by_guard"] = trie_rejected_by_guard
+
+    # 4. Separate goal relevance from predicate applicability when caller supplies `goal` (Cycle 71)
+    if goal is not None:
+        goal_c = canon_rel_expr(goal)
+        implies_map = index.get("implies_map", {})
+        relevant = []
+        irrelevant = []
+        for tid in applicable_sorted:
+            tok = lib.tokens.get(tid)
+            if tok is not None and (canon_rel_expr(tok.template) == goal_c or goal_c in implies_map.get(tid, ())):
+                relevant.append(tid)
+            else:
+                irrelevant.append(tid)
+        res["relevant"] = relevant
+        res["applicable_but_irrelevant"] = irrelevant
+
     return res

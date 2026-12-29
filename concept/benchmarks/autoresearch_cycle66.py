@@ -17,7 +17,7 @@ from time import perf_counter
 from concept.tokens.anti_unify import ExprNode as E
 from concept.tokens.cognitive_token_lib import CognitiveToken
 from concept.tokens.constructive_reasoner import ConsolidatingLearner
-from concept.tokens.relations import DependencyLedger, eval_rel_expr, rel_tokens_in_lib
+from concept.tokens.relations import DependencyLedger, ProofStep, eval_rel_expr, rel_tokens_in_lib, verify_proof
 
 
 def _ast_size(e: E) -> int:
@@ -240,89 +240,8 @@ def run_generic_property_synthesis_experiment() -> dict:
 
 # ---------------------------------------------------------------------------
 # Phase V — Minimal General Proof Mechanism + Independent Proof Checker
+# (ProofStep and verify_proof promoted to concept.tokens.relations in Cycle 71)
 # ---------------------------------------------------------------------------
-
-@dataclass(frozen=True)
-class ProofStep:
-    rule: str
-    conclusion: E  # Always SUBSET(lhs, rhs)
-    refs: tuple[int, ...] = ()
-
-
-def verify_proof(premise: E, goal: E, steps: list[ProofStep]) -> tuple[bool, str]:
-    """Independent proof checker over general Tarski relation-algebra axioms.
-
-    Does NOT recognize any target theorem string! Checks every single step locally.
-    """
-    if not steps:
-        return False, "empty_proof"
-    proved: list[E] = []
-    for idx, st in enumerate(steps):
-        c = st.conclusion
-        if c.op != "SUBSET" or len(c.args) != 2:
-            return False, f"step_{idx}_not_subset"
-        l, r = c.args
-        # Validate refs strictly precede current step (prevents circular proofs!)
-        if any(ref < 0 or ref >= idx for ref in st.refs):
-            return False, f"step_{idx}_circular_or_invalid_ref"
-        rl = st.rule
-        ok = False
-        if rl == "PREMISE":
-            ok = (c == premise and not st.refs)
-        elif rl == "REFL":
-            ok = (l == r and not st.refs)
-        elif rl == "ID_LE_TOP":
-            ok = (l == E("ID", ()) and r == E("TOP", ()))
-        elif rl == "ANY_LE_TOP":
-            ok = (r == E("TOP", ()))
-        elif rl == "EMPTY_LE_ANY":
-            ok = (l == E("EMPTY", ()))
-        elif rl == "COMP_EMPTY_L":
-            ok = (l.op == "COMP" and l.args[0] == E("EMPTY", ()) and r == E("EMPTY", ()))
-        elif rl == "COMP_EMPTY_R":
-            ok = (l.op == "COMP" and l.args[1] == E("EMPTY", ()) and r == E("EMPTY", ()))
-        elif rl == "CONV_EMPTY":
-            ok = (l == E("CONV", (E("EMPTY", ()),)) and r == E("EMPTY", ()))
-        elif rl == "COMP_ID_R_INTRO":
-            ok = (r.op == "COMP" and r.args[0] == l and r.args[1] == E("ID", ()))
-        elif rl == "COMP_ID_R_ELIM":
-            ok = (l.op == "COMP" and l.args[1] == E("ID", ()) and r == l.args[0])
-        elif rl == "COMP_ID_L_ELIM":
-            ok = (l.op == "COMP" and l.args[0] == E("ID", ()) and r == l.args[1])
-        elif rl == "COMP_ASSOC_L2R":
-            ok = (
-                l.op == "COMP" and l.args[0].op == "COMP"
-                and r == E("COMP", (l.args[0].args[0], E("COMP", (l.args[0].args[1], l.args[1]))))
-            )
-        elif rl == "COMP_ASSOC_R2L":
-            ok = (
-                l.op == "COMP" and l.args[1].op == "COMP"
-                and r == E("COMP", (E("COMP", (l.args[0], l.args[1].args[0])), l.args[1].args[1]))
-            )
-        elif rl == "TOP_IDEMP":
-            ok = (l == E("COMP", (E("TOP", ()), E("TOP", ()))) and r == E("TOP", ()))
-        elif rl == "TOP_ABSORB_L":
-            # X o TOP <= TOP (covered by ANY_LE_TOP, explicit helper for clarity)
-            ok = (r == E("TOP", ()))
-        elif rl == "COMP_MONO" and len(st.refs) == 2:
-            p1, p2 = proved[st.refs[0]], proved[st.refs[1]]
-            ok = (l == E("COMP", (p1.args[0], p2.args[0])) and r == E("COMP", (p1.args[1], p2.args[1])))
-        elif rl == "CONV_MONO" and len(st.refs) == 1:
-            p1 = proved[st.refs[0]]
-            ok = (l == E("CONV", (p1.args[0],)) and r == E("CONV", (p1.args[1],)))
-        elif rl == "TRANS" and len(st.refs) == 2:
-            p1, p2 = proved[st.refs[0]], proved[st.refs[1]]
-            ok = (p1.args[1] == p2.args[0] and l == p1.args[0] and r == p2.args[1])
-        elif rl == "INTER_LE_L":
-            ok = (l.op == "INTER" and r == l.args[0])
-        elif rl == "INTER_LE_R":
-            ok = (l.op == "INTER" and r == l.args[1])
-        if not ok:
-            return False, f"step_{idx}_invalid_{rl}"
-        proved.append(c)
-    if proved[-1] != goal:
-        return False, "conclusion_mismatch"
-    return True, "verified"
 
 
 def derive_implication_proof(premise: E, goal: E) -> list[ProofStep] | None:

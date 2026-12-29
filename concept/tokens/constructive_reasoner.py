@@ -637,6 +637,10 @@ class ConsolidatingLearner:
                         raise ValueError("invalid_restored_dependencies")
                     ledger.attach_library(learner.graph.lib)
                     ledger.revalidate()
+                    # Cycle 71: automatically re-verify any retained proof certificates on ordinary restore!
+                    if ledger.proof_certs:
+                        from concept.tokens.relations import ProofStep, verify_proof
+                        ledger.verify_proof_certs(verify_proof, ProofStep)
                 # Migrate any legacy Cycle 60 rel_store properties into shared graph.lib as domain="relation"
                 if learner.rel_store is not None:
                     from concept.tokens.relations import sync_rel_store_to_lib

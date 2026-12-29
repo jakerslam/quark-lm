@@ -11,7 +11,7 @@ from pathlib import Path
 import time
 
 from concept.tokens.anti_unify import ExprNode as E, ParamVar as P, ast_node_count, execute_expr
-from concept.tokens.cognitive_token_lib import CognitiveToken, CognitiveTokenLibrary
+from concept.tokens.cognitive_token_lib import CognitiveToken, CognitiveTokenLibrary, TrackedDict
 from concept.tokens.abstraction import generalize, match, normalize_linear, structure
 from concept.quantitative.engine import eval_math_expr, MathError
 
@@ -174,15 +174,19 @@ class RecursiveLibrary:
     """Shared implementations retain separate source identities and a reversible journal."""
 
     def __init__(self):
+        self._domains_rev: int = 0
         self.lib = CognitiveTokenLibrary()
         self.sources: dict[str, Source] = {}
-        self.domains: dict[str, str] = {}
+        self.domains: dict[str, str] = TrackedDict(self._bump_domains_rev)
         self.journal: list[dict] = []
         self.events: list[dict] = []
         # Cycle 31.1: exact content-keyed runtime hash-consing pool (zero truncated hashes)
         self._node_pool: dict[tuple, E] = {}
         # Cycle 32: explicit acquisition chronology independent of dict serialization order
         self.acquisition_order: list[str] = []
+
+    def _bump_domains_rev(self) -> None:
+        self._domains_rev += 1
 
     def record_acquisition(self, tid: str) -> None:
         if tid in self.acquisition_order:
