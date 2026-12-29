@@ -2816,13 +2816,40 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertTrue(g23["passed_gate2_and_3"])
         self.assertTrue(g23["targets_semantically_distinct"])
         self.assertTrue(g23["all_distinct_ids"])
-        self.assertEqual(g23["final_tokens"], 12)
+        # Cycle 77 canonical dedup rightfully reuses `tok:b:dense` on Gen 3 (`dense & r3 -> dense`): 11 unique tokens!
+        self.assertEqual(g23["final_tokens"], 11)
         self.assertGreater(g23["final_certs"], 0)
         self.assertGreater(g23["generations"][1]["pruned"], 0)
 
         # Gate 4: Causal ablations (`no_pruning`, `no_discovery`, `no_promotion`)
         g4 = run_gate4_causal_ablations()
         self.assertTrue(g4["passed_gate4"])
+
+    def test_autoresearch_cycle77_self_regulation(self) -> None:
+        from concept.benchmarks.autoresearch_cycle77 import (
+            run_gate1_failed_proof_memory,
+            run_gate2_library_growth_and_dedup,
+            run_gate3_and_4_investment_and_orientation,
+        )
+
+        # Gate 1: Persistent failed-proof memory, subprocess persistence & selective reconsideration
+        g1 = run_gate1_failed_proof_memory()
+        self.assertTrue(g1["passed_gate1"])
+        self.assertEqual(sum(g1["cycle77_calls_8_repeats"][2:]), 0)
+        self.assertEqual(g1["subprocess_4_repeats"][-1]["calls"], 0)
+        self.assertTrue(g1["unrel_kept_skips"])
+        self.assertTrue(g1["budget_boost_reconsidered"])
+        self.assertTrue(g1["corrupt_record_dropped"])
+
+        # Gate 2: Positive-obs prefilter cuts exams dramatically & canonical dedup reuses tok:b:dense
+        g2 = run_gate2_library_growth_and_dedup()
+        self.assertTrue(g2["passed_gate2"])
+        self.assertTrue(g2["dedup_reused_tok_b_dense"])
+
+        # Gate 3 & 4: Selective investment cuts prover calls & converse orientation discovered
+        g34 = run_gate3_and_4_investment_and_orientation()
+        self.assertTrue(g34["passed_gate3_and_4"])
+        self.assertTrue(g34["converse_orientation_discovered"])
 
 
 if __name__ == "__main__":

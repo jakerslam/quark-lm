@@ -190,6 +190,13 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Explicit epistemic outcomes & real promotion inside ordinary `resolve()`:** `_synthesize_conjunction_guided()` fixes negative bitmask checking (`(m & full_pos_mask) == full_pos_mask and (m >> n_pos) == 0`), labels `empirically_supported` vs. `audit_verified_empirical` explicitly, promotes synthesized same-LHS `SUBSET(R, INTER(...))` tokens directly into `graph.lib` + `dep_ledger` (`promote=True`), and optionally triggers bounded post-promotion discovery (`discover_after_promote=True`). `discover_semantic_prerequisites()` reports explicit `verified` / `budget_exhausted` / `unresolved` status.
 - **Closed 3-generation fresh-process v32 loop:** Three consecutive fresh Python interpreters restored strictly from v32 JSON promoted 3 distinct tokens (`9 → 12`), grew verified certificates (`0 → 15`), and reused a Gen 1 cert inside Gen 2's ordinary `resolve()` (`pruned=1`, `exams: 24 → 23`), with `no_pruning`, `no_discovery`, and `no_promotion` causal ablations verified.
 
+## Cycle 77 Additions — Persistent Failed-Investigation Memory, Positive Pre-Filtering & Canonical Dedup
+
+- **Scheduling memory separate from epistemic truth:** `DependencyLedger.failed_proofs` (omitted from `to_dict()` when empty; safely sanitized on `from_dict()`) remembers unresolved `(premise_key, goal_key, scope, max_steps, helper_count)` attempts strictly for scheduling — never authorizing mathematical exclusion or falsity. Eliminates repeated unsuccessful calls (`[26, 11, 11, ...] → [26, 6, 0, 0, 0, 0, 0, 0]`, surviving fresh subprocess v32 restore) while selectively reconsidering on increased `max_direct_steps` or new helpers, without wiping on unrelated tokens.
+- **Sound positive-observation pre-filtering & canonical deduplication:** `_synthesize_conjunction_guided()` short-circuits atoms failing any positive observation before `neg_graphs` or `C(N, k)` enumeration (`N=64`: **`43,744 → 14` exams, `3,124.6×` fewer, `236.62 → 7.87 ms`, `30.1×` faster**), and checks canonical equivalence before registering new `tok:rel:` IDs (eliminating `tok:b:dense` duplication).
+- **Selective investment & converse orientation:** Skipping discovery on reuse hits + using `failed_proofs` cut mixed-stream discovery cost in half (`494.92 → 249.20 ms`, same `15` certs; honestly still above `never_discover`'s `45.33 ms` on short streams). `match_live_atoms_only` + `include_converse_orientations` autonomously discovers `CONV(R) ⊆ R` from `R ⊆ CONV(R)`.
+
+
 
 
 

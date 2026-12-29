@@ -1,0 +1,152 @@
+{
+  "cycle": 77,
+  "baseline": "35e15c9 (Cycle 76) + origin/astra/dogfood76 (ca3b648, read-only)",
+  "gate1_failed_proof_memory": {
+    "cycle76_calls_8_repeats": [
+      26,
+      11,
+      11,
+      11,
+      11,
+      11,
+      11,
+      11
+    ],
+    "cycle77_calls_8_repeats": [
+      26,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "cycle77_skipped_8_repeats": [
+      0,
+      5,
+      11,
+      11,
+      11,
+      11,
+      11,
+      11
+    ],
+    "subprocess_4_repeats": [
+      {
+        "calls": 26,
+        "skipped": 0,
+        "certs": 15,
+        "failed_mem": 11
+      },
+      {
+        "calls": 6,
+        "skipped": 5,
+        "certs": 0,
+        "failed_mem": 11
+      },
+      {
+        "calls": 0,
+        "skipped": 11,
+        "certs": 0,
+        "failed_mem": 11
+      },
+      {
+        "calls": 0,
+        "skipped": 11,
+        "certs": 0,
+        "failed_mem": 11
+      }
+    ],
+    "unrel_kept_skips": true,
+    "budget_boost_reconsidered": true,
+    "corrupt_record_dropped": true,
+    "passed_gate1": true
+  },
+  "gate2_library_growth_and_dedup": {
+    "rows": [
+      {
+        "lib_size": 15,
+        "old_exams": 575,
+        "new_exams": 7,
+        "atoms_elim_by_pos": 12,
+        "old_ms": 9.77,
+        "new_ms": 2.23,
+        "exam_speedup": 82.1
+      },
+      {
+        "lib_size": 20,
+        "old_exams": 1350,
+        "new_exams": 7,
+        "atoms_elim_by_pos": 17,
+        "old_ms": 18.66,
+        "new_ms": 2.87,
+        "exam_speedup": 192.9
+      },
+      {
+        "lib_size": 24,
+        "old_exams": 2324,
+        "new_exams": 7,
+        "atoms_elim_by_pos": 21,
+        "old_ms": 24.25,
+        "new_ms": 3.23,
+        "exam_speedup": 332.0
+      },
+      {
+        "lib_size": 28,
+        "old_exams": 3682,
+        "new_exams": 14,
+        "atoms_elim_by_pos": 24,
+        "old_ms": 33.49,
+        "new_ms": 4.04,
+        "exam_speedup": 263.0
+      },
+      {
+        "lib_size": 32,
+        "old_exams": 5488,
+        "new_exams": 14,
+        "atoms_elim_by_pos": 28,
+        "old_ms": 46.54,
+        "new_ms": 5.2,
+        "exam_speedup": 392.0
+      },
+      {
+        "lib_size": 64,
+        "old_exams": 43744,
+        "new_exams": 14,
+        "atoms_elim_by_pos": 60,
+        "old_ms": 236.62,
+        "new_ms": 7.87,
+        "exam_speedup": 3124.6
+      }
+    ],
+    "dedup_reused_tok_b_dense": true,
+    "dedup_id": "tok:b:dense",
+    "passed_gate2": true
+  },
+  "gate3_4_investment_and_orientation": {
+    "investment_stream": {
+      "never_discover": {
+        "prover_calls": 0,
+        "ms": 45.33,
+        "tokens": 11,
+        "certs": 0
+      },
+      "always_c76": {
+        "prover_calls": 33,
+        "ms": 494.92,
+        "tokens": 11,
+        "certs": 15
+      },
+      "selective_c77": {
+        "prover_calls": 31,
+        "ms": 249.2,
+        "tokens": 11,
+        "certs": 15
+      },
+      "prover_calls_saved_pct": 6.1
+    },
+    "converse_orientation_discovered": true,
+    "passed_gate3_and_4": true
+  }
+}
