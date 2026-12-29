@@ -17,7 +17,14 @@ from time import perf_counter
 from concept.tokens.anti_unify import ExprNode as E
 from concept.tokens.cognitive_token_lib import CognitiveToken
 from concept.tokens.constructive_reasoner import ConsolidatingLearner
-from concept.tokens.relations import DependencyLedger, ProofStep, eval_rel_expr, rel_tokens_in_lib, verify_proof
+from concept.tokens.relations import (
+    DependencyLedger,
+    ProofStep,
+    derive_implication_proof,
+    eval_rel_expr,
+    rel_tokens_in_lib,
+    verify_proof,
+)
 
 
 def _ast_size(e: E) -> int:
@@ -240,141 +247,8 @@ def run_generic_property_synthesis_experiment() -> dict:
 
 # ---------------------------------------------------------------------------
 # Phase V — Minimal General Proof Mechanism + Independent Proof Checker
-# (ProofStep and verify_proof promoted to concept.tokens.relations in Cycle 71)
+# (ProofStep, verify_proof & derive_implication_proof promoted to concept.tokens.relations in Cycles 71-72)
 # ---------------------------------------------------------------------------
-
-
-def derive_implication_proof(premise: E, goal: E) -> list[ProofStep] | None:
-    """General forward-chaining proof searcher over Tarski axioms (NO theorem-string matching!)."""
-    steps: list[ProofStep] = [ProofStep("PREMISE", premise)]
-    known: dict[E, int] = {premise: 0}
-
-    def add(rule: str, conc: E, refs: tuple[int, ...] = ()) -> int:
-        if conc in known:
-            return known[conc]
-        idx = len(steps)
-        steps.append(ProofStep(rule, conc, refs))
-        known[conc] = idx
-        if conc == goal:
-            raise _FoundGoal(idx)
-        return idx
-
-    class _FoundGoal(Exception):
-        def __init__(self, idx: int) -> None:
-            self.idx = idx
-
-    def close_trans() -> None:
-        # Bounded transitive closure over derived SUBSET facts
-        changed = True
-        while changed:
-            changed = False
-            snap = list(steps)
-            for i, s1 in enumerate(snap):
-                for j, s2 in enumerate(snap):
-                    if s1.conclusion.args[1] == s2.conclusion.args[0]:
-                        c = E("SUBSET", (s1.conclusion.args[0], s2.conclusion.args[1]))
-                        if c not in known and len(steps) < 200:
-                            add("TRANS", c, (i, j))
-                            changed = True
-
-    def extract_terms(e: E) -> set[E]:
-        out = {e}
-        for a in e.args:
-            if isinstance(a, E):
-                out |= extract_terms(a)
-        return out
-
-    try:
-        if goal == premise:
-            return steps
-        # Seed atomic structural facts for terms occurring in premise & goal
-        terms = extract_terms(premise) | extract_terms(goal)
-        r_id = E("ID", ())
-        r_top = E("TOP", ())
-        r_empty = E("EMPTY", ())
-        id_top = add("ID_LE_TOP", E("SUBSET", (r_id, r_top)))
-
-        for t in sorted(terms, key=lambda x: (_ast_size(x), x.pretty())):
-            add("REFL", E("SUBSET", (t, t)))
-            add("ANY_LE_TOP", E("SUBSET", (t, r_top)))
-            add("EMPTY_LE_ANY", E("SUBSET", (r_empty, t)))
-            if t.op == "CONV" and t.args[0] == r_empty:
-                add("CONV_EMPTY", E("SUBSET", (t, r_empty)))
-            if t.op == "COMP" and t.args[0] == r_empty:
-                add("COMP_EMPTY_L", E("SUBSET", (t, r_empty)))
-            if t.op == "COMP" and t.args[1] == r_empty:
-                add("COMP_EMPTY_R", E("SUBSET", (t, r_empty)))
-            if t.op == "COMP" and t.args[1] == r_id:
-                add("COMP_ID_R_ELIM", E("SUBSET", (t, t.args[0])))
-            if t.op == "COMP" and t.args[0] == r_id:
-                add("COMP_ID_L_ELIM", E("SUBSET", (t, t.args[1])))
-            if t.op == "COMP" and t.args[0].op == "COMP":
-                add("COMP_ASSOC_L2R", E("SUBSET", (t, E("COMP", (t.args[0].args[0], E("COMP", (t.args[0].args[1], t.args[1])))))))
-            if t.op == "COMP" and t.args[1].op == "COMP":
-                add("COMP_ASSOC_R2L", E("SUBSET", (t, E("COMP", (E("COMP", (t.args[0], t.args[1].args[0])), t.args[1].args[1])))))
-
-        # Apply one pass of MONO rules for every goal subterm matching COMP/CONV shape
-        for _round in range(4):
-            close_trans()
-            snap = list(steps)
-            for t in sorted(terms, key=lambda x: (_ast_size(x), x.pretty())):
-                if t.op == "CONV":
-                    a = t.args[0]
-                    for i, s in enumerate(snap):
-                        if s.conclusion.args[0] == a:
-                            c = E("SUBSET", (t, E("CONV", (s.conclusion.args[1],))))
-                            if c not in known and len(steps) < 200:
-                                add("CONV_MONO", c, (i,))
-                                # Also seed CONV(EMPTY) <= EMPTY if produced
-                                if s.conclusion.args[1] == r_empty:
-                                    add("CONV_EMPTY", E("SUBSET", (c.args[1], r_empty)))
-                if t.op == "COMP":
-                    a, b = t.args
-                    if a.op == "REL" and b.op == "REL" and a == b:
-                        # General bridge: a o a <= a o (ID o a) <= a o (TOP o a)
-                        ri = add("COMP_ID_R_INTRO", E("SUBSET", (a, E("COMP", (a, r_id)))))
-                        id_a = add("COMP_ID_L_ELIM", E("SUBSET", (E("COMP", (r_id, a)), a)))
-                        # Build a o a -> a o (ID o a) via refl(a) & ID_LE_L
-                        ra = add("REFL", E("SUBSET", (a, a)))
-                        # Instead: a <= a o ID => a o a <= (a o ID) o a => a o (ID o a) => a o (TOP o a)
-                        s1 = add("COMP_MONO", E("SUBSET", (t, E("COMP", (E("COMP", (a, r_id)), a)))), (ri, ra))
-                        s2 = add("COMP_ASSOC_L2R", E("SUBSET", (E("COMP", (E("COMP", (a, r_id)), a)), E("COMP", (a, E("COMP", (r_id, a)))))))
-                        s3 = add("COMP_MONO", E("SUBSET", (E("COMP", (r_id, a)), E("COMP", (r_top, a)))), (id_top, ra))
-                        add("COMP_MONO", E("SUBSET", (E("COMP", (a, E("COMP", (r_id, a)))), E("COMP", (a, E("COMP", (r_top, a)))))), (ra, s3))
-                    for i, s1 in enumerate(snap):
-                        if s1.conclusion.args[0] != a:
-                            continue
-                        for j, s2 in enumerate(snap):
-                            if s2.conclusion.args[0] != b:
-                                continue
-                            rhs = E("COMP", (s1.conclusion.args[1], s2.conclusion.args[1]))
-                            if _ast_size(rhs) > 6:
-                                continue
-                            c = E("SUBSET", (t, rhs))
-                            if c not in known and len(steps) < 200:
-                                add("COMP_MONO", c, (i, j))
-                                if rhs.args[0] == r_empty:
-                                    add("COMP_EMPTY_L", E("SUBSET", (rhs, r_empty)))
-                                if rhs.args[1] == r_empty:
-                                    add("COMP_EMPTY_R", E("SUBSET", (rhs, r_empty)))
-                                if rhs.args[1] == r_id:
-                                    add("COMP_ID_R_ELIM", E("SUBSET", (rhs, rhs.args[0])))
-                                if rhs.args[0] == r_id:
-                                    add("COMP_ID_L_ELIM", E("SUBSET", (rhs, rhs.args[1])))
-        close_trans()
-    except _FoundGoal as fg:
-        # Trim to only steps reachable from `fg.idx`!
-        used: set[int] = set()
-        def _mark(k: int) -> None:
-            if k in used:
-                return
-            used.add(k)
-            for ref in steps[k].refs:
-                _mark(ref)
-        _mark(fg.idx)
-        remap = {old: new for new, old in enumerate(sorted(used))}
-        return [ProofStep(steps[old].rule, steps[old].conclusion, tuple(remap[r] for r in steps[old].refs)) for old in sorted(used)]
-    return None
 
 
 def run_general_proof_experiment() -> dict:

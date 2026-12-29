@@ -19,6 +19,14 @@ class CognitiveToken:
     dependencies: tuple[str, ...] = field(default_factory=tuple)
     epistemic_status: str = "unverified"
     validation_count: int = 0
+    _owner_lib: Any = field(default=None, init=False, repr=False, compare=False)
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        object.__setattr__(self, name, value)
+        if name in ("template", "param_names", "epistemic_status", "dependencies", "immutable_id"):
+            owner = self.__dict__.get("_owner_lib")
+            if owner is not None and hasattr(owner, "bump_rev"):
+                owner.bump_rev()
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -56,6 +64,10 @@ class TrackedDict(dict):
         self._on_change = on_change
 
     def __setitem__(self, key: Any, value: Any) -> None:
+        if self._on_change is not None and hasattr(self._on_change, "__self__"):
+            owner = self._on_change.__self__
+            if hasattr(owner, "_bind_owner") and isinstance(value, CognitiveToken):
+                owner._bind_owner(value)
         super().__setitem__(key, value)
         self._on_change()
 
@@ -114,9 +126,13 @@ class CognitiveTokenLibrary:
     def bump_rev(self) -> None:
         self._rev = getattr(self, "_rev", 0) + 1
 
+    def _bind_owner(self, token: CognitiveToken) -> None:
+        object.__setattr__(token, "_owner_lib", self)
+
     def register(self, token: CognitiveToken) -> bool:
         if token.immutable_id in self.tokens:
             return False
+        self._bind_owner(token)
         self.tokens[token.immutable_id] = token
         return True
 

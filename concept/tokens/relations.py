@@ -112,6 +112,512 @@ def verify_proof(premise: E, goal: E, steps: list[ProofStep]) -> tuple[bool, str
     return True, "verified"
 
 
+import copy
+
+
+def _rel_ast_size(e: E) -> int:
+    return 1 + sum(_rel_ast_size(a) for a in e.args if isinstance(a, E))
+
+
+def derive_implication_proof(premise: E, goal: E, *, max_steps: int = 200) -> list[ProofStep] | None:
+    """General forward-chaining proof searcher over Tarski axioms (NO theorem-string matching!).
+
+    Promoted from Cycle 66 into production `relations.py` in Cycle 72 so ordinary `resolve()`
+    can discover, verify, retain, and compose implications with ZERO benchmark imports.
+    """
+    steps: list[ProofStep] = [ProofStep("PREMISE", premise)]
+    known: dict[E, int] = {premise: 0}
+
+    class _FoundGoal(Exception):
+        def __init__(self, idx: int) -> None:
+            self.idx = idx
+
+    def add(rule: str, conc: E, refs: tuple[int, ...] = ()) -> int:
+        if conc in known:
+            return known[conc]
+        idx = len(steps)
+        steps.append(ProofStep(rule, conc, refs))
+        known[conc] = idx
+        if conc == goal:
+            raise _FoundGoal(idx)
+        return idx
+
+    def close_trans() -> None:
+        changed = True
+        while changed:
+            changed = False
+            snap = list(steps)
+            for i, s1 in enumerate(snap):
+                for j, s2 in enumerate(snap):
+                    if s1.conclusion.args[1] == s2.conclusion.args[0]:
+                        c = E("SUBSET", (s1.conclusion.args[0], s2.conclusion.args[1]))
+                        if c not in known and len(steps) < max_steps:
+                            add("TRANS", c, (i, j))
+                            changed = True
+
+    def extract_terms(e: E) -> set[E]:
+        out = {e}
+        for a in e.args:
+            if isinstance(a, E):
+                out |= extract_terms(a)
+        return out
+
+    try:
+        if goal == premise:
+            return steps
+        terms = extract_terms(premise) | extract_terms(goal)
+        r_id = E("ID", ())
+        r_top = E("TOP", ())
+        r_empty = E("EMPTY", ())
+        id_top = add("ID_LE_TOP", E("SUBSET", (r_id, r_top)))
+
+        for t in sorted(terms, key=lambda x: (_rel_ast_size(x), x.pretty())):
+            add("REFL", E("SUBSET", (t, t)))
+            add("ANY_LE_TOP", E("SUBSET", (t, r_top)))
+            add("EMPTY_LE_ANY", E("SUBSET", (r_empty, t)))
+            if t.op == "CONV" and t.args[0] == r_empty:
+                add("CONV_EMPTY", E("SUBSET", (t, r_empty)))
+            if t.op == "COMP" and t.args[0] == r_empty:
+                add("COMP_EMPTY_L", E("SUBSET", (t, r_empty)))
+            if t.op == "COMP" and t.args[1] == r_empty:
+                add("COMP_EMPTY_R", E("SUBSET", (t, r_empty)))
+            if t.op == "COMP" and t.args[1] == r_id:
+                add("COMP_ID_R_ELIM", E("SUBSET", (t, t.args[0])))
+            if t.op == "COMP" and t.args[0] == r_id:
+                add("COMP_ID_L_ELIM", E("SUBSET", (t, t.args[1])))
+            if t.op == "COMP" and t.args[0].op == "COMP":
+                add("COMP_ASSOC_L2R", E("SUBSET", (t, E("COMP", (t.args[0].args[0], E("COMP", (t.args[0].args[1], t.args[1])))))))
+            if t.op == "COMP" and t.args[1].op == "COMP":
+                add("COMP_ASSOC_R2L", E("SUBSET", (t, E("COMP", (E("COMP", (t.args[0], t.args[1].args[0])), t.args[1].args[1])))))
+            if t.op == "INTER":
+                add("INTER_LE_L", E("SUBSET", (t, t.args[0])))
+                add("INTER_LE_R", E("SUBSET", (t, t.args[1])))
+
+        for _round in range(4):
+            close_trans()
+            snap = list(steps)
+            for t in sorted(terms, key=lambda x: (_rel_ast_size(x), x.pretty())):
+                if t.op == "CONV":
+                    a = t.args[0]
+                    for i, s in enumerate(snap):
+                        if s.conclusion.args[0] == a:
+                            c = E("SUBSET", (t, E("CONV", (s.conclusion.args[1],))))
+                            if c not in known and len(steps) < max_steps:
+                                add("CONV_MONO", c, (i,))
+                                if s.conclusion.args[1] == r_empty:
+                                    add("CONV_EMPTY", E("SUBSET", (c.args[1], r_empty)))
+                if t.op == "COMP":
+                    a, b = t.args
+                    if a.op == "REL" and b.op == "REL" and a == b:
+                        ri = add("COMP_ID_R_INTRO", E("SUBSET", (a, E("COMP", (a, r_id)))))
+                        ra = add("REFL", E("SUBSET", (a, a)))
+                        add("COMP_MONO", E("SUBSET", (t, E("COMP", (E("COMP", (a, r_id)), a)))), (ri, ra))
+                        add("COMP_ASSOC_L2R", E("SUBSET", (E("COMP", (E("COMP", (a, r_id)), a)), E("COMP", (a, E("COMP", (r_id, a)))))))
+                        s3 = add("COMP_MONO", E("SUBSET", (E("COMP", (r_id, a)), E("COMP", (r_top, a)))), (id_top, ra))
+                        add("COMP_MONO", E("SUBSET", (E("COMP", (a, E("COMP", (r_id, a)))), E("COMP", (a, E("COMP", (r_top, a)))))), (ra, s3))
+                    for i, s1 in enumerate(snap):
+                        if s1.conclusion.args[0] != a:
+                            continue
+                        for j, s2 in enumerate(snap):
+                            if s2.conclusion.args[0] != b:
+                                continue
+                            rhs = E("COMP", (s1.conclusion.args[1], s2.conclusion.args[1]))
+                            if _rel_ast_size(rhs) > 6:
+                                continue
+                            c = E("SUBSET", (t, rhs))
+                            if c not in known and len(steps) < max_steps:
+                                add("COMP_MONO", c, (i, j))
+                                if rhs.args[0] == r_empty:
+                                    add("COMP_EMPTY_L", E("SUBSET", (rhs, r_empty)))
+                                if rhs.args[1] == r_empty:
+                                    add("COMP_EMPTY_R", E("SUBSET", (rhs, r_empty)))
+                                if rhs.args[1] == r_id:
+                                    add("COMP_ID_R_ELIM", E("SUBSET", (rhs, rhs.args[0])))
+                                if rhs.args[0] == r_id:
+                                    add("COMP_ID_L_ELIM", E("SUBSET", (rhs, rhs.args[1])))
+        close_trans()
+    except _FoundGoal as fg:
+        used: set[int] = set()
+        def _mark(k: int) -> None:
+            if k in used:
+                return
+            used.add(k)
+            for ref in steps[k].refs:
+                _mark(ref)
+        _mark(fg.idx)
+        remap = {old: new for new, old in enumerate(sorted(used))}
+        return [ProofStep(steps[old].rule, steps[old].conclusion, tuple(remap[r] for r in steps[old].refs)) for old in sorted(used)]
+    return None
+
+
+def compose_implication_proof(
+    premise: E,
+    mid: E,
+    goal: E,
+    steps_a_b: list[ProofStep],
+    steps_b_c: list[ProofStep],
+) -> list[ProofStep] | None:
+    """Genuine recursive proof composition (NOT a transitive lookup table!).
+
+    Splices verified `steps_b_c` (proving `mid -> goal`) onto verified `steps_a_b` (proving
+    `premise -> mid`), replacing `PREMISE mid` refs with the proved index of `mid`, and
+    independently checks the full composed proof via `verify_proof(premise, goal, composed)`.
+    """
+    if not steps_a_b or not steps_b_c:
+        return None
+    if steps_a_b[-1].conclusion != mid or steps_b_c[0].conclusion != mid or steps_b_c[0].rule != "PREMISE":
+        return None
+    if steps_b_c[-1].conclusion != goal:
+        return None
+    ok1, _ = verify_proof(premise, mid, steps_a_b)
+    ok2, _ = verify_proof(mid, goal, steps_b_c)
+    if not ok1 or not ok2:
+        return None
+    composed = list(steps_a_b)
+    mid_idx = len(composed) - 1
+    offset = len(composed) - 1
+    for st in steps_b_c[1:]:
+        new_refs = tuple(mid_idx if r == 0 else r + offset for r in st.refs)
+        composed.append(ProofStep(st.rule, st.conclusion, new_refs))
+    ok_all, _ = verify_proof(premise, goal, composed)
+    return composed if ok_all else None
+
+
+def _enumerate_candidate_goals(rel_name: str = "R", max_size: int = 5) -> list[E]:
+    """Generic bounded candidate consequence generator over `{REL, ID, TOP, EMPTY, CONV, COMP}`.
+
+    ZERO hardcoded target properties (`TRANS`, `RECT`, `SYM`, etc.)!
+    """
+    by_size: dict[int, list[E]] = {1: [E("REL", (rel_name,)), E("ID", ()), E("TOP", ()), E("EMPTY", ())]}
+    seen = {e.pretty() for e in by_size[1]}
+    all_terms = list(by_size[1])
+
+    def _simp(e: E) -> E:
+        if e.op == "CONV":
+            a = e.args[0]
+            if a.op in ("ID", "TOP", "EMPTY"):
+                return a
+            if a.op == "CONV":
+                return a.args[0]
+        if e.op == "COMP":
+            a, b = e.args
+            if a.op == "EMPTY" or b.op == "EMPTY":
+                return E("EMPTY", ())
+            if a.op == "ID":
+                return b
+            if b.op == "ID":
+                return a
+            if a.op == "TOP" and b.op == "TOP":
+                return E("TOP", ())
+        return e
+
+    for sz in range(2, max_size + 1):
+        bucket: list[E] = []
+        for a in by_size.get(sz - 1, ()):
+            c = _simp(E("CONV", (a,)))
+            k = c.pretty()
+            if k not in seen:
+                seen.add(k)
+                bucket.append(c)
+        for s1 in range(1, sz - 1):
+            s2 = sz - 1 - s1
+            for a in by_size.get(s1, ()):
+                for b in by_size.get(s2, ()):
+                    c = _simp(E("COMP", (a, b)))
+                    k = c.pretty()
+                    if k not in seen:
+                        seen.add(k)
+                        bucket.append(c)
+        by_size[sz] = bucket
+        all_terms.extend(bucket)
+
+    goals: list[E] = []
+    seen_g: set[str] = set()
+    rhs_pool = [E("REL", (rel_name,)), E("ID", ()), E("EMPTY", ())]
+    for lhs in all_terms:
+        for rhs in rhs_pool:
+            if lhs == rhs or lhs.op == "EMPTY" or rhs.op == "TOP":
+                continue
+            if lhs.op == "TOP" and rhs.op == "EMPTY":
+                continue
+            g = canon_rel_expr(E("SUBSET", (lhs, rhs)))
+            gk = g.pretty()
+            if gk not in seen_g:
+                seen_g.add(gk)
+                goals.append(g)
+    goals.sort(key=lambda e: (_rel_ast_size(e), e.pretty()))
+    return goals
+
+
+class ContextGuardEstimator:
+    """Minimal bounded conventional context-conditioned marginal estimator (Cycle 72).
+
+    Engineering baseline (NOT acquired intelligence): observes actual `guard_eval_ops`,
+    `covered_eval_ops`, and actual `guard_rejected_groups` keyed strictly by observable
+    `(scope, group_size)`. May ONLY toggle optional `use_guards` — NEVER authorizes exclusion!
+    """
+
+    MAX_CONTEXTS = 64
+
+    def __init__(self, alpha: float = 0.12, eps: float = 0.05, seed: int = 7200) -> None:
+        from random import Random
+        self.alpha = alpha
+        self.eps = eps
+        self._rng = Random(seed)
+        self.states: dict[tuple[str, int], dict[str, float]] = {}
+
+    def choose_use_guard(self, ctx: tuple[str, int]) -> bool:
+        st = self.states.get(ctx)
+        if st is None:
+            if len(self.states) >= self.MAX_CONTEXTS:
+                return True
+            self.states[ctx] = {"p": 0.5, "g": 15.0, "s": 25.0}
+            return True
+        if self._rng.random() < self.eps:
+            return self._rng.random() < 0.5
+        return (st["p"] * st["s"]) > st["g"]
+
+    def observe(self, ctx: tuple[str, int], *, used_guard: bool, rejected: bool, guard_ops: int, covered_ops: int) -> None:
+        st = self.states.get(ctx)
+        if st is None:
+            return
+        a = self.alpha
+        if used_guard:
+            st["p"] = (1.0 - a) * st["p"] + a * (1.0 if rejected else 0.0)
+            st["g"] = (1.0 - a) * st["g"] + a * float(guard_ops)
+        else:
+            st["s"] = (1.0 - a) * st["s"] + a * float(covered_ops)
+
+
+def discover_semantic_prerequisites(
+    learner: Any,
+    *,
+    scope: str = "",
+    strategy: str = "requirement_conditioned",
+    counterexample_graphs: list[tuple[set[Any], set[tuple[Any, Any]]]] | None = None,
+    candidate_goals: list[E] | None = None,
+    max_goals: int = 40,
+    max_proof_attempts: int = 80,
+    min_group_size: int = 2,
+    rng_seed: int = 7201,
+    use_retained_composition: bool = True,
+    retain: bool = True,
+    discovery_only_deps: bool = False,
+) -> dict[str, Any]:
+    """Autonomously discover, verify & retain shared semantic prerequisites (ZERO hardcoded `TRANS`!).
+
+    Supports Cycle 72 Gate 2/3 strategy comparison (`exhaustive`, `random`, `structural_similarity`,
+    `requirement_conditioned`, `economic`, `none`) AND genuine recursive proof composition reusing
+    already-retained verified `proof_certs` before falling back to primitive forward-chaining.
+    """
+    from random import Random
+
+    if strategy == "none":
+        return {
+            "strategy": "none", "goals_considered": 0, "proof_attempts": 0, "failed_attempts": 0,
+            "verified_certs": 0, "composed_reuses": 0, "primitive_proofs": 0,
+            "groups_formed": [], "composition_links": [], "selected_goal": None,
+        }
+
+    lib = learner.graph.lib
+    ledger = learner.dep_ledger
+    if ledger is None:
+        return {
+            "strategy": strategy, "goals_considered": 0, "proof_attempts": 0, "failed_attempts": 0,
+            "verified_certs": 0, "composed_reuses": 0, "primitive_proofs": 0,
+            "groups_formed": [], "composition_links": [], "selected_goal": None,
+        }
+
+    toks = []
+    for tid in sorted(lib.tokens):
+        if learner.graph.domains.get(tid) != "relation":
+            continue
+        if not lib.authorized(tid):
+            continue
+        if ledger.scopes.get(tid, "") != scope:
+            continue
+        tok = lib.tokens[tid]
+        if len(tok.param_names) == 1:
+            toks.append((tid, canon_rel_expr(tok.template), tok.param_names[0]))
+
+    if len(toks) < min_group_size:
+        return {
+            "strategy": strategy, "goals_considered": 0, "proof_attempts": 0, "failed_attempts": 0,
+            "verified_certs": 0, "composed_reuses": 0, "primitive_proofs": 0,
+            "groups_formed": [], "composition_links": [], "selected_goal": None,
+        }
+
+    rel_var = toks[0][2]
+    same_var_toks = [(tid, ct) for tid, ct, pv in toks if pv == rel_var]
+    tok_exprs = {ct for _, ct in same_var_toks}
+
+    pool = _enumerate_candidate_goals(rel_var, max_size=5) if candidate_goals is None else [canon_rel_expr(g) for g in candidate_goals]
+
+    def _eval_goal_sig(g: E) -> tuple[bool, ...]:
+        return tuple(bool(eval_rel_expr(g, {rel_var: es}, ns)) for ns, es in (counterexample_graphs or ()))
+
+    tok_vecs: dict[str, tuple[bool, ...]] = {}
+    if counterexample_graphs:
+        for tid, ct in same_var_toks:
+            tok_vecs[tid] = _eval_goal_sig(ct)
+
+    filtered: list[tuple[E, int, int]] = []
+    for g in pool:
+        if g in tok_exprs:
+            continue
+        est_cov = len(same_var_toks)
+        est_rej = 0
+        if counterexample_graphs:
+            gv = _eval_goal_sig(g)
+            if all(gv) or not any(gv):
+                continue
+            cov_tids = [tid for tid, tv in tok_vecs.items() if all((not t_b) or g_b for t_b, g_b in zip(tv, gv))]
+            est_cov = len(cov_tids)
+            if est_cov < min_group_size:
+                continue
+            est_rej = sum(1 for g_b in gv if not g_b)
+        filtered.append((g, est_cov, est_rej))
+
+    if strategy == "exhaustive":
+        ranked = filtered
+    elif strategy == "random":
+        rng = Random(rng_seed)
+        ranked = list(filtered)
+        rng.shuffle(ranked)
+    elif strategy == "structural_similarity":
+        def _sim_score(g: E) -> int:
+            gops = {n for n in g.pretty().split("(")}
+            return sum(1 for _, ct in same_var_toks if any(op in ct.pretty() for op in gops))
+        ranked = sorted(filtered, key=lambda x: (-_sim_score(x[0]), _rel_ast_size(x[0]), x[0].pretty()))
+    elif strategy == "economic":
+        ranked = sorted(filtered, key=lambda x: (-(x[1] * max(x[2], 1)) / max(_rel_ast_size(x[0]), 1), _rel_ast_size(x[0]), x[0].pretty()))
+    else:  # requirement_conditioned (default)
+        ranked = sorted(filtered, key=lambda x: (-(x[1] * max(x[2], 1)), _rel_ast_size(x[0]), x[0].pretty()))
+
+    ranked = ranked[:max_goals]
+
+    retained_by_prem: dict[E, list[tuple[E, list[ProofStep], str]]] = defaultdict(list)
+    if use_retained_composition and getattr(ledger, "proof_certs", None):
+        for c in ledger.proof_certs:
+            if c.get("status", "verified") != "verified" or c.get("scope", "") != scope:
+                continue
+            pid = c.get("premise_id")
+            if pid not in lib.tokens or not lib.authorized(pid):
+                continue
+            try:
+                p_expr = canon_rel_expr(decode(c["canon_premise"])) if "canon_premise" in c else canon_rel_expr(lib.tokens[pid].template)
+                g_expr = canon_rel_expr(decode(c["goal"]))
+                stps = [ProofStep(s["rule"], decode(s["conclusion"]), tuple(s["refs"])) for s in c["steps"]]
+                retained_by_prem[p_expr].append((g_expr, stps, pid))
+            except Exception:
+                continue
+
+    already_proved: set[tuple[str, str]] = {
+        (c["premise_id"], canon_rel_expr(decode(c["goal"])).pretty())
+        for c in getattr(ledger, "proof_certs", ())
+        if c.get("status", "verified") == "verified" and c.get("scope", "") == scope
+    }
+
+    proof_attempts = 0
+    failed_attempts = 0
+    verified_certs = 0
+    composed_reuses = 0
+    primitive_proofs = 0
+    groups_formed: list[dict[str, Any]] = []
+    composition_links: list[dict[str, str]] = []
+
+    for g, est_cov, est_rej in ranked:
+        if proof_attempts >= max_proof_attempts:
+            break
+        gk = g.pretty()
+        gv = _eval_goal_sig(g) if counterexample_graphs else None
+        if gv is not None:
+            eligible = [(tid, ct) for tid, ct in same_var_toks if all((not t_b) or g_b for t_b, g_b in zip(tok_vecs[tid], gv))]
+        else:
+            eligible = list(same_var_toks)
+        if len(eligible) < min_group_size:
+            continue
+
+        proved_members: list[str] = []
+        for tid, ct in eligible:
+            if proof_attempts >= max_proof_attempts:
+                break
+            if (tid, gk) in already_proved:
+                proved_members.append(tid)
+                continue
+            proof_attempts += 1
+            pf: list[ProofStep] | None = None
+            used_comp = False
+            helper_pid: str | None = None
+
+            if use_retained_composition:
+                for mid_expr, mid_list in list(retained_by_prem.items()):
+                    for g_ret, steps_mid_g, h_pid in mid_list:
+                        if g_ret != g:
+                            continue
+                        if ct == mid_expr:
+                            pf = steps_mid_g
+                            used_comp = True
+                            helper_pid = h_pid
+                            break
+                        pf_pre = derive_implication_proof(ct, mid_expr)
+                        if pf_pre is not None:
+                            comp_pf = compose_implication_proof(ct, mid_expr, g, pf_pre, steps_mid_g)
+                            if comp_pf is not None:
+                                pf = comp_pf
+                                used_comp = True
+                                helper_pid = h_pid
+                                break
+                    if pf is not None:
+                        break
+
+            if pf is None:
+                pf = derive_implication_proof(ct, g)
+
+            if pf is not None and verify_proof(ct, g, pf)[0]:
+                if retain:
+                    ok_rec = ledger.record_proof_cert(tid, g, pf, verify_proof, scope=scope)
+                    if ok_rec:
+                        verified_certs += 1
+                        already_proved.add((tid, gk))
+                        retained_by_prem[ct].append((g, pf, tid))
+                        if used_comp and helper_pid and discovery_only_deps:
+                            ledger.record_discovery(helper_pid, tid)
+                else:
+                    verified_certs += 1
+                if used_comp:
+                    composed_reuses += 1
+                    if helper_pid:
+                        composition_links.append({"helper": helper_pid, "member": tid, "goal": gk})
+                else:
+                    primitive_proofs += 1
+                proved_members.append(tid)
+            else:
+                failed_attempts += 1
+
+        if len(proved_members) >= min_group_size:
+            groups_formed.append({
+                "goal": gk,
+                "members": sorted(proved_members),
+                "est_rejects": est_rej,
+                "score": len(proved_members) * max(est_rej, 1),
+            })
+
+    groups_formed.sort(key=lambda x: (-x["score"], len(x["goal"]), x["goal"]))
+    return {
+        "strategy": strategy,
+        "goals_considered": len(ranked),
+        "proof_attempts": proof_attempts,
+        "failed_attempts": failed_attempts,
+        "verified_certs": verified_certs,
+        "composed_reuses": composed_reuses,
+        "primitive_proofs": primitive_proofs,
+        "groups_formed": groups_formed,
+        "composition_links": composition_links,
+        "selected_goal": groups_formed[0]["goal"] if groups_formed else None,
+    }
+
+
 def eval_rel_expr(expr: E, env: dict[str, set[tuple[str, str]]], nodes: set[str],
                   shared: bool = True, stats=None) -> set[tuple[str, str]] | bool:
     """Pure algebra only. A memo belongs to exactly one synchronous invocation.
@@ -798,7 +1304,7 @@ class DependencyLedger:
         ok, _ = verify_fn(prem_expr, goal_c, steps)
         if not ok:
             return False
-        cert = {
+        cert = copy.deepcopy({
             "premise_id": premise_id,
             "orig_premise": encode(orig_prem),
             "canon_premise": encode(prem_expr),
@@ -809,7 +1315,7 @@ class DependencyLedger:
             "proof_deps": list(proof_deps),
             "steps": [{"rule": s.rule, "conclusion": encode(s.conclusion), "refs": list(s.refs)} for s in steps],
             "status": "verified" if self._authority_lib.authorized(premise_id) else "valid_math_unauthorized",
-        }
+        })
         self.proof_certs = [c for c in self.proof_certs if not (c["premise_id"] == premise_id and c["goal"] == cert["goal"])]
         self.proof_certs.append(cert)
         self._bump_rev()
@@ -892,7 +1398,7 @@ class DependencyLedger:
             "independent_evidence": {k: sorted(v) for k, v in sorted(self.independent_evidence.items())},
         }
         if self.proof_certs:
-            out["proof_certs"] = list(self.proof_certs)
+            out["proof_certs"] = copy.deepcopy(self.proof_certs)
         return out
 
     @classmethod
@@ -900,7 +1406,7 @@ class DependencyLedger:
         dl = cls()
         dl.items = dict(data.get("items", {}))
         dl.scopes = TrackedDict(dl._bump_rev, data.get("scopes", {}))
-        dl.proof_certs = list(data.get("proof_certs", ()))
+        dl.proof_certs = copy.deepcopy(list(data.get("proof_certs", ())))
         for k, v in data.get("discovery_edges", {}).items():
             dl.discovery_edges[k] = set(v)
         for k, v in data.get("execution_edges", {}).items():
@@ -1026,7 +1532,7 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
         return learner.dep_ledger.scopes.get(tok.immutable_id, "") == scope
 
     # 1. Contradictory / counterexample evidence -> auto-locate refuted tokens & revise!
-    if "counterexample_graphs" in req:
+    if "counterexample_graphs" in req and req.get("mode") not in ("discover_prerequisites", "select_applicable") and not req.get("discover_prerequisites"):
         target_rel_expr = req.get("target_rel_expr")
         in_rel = req.get("input_rel_name", "R")
         c_graphs = req["counterexample_graphs"]
@@ -1330,11 +1836,50 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
             return {"status": "resolved_by_reuse", "token_id": refs[0], "expr": expr.pretty(), "work": work.spent()}
         return {"status": "rejected", "reason": "promotion_declined", "expr": expr.pretty(), "work": work.spent()}
 
-    # 4. Derived prerequisite-indexed selection over actual authorized `CognitiveToken`s (Cycle 69-71)
+    # 4. Autonomous prerequisite discovery + derived prerequisite-indexed selection (Cycle 69-72)
+    if req.get("mode") == "discover_prerequisites":
+        return discover_semantic_prerequisites(
+            learner,
+            scope=scope,
+            strategy=req.get("strategy", "requirement_conditioned"),
+            counterexample_graphs=req.get("counterexample_graphs"),
+            candidate_goals=req.get("candidate_goals"),
+            max_goals=req.get("max_goals", 40),
+            max_proof_attempts=req.get("max_proof_attempts", 80),
+            min_group_size=req.get("min_group_size", 2),
+            rng_seed=req.get("rng_seed", 7201),
+            use_retained_composition=req.get("use_retained_composition", True),
+            retain=req.get("retain", True),
+            discovery_only_deps=req.get("discovery_only_deps", False),
+        )
+
     if req.get("mode") == "select_applicable" or ("target_edges" in req and "env" in req and "nodes" in req):
+        disc_report = None
+        if req.get("discover_prerequisites"):
+            disc_report = discover_semantic_prerequisites(
+                learner,
+                scope=scope,
+                strategy=req.get("discovery_strategy", "requirement_conditioned"),
+                counterexample_graphs=req.get("counterexample_graphs"),
+                candidate_goals=req.get("candidate_goals"),
+                max_goals=req.get("max_goals", 40),
+                max_proof_attempts=req.get("max_proof_attempts", 80),
+                use_retained_composition=req.get("use_retained_composition", True),
+                retain=req.get("retain", True),
+            )
         use_fp = bool(req.get("use_fingerprint_validation", False))
         idx = get_cached_prereq_index(learner, scope=scope, use_fingerprint=use_fp)
-        return query_prereq_index(
+        use_guards = req.get("use_guards", True)
+        econ_est = None
+        econ_ctx = None
+        if req.get("adaptive_guard") and idx.get("semantic_groups"):
+            econ_est = getattr(learner, "_guard_econ_est", None)
+            if econ_est is None:
+                econ_est = ContextGuardEstimator()
+                learner._guard_econ_est = econ_est
+            econ_ctx = (scope, sum(len(g["members"]) for g in idx["semantic_groups"]))
+            use_guards = econ_est.choose_use_guard(econ_ctx)
+        res = query_prereq_index(
             idx,
             learner.graph.lib,
             req["target_edges"],
@@ -1343,9 +1888,22 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
             target_var=req.get("target_var", "X"),
             ledger=learner.dep_ledger,
             scope=scope,
-            use_guards=req.get("use_guards", True),
+            use_guards=use_guards,
             goal=req.get("goal"),
+            strict_bindings=req.get("strict_bindings", True),
         )
+        if econ_est is not None and econ_ctx is not None:
+            econ_est.observe(
+                econ_ctx,
+                used_guard=use_guards,
+                rejected=bool(res.get("guard_rejected_groups")),
+                guard_ops=res.get("guard_eval_ops", 0),
+                covered_ops=res.get("covered_eval_ops", 0),
+            )
+            res["adaptive_used_guard"] = use_guards
+        if disc_report is not None:
+            res["discovery"] = disc_report
+        return res
 
     return {"status": "unknown", "reason": "unrecognized_requirement"}
 
@@ -1579,15 +2137,28 @@ def query_prereq_index(
     scope: str = "",
     use_guards: bool = True,
     goal: E | None = None,
+    strict_bindings: bool = True,
 ) -> dict[str, Any]:
     """Multi-source, authorization-checked progressive query over a derived prerequisite index.
 
-    Cycle 71 additions:
+    Cycle 71-72 additions:
       - Evaluates proof-derived `semantic_groups` automatically (zero hardcoded `TRANS`), tracking
         actual `guard_rejected_groups`, `semantic_excluded_count`, and isolated marginal op counts.
+      - Consistent binding contract: checks conflicting `target_var`, reads `full_env` inside trie
+        adjacency (fixes self-referential prerequisite bug), and reports missing bindings explicitly
+        instead of silently treating unresolved bindings as False.
       - When `goal` is supplied, separates `relevant` from `applicable_but_irrelevant` without
         dropping full `applicable` parity.
     """
+    if strict_bindings and target_var in env and env[target_var] != target_edges:
+        return {
+            "status": "conflicting_binding",
+            "applicable": [],
+            "vacuous": not target_edges,
+            "guard_checks": 0, "step_evals": 0, "leaf_checks": 0, "auth_checks": 0,
+            "semantic_excluded_count": 0, "guard_rejected_groups": [],
+            "missing_bindings": [],
+        }
     if not index["token_count"]:
         out0: dict[str, Any] = {
             "applicable": [], "vacuous": not target_edges,
@@ -1605,6 +2176,7 @@ def query_prereq_index(
     auth_checks = 0
     semantic_excluded_count = 0
     guard_rejected_groups: list[str] = []
+    missing_bindings: list[str] = []
     guard_eval_ops = 0
     covered_eval_ops = 0
     uncovered_eval_ops = 0
@@ -1612,6 +2184,15 @@ def query_prereq_index(
     full_env = {**env, lhs_var: target_edges}
     if target_var != lhs_var:
         full_env[target_var] = target_edges
+
+    def _free_rel_vars(e: E) -> set[str]:
+        if e.op == "REL":
+            return {str(e.args[0])}
+        out_v: set[str] = set()
+        for a in e.args:
+            if isinstance(a, E):
+                out_v |= _free_rel_vars(a)
+        return out_v
 
     # 1. Check automatically derived common guards ONLY for trie/same-lhs entries — NEVER drop fallback_full!
     common_guards: list[E] = index["common_guards"]
@@ -1621,6 +2202,11 @@ def query_prereq_index(
             guard_checks += 1
             guard_eval_ops += 1
             g_pred = E("SUBSET", (E("REL", (lhs_var,)), g))
+            miss = [v for v in sorted(_free_rel_vars(g_pred)) if v not in full_env]
+            if miss and strict_bindings:
+                missing_bindings.extend(miss)
+                trie_rejected_by_guard = None
+                continue
             if not eval_rel_expr(g_pred, full_env, nodes):
                 trie_rejected_by_guard = g_pred.pretty()
                 break
@@ -1642,18 +2228,27 @@ def query_prereq_index(
                 return False
         return True
 
-    # Build adjacency maps per step atom lazily on demand (works for arbitrary node IDs & CONV!)
+    # Build adjacency maps per step atom lazily from `full_env` (fixes self-referential target_var bug!)
     adj_cache: dict[E, dict[Any, list[Any]]] = {}
-    def _adj(atom: E) -> dict[Any, list[Any]]:
+    def _adj(atom: E) -> dict[Any, list[Any]] | None:
         cached = adj_cache.get(atom)
         if cached is not None:
             return cached
+        rname = atom.args[0] if atom.op == "REL" else atom.args[0].args[0]
+        if rname not in full_env:
+            if strict_bindings:
+                if rname not in missing_bindings:
+                    missing_bindings.append(str(rname))
+                return None
+            edges_src: Any = ()
+        else:
+            edges_src = full_env[rname]
         m: dict[Any, list[Any]] = defaultdict(list)
         if atom.op == "REL":
-            for s, d in env.get(atom.args[0], ()):
+            for s, d in edges_src:
                 m[s].append(d)
         elif atom.op == "CONV":
-            for s, d in env.get(atom.args[0].args[0], ()):
+            for s, d in edges_src:
                 m[d].append(s)
         adj_cache[atom] = m
         return m
@@ -1683,6 +2278,8 @@ def query_prereq_index(
                 _check_node(child, state)
                 continue
             am = _adj(key)
+            if am is None:
+                continue
             nxt_state: dict[Any, set[Any]] = {}
             ok = True
             for src, cur_set in state.items():
@@ -1786,6 +2383,8 @@ def query_prereq_index(
         "covered_eval_ops": covered_eval_ops,
         "uncovered_eval_ops": uncovered_eval_ops,
     }
+    if missing_bindings:
+        res["missing_bindings"] = sorted(set(missing_bindings))
     if trie_rejected_by_guard is not None:
         res["rejected_by_guard"] = trie_rejected_by_guard
 
