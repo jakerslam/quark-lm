@@ -399,29 +399,35 @@ def discover_semantic_prerequisites(
     max_goals: int = 40,
     max_proof_attempts: int = 80,
     max_internal_prover_calls: int | None = None,
+    max_direct_steps: int = 200,
+    proof_strategy: str = "helper_first",
     min_group_size: int = 2,
     rng_seed: int = 7201,
     use_retained_composition: bool = True,
     use_bridge_filtering: bool = True,
+    use_bitmask_signatures: bool = True,
     retain: bool = True,
     discovery_only_deps: bool = False,
 ) -> dict[str, Any]:
     """Autonomously discover, verify & retain shared semantic prerequisites (ZERO hardcoded `TRANS`!).
 
-    Cycle 73 fixes (Gates 1-2):
-      - Strictly enforces `max_internal_prover_calls` (defaults to `max_proof_attempts`) across ALL
-        nested helper-bridge probes AND direct primitive proofs — eliminates Astra's 129-call defect!
-      - Applies counterexample-based bridge discrimination (`ct == True` and `mid == False` sounds
-        out incompatible helpers BEFORE invoking the prover) + structural conjunct overlap ranking.
+    Cycle 73-74 additions:
+      - Strictly enforces `max_internal_prover_calls` across ALL nested probes and primitive calls.
+      - Supports `proof_strategy` in `("helper_first", "direct_first", "direct_only")` so cheap
+        direct proofs avoid unnecessary helper-signature scans.
+      - Retains derived packed integer bitmask signatures (`learner._rel_sig_cache`) so bridge
+        compatibility checks reduce to `(ct_bits & ~mid_bits) != 0` with zero re-evaluation!
     """
     from random import Random
 
     empty_out = {
-        "strategy": strategy, "goals_considered": 0, "proof_attempts": 0,
-        "internal_prover_calls": 0, "helper_probes_failed": 0, "helper_probes_filtered": 0,
-        "verification_calls": 0, "failed_attempts": 0, "budget_exhausted": False,
-        "verified_certs": 0, "composed_reuses": 0, "primitive_proofs": 0,
-        "groups_formed": [], "composition_links": [], "selected_goal": None,
+        "strategy": strategy, "proof_strategy": proof_strategy, "goals_considered": 0,
+        "proof_attempts": 0, "internal_prover_calls": 0, "helper_probes_failed": 0,
+        "helper_probes_filtered": 0, "helper_exams": 0, "signature_evals": 0,
+        "signature_cache_hits": 0, "verification_calls": 0, "failed_attempts": 0,
+        "budget_exhausted": False, "verified_certs": 0, "composed_reuses": 0,
+        "primitive_proofs": 0, "groups_formed": [], "composition_links": [],
+        "selected_goal": None,
     }
     if strategy == "none":
         return empty_out
@@ -457,18 +463,18 @@ def discover_semantic_prerequisites(
     def _eval_goal_sig(g: E) -> tuple[bool, ...]:
         return tuple(bool(eval_rel_expr(g, {rel_var: es}, ns)) for ns, es in (counterexample_graphs or ()))
 
+    # Avoid upfront O(N_competitors * N_graphs) signature precomputation in `direct_first`/`direct_only`!
+    skip_upfront_vecs = proof_strategy in ("direct_first", "direct_only") and candidate_goals is not None
     tok_vecs: dict[str, tuple[bool, ...]] = {}
-    if counterexample_graphs:
+    if counterexample_graphs and not skip_upfront_vecs:
         for tid, ct in same_var_toks:
             tok_vecs[tid] = _eval_goal_sig(ct)
 
     filtered: list[tuple[E, int, int]] = []
     for g in pool:
-        if g in tok_exprs:
-            continue
         est_cov = len(same_var_toks)
         est_rej = 0
-        if counterexample_graphs:
+        if counterexample_graphs and not skip_upfront_vecs:
             gv = _eval_goal_sig(g)
             if all(gv) or not any(gv):
                 continue
@@ -477,6 +483,10 @@ def discover_semantic_prerequisites(
             if est_cov < min_group_size:
                 continue
             est_rej = sum(1 for g_b in gv if not g_b)
+        elif g in tok_exprs and candidate_goals is None:
+            # Allow existing token expressions as shared goals for OTHER tokens (Cycle 74 fix!)
+            # only skipping exact self-implication inside the proof loop below.
+            pass
         filtered.append((g, est_cov, est_rej))
 
     if strategy == "exhaustive":
@@ -523,6 +533,9 @@ def discover_semantic_prerequisites(
     internal_prover_calls = 0
     helper_probes_failed = 0
     helper_probes_filtered = 0
+    helper_exams = 0
+    signature_evals = 0
+    signature_cache_hits = 0
     verification_calls = 0
     failed_attempts = 0
     budget_exhausted = False
@@ -531,15 +544,52 @@ def discover_semantic_prerequisites(
     primitive_proofs = 0
     groups_formed: list[dict[str, Any]] = []
     composition_links: list[dict[str, str]] = []
-    # Cache truth vectors for helper premises on `counterexample_graphs` (elimination ONLY!)
-    sig_cache: dict[E, tuple[bool, ...]] = {}
-    if counterexample_graphs:
+
+    # Derived packed integer bitmask signature cache (non-authoritative; keyed by obs identity!)
+    obs_key: tuple[Any, ...] | None = None
+    derived_bits_cache: dict[E, int] = {}
+    if counterexample_graphs and use_bitmask_signatures:
+        obs_key = (
+            len(counterexample_graphs),
+            rel_var,
+            tuple((len(ns), len(es)) for ns, es in counterexample_graphs[:8]),
+            tuple((len(ns), len(es)) for ns, es in counterexample_graphs[-4:]),
+        )
+        all_sig_caches = getattr(learner, "_rel_sig_cache", None)
+        if all_sig_caches is None:
+            all_sig_caches = {}
+            learner._rel_sig_cache = all_sig_caches
+        derived_bits_cache = all_sig_caches.setdefault(obs_key, {})
+
+    def _bits_of(e: E) -> int:
+        nonlocal signature_evals, signature_cache_hits
+        if use_bitmask_signatures and obs_key is not None:
+            hit = derived_bits_cache.get(e)
+            if hit is not None:
+                signature_cache_hits += 1
+                return hit
+        signature_evals += 1
+        b = 0
+        for i, (ns, es) in enumerate(counterexample_graphs or ()):
+            if eval_rel_expr(e, {rel_var: es}, ns):
+                b |= (1 << i)
+        if use_bitmask_signatures and obs_key is not None:
+            derived_bits_cache[e] = b
+        return b
+
+    # Seed token bitmasks from already-computed tok_vecs (zero double evaluation!)
+    if counterexample_graphs and use_bitmask_signatures and obs_key is not None and tok_vecs:
         for tid, ct in same_var_toks:
-            sig_cache[ct] = tok_vecs[tid]
+            if tid in tok_vecs and ct not in derived_bits_cache:
+                b = 0
+                for i, flag in enumerate(tok_vecs[tid]):
+                    if flag:
+                        b |= (1 << i)
+                derived_bits_cache[ct] = b
 
     # Pre-index retained helpers by goal for O(1) goal lookup instead of scanning all helpers!
     helpers_by_goal: dict[E, list[tuple[E, list[ProofStep], str]]] = defaultdict(list)
-    if use_retained_composition:
+    if use_retained_composition and proof_strategy != "direct_only":
         for m_expr, m_list in retained_by_prem.items():
             for g_ret, stps, h_pid in m_list:
                 helpers_by_goal[g_ret].append((m_expr, stps, h_pid))
@@ -555,12 +605,42 @@ def discover_semantic_prerequisites(
             return (0, len(c_set & m_set))
         return (0, 0)
 
-    def _sig_of(e: E) -> tuple[bool, ...]:
-        s = sig_cache.get(e)
-        if s is None:
-            s = _eval_goal_sig(e)
-            sig_cache[e] = s
-        return s
+    def _try_helpers(ct: E, g: E) -> tuple[list[ProofStep] | None, bool, str | None]:
+        nonlocal internal_prover_calls, helper_probes_failed, helper_probes_filtered, helper_exams, verification_calls, budget_exhausted
+        if not (use_retained_composition and g in helpers_by_goal):
+            return None, False, None
+        raw_helpers = list(helpers_by_goal[g])
+        # 1. Exact premise match requires ZERO prover calls!
+        for mid_expr, steps_mid_g, h_pid in raw_helpers:
+            helper_exams += 1
+            if ct == mid_expr:
+                return steps_mid_g, True, h_pid
+        # 2. Packed bitmask counterexample filter: (ct_bits & ~mid_bits) != 0 disproves ct => mid!
+        ct_bits = _bits_of(ct) if (use_bridge_filtering and counterexample_graphs) else None
+        compatible_helpers = []
+        for mid_expr, steps_mid_g, h_pid in raw_helpers:
+            helper_exams += 1
+            if use_bridge_filtering and ct_bits is not None:
+                mid_bits = _bits_of(mid_expr)
+                if (ct_bits & ~mid_bits) != 0:
+                    helper_probes_filtered += 1
+                    continue
+            compatible_helpers.append((mid_expr, steps_mid_g, h_pid))
+        if use_bridge_filtering:
+            compatible_helpers.sort(key=lambda item: _helper_conjunct_overlap(ct, item[0]), reverse=True)
+        for mid_expr, steps_mid_g, h_pid in compatible_helpers:
+            if internal_prover_calls >= internal_cap:
+                budget_exhausted = True
+                break
+            internal_prover_calls += 1
+            pf_pre = derive_implication_proof(ct, mid_expr, max_steps=max_direct_steps)
+            if pf_pre is not None:
+                verification_calls += 1
+                comp_pf = compose_implication_proof(ct, mid_expr, g, pf_pre, steps_mid_g)
+                if comp_pf is not None:
+                    return comp_pf, True, h_pid
+            helper_probes_failed += 1
+        return None, False, None
 
     for g, est_cov, est_rej in ranked:
         if proof_attempts >= max_proof_attempts or internal_prover_calls >= internal_cap:
@@ -568,7 +648,7 @@ def discover_semantic_prerequisites(
                 budget_exhausted = True
             break
         gk = g.pretty()
-        gv = _eval_goal_sig(g) if counterexample_graphs else None
+        gv = _eval_goal_sig(g) if (counterexample_graphs and not skip_upfront_vecs) else None
         if gv is not None:
             eligible = [(tid, ct) for tid, ct in same_var_toks if all((not t_b) or g_b for t_b, g_b in zip(tok_vecs[tid], gv))]
         else:
@@ -578,6 +658,9 @@ def discover_semantic_prerequisites(
 
         proved_members: list[str] = []
         for tid, ct in eligible:
+            if ct == g:
+                # Never record trivial self-implication `A => A` as a redundant organizing cert!
+                continue
             if proof_attempts >= max_proof_attempts or internal_prover_calls >= internal_cap:
                 if internal_prover_calls >= internal_cap:
                     budget_exhausted = True
@@ -590,52 +673,35 @@ def discover_semantic_prerequisites(
             used_comp = False
             helper_pid: str | None = None
 
-            if use_retained_composition and g in helpers_by_goal:
-                raw_helpers = list(helpers_by_goal[g])
-                # 1. Exact premise match requires ZERO prover calls!
-                for mid_expr, steps_mid_g, h_pid in raw_helpers:
-                    if ct == mid_expr:
-                        pf = steps_mid_g
-                        used_comp = True
-                        helper_pid = h_pid
-                        break
-                # 2. Filter incompatible helpers via counterexamples & rank by conjunct overlap!
-                if pf is None:
-                    ct_sig = _sig_of(ct) if (use_bridge_filtering and counterexample_graphs) else None
-                    compatible_helpers = []
-                    for mid_expr, steps_mid_g, h_pid in raw_helpers:
-                        if use_bridge_filtering and ct_sig is not None:
-                            mid_sig = _sig_of(mid_expr)
-                            # Sound counterexample: ct TRUE & mid FALSE disproves ct => mid!
-                            if any(t_b and (not m_b) for t_b, m_b in zip(ct_sig, mid_sig)):
-                                helper_probes_filtered += 1
-                                continue
-                        compatible_helpers.append((mid_expr, steps_mid_g, h_pid))
-                    if use_bridge_filtering:
-                        compatible_helpers.sort(key=lambda item: _helper_conjunct_overlap(ct, item[0]), reverse=True)
-                    for mid_expr, steps_mid_g, h_pid in compatible_helpers:
-                        if internal_prover_calls >= internal_cap:
-                            budget_exhausted = True
-                            break
-                        internal_prover_calls += 1
-                        pf_pre = derive_implication_proof(ct, mid_expr)
-                        if pf_pre is not None:
-                            verification_calls += 1
-                            comp_pf = compose_implication_proof(ct, mid_expr, g, pf_pre, steps_mid_g)
-                            if comp_pf is not None:
-                                pf = comp_pf
-                                used_comp = True
-                                helper_pid = h_pid
-                                break
-                        helper_probes_failed += 1
-
-            # Fallback to direct primitive forward-chaining proof search ONLY if budget remains!
-            if pf is None:
+            if proof_strategy == "direct_only":
                 if internal_prover_calls >= internal_cap:
                     budget_exhausted = True
                     break
                 internal_prover_calls += 1
-                pf = derive_implication_proof(ct, g)
+                pf = derive_implication_proof(ct, g, max_steps=max_direct_steps)
+            elif proof_strategy == "direct_first":
+                # Free exact match check first, then cheap direct proof, then helper fallback!
+                if use_retained_composition and g in helpers_by_goal:
+                    for mid_expr, steps_mid_g, h_pid in helpers_by_goal[g]:
+                        if ct == mid_expr:
+                            pf, used_comp, helper_pid = steps_mid_g, True, h_pid
+                            break
+                if pf is None:
+                    if internal_prover_calls >= internal_cap:
+                        budget_exhausted = True
+                        break
+                    internal_prover_calls += 1
+                    pf = derive_implication_proof(ct, g, max_steps=max_direct_steps)
+                if pf is None and internal_prover_calls < internal_cap:
+                    pf, used_comp, helper_pid = _try_helpers(ct, g)
+            else:  # "helper_first" (default for Cycle 72-73 compatibility)
+                pf, used_comp, helper_pid = _try_helpers(ct, g)
+                if pf is None and internal_prover_calls < internal_cap:
+                    internal_prover_calls += 1
+                    pf = derive_implication_proof(ct, g, max_steps=max_direct_steps)
+                elif pf is None and internal_prover_calls >= internal_cap:
+                    budget_exhausted = True
+                    break
 
             if pf is not None:
                 verification_calls += 1
@@ -675,11 +741,15 @@ def discover_semantic_prerequisites(
     groups_formed.sort(key=lambda x: (-x["score"], len(x["goal"]), x["goal"]))
     return {
         "strategy": strategy,
+        "proof_strategy": proof_strategy,
         "goals_considered": len(ranked),
         "proof_attempts": proof_attempts,
         "internal_prover_calls": internal_prover_calls,
         "helper_probes_failed": helper_probes_failed,
         "helper_probes_filtered": helper_probes_filtered,
+        "helper_exams": helper_exams,
+        "signature_evals": signature_evals,
+        "signature_cache_hits": signature_cache_hits,
         "verification_calls": verification_calls,
         "failed_attempts": failed_attempts,
         "budget_exhausted": budget_exhausted,
@@ -1532,6 +1602,162 @@ def rel_tokens_in_lib(graph: Any, *, include_refuted: bool = False) -> list[Any]
     return out
 
 
+def _extract_verified_implications(learner: Any, scope: str) -> dict[E, set[E]]:
+    """Derive live, authorized `canon_premise -> {canon_goal, ...}` strictly from `dep_ledger.proof_certs`!
+
+    ZERO manually supplied `known_implies` dictionaries: revoked/unauthorized/wrong-scope/stale
+    certificates are automatically excluded.
+    """
+    lib = learner.graph.lib
+    ledger = getattr(learner, "dep_ledger", None)
+    implies: dict[E, set[E]] = defaultdict(set)
+    if ledger is None or not getattr(ledger, "proof_certs", None):
+        return implies
+    for c in ledger.proof_certs:
+        if c.get("status", "verified") != "verified":
+            continue
+        if c.get("scope", "") != scope:
+            continue
+        pid = c.get("premise_id")
+        if pid not in lib.tokens or not lib.authorized(pid):
+            continue
+        if ledger.scopes.get(pid, "") != scope:
+            continue
+        pdeps = tuple(c.get("proof_deps", ()))
+        if any(d not in lib.tokens or not lib.authorized(d) for d in pdeps):
+            continue
+        try:
+            prem_c = canon_rel_expr(lib.tokens[pid].template)
+            if "canon_premise" in c and canon_rel_expr(decode(c["canon_premise"])) != prem_c:
+                continue
+            goal_c = canon_rel_expr(decode(c["goal"]))
+        except Exception:
+            continue
+        implies[prem_c].add(goal_c)
+    return implies
+
+
+def _synthesize_conjunction_guided(
+    learner: Any,
+    pos_graphs: list[tuple[set[Any], set[tuple[Any, Any]]]],
+    neg_graphs: list[tuple[set[Any], set[tuple[Any, Any]]]],
+    *,
+    scope: str = "",
+    in_rel: str = "R",
+    max_arity: int = 3,
+    use_implication_pruning: bool = True,
+    verify_graphs: list[tuple[set[Any], set[tuple[Any, Any]]]] | None = None,
+) -> dict[str, Any]:
+    """Ordinary production conjunction synthesis guided by ACTUAL retained `dep_ledger.proof_certs`!
+
+    Whenever an authorized verified proof certificate establishes `A => B`, any conjunction
+    containing both `A` and `B` is soundly equivalent to removing `B` (`A & B == A`).
+    """
+    from itertools import combinations
+    lib = learner.graph.lib
+    ledger = learner.dep_ledger
+    atom_exprs: list[E] = []
+    seen_atoms: set[E] = set()
+    for tid in sorted(lib.tokens):
+        if learner.graph.domains.get(tid) != "relation" or not lib.authorized(tid):
+            continue
+        if ledger is not None and ledger.scopes.get(tid, "") != scope:
+            continue
+        tok = lib.tokens[tid]
+        if len(tok.param_names) != 1:
+            continue
+        ex = canon_rel_expr(subst_rel(tok.template, tok.param_names[0], E("REL", (in_rel,))))
+        if ex not in seen_atoms:
+            seen_atoms.add(ex)
+            atom_exprs.append(ex)
+
+    implies = _extract_verified_implications(learner, scope) if use_implication_pruning else {}
+    # Normalize implication variable names into `in_rel` (preserving exact equivalence!)
+    norm_implies: dict[E, set[E]] = {}
+    if implies:
+        for p_e, gs in implies.items():
+            # Map single free rel var in p_e to `in_rel`
+            pv = None
+            def _find_v(n: E) -> str | None:
+                if n.op == "REL":
+                    return str(n.args[0])
+                for a in n.args:
+                    if isinstance(a, E):
+                        r_ = _find_v(a)
+                        if r_ is not None:
+                            return r_
+                return None
+            pv = _find_v(p_e)
+            if pv is None:
+                continue
+            p_n = canon_rel_expr(subst_rel(p_e, pv, E("REL", (in_rel,))))
+            norm_implies.setdefault(p_n, set()).update(canon_rel_expr(subst_rel(g, pv, E("REL", (in_rel,)))) for g in gs)
+
+    # Also build truth-vector cache for atoms on (pos+neg) to avoid redundant eval
+    all_obs = list(pos_graphs) + list(neg_graphs)
+    n_pos = len(pos_graphs)
+    atom_bits: dict[E, int] = {}
+    full_pos_mask = (1 << n_pos) - 1
+    for a in atom_exprs:
+        b = 0
+        for i, (ns, es) in enumerate(all_obs):
+            if eval_rel_expr(a, {in_rel: es}, ns):
+                b |= (1 << i)
+        atom_bits[a] = b
+
+    total_cands = 0
+    pruned_count = 0
+    candidate_exams = 0
+    used_implications: list[tuple[str, str]] = []
+    seen_used: set[tuple[str, str]] = set()
+    matched_conj: tuple[E, ...] | None = None
+
+    for k in range(2, min(max_arity, len(atom_exprs)) + 1):
+        for comb in combinations(atom_exprs, k):
+            total_cands += 1
+            if use_implication_pruning and norm_implies:
+                cset = set(comb)
+                redundant_pair = None
+                for a in comb:
+                    hit_gs = norm_implies.get(a, ())
+                    for b in hit_gs:
+                        if b in cset and b != a:
+                            redundant_pair = (a.pretty(), b.pretty())
+                            break
+                    if redundant_pair is not None:
+                        break
+                if redundant_pair is not None:
+                    pruned_count += 1
+                    if redundant_pair not in seen_used:
+                        seen_used.add(redundant_pair)
+                        used_implications.append(redundant_pair)
+                    continue
+            candidate_exams += 1
+            # Exact conjunction bitmask check (AND across atoms)
+            m = atom_bits[comb[0]]
+            for a in comb[1:]:
+                m &= atom_bits[a]
+            if m == full_pos_mask:
+                if verify_graphs is None or all(
+                    all(eval_rel_expr(a, {in_rel: es}, ns) for a in comb) == want
+                    for ns, es, want in verify_graphs
+                ):
+                    matched_conj = comb
+                    break
+        if matched_conj is not None:
+            break
+
+    return {
+        "status": "resolved_by_conjunction_synthesis" if matched_conj is not None else "unknown",
+        "conjunction": [a.pretty() for a in matched_conj] if matched_conj is not None else None,
+        "total_candidates": total_cands,
+        "pruned_by_implication": pruned_count,
+        "candidate_exams": candidate_exams,
+        "used_implications": used_implications,
+        "use_implication_pruning": use_implication_pruning,
+    }
+
+
 def _promote_rel_token(
     learner: Any,
     expr: E,
@@ -1792,6 +2018,18 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
                     "exams": exams,
                 }
 
+        if req.get("synthesize_conjunction"):
+            return _synthesize_conjunction_guided(
+                learner,
+                pos_graphs,
+                neg_graphs,
+                scope=scope,
+                in_rel=in_rel,
+                max_arity=req.get("max_arity", 3),
+                use_implication_pruning=req.get("use_implication_pruning", True),
+                verify_graphs=req.get("verify_graphs"),
+            )
+
         # 2c. No existing property resolved the requirement -> synthesize from generic ExprNode algebra!
         target_name = in_rel
         synth_base = target_rel_expr if target_rel_expr is not None else E("REL", (target_name,))
@@ -1921,10 +2159,13 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
             max_goals=req.get("max_goals", 40),
             max_proof_attempts=req.get("max_proof_attempts", 80),
             max_internal_prover_calls=req.get("max_internal_prover_calls"),
+            max_direct_steps=req.get("max_direct_steps", 200),
+            proof_strategy=req.get("proof_strategy", "helper_first"),
             min_group_size=req.get("min_group_size", 2),
             rng_seed=req.get("rng_seed", 7201),
             use_retained_composition=req.get("use_retained_composition", True),
             use_bridge_filtering=req.get("use_bridge_filtering", True),
+            use_bitmask_signatures=req.get("use_bitmask_signatures", True),
             retain=req.get("retain", True),
             discovery_only_deps=req.get("discovery_only_deps", False),
         )
@@ -2434,7 +2675,8 @@ def query_prereq_index(
             else:
                 fe = env
             shared_envs[bind_var] = fe
-        if not shared_eval:
+        # Skip dict memoization overhead when target_edges is empty (Cycle 73-74 finding!)
+        if not shared_eval or not target_edges:
             return fe, None
         mm = shared_memos.get(bind_var)
         if mm is None:
