@@ -94,6 +94,10 @@ class AutonomousReasoner:
         return expression, budget, ctx, ids
 
     def experience(self, sid, demos, held, names, promote=True):
+        # Reject missing evidence before awarding validation credit or updating guidance.
+        held = list(held) if held is not None else []
+        if not held:
+            raise ValueError("missing_evidence")
         start = time.perf_counter()
         expr, budget, ctx, activated = self.solve(demos, names, scope=sid)
         calls = []
