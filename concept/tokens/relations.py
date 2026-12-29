@@ -25,19 +25,41 @@ from concept.tokens.anti_unify import ExprNode as E
 from concept.tokens.recursive_library import decode, encode
 
 
-def eval_rel_expr(expr: E, env: dict[str, set[tuple[str, str]]], nodes: set[str]) -> set[tuple[str, str]] | bool:
-    """Execute a pure `ExprNode` relational expression (`REL`, `ID`, `CONV`, `COMP`, `INTER`, `SUBSET`)."""
+def eval_rel_expr(expr: E, env: dict[str, set[tuple[str, str]]], nodes: set[str],
+                  shared: bool = True, stats=None) -> set[tuple[str, str]] | bool:
+    """Pure algebra only. A memo belongs to exactly one synchronous invocation.
+
+    Bindings and the domain must stay fixed during the call. No cached value
+    crosses a graph, scope, trust boundary or token authorization check.
+    """
+    return _eval_rel(expr, env, nodes, {} if shared else None, stats)
+
+
+def _eval_rel(expr, env, nodes, memo, stats):
+    if memo is not None and expr in memo:
+        if stats is not None:
+            stats["hits"] += 1
+        return memo[expr]
+    if stats is not None:
+        stats[expr.op] += 1
+    result = _rel_operation(expr, env, nodes, memo, stats)
+    if memo is not None and expr.op != "SUBSET":
+        memo[expr] = result
+    return result
+
+
+def _rel_operation(expr, env, nodes, memo, stats):
     op = expr.op
     if op == "REL":
         return set(env[expr.args[0]])
     if op == "ID":
         return {(n, n) for n in nodes}
     if op == "CONV":
-        r = eval_rel_expr(expr.args[0], env, nodes)
+        r = _eval_rel(expr.args[0], env, nodes, memo, stats)
         return {(b, a) for a, b in r}
     if op == "COMP":
-        l = eval_rel_expr(expr.args[0], env, nodes)
-        r = eval_rel_expr(expr.args[1], env, nodes)
+        l = _eval_rel(expr.args[0], env, nodes, memo, stats)
+        r = _eval_rel(expr.args[1], env, nodes, memo, stats)
         by_first: dict[str, list[str]] = {}
         for x, y in r:
             by_first.setdefault(x, []).append(y)
@@ -47,12 +69,12 @@ def eval_rel_expr(expr: E, env: dict[str, set[tuple[str, str]]], nodes: set[str]
                 out.add((a, c))
         return out
     if op == "INTER":
-        l = eval_rel_expr(expr.args[0], env, nodes)
-        r = eval_rel_expr(expr.args[1], env, nodes)
+        l = _eval_rel(expr.args[0], env, nodes, memo, stats)
+        r = _eval_rel(expr.args[1], env, nodes, memo, stats)
         return l & r
     if op == "SUBSET":
-        l = eval_rel_expr(expr.args[0], env, nodes)
-        r = eval_rel_expr(expr.args[1], env, nodes)
+        l = _eval_rel(expr.args[0], env, nodes, memo, stats)
+        r = _eval_rel(expr.args[1], env, nodes, memo, stats)
         return l.issubset(r)
     raise ValueError(f"unknown_rel_op:{op}")
 
