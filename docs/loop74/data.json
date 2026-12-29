@@ -1,0 +1,3082 @@
+[
+  {
+    "order": "ecbad",
+    "flips": [
+      false,
+      false,
+      false
+    ],
+    "rows": [
+      {
+        "step": 1,
+        "premise": [
+          "c",
+          "e"
+        ],
+        "learned": [
+          "ce",
+          "b"
+        ],
+        "goals": [
+          "cc",
+          "ce",
+          "ec",
+          "ee"
+        ],
+        "native_goals": [
+          "cc",
+          "ce",
+          "ec",
+          "ee"
+        ],
+        "discovery_cpu_s": 0.025246,
+        "counterexample_indices": [
+          511,
+          510
+        ],
+        "ranks": {
+          "verified": 7,
+          "native": 7,
+          "syntax": 7,
+          "delete_all": 72,
+          "delete_key": 82,
+          "delete_decoy": 2
+        },
+        "off_ranks": {
+          "verified": 57,
+          "native": 57,
+          "syntax": 57,
+          "delete_all": 37,
+          "delete_key": 52,
+          "delete_decoy": 52
+        }
+      },
+      {
+        "step": 2,
+        "premise": [
+          "ce",
+          "b"
+        ],
+        "learned": [
+          "ceb",
+          "a"
+        ],
+        "goals": [
+          "bb",
+          "bce",
+          "ceb",
+          "cece"
+        ],
+        "native_goals": [
+          "bb"
+        ],
+        "discovery_cpu_s": 0.257218,
+        "counterexample_indices": [
+          500,
+          509
+        ],
+        "ranks": {
+          "verified": 11,
+          "native": 481,
+          "syntax": 11,
+          "delete_all": 481,
+          "delete_key": 486,
+          "delete_decoy": 6
+        },
+        "off_ranks": {
+          "verified": 371,
+          "native": 361,
+          "syntax": 371,
+          "delete_all": 361,
+          "delete_key": 366,
+          "delete_decoy": 371
+        }
+      },
+      {
+        "step": 3,
+        "premise": [
+          "ceb",
+          "a"
+        ],
+        "learned": [
+          "ceba",
+          "d"
+        ],
+        "goals": [
+          "aa",
+          "aceb",
+          "ceba"
+        ],
+        "native_goals": [
+          "aa"
+        ],
+        "discovery_cpu_s": 0.234115,
+        "counterexample_indices": [
+          507,
+          504
+        ],
+        "ranks": {
+          "verified": 14,
+          "native": 2529,
+          "syntax": 14,
+          "delete_all": 2529,
+          "delete_key": 2529,
+          "delete_decoy": 9
+        },
+        "off_ranks": {
+          "verified": 999,
+          "native": 989,
+          "syntax": 999,
+          "delete_all": 989,
+          "delete_key": 994,
+          "delete_decoy": 999
+        }
+      }
+    ],
+    "restore": "too many values to unpack (expected 1)",
+    "online": {
+      "verified_20": {
+        "learned": [
+          [
+            "c",
+            "e"
+          ],
+          [
+            "ce",
+            "b"
+          ],
+          [
+            "ceb",
+            "a"
+          ],
+          [
+            "ceba",
+            "d"
+          ]
+        ],
+        "exams": [
+          9,
+          7,
+          11,
+          14
+        ],
+        "cpu_s": 0.738053
+      },
+      "verified_3875": {
+        "learned": [
+          [
+            "c",
+            "e"
+          ],
+          [
+            "ce",
+            "b"
+          ],
+          [
+            "ceb",
+            "a"
+          ],
+          [
+            "ceba",
+            "d"
+          ]
+        ],
+        "exams": [
+          9,
+          7,
+          11,
+          14
+        ],
+        "cpu_s": 0.821106
+      },
+      "native_20": {
+        "learned": [
+          [
+            "c",
+            "e"
+          ],
+          [
+            "ce",
+            "b"
+          ]
+        ],
+        "exams": [
+          9,
+          7,
+          20
+        ],
+        "cpu_s": 0.347687
+      },
+      "native_3875": {
+        "learned": [
+          [
+            "c",
+            "e"
+          ],
+          [
+            "ce",
+            "b"
+          ],
+          [
+            "ceb",
+            "a"
+          ],
+          [
+            "ceba",
+            "d"
+          ]
+        ],
+        "exams": [
+          9,
+          7,
+          481,
+          2529
+        ],
+        "cpu_s": 1.290197
+      },
+      "syntax_20": {
+        "learned": [
+          [
+            "c",
+            "e"
+          ],
+          [
+            "ce",
+            "b"
+          ],
+          [
+            "ceb",
+            "a"
+          ],
+          [
+            "ceba",
+            "d"
+          ]
+        ],
+        "exams": [
+          9,
+          7,
+          11,
+          14
+        ],
+        "cpu_s": 0.142413
+      },
+      "syntax_3875": {
+        "learned": [
+          [
+            "c",
+            "e"
+          ],
+          [
+            "ce",
+            "b"
+          ],
+          [
+            "ceb",
+            "a"
+          ],
+          [
+            "ceba",
+            "d"
+          ]
+        ],
+        "exams": [
+          9,
+          7,
+          11,
+          14
+        ],
+        "cpu_s": 0.156962
+      },
+      "cross_20": {
+        "learned": [
+          [
+            "c",
+            "e"
+          ],
+          [
+            "ce",
+            "b"
+          ],
+          [
+            "ceb",
+            "a"
+          ],
+          [
+            "ceba",
+            "d"
+          ]
+        ],
+        "exams": [
+          9,
+          2,
+          6,
+          9
+        ],
+        "cpu_s": 0.157921
+      },
+      "cross_3875": {
+        "learned": [
+          [
+            "c",
+            "e"
+          ],
+          [
+            "ce",
+            "b"
+          ],
+          [
+            "ceb",
+            "a"
+          ],
+          [
+            "ceba",
+            "d"
+          ]
+        ],
+        "exams": [
+          9,
+          2,
+          6,
+          9
+        ],
+        "cpu_s": 0.170373
+      },
+      "plain_20": {
+        "learned": [
+          [
+            "c",
+            "e"
+          ]
+        ],
+        "exams": [
+          9,
+          20
+        ],
+        "cpu_s": 0.025574
+      },
+      "plain_3875": {
+        "learned": [
+          [
+            "c",
+            "e"
+          ],
+          [
+            "ce",
+            "b"
+          ],
+          [
+            "ceb",
+            "a"
+          ],
+          [
+            "ceba",
+            "d"
+          ]
+        ],
+        "exams": [
+          9,
+          72,
+          481,
+          2529
+        ],
+        "cpu_s": 0.821217
+      }
+    }
+  },
+  {
+    "order": "dbace",
+    "flips": [
+      false,
+      false,
+      true
+    ],
+    "rows": [
+      {
+        "step": 1,
+        "premise": [
+          "b",
+          "d"
+        ],
+        "learned": [
+          "bd",
+          "a"
+        ],
+        "goals": [
+          "bb",
+          "bd",
+          "db",
+          "dd"
+        ],
+        "native_goals": [
+          "bb",
+          "bd",
+          "db",
+          "dd"
+        ],
+        "discovery_cpu_s": 0.021307,
+        "counterexample_indices": [
+          511,
+          506
+        ],
+        "ranks": {
+          "verified": 6,
+          "native": 6,
+          "syntax": 6,
+          "delete_all": 41,
+          "delete_key": 51,
+          "delete_decoy": 1
+        },
+        "off_ranks": {
+          "verified": 26,
+          "native": 26,
+          "syntax": 26,
+          "delete_all": 6,
+          "delete_key": 21,
+          "delete_decoy": 21
+        }
+      },
+      {
+        "step": 2,
+        "premise": [
+          "bd",
+          "a"
+        ],
+        "learned": [
+          "bda",
+          "c"
+        ],
+        "goals": [
+          "aa",
+          "abd",
+          "bda",
+          "bdbd"
+        ],
+        "native_goals": [
+          "aa"
+        ],
+        "discovery_cpu_s": 0.257655,
+        "counterexample_indices": [
+          509,
+          504
+        ],
+        "ranks": {
+          "verified": 13,
+          "native": 328,
+          "syntax": 13,
+          "delete_all": 328,
+          "delete_key": 333,
+          "delete_decoy": 8
+        },
+        "off_ranks": {
+          "verified": 218,
+          "native": 208,
+          "syntax": 218,
+          "delete_all": 208,
+          "delete_key": 213,
+          "delete_decoy": 218
+        }
+      },
+      {
+        "step": 3,
+        "premise": [
+          "bda",
+          "c"
+        ],
+        "learned": [
+          "cbda",
+          "e"
+        ],
+        "goals": [
+          "bdac",
+          "cbda",
+          "cc"
+        ],
+        "native_goals": [
+          "cc"
+        ],
+        "discovery_cpu_s": 0.231216,
+        "counterexample_indices": [
+          503,
+          511
+        ],
+        "ranks": {
+          "verified": 15,
+          "native": 2205,
+          "syntax": 15,
+          "delete_all": 2205,
+          "delete_key": 2205,
+          "delete_decoy": 10
+        },
+        "off_ranks": {
+          "verified": 1175,
+          "native": 1165,
+          "syntax": 1175,
+          "delete_all": 1165,
+          "delete_key": 1170,
+          "delete_decoy": 1170
+        }
+      }
+    ],
+    "restore": "too many values to unpack (expected 1)",
+    "online": {
+      "verified_20": {
+        "learned": [
+          [
+            "b",
+            "d"
+          ],
+          [
+            "bd",
+            "a"
+          ],
+          [
+            "bda",
+            "c"
+          ],
+          [
+            "cbda",
+            "e"
+          ]
+        ],
+        "exams": [
+          6,
+          6,
+          13,
+          15
+        ],
+        "cpu_s": 0.738436
+      },
+      "verified_3875": {
+        "learned": [
+          [
+            "b",
+            "d"
+          ],
+          [
+            "bd",
+            "a"
+          ],
+          [
+            "bda",
+            "c"
+          ],
+          [
+            "cbda",
+            "e"
+          ]
+        ],
+        "exams": [
+          6,
+          6,
+          13,
+          15
+        ],
+        "cpu_s": 0.706603
+      },
+      "native_20": {
+        "learned": [
+          [
+            "b",
+            "d"
+          ],
+          [
+            "bd",
+            "a"
+          ]
+        ],
+        "exams": [
+          6,
+          6,
+          20
+        ],
+        "cpu_s": 0.371888
+      },
+      "native_3875": {
+        "learned": [
+          [
+            "b",
+            "d"
+          ],
+          [
+            "bd",
+            "a"
+          ],
+          [
+            "bda",
+            "c"
+          ],
+          [
+            "cbda",
+            "e"
+          ]
+        ],
+        "exams": [
+          6,
+          6,
+          328,
+          2205
+        ],
+        "cpu_s": 1.123769
+      },
+      "syntax_20": {
+        "learned": [
+          [
+            "b",
+            "d"
+          ],
+          [
+            "bd",
+            "a"
+          ],
+          [
+            "bda",
+            "c"
+          ],
+          [
+            "cbda",
+            "e"
+          ]
+        ],
+        "exams": [
+          6,
+          6,
+          13,
+          15
+        ],
+        "cpu_s": 0.141393
+      },
+      "syntax_3875": {
+        "learned": [
+          [
+            "b",
+            "d"
+          ],
+          [
+            "bd",
+            "a"
+          ],
+          [
+            "bda",
+            "c"
+          ],
+          [
+            "cbda",
+            "e"
+          ]
+        ],
+        "exams": [
+          6,
+          6,
+          13,
+          15
+        ],
+        "cpu_s": 0.144149
+      },
+      "cross_20": {
+        "learned": [
+          [
+            "b",
+            "d"
+          ],
+          [
+            "bd",
+            "a"
+          ],
+          [
+            "bda",
+            "c"
+          ],
+          [
+            "cbda",
+            "e"
+          ]
+        ],
+        "exams": [
+          6,
+          1,
+          8,
+          10
+        ],
+        "cpu_s": 0.156477
+      },
+      "cross_3875": {
+        "learned": [
+          [
+            "b",
+            "d"
+          ],
+          [
+            "bd",
+            "a"
+          ],
+          [
+            "bda",
+            "c"
+          ],
+          [
+            "cbda",
+            "e"
+          ]
+        ],
+        "exams": [
+          6,
+          1,
+          8,
+          10
+        ],
+        "cpu_s": 0.140168
+      },
+      "plain_20": {
+        "learned": [
+          [
+            "b",
+            "d"
+          ]
+        ],
+        "exams": [
+          6,
+          20
+        ],
+        "cpu_s": 0.033597
+      },
+      "plain_3875": {
+        "learned": [
+          [
+            "b",
+            "d"
+          ],
+          [
+            "bd",
+            "a"
+          ],
+          [
+            "bda",
+            "c"
+          ],
+          [
+            "cbda",
+            "e"
+          ]
+        ],
+        "exams": [
+          6,
+          41,
+          328,
+          2205
+        ],
+        "cpu_s": 0.509149
+      }
+    }
+  },
+  {
+    "order": "cdeba",
+    "flips": [
+      false,
+      true,
+      false
+    ],
+    "rows": [
+      {
+        "step": 1,
+        "premise": [
+          "c",
+          "d"
+        ],
+        "learned": [
+          "cd",
+          "e"
+        ],
+        "goals": [
+          "cc",
+          "cd",
+          "dc",
+          "dd"
+        ],
+        "native_goals": [
+          "cc",
+          "cd",
+          "dc",
+          "dd"
+        ],
+        "discovery_cpu_s": 0.024378,
+        "counterexample_indices": [
+          495,
+          509
+        ],
+        "ranks": {
+          "verified": 10,
+          "native": 10,
+          "syntax": 10,
+          "delete_all": 70,
+          "delete_key": 80,
+          "delete_decoy": 5
+        },
+        "off_ranks": {
+          "verified": 115,
+          "native": 115,
+          "syntax": 115,
+          "delete_all": 115,
+          "delete_key": 115,
+          "delete_decoy": 115
+        }
+      },
+      {
+        "step": 2,
+        "premise": [
+          "cd",
+          "e"
+        ],
+        "learned": [
+          "ecd",
+          "b"
+        ],
+        "goals": [
+          "cdcd",
+          "cde",
+          "ecd",
+          "ee"
+        ],
+        "native_goals": [
+          "ee"
+        ],
+        "discovery_cpu_s": 0.295767,
+        "counterexample_indices": [
+          511,
+          510
+        ],
+        "ranks": {
+          "verified": 12,
+          "native": 692,
+          "syntax": 12,
+          "delete_all": 692,
+          "delete_key": 697,
+          "delete_decoy": 12
+        },
+        "off_ranks": {
+          "verified": 582,
+          "native": 572,
+          "syntax": 582,
+          "delete_all": 572,
+          "delete_key": 577,
+          "delete_decoy": 577
+        }
+      },
+      {
+        "step": 3,
+        "premise": [
+          "ecd",
+          "b"
+        ],
+        "learned": [
+          "ecdb",
+          "a"
+        ],
+        "goals": [
+          "bb",
+          "becd",
+          "ecdb"
+        ],
+        "native_goals": [
+          "bb"
+        ],
+        "discovery_cpu_s": 0.231106,
+        "counterexample_indices": [
+          498,
+          511
+        ],
+        "ranks": {
+          "verified": 11,
+          "native": 3581,
+          "syntax": 11,
+          "delete_all": 3581,
+          "delete_key": 3581,
+          "delete_decoy": 6
+        },
+        "off_ranks": {
+          "verified": 1831,
+          "native": 1821,
+          "syntax": 1831,
+          "delete_all": 1821,
+          "delete_key": 1826,
+          "delete_decoy": 1831
+        }
+      }
+    ],
+    "restore": "too many values to unpack (expected 1)",
+    "online": {
+      "verified_20": {
+        "learned": [
+          [
+            "c",
+            "d"
+          ],
+          [
+            "cd",
+            "e"
+          ],
+          [
+            "ecd",
+            "b"
+          ],
+          [
+            "ecdb",
+            "a"
+          ]
+        ],
+        "exams": [
+          8,
+          10,
+          12,
+          11
+        ],
+        "cpu_s": 0.672622
+      },
+      "verified_3875": {
+        "learned": [
+          [
+            "c",
+            "d"
+          ],
+          [
+            "cd",
+            "e"
+          ],
+          [
+            "ecd",
+            "b"
+          ],
+          [
+            "ecdb",
+            "a"
+          ]
+        ],
+        "exams": [
+          8,
+          10,
+          12,
+          11
+        ],
+        "cpu_s": 0.605849
+      },
+      "native_20": {
+        "learned": [
+          [
+            "c",
+            "d"
+          ],
+          [
+            "cd",
+            "e"
+          ]
+        ],
+        "exams": [
+          8,
+          10,
+          20
+        ],
+        "cpu_s": 0.360362
+      },
+      "native_3875": {
+        "learned": [
+          [
+            "c",
+            "d"
+          ],
+          [
+            "cd",
+            "e"
+          ],
+          [
+            "ecd",
+            "b"
+          ],
+          [
+            "ecdb",
+            "a"
+          ]
+        ],
+        "exams": [
+          8,
+          10,
+          692,
+          3581
+        ],
+        "cpu_s": 1.236347
+      },
+      "syntax_20": {
+        "learned": [
+          [
+            "c",
+            "d"
+          ],
+          [
+            "cd",
+            "e"
+          ],
+          [
+            "ecd",
+            "b"
+          ],
+          [
+            "ecdb",
+            "a"
+          ]
+        ],
+        "exams": [
+          8,
+          10,
+          12,
+          11
+        ],
+        "cpu_s": 0.15791
+      },
+      "syntax_3875": {
+        "learned": [
+          [
+            "c",
+            "d"
+          ],
+          [
+            "cd",
+            "e"
+          ],
+          [
+            "ecd",
+            "b"
+          ],
+          [
+            "ecdb",
+            "a"
+          ]
+        ],
+        "exams": [
+          8,
+          10,
+          12,
+          11
+        ],
+        "cpu_s": 0.150492
+      },
+      "cross_20": {
+        "learned": [
+          [
+            "c",
+            "d"
+          ],
+          [
+            "cd",
+            "e"
+          ],
+          [
+            "ecd",
+            "b"
+          ],
+          [
+            "ecdb",
+            "a"
+          ]
+        ],
+        "exams": [
+          8,
+          5,
+          7,
+          6
+        ],
+        "cpu_s": 0.161215
+      },
+      "cross_3875": {
+        "learned": [
+          [
+            "c",
+            "d"
+          ],
+          [
+            "cd",
+            "e"
+          ],
+          [
+            "ecd",
+            "b"
+          ],
+          [
+            "ecdb",
+            "a"
+          ]
+        ],
+        "exams": [
+          8,
+          5,
+          7,
+          6
+        ],
+        "cpu_s": 0.14545
+      },
+      "plain_20": {
+        "learned": [
+          [
+            "c",
+            "d"
+          ]
+        ],
+        "exams": [
+          8,
+          20
+        ],
+        "cpu_s": 0.02488
+      },
+      "plain_3875": {
+        "learned": [
+          [
+            "c",
+            "d"
+          ],
+          [
+            "cd",
+            "e"
+          ],
+          [
+            "ecd",
+            "b"
+          ],
+          [
+            "ecdb",
+            "a"
+          ]
+        ],
+        "exams": [
+          8,
+          70,
+          692,
+          3581
+        ],
+        "cpu_s": 0.708926
+      }
+    }
+  },
+  {
+    "order": "ecbda",
+    "flips": [
+      false,
+      true,
+      true
+    ],
+    "rows": [
+      {
+        "step": 1,
+        "premise": [
+          "c",
+          "e"
+        ],
+        "learned": [
+          "ce",
+          "b"
+        ],
+        "goals": [
+          "cc",
+          "ce",
+          "ec",
+          "ee"
+        ],
+        "native_goals": [
+          "cc",
+          "ce",
+          "ec",
+          "ee"
+        ],
+        "discovery_cpu_s": 0.014042,
+        "counterexample_indices": [
+          511,
+          510
+        ],
+        "ranks": {
+          "verified": 7,
+          "native": 7,
+          "syntax": 7,
+          "delete_all": 72,
+          "delete_key": 82,
+          "delete_decoy": 2
+        },
+        "off_ranks": {
+          "verified": 57,
+          "native": 57,
+          "syntax": 57,
+          "delete_all": 37,
+          "delete_key": 52,
+          "delete_decoy": 52
+        }
+      },
+      {
+        "step": 2,
+        "premise": [
+          "ce",
+          "b"
+        ],
+        "learned": [
+          "bce",
+          "d"
+        ],
+        "goals": [
+          "bb",
+          "bce",
+          "ceb",
+          "cece"
+        ],
+        "native_goals": [
+          "bb"
+        ],
+        "discovery_cpu_s": 0.159208,
+        "counterexample_indices": [
+          500,
+          511
+        ],
+        "ranks": {
+          "verified": 9,
+          "native": 324,
+          "syntax": 9,
+          "delete_all": 324,
+          "delete_key": 334,
+          "delete_decoy": 4
+        },
+        "off_ranks": {
+          "verified": 689,
+          "native": 684,
+          "syntax": 689,
+          "delete_all": 684,
+          "delete_key": 689,
+          "delete_decoy": 689
+        }
+      },
+      {
+        "step": 3,
+        "premise": [
+          "bce",
+          "d"
+        ],
+        "learned": [
+          "dbce",
+          "a"
+        ],
+        "goals": [
+          "bced",
+          "dbce",
+          "dd"
+        ],
+        "native_goals": [
+          "dd"
+        ],
+        "discovery_cpu_s": 0.116272,
+        "counterexample_indices": [
+          507,
+          509
+        ],
+        "ranks": {
+          "verified": 11,
+          "native": 2821,
+          "syntax": 11,
+          "delete_all": 2821,
+          "delete_key": 2821,
+          "delete_decoy": 6
+        },
+        "off_ranks": {
+          "verified": 3541,
+          "native": 3541,
+          "syntax": 3541,
+          "delete_all": 3541,
+          "delete_key": 3541,
+          "delete_decoy": 3541
+        }
+      }
+    ],
+    "restore": "too many values to unpack (expected 1)",
+    "online": {
+      "verified_20": {
+        "learned": [
+          [
+            "c",
+            "e"
+          ],
+          [
+            "ce",
+            "b"
+          ],
+          [
+            "bce",
+            "d"
+          ],
+          [
+            "dbce",
+            "a"
+          ]
+        ],
+        "exams": [
+          9,
+          7,
+          9,
+          11
+        ],
+        "cpu_s": 0.69948
+      },
+      "verified_3875": {
+        "learned": [
+          [
+            "c",
+            "e"
+          ],
+          [
+            "ce",
+            "b"
+          ],
+          [
+            "bce",
+            "d"
+          ],
+          [
+            "dbce",
+            "a"
+          ]
+        ],
+        "exams": [
+          9,
+          7,
+          9,
+          11
+        ],
+        "cpu_s": 0.713327
+      },
+      "native_20": {
+        "learned": [
+          [
+            "c",
+            "e"
+          ],
+          [
+            "ce",
+            "b"
+          ]
+        ],
+        "exams": [
+          9,
+          7,
+          20
+        ],
+        "cpu_s": 0.353797
+      },
+      "native_3875": {
+        "learned": [
+          [
+            "c",
+            "e"
+          ],
+          [
+            "ce",
+            "b"
+          ],
+          [
+            "bce",
+            "d"
+          ],
+          [
+            "dbce",
+            "a"
+          ]
+        ],
+        "exams": [
+          9,
+          7,
+          324,
+          2821
+        ],
+        "cpu_s": 1.119595
+      },
+      "syntax_20": {
+        "learned": [
+          [
+            "c",
+            "e"
+          ],
+          [
+            "ce",
+            "b"
+          ],
+          [
+            "bce",
+            "d"
+          ],
+          [
+            "dbce",
+            "a"
+          ]
+        ],
+        "exams": [
+          9,
+          7,
+          9,
+          11
+        ],
+        "cpu_s": 0.158191
+      },
+      "syntax_3875": {
+        "learned": [
+          [
+            "c",
+            "e"
+          ],
+          [
+            "ce",
+            "b"
+          ],
+          [
+            "bce",
+            "d"
+          ],
+          [
+            "dbce",
+            "a"
+          ]
+        ],
+        "exams": [
+          9,
+          7,
+          9,
+          11
+        ],
+        "cpu_s": 0.170277
+      },
+      "cross_20": {
+        "learned": [
+          [
+            "c",
+            "e"
+          ],
+          [
+            "ce",
+            "b"
+          ],
+          [
+            "bce",
+            "d"
+          ],
+          [
+            "dbce",
+            "a"
+          ]
+        ],
+        "exams": [
+          9,
+          2,
+          4,
+          6
+        ],
+        "cpu_s": 0.1681
+      },
+      "cross_3875": {
+        "learned": [
+          [
+            "c",
+            "e"
+          ],
+          [
+            "ce",
+            "b"
+          ],
+          [
+            "bce",
+            "d"
+          ],
+          [
+            "dbce",
+            "a"
+          ]
+        ],
+        "exams": [
+          9,
+          2,
+          4,
+          6
+        ],
+        "cpu_s": 0.1582
+      },
+      "plain_20": {
+        "learned": [
+          [
+            "c",
+            "e"
+          ]
+        ],
+        "exams": [
+          9,
+          20
+        ],
+        "cpu_s": 0.025545
+      },
+      "plain_3875": {
+        "learned": [
+          [
+            "c",
+            "e"
+          ],
+          [
+            "ce",
+            "b"
+          ],
+          [
+            "bce",
+            "d"
+          ],
+          [
+            "dbce",
+            "a"
+          ]
+        ],
+        "exams": [
+          9,
+          72,
+          324,
+          2821
+        ],
+        "cpu_s": 0.606555
+      }
+    }
+  },
+  {
+    "order": "adcbe",
+    "flips": [
+      true,
+      false,
+      false
+    ],
+    "rows": [
+      {
+        "step": 1,
+        "premise": [
+          "a",
+          "d"
+        ],
+        "learned": [
+          "da",
+          "c"
+        ],
+        "goals": [
+          "aa",
+          "ad",
+          "da",
+          "dd"
+        ],
+        "native_goals": [
+          "aa",
+          "ad",
+          "da",
+          "dd"
+        ],
+        "discovery_cpu_s": 0.034503,
+        "counterexample_indices": [
+          489,
+          509
+        ],
+        "ranks": {
+          "verified": 13,
+          "native": 13,
+          "syntax": 13,
+          "delete_all": 78,
+          "delete_key": 83,
+          "delete_decoy": 8
+        },
+        "off_ranks": {
+          "verified": 78,
+          "native": 78,
+          "syntax": 78,
+          "delete_all": 68,
+          "delete_key": 73,
+          "delete_decoy": 78
+        }
+      },
+      {
+        "step": 2,
+        "premise": [
+          "da",
+          "c"
+        ],
+        "learned": [
+          "dac",
+          "b"
+        ],
+        "goals": [
+          "cc",
+          "cda",
+          "dac",
+          "dada"
+        ],
+        "native_goals": [
+          "cc"
+        ],
+        "discovery_cpu_s": 0.275743,
+        "counterexample_indices": [
+          504,
+          511
+        ],
+        "ranks": {
+          "verified": 12,
+          "native": 512,
+          "syntax": 12,
+          "delete_all": 512,
+          "delete_key": 517,
+          "delete_decoy": 7
+        },
+        "off_ranks": {
+          "verified": 407,
+          "native": 392,
+          "syntax": 407,
+          "delete_all": 392,
+          "delete_key": 402,
+          "delete_decoy": 407
+        }
+      },
+      {
+        "step": 3,
+        "premise": [
+          "dac",
+          "b"
+        ],
+        "learned": [
+          "dacb",
+          "e"
+        ],
+        "goals": [
+          "bb",
+          "bdac",
+          "dacb"
+        ],
+        "native_goals": [
+          "bb"
+        ],
+        "discovery_cpu_s": 0.248591,
+        "counterexample_indices": [
+          498,
+          511
+        ],
+        "ranks": {
+          "verified": 15,
+          "native": 2685,
+          "syntax": 15,
+          "delete_all": 2685,
+          "delete_key": 2685,
+          "delete_decoy": 10
+        },
+        "off_ranks": {
+          "verified": 1655,
+          "native": 1645,
+          "syntax": 1655,
+          "delete_all": 1645,
+          "delete_key": 1650,
+          "delete_decoy": 1655
+        }
+      }
+    ],
+    "restore": "too many values to unpack (expected 1)",
+    "online": {
+      "verified_20": {
+        "learned": [
+          [
+            "a",
+            "d"
+          ],
+          [
+            "da",
+            "c"
+          ],
+          [
+            "dac",
+            "b"
+          ],
+          [
+            "dacb",
+            "e"
+          ]
+        ],
+        "exams": [
+          3,
+          13,
+          12,
+          15
+        ],
+        "cpu_s": 0.724015
+      },
+      "verified_3875": {
+        "learned": [
+          [
+            "a",
+            "d"
+          ],
+          [
+            "da",
+            "c"
+          ],
+          [
+            "dac",
+            "b"
+          ],
+          [
+            "dacb",
+            "e"
+          ]
+        ],
+        "exams": [
+          3,
+          13,
+          12,
+          15
+        ],
+        "cpu_s": 0.674568
+      },
+      "native_20": {
+        "learned": [
+          [
+            "a",
+            "d"
+          ],
+          [
+            "da",
+            "c"
+          ]
+        ],
+        "exams": [
+          3,
+          13,
+          20
+        ],
+        "cpu_s": 0.341557
+      },
+      "native_3875": {
+        "learned": [
+          [
+            "a",
+            "d"
+          ],
+          [
+            "da",
+            "c"
+          ],
+          [
+            "dac",
+            "b"
+          ],
+          [
+            "dacb",
+            "e"
+          ]
+        ],
+        "exams": [
+          3,
+          13,
+          512,
+          2685
+        ],
+        "cpu_s": 1.126115
+      },
+      "syntax_20": {
+        "learned": [
+          [
+            "a",
+            "d"
+          ],
+          [
+            "da",
+            "c"
+          ],
+          [
+            "dac",
+            "b"
+          ],
+          [
+            "dacb",
+            "e"
+          ]
+        ],
+        "exams": [
+          3,
+          13,
+          12,
+          15
+        ],
+        "cpu_s": 0.153196
+      },
+      "syntax_3875": {
+        "learned": [
+          [
+            "a",
+            "d"
+          ],
+          [
+            "da",
+            "c"
+          ],
+          [
+            "dac",
+            "b"
+          ],
+          [
+            "dacb",
+            "e"
+          ]
+        ],
+        "exams": [
+          3,
+          13,
+          12,
+          15
+        ],
+        "cpu_s": 0.16362
+      },
+      "cross_20": {
+        "learned": [
+          [
+            "a",
+            "d"
+          ],
+          [
+            "da",
+            "c"
+          ],
+          [
+            "dac",
+            "b"
+          ],
+          [
+            "dacb",
+            "e"
+          ]
+        ],
+        "exams": [
+          3,
+          8,
+          7,
+          10
+        ],
+        "cpu_s": 0.141378
+      },
+      "cross_3875": {
+        "learned": [
+          [
+            "a",
+            "d"
+          ],
+          [
+            "da",
+            "c"
+          ],
+          [
+            "dac",
+            "b"
+          ],
+          [
+            "dacb",
+            "e"
+          ]
+        ],
+        "exams": [
+          3,
+          8,
+          7,
+          10
+        ],
+        "cpu_s": 0.140082
+      },
+      "plain_20": {
+        "learned": [
+          [
+            "a",
+            "d"
+          ]
+        ],
+        "exams": [
+          3,
+          20
+        ],
+        "cpu_s": 0.025148
+      },
+      "plain_3875": {
+        "learned": [
+          [
+            "a",
+            "d"
+          ],
+          [
+            "da",
+            "c"
+          ],
+          [
+            "dac",
+            "b"
+          ],
+          [
+            "dacb",
+            "e"
+          ]
+        ],
+        "exams": [
+          3,
+          78,
+          512,
+          2685
+        ],
+        "cpu_s": 0.522289
+      }
+    }
+  },
+  {
+    "order": "bdeac",
+    "flips": [
+      true,
+      false,
+      true
+    ],
+    "rows": [
+      {
+        "step": 1,
+        "premise": [
+          "b",
+          "d"
+        ],
+        "learned": [
+          "db",
+          "e"
+        ],
+        "goals": [
+          "bb",
+          "bd",
+          "db",
+          "dd"
+        ],
+        "native_goals": [
+          "bb",
+          "bd",
+          "db",
+          "dd"
+        ],
+        "discovery_cpu_s": 0.017556,
+        "counterexample_indices": [
+          511,
+          506
+        ],
+        "ranks": {
+          "verified": 15,
+          "native": 15,
+          "syntax": 15,
+          "delete_all": 85,
+          "delete_key": 90,
+          "delete_decoy": 10
+        },
+        "off_ranks": {
+          "verified": 120,
+          "native": 120,
+          "syntax": 120,
+          "delete_all": 120,
+          "delete_key": 120,
+          "delete_decoy": 120
+        }
+      },
+      {
+        "step": 2,
+        "premise": [
+          "db",
+          "e"
+        ],
+        "learned": [
+          "dbe",
+          "a"
+        ],
+        "goals": [
+          "dbdb",
+          "dbe",
+          "edb",
+          "ee"
+        ],
+        "native_goals": [
+          "ee"
+        ],
+        "discovery_cpu_s": 0.27465,
+        "counterexample_indices": [
+          509,
+          510
+        ],
+        "ranks": {
+          "verified": 6,
+          "native": 546,
+          "syntax": 6,
+          "delete_all": 546,
+          "delete_key": 556,
+          "delete_decoy": 6
+        },
+        "off_ranks": {
+          "verified": 676,
+          "native": 666,
+          "syntax": 676,
+          "delete_all": 666,
+          "delete_key": 676,
+          "delete_decoy": 671
+        }
+      },
+      {
+        "step": 3,
+        "premise": [
+          "dbe",
+          "a"
+        ],
+        "learned": [
+          "adbe",
+          "c"
+        ],
+        "goals": [
+          "aa",
+          "adbe",
+          "dbea"
+        ],
+        "native_goals": [
+          "aa"
+        ],
+        "discovery_cpu_s": 0.297224,
+        "counterexample_indices": [
+          500,
+          485
+        ],
+        "ranks": {
+          "verified": 8,
+          "native": 1173,
+          "syntax": 8,
+          "delete_all": 1173,
+          "delete_key": 1178,
+          "delete_decoy": 3
+        },
+        "off_ranks": {
+          "verified": 3453,
+          "native": 3453,
+          "syntax": 3453,
+          "delete_all": 3453,
+          "delete_key": 3453,
+          "delete_decoy": 3453
+        }
+      }
+    ],
+    "restore": "too many values to unpack (expected 1)",
+    "online": {
+      "verified_20": {
+        "learned": [
+          [
+            "b",
+            "d"
+          ],
+          [
+            "db",
+            "e"
+          ],
+          [
+            "dbe",
+            "a"
+          ],
+          [
+            "adbe",
+            "c"
+          ]
+        ],
+        "exams": [
+          6,
+          15,
+          6,
+          8
+        ],
+        "cpu_s": 0.675988
+      },
+      "verified_3875": {
+        "learned": [
+          [
+            "b",
+            "d"
+          ],
+          [
+            "db",
+            "e"
+          ],
+          [
+            "dbe",
+            "a"
+          ],
+          [
+            "adbe",
+            "c"
+          ]
+        ],
+        "exams": [
+          6,
+          15,
+          6,
+          8
+        ],
+        "cpu_s": 0.774339
+      },
+      "native_20": {
+        "learned": [
+          [
+            "b",
+            "d"
+          ],
+          [
+            "db",
+            "e"
+          ]
+        ],
+        "exams": [
+          6,
+          15,
+          20
+        ],
+        "cpu_s": 0.352875
+      },
+      "native_3875": {
+        "learned": [
+          [
+            "b",
+            "d"
+          ],
+          [
+            "db",
+            "e"
+          ],
+          [
+            "dbe",
+            "a"
+          ],
+          [
+            "adbe",
+            "c"
+          ]
+        ],
+        "exams": [
+          6,
+          15,
+          546,
+          1173
+        ],
+        "cpu_s": 0.882393
+      },
+      "syntax_20": {
+        "learned": [
+          [
+            "b",
+            "d"
+          ],
+          [
+            "db",
+            "e"
+          ],
+          [
+            "dbe",
+            "a"
+          ],
+          [
+            "adbe",
+            "c"
+          ]
+        ],
+        "exams": [
+          6,
+          15,
+          6,
+          8
+        ],
+        "cpu_s": 0.154219
+      },
+      "syntax_3875": {
+        "learned": [
+          [
+            "b",
+            "d"
+          ],
+          [
+            "db",
+            "e"
+          ],
+          [
+            "dbe",
+            "a"
+          ],
+          [
+            "adbe",
+            "c"
+          ]
+        ],
+        "exams": [
+          6,
+          15,
+          6,
+          8
+        ],
+        "cpu_s": 0.204166
+      },
+      "cross_20": {
+        "learned": [
+          [
+            "b",
+            "d"
+          ],
+          [
+            "db",
+            "e"
+          ],
+          [
+            "dbe",
+            "a"
+          ],
+          [
+            "adbe",
+            "c"
+          ]
+        ],
+        "exams": [
+          6,
+          10,
+          1,
+          3
+        ],
+        "cpu_s": 0.149589
+      },
+      "cross_3875": {
+        "learned": [
+          [
+            "b",
+            "d"
+          ],
+          [
+            "db",
+            "e"
+          ],
+          [
+            "dbe",
+            "a"
+          ],
+          [
+            "adbe",
+            "c"
+          ]
+        ],
+        "exams": [
+          6,
+          10,
+          1,
+          3
+        ],
+        "cpu_s": 0.12896
+      },
+      "plain_20": {
+        "learned": [
+          [
+            "b",
+            "d"
+          ]
+        ],
+        "exams": [
+          6,
+          20
+        ],
+        "cpu_s": 0.026804
+      },
+      "plain_3875": {
+        "learned": [
+          [
+            "b",
+            "d"
+          ],
+          [
+            "db",
+            "e"
+          ],
+          [
+            "dbe",
+            "a"
+          ],
+          [
+            "adbe",
+            "c"
+          ]
+        ],
+        "exams": [
+          6,
+          85,
+          546,
+          1173
+        ],
+        "cpu_s": 0.348628
+      }
+    }
+  },
+  {
+    "order": "adceb",
+    "flips": [
+      true,
+      true,
+      false
+    ],
+    "rows": [
+      {
+        "step": 1,
+        "premise": [
+          "a",
+          "d"
+        ],
+        "learned": [
+          "da",
+          "c"
+        ],
+        "goals": [
+          "aa",
+          "ad",
+          "da",
+          "dd"
+        ],
+        "native_goals": [
+          "aa",
+          "ad",
+          "da",
+          "dd"
+        ],
+        "discovery_cpu_s": 0.031279,
+        "counterexample_indices": [
+          489,
+          509
+        ],
+        "ranks": {
+          "verified": 13,
+          "native": 13,
+          "syntax": 13,
+          "delete_all": 78,
+          "delete_key": 83,
+          "delete_decoy": 8
+        },
+        "off_ranks": {
+          "verified": 78,
+          "native": 78,
+          "syntax": 78,
+          "delete_all": 68,
+          "delete_key": 73,
+          "delete_decoy": 78
+        }
+      },
+      {
+        "step": 2,
+        "premise": [
+          "da",
+          "c"
+        ],
+        "learned": [
+          "cda",
+          "e"
+        ],
+        "goals": [
+          "cc",
+          "cda",
+          "dac",
+          "dada"
+        ],
+        "native_goals": [
+          "cc"
+        ],
+        "discovery_cpu_s": 0.339489,
+        "counterexample_indices": [
+          504,
+          498
+        ],
+        "ranks": {
+          "verified": 10,
+          "native": 455,
+          "syntax": 10,
+          "delete_all": 455,
+          "delete_key": 465,
+          "delete_decoy": 5
+        },
+        "off_ranks": {
+          "verified": 230,
+          "native": 215,
+          "syntax": 230,
+          "delete_all": 215,
+          "delete_key": 225,
+          "delete_decoy": 230
+        }
+      },
+      {
+        "step": 3,
+        "premise": [
+          "cda",
+          "e"
+        ],
+        "learned": [
+          "cdae",
+          "b"
+        ],
+        "goals": [
+          "cdae",
+          "ecda",
+          "ee"
+        ],
+        "native_goals": [
+          "ee"
+        ],
+        "discovery_cpu_s": 0.30249,
+        "counterexample_indices": [
+          511,
+          510
+        ],
+        "ranks": {
+          "verified": 7,
+          "native": 2397,
+          "syntax": 7,
+          "delete_all": 2397,
+          "delete_key": 2402,
+          "delete_decoy": 7
+        },
+        "off_ranks": {
+          "verified": 3342,
+          "native": 3337,
+          "syntax": 3342,
+          "delete_all": 3337,
+          "delete_key": 3342,
+          "delete_decoy": 3337
+        }
+      }
+    ],
+    "restore": "too many values to unpack (expected 1)",
+    "online": {
+      "verified_20": {
+        "learned": [
+          [
+            "a",
+            "d"
+          ],
+          [
+            "da",
+            "c"
+          ],
+          [
+            "cda",
+            "e"
+          ],
+          [
+            "cdae",
+            "b"
+          ]
+        ],
+        "exams": [
+          3,
+          13,
+          10,
+          7
+        ],
+        "cpu_s": 0.702407
+      },
+      "verified_3875": {
+        "learned": [
+          [
+            "a",
+            "d"
+          ],
+          [
+            "da",
+            "c"
+          ],
+          [
+            "cda",
+            "e"
+          ],
+          [
+            "cdae",
+            "b"
+          ]
+        ],
+        "exams": [
+          3,
+          13,
+          10,
+          7
+        ],
+        "cpu_s": 0.856372
+      },
+      "native_20": {
+        "learned": [
+          [
+            "a",
+            "d"
+          ],
+          [
+            "da",
+            "c"
+          ]
+        ],
+        "exams": [
+          3,
+          13,
+          20
+        ],
+        "cpu_s": 0.346866
+      },
+      "native_3875": {
+        "learned": [
+          [
+            "a",
+            "d"
+          ],
+          [
+            "da",
+            "c"
+          ],
+          [
+            "cda",
+            "e"
+          ],
+          [
+            "cdae",
+            "b"
+          ]
+        ],
+        "exams": [
+          3,
+          13,
+          455,
+          2397
+        ],
+        "cpu_s": 1.247031
+      },
+      "syntax_20": {
+        "learned": [
+          [
+            "a",
+            "d"
+          ],
+          [
+            "da",
+            "c"
+          ],
+          [
+            "cda",
+            "e"
+          ],
+          [
+            "cdae",
+            "b"
+          ]
+        ],
+        "exams": [
+          3,
+          13,
+          10,
+          7
+        ],
+        "cpu_s": 0.168715
+      },
+      "syntax_3875": {
+        "learned": [
+          [
+            "a",
+            "d"
+          ],
+          [
+            "da",
+            "c"
+          ],
+          [
+            "cda",
+            "e"
+          ],
+          [
+            "cdae",
+            "b"
+          ]
+        ],
+        "exams": [
+          3,
+          13,
+          10,
+          7
+        ],
+        "cpu_s": 0.158158
+      },
+      "cross_20": {
+        "learned": [
+          [
+            "a",
+            "d"
+          ],
+          [
+            "da",
+            "c"
+          ],
+          [
+            "cda",
+            "e"
+          ],
+          [
+            "cdae",
+            "b"
+          ]
+        ],
+        "exams": [
+          3,
+          8,
+          5,
+          2
+        ],
+        "cpu_s": 0.181455
+      },
+      "cross_3875": {
+        "learned": [
+          [
+            "a",
+            "d"
+          ],
+          [
+            "da",
+            "c"
+          ],
+          [
+            "cda",
+            "e"
+          ],
+          [
+            "cdae",
+            "b"
+          ]
+        ],
+        "exams": [
+          3,
+          8,
+          5,
+          2
+        ],
+        "cpu_s": 0.151987
+      },
+      "plain_20": {
+        "learned": [
+          [
+            "a",
+            "d"
+          ]
+        ],
+        "exams": [
+          3,
+          20
+        ],
+        "cpu_s": 0.025687
+      },
+      "plain_3875": {
+        "learned": [
+          [
+            "a",
+            "d"
+          ],
+          [
+            "da",
+            "c"
+          ],
+          [
+            "cda",
+            "e"
+          ],
+          [
+            "cdae",
+            "b"
+          ]
+        ],
+        "exams": [
+          3,
+          78,
+          455,
+          2397
+        ],
+        "cpu_s": 0.661136
+      }
+    }
+  },
+  {
+    "order": "ebacd",
+    "flips": [
+      true,
+      true,
+      true
+    ],
+    "rows": [
+      {
+        "step": 1,
+        "premise": [
+          "b",
+          "e"
+        ],
+        "learned": [
+          "eb",
+          "a"
+        ],
+        "goals": [
+          "bb",
+          "be",
+          "eb",
+          "ee"
+        ],
+        "native_goals": [
+          "bb",
+          "be",
+          "eb",
+          "ee"
+        ],
+        "discovery_cpu_s": 0.028805,
+        "counterexample_indices": [
+          511,
+          502
+        ],
+        "ranks": {
+          "verified": 11,
+          "native": 11,
+          "syntax": 11,
+          "delete_all": 106,
+          "delete_key": 111,
+          "delete_decoy": 6
+        },
+        "off_ranks": {
+          "verified": 41,
+          "native": 41,
+          "syntax": 41,
+          "delete_all": 21,
+          "delete_key": 36,
+          "delete_decoy": 36
+        }
+      },
+      {
+        "step": 2,
+        "premise": [
+          "eb",
+          "a"
+        ],
+        "learned": [
+          "aeb",
+          "c"
+        ],
+        "goals": [
+          "aa",
+          "aeb",
+          "eba",
+          "ebeb"
+        ],
+        "native_goals": [
+          "aa"
+        ],
+        "discovery_cpu_s": 0.257553,
+        "counterexample_indices": [
+          507,
+          485
+        ],
+        "ranks": {
+          "verified": 8,
+          "native": 233,
+          "syntax": 8,
+          "delete_all": 233,
+          "delete_key": 243,
+          "delete_decoy": 3
+        },
+        "off_ranks": {
+          "verified": 363,
+          "native": 353,
+          "syntax": 363,
+          "delete_all": 353,
+          "delete_key": 363,
+          "delete_decoy": 363
+        }
+      },
+      {
+        "step": 3,
+        "premise": [
+          "aeb",
+          "c"
+        ],
+        "learned": [
+          "caeb",
+          "d"
+        ],
+        "goals": [
+          "aebc",
+          "caeb",
+          "cc"
+        ],
+        "native_goals": [
+          "cc"
+        ],
+        "discovery_cpu_s": 0.230997,
+        "counterexample_indices": [
+          510,
+          498
+        ],
+        "ranks": {
+          "verified": 14,
+          "native": 2109,
+          "syntax": 14,
+          "delete_all": 2109,
+          "delete_key": 2109,
+          "delete_decoy": 9
+        },
+        "off_ranks": {
+          "verified": 1894,
+          "native": 1889,
+          "syntax": 1894,
+          "delete_all": 1889,
+          "delete_key": 1889,
+          "delete_decoy": 1894
+        }
+      }
+    ],
+    "restore": "too many values to unpack (expected 1)",
+    "online": {
+      "verified_20": {
+        "learned": [
+          [
+            "b",
+            "e"
+          ],
+          [
+            "eb",
+            "a"
+          ],
+          [
+            "aeb",
+            "c"
+          ],
+          [
+            "caeb",
+            "d"
+          ]
+        ],
+        "exams": [
+          7,
+          11,
+          8,
+          14
+        ],
+        "cpu_s": 0.79816
+      },
+      "verified_3875": {
+        "learned": [
+          [
+            "b",
+            "e"
+          ],
+          [
+            "eb",
+            "a"
+          ],
+          [
+            "aeb",
+            "c"
+          ],
+          [
+            "caeb",
+            "d"
+          ]
+        ],
+        "exams": [
+          7,
+          11,
+          8,
+          14
+        ],
+        "cpu_s": 0.768218
+      },
+      "native_20": {
+        "learned": [
+          [
+            "b",
+            "e"
+          ],
+          [
+            "eb",
+            "a"
+          ]
+        ],
+        "exams": [
+          7,
+          11,
+          20
+        ],
+        "cpu_s": 0.390315
+      },
+      "native_3875": {
+        "learned": [
+          [
+            "b",
+            "e"
+          ],
+          [
+            "eb",
+            "a"
+          ],
+          [
+            "aeb",
+            "c"
+          ],
+          [
+            "caeb",
+            "d"
+          ]
+        ],
+        "exams": [
+          7,
+          11,
+          233,
+          2109
+        ],
+        "cpu_s": 1.162995
+      },
+      "syntax_20": {
+        "learned": [
+          [
+            "b",
+            "e"
+          ],
+          [
+            "eb",
+            "a"
+          ],
+          [
+            "aeb",
+            "c"
+          ],
+          [
+            "caeb",
+            "d"
+          ]
+        ],
+        "exams": [
+          7,
+          11,
+          8,
+          14
+        ],
+        "cpu_s": 0.165174
+      },
+      "syntax_3875": {
+        "learned": [
+          [
+            "b",
+            "e"
+          ],
+          [
+            "eb",
+            "a"
+          ],
+          [
+            "aeb",
+            "c"
+          ],
+          [
+            "caeb",
+            "d"
+          ]
+        ],
+        "exams": [
+          7,
+          11,
+          8,
+          14
+        ],
+        "cpu_s": 0.155849
+      },
+      "cross_20": {
+        "learned": [
+          [
+            "b",
+            "e"
+          ],
+          [
+            "eb",
+            "a"
+          ],
+          [
+            "aeb",
+            "c"
+          ],
+          [
+            "caeb",
+            "d"
+          ]
+        ],
+        "exams": [
+          7,
+          6,
+          3,
+          9
+        ],
+        "cpu_s": 0.147557
+      },
+      "cross_3875": {
+        "learned": [
+          [
+            "b",
+            "e"
+          ],
+          [
+            "eb",
+            "a"
+          ],
+          [
+            "aeb",
+            "c"
+          ],
+          [
+            "caeb",
+            "d"
+          ]
+        ],
+        "exams": [
+          7,
+          6,
+          3,
+          9
+        ],
+        "cpu_s": 0.164661
+      },
+      "plain_20": {
+        "learned": [
+          [
+            "b",
+            "e"
+          ]
+        ],
+        "exams": [
+          7,
+          20
+        ],
+        "cpu_s": 0.025293
+      },
+      "plain_3875": {
+        "learned": [
+          [
+            "b",
+            "e"
+          ],
+          [
+            "eb",
+            "a"
+          ],
+          [
+            "aeb",
+            "c"
+          ],
+          [
+            "caeb",
+            "d"
+          ]
+        ],
+        "exams": [
+          7,
+          106,
+          233,
+          2109
+        ],
+        "cpu_s": 0.583495
+      }
+    }
+  }
+]
