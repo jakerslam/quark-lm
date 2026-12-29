@@ -1,0 +1,141 @@
+{
+ "numeric": {
+  "dependency": true,
+  "initial": "37",
+  "wrapper_ledger": "valid",
+  "uncached": "MathError(reason='untrusted_token:tok:learn:ea12e9c79379613ec69d:contradicted')",
+  "cached": "37",
+  "archival": "37",
+  "trusted_after_archival": "37",
+  "direct_mutation": "36",
+  "restored": "MathError(reason='untrusted_token:tok:learn:ea12e9c79379613ec69d:contradicted')",
+  "replacement": "17",
+  "replacement_restore": "invalid_source_evidence:wrapper",
+  "default_unverified": "1",
+  "direct_ledger_write": "36",
+  "after_sync": "MathError(reason='untrusted_token:tok:learn:ea12e9c79379613ec69d:contradicted')",
+  "reregister": "36",
+  "inflight": "36",
+  "after_revision": "MathError(reason='untrusted_token:tok:learn:ea12e9c79379613ec69d:contradicted')",
+  "late_ledger_has_token": false,
+  "duplicate_identity": {
+   "status": "duplicate_verified",
+   "expr": "CALL('tok:learn:ea12e9c79379613ec69d', VAR('x'))",
+   "work": 3
+  }
+ },
+ "revision": {
+  "before": {
+   "A": "valid",
+   "B": "valid",
+   "C": "valid",
+   "D": "valid",
+   "other": "valid",
+   "discover": "valid",
+   "runtime": "valid",
+   "independent": "valid",
+   "cycle2": "valid",
+   "cycle1": "valid"
+  },
+  "after": {
+   "A": "contradicted",
+   "B": "invalidated",
+   "C": "invalidated",
+   "D": "valid",
+   "other": "valid",
+   "discover": "valid",
+   "runtime": "valid",
+   "independent": "valid",
+   "cycle2": "invalidated",
+   "cycle1": "invalidated"
+  },
+  "empty_evidence": {
+   "A": "contradicted",
+   "B": "valid",
+   "C": "valid",
+   "D": "valid",
+   "other": "valid",
+   "discover": "valid",
+   "runtime": "valid",
+   "independent": "valid",
+   "cycle2": "invalidated",
+   "cycle1": "invalidated"
+  },
+  "withdraw_evidence": {
+   "A": "contradicted",
+   "B": "valid",
+   "C": "valid",
+   "D": "valid",
+   "other": "valid",
+   "discover": "valid",
+   "runtime": "valid",
+   "independent": "valid",
+   "cycle2": "invalidated",
+   "cycle1": "invalidated",
+   "verified": "contradicted"
+  },
+  "late_before": "valid",
+  "late_after": "invalidated"
+ },
+ "relational": {
+  "first": {
+   "status": "resolved_by_construction",
+   "token_id": "tok:rel:5f09167737b051fc1c77",
+   "construction_id": "tok:rel:4c33328d7d38a86ed99b",
+   "construction_expr": "COMP(REL('B'), CONV(REL('B')))",
+   "statement_id": "tok:rel:1d2304da3a2351454189",
+   "statement_expr": "SUBSET(COMP(COMP(REL('B'), CONV(REL('B'))), COMP(REL('B'), CONV(REL('B')))), COMP(REL('B'), CONV(REL('B'))))",
+   "expr": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))",
+   "separation": "exact",
+   "competing_constructions": [],
+   "exams": 6
+  },
+  "replay_blocked_constructor": {
+   "status": "blocked_refuted",
+   "reason": "derived_statement_refuted",
+   "exams": 6
+  },
+  "revalidation": [
+   "valid",
+   "refuted"
+  ],
+  "raw_eval": true,
+  "isomorphic_conflict": {
+   "status": "resolved_by_reuse",
+   "token_id": "tok:rel:5f09167737b051fc1c77",
+   "expr": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))",
+   "matched_ids": [
+    "tok:rel:5f09167737b051fc1c77"
+   ],
+   "exams": 1
+  },
+  "partial": {
+   "status": "resolved_by_reuse",
+   "token_id": "tok:rel:5f09167737b051fc1c77",
+   "expr": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))",
+   "matched_ids": [
+    "tok:rel:5f09167737b051fc1c77"
+   ],
+   "exams": 1
+  },
+  "partial_fresh": {
+   "status": "resolved_by_synthesis",
+   "token_id": "tok:rel:5f09167737b051fc1c77",
+   "expr": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))",
+   "promoted_ids": [
+    "tok:rel:5f09167737b051fc1c77"
+   ],
+   "exams": 2
+  },
+  "renamed_reacquisition": {
+   "status": "blocked_refuted",
+   "reason": "matching_property_was_refuted",
+   "refuted_exprs": [
+    "SUBSET(COMP(REL('R'), REL('R')), REL('R'))"
+   ],
+   "exams": 2
+  },
+  "after_rename_new_tokens": 0,
+  "unscoped_revision": "refuted"
+ }
+}
