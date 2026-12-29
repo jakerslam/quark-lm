@@ -1929,7 +1929,6 @@ def _synthesize_conjunction_guided(
         elif len(matched_conj) == 1:
             comb_expr = matched_conj[0]
         if promote and comb_expr is not None:
-            from concept.tokens.cognitive_token_lib import CognitiveToken
             from concept.tokens.recursive_library import digest
             def _collect_vars(e: E) -> set[str]:
                 if e.op == "REL":
@@ -1962,25 +1961,9 @@ def _synthesize_conjunction_guided(
                 else:
                     promotion_status = "blocked_refuted"
             else:
-                learner.graph.validate_tree(comb_expr, "relation", set(pnames))
-                tok = CognitiveToken(
-                    immutable_id=tid,
-                    template=comb_expr,
-                    param_names=pnames,
-                    provenance="conj_synthesis",
-                    epistemic_status="validated",
-                    validation_count=len(pos_graphs),
-                )
-                lib.register(tok)
-                learner.graph.domains[tid] = "relation"
-                learner.graph.record_acquisition(tid)
-                if ledger is None:
-                    ledger = DependencyLedger()
-                    learner.dep_ledger = ledger
-                    ledger.attach_library(lib)
-                if scope:
-                    ledger.scopes[tid] = scope
-                ledger.register(tid, "valid")
+                _register_relation(learner, tid, comb_expr, pnames, "conj_synthesis",
+                                   len(pos_graphs), scope, ())
+                ledger = learner.dep_ledger
                 promoted_token_id = tid
                 promotion_status = "promoted"
             should_disc = (
@@ -2037,7 +2020,6 @@ def _promote_rel_token(
     `"created" | "existing_valid" | "blocked_refuted"`.
     Refuted/contradicted/invalidated tokens are NEVER returned as successful synthesis!
     """
-    from concept.tokens.cognitive_token_lib import CognitiveToken
     from concept.tokens.recursive_library import digest
     ek = expr.pretty()
     identity = (ek, rel_name, scope) if scope else (ek, rel_name)
@@ -2049,12 +2031,21 @@ def _promote_rel_token(
             return None, False, "blocked_refuted"
         tok.validation_count += support_graphs
         return tid, False, "existing_valid"
-    learner.graph.validate_tree(expr, "relation", {rel_name})
+    _register_relation(learner, tid, expr, (rel_name,), f"{provenance_prefix}:{episode_id or 'stream'}",
+                       support_graphs, scope, dependencies)
+    return tid, True, "created"
+
+
+def _register_relation(learner, tid, expr, params, provenance, support_graphs, scope, dependencies):
+    """Commit a new relation after the caller has resolved identity and reuse."""
+    from concept.tokens.cognitive_token_lib import CognitiveToken
+    lib = learner.graph.lib
+    learner.graph.validate_tree(expr, "relation", set(params))
     tok = CognitiveToken(
         immutable_id=tid,
         template=expr,
-        param_names=(rel_name,),
-        provenance=f"{provenance_prefix}:{episode_id or 'stream'}",
+        param_names=params,
+        provenance=provenance,
         dependencies=dependencies,
         epistemic_status="validated",
         validation_count=support_graphs,
@@ -2071,7 +2062,7 @@ def _promote_rel_token(
     learner.dep_ledger.register(tid, "valid")
     for dep in dependencies:
         learner.dep_ledger.record_execution_dep(tid, dep)
-    return tid, True, "created"
+
 
 
 def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
