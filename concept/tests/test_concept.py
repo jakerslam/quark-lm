@@ -2441,6 +2441,43 @@ class TestQuarkConcept(unittest.TestCase):
         for mode in ("disabled", "raw", "blind"):
             self.assertFalse(lc["stage11_sabotage"][mode]["passed"])
 
+    def test_autoresearch_cycle65_applicability_and_noise(self) -> None:
+        from concept.benchmarks.autoresearch_cycle65 import (
+            run_autonomous_applicability_discovery,
+            run_elimination_and_evidence_reuse_tournament,
+            run_intelligence_noise_scaling_and_tournament,
+            run_recursive_applicability_acquisition,
+            run_representational_counterexample,
+        )
+
+        # 1. Representational counterexample proves TOP is required for rectangularity
+        cx = run_representational_counterexample()
+        self.assertTrue(cx["top_separates_rectangle"])
+
+        # 2. Autonomous discovery of rectangularity & emptiness as v32 ExprNode tokens
+        acq = run_autonomous_applicability_discovery()
+        self.assertTrue(acq["passed_level_a_b"])
+        self.assertEqual(acq["best_comp_expr"], "SUBSET(COMP(REL('R'), COMP(TOP(), REL('R'))), REL('R'))")
+        self.assertEqual(acq["best_conv_expr"], "SUBSET(REL('R'), EMPTY())")
+
+        # 3. Safe elimination (0 incorrect hard exclusions) & sabotage detection (no wall-clock asserts)
+        elim = run_elimination_and_evidence_reuse_tournament()
+        self.assertTrue(elim["zero_incorrect_hard_exclusions"])
+        self.assertTrue(elim["sabotage_caught"])
+        self.assertLess(
+            elim["cap_512"]["lazy_cached_evidence_reuse"]["ops"],
+            elim["cap_512"]["partial_short_circuit"]["ops"],
+        )
+
+        # 4. 100x noise scaling recall & scanned count invariant
+        noise = run_intelligence_noise_scaling_and_tournament()
+        self.assertEqual(noise["scaling_100x_1k_to_100k"]["hybrid_scanned_100k"], 1)
+        self.assertEqual(noise["rows"][-1]["hybrid_indexed_applicability"]["recall"], 1.0)
+
+        # 5. Recursive applicability acquisition + ancestor ablation
+        rec = run_recursive_applicability_acquisition()
+        self.assertTrue(rec["passed_level_f"])
+
 
 if __name__ == "__main__":
     unittest.main()

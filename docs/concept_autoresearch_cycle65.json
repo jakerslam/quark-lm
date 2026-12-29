@@ -1,0 +1,543 @@
+{
+  "cycle": 65,
+  "baselines": {
+    "working_branch": "main (33f4e7c, Cycle 62)",
+    "astra_applicability64_ref": "origin/astra/applicability64 (65f33e5, read-only reference)"
+  },
+  "representational_counterexample": {
+    "r1_non_rectangle": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "r2_rectangle": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "difunctional_r1_vs_r2": [
+      true,
+      true
+    ],
+    "transitive_r1_vs_r2": [
+      true,
+      true
+    ],
+    "irreflexive_r1_vs_r2": [
+      true,
+      true
+    ],
+    "top_sandwich_r1_vs_r2": [
+      false,
+      true
+    ],
+    "top_separates_rectangle": true
+  },
+  "autonomous_applicability_discovery": {
+    "discovery_ms": 114.55,
+    "best_comp_expr": "SUBSET(COMP(REL('R'), COMP(TOP(), REL('R'))), REL('R'))",
+    "best_comp_support": 361,
+    "best_comp_cert": {
+      "certified": true,
+      "kind": "universal_algebraic_proof",
+      "closure": "(L o R) o TOP o (L o R) <= L o (R o TOP o R) <= L o R; symmetric for R o L; CONV preserves",
+      "entailment": "ID <= TOP => R o R = R o ID o R <= R o TOP o R <= R",
+      "fast_check": "top_sandwich"
+    },
+    "best_conv_expr": "SUBSET(REL('R'), EMPTY())",
+    "best_conv_support": 76,
+    "best_conv_cert": {
+      "certified": true,
+      "kind": "universal_algebraic_proof",
+      "closure": "L o EMPTY = EMPTY; EMPTY o L = EMPTY; CONV(EMPTY) = EMPTY",
+      "entailment": "EMPTY o EMPTY = EMPTY <= EMPTY; CONV(EMPTY) = EMPTY <= EMPTY",
+      "fast_check": "empty"
+    },
+    "stable_comp_candidates": [
+      "SUBSET(REL('R'), EMPTY())",
+      "SUBSET(COMP(REL('R'), COMP(TOP(), REL('R'))), REL('R'))"
+    ],
+    "stable_conv_candidates": [
+      "SUBSET(REL('R'), EMPTY())"
+    ],
+    "unseen_1000_equiv_ok": true,
+    "checked_unseen": 1000,
+    "v32_bytes": 877,
+    "subprocess_restore_parity": true,
+    "contradiction_revokes_and_preserves_other": true,
+    "revalidation_restores": true,
+    "passed_level_a_b": true
+  },
+  "elimination_and_evidence_reuse": {
+    "task_count": 84,
+    "index_ms": 2.61,
+    "cap_128": {
+      "completed_primitive": {
+        "arm": "completed_primitive",
+        "build_cap": 128,
+        "solved": 16,
+        "total_tasks": 84,
+        "built": 5211,
+        "skipped": 0,
+        "ops": 40672,
+        "app_checks": 0,
+        "incorrect_exclusions": 0,
+        "peak_kib": 20.5,
+        "ms": 472.98
+      },
+      "partial_short_circuit": {
+        "arm": "partial_short_circuit",
+        "build_cap": 128,
+        "solved": 16,
+        "total_tasks": 84,
+        "built": 5211,
+        "skipped": 0,
+        "ops": 19012,
+        "app_checks": 0,
+        "incorrect_exclusions": 0,
+        "peak_kib": 632.4,
+        "ms": 336.78
+      },
+      "eager_applicability": {
+        "arm": "eager_applicability",
+        "build_cap": 128,
+        "solved": 17,
+        "total_tasks": 84,
+        "built": 4646,
+        "skipped": 1680,
+        "ops": 20223,
+        "app_checks": 3016,
+        "incorrect_exclusions": 0,
+        "peak_kib": 1202.7,
+        "ms": 506.23
+      },
+      "empty_only_lazy": {
+        "arm": "empty_only_lazy",
+        "build_cap": 128,
+        "solved": 16,
+        "total_tasks": 84,
+        "built": 5156,
+        "skipped": 128,
+        "ops": 18905,
+        "app_checks": 24646,
+        "incorrect_exclusions": 0,
+        "peak_kib": 621.2,
+        "ms": 574.86
+      },
+      "lazy_evidence_reuse": {
+        "arm": "lazy_evidence_reuse",
+        "build_cap": 128,
+        "solved": 17,
+        "total_tasks": 84,
+        "built": 4775,
+        "skipped": 1492,
+        "ops": 19554,
+        "app_checks": 24363,
+        "incorrect_exclusions": 0,
+        "peak_kib": 1171.1,
+        "ms": 759.16
+      },
+      "lazy_cached_evidence_reuse": {
+        "arm": "lazy_cached_evidence_reuse",
+        "build_cap": 128,
+        "solved": 17,
+        "total_tasks": 84,
+        "built": 4775,
+        "skipped": 1492,
+        "ops": 19554,
+        "app_checks": 2275,
+        "incorrect_exclusions": 0,
+        "peak_kib": 1172.9,
+        "ms": 660.63
+      }
+    },
+    "cap_512": {
+      "partial_short_circuit": {
+        "arm": "partial_short_circuit",
+        "build_cap": 512,
+        "solved": 19,
+        "total_tasks": 84,
+        "built": 7481,
+        "skipped": 0,
+        "ops": 25744,
+        "app_checks": 0,
+        "incorrect_exclusions": 0,
+        "peak_kib": 1449.5,
+        "ms": 476.92
+      },
+      "empty_only_lazy": {
+        "arm": "empty_only_lazy",
+        "build_cap": 512,
+        "solved": 19,
+        "total_tasks": 84,
+        "built": 7299,
+        "skipped": 182,
+        "ops": 25289,
+        "app_checks": 33162,
+        "incorrect_exclusions": 0,
+        "peak_kib": 1520.7,
+        "ms": 786.55
+      },
+      "lazy_evidence_reuse": {
+        "arm": "lazy_evidence_reuse",
+        "build_cap": 512,
+        "solved": 19,
+        "total_tasks": 84,
+        "built": 5663,
+        "skipped": 1818,
+        "ops": 22740,
+        "app_checks": 28283,
+        "incorrect_exclusions": 0,
+        "peak_kib": 1434.5,
+        "ms": 893.56
+      },
+      "lazy_cached_evidence_reuse": {
+        "arm": "lazy_cached_evidence_reuse",
+        "build_cap": 512,
+        "solved": 19,
+        "total_tasks": 84,
+        "built": 5663,
+        "skipped": 1818,
+        "ops": 22740,
+        "app_checks": 2290,
+        "incorrect_exclusions": 0,
+        "peak_kib": 1436.2,
+        "ms": 786.09
+      }
+    },
+    "sabotage": {
+      "unconditional_excl": {
+        "arm": "unconditional_excl",
+        "build_cap": 128,
+        "solved": 0,
+        "total_tasks": 12,
+        "built": 0,
+        "skipped": 6144,
+        "ops": 0,
+        "app_checks": 0,
+        "incorrect_exclusions": 2428,
+        "peak_kib": 17.9,
+        "ms": 535.66
+      },
+      "random_excl": {
+        "arm": "random_excl",
+        "build_cap": 128,
+        "solved": 3,
+        "total_tasks": 12,
+        "built": 636,
+        "skipped": 324,
+        "ops": 2697,
+        "app_checks": 0,
+        "incorrect_exclusions": 165,
+        "peak_kib": 678.5,
+        "ms": 70.22
+      }
+    },
+    "amortization_cached_lazy_vs_partial_128": {
+      "delta_ms_per_task": -3.855,
+      "delta_ops_per_task": -6.45,
+      "ops_improved": false,
+      "ms_improved": false
+    },
+    "amortization_cached_lazy_vs_partial_512": {
+      "delta_ms_per_task": -3.681,
+      "delta_ops_per_task": 35.76,
+      "ops_improved": true,
+      "ms_improved": false
+    },
+    "zero_incorrect_hard_exclusions": true,
+    "sabotage_caught": true
+  },
+  "intelligence_noise_scaling": {
+    "rows": [
+      {
+        "library_size": 10,
+        "index_build_ms": 0.02,
+        "full_scan": {
+          "recall": 1.0,
+          "scanned": 10,
+          "scan_pct": 100.0,
+          "incorrect_excl": 0,
+          "ms": 0.00058
+        },
+        "random": {
+          "recall": 1.0,
+          "scanned": 10,
+          "scan_pct": 100.0,
+          "incorrect_excl": 0,
+          "ms": 0.01274
+        },
+        "structural_index": {
+          "recall": 1.0,
+          "scanned": 7,
+          "scan_pct": 70.0,
+          "incorrect_excl": 0,
+          "ms": 0.00062
+        },
+        "behavioral_signature": {
+          "recall": 1.0,
+          "scanned": 3,
+          "scan_pct": 30.0,
+          "incorrect_excl": 0,
+          "ms": 0.00025
+        },
+        "hybrid_indexed_applicability": {
+          "recall": 1.0,
+          "scanned": 1,
+          "scan_pct": 10.0,
+          "incorrect_excl": 0,
+          "ms": 0.00017
+        },
+        "oracle": {
+          "recall": 1.0,
+          "scanned": 1,
+          "scan_pct": 10.0,
+          "incorrect_excl": 0,
+          "ms": 7e-05
+        }
+      },
+      {
+        "library_size": 100,
+        "index_build_ms": 0.07,
+        "full_scan": {
+          "recall": 1.0,
+          "scanned": 100,
+          "scan_pct": 100.0,
+          "incorrect_excl": 0,
+          "ms": 0.0037
+        },
+        "random": {
+          "recall": 0.0,
+          "scanned": 32,
+          "scan_pct": 32.0,
+          "incorrect_excl": 1,
+          "ms": 0.01705
+        },
+        "structural_index": {
+          "recall": 1.0,
+          "scanned": 71,
+          "scan_pct": 71.0,
+          "incorrect_excl": 0,
+          "ms": 0.00365
+        },
+        "behavioral_signature": {
+          "recall": 1.0,
+          "scanned": 29,
+          "scan_pct": 29.0,
+          "incorrect_excl": 0,
+          "ms": 0.00103
+        },
+        "hybrid_indexed_applicability": {
+          "recall": 1.0,
+          "scanned": 1,
+          "scan_pct": 1.0,
+          "incorrect_excl": 0,
+          "ms": 0.00017
+        },
+        "oracle": {
+          "recall": 1.0,
+          "scanned": 1,
+          "scan_pct": 1.0,
+          "incorrect_excl": 0,
+          "ms": 7e-05
+        }
+      },
+      {
+        "library_size": 1000,
+        "index_build_ms": 0.57,
+        "full_scan": {
+          "recall": 1.0,
+          "scanned": 1000,
+          "scan_pct": 100.0,
+          "incorrect_excl": 0,
+          "ms": 0.03609
+        },
+        "random": {
+          "recall": 0.0,
+          "scanned": 32,
+          "scan_pct": 3.2,
+          "incorrect_excl": 1,
+          "ms": 0.01957
+        },
+        "structural_index": {
+          "recall": 1.0,
+          "scanned": 714,
+          "scan_pct": 71.4,
+          "incorrect_excl": 0,
+          "ms": 0.03797
+        },
+        "behavioral_signature": {
+          "recall": 1.0,
+          "scanned": 286,
+          "scan_pct": 28.6,
+          "incorrect_excl": 0,
+          "ms": 0.00953
+        },
+        "hybrid_indexed_applicability": {
+          "recall": 1.0,
+          "scanned": 1,
+          "scan_pct": 0.1,
+          "incorrect_excl": 0,
+          "ms": 0.00018
+        },
+        "oracle": {
+          "recall": 1.0,
+          "scanned": 1,
+          "scan_pct": 0.1,
+          "incorrect_excl": 0,
+          "ms": 7e-05
+        }
+      },
+      {
+        "library_size": 10000,
+        "index_build_ms": 6.71,
+        "full_scan": {
+          "recall": 1.0,
+          "scanned": 10000,
+          "scan_pct": 100.0,
+          "incorrect_excl": 0,
+          "ms": 0.34781
+        },
+        "random": {
+          "recall": 0.0,
+          "scanned": 32,
+          "scan_pct": 0.32,
+          "incorrect_excl": 1,
+          "ms": 0.0195
+        },
+        "structural_index": {
+          "recall": 1.0,
+          "scanned": 7142,
+          "scan_pct": 71.42,
+          "incorrect_excl": 0,
+          "ms": 0.38256
+        },
+        "behavioral_signature": {
+          "recall": 1.0,
+          "scanned": 2857,
+          "scan_pct": 28.57,
+          "incorrect_excl": 0,
+          "ms": 0.10573
+        },
+        "hybrid_indexed_applicability": {
+          "recall": 1.0,
+          "scanned": 1,
+          "scan_pct": 0.01,
+          "incorrect_excl": 0,
+          "ms": 0.00019
+        },
+        "oracle": {
+          "recall": 1.0,
+          "scanned": 1,
+          "scan_pct": 0.01,
+          "incorrect_excl": 0,
+          "ms": 7e-05
+        }
+      },
+      {
+        "library_size": 100000,
+        "index_build_ms": 51.65,
+        "full_scan": {
+          "recall": 1.0,
+          "scanned": 100000,
+          "scan_pct": 100.0,
+          "incorrect_excl": 0,
+          "ms": 3.7839
+        },
+        "random": {
+          "recall": 0.0,
+          "scanned": 32,
+          "scan_pct": 0.032,
+          "incorrect_excl": 1,
+          "ms": 0.0225
+        },
+        "structural_index": {
+          "recall": 1.0,
+          "scanned": 71428,
+          "scan_pct": 71.428,
+          "incorrect_excl": 0,
+          "ms": 3.69739
+        },
+        "behavioral_signature": {
+          "recall": 1.0,
+          "scanned": 28571,
+          "scan_pct": 28.571,
+          "incorrect_excl": 0,
+          "ms": 1.66424
+        },
+        "hybrid_indexed_applicability": {
+          "recall": 1.0,
+          "scanned": 1,
+          "scan_pct": 0.001,
+          "incorrect_excl": 0,
+          "ms": 0.00047
+        },
+        "oracle": {
+          "recall": 1.0,
+          "scanned": 1,
+          "scan_pct": 0.001,
+          "incorrect_excl": 0,
+          "ms": 0.00014
+        }
+      }
+    ],
+    "scaling_100x_1k_to_100k": {
+      "full_scan_time_ratio": 104.85,
+      "structural_index_time_ratio": 97.38,
+      "behavioral_signature_time_ratio": 174.63,
+      "hybrid_indexed_applicability_time_ratio": 2.61,
+      "hybrid_scanned_1k": 1,
+      "hybrid_scanned_100k": 1,
+      "milestone_lt_10x_met": true
+    }
+  },
+  "recursive_applicability_acquisition": {
+    "gen1_ancestor": "SUBSET(COMP(REL('R'), COMP(TOP(), REL('R'))), REL('R'))",
+    "with_p2": {
+      "discovered": [
+        {
+          "rule": "P2(R) => P2(CONV(R)) => TRANS(CONV(R))",
+          "op": "CONV",
+          "certified": true
+        },
+        {
+          "rule": "P2(R) & P2(S) => P2(INTER(R,S)) => TRANS(INTER(R,S))",
+          "op": "INTER",
+          "certified": true
+        },
+        {
+          "rule": "P2(R) & P2(S) => P2(COMP(R,S)) => TRANS(COMP(R,S))",
+          "op": "COMP",
+          "certified": true
+        }
+      ],
+      "exams": 3,
+      "ok": true
+    },
+    "without_p2_ablation": {
+      "discovered": [],
+      "exams": 0,
+      "ok": false
+    },
+    "independent_500_check_ok": true,
+    "passed_level_f": true
+  }
+}

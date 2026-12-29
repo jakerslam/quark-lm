@@ -114,6 +114,13 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Automatic execution dependencies & strict verification:** `promote()` extracts `CALL` dependencies automatically from AST references (`references(body)`). Functional `resolve()` verifies `held` independently before classifying outcomes and never maps rejected promotion to `resolved_by_reuse`. Empty logical justifications are rejected (`ValueError`); conflicting graph labels return `contradictory_evidence`; adding independent evidence to an `invalidated` claim triggers automatic grounded recovery.
 - **Generalized autonomous relational construction:** When `target_rel_expr` is omitted and no raw property fits, `resolve()` constructs derived terms via the existing generic `_generic_rel_terms()` generator (`{REL, ID, CONV, COMP}`), guided by acquired validated properties, deduplicates behaviorally identical derived relations, and persists both the construction and derived statement tokens with explicit dependencies.
 
+## Cycle 65 Additions — Applicability Acquisition, Certificates & Intelligence Noise
+
+- **Minimal Tarski constants over specialized detectors:** Adding only `TOP` ($V \times V$) and `EMPTY` ($\emptyset$) to `relations.py` and `recursive_library.py` makes rectangularity (`SUBSET(COMP(R, COMP(TOP, R)), R)`) and emptiness (`SUBSET(R, EMPTY)`) ordinary `ExprNode` tokens — eliminating the need for hardcoded feature detectors.
+- **Proof-certified hard exclusion:** Finite observations may guide candidate discovery or soft prioritization, but hard exclusion requires a sound certificate (e.g., `universal_algebraic_proof`) and must respect authoritative revocation/revalidation via `DependencyLedger`.
+- **Operations saved ≠ wall-clock savings:** `lazy_cached_evidence_reuse` cut applicability checks `12.4×`, built candidates `−24.3%`, and algebra ops `−11.7%` with `0` incorrect exclusions — yet remained slower in CPython wall-clock at tiny `n=4..6` graphs than `partial_short_circuit`. Always measure full runtime separately from operation counts.
+- **Derived multi-key indexing resists `100×` noise:** Indexing `(context, op, behavioral_signature)` restricted to `epistemic_status == "validated"` held `100×` library growth (`1,000 → 100,000` across 7 noise categories) to `2.61×` lookup time (`1` scanned, `recall = 1.0`).
+
 
 
 
