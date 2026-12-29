@@ -52,6 +52,18 @@ def run():
     discover()
     result["peak_discovery_bytes"] = tracemalloc.get_traced_memory()[1]
     tracemalloc.stop()
+    lr = _make_learner()
+    lr.seconds = lr.index_seconds = 0.0
+    lr.dep_ledger.failed_proofs.extend(
+        dict(premise_key=str(i), goal_key="x", scope="", max_steps=200, helper_count=0)
+        for i in range(5000))
+    for _ in range(3):
+        record(measure("history", lambda: discover_semantic_prerequisites(
+            lr, counterexample_graphs=graphs[:128], max_proof_attempts=32)))
+    tracemalloc.start()
+    discover_semantic_prerequisites(lr, counterexample_graphs=graphs[:128], max_proof_attempts=32)
+    result["peak_history_bytes"] = tracemalloc.get_traced_memory()[1]
+    tracemalloc.stop()
     print(json.dumps(result))
 
 
