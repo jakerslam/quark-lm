@@ -1,0 +1,57 @@
+{
+  "rental": {
+    "status": "resolved_by_synthesis",
+    "work": 3816,
+    "formula": "ADD(?c, MUL(?a, ?b))",
+    "example": "60",
+    "correct": 27,
+    "checked": 27,
+    "repeat": "rejected",
+    "repeat_response": {
+      "status": "rejected",
+      "reason": "promotion_declined",
+      "expr": "ADD(VAR('c'), MUL(VAR('a'), VAR('b')))",
+      "work": 3816
+    },
+    "last_event": {
+      "kind": "reused",
+      "source": "auto:number:2",
+      "token": "tok:learn:b27b44858bf0ff466e5f"
+    },
+    "changed_tariff": {
+      "expected": 44,
+      "actual": 60
+    }
+  },
+  "entry": {
+    "status": "failed_verification",
+    "work": 1416,
+    "first_fit": {
+      "status": "failed_verification",
+      "reason": "expected_True_got_False",
+      "expr": "NOT(OR(AND(VAR('b'), VAR('c')), NOT(OR(AND(VAR('a'), VAR('b')), AND(VAR('c'), OR(VAR('a'), VAR('b')))))))",
+      "work": 1416
+    },
+    "full_table_unverified": "OR(AND(VAR('a'), VAR('b')), AND(VAR('a'), VAR('c')))",
+    "leave_one_out": [
+      "resolved_by_synthesis",
+      "resolved_by_synthesis",
+      "resolved_by_synthesis",
+      "failed_verification",
+      "failed_verification",
+      "failed_verification",
+      "resolved_by_synthesis",
+      "failed_verification"
+    ]
+  },
+  "swaps": {
+    "status": "resolved_by_synthesis",
+    "work": 1,
+    "formula": "SUBSET(CONV(REL('R')), REL('R'))",
+    "example": false,
+    "correct": 64,
+    "checked": 64,
+    "repeat": "resolved_by_reuse",
+    "rotating_cover": false
+  }
+}

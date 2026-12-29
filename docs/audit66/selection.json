@@ -1,0 +1,233 @@
+{
+  "fit_ms": 187.716127,
+  "formulas": [
+    "SUBSET(REL('R'), EMPTY())",
+    "SUBSET(REL('R'), ID())",
+    "SUBSET(COMP(COMP(REL('R'), TOP()), REL('R')), REL('R'))",
+    "SUBSET(COMP(REL('R'), REL('R')), REL('R'))",
+    "SUBSET(CONV(REL('R')), REL('R'))"
+  ],
+  "edges": [
+    [
+      "SUBSET(REL('R'), EMPTY())",
+      "SUBSET(REL('R'), ID())"
+    ],
+    [
+      "SUBSET(REL('R'), EMPTY())",
+      "SUBSET(COMP(COMP(REL('R'), TOP()), REL('R')), REL('R'))"
+    ],
+    [
+      "SUBSET(REL('R'), EMPTY())",
+      "SUBSET(COMP(REL('R'), REL('R')), REL('R'))"
+    ],
+    [
+      "SUBSET(REL('R'), EMPTY())",
+      "SUBSET(CONV(REL('R')), REL('R'))"
+    ],
+    [
+      "SUBSET(REL('R'), ID())",
+      "SUBSET(COMP(REL('R'), REL('R')), REL('R'))"
+    ]
+  ],
+  "ablations": {
+    "all": [
+      "SUBSET(REL('R'), EMPTY())",
+      "SUBSET(REL('R'), ID())"
+    ],
+    "no_direct": [
+      "SUBSET(REL('R'), EMPTY())",
+      "SUBSET(REL('R'), ID())"
+    ],
+    "no_bridge": [],
+    "no_symmetry": [
+      "SUBSET(REL('R'), EMPTY())",
+      "SUBSET(REL('R'), ID())"
+    ],
+    "none": []
+  },
+  "common_guard": {
+    "common": [
+      "SUBSET(REL('R'), ID())"
+    ],
+    "build_ms": 15.866378,
+    "probes": [
+      {
+        "edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "rejected": true,
+        "applicable": 0,
+        "predicate_ms": 0.013149,
+        "full_scan_ms": 71.270057
+      },
+      {
+        "edges": [
+          [
+            0,
+            0
+          ]
+        ],
+        "rejected": false,
+        "applicable": 4096,
+        "predicate_ms": 0.005596,
+        "full_scan_ms": 76.133988
+      },
+      {
+        "edges": [],
+        "rejected": false,
+        "applicable": 4096,
+        "predicate_ms": 0.004339,
+        "full_scan_ms": 75.185989
+      }
+    ]
+  },
+  "removed_guard": {
+    "common": [],
+    "build_ms": 14.5843,
+    "probes": [
+      {
+        "edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "rejected": false,
+        "applicable": 0,
+        "predicate_ms": 0.00177,
+        "full_scan_ms": 71.73726
+      },
+      {
+        "edges": [
+          [
+            0,
+            0
+          ]
+        ],
+        "rejected": false,
+        "applicable": 4096,
+        "predicate_ms": 0.002023,
+        "full_scan_ms": 77.675018
+      },
+      {
+        "edges": [],
+        "rejected": false,
+        "applicable": 4096,
+        "predicate_ms": 0.002301,
+        "full_scan_ms": 76.39902
+      }
+    ]
+  },
+  "collisions": [
+    {
+      "same_goal": false,
+      "validated": 64,
+      "size": 64,
+      "build_ms": 11.654706,
+      "scanned": {
+        "operator": 64,
+        "exact": 1,
+        "shared": 1
+      },
+      "median_ms": {
+        "operator": 0.132034,
+        "exact": 0.044121,
+        "shared": 0.043527
+      }
+    },
+    {
+      "same_goal": false,
+      "validated": 512,
+      "size": 512,
+      "build_ms": 129.947562,
+      "scanned": {
+        "operator": 512,
+        "exact": 1,
+        "shared": 1
+      },
+      "median_ms": {
+        "operator": 0.487315,
+        "exact": 0.02424,
+        "shared": 0.0237
+      }
+    },
+    {
+      "same_goal": false,
+      "validated": 4096,
+      "size": 4096,
+      "build_ms": 1270.473312,
+      "scanned": {
+        "operator": 4096,
+        "exact": 1,
+        "shared": 1
+      },
+      "median_ms": {
+        "operator": 8.433698,
+        "exact": 0.047045,
+        "shared": 0.042137
+      }
+    },
+    {
+      "same_goal": true,
+      "validated": 64,
+      "size": 64,
+      "build_ms": 5.640614,
+      "scanned": {
+        "operator": 64,
+        "exact": 64,
+        "shared": 64
+      },
+      "median_ms": {
+        "operator": 1.969006,
+        "exact": 2.227586,
+        "shared": 1.737555
+      }
+    },
+    {
+      "same_goal": true,
+      "validated": 512,
+      "size": 512,
+      "build_ms": 47.581207,
+      "scanned": {
+        "operator": 512,
+        "exact": 512,
+        "shared": 512
+      },
+      "median_ms": {
+        "operator": 17.403978,
+        "exact": 17.373972,
+        "shared": 15.032284
+      }
+    },
+    {
+      "same_goal": true,
+      "validated": 4096,
+      "size": 4096,
+      "build_ms": 634.344392,
+      "scanned": {
+        "operator": 4096,
+        "exact": 4096,
+        "shared": 4096
+      },
+      "median_ms": {
+        "operator": 83.630169,
+        "exact": 78.647113,
+        "shared": 56.37089
+      }
+    }
+  ],
+  "transfer": {
+    "certified": 155,
+    "empty": 81,
+    "goal_true": 238,
+    "missed_rectangle": 78,
+    "wrong": 0
+  },
+  "reassociated": {
+    "SUBSET(COMP(COMP(REL('R'), TOP()), REL('R')), REL('R'))": false,
+    "SUBSET(COMP(REL('R'), COMP(TOP(), REL('R'))), REL('R'))": true
+  }
+}

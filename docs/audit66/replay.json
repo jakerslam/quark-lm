@@ -1,0 +1,51 @@
+{
+  "rows": [
+    {
+      "n_nodes": 5,
+      "partial_short_circuit_ms": 0.61,
+      "partial_ops": 264,
+      "lazy_cached_ms": 0.19,
+      "lazy_ops": 72,
+      "skipped_words": 14,
+      "speedup": 3.22
+    },
+    {
+      "n_nodes": 10,
+      "partial_short_circuit_ms": 3.3,
+      "partial_ops": 216,
+      "lazy_cached_ms": 1.89,
+      "lazy_ops": 96,
+      "skipped_words": 14,
+      "speedup": 1.74
+    },
+    {
+      "n_nodes": 20,
+      "partial_short_circuit_ms": 93.2,
+      "partial_ops": 816,
+      "lazy_cached_ms": 43.27,
+      "lazy_ops": 336,
+      "skipped_words": 14,
+      "speedup": 2.15
+    },
+    {
+      "n_nodes": 40,
+      "partial_short_circuit_ms": 972.57,
+      "partial_ops": 1152,
+      "lazy_cached_ms": 385.46,
+      "lazy_ops": 432,
+      "skipped_words": 14,
+      "speedup": 2.52
+    },
+    {
+      "n_nodes": 60,
+      "partial_short_circuit_ms": 3169.52,
+      "partial_ops": 1152,
+      "lazy_cached_ms": 1316.38,
+      "lazy_ops": 432,
+      "skipped_words": 14,
+      "speedup": 2.41
+    }
+  ],
+  "crossover_n_nodes": 5,
+  "passed_level_h": true
+}

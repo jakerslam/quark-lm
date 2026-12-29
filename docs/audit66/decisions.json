@@ -1,0 +1,32 @@
+[
+  {
+    "n": 5,
+    "primitive_completed": 0,
+    "lazy_completed": 0,
+    "negative_matches": 0
+  },
+  {
+    "n": 10,
+    "primitive_completed": 0,
+    "lazy_completed": 0,
+    "negative_matches": 0
+  },
+  {
+    "n": 20,
+    "primitive_completed": 9,
+    "lazy_completed": 3,
+    "negative_matches": 0
+  },
+  {
+    "n": 40,
+    "primitive_completed": 24,
+    "lazy_completed": 9,
+    "negative_matches": 0
+  },
+  {
+    "n": 60,
+    "primitive_completed": 24,
+    "lazy_completed": 9,
+    "negative_matches": 0
+  }
+]
