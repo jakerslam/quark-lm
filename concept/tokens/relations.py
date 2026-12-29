@@ -1507,10 +1507,13 @@ class DependencyLedger:
         self.independent_evidence: dict[str, set[str]] = defaultdict(set)
         self.scopes: dict[str, str] = TrackedDict(self._bump_rev)
         self.proof_certs: list[dict[str, Any]] = []
-        # Cycle 80: derived O(1) certificate identity index (non-authoritative, never persisted)
+        # Cycle 80-81: derived O(1) certificate identity index & bounded org delta journal
+        # (non-authoritative, never persisted; conservative fallback on overflow or unsupported ops)
         self._cert_key_to_idx: dict[tuple[str, str], int] | None = None
         self._certs_by_tid: dict[str, list[dict[str, Any]]] | None = None
         self._certs_by_prem_str: dict[str, list[dict[str, Any]]] | None = None
+        self._org_deltas: list[dict[str, Any]] = []
+        self._org_overflow: bool = False
         # Cycle 77: persistent failed-investigation scheduling memory (NEVER epistemic authority!)
         self.failed_proofs: list[dict[str, Any]] = []
         self._authority_lib: Any = None
@@ -1758,6 +1761,12 @@ class DependencyLedger:
             if self._certs_by_prem_str is not None:
                 pk_s = json.dumps(cert["canon_premise"], sort_keys=True, separators=(",", ":"))
                 self._certs_by_prem_str.setdefault(pk_s, []).append(cert)
+            if not self._org_overflow:
+                if len(self._org_deltas) < 256:
+                    self._org_deltas.append({"kind": "cert_add", "tid": premise_id, "scope": cert_scope, "cert": cert})
+                else:
+                    self._org_overflow = True
+                    self._org_deltas.clear()
         self._bump_rev()
         return True
 
@@ -1837,6 +1846,8 @@ class DependencyLedger:
         self._cert_key_to_idx = None
         self._certs_by_tid = None
         self._certs_by_prem_str = None
+        self._org_deltas.clear()
+        self._org_overflow = False
         new_sig = [(c.get("premise_id"), c.get("status")) for c in self.proof_certs]
         if new_sig != prev_sig:
             self._bump_rev()
@@ -2176,6 +2187,197 @@ def _record_construction_inherited_certs(
     return direct_added, composed_added
 
 
+def _org_atom_rank(a: E) -> tuple[int, int, str]:
+    return (len(_extract_conjuncts(a.args[1])) if a.op == "SUBSET" else 1, _rel_ast_size(a), a.pretty())
+
+
+def _org_family_rank(item: tuple[E, Any]) -> tuple[int, int, str]:
+    g, members = item
+    return (-len(members), _rel_ast_size(g), g.pretty())
+
+
+def _try_incremental_org_leaf_add(
+    learner: Any,
+    tid: str,
+    scope: str,
+    in_rel: str,
+    prev_org_rev: tuple[Any, ...],
+) -> bool:
+    """Update `_rel_org_cache[(scope, in_rel)]` locally for a single newly promoted leaf compound.
+
+    Returns True iff updated in-place cleanly; returns False for conservative full rebuild.
+    """
+    from bisect import bisect_left, insort
+    all_org = getattr(learner, "_rel_org_cache", None)
+    if not all_org:
+        return False
+    entry = all_org.get((scope, in_rel))
+    if entry is None or entry[0] != prev_org_rev:
+        return False
+    lib = learner.graph.lib
+    ledger = learner.dep_ledger
+    if ledger is None or getattr(ledger, "_org_overflow", False):
+        return False
+    if tid not in lib.tokens or not lib.authorized(tid):
+        return False
+    tok = lib.tokens[tid]
+    if len(tok.param_names) != 1 or tok.param_names[0] != in_rel:
+        return False
+    if ledger.scopes.get(tid, "") != scope:
+        return False
+    v = entry[1]
+    ids = v.get("ids")
+    posts = v.get("posts")
+    if ids is None or posts is None:
+        return False
+    a = canon_rel_expr(tok.template)
+    if a in v["atom_set"] or a in posts or a.op != "SUBSET" or a.args[1].op != "INTER":
+        return False
+    if type(ledger) is not DependencyLedger:
+        return False
+    by_tid, _ = ledger._ensure_cert_lookup_indexes()
+    certs = by_tid.get(tid, ())
+    if not certs:
+        return False
+    goals: set[E] = set()
+    for c in certs:
+        if c.get("status", "verified") != "verified" or c.get("scope", "") != scope or c.get("proof_deps"):
+            return False
+        if canon_rel_expr(decode(c["canon_premise"])) != a:
+            return False
+        g = canon_rel_expr(decode(c["goal"]))
+        if g in v["norm_implies"]:
+            return False
+        goals.add(g)
+    # All safety invariants verified — apply strictly local update!
+    i = bisect_left(ids, tid)
+    ids.insert(i, tid)
+    v["atom_exprs"].insert(i, a)
+    insort(v["ordered_atoms"], a, key=_org_atom_rank)
+    v["atom_set"].add(a)
+    conjs = _extract_conjuncts(a.args[1])
+    v["atom_comps_map"][a] = tuple(canon_rel_expr(E("SUBSET", (a.args[0], c))) for c in conjs) if len(conjs) >= 2 else None
+    v["norm_implies"][a] = goals
+    families = v["shared_prereqs"]
+    for g in goals:
+        members = posts.get(g)
+        if members is None:
+            members = set()
+            posts[g] = members
+        elif len(members) >= 2:
+            idx = bisect_left(families, _org_family_rank((g, members)), key=_org_family_rank)
+            if idx < len(families) and families[idx][0] == g:
+                families.pop(idx)
+            else:
+                return False
+        members.add(a)
+        if g in v["atom_set"]:
+            members.add(g)
+        if len(members) >= 2:
+            insort(families, (g, members), key=_org_family_rank)
+    new_rev = (
+        getattr(lib, "_rev", -1),
+        getattr(ledger, "_rev", -1),
+        getattr(learner.graph, "_domains_rev", -1),
+        prev_org_rev[3], prev_org_rev[4], prev_org_rev[5],
+    )
+    all_org[(scope, in_rel)] = (new_rev, v)
+    return True
+
+
+def _try_incremental_org_cert_propagate(
+    learner: Any,
+    certs: list[dict[str, Any]],
+    scope: str,
+    in_rel: str,
+) -> tuple[int, int] | None:
+    """Incrementally propagate an append-only batch of verified implications inside `_rel_org_cache`.
+
+    Returns `(changed_families, propagated_edges)` on success, or `None` for conservative rebuild.
+    """
+    from bisect import bisect_left, insort
+    all_org = getattr(learner, "_rel_org_cache", None)
+    if not all_org or (scope, in_rel) not in all_org:
+        return None
+    _, v = all_org[(scope, in_rel)]
+    lib = learner.graph.lib
+    ledger = learner.dep_ledger
+    if ledger is None:
+        return None
+    posts = v.get("posts")
+    if posts is None:
+        return None
+    # Build forward/reverse reachability lazily on first propagation
+    forward = v.get("forward")
+    reverse = v.get("reverse")
+    if forward is None or reverse is None:
+        forward = defaultdict(set)
+        reverse = defaultdict(set)
+        for src, gs in v["norm_implies"].items():
+            for dst in gs:
+                forward[src].add(dst)
+                reverse[dst].add(src)
+        # Close existing edges transitively once
+        for src in list(forward.keys()):
+            seen_s: set[E] = set()
+            stack = list(forward[src])
+            while stack:
+                nxt = stack.pop()
+                if nxt == src or nxt in seen_s:
+                    continue
+                seen_s.add(nxt)
+                forward[src].add(nxt)
+                reverse[nxt].add(src)
+                stack.extend(forward.get(nxt, ()))
+        v["forward"] = forward
+        v["reverse"] = reverse
+
+    changed: set[E] = set()
+    propagated = 0
+    for c in certs:
+        if c.get("status", "verified") != "verified" or c.get("scope", "") != scope or c.get("proof_deps"):
+            return None
+        pid = c.get("premise_id")
+        if pid not in lib.tokens or not lib.authorized(pid):
+            return None
+        a = canon_rel_expr(lib.tokens[pid].template)
+        g = canon_rel_expr(decode(c["goal"]))
+        if a not in v["atom_set"] or g not in v["atom_set"]:
+            return None
+        v["norm_implies"].setdefault(a, set()).add(g)
+        parents = reverse[a] | {a}
+        children = forward[g] | {g}
+        for p in parents:
+            for ch in children - forward[p] - {p}:
+                forward[p].add(ch)
+                reverse[ch].add(p)
+                if p != a or ch != g:
+                    propagated += 1
+                changed.add(ch)
+    families = v["shared_prereqs"]
+    for g in changed:
+        old_m = posts.get(g)
+        if old_m is not None and len(old_m) >= 2:
+            idx = bisect_left(families, _org_family_rank((g, old_m)), key=_org_family_rank)
+            if idx < len(families) and families[idx][0] == g:
+                families.pop(idx)
+            else:
+                # Re-sync conservatively if ranking index diverged
+                families[:] = [item for item in families if item[0] != g]
+        new_m = reverse[g] | {g}
+        posts[g] = new_m
+        if len(new_m) >= 2:
+            insort(families, (g, new_m), key=_org_family_rank)
+    new_rev = (
+        getattr(lib, "_rev", -1),
+        getattr(ledger, "_rev", -1),
+        getattr(learner.graph, "_domains_rev", -1),
+        True, True, True,
+    )
+    all_org[(scope, in_rel)] = (new_rev, v)
+    return len(changed), propagated
+
+
 def _synthesize_conjunction_guided(
     learner: Any,
     pos_graphs: list[tuple[set[Any], set[tuple[Any, Any]]]],
@@ -2189,6 +2391,7 @@ def _synthesize_conjunction_guided(
     derive_compound_bits: bool = True,
     inherit_construction_certs: bool = True,
     use_org_cache: bool = True,
+    prereq_selection: str = "static",
     verify_graphs: list[tuple[set[Any], set[tuple[Any, Any]]]] | None = None,
     promote: bool = False,
     discover_after_promote: bool = False,
@@ -2238,6 +2441,7 @@ def _synthesize_conjunction_guided(
         shared_prereqs = org_view["shared_prereqs"]
     else:
         atom_exprs = []
+        atom_ids: list[str] = []
         seen_atoms: set[E] = set()
         canonical: dict[E, E] = {}
         binding = E("REL", (in_rel,))
@@ -2255,6 +2459,7 @@ def _synthesize_conjunction_guided(
             if ex not in seen_atoms:
                 seen_atoms.add(ex)
                 atom_exprs.append(ex)
+                atom_ids.append(tid)
 
         implies = _extract_verified_implications(learner, scope) if (use_implication_pruning or use_prereq_screening) else {}
         # Normalize implication variable names into `in_rel` (preserving exact equivalence!)
@@ -2278,8 +2483,8 @@ def _synthesize_conjunction_guided(
 
         atom_set = set(atom_exprs)
         shared_prereqs = []
+        posts_map: dict[E, set[E]] = defaultdict(set)
         if use_prereq_screening and norm_implies:
-            prereq_to_members: dict[E, set[E]] = defaultdict(set)
             for a in atom_exprs:
                 if a not in norm_implies:
                     continue
@@ -2290,15 +2495,15 @@ def _synthesize_conjunction_guided(
                     if p == a or p in seen_p:
                         continue
                     seen_p.add(p)
-                    prereq_to_members[p].add(a)
+                    posts_map[p].add(a)
                     if p in atom_set:
-                        prereq_to_members[p].add(p)
+                        posts_map[p].add(p)
                     if p in norm_implies:
                         stack.extend(norm_implies[p])
             shared_prereqs = [
-                (p, frozenset(members)) for p, members in prereq_to_members.items() if len(members) >= 2
+                (p, members) for p, members in posts_map.items() if len(members) >= 2
             ]
-            shared_prereqs.sort(key=lambda item: (-len(item[1]), _rel_ast_size(item[0]), item[0].pretty()))
+            shared_prereqs.sort(key=_org_family_rank)
 
         ordered_atoms = (
             sorted(
@@ -2318,9 +2523,14 @@ def _synthesize_conjunction_guided(
                         continue
                 atom_comps_map[a] = None
         if use_org_cache:
+            if type(ledger) is DependencyLedger:
+                ledger._org_overflow = False
+                ledger._org_deltas.clear()
             learner._rel_org_cache[(scope, in_rel)] = (
                 org_rev,
                 {
+                    "ids": atom_ids,
+                    "posts": posts_map,
                     "atom_exprs": atom_exprs,
                     "atom_set": atom_set,
                     "ordered_atoms": ordered_atoms,
@@ -2362,27 +2572,70 @@ def _synthesize_conjunction_guided(
         eliminated_atoms: set[E] = set()
         passed_prereqs: set[E] = set()
 
-        # Gate 1 (Cycle 79-80): Evaluate pre-ranked shared verified prerequisites BEFORE member atoms!
-        # Collective set-difference exclusion skips entire rejected families without per-member checks.
+        # Gate 1 (Cycle 79-81): Evaluate shared verified prerequisites BEFORE member atoms!
+        # Supports static fan-in order (`"static"`) or dynamic remaining-coverage selection (`"dynamic"`).
         if use_prereq_screening and shared_prereqs and pos_graphs:
-            for p, members in shared_prereqs:
-                if p in passed_prereqs or p in eliminated_atoms:
-                    continue
-                if len(members - eliminated_atoms) < 2:
-                    continue
-                prereqs_evaluated += 1
-                p_ok = True
-                for ns, es in pos_graphs:
-                    if not eval_rel_expr(p, {in_rel: es}, ns):
-                        p_ok = False
-                        break
-                if not p_ok:
-                    newly_excl = (members & atom_set) - eliminated_atoms
-                    atoms_excluded_by_prereq += len(newly_excl)
-                    eliminated_atoms |= members
-                    eliminated_atoms.add(p)
-                else:
-                    passed_prereqs.add(p)
+            if prereq_selection == "dynamic":
+                pending_prereqs = list(shared_prereqs)
+                dirty_rank = False
+                while pending_prereqs:
+                    if dirty_rank:
+                        # Re-select highest remaining-coverage prerequisite after a rejection!
+                        best_idx = -1
+                        best_key: tuple[int, int, str] | None = None
+                        for pi, (pp, pm) in enumerate(pending_prereqs):
+                            if pp in passed_prereqs or pp in eliminated_atoms:
+                                continue
+                            cov = len(pm - eliminated_atoms)
+                            if cov < 2:
+                                continue
+                            pk = (-cov, _rel_ast_size(pp), pp.pretty())
+                            if best_key is None or pk < best_key:
+                                best_key = pk
+                                best_idx = pi
+                        if best_idx < 0:
+                            break
+                        p, members = pending_prereqs.pop(best_idx)
+                        dirty_rank = False
+                    else:
+                        p, members = pending_prereqs.pop(0)
+                    if p in passed_prereqs or p in eliminated_atoms:
+                        continue
+                    if len(members - eliminated_atoms) < 2:
+                        continue
+                    prereqs_evaluated += 1
+                    p_ok = True
+                    for ns, es in pos_graphs:
+                        if not eval_rel_expr(p, {in_rel: es}, ns):
+                            p_ok = False
+                            break
+                    if not p_ok:
+                        newly_excl = (members & atom_set) - eliminated_atoms
+                        atoms_excluded_by_prereq += len(newly_excl)
+                        eliminated_atoms |= members
+                        eliminated_atoms.add(p)
+                        dirty_rank = True
+                    else:
+                        passed_prereqs.add(p)
+            else:
+                for p, members in shared_prereqs:
+                    if p in passed_prereqs or p in eliminated_atoms:
+                        continue
+                    if len(members - eliminated_atoms) < 2:
+                        continue
+                    prereqs_evaluated += 1
+                    p_ok = True
+                    for ns, es in pos_graphs:
+                        if not eval_rel_expr(p, {in_rel: es}, ns):
+                            p_ok = False
+                            break
+                    if not p_ok:
+                        newly_excl = (members & atom_set) - eliminated_atoms
+                        atoms_excluded_by_prereq += len(newly_excl)
+                        eliminated_atoms |= members
+                        eliminated_atoms.add(p)
+                    else:
+                        passed_prereqs.add(p)
 
         # Gate 3 (Cycle 79-80): Evaluate primitive/smaller atoms first so compounds derive B(A & C) = B(A) & B(C)!
         # Skip already-excluded family members via set difference when prerequisites rejected them!
@@ -2615,6 +2868,8 @@ def _synthesize_conjunction_guided(
                 construction_certs_added, composed_certs_added = _record_construction_inherited_certs(
                     learner, promoted_token_id, comb_expr, matched_conj, scope,
                 )
+            if use_org_cache and promoted_token_id is not None and promotion_status == "promoted":
+                _try_incremental_org_leaf_add(learner, promoted_token_id, scope, in_rel, org_rev)
             should_disc = (
                 discover_after_promote
                 and promoted_token_id is not None
@@ -2812,6 +3067,7 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
                 derive_compound_bits=req.get("derive_compound_bits", True),
                 inherit_construction_certs=req.get("inherit_construction_certs", True),
                 use_org_cache=req.get("use_org_cache", True),
+                prereq_selection=req.get("prereq_selection", "static"),
                 verify_graphs=req.get("verify_graphs"),
                 promote=req.get("promote", False),
                 discover_after_promote=req.get("discover_after_promote", False),

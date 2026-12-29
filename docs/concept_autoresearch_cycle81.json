@@ -1,0 +1,91 @@
+{
+  "cycle": 81,
+  "baseline_commit": "3be7f97",
+  "gate1_incremental": {
+    "acquired_15": {
+      "incremental_hits": 15,
+      "exact_view_matches": 15,
+      "total": 15,
+      "scope_fallback_ok": true,
+      "tot_rebuild_query_ms": 59.37
+    },
+    "diverse_500_local_updates": {
+      "behavioral_distinct_pairs_built": 505,
+      "updates_tested": 5,
+      "exact_view_matches": 5,
+      "mean_local_update_ms": 2.051,
+      "mean_full_rebuild_ms": 359.474,
+      "local_vs_rebuild_speedup": 175.2
+    }
+  },
+  "gate2_dynamic_prereq": {
+    "behavioral_distinct_compounds": 400,
+    "density_probe": {
+      "unscreened": {
+        "warm_median_ms": 43.647,
+        "prereqs_evaluated": 0,
+        "excluded_by_prereq": 0,
+        "evaluated_on_pos": 395
+      },
+      "static_prereq": {
+        "warm_median_ms": 18.997,
+        "prereqs_evaluated": 16,
+        "excluded_by_prereq": 331,
+        "evaluated_on_pos": 76
+      },
+      "dynamic_prereq": {
+        "warm_median_ms": 25.462,
+        "prereqs_evaluated": 16,
+        "excluded_by_prereq": 331,
+        "evaluated_on_pos": 76
+      }
+    },
+    "symmetry_probe": {
+      "unscreened": {
+        "warm_median_ms": 62.656,
+        "prereqs_evaluated": 0,
+        "excluded_by_prereq": 0,
+        "evaluated_on_pos": 385
+      },
+      "static_prereq": {
+        "warm_median_ms": 47.094,
+        "prereqs_evaluated": 90,
+        "excluded_by_prereq": 338,
+        "evaluated_on_pos": 70
+      },
+      "dynamic_prereq": {
+        "warm_median_ms": 76.285,
+        "prereqs_evaluated": 90,
+        "excluded_by_prereq": 338,
+        "evaluated_on_pos": 70
+      }
+    }
+  },
+  "gate3_secondary_discrimination": {
+    "discovery_ms": 3045.43,
+    "new_certs_verified": 29,
+    "prover_calls": 128,
+    "q_family_size": 22,
+    "propagation_ms": 1.833,
+    "propagation_result": {
+      "changed_families": 7,
+      "propagated_edges": 9
+    },
+    "propagation_exact_match": true,
+    "primary_only_no_q": {
+      "prereqs_eval": 13,
+      "excluded": 24,
+      "atoms_eval": 10
+    },
+    "with_q_when_q_violated": {
+      "prereqs_eval": 4,
+      "excluded": 27,
+      "atoms_eval": 7
+    },
+    "with_q_when_q_satisfied": {
+      "prereqs_eval": 13,
+      "excluded": 22,
+      "atoms_eval": 9
+    }
+  }
+}
