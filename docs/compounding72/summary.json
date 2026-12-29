@@ -1,0 +1,442 @@
+{
+  "disjoint": {
+    "primitive": {
+      "cost_ms": [
+        3276.215831,
+        3324.670324,
+        3495.09279
+      ],
+      "median_ms": 3324.670324,
+      "stages": [
+        521.22303,
+        2786.3569899999998,
+        57.527832
+      ],
+      "proof_searches": 46,
+      "final_multi": 2,
+      "budgets": {
+        "500": [
+          {
+            "waves": 23,
+            "acquired": 29,
+            "implications": 3,
+            "cross": 0,
+            "deep": 0
+          },
+          {
+            "waves": 24,
+            "acquired": 30,
+            "implications": 4,
+            "cross": 0,
+            "deep": 0
+          },
+          {
+            "waves": 22,
+            "acquired": 28,
+            "implications": 2,
+            "cross": 0,
+            "deep": 0
+          }
+        ],
+        "1000": [
+          {
+            "waves": 30,
+            "acquired": 36,
+            "implications": 12,
+            "cross": 0,
+            "deep": 0
+          },
+          {
+            "waves": 30,
+            "acquired": 36,
+            "implications": 12,
+            "cross": 0,
+            "deep": 0
+          },
+          {
+            "waves": 30,
+            "acquired": 36,
+            "implications": 12,
+            "cross": 0,
+            "deep": 0
+          }
+        ],
+        "2000": [
+          {
+            "waves": 30,
+            "acquired": 36,
+            "implications": 12,
+            "cross": 0,
+            "deep": 0
+          },
+          {
+            "waves": 30,
+            "acquired": 36,
+            "implications": 12,
+            "cross": 0,
+            "deep": 0
+          },
+          {
+            "waves": 30,
+            "acquired": 36,
+            "implications": 12,
+            "cross": 0,
+            "deep": 0
+          }
+        ],
+        "4000": [
+          {
+            "waves": 30,
+            "acquired": 36,
+            "implications": 12,
+            "cross": 0,
+            "deep": 0
+          },
+          {
+            "waves": 30,
+            "acquired": 36,
+            "implications": 12,
+            "cross": 0,
+            "deep": 0
+          },
+          {
+            "waves": 30,
+            "acquired": 36,
+            "implications": 12,
+            "cross": 0,
+            "deep": 0
+          }
+        ]
+      }
+    },
+    "recursive": {
+      "cost_ms": [
+        3365.31451,
+        3346.9366720000003,
+        3317.922195
+      ],
+      "median_ms": 3346.9366720000003,
+      "stages": [
+        498.456419,
+        2798.139677,
+        47.285646
+      ],
+      "proof_searches": 54,
+      "final_multi": 2,
+      "budgets": {
+        "500": [
+          {
+            "waves": 23,
+            "acquired": 29,
+            "implications": 3,
+            "cross": 0,
+            "deep": 0
+          },
+          {
+            "waves": 23,
+            "acquired": 29,
+            "implications": 3,
+            "cross": 0,
+            "deep": 0
+          },
+          {
+            "waves": 23,
+            "acquired": 29,
+            "implications": 4,
+            "cross": 0,
+            "deep": 0
+          }
+        ],
+        "1000": [
+          {
+            "waves": 30,
+            "acquired": 36,
+            "implications": 12,
+            "cross": 1,
+            "deep": 0
+          },
+          {
+            "waves": 30,
+            "acquired": 36,
+            "implications": 12,
+            "cross": 1,
+            "deep": 0
+          },
+          {
+            "waves": 30,
+            "acquired": 36,
+            "implications": 12,
+            "cross": 1,
+            "deep": 0
+          }
+        ],
+        "2000": [
+          {
+            "waves": 30,
+            "acquired": 36,
+            "implications": 12,
+            "cross": 1,
+            "deep": 0
+          },
+          {
+            "waves": 30,
+            "acquired": 36,
+            "implications": 12,
+            "cross": 1,
+            "deep": 0
+          },
+          {
+            "waves": 30,
+            "acquired": 36,
+            "implications": 12,
+            "cross": 1,
+            "deep": 0
+          }
+        ],
+        "4000": [
+          {
+            "waves": 30,
+            "acquired": 36,
+            "implications": 12,
+            "cross": 1,
+            "deep": 0
+          },
+          {
+            "waves": 30,
+            "acquired": 36,
+            "implications": 12,
+            "cross": 1,
+            "deep": 0
+          },
+          {
+            "waves": 30,
+            "acquired": 36,
+            "implications": 12,
+            "cross": 1,
+            "deep": 0
+          }
+        ]
+      }
+    }
+  },
+  "nested": {
+    "primitive": {
+      "cost_ms": [
+        729.562106,
+        698.070358,
+        727.101086
+      ],
+      "median_ms": 727.101086,
+      "stages": [
+        100.361789,
+        598.713444,
+        19.37346
+      ],
+      "proof_searches": 20,
+      "final_multi": 2,
+      "budgets": {
+        "500": [
+          {
+            "waves": 4,
+            "acquired": 5,
+            "implications": 0,
+            "cross": 0,
+            "deep": 0
+          },
+          {
+            "waves": 4,
+            "acquired": 5,
+            "implications": 0,
+            "cross": 0,
+            "deep": 0
+          },
+          {
+            "waves": 4,
+            "acquired": 5,
+            "implications": 0,
+            "cross": 0,
+            "deep": 0
+          }
+        ],
+        "1000": [
+          {
+            "waves": 7,
+            "acquired": 8,
+            "implications": 8,
+            "cross": 0,
+            "deep": 0
+          },
+          {
+            "waves": 7,
+            "acquired": 8,
+            "implications": 8,
+            "cross": 0,
+            "deep": 0
+          },
+          {
+            "waves": 7,
+            "acquired": 8,
+            "implications": 8,
+            "cross": 0,
+            "deep": 0
+          }
+        ],
+        "2000": [
+          {
+            "waves": 7,
+            "acquired": 8,
+            "implications": 8,
+            "cross": 0,
+            "deep": 0
+          },
+          {
+            "waves": 7,
+            "acquired": 8,
+            "implications": 8,
+            "cross": 0,
+            "deep": 0
+          },
+          {
+            "waves": 7,
+            "acquired": 8,
+            "implications": 8,
+            "cross": 0,
+            "deep": 0
+          }
+        ],
+        "4000": [
+          {
+            "waves": 7,
+            "acquired": 8,
+            "implications": 8,
+            "cross": 0,
+            "deep": 0
+          },
+          {
+            "waves": 7,
+            "acquired": 8,
+            "implications": 8,
+            "cross": 0,
+            "deep": 0
+          },
+          {
+            "waves": 7,
+            "acquired": 8,
+            "implications": 8,
+            "cross": 0,
+            "deep": 0
+          }
+        ]
+      }
+    },
+    "recursive": {
+      "cost_ms": [
+        726.437122,
+        693.791325,
+        741.424544
+      ],
+      "median_ms": 726.437122,
+      "stages": [
+        99.35967099999999,
+        608.55274,
+        17.866142
+      ],
+      "proof_searches": 20,
+      "final_multi": 2,
+      "budgets": {
+        "500": [
+          {
+            "waves": 4,
+            "acquired": 5,
+            "implications": 0,
+            "cross": 0,
+            "deep": 0
+          },
+          {
+            "waves": 4,
+            "acquired": 5,
+            "implications": 0,
+            "cross": 0,
+            "deep": 0
+          },
+          {
+            "waves": 4,
+            "acquired": 5,
+            "implications": 0,
+            "cross": 0,
+            "deep": 0
+          }
+        ],
+        "1000": [
+          {
+            "waves": 7,
+            "acquired": 8,
+            "implications": 8,
+            "cross": 2,
+            "deep": 0
+          },
+          {
+            "waves": 7,
+            "acquired": 8,
+            "implications": 8,
+            "cross": 2,
+            "deep": 0
+          },
+          {
+            "waves": 7,
+            "acquired": 8,
+            "implications": 8,
+            "cross": 2,
+            "deep": 0
+          }
+        ],
+        "2000": [
+          {
+            "waves": 7,
+            "acquired": 8,
+            "implications": 8,
+            "cross": 2,
+            "deep": 0
+          },
+          {
+            "waves": 7,
+            "acquired": 8,
+            "implications": 8,
+            "cross": 2,
+            "deep": 0
+          },
+          {
+            "waves": 7,
+            "acquired": 8,
+            "implications": 8,
+            "cross": 2,
+            "deep": 0
+          }
+        ],
+        "4000": [
+          {
+            "waves": 7,
+            "acquired": 8,
+            "implications": 8,
+            "cross": 2,
+            "deep": 0
+          },
+          {
+            "waves": 7,
+            "acquired": 8,
+            "implications": 8,
+            "cross": 2,
+            "deep": 0
+          },
+          {
+            "waves": 7,
+            "acquired": 8,
+            "implications": 8,
+            "cross": 2,
+            "deep": 0
+          }
+        ]
+      }
+    }
+  }
+}

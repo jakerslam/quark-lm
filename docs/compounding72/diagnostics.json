@@ -1,0 +1,1071 @@
+{
+  "trials": {
+    "0": {
+      "primitive": {
+        "median_ms": 622.181408,
+        "costs": [
+          622.181408,
+          715.794699,
+          601.767197
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 0,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          0,
+          0,
+          0
+        ]
+      },
+      "recursive": {
+        "median_ms": 611.389767,
+        "costs": [
+          594.627081,
+          623.293702,
+          611.389767
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 0,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "1": {
+      "primitive": {
+        "median_ms": 599.083625,
+        "costs": [
+          599.083625,
+          594.627794,
+          643.78231
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 3,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          3,
+          3,
+          3
+        ]
+      },
+      "recursive": {
+        "median_ms": 641.896288,
+        "costs": [
+          649.957455,
+          641.896288,
+          638.54741
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 3,
+          "cross": 1,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "2": {
+      "primitive": {
+        "median_ms": 551.788189,
+        "costs": [
+          551.788189,
+          523.514989,
+          655.883864
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 1,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          1,
+          1,
+          1
+        ]
+      },
+      "recursive": {
+        "median_ms": 560.376392,
+        "costs": [
+          573.378044,
+          560.376392,
+          543.897838
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 1,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "3": {
+      "primitive": {
+        "median_ms": 438.756165,
+        "costs": [
+          438.756165,
+          440.444404,
+          430.192884
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 0,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          0,
+          0,
+          0
+        ]
+      },
+      "recursive": {
+        "median_ms": 431.176725,
+        "costs": [
+          431.810891,
+          424.547205,
+          431.176725
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 0,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "4": {
+      "primitive": {
+        "median_ms": 560.459108,
+        "costs": [
+          560.459108,
+          564.207693,
+          546.761026
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 7,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          7,
+          7,
+          7
+        ]
+      },
+      "recursive": {
+        "median_ms": 595.20665,
+        "costs": [
+          576.090172,
+          595.20665,
+          614.309503
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 7,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          7,
+          7,
+          7
+        ]
+      }
+    },
+    "5": {
+      "primitive": {
+        "median_ms": 503.947336,
+        "costs": [
+          503.947336,
+          486.080745,
+          616.705509
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 1,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          1,
+          1,
+          1
+        ]
+      },
+      "recursive": {
+        "median_ms": 501.616435,
+        "costs": [
+          539.450867,
+          501.616435,
+          478.600952
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 1,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "nested": {
+      "primitive": {
+        "median_ms": 727.101086,
+        "costs": [
+          729.562106,
+          698.070358,
+          727.101086
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 7,
+          "acquired": 8,
+          "implications": 8,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          8,
+          8,
+          8
+        ]
+      },
+      "recursive": {
+        "median_ms": 726.437122,
+        "costs": [
+          726.437122,
+          693.791325,
+          741.424544
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 7,
+          "acquired": 8,
+          "implications": 8,
+          "cross": 2,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          8,
+          8,
+          8
+        ]
+      }
+    }
+  },
+  "wide": {
+    "0": {
+      "primitive": {
+        "median_ms": 1607.310096,
+        "costs": [
+          1607.310096
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 1,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          1
+        ]
+      },
+      "recursive": {
+        "median_ms": 1846.857377,
+        "costs": [
+          1846.857377
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 1,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          1
+        ]
+      }
+    },
+    "1": {
+      "primitive": {
+        "median_ms": 1632.129244,
+        "costs": [
+          1632.129244
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 6,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          6
+        ]
+      },
+      "recursive": {
+        "median_ms": 1592.538347,
+        "costs": [
+          1592.538347
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 6,
+          "cross": 2,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          6
+        ]
+      }
+    },
+    "2": {
+      "primitive": {
+        "median_ms": 1375.129535,
+        "costs": [
+          1375.129535
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 7,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          7
+        ]
+      },
+      "recursive": {
+        "median_ms": 1433.302809,
+        "costs": [
+          1433.302809
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 7,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          7
+        ]
+      }
+    },
+    "2.2+0.5+4.5": {
+      "primitive": {
+        "median_ms": 1387.436601,
+        "costs": [
+          1387.436601
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 3,
+          "acquired": 4,
+          "implications": 39,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          39
+        ]
+      },
+      "recent": {
+        "median_ms": 1307.394683,
+        "costs": [
+          1307.394683
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 3,
+          "acquired": 4,
+          "implications": 39,
+          "cross": 11,
+          "deep": 2
+        },
+        "at_two_seconds": [
+          39
+        ]
+      },
+      "recursive": {
+        "median_ms": 1359.320373,
+        "costs": [
+          1359.320373
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 3,
+          "acquired": 4,
+          "implications": 39,
+          "cross": 11,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          39
+        ]
+      }
+    },
+    "3": {
+      "primitive": {
+        "median_ms": 1417.717802,
+        "costs": [
+          1417.717802
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 1,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          1
+        ]
+      },
+      "recursive": {
+        "median_ms": 1476.18132,
+        "costs": [
+          1476.18132
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 1,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          1
+        ]
+      }
+    },
+    "4": {
+      "primitive": {
+        "median_ms": 1408.113306,
+        "costs": [
+          1408.113306
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 7,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          7
+        ]
+      },
+      "recursive": {
+        "median_ms": 1395.56543,
+        "costs": [
+          1395.56543
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 7,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          7
+        ]
+      }
+    },
+    "5": {
+      "primitive": {
+        "median_ms": 1480.997105,
+        "costs": [
+          1480.997105
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 3,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          3
+        ]
+      },
+      "recursive": {
+        "median_ms": 1391.462459,
+        "costs": [
+          1391.462459
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 5,
+          "acquired": 6,
+          "implications": 3,
+          "cross": 1,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          3
+        ]
+      }
+    },
+    "5.2+4.3+1.5": {
+      "primitive": {
+        "median_ms": 2293.440703,
+        "costs": [
+          2293.440703
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 3,
+          "acquired": 4,
+          "implications": 14,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          7
+        ]
+      },
+      "recent": {
+        "median_ms": 1761.161522,
+        "costs": [
+          1761.161522
+        ],
+        "additional": [
+          [
+            "3",
+            "SUBSET(COMP(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R')))), EMPTY())"
+          ],
+          [
+            "3",
+            "SUBSET(COMP(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R')))), ID())"
+          ],
+          [
+            "3",
+            "SUBSET(COMP(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R')))), REL('R'))"
+          ],
+          [
+            "3",
+            "SUBSET(COMP(TOP(), COMP(REL('R'), COMP(REL('R'), REL('R')))), EMPTY())"
+          ],
+          [
+            "3",
+            "SUBSET(COMP(TOP(), COMP(REL('R'), COMP(REL('R'), REL('R')))), ID())"
+          ],
+          [
+            "3",
+            "SUBSET(COMP(TOP(), COMP(REL('R'), COMP(REL('R'), REL('R')))), REL('R'))"
+          ]
+        ],
+        "lost": [],
+        "completed": {
+          "waves": 3,
+          "acquired": 4,
+          "implications": 20,
+          "cross": 7,
+          "deep": 1
+        },
+        "at_two_seconds": [
+          20
+        ]
+      },
+      "recursive": {
+        "median_ms": 1975.044917,
+        "costs": [
+          1975.044917
+        ],
+        "additional": [
+          [
+            "3",
+            "SUBSET(COMP(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R')))), EMPTY())"
+          ],
+          [
+            "3",
+            "SUBSET(COMP(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R')))), ID())"
+          ],
+          [
+            "3",
+            "SUBSET(COMP(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R')))), REL('R'))"
+          ],
+          [
+            "3",
+            "SUBSET(COMP(TOP(), COMP(REL('R'), COMP(REL('R'), REL('R')))), EMPTY())"
+          ],
+          [
+            "3",
+            "SUBSET(COMP(TOP(), COMP(REL('R'), COMP(REL('R'), REL('R')))), ID())"
+          ],
+          [
+            "3",
+            "SUBSET(COMP(TOP(), COMP(REL('R'), COMP(REL('R'), REL('R')))), REL('R'))"
+          ]
+        ],
+        "lost": [],
+        "completed": {
+          "waves": 3,
+          "acquired": 4,
+          "implications": 20,
+          "cross": 7,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          20
+        ]
+      }
+    },
+    "5.4+0.5+4.5": {
+      "primitive": {
+        "median_ms": 1655.512769,
+        "costs": [
+          1655.512769
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 3,
+          "acquired": 4,
+          "implications": 38,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          38
+        ]
+      },
+      "recent": {
+        "median_ms": 1405.77813,
+        "costs": [
+          1405.77813
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 3,
+          "acquired": 4,
+          "implications": 38,
+          "cross": 10,
+          "deep": 1
+        },
+        "at_two_seconds": [
+          38
+        ]
+      },
+      "recursive": {
+        "median_ms": 1404.41545,
+        "costs": [
+          1404.41545
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 3,
+          "acquired": 4,
+          "implications": 38,
+          "cross": 10,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          38
+        ]
+      }
+    },
+    "nested": {
+      "primitive": {
+        "median_ms": 2100.216743,
+        "costs": [
+          2100.216743
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 7,
+          "acquired": 8,
+          "implications": 11,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          3
+        ]
+      },
+      "recursive": {
+        "median_ms": 3311.964302,
+        "costs": [
+          3311.964302
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 7,
+          "acquired": 8,
+          "implications": 11,
+          "cross": 3,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          0
+        ]
+      }
+    }
+  },
+  "intervention": {
+    "2.2+0.5+4.5": {
+      "primitive": {
+        "median_ms": 1319.142665,
+        "costs": [
+          1319.142665,
+          1593.054316,
+          1275.916166
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 3,
+          "acquired": 4,
+          "implications": 39,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          39,
+          39,
+          39
+        ]
+      },
+      "recent": {
+        "median_ms": 1492.773499,
+        "costs": [
+          2450.826892,
+          1492.773499,
+          1298.654727
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 3,
+          "acquired": 4,
+          "implications": 39,
+          "cross": 11,
+          "deep": 2
+        },
+        "at_two_seconds": [
+          2,
+          39,
+          39
+        ]
+      },
+      "shallow": {
+        "median_ms": 1398.067506,
+        "costs": [
+          1319.019731,
+          1842.536544,
+          1398.067506
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 3,
+          "acquired": 4,
+          "implications": 39,
+          "cross": 11,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          39,
+          39,
+          39
+        ]
+      },
+      "depth_only_gain": []
+    },
+    "5.2+4.3+1.5": {
+      "primitive": {
+        "median_ms": 2123.741271,
+        "costs": [
+          2123.741271,
+          2158.958539,
+          2103.953378
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 3,
+          "acquired": 4,
+          "implications": 14,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          7,
+          7,
+          7
+        ]
+      },
+      "recent": {
+        "median_ms": 1783.727731,
+        "costs": [
+          1783.727731,
+          1830.097628,
+          1771.364486
+        ],
+        "additional": [
+          [
+            "3",
+            "SUBSET(COMP(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R')))), EMPTY())"
+          ],
+          [
+            "3",
+            "SUBSET(COMP(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R')))), ID())"
+          ],
+          [
+            "3",
+            "SUBSET(COMP(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R')))), REL('R'))"
+          ],
+          [
+            "3",
+            "SUBSET(COMP(TOP(), COMP(REL('R'), COMP(REL('R'), REL('R')))), EMPTY())"
+          ],
+          [
+            "3",
+            "SUBSET(COMP(TOP(), COMP(REL('R'), COMP(REL('R'), REL('R')))), ID())"
+          ],
+          [
+            "3",
+            "SUBSET(COMP(TOP(), COMP(REL('R'), COMP(REL('R'), REL('R')))), REL('R'))"
+          ]
+        ],
+        "lost": [],
+        "completed": {
+          "waves": 3,
+          "acquired": 4,
+          "implications": 20,
+          "cross": 7,
+          "deep": 1
+        },
+        "at_two_seconds": [
+          20,
+          20,
+          20
+        ]
+      },
+      "shallow": {
+        "median_ms": 1842.668694,
+        "costs": [
+          1956.380007,
+          1842.668694,
+          1798.701436
+        ],
+        "additional": [
+          [
+            "3",
+            "SUBSET(COMP(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R')))), EMPTY())"
+          ],
+          [
+            "3",
+            "SUBSET(COMP(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R')))), ID())"
+          ],
+          [
+            "3",
+            "SUBSET(COMP(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R')))), REL('R'))"
+          ],
+          [
+            "3",
+            "SUBSET(COMP(TOP(), COMP(REL('R'), COMP(REL('R'), REL('R')))), EMPTY())"
+          ],
+          [
+            "3",
+            "SUBSET(COMP(TOP(), COMP(REL('R'), COMP(REL('R'), REL('R')))), ID())"
+          ],
+          [
+            "3",
+            "SUBSET(COMP(TOP(), COMP(REL('R'), COMP(REL('R'), REL('R')))), REL('R'))"
+          ]
+        ],
+        "lost": [],
+        "completed": {
+          "waves": 3,
+          "acquired": 4,
+          "implications": 20,
+          "cross": 7,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          20,
+          20,
+          20
+        ]
+      },
+      "depth_only_gain": []
+    },
+    "5.4+0.5+4.5": {
+      "primitive": {
+        "median_ms": 1308.997767,
+        "costs": [
+          1308.997767,
+          1473.042712,
+          1228.651624
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 3,
+          "acquired": 4,
+          "implications": 38,
+          "cross": 0,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          38,
+          38,
+          38
+        ]
+      },
+      "recent": {
+        "median_ms": 1320.878951,
+        "costs": [
+          1563.615319,
+          1320.878951,
+          1305.762677
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 3,
+          "acquired": 4,
+          "implications": 38,
+          "cross": 10,
+          "deep": 1
+        },
+        "at_two_seconds": [
+          38,
+          38,
+          38
+        ]
+      },
+      "shallow": {
+        "median_ms": 1388.314303,
+        "costs": [
+          2729.716974,
+          1388.314303,
+          1264.257404
+        ],
+        "additional": [],
+        "lost": [],
+        "completed": {
+          "waves": 3,
+          "acquired": 4,
+          "implications": 38,
+          "cross": 10,
+          "deep": 0
+        },
+        "at_two_seconds": [
+          1,
+          38,
+          38
+        ]
+      },
+      "depth_only_gain": []
+    }
+  }
+}
