@@ -2700,6 +2700,43 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertEqual([r["step_evals"] for r in g4["scaling_with_proof_noise"]], [12, 16, 20, 24, 28])
         self.assertTrue(all(r["hits"] == 1 for r in g4["scaling_with_proof_noise"]))
 
+    def test_autoresearch_cycle73_budgets_bridges_and_auto_discovery(self) -> None:
+        from concept.benchmarks.autoresearch_cycle73 import (
+            run_gate1_and_2a_budgets_and_bridges,
+            run_gate2b_shared_eval_tournament,
+            run_gate3_relationship_guided_construction,
+            run_gate4_autonomous_discovery_investment,
+        )
+
+        # Gate 1 & 2A: Deterministic regression for Astra's 129-call defect + bridge filtering (no timing asserts)
+        g12a = run_gate1_and_2a_budgets_and_bridges()
+        self.assertTrue(g12a["passed_gate1"])
+        self.assertTrue(g12a["passed_bridge_filter"])
+        self.assertTrue(g12a["sabotage_reproduced_129_class"])
+        for row in g12a["rows"]:
+            self.assertLessEqual(row["bounded_no_filter"]["internal_calls"], 1)
+            self.assertEqual(row["bounded_with_bridge_filter"]["internal_calls"], 1)
+            self.assertEqual(row["bounded_with_bridge_filter"]["failed_probes"], 0)
+            self.assertEqual(row["bounded_with_bridge_filter"]["verified"], 1)
+
+        # Gate 2B: Shared evaluation exact parity & memo reuse on 512 competing relationships
+        g2b = run_gate2b_shared_eval_tournament()
+        self.assertTrue(g2b["all_parity"])
+        self.assertGreater(g2b["workloads"]["partial_match"]["shared_memo_hits"], 0)
+        self.assertEqual(g2b["workloads"]["group_rejected"]["excluded"], 512)
+
+        # Gate 3: Implication-based conjunction pruning preserves all semantic classes on n=5 audit
+        g3 = run_gate3_relationship_guided_construction()
+        self.assertTrue(g3["all_audit_exact"])
+        self.assertGreater(g3["avg_reduction_pct"], 0.0)
+
+        # Gate 4: Cost-triggered autonomous discovery inside ordinary resolve() + sabotage
+        g4 = run_gate4_autonomous_discovery_investment()
+        self.assertTrue(g4["passed_gate4"])
+        self.assertEqual(g4["auto_exact_512"], 512)
+        self.assertFalse(g4["sabotage_triggered"])
+        self.assertEqual(g4["sabotage_excluded"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

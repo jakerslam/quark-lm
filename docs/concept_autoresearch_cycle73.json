@@ -1,0 +1,172 @@
+{
+  "cycle": 73,
+  "baseline": "9eadb05 (Cycle 72) + origin/astra/independent72 (2cbf7aa, read-only)",
+  "gate1_and_2a_budgets_bridges": {
+    "rows": [
+      {
+        "n_competitors": 8,
+        "bounded_no_filter": {
+          "internal_calls": 1,
+          "budget_exhausted": true,
+          "verified": 0,
+          "ms": 58.82
+        },
+        "bounded_with_bridge_filter": {
+          "internal_calls": 1,
+          "filtered_out": 8,
+          "failed_probes": 0,
+          "composed_reuses": 1,
+          "verified": 1,
+          "ms": 27.8
+        },
+        "direct_primitive": {
+          "internal_calls": 1,
+          "verified": 1,
+          "ms": 1.76
+        },
+        "sabotage_unbounded": {
+          "internal_calls": 9,
+          "failed_probes": 8,
+          "ms": 447.88
+        }
+      },
+      {
+        "n_competitors": 32,
+        "bounded_no_filter": {
+          "internal_calls": 1,
+          "budget_exhausted": true,
+          "verified": 0,
+          "ms": 62.7
+        },
+        "bounded_with_bridge_filter": {
+          "internal_calls": 1,
+          "filtered_out": 32,
+          "failed_probes": 0,
+          "composed_reuses": 1,
+          "verified": 1,
+          "ms": 113.38
+        },
+        "direct_primitive": {
+          "internal_calls": 1,
+          "verified": 1,
+          "ms": 3.33
+        },
+        "sabotage_unbounded": {
+          "internal_calls": 33,
+          "failed_probes": 32,
+          "ms": 1813.3
+        }
+      },
+      {
+        "n_competitors": 128,
+        "bounded_no_filter": {
+          "internal_calls": 1,
+          "budget_exhausted": true,
+          "verified": 0,
+          "ms": 93.92
+        },
+        "bounded_with_bridge_filter": {
+          "internal_calls": 1,
+          "filtered_out": 127,
+          "failed_probes": 0,
+          "composed_reuses": 1,
+          "verified": 1,
+          "ms": 586.21
+        },
+        "direct_primitive": {
+          "internal_calls": 1,
+          "verified": 1,
+          "ms": 12.9
+        },
+        "sabotage_unbounded": {
+          "internal_calls": 129,
+          "failed_probes": 128,
+          "ms": 7952.44
+        }
+      }
+    ],
+    "budget_enforced_all": true,
+    "sabotage_reproduced_129_class": true,
+    "passed_gate1": true,
+    "passed_bridge_filter": true
+  },
+  "gate2b_shared_eval_512": {
+    "n_competitors": 512,
+    "workloads": {
+      "group_rejected": {
+        "hits": 0,
+        "excluded": 512,
+        "shared_ms": 0.04,
+        "unshared_ms": 0.02,
+        "speedup": 0.65,
+        "shared_memo_hits": 3,
+        "parity_ok": true
+      },
+      "all_match_empty": {
+        "hits": 513,
+        "excluded": 0,
+        "shared_ms": 7.29,
+        "unshared_ms": 5.03,
+        "speedup": 0.69,
+        "shared_memo_hits": 1602,
+        "parity_ok": true
+      },
+      "partial_match": {
+        "hits": 128,
+        "excluded": 0,
+        "shared_ms": 7.39,
+        "unshared_ms": 10.54,
+        "speedup": 1.43,
+        "shared_memo_hits": 1602,
+        "parity_ok": true
+      }
+    },
+    "all_parity": true
+  },
+  "gate3_relationship_guided_construction": {
+    "seeds": [
+      {
+        "seed": 7301,
+        "total_cands": 35,
+        "pruned_cands": 8,
+        "space_reduction_pct": 77.1,
+        "unpruned_exams": 9,
+        "pruned_exams": 3,
+        "reduction_pct": 66.7,
+        "audit_ok": true
+      },
+      {
+        "seed": 7302,
+        "total_cands": 35,
+        "pruned_cands": 8,
+        "space_reduction_pct": 77.1,
+        "unpruned_exams": 9,
+        "pruned_exams": 3,
+        "reduction_pct": 66.7,
+        "audit_ok": true
+      },
+      {
+        "seed": 7303,
+        "total_cands": 35,
+        "pruned_cands": 8,
+        "space_reduction_pct": 77.1,
+        "unpruned_exams": 9,
+        "pruned_exams": 3,
+        "reduction_pct": 66.7,
+        "audit_ok": true
+      }
+    ],
+    "all_audit_exact": true,
+    "honest_note": "Controlled implication-based redundancy pruning reduces exams on known-implication ladders; full autonomous end-to-end relationship-guided synthesis over general AST grammars remains open for Cycle 74.",
+    "avg_reduction_pct": 66.7
+  },
+  "gate4_autonomous_discovery_investment": {
+    "auto_triggered_at_query": 11,
+    "auto_exact_512": 512,
+    "auto_certs_retained": 20,
+    "auto_excluded_after_trigger": 1695,
+    "sabotage_triggered": false,
+    "sabotage_excluded": 0,
+    "passed_gate4": true
+  }
+}

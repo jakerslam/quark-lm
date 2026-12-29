@@ -166,6 +166,13 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Autonomous discovery & genuine proof composition in production `relations.py`:** `derive_implication_proof()` (133 duplicate lines deleted from Cycle 66 — 214 total across Cycles 71–72), `compose_implication_proof()`, and `discover_semantic_prerequisites()` run directly inside ordinary `resolve()`. Splicing retained verified `mid → goal` proofs onto `premise → mid` proofs (re-checked end-to-end by `verify_proof()`) produced `30` verified certs (`21` composed reuses) in `491.79 ms` vs. `26` certs (`0` reuses) in `888.36 ms` primitive-only (`1.81×` faster), while keeping discovery aids epistemically independent of revocation.
 - **Acquire what is useful, implement what is foundational:** Bounded `ContextGuardEstimator` (`MAX_CONTEXTS = 64`) integrates optional conventional guard adaptation cleanly inside `resolve({"adaptive_guard": True})` (`512/512` exact parity), while `256×` library scaling with retained proof noise stays at **`1.62×`** warm latency growth (`0.0181 → 0.0293 ms`).
 
+## Cycle 73 Additions — Nested Budget Enforcement, Bridge Discrimination & Cost-Triggered Discovery
+
+- **Strict nested proof-search budgets:** Every `derive_implication_proof()` call inside `discover_semantic_prerequisites()` — both helper-bridge probes and direct primitive fallback — is strictly gated by `max_internal_prover_calls` (defaults to `max_proof_attempts`). Eliminates Astra's `129`-call leak at `N=128` (`129 calls / 7,952 ms → 1 call / 93.9 ms`, `budget_exhausted=true` without partial certs).
+- **Counterexample bridge discrimination & direct-proof honesty:** Filtering incompatible `ct ⇒ mid` helpers using observed counterexamples (`ct == True` and `mid == False`) plus structural conjunct-overlap ranking eliminated all 128 failed prover probes (`1` call, `13.6×` faster than unbounded). However, scanning 128 helper signatures on 176 graphs (`586 ms`) remains slower than cheap direct primitive proof (`12.9 ms`) unless signatures are precomputed.
+- **Synchronous single-invocation shared evaluation & autonomous investment:** Reusing `_eval_rel()`'s single-call `memo` across surviving semantic groups gave `1.43×` speedup on non-empty `partial_match` (`7.39 ms` vs. `10.54 ms`, `1,602` hits, exact parity). Cost-triggered discovery inside ordinary `resolve({"auto_discover_on_cost": True})` autonomously fired at query `11` (no explicit discovery call), retained `20` certs, and excluded `1,695` covered evaluations (`512/512` exact; sabotage retained `0`).
+
+
 
 
 
