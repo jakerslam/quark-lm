@@ -458,9 +458,9 @@ def run_memo_differential() -> dict[str, Any]:
         "tok:lin", graph.intern(scope_math(op("ADD", op("MUL", X, 5), 1))),
         ("x",), "mutated", dependencies=(), epistemic_status="validated", validation_count=2,
     )
-    stale_if_reused = eval_math_expr(expr_mut, env_mut, graph.lib, _memo=shared_memo)
+    after_reuse = eval_math_expr(expr_mut, env_mut, graph.lib, _memo=shared_memo)
     fresh_after = eval_math_expr(expr_mut, env_mut, graph.lib, _memo={})
-    isolation_verified = (before == Fraction(11)) and (stale_if_reused == Fraction(11)) and (fresh_after == Fraction(21))
+    isolation_verified = (before == Fraction(11)) and (after_reuse == Fraction(21)) and (fresh_after == Fraction(21))
 
     return {
         "experiment": "cycle39_memo_differential",

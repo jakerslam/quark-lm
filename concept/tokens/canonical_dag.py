@@ -371,7 +371,14 @@ def unpack_recursive_library(
         t_ver = int(row[8])
         t_uses = int(row[9])
         # Register into canonical graph — recompute actual deps to check integrity!
+        if tid in graph.lib.tokens:
+            raise ValueError("duplicate_token")
         actual_deps = references(body)
+        if domain == "relation":
+            # Inlined predicates retain support links beyond runtime CALLs.
+            if not set(actual_deps).issubset(deps):
+                raise ValueError("missing_call_dependency")
+            actual_deps = deps
         graph.lib.register(CognitiveToken(
             immutable_id=tid,
             template=body,

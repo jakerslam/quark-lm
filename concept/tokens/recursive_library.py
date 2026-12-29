@@ -139,7 +139,7 @@ def run_expression(expr, env, lib, domain="number", trace=None, on_op=None, *, t
             if tid in stack or tid not in lib.tokens:
                 raise ValueError("invalid_dependency")
             tok = lib.tokens[tid]
-            if trusted and tok.epistemic_status in ("contradicted", "refuted", "invalidated"):
+            if trusted and not lib.authorized(tid):
                 raise ValueError(f"untrusted_token:{tid}:{tok.epistemic_status}")
             if len(n.args) - 1 != len(tok.param_names):
                 raise ValueError("invalid_arity")

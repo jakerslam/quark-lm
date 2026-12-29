@@ -131,7 +131,7 @@ def eval_math_expr(
         if tid not in token_lib.tokens:
             return MathError(f"missing_dep:{tid}")
         tok = token_lib.tokens[tid]
-        if _trusted and tok.epistemic_status in ("contradicted", "refuted", "invalidated"):
+        if _trusted and not token_lib.authorized(tid):
             return MathError(f"untrusted_token:{tid}:{tok.epistemic_status}")
         vals = expr.args[1:]
         if len(vals) != len(tok.param_names):
@@ -161,7 +161,20 @@ def eval_math_expr(
         # for provenance hooks, including nested calls. Never cache errors.
         key = None
         if _memo is not None and _trace is None and _on_event is None and _on_call is None:
-            key = (tid, _max_depth - _depth,
+            # Snapshot the actual reachable authorization context, including nested calls.
+            from concept.tokens.recursive_library import references
+            pending, seen = [tid], {}
+            while pending:
+                dep = pending.pop()
+                if dep in seen:
+                    continue
+                item = token_lib.tokens.get(dep)
+                if item is None:
+                    seen[dep] = None
+                    continue
+                seen[dep] = (item.template, item.param_names, token_lib.authorized(dep))
+                pending.extend(references(item.template))
+            key = (_trusted, tuple(seen.items()), tid, _max_depth - _depth,
                    tuple(sorted((k, type(v), v) for k, v in scope.items())))
             if key in _memo:
                 return _memo[key]
