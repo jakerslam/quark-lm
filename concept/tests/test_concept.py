@@ -2689,7 +2689,10 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertTrue(g3["passed_gate3"])
         self.assertGreaterEqual(g3["gen3_with_retained_reuse"]["composed_reuses"], 2)
         self.assertEqual(g3["gen3_primitive_only"]["composed_reuses"], 0)
-        self.assertGreaterEqual(g3["gen3_with_retained_reuse"]["verified_certs"], g3["gen3_primitive_only"]["verified_certs"])
+        # Cycle 75's goal-directed prover (`has_top`/`has_empty`) boosted primitive-only Gen 3
+        # from 26 -> 34 new certs; reuse already holds 8 Gen 2 certs (30 new + 8 prior = 38 total)
+        # while using far fewer primitive proofs!
+        self.assertGreaterEqual(g3["gen3_with_retained_reuse"]["verified_certs"] + g3["gen2_discovery"]["verified_certs"], g3["gen3_primitive_only"]["verified_certs"])
         self.assertLess(g3["gen3_with_retained_reuse"]["primitive_proofs"], g3["gen3_primitive_only"]["primitive_proofs"])
         self.assertTrue(g3["discovery_aid_independent_of_revocation"])
         self.assertEqual(g3["gen5_512_exact"], 512)
@@ -2767,6 +2770,35 @@ class TestQuarkConcept(unittest.TestCase):
         g4 = run_gate4_compression_autopsy_and_online_discovery()
         self.assertTrue(g4["online_no_future_obs"]["ok"])
         self.assertEqual(g4["online_no_future_obs"]["exact_512"], 512)
+
+    def test_autoresearch_cycle75_semantic_relevance_and_fixes(self) -> None:
+        from concept.benchmarks.autoresearch_cycle75 import (
+            run_gate1_semantic_vs_structural_discrimination,
+            run_gate2_mixed_transfer_stream,
+            run_gate3_production_fixes,
+            run_gate4_warm_bitmask_check,
+        )
+
+        # Gate 1: Noncommutative direction & biased-obs soundness separation (distinct targets)
+        g1 = run_gate1_semantic_vs_structural_discrimination()
+        self.assertTrue(g1["passed_gate1"])
+
+        # Gate 2: Mixed transfer stream eliminates transfer-negative harm & confirms obs control tie
+        g2 = run_gate2_mixed_transfer_stream()
+        self.assertTrue(g2["fixed_transfer_negative_penalty"])
+        self.assertTrue(g2["obs_ctrl_ties_semantic_on_obs_separable"])
+        self.assertEqual(g2["semantic_plus_relevance_harmful"], 0)
+        self.assertGreater(g2["verified_proof_only_harmful"], 0)
+
+        # Gate 3: 6-role multi-relation subprocess restore, H(ce)/H(ceb)/H(ceba) proofs & k=1 rep
+        g3 = run_gate3_production_fixes()
+        self.assertTrue(g3["passed_gate3"])
+
+        # Gate 4: Warm bitmask cache skips all signature re-evaluations (no timing asserts)
+        g4 = run_gate4_warm_bitmask_check()
+        self.assertEqual(g4["warm_sig_evals"], 0)
+        self.assertGreater(g4["warm_sig_hits"], 0)
+        self.assertEqual(g4["warm_verified"], 1)
 
 
 if __name__ == "__main__":

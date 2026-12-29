@@ -178,6 +178,13 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Actual retained `proof_certs` guide ordinary `resolve()` expression synthesis:** Allowing existing token expressions as shared goals for *other* tokens (skipping only exact self-implication `ct == g`) yielded `32` verified certificates. `_extract_verified_implications()` + `_synthesize_conjunction_guided()` inside ordinary `resolve()` retrieved `8` live authorized implications (zero manual `known_implies`), pruning **`8 / 13` redundant conjunctions (`13 → 5` exams, `61.5%` reduction)** across 3 seeds × 3 transitions (`39 → 15` exams), surviving fresh subprocess v32 restore, and immediately stopping on revocation.
 - **Strictly causal online discovery:** Passing only `seen_so_far` observations (zero future graphs leaked) triggered autonomous discovery at query `11`, retaining `7` certs and excluding `932` evaluations with `512/512` exact parity.
 
+## Cycle 75 Additions — Validity vs. Relevance, Multi-Role Restore & Goal-Bounded Proofs
+
+- **Separate relevance from universal validity:** On a mixed 24-task transfer stream, observation-conditioned relevance eliminated blind proof-priority harm (`harmful: 4 → 0`, `wasted: 4 → 0`, `exams: 372 → 368`), while proof-free `obs_conditioned_structural` tied `semantic_plus_relevance` (`368` exams, `0.09 ms` vs. `3.41 ms`) on observation-separable tasks (**Outcome A**). On biased training sets where finite observations are fooled (`injective ⇒ TRANS` passes diagonal/empty graphs), verified semantic proofs uniquely catch the unsound transfer (**Outcome B**, confirmed by `{(0,1),(1,2)}`).
+- **Multi-role persistence, goal-bounded longer proofs & `k=1` representatives:** `ConsolidatingLearner.restore()` unpacks `*token.param_names` (byte-identical for 1-role tokens; fixes 6-role `tok:rel:` subprocess restore). `derive_implication_proof()` uses goal-directed `max_rhs_size = min(12, max(6, _rel_ast_size(goal.args[1]) + 2))` and skips `TOP`/`EMPTY` seeding when absent from `premise`/`goal`, proving `H(ce)` (8 steps), `H(ceb)` (10), and `H(ceba)` (12) while speeding proof-guided transfer `2.7×–3.2×`. `_synthesize_conjunction_guided()` checks `k=1` single-atom representatives so pruning `A ∧ B` never hides `A`.
+- **Warm bitmask cache reuse:** Reusing `derived_bits_cache` before `tok_vecs` evaluation cut `N=128` warm `helper_first` latency from **`574.01 ms → 44.58 ms` (`12.88×` speedup, `0` re-evals)**.
+
+
 
 
 

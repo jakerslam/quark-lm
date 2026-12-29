@@ -1,0 +1,90 @@
+{
+  "cycle": 75,
+  "baseline": "e691c1f (Cycle 74) + origin/astra/loop74 (115d721, read-only)",
+  "gate1_semantic_vs_structural": {
+    "direction_witness_ok": true,
+    "biased_obs_fooled_accepts_invalid_trans": true,
+    "semantic_accepts_corefl_trans": true,
+    "semantic_rejects_inj_trans": true,
+    "semantic_rejects_inj_sym": true,
+    "adv_counterexample_confirms_soundness": true,
+    "distinct_targets_verified": true,
+    "outcome": "B_semantic_applicability_catches_unsound_transfer_beyond_biased_obs",
+    "passed_gate1": true
+  },
+  "gate2_mixed_transfer_stream": {
+    "tasks": 24,
+    "arms": {
+      "primitive_lexical": {
+        "total_exams": 428,
+        "irrelevant_wasted": 0,
+        "harmful_vs_lexical": 0,
+        "cpu_ms": 0.02,
+        "solved": 24
+      },
+      "structural_substitution": {
+        "total_exams": 378,
+        "irrelevant_wasted": 10,
+        "harmful_vs_lexical": 4,
+        "cpu_ms": 0.07,
+        "solved": 24
+      },
+      "verified_proof_only": {
+        "total_exams": 372,
+        "irrelevant_wasted": 4,
+        "harmful_vs_lexical": 4,
+        "cpu_ms": 8.93,
+        "solved": 24
+      },
+      "obs_conditioned_structural": {
+        "total_exams": 368,
+        "irrelevant_wasted": 0,
+        "harmful_vs_lexical": 0,
+        "cpu_ms": 0.09,
+        "solved": 24
+      },
+      "semantic_plus_relevance": {
+        "total_exams": 368,
+        "irrelevant_wasted": 0,
+        "harmful_vs_lexical": 0,
+        "cpu_ms": 3.41,
+        "solved": 24
+      }
+    },
+    "verified_proof_only_harmful": 4,
+    "semantic_plus_relevance_harmful": 0,
+    "obs_ctrl_ties_semantic_on_obs_separable": true,
+    "fixed_transfer_negative_penalty": true
+  },
+  "gate3_production_fixes": {
+    "multi_relation_6role_subprocess_ok": true,
+    "native_longer_proofs": {
+      "H(ce)": {
+        "proved": true,
+        "verified": true,
+        "steps": 8
+      },
+      "H(ceb)": {
+        "proved": true,
+        "verified": true,
+        "steps": 10
+      },
+      "H(ceba)": {
+        "proved": true,
+        "verified": true,
+        "steps": 12
+      }
+    },
+    "all_longer_proofs_verified": true,
+    "k1_representative_ok": true,
+    "passed_gate3": true
+  },
+  "gate4_warm_bitmask": {
+    "cold_ms": 574.01,
+    "warm_ms": 44.58,
+    "speedup": 12.88,
+    "warm_sig_evals": 0,
+    "warm_sig_hits": 130,
+    "warm_verified": 1
+  }
+}
