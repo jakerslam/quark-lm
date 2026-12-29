@@ -2545,6 +2545,31 @@ class TestQuarkConcept(unittest.TestCase):
         ec = run_equal_answer_economic_controls()
         self.assertTrue(ec["all_exact_parity"])
 
+    def test_autoresearch_cycle68_hypotheses_and_4096_discrimination(self) -> None:
+        from concept.benchmarks.autoresearch_cycle68 import (
+            run_autonomous_hypothesis_construction_and_disambiguation,
+            run_canon_perf_and_epistemic_noncollapse,
+            run_genuine_4096_collision_progressive_discrimination,
+        )
+
+        # 1. Catalogue-free competing hypothesis construction + active disambiguation (3 domains)
+        auto = run_autonomous_hypothesis_construction_and_disambiguation()
+        self.assertTrue(auto["passed_levels_b_c_d"])
+        self.assertTrue(auto["boolean"]["verify_partition_ok"])
+        self.assertTrue(auto["boolean"]["untouched_held_ok"])
+        self.assertTrue(auto["boolean"]["restored_in_v32"])
+
+        # 2. Real 4,096-token identical-conclusion collision progressive discrimination + parity
+        col = run_genuine_4096_collision_progressive_discrimination()
+        self.assertTrue(col["passed_levels_e_f"])
+        self.assertEqual(col["library_tokens"], 4096)
+        for q in col["queries"].values():
+            self.assertTrue(q["parity_ok"])
+
+        # 3. Memoized canon equivalence parity & non-collapse across scopes
+        epi = run_canon_perf_and_epistemic_noncollapse()
+        self.assertTrue(epi["passed_level_i"])
+
 
 if __name__ == "__main__":
     unittest.main()

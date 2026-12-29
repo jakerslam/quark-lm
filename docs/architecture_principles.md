@@ -135,6 +135,12 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Equal-answer economic doctrine:** Timing comparisons MUST verify exact surviving-candidate decision-vector parity against an independent oracle. First-factor pruning yields `~2.1×` on planted factor-heavy batches and `0.96×–1.01×` on unfamiliar sparse/random batches.
 - **Domain-general active disambiguation:** A single `active_disambiguate()` loop resolves incomplete evidence across Boolean (workshop `4/8 → 8/8`), Arithmetic (rental cap in `1` query), and Relational (`rect` in `2` queries) without domain-specific solvers. Greedy cheap-first cost weighting is not minimax-optimal (`101 vs 100` on rental cap control).
 
+## Cycle 68 Additions — Progressive Discrimination, Autonomous Hypotheses & Memoized Canonicalization
+
+- **Progressive prerequisite discrimination over real tokens:** Factoring acquired identical-conclusion `CognitiveToken`s (`X ⊆ (ID ∩ W_i)`) into a derived, non-authoritative prefix trie plus a shared necessary guard (`SUBSET(X, ID)`) narrows `4,096 → 1` in `24` step evaluations (`0.02 ms` vs. `3.67 ms` scan) and rejects non-identity edges in `1` check (`0` steps) — with honest attribution separating physical indexing, shared state, and acquired guards, plus the unavoidable `4,096`-survivor linear bound.
+- **Equivalence without epistemic collapse:** `canon_rel_expr(..., _memo=...)` speeds nested normalization `12×–19×` while token identity, scope, evidence, and contradiction status remain independent per acquired claim.
+- **Autonomous hypothesis construction + 4-partition evaluation:** Bottom-up synthesis feeds production `active_disambiguate()` in `relations.py` directly across Boolean, Arithmetic, and Relational domains with strict `initial / active_pool / verify / untouched_heldout` separation.
+
 
 
 

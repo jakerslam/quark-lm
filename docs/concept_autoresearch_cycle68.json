@@ -1,0 +1,100 @@
+{
+  "cycle": 68,
+  "baseline": "main (123b16d, Cycle 67)",
+  "autonomous_hypotheses_and_disambiguation": {
+    "boolean": {
+      "constructed_hypotheses": 3,
+      "build_ms": 0.36,
+      "before_active_held_ok": true,
+      "max_disc_status": "uniquely_identified",
+      "max_disc_queries": 1,
+      "random_queries": 2,
+      "verify_partition_ok": true,
+      "untouched_held_ok": true,
+      "restored_in_v32": true
+    },
+    "arithmetic": {
+      "constructed_hypotheses": 4,
+      "status": "uniquely_identified",
+      "queries": 1,
+      "found": "ADD(MUL(Fraction(2, 1), VAR('x')), Fraction(2, 1))",
+      "untouched_x9_ok": true
+    },
+    "relational": {
+      "constructed_hypotheses": 14,
+      "status": "uniquely_identified",
+      "queries": 3,
+      "remaining": 1,
+      "rel_ok": true
+    },
+    "passed_levels_b_c_d": true
+  },
+  "collision_4096_progressive": {
+    "library_tokens": 4096,
+    "build_ms": 25.54,
+    "queries": {
+      "unique_6_cycle": {
+        "applicable_count": 1,
+        "parity_ok": true,
+        "full_scan_checks": 4096,
+        "full_scan_ms": 3.671,
+        "progressive_leaf_checks": 2,
+        "progressive_step_evals": 24,
+        "progressive_ms": 0.021,
+        "no_guard_step_evals": 24,
+        "no_guard_ms": 1.012
+      },
+      "non_id_edge_01": {
+        "applicable_count": 0,
+        "parity_ok": true,
+        "full_scan_checks": 4096,
+        "full_scan_ms": 1.314,
+        "progressive_leaf_checks": 1,
+        "progressive_step_evals": 0,
+        "progressive_ms": 0.001,
+        "no_guard_step_evals": 24,
+        "no_guard_ms": 0.012
+      },
+      "worst_case_universal": {
+        "applicable_count": 4096,
+        "parity_ok": true,
+        "full_scan_checks": 4096,
+        "full_scan_ms": 12.717,
+        "progressive_leaf_checks": 4097,
+        "progressive_step_evals": 5460,
+        "progressive_ms": 3.226,
+        "no_guard_step_evals": 5460,
+        "no_guard_ms": 3.143
+      }
+    },
+    "passed_levels_e_f": true
+  },
+  "canon_perf_and_epistemic": {
+    "canon_perf": [
+      {
+        "depth": 8,
+        "same": true,
+        "memo_ms": 0.177,
+        "fresh_ms": 2.611
+      },
+      {
+        "depth": 16,
+        "same": true,
+        "memo_ms": 1.459,
+        "fresh_ms": 17.308
+      },
+      {
+        "depth": 24,
+        "same": true,
+        "memo_ms": 2.76,
+        "fresh_ms": 53.265
+      }
+    ],
+    "canon_equivalent": true,
+    "after_contradict_left": {
+      "left_authorized": false,
+      "right_authorized": true
+    },
+    "passed_level_i": true
+  }
+}
