@@ -619,8 +619,7 @@ class ConsolidatingLearner:
                         if tid not in ledger.items:
                             raise ValueError("missing_relational_authority")
                         scope = ledger.scopes.get(tid, "")
-                        role, = token.param_names
-                        identity = (token.template.pretty(), role)
+                        identity = (token.template.pretty(), *token.param_names)
                         if scope:
                             identity += (scope,)
                         if tid != "tok:rel:" + digest(identity):

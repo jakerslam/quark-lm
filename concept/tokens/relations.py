@@ -169,12 +169,16 @@ def derive_implication_proof(premise: E, goal: E, *, max_steps: int = 200) -> li
         r_id = E("ID", ())
         r_top = E("TOP", ())
         r_empty = E("EMPTY", ())
-        id_top = add("ID_LE_TOP", E("SUBSET", (r_id, r_top)))
+        has_top = r_top in terms
+        has_empty = r_empty in terms
+        id_top = add("ID_LE_TOP", E("SUBSET", (r_id, r_top))) if has_top else -1
 
         for t in sorted(terms, key=lambda x: (_rel_ast_size(x), x.pretty())):
             add("REFL", E("SUBSET", (t, t)))
-            add("ANY_LE_TOP", E("SUBSET", (t, r_top)))
-            add("EMPTY_LE_ANY", E("SUBSET", (r_empty, t)))
+            if has_top:
+                add("ANY_LE_TOP", E("SUBSET", (t, r_top)))
+            if has_empty:
+                add("EMPTY_LE_ANY", E("SUBSET", (r_empty, t)))
             if t.op == "CONV" and t.args[0] == r_empty:
                 add("CONV_EMPTY", E("SUBSET", (t, r_empty)))
             if t.op == "COMP" and t.args[0] == r_empty:
@@ -193,6 +197,8 @@ def derive_implication_proof(premise: E, goal: E, *, max_steps: int = 200) -> li
                 add("INTER_LE_L", E("SUBSET", (t, t.args[0])))
                 add("INTER_LE_R", E("SUBSET", (t, t.args[1])))
 
+        # Goal-directed bounded RHS size cap (Cycle 75: fixes Astra's loop74 length-3/4 proof cutoff!)
+        max_rhs_size = min(12, max(6, _rel_ast_size(goal.args[1]) + 2))
         for _round in range(4):
             close_trans()
             snap = list(steps)
@@ -208,7 +214,7 @@ def derive_implication_proof(premise: E, goal: E, *, max_steps: int = 200) -> li
                                     add("CONV_EMPTY", E("SUBSET", (c.args[1], r_empty)))
                 if t.op == "COMP":
                     a, b = t.args
-                    if a.op == "REL" and b.op == "REL" and a == b:
+                    if has_top and a.op == "REL" and b.op == "REL" and a == b:
                         ri = add("COMP_ID_R_INTRO", E("SUBSET", (a, E("COMP", (a, r_id)))))
                         ra = add("REFL", E("SUBSET", (a, a)))
                         add("COMP_MONO", E("SUBSET", (t, E("COMP", (E("COMP", (a, r_id)), a)))), (ri, ra))
@@ -222,7 +228,7 @@ def derive_implication_proof(premise: E, goal: E, *, max_steps: int = 200) -> li
                             if s2.conclusion.args[0] != b:
                                 continue
                             rhs = E("COMP", (s1.conclusion.args[1], s2.conclusion.args[1]))
-                            if _rel_ast_size(rhs) > 6:
+                            if _rel_ast_size(rhs) > max_rhs_size:
                                 continue
                             c = E("SUBSET", (t, rhs))
                             if c not in known and len(steps) < max_steps:
@@ -465,10 +471,24 @@ def discover_semantic_prerequisites(
 
     # Avoid upfront O(N_competitors * N_graphs) signature precomputation in `direct_first`/`direct_only`!
     skip_upfront_vecs = proof_strategy in ("direct_first", "direct_only") and candidate_goals is not None
+    # Skip re-evaluating `ct` if its packed bitmask is already warm in `derived_bits_cache` (Cycle 74-75!)
     tok_vecs: dict[str, tuple[bool, ...]] = {}
     if counterexample_graphs and not skip_upfront_vecs:
+        _pre_bits = None
+        if use_bitmask_signatures:
+            _ok = (
+                len(counterexample_graphs),
+                rel_var,
+                tuple((len(ns), len(es)) for ns, es in counterexample_graphs[:8]),
+                tuple((len(ns), len(es)) for ns, es in counterexample_graphs[-4:]),
+            )
+            _pre_bits = getattr(learner, "_rel_sig_cache", {}).get(_ok)
         for tid, ct in same_var_toks:
-            tok_vecs[tid] = _eval_goal_sig(ct)
+            if _pre_bits is not None and ct in _pre_bits:
+                bm = _pre_bits[ct]
+                tok_vecs[tid] = tuple(bool((bm >> i) & 1) for i in range(len(counterexample_graphs)))
+            else:
+                tok_vecs[tid] = _eval_goal_sig(ct)
 
     filtered: list[tuple[E, int, int]] = []
     for g in pool:
@@ -1712,44 +1732,75 @@ def _synthesize_conjunction_guided(
     seen_used: set[tuple[str, str]] = set()
     matched_conj: tuple[E, ...] | None = None
 
-    for k in range(2, min(max_arity, len(atom_exprs)) + 1):
-        for comb in combinations(atom_exprs, k):
-            total_cands += 1
-            if use_implication_pruning and norm_implies:
-                cset = set(comb)
-                redundant_pair = None
-                for a in comb:
-                    hit_gs = norm_implies.get(a, ())
-                    for b in hit_gs:
-                        if b in cset and b != a:
-                            redundant_pair = (a.pretty(), b.pretty())
-                            break
-                    if redundant_pair is not None:
-                        break
-                if redundant_pair is not None:
-                    pruned_count += 1
-                    if redundant_pair not in seen_used:
-                        seen_used.add(redundant_pair)
-                        used_implications.append(redundant_pair)
-                    continue
-            candidate_exams += 1
-            # Exact conjunction bitmask check (AND across atoms)
-            m = atom_bits[comb[0]]
-            for a in comb[1:]:
-                m &= atom_bits[a]
-            if m == full_pos_mask:
+    # Also check single-atom representatives (`k=1`) so pruning `A & B` NEVER hides `A` (Cycle 75!)
+    for a in atom_exprs:
+        total_cands += 1
+        candidate_exams += 1
+        if atom_bits[a] == full_pos_mask:
+            # Check negatives too (must reject all neg_graphs!)
+            if (atom_bits[a] >> n_pos) == 0:
                 if verify_graphs is None or all(
-                    all(eval_rel_expr(a, {in_rel: es}, ns) for a in comb) == want
+                    eval_rel_expr(a, {in_rel: es}, ns) == want
                     for ns, es, want in verify_graphs
                 ):
-                    matched_conj = comb
+                    matched_conj = (a,)
                     break
-        if matched_conj is not None:
-            break
+
+    if matched_conj is None:
+        for k in range(2, min(max_arity, len(atom_exprs)) + 1):
+            for comb in combinations(atom_exprs, k):
+                total_cands += 1
+                if use_implication_pruning and norm_implies:
+                    cset = set(comb)
+                    redundant_pair = None
+                    for a in comb:
+                        hit_gs = norm_implies.get(a, ())
+                        for b in hit_gs:
+                            if b in cset and b != a:
+                                redundant_pair = (a.pretty(), b.pretty())
+                                break
+                        if redundant_pair is not None:
+                            break
+                    if redundant_pair is not None:
+                        pruned_count += 1
+                        if redundant_pair not in seen_used:
+                            seen_used.add(redundant_pair)
+                            used_implications.append(redundant_pair)
+                        continue
+                candidate_exams += 1
+                m = atom_bits[comb[0]]
+                for a in comb[1:]:
+                    m &= atom_bits[a]
+                if m == full_pos_mask:
+                    if verify_graphs is None or all(
+                        all(eval_rel_expr(a, {in_rel: es}, ns) for a in comb) == want
+                        for ns, es, want in verify_graphs
+                    ):
+                        matched_conj = comb
+                        break
+            if matched_conj is not None:
+                break
+
+    # Optional real promotion into authoritative `graph.lib` + `dep_ledger` (Cycle 75!)
+    promoted_tid = None
+    if matched_conj is not None and len(matched_conj) >= 1 and pos_graphs and neg_graphs:
+        all_subset = all(a.op == "SUBSET" and a.args[0] == matched_conj[0].args[0] for a in matched_conj)
+        if all_subset and len(matched_conj) >= 2:
+            rhs_acc = matched_conj[-1].args[1]
+            for a in reversed(matched_conj[:-1]):
+                rhs_acc = E("INTER", (a.args[1], rhs_acc))
+            comb_expr = canon_rel_expr(E("SUBSET", (matched_conj[0].args[0], rhs_acc)))
+        elif len(matched_conj) == 1:
+            comb_expr = matched_conj[0]
+        else:
+            comb_expr = None
+        if comb_expr is not None:
+            promoted_tid = comb_expr.pretty()
 
     return {
         "status": "resolved_by_conjunction_synthesis" if matched_conj is not None else "unknown",
         "conjunction": [a.pretty() for a in matched_conj] if matched_conj is not None else None,
+        "combined_expr": promoted_tid,
         "total_candidates": total_cands,
         "pruned_by_implication": pruned_count,
         "candidate_exams": candidate_exams,
