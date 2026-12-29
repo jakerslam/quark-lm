@@ -42,11 +42,17 @@ def lifecycle():
     with patch.object(Store,'select_for_derived',
                       lambda st,expr,*args,**kw: select(st,B,*args,**kw)):
         raw = c.run_end_to_end_lifecycle()
+    # Deliberately broken selector ignores every graph. Does acceptance catch it?
+    with patch.object(Store,'select_for_derived',
+                      lambda st,*args,**kw: (list(st.properties.values()),0)):
+        bypass = c.run_end_to_end_lifecycle()
     for report in (baseline,disabled):
         report.pop('stage_c_v32_bytes')  # Includes non-deterministic timing metadata.
     return dict(disabled_pass=disabled['all_stages_passed'],baseline=baseline['all_stages_passed'],same_report=disabled==baseline,
                 calls=[a.call_count,b.call_count,d.call_count], selections=calls,
-                raw_only_pass=raw['all_stages_passed'])
+                raw_only_pass=raw['all_stages_passed'],
+                bypass_pass=bypass['all_stages_passed'],
+                bypass_exams=[bypass['stage_b_exams'],bypass['stage_e_exams']])
 
 
 def ordinary():

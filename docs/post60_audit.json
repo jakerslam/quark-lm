@@ -34,7 +34,12 @@
         "exams": 1
       }
     ],
-    "raw_only_pass": true
+    "raw_only_pass": true,
+    "bypass_pass": true,
+    "bypass_exams": [
+      0,
+      0
+    ]
   },
   "ordinary": {
     "ordinary": [
