@@ -1,0 +1,289 @@
+{
+  "boolean": {
+    "stock": {
+      "unique": 37,
+      "per_seed": [
+        {
+          "expressible": 5,
+          "promoted": 5,
+          "source_ops": 2184,
+          "acquire_ns": 5075083,
+          "audit_compatible": 5,
+          "oracle_joins": 1,
+          "missed_reachable": 1,
+          "wrong_fit": 3,
+          "correct_in_hits": 0,
+          "unique_demo_behavior": 0,
+          "rejected_true": 0,
+          "exact_first": 5,
+          "downstream": 0
+        },
+        {
+          "expressible": 3,
+          "promoted": 3,
+          "source_ops": 5301,
+          "acquire_ns": 9792292,
+          "audit_compatible": 2,
+          "oracle_joins": 0,
+          "missed_reachable": 0,
+          "wrong_fit": 3,
+          "correct_in_hits": 0,
+          "unique_demo_behavior": 0,
+          "rejected_true": 1,
+          "exact_first": 2,
+          "downstream": 0
+        },
+        {
+          "expressible": 4,
+          "promoted": 3,
+          "source_ops": 3003,
+          "acquire_ns": 8766250,
+          "audit_compatible": 2,
+          "oracle_joins": 0,
+          "missed_reachable": 0,
+          "wrong_fit": 3,
+          "correct_in_hits": 0,
+          "unique_demo_behavior": 0,
+          "rejected_true": 2,
+          "exact_first": 2,
+          "downstream": 0
+        },
+        {
+          "expressible": 3,
+          "promoted": 3,
+          "source_ops": 5033,
+          "acquire_ns": 9347333,
+          "audit_compatible": 3,
+          "oracle_joins": 0,
+          "missed_reachable": 0,
+          "wrong_fit": 1,
+          "correct_in_hits": 0,
+          "unique_demo_behavior": 0,
+          "rejected_true": 0,
+          "exact_first": 3,
+          "downstream": 0
+        },
+        {
+          "expressible": 4,
+          "promoted": 4,
+          "source_ops": 4146,
+          "acquire_ns": 7879958,
+          "audit_compatible": 4,
+          "oracle_joins": 1,
+          "missed_reachable": 0,
+          "wrong_fit": 4,
+          "correct_in_hits": 0,
+          "unique_demo_behavior": 1,
+          "rejected_true": 0,
+          "exact_first": 4,
+          "downstream": 2
+        }
+      ]
+    },
+    "reorder": {
+      "unique": 96,
+      "per_seed": [
+        {
+          "expressible": 16,
+          "promoted": 11,
+          "source_ops": 2345,
+          "acquire_ns": 5122541,
+          "audit_compatible": 11,
+          "oracle_joins": 10,
+          "missed_reachable": 9,
+          "wrong_fit": 3,
+          "correct_in_hits": 0,
+          "unique_demo_behavior": 5,
+          "rejected_true": 5,
+          "exact_first": 11,
+          "downstream": 1
+        },
+        {
+          "expressible": 15,
+          "promoted": 12,
+          "source_ops": 3433,
+          "acquire_ns": 6927125,
+          "audit_compatible": 11,
+          "oracle_joins": 8,
+          "missed_reachable": 8,
+          "wrong_fit": 6,
+          "correct_in_hits": 1,
+          "unique_demo_behavior": 4,
+          "rejected_true": 4,
+          "exact_first": 11,
+          "downstream": 0
+        },
+        {
+          "expressible": 16,
+          "promoted": 12,
+          "source_ops": 2228,
+          "acquire_ns": 5219875,
+          "audit_compatible": 11,
+          "oracle_joins": 7,
+          "missed_reachable": 4,
+          "wrong_fit": 4,
+          "correct_in_hits": 1,
+          "unique_demo_behavior": 2,
+          "rejected_true": 5,
+          "exact_first": 11,
+          "downstream": 3
+        },
+        {
+          "expressible": 13,
+          "promoted": 11,
+          "source_ops": 3950,
+          "acquire_ns": 7931500,
+          "audit_compatible": 11,
+          "oracle_joins": 8,
+          "missed_reachable": 7,
+          "wrong_fit": 2,
+          "correct_in_hits": 0,
+          "unique_demo_behavior": 6,
+          "rejected_true": 2,
+          "exact_first": 11,
+          "downstream": 1
+        },
+        {
+          "expressible": 16,
+          "promoted": 12,
+          "source_ops": 3569,
+          "acquire_ns": 7172166,
+          "audit_compatible": 11,
+          "oracle_joins": 7,
+          "missed_reachable": 6,
+          "wrong_fit": 4,
+          "correct_in_hits": 0,
+          "unique_demo_behavior": 1,
+          "rejected_true": 5,
+          "exact_first": 11,
+          "downstream": 2
+        }
+      ]
+    },
+    "coverage": {
+      "unique": 105,
+      "per_seed": [
+        {
+          "expressible": 16
+        },
+        {
+          "expressible": 16
+        },
+        {
+          "expressible": 16
+        },
+        {
+          "expressible": 16
+        },
+        {
+          "expressible": 16
+        }
+      ]
+    }
+  },
+  "selection": [
+    {
+      "n": 10,
+      "registry_build": 14291,
+      "world_build": 8959,
+      "lookup_ns": {
+        "concept": 625.0,
+        "relation": 500.0,
+        "indexed": 167.0
+      }
+    },
+    {
+      "n": 1000,
+      "registry_build": 252375,
+      "world_build": 2690709,
+      "lookup_ns": {
+        "concept": 35250.5,
+        "relation": 21708.0,
+        "indexed": 167.0
+      }
+    },
+    {
+      "n": 10000,
+      "registry_build": 3055209,
+      "world_build": 229985750,
+      "lookup_ns": {
+        "concept": 330313.0,
+        "relation": 205187.5,
+        "indexed": 167.0
+      }
+    }
+  ],
+  "semantics": {
+    "registry": [
+      "w"
+    ],
+    "forward": "derived",
+    "reverse": "unknown",
+    "negative": "inapplicable",
+    "mixed_path": true,
+    "x": {
+      "observed": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "do_x_zero_when_u_one": {
+        "before": "1",
+        "after": "0",
+        "changed": true
+      }
+    },
+    "u": {
+      "observed": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "do_x_zero_when_u_one": {
+        "before": "1",
+        "after": "1",
+        "changed": false
+      }
+    },
+    "planner": {
+      "ns": 31208,
+      "checked": 1,
+      "ops": 0,
+      "chosen": [
+        0,
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "equations": 1,
+      "excluded": [
+        1
+      ]
+    },
+    "two_targets": [
+      [
+        "no",
+        "yes"
+      ],
+      "inapplicable"
+    ],
+    "reversed_targets": [
+      [
+        "yes",
+        "no"
+      ],
+      "derived"
+    ]
+  }
+}
