@@ -121,6 +121,13 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Operations saved ≠ wall-clock savings:** `lazy_cached_evidence_reuse` cut applicability checks `12.4×`, built candidates `−24.3%`, and algebra ops `−11.7%` with `0` incorrect exclusions — yet remained slower in CPython wall-clock at tiny `n=4..6` graphs than `partial_short_circuit`. Always measure full runtime separately from operation counts.
 - **Derived multi-key indexing resists `100×` noise:** Indexing `(context, op, behavioral_signature)` restricted to `epistemic_status == "validated"` held `100×` library growth (`1,000 → 100,000` across 7 noise categories) to `2.61×` lookup time (`1` scanned, `recall = 1.0`).
 
+## Cycle 66 Additions — Consolidated Integrity, Catalogue-Free Synthesis & General Proof
+
+- **Consolidated single baseline (`c9b7f3c`):** `codex/cycle63-64` production integrity (`authorized()`, reachable-auth memo snapshot, `_checked_steps`, `eval_rel_token`, `Ledger.scopes`, restored support checks) now lives on `main` alongside Cycle 65's `TOP`/`EMPTY` constants.
+- **No property catalogues or string-matched proofs:** Property discovery enumerates generic ASTs over `{REL, ID, TOP, EMPTY, CONV, COMP}` (`6/6` families `13/13` adversarial, incl. left-associated rectangularity `COMP(COMP(R, TOP), R) ⊆ R`). Implications are derived by forward-chaining over general Tarski axioms and checked by a separate independent step-by-step verifier (`6/6` verified incl. unfamiliar left/right ideals, `4/4` invalid/circular controls rejected).
+- **Nonvacuous verification & valid ablations:** Always report `premise_satisfied`, `premise_not_satisfied`, `conclusions_evaluated`, and `violations`. Ablations MUST run the exact same discovery code, varying only the acquired knowledge state.
+- **Autonomous requirement-derived retrieval:** Deriving the consequence key structurally from the goal AST (`goal.args[0].op`) without passing a target ID or signature held `100×` library growth (`1k → 100k`) to `1.36×` lookup time (`1` scanned, `recall = 1.0`).
+
 
 
 

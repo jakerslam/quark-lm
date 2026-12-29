@@ -2478,6 +2478,41 @@ class TestQuarkConcept(unittest.TestCase):
         rec = run_recursive_applicability_acquisition()
         self.assertTrue(rec["passed_level_f"])
 
+    def test_autoresearch_cycle66_synthesis_proof_and_selection(self) -> None:
+        from concept.benchmarks.autoresearch_cycle66 import (
+            run_autonomous_retrieval_noise_benchmark,
+            run_computational_crossover,
+            run_general_proof_experiment,
+            run_generic_property_synthesis_experiment,
+            run_valid_recursive_applicability,
+        )
+
+        # 1. Catalogue-free bottom-up property synthesis (6/6 families 13/13 adversarial)
+        syn = run_generic_property_synthesis_experiment()
+        self.assertTrue(syn["passed_level_b"])
+        self.assertEqual(syn["exact_or_adv_perfect"], 6)
+
+        # 2. General Tarski prover + independent checker (6/6 incl. unfamiliar ideals, 4/4 neg rejected)
+        pf = run_general_proof_experiment()
+        self.assertTrue(pf["passed_level_c"])
+        self.assertTrue(pf["all_theorems_verified"])
+        self.assertTrue(pf["all_negatives_rejected"])
+
+        # 3. Autonomous requirement-derived retrieval at 100k (no target_sig / target_id)
+        rt = run_autonomous_retrieval_noise_benchmark()
+        self.assertEqual(rt["ratio_1k_to_100k"]["scanned_100k"], 1)
+        self.assertEqual(rt["ratio_1k_to_100k"]["recall_100k"], 1.0)
+
+        # 4. Valid recursive applicability ablation + nonvacuous coverage
+        rec = run_valid_recursive_applicability()
+        self.assertTrue(rec["passed_level_f"])
+        self.assertGreaterEqual(rec["nonvacuous_verification"]["premise_satisfied"], 100)
+        self.assertEqual(rec["nonvacuous_verification"]["violations"], 0)
+
+        # 5. Structural op reduction invariant in crossover benchmark (no flaky wall-clock asserts)
+        cr = run_computational_crossover()
+        self.assertLess(cr["rows"][-1]["lazy_ops"], cr["rows"][-1]["partial_ops"])
+
 
 if __name__ == "__main__":
     unittest.main()

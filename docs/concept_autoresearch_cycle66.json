@@ -1,0 +1,327 @@
+{
+  "cycle": 66,
+  "baseline": "main consolidated Cycles 63-65 (c9b7f3c)",
+  "generic_property_synthesis": {
+    "families": {
+      "emptiness": {
+        "found": "SUBSET(REL('R'), EMPTY())",
+        "oracle": "SUBSET(REL('R'), EMPTY())",
+        "exact_match": true,
+        "adversarial_agreement": "13/13",
+        "exams": 3,
+        "pool_size": 90,
+        "sabotage_size1_none": false,
+        "ms": 0.59
+      },
+      "coreflexive": {
+        "found": "SUBSET(REL('R'), ID())",
+        "oracle": "SUBSET(REL('R'), ID())",
+        "exact_match": true,
+        "adversarial_agreement": "13/13",
+        "exams": 4,
+        "pool_size": 90,
+        "sabotage_size1_none": false,
+        "ms": 0.43
+      },
+      "symmetry": {
+        "found": "SUBSET(CONV(REL('R')), REL('R'))",
+        "oracle": "SUBSET(CONV(REL('R')), REL('R'))",
+        "exact_match": true,
+        "adversarial_agreement": "13/13",
+        "exams": 9,
+        "pool_size": 90,
+        "sabotage_size1_none": true,
+        "ms": 0.45
+      },
+      "transitivity": {
+        "found": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))",
+        "oracle": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))",
+        "exact_match": true,
+        "adversarial_agreement": "13/13",
+        "exams": 12,
+        "pool_size": 90,
+        "sabotage_size1_none": true,
+        "ms": 0.52
+      },
+      "functional": {
+        "found": "SUBSET(COMP(CONV(REL('R')), REL('R')), ID())",
+        "oracle": "SUBSET(COMP(CONV(REL('R')), REL('R')), ID())",
+        "exact_match": true,
+        "adversarial_agreement": "13/13",
+        "exams": 20,
+        "pool_size": 90,
+        "sabotage_size1_none": true,
+        "ms": 0.56
+      },
+      "rectangularity": {
+        "found": "SUBSET(COMP(COMP(REL('R'), TOP()), REL('R')), REL('R'))",
+        "oracle": "SUBSET(COMP(REL('R'), COMP(TOP(), REL('R'))), REL('R'))",
+        "exact_match": false,
+        "adversarial_agreement": "13/13",
+        "exams": 48,
+        "pool_size": 90,
+        "sabotage_size1_none": true,
+        "ms": 0.94
+      }
+    },
+    "exact_or_adv_perfect": 6,
+    "total_families": 6,
+    "sabotage_size1_blocked_count": 4,
+    "passed_level_b": true
+  },
+  "general_proof_mechanism": {
+    "theorems": {
+      "empty_implies_sym": {
+        "proved": true,
+        "verified": true,
+        "reason": "verified",
+        "steps": 6
+      },
+      "empty_implies_trans": {
+        "proved": true,
+        "verified": true,
+        "reason": "verified",
+        "steps": 6
+      },
+      "rect_implies_trans": {
+        "proved": true,
+        "verified": true,
+        "reason": "verified",
+        "steps": 11
+      },
+      "corefl_implies_trans": {
+        "proved": true,
+        "verified": true,
+        "reason": "verified",
+        "steps": 5
+      },
+      "right_ideal_implies_trans": {
+        "proved": true,
+        "verified": true,
+        "reason": "verified",
+        "steps": 5
+      },
+      "left_ideal_implies_trans": {
+        "proved": true,
+        "verified": true,
+        "reason": "verified",
+        "steps": 5
+      }
+    },
+    "negative_controls": {
+      "sym_does_not_imply_trans": true,
+      "rect_does_not_imply_sym": true,
+      "circular_proof_rejected": true,
+      "wrong_premise_rejected": true
+    },
+    "all_theorems_verified": true,
+    "all_negatives_rejected": true,
+    "passed_level_c": true
+  },
+  "autonomous_retrieval_noise": {
+    "rows": [
+      {
+        "n": 10,
+        "build_ms": 0.01,
+        "full_scan": {
+          "recall": 1.0,
+          "scanned": 10,
+          "ms": 0.0005
+        },
+        "struct_only": {
+          "recall": 1.0,
+          "scanned": 8,
+          "ms": 0.00053
+        },
+        "req_derived_conseq_idx": {
+          "recall": 1.0,
+          "scanned": 1,
+          "ms": 0.00014
+        }
+      },
+      {
+        "n": 100,
+        "build_ms": 0.04,
+        "full_scan": {
+          "recall": 1.0,
+          "scanned": 100,
+          "ms": 0.00274
+        },
+        "struct_only": {
+          "recall": 1.0,
+          "scanned": 83,
+          "ms": 0.00295
+        },
+        "req_derived_conseq_idx": {
+          "recall": 1.0,
+          "scanned": 1,
+          "ms": 0.00013
+        }
+      },
+      {
+        "n": 1000,
+        "build_ms": 0.37,
+        "full_scan": {
+          "recall": 1.0,
+          "scanned": 1000,
+          "ms": 0.02793
+        },
+        "struct_only": {
+          "recall": 1.0,
+          "scanned": 833,
+          "ms": 0.02892
+        },
+        "req_derived_conseq_idx": {
+          "recall": 1.0,
+          "scanned": 1,
+          "ms": 0.00014
+        }
+      },
+      {
+        "n": 10000,
+        "build_ms": 4.97,
+        "full_scan": {
+          "recall": 1.0,
+          "scanned": 10000,
+          "ms": 0.2627
+        },
+        "struct_only": {
+          "recall": 1.0,
+          "scanned": 8333,
+          "ms": 0.30562
+        },
+        "req_derived_conseq_idx": {
+          "recall": 1.0,
+          "scanned": 1,
+          "ms": 0.00025
+        }
+      },
+      {
+        "n": 100000,
+        "build_ms": 36.19,
+        "full_scan": {
+          "recall": 1.0,
+          "scanned": 100000,
+          "ms": 2.69786
+        },
+        "struct_only": {
+          "recall": 1.0,
+          "scanned": 83333,
+          "ms": 3.0327
+        },
+        "req_derived_conseq_idx": {
+          "recall": 1.0,
+          "scanned": 1,
+          "ms": 0.00019
+        }
+      }
+    ],
+    "ratio_1k_to_100k": {
+      "full_scan": 96.59,
+      "req_derived_conseq_idx": 1.36,
+      "scanned_100k": 1,
+      "recall_100k": 1.0
+    },
+    "passed_level_d_g": true
+  },
+  "valid_recursive_applicability": {
+    "arms": {
+      "complete": {
+        "acquired_seen": 2,
+        "preserved_certified": [
+          "CONV:tok:app:rect",
+          "INTER:tok:app:rect",
+          "COMP:tok:app:rect"
+        ],
+        "exams": 3
+      },
+      "relevant_removed": {
+        "acquired_seen": 1,
+        "preserved_certified": [],
+        "exams": 0
+      },
+      "irrelevant_removed": {
+        "acquired_seen": 1,
+        "preserved_certified": [
+          "CONV:tok:app:rect",
+          "INTER:tok:app:rect",
+          "COMP:tok:app:rect"
+        ],
+        "exams": 3
+      },
+      "primitive_only": {
+        "acquired_seen": 0,
+        "preserved_certified": [],
+        "exams": 0
+      },
+      "restored": {
+        "acquired_seen": 2,
+        "preserved_certified": [
+          "CONV:tok:app:rect",
+          "INTER:tok:app:rect",
+          "COMP:tok:app:rect"
+        ],
+        "exams": 3
+      }
+    },
+    "nonvacuous_verification": {
+      "generated": 500,
+      "premise_satisfied": 247,
+      "premise_not_satisfied": 253,
+      "conclusions_evaluated": 741,
+      "violations": 0
+    },
+    "passed_level_f": true
+  },
+  "computational_crossover": {
+    "rows": [
+      {
+        "n_nodes": 5,
+        "partial_short_circuit_ms": 0.41,
+        "partial_ops": 264,
+        "lazy_cached_ms": 0.16,
+        "lazy_ops": 72,
+        "skipped_words": 14,
+        "speedup": 2.54
+      },
+      {
+        "n_nodes": 10,
+        "partial_short_circuit_ms": 2.92,
+        "partial_ops": 216,
+        "lazy_cached_ms": 1.46,
+        "lazy_ops": 96,
+        "skipped_words": 14,
+        "speedup": 1.99
+      },
+      {
+        "n_nodes": 20,
+        "partial_short_circuit_ms": 82.81,
+        "partial_ops": 816,
+        "lazy_cached_ms": 37.67,
+        "lazy_ops": 336,
+        "skipped_words": 14,
+        "speedup": 2.2
+      },
+      {
+        "n_nodes": 40,
+        "partial_short_circuit_ms": 768.23,
+        "partial_ops": 1152,
+        "lazy_cached_ms": 309.8,
+        "lazy_ops": 432,
+        "skipped_words": 14,
+        "speedup": 2.48
+      },
+      {
+        "n_nodes": 60,
+        "partial_short_circuit_ms": 2664.07,
+        "partial_ops": 1152,
+        "lazy_cached_ms": 1097.9,
+        "lazy_ops": 432,
+        "skipped_words": 14,
+        "speedup": 2.43
+      }
+    ],
+    "crossover_n_nodes": 5,
+    "passed_level_h": true
+  }
+}
