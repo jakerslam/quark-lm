@@ -168,7 +168,7 @@ def search(train, parents, mode, s, metrics, ops):
                 return None
 
 
-def run_one(lr, snap, parts, mode, s, mask=(), profile=False):
+def run_one(lr, snap, parts, mode, s, mask=(), profile=False, on_validated=None):
     train, val, audit = parts
     info = Counter(constructed=0, execute=0)
     ops = Counter() if profile else None
@@ -200,6 +200,8 @@ def run_one(lr, snap, parts, mode, s, mask=(), profile=False):
         c = now()
         verify = c - b
         if accepted:
+            if on_validated is not None:
+                on_validated()
             # All successes use the same isolated restored output object. Never feed the audit back.
             names = tuple(sorted(train[0][1]))
             out = Learner(incremental=True)

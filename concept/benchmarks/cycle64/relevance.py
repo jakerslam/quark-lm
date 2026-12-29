@@ -86,6 +86,12 @@ def trial(lr,data,arm,policy=None,planner=None):
         visits += 1
         return original(*args)
 
+    validated = False
+
+    def mark_validated():
+        nonlocal validated
+        validated = True
+
     hit = {}
     def search(train,parents,mode,s,metrics,ops):
         names = sorted(train[0][1])
@@ -103,10 +109,10 @@ def trial(lr,data,arm,policy=None,planner=None):
     with patch.object(r,'_rel_operation',meter),patch.object(blind,'search',search):
         start = now()
         try:
-            row = blind.run_one(lr if arm in ('all','selected') else None,None,data,arm,0)
+            row = blind.run_one(lr if arm in ('all','selected') else None,None,data,arm,0,on_validated=mark_validated)
             result = dict(hit,accepted=row['accepted'],correct=row['correct'],count=row['constructed'])
         except Limit:
-            result = dict(limit=True,correct=False,accepted=False)
+            result = dict(hit,limit=True,correct=False,accepted=validated)
         result.update(ops=visits,ns=now()-start)
         return result
 
