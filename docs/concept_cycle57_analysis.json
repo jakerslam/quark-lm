@@ -1,0 +1,1392 @@
+{
+ "families": [
+  {
+   "items": 10,
+   "make_ns": 32417,
+   "index_ns": 72667,
+   "logs": [
+    {
+     "mode": "flat",
+     "ns": 56792,
+     "ok": true,
+     "examined": 2,
+     "work": 20
+    },
+    {
+     "mode": "family",
+     "ns": 131750,
+     "ok": true,
+     "examined": 2,
+     "work": 54
+    },
+    {
+     "mode": "flat",
+     "ns": 56334,
+     "ok": true,
+     "examined": 4,
+     "work": 24
+    },
+    {
+     "mode": "family",
+     "ns": 64417,
+     "ok": true,
+     "examined": 1,
+     "work": 33
+    },
+    {
+     "mode": "flat",
+     "ns": 50042,
+     "ok": true,
+     "examined": 3,
+     "work": 22
+    },
+    {
+     "mode": "family",
+     "ns": 95125,
+     "ok": true,
+     "examined": 2,
+     "work": 54
+    },
+    {
+     "mode": "flat",
+     "ns": 64500,
+     "ok": true,
+     "examined": 6,
+     "work": 28
+    },
+    {
+     "mode": "family",
+     "ns": 59708,
+     "ok": true,
+     "examined": 1,
+     "work": 33
+    },
+    {
+     "mode": "flat",
+     "ns": 73875,
+     "ok": true,
+     "examined": 8,
+     "work": 32
+    },
+    {
+     "mode": "family",
+     "ns": 90583,
+     "ok": true,
+     "examined": 2,
+     "work": 54
+    },
+    {
+     "mode": "flat",
+     "ns": 40834,
+     "ok": true,
+     "examined": 1,
+     "work": 18
+    },
+    {
+     "mode": "family",
+     "ns": 91500,
+     "ok": true,
+     "examined": 2,
+     "work": 54
+    },
+    {
+     "mode": "flat",
+     "ns": 83167,
+     "ok": true,
+     "examined": 10,
+     "work": 36
+    },
+    {
+     "mode": "family",
+     "ns": 59250,
+     "ok": true,
+     "examined": 1,
+     "work": 33
+    },
+    {
+     "mode": "flat",
+     "ns": 77916,
+     "ok": true,
+     "examined": 9,
+     "work": 34
+    },
+    {
+     "mode": "family",
+     "ns": 89208,
+     "ok": true,
+     "examined": 2,
+     "work": 54
+    },
+    {
+     "mode": "flat",
+     "ns": 58917,
+     "ok": true,
+     "examined": 5,
+     "work": 26
+    },
+    {
+     "mode": "family",
+     "ns": 58500,
+     "ok": true,
+     "examined": 1,
+     "work": 33
+    },
+    {
+     "mode": "flat",
+     "ns": 68250,
+     "ok": true,
+     "examined": 7,
+     "work": 30
+    },
+    {
+     "mode": "family",
+     "ns": 57917,
+     "ok": true,
+     "examined": 1,
+     "work": 33
+    }
+   ]
+  },
+  {
+   "items": 100,
+   "make_ns": 123750,
+   "index_ns": 551542,
+   "logs": [
+    {
+     "mode": "flat",
+     "ns": 95625,
+     "ok": true,
+     "examined": 12,
+     "work": 40
+    },
+    {
+     "mode": "family",
+     "ns": 98667,
+     "ok": true,
+     "examined": 2,
+     "work": 54
+    },
+    {
+     "mode": "flat",
+     "ns": 159250,
+     "ok": true,
+     "examined": 26,
+     "work": 68
+    },
+    {
+     "mode": "family",
+     "ns": 62125,
+     "ok": true,
+     "examined": 1,
+     "work": 33
+    },
+    {
+     "mode": "flat",
+     "ns": 130917,
+     "ok": true,
+     "examined": 20,
+     "work": 56
+    },
+    {
+     "mode": "family",
+     "ns": 60000,
+     "ok": true,
+     "examined": 1,
+     "work": 33
+    },
+    {
+     "mode": "flat",
+     "ns": 486917,
+     "ok": true,
+     "examined": 95,
+     "work": 206
+    },
+    {
+     "mode": "family",
+     "ns": 59625,
+     "ok": true,
+     "examined": 1,
+     "work": 33
+    },
+    {
+     "mode": "flat",
+     "ns": 221084,
+     "ok": true,
+     "examined": 39,
+     "work": 94
+    },
+    {
+     "mode": "family",
+     "ns": 59292,
+     "ok": true,
+     "examined": 1,
+     "work": 33
+    },
+    {
+     "mode": "flat",
+     "ns": 87375,
+     "ok": true,
+     "examined": 11,
+     "work": 38
+    },
+    {
+     "mode": "family",
+     "ns": 89666,
+     "ok": true,
+     "examined": 2,
+     "work": 54
+    },
+    {
+     "mode": "flat",
+     "ns": 490250,
+     "ok": true,
+     "examined": 96,
+     "work": 208
+    },
+    {
+     "mode": "family",
+     "ns": 59333,
+     "ok": true,
+     "examined": 1,
+     "work": 33
+    },
+    {
+     "mode": "flat",
+     "ns": 148542,
+     "ok": true,
+     "examined": 24,
+     "work": 64
+    },
+    {
+     "mode": "family",
+     "ns": 90750,
+     "ok": true,
+     "examined": 2,
+     "work": 54
+    },
+    {
+     "mode": "flat",
+     "ns": 253166,
+     "ok": true,
+     "examined": 46,
+     "work": 108
+    },
+    {
+     "mode": "family",
+     "ns": 93625,
+     "ok": true,
+     "examined": 2,
+     "work": 54
+    },
+    {
+     "mode": "flat",
+     "ns": 476083,
+     "ok": true,
+     "examined": 93,
+     "work": 202
+    },
+    {
+     "mode": "family",
+     "ns": 60583,
+     "ok": true,
+     "examined": 1,
+     "work": 33
+    },
+    {
+     "mode": "flat",
+     "ns": 438542,
+     "ok": true,
+     "examined": 85,
+     "work": 186
+    },
+    {
+     "mode": "family",
+     "ns": 92375,
+     "ok": true,
+     "examined": 2,
+     "work": 54
+    },
+    {
+     "mode": "flat",
+     "ns": 324833,
+     "ok": true,
+     "examined": 61,
+     "work": 138
+    },
+    {
+     "mode": "family",
+     "ns": 93583,
+     "ok": true,
+     "examined": 2,
+     "work": 54
+    }
+   ]
+  },
+  {
+   "items": 1000,
+   "make_ns": 1227750,
+   "index_ns": 6009667,
+   "logs": [
+    {
+     "mode": "flat",
+     "ns": 480125,
+     "ok": true,
+     "examined": 93,
+     "work": 202
+    },
+    {
+     "mode": "family",
+     "ns": 69125,
+     "ok": true,
+     "examined": 1,
+     "work": 33
+    },
+    {
+     "mode": "flat",
+     "ns": 4730667,
+     "ok": true,
+     "examined": 974,
+     "work": 1966
+    },
+    {
+     "mode": "family",
+     "ns": 95417,
+     "ok": true,
+     "examined": 2,
+     "work": 54
+    },
+    {
+     "mode": "flat",
+     "ns": 989625,
+     "ok": true,
+     "examined": 201,
+     "work": 418
+    },
+    {
+     "mode": "family",
+     "ns": 92959,
+     "ok": true,
+     "examined": 2,
+     "work": 54
+    },
+    {
+     "mode": "flat",
+     "ns": 770417,
+     "ok": true,
+     "examined": 154,
+     "work": 324
+    },
+    {
+     "mode": "family",
+     "ns": 93709,
+     "ok": true,
+     "examined": 2,
+     "work": 54
+    },
+    {
+     "mode": "flat",
+     "ns": 3685250,
+     "ok": true,
+     "examined": 758,
+     "work": 1534
+    },
+    {
+     "mode": "family",
+     "ns": 94083,
+     "ok": true,
+     "examined": 2,
+     "work": 54
+    },
+    {
+     "mode": "flat",
+     "ns": 1516708,
+     "ok": true,
+     "examined": 310,
+     "work": 636
+    },
+    {
+     "mode": "family",
+     "ns": 62959,
+     "ok": true,
+     "examined": 1,
+     "work": 33
+    },
+    {
+     "mode": "flat",
+     "ns": 4196833,
+     "ok": true,
+     "examined": 862,
+     "work": 1740
+    },
+    {
+     "mode": "family",
+     "ns": 62542,
+     "ok": true,
+     "examined": 1,
+     "work": 33
+    },
+    {
+     "mode": "flat",
+     "ns": 432292,
+     "ok": true,
+     "examined": 82,
+     "work": 180
+    },
+    {
+     "mode": "family",
+     "ns": 93584,
+     "ok": true,
+     "examined": 2,
+     "work": 54
+    },
+    {
+     "mode": "flat",
+     "ns": 3721083,
+     "ok": true,
+     "examined": 766,
+     "work": 1550
+    },
+    {
+     "mode": "family",
+     "ns": 94667,
+     "ok": true,
+     "examined": 2,
+     "work": 54
+    },
+    {
+     "mode": "flat",
+     "ns": 941958,
+     "ok": true,
+     "examined": 189,
+     "work": 394
+    },
+    {
+     "mode": "family",
+     "ns": 62459,
+     "ok": true,
+     "examined": 1,
+     "work": 33
+    },
+    {
+     "mode": "flat",
+     "ns": 471583,
+     "ok": true,
+     "examined": 91,
+     "work": 198
+    },
+    {
+     "mode": "family",
+     "ns": 60625,
+     "ok": true,
+     "examined": 1,
+     "work": 33
+    },
+    {
+     "mode": "flat",
+     "ns": 1765000,
+     "ok": true,
+     "examined": 361,
+     "work": 738
+    },
+    {
+     "mode": "family",
+     "ns": 93000,
+     "ok": true,
+     "examined": 2,
+     "work": 54
+    }
+   ]
+  }
+ ],
+ "oracle": [
+  {
+   "seed": 81,
+   "domain": "number",
+   "arm": "whole",
+   "source_solutions": 16,
+   "examined": 1040,
+   "work": 164864,
+   "ns": 409983208,
+   "witnesses": [
+    null,
+    null,
+    "ADD(MUL(ADD(VAR('s'), VAR('a')), VAR('a')), SUB(VAR('a'), MUL(VAR('s'), VAR('a'))))",
+    "ADD(ADD(MUL(VAR('s'), VAR('a')), VAR('a')), SUB(VAR('s'), ADD(VAR('s'), VAR('s'))))",
+    null,
+    "MUL(MUL(SUB(VAR('a'), VAR('s')), VAR('s')), SUB(VAR('s'), ADD(VAR('s'), VAR('a'))))",
+    null,
+    "ADD(ADD(MUL(VAR('s'), VAR('a')), VAR('a')), SUB(VAR('s'), ADD(VAR('a'), VAR('a'))))",
+    null,
+    "ADD(ADD(SUB(VAR('s'), VAR('a')), VAR('s')), SUB(VAR('s'), ADD(VAR('s'), VAR('a'))))",
+    null,
+    "SUB(ADD(MUL(VAR('s'), VAR('a')), VAR('a')), SUB(VAR('s'), ADD(VAR('s'), VAR('s'))))"
+   ]
+  },
+  {
+   "seed": 81,
+   "domain": "number",
+   "arm": "hier",
+   "source_solutions": 16,
+   "examined": 2328,
+   "work": 320768,
+   "ns": 765702833,
+   "witnesses": [
+    "ADD(MUL(ADD(VAR('s'), VAR('a')), VAR('s')), MUL(VAR('s'), VAR('s')))",
+    "ADD(ADD(VAR('s'), VAR('s')), MUL(VAR('a'), VAR('a')))",
+    "ADD(MUL(ADD(VAR('s'), VAR('a')), VAR('a')), SUB(VAR('a'), MUL(VAR('s'), VAR('a'))))",
+    "ADD(ADD(MUL(VAR('s'), VAR('a')), VAR('a')), SUB(VAR('s'), ADD(VAR('s'), VAR('s'))))",
+    "ADD(MUL(SUB(VAR('s'), VAR('a')), VAR('s')), SUB(VAR('s'), VAR('a')))",
+    "MUL(MUL(SUB(VAR('a'), VAR('s')), VAR('s')), SUB(VAR('s'), ADD(VAR('s'), VAR('a'))))",
+    "ADD(ADD(VAR('a'), VAR('a')), SUB(VAR('s'), ADD(VAR('s'), VAR('s'))))",
+    "ADD(ADD(MUL(VAR('s'), VAR('a')), VAR('a')), SUB(VAR('s'), ADD(VAR('a'), VAR('a'))))",
+    "MUL(ADD(VAR('s'), VAR('s')), MUL(SUB(VAR('s'), VAR('a')), VAR('s')))",
+    "ADD(ADD(SUB(VAR('s'), VAR('a')), VAR('s')), SUB(VAR('s'), ADD(VAR('s'), VAR('a'))))",
+    "MUL(ADD(MUL(VAR('s'), VAR('a')), VAR('s')), ADD(VAR('s'), VAR('a')))",
+    "ADD(ADD(VAR('s'), VAR('a')), MUL(VAR('s'), VAR('a')))"
+   ]
+  },
+  {
+   "seed": 81,
+   "domain": "logic",
+   "arm": "whole",
+   "source_solutions": 5,
+   "examined": 55,
+   "work": 5632,
+   "ns": 10824417,
+   "witnesses": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "OR(OR(VAR('x'), VAR('u')), OR(VAR('y'), VAR('w')))",
+    null
+   ]
+  },
+  {
+   "seed": 81,
+   "domain": "logic",
+   "arm": "hier",
+   "source_solutions": 5,
+   "examined": 78,
+   "work": 7904,
+   "ns": 13185375,
+   "witnesses": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "OR(OR(VAR('x'), VAR('u')), OR(VAR('y'), VAR('w')))",
+    null
+   ]
+  },
+  {
+   "seed": 82,
+   "domain": "number",
+   "arm": "whole",
+   "source_solutions": 16,
+   "examined": 1040,
+   "work": 164864,
+   "ns": 387890958,
+   "witnesses": [
+    null,
+    "ADD(SUB(MUL(VAR('s'), VAR('a')), VAR('a')), SUB(SUB(VAR('a'), VAR('s')), VAR('s')))",
+    null,
+    "ADD(MUL(MUL(VAR('a'), VAR('a')), VAR('s')), MUL(MUL(VAR('a'), VAR('a')), VAR('s')))",
+    null,
+    null,
+    null,
+    null,
+    null,
+    "SUB(ADD(ADD(VAR('s'), VAR('a')), VAR('s')), SUB(VAR('s'), ADD(VAR('s'), VAR('a'))))",
+    null,
+    "ADD(ADD(SUB(VAR('s'), VAR('a')), VAR('s')), SUB(VAR('a'), MUL(VAR('s'), VAR('a'))))"
+   ]
+  },
+  {
+   "seed": 82,
+   "domain": "number",
+   "arm": "hier",
+   "source_solutions": 16,
+   "examined": 2328,
+   "work": 320768,
+   "ns": 763949084,
+   "witnesses": [
+    "ADD(ADD(ADD(VAR('s'), VAR('a')), VAR('s')), SUB(VAR('s'), VAR('a')))",
+    "ADD(SUB(MUL(VAR('s'), VAR('a')), VAR('a')), SUB(SUB(VAR('a'), VAR('s')), VAR('s')))",
+    "MUL(ADD(VAR('s'), VAR('s')), SUB(VAR('s'), ADD(VAR('a'), VAR('a'))))",
+    "ADD(MUL(MUL(VAR('a'), VAR('a')), VAR('s')), MUL(MUL(VAR('a'), VAR('a')), VAR('s')))",
+    "ADD(ADD(ADD(VAR('s'), VAR('a')), VAR('s')), MUL(VAR('s'), VAR('a')))",
+    "MUL(MUL(VAR('s'), VAR('a')), MUL(VAR('s'), VAR('s')))",
+    "ADD(MUL(VAR('s'), VAR('a')), SUB(VAR('a'), MUL(VAR('s'), VAR('s'))))",
+    "ADD(MUL(VAR('s'), VAR('a')), MUL(VAR('s'), VAR('s')))",
+    "ADD(ADD(ADD(VAR('s'), VAR('a')), VAR('s')), ADD(VAR('s'), VAR('s')))",
+    "ADD(ADD(VAR('a'), VAR('a')), ADD(VAR('s'), VAR('s')))",
+    "ADD(ADD(SUB(VAR('s'), VAR('a')), VAR('s')), MUL(VAR('s'), VAR('s')))",
+    "ADD(ADD(SUB(VAR('s'), VAR('a')), VAR('s')), SUB(VAR('a'), MUL(VAR('s'), VAR('a'))))"
+   ]
+  },
+  {
+   "seed": 82,
+   "domain": "logic",
+   "arm": "whole",
+   "source_solutions": 3,
+   "examined": 10,
+   "work": 832,
+   "ns": 10170375,
+   "witnesses": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 82,
+   "domain": "logic",
+   "arm": "hier",
+   "source_solutions": 3,
+   "examined": 10,
+   "work": 832,
+   "ns": 10216583,
+   "witnesses": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 83,
+   "domain": "number",
+   "arm": "whole",
+   "source_solutions": 16,
+   "examined": 1040,
+   "work": 164864,
+   "ns": 383959750,
+   "witnesses": [
+    null,
+    "ADD(MUL(SUB(VAR('a'), VAR('s')), VAR('s')), MUL(SUB(VAR('a'), VAR('s')), VAR('s')))",
+    null,
+    "ADD(SUB(VAR('s'), ADD(VAR('s'), VAR('a'))), SUB(VAR('s'), ADD(VAR('s'), VAR('a'))))",
+    null,
+    "ADD(ADD(ADD(VAR('s'), VAR('a')), VAR('s')), SUB(ADD(VAR('a'), VAR('a')), VAR('s')))",
+    null,
+    "ADD(SUB(SUB(VAR('a'), VAR('s')), VAR('s')), SUB(VAR('s'), ADD(VAR('s'), VAR('a'))))",
+    null,
+    "ADD(ADD(ADD(VAR('s'), VAR('a')), VAR('s')), SUB(VAR('s'), ADD(VAR('s'), VAR('s'))))",
+    null,
+    "ADD(ADD(SUB(VAR('s'), VAR('a')), VAR('s')), SUB(VAR('s'), ADD(VAR('s'), VAR('s'))))"
+   ]
+  },
+  {
+   "seed": 83,
+   "domain": "number",
+   "arm": "hier",
+   "source_solutions": 16,
+   "examined": 2139,
+   "work": 298592,
+   "ns": 706024334,
+   "witnesses": [
+    "MUL(ADD(SUB(VAR('s'), VAR('a')), VAR('s')), ADD(VAR('s'), VAR('a')))",
+    "ADD(MUL(SUB(VAR('a'), VAR('s')), VAR('s')), MUL(SUB(VAR('a'), VAR('s')), VAR('s')))",
+    "ADD(ADD(MUL(VAR('s'), VAR('a')), VAR('s')), SUB(VAR('a'), VAR('s')))",
+    "ADD(SUB(VAR('s'), ADD(VAR('s'), VAR('a'))), SUB(VAR('s'), ADD(VAR('s'), VAR('a'))))",
+    "MUL(ADD(SUB(VAR('s'), VAR('a')), VAR('s')), MUL(VAR('a'), VAR('a')))",
+    "ADD(ADD(ADD(VAR('s'), VAR('a')), VAR('s')), SUB(ADD(VAR('a'), VAR('a')), VAR('s')))",
+    "MUL(MUL(VAR('a'), VAR('a')), SUB(SUB(VAR('a'), VAR('s')), VAR('s')))",
+    "ADD(SUB(SUB(VAR('a'), VAR('s')), VAR('s')), SUB(VAR('s'), ADD(VAR('s'), VAR('a'))))",
+    "SUB(MUL(VAR('a'), VAR('a')), MUL(ADD(VAR('s'), VAR('a')), VAR('s')))",
+    "ADD(VAR('s'), VAR('a'))",
+    "SUB(SUB(SUB(VAR('a'), VAR('s')), VAR('s')), ADD(VAR('s'), VAR('s')))",
+    "SUB(VAR('s'), VAR('a'))"
+   ]
+  },
+  {
+   "seed": 83,
+   "domain": "logic",
+   "arm": "whole",
+   "source_solutions": 3,
+   "examined": 21,
+   "work": 1824,
+   "ns": 8089333,
+   "witnesses": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 83,
+   "domain": "logic",
+   "arm": "hier",
+   "source_solutions": 3,
+   "examined": 21,
+   "work": 1824,
+   "ns": 8057125,
+   "witnesses": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 84,
+   "domain": "number",
+   "arm": "whole",
+   "source_solutions": 16,
+   "examined": 1040,
+   "work": 164864,
+   "ns": 389670292,
+   "witnesses": [
+    null,
+    "SUB(ADD(ADD(VAR('a'), VAR('a')), VAR('s')), ADD(MUL(VAR('s'), VAR('s')), VAR('s')))",
+    null,
+    "SUB(SUB(VAR('a'), MUL(VAR('s'), VAR('s'))), SUB(VAR('s'), MUL(VAR('s'), VAR('s'))))",
+    null,
+    null,
+    null,
+    "ADD(SUB(MUL(VAR('a'), VAR('a')), VAR('s')), SUB(VAR('s'), ADD(VAR('a'), VAR('a'))))",
+    null,
+    "SUB(ADD(MUL(VAR('s'), VAR('a')), VAR('s')), ADD(MUL(VAR('s'), VAR('s')), VAR('s')))",
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 84,
+   "domain": "number",
+   "arm": "hier",
+   "source_solutions": 16,
+   "examined": 2139,
+   "work": 298592,
+   "ns": 714127083,
+   "witnesses": [
+    "SUB(MUL(ADD(VAR('s'), VAR('a')), VAR('s')), MUL(VAR('a'), VAR('a')))",
+    "SUB(ADD(ADD(VAR('a'), VAR('a')), VAR('s')), ADD(MUL(VAR('s'), VAR('s')), VAR('s')))",
+    "SUB(ADD(VAR('a'), VAR('a')), MUL(MUL(VAR('a'), VAR('a')), VAR('s')))",
+    "SUB(VAR('a'), VAR('s'))",
+    "MUL(MUL(MUL(VAR('a'), VAR('a')), VAR('s')), SUB(VAR('a'), VAR('s')))",
+    "SUB(MUL(VAR('s'), VAR('s')), MUL(VAR('a'), VAR('a')))",
+    "MUL(ADD(VAR('a'), VAR('a')), MUL(ADD(VAR('s'), VAR('s')), VAR('s')))",
+    "ADD(SUB(MUL(VAR('a'), VAR('a')), VAR('s')), SUB(VAR('s'), ADD(VAR('a'), VAR('a'))))",
+    "ADD(ADD(ADD(VAR('a'), VAR('a')), VAR('s')), MUL(VAR('s'), VAR('s')))",
+    "SUB(ADD(MUL(VAR('s'), VAR('a')), VAR('s')), ADD(MUL(VAR('s'), VAR('s')), VAR('s')))",
+    "ADD(SUB(VAR('a'), VAR('s')), SUB(VAR('s'), ADD(VAR('s'), VAR('a'))))",
+    "MUL(MUL(VAR('a'), VAR('a')), SUB(VAR('a'), VAR('s')))"
+   ]
+  },
+  {
+   "seed": 84,
+   "domain": "logic",
+   "arm": "whole",
+   "source_solutions": 3,
+   "examined": 21,
+   "work": 2240,
+   "ns": 11410625,
+   "witnesses": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 84,
+   "domain": "logic",
+   "arm": "hier",
+   "source_solutions": 3,
+   "examined": 36,
+   "work": 3744,
+   "ns": 13039708,
+   "witnesses": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 85,
+   "domain": "number",
+   "arm": "whole",
+   "source_solutions": 16,
+   "examined": 1040,
+   "work": 164864,
+   "ns": 389041083,
+   "witnesses": [
+    null,
+    "SUB(ADD(ADD(VAR('a'), VAR('a')), VAR('s')), ADD(MUL(VAR('s'), VAR('s')), VAR('a')))",
+    null,
+    null,
+    null,
+    "SUB(ADD(ADD(VAR('a'), VAR('a')), VAR('s')), SUB(VAR('s'), ADD(VAR('s'), VAR('s'))))",
+    "SUB(MUL(ADD(VAR('s'), VAR('s')), VAR('s')), MUL(ADD(VAR('s'), VAR('a')), VAR('a')))",
+    "SUB(ADD(ADD(VAR('a'), VAR('a')), VAR('s')), SUB(VAR('a'), MUL(VAR('a'), VAR('a'))))",
+    null,
+    "SUB(ADD(MUL(VAR('a'), VAR('a')), VAR('a')), ADD(ADD(VAR('a'), VAR('a')), VAR('s')))",
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 85,
+   "domain": "number",
+   "arm": "hier",
+   "source_solutions": 16,
+   "examined": 1958,
+   "work": 277184,
+   "ns": 670625583,
+   "witnesses": [
+    "SUB(ADD(VAR('s'), VAR('a')), ADD(ADD(VAR('a'), VAR('a')), VAR('s')))",
+    "SUB(ADD(ADD(VAR('a'), VAR('a')), VAR('s')), ADD(MUL(VAR('s'), VAR('s')), VAR('a')))",
+    "SUB(ADD(MUL(VAR('s'), VAR('s')), VAR('s')), ADD(VAR('a'), VAR('a')))",
+    "MUL(ADD(VAR('s'), VAR('a')), ADD(VAR('s'), VAR('a')))",
+    "ADD(MUL(VAR('a'), VAR('a')), SUB(ADD(VAR('a'), VAR('a')), VAR('s')))",
+    "ADD(ADD(VAR('a'), VAR('a')), ADD(VAR('s'), VAR('s')))",
+    "SUB(MUL(ADD(VAR('s'), VAR('s')), VAR('s')), MUL(ADD(VAR('s'), VAR('a')), VAR('a')))",
+    "ADD(ADD(VAR('s'), VAR('a')), MUL(VAR('a'), VAR('a')))",
+    "MUL(ADD(ADD(VAR('s'), VAR('a')), VAR('s')), ADD(VAR('s'), VAR('s')))",
+    "SUB(ADD(MUL(VAR('a'), VAR('a')), VAR('a')), ADD(ADD(VAR('a'), VAR('a')), VAR('s')))",
+    "ADD(ADD(ADD(VAR('a'), VAR('a')), VAR('s')), ADD(VAR('s'), VAR('a')))",
+    null
+   ]
+  },
+  {
+   "seed": 85,
+   "domain": "logic",
+   "arm": "whole",
+   "source_solutions": 4,
+   "examined": 36,
+   "work": 4288,
+   "ns": 12062083,
+   "witnesses": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "seed": 85,
+   "domain": "logic",
+   "arm": "hier",
+   "source_solutions": 4,
+   "examined": 78,
+   "work": 8704,
+   "ns": 16799125,
+   "witnesses": [
+    null,
+    null,
+    null,
+    null,
+    "AND(AND(VAR('x'), VAR('v')), AND(VAR('y'), VAR('v')))",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ ],
+ "paired": [
+  {
+   "control": "generic",
+   "pairs": [
+    [
+     [
+      31872917,
+      12
+     ],
+     [
+      29865834,
+      3
+     ]
+    ],
+    [
+     [
+      33799292,
+      12
+     ],
+     [
+      33078251,
+      2
+     ]
+    ],
+    [
+     [
+      28133001,
+      12
+     ],
+     [
+      28327541,
+      2
+     ]
+    ],
+    [
+     [
+      35802208,
+      12
+     ],
+     [
+      33763207,
+      4
+     ]
+    ],
+    [
+     [
+      34106292,
+      13
+     ],
+     [
+      33041750,
+      2
+     ]
+    ]
+   ],
+   "saving": 0.7792854173145916,
+   "wins": 5,
+   "interval": [
+    0.7025792419483601,
+    0.8361621815275888
+   ]
+  },
+  {
+   "control": "fresh",
+   "pairs": [
+    [
+     [
+      31872917,
+      12
+     ],
+     [
+      13064458,
+      6
+     ]
+    ],
+    [
+     [
+      33799292,
+      12
+     ],
+     [
+      13575709,
+      2
+     ]
+    ],
+    [
+     [
+      28133001,
+      12
+     ],
+     [
+      13074792,
+      3
+     ]
+    ],
+    [
+     [
+      35802208,
+      12
+     ],
+     [
+      15288251,
+      3
+     ]
+    ],
+    [
+     [
+      34106292,
+      13
+     ],
+     [
+      13057874,
+      2
+     ]
+    ]
+   ],
+   "saving": 0.36907703404185344,
+   "wins": 4,
+   "interval": [
+    0.07023031923348189,
+    0.56156149787517
+   ]
+  },
+  {
+   "control": "extra",
+   "pairs": [
+    [
+     [
+      31872917,
+      12
+     ],
+     [
+      23695459,
+      8
+     ]
+    ],
+    [
+     [
+      33799292,
+      12
+     ],
+     [
+      26471626,
+      4
+     ]
+    ],
+    [
+     [
+      28133001,
+      12
+     ],
+     [
+      25678041,
+      5
+     ]
+    ],
+    [
+     [
+      35802208,
+      12
+     ],
+     [
+      30657000,
+      3
+     ]
+    ],
+    [
+     [
+      34106292,
+      13
+     ],
+     [
+      26824084,
+      4
+     ]
+    ]
+   ],
+   "saving": 0.5168845534916966,
+   "wins": 5,
+   "interval": [
+    0.30900842242417415,
+    0.653503370138683
+   ]
+  },
+  {
+   "control": "whole",
+   "pairs": [
+    [
+     [
+      31872917,
+      12
+     ],
+     [
+      30220876,
+      1
+     ]
+    ],
+    [
+     [
+      33799292,
+      12
+     ],
+     [
+      33793042,
+      2
+     ]
+    ],
+    [
+     [
+      28133001,
+      12
+     ],
+     [
+      28404749,
+      2
+     ]
+    ],
+    [
+     [
+      35802208,
+      12
+     ],
+     [
+      34593875,
+      3
+     ]
+    ],
+    [
+     [
+      34106292,
+      13
+     ],
+     [
+      33696917,
+      2
+     ]
+    ]
+   ],
+   "saving": 0.8330010362690967,
+   "wins": 5,
+   "interval": [
+    0.7818574615485505,
+    0.8797533380218372
+   ]
+  },
+  {
+   "control": "hier",
+   "pairs": [
+    [
+     [
+      31872917,
+      12
+     ],
+     [
+      30388416,
+      1
+     ]
+    ],
+    [
+     [
+      33799292,
+      12
+     ],
+     [
+      32997001,
+      5
+     ]
+    ],
+    [
+     [
+      28133001,
+      12
+     ],
+     [
+      28397458,
+      2
+     ]
+    ],
+    [
+     [
+      35802208,
+      12
+     ],
+     [
+      35237625,
+      4
+     ]
+    ],
+    [
+     [
+      34106292,
+      13
+     ],
+     [
+      33252500,
+      4
+     ]
+    ]
+   ],
+   "saving": 0.7320740175599973,
+   "wins": 5,
+   "interval": [
+    0.631720802897574,
+    0.845393780198054
+   ]
+  },
+  {
+   "control": "select",
+   "pairs": [
+    [
+     [
+      31872917,
+      12
+     ],
+     [
+      34567833,
+      9
+     ]
+    ],
+    [
+     [
+      33799292,
+      12
+     ],
+     [
+      36201125,
+      10
+     ]
+    ],
+    [
+     [
+      28133001,
+      12
+     ],
+     [
+      32505459,
+      7
+     ]
+    ],
+    [
+     [
+      35802208,
+      12
+     ],
+     [
+      40150583,
+      5
+     ]
+    ],
+    [
+     [
+      34106292,
+      13
+     ],
+     [
+      37480167,
+      7
+     ]
+    ]
+   ],
+   "saving": 0.43624833094974247,
+   "wins": 5,
+   "interval": [
+    0.30131289944604034,
+    0.5527700882667008
+   ]
+  },
+  {
+   "control": "time",
+   "pairs": [
+    [
+     [
+      31872917,
+      12
+     ],
+     [
+      28077542,
+      8
+     ]
+    ],
+    [
+     [
+      33799292,
+      12
+     ],
+     [
+      27057083,
+      4
+     ]
+    ],
+    [
+     [
+      28133001,
+      12
+     ],
+     [
+      22889041,
+      3
+     ]
+    ],
+    [
+     [
+      35802208,
+      12
+     ],
+     [
+      30937792,
+      4
+     ]
+    ],
+    [
+     [
+      34106292,
+      13
+     ],
+     [
+      27204000,
+      4
+     ]
+    ]
+   ],
+   "saving": 0.5466682881943934,
+   "wins": 5,
+   "interval": [
+    0.3895915289998648,
+    0.6547127626726753
+   ]
+  }
+ ]
+}
