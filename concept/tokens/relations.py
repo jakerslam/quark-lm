@@ -433,26 +433,30 @@ def discover_semantic_prerequisites(
     use_retained_composition: bool = True,
     use_bridge_filtering: bool = True,
     use_bitmask_signatures: bool = True,
+    use_failed_proof_memory: bool = True,
+    include_converse_orientations: bool = False,
+    match_live_atoms_only: bool = False,
     retain: bool = True,
     discovery_only_deps: bool = False,
 ) -> dict[str, Any]:
     """Autonomously discover, verify & retain shared semantic prerequisites (ZERO hardcoded `TRANS`!).
 
-    Cycle 73-74 additions:
+    Cycle 73-77 additions:
       - Strictly enforces `max_internal_prover_calls` across ALL nested probes and primitive calls.
-      - Supports `proof_strategy` in `("helper_first", "direct_first", "direct_only")` so cheap
-        direct proofs avoid unnecessary helper-signature scans.
-      - Retains derived packed integer bitmask signatures (`learner._rel_sig_cache`) so bridge
-        compatibility checks reduce to `(ct_bits & ~mid_bits) != 0` with zero re-evaluation!
+      - Persists unresolved proof failures in `dep_ledger.failed_proofs` (scheduling info ONLY —
+        never authorizes mathematical exclusion!) with selective reconsideration on increased
+        budget or new helpers for the target goal.
+      - Supports `include_converse_orientations` and `match_live_atoms_only` for demand-driven,
+        representation-independent goal matching without exploding the goal grammar.
     """
     from random import Random
 
     empty_out = {
-        "strategy": strategy, "proof_strategy": proof_strategy, "goals_considered": 0,
+        "status": "unresolved", "strategy": strategy, "proof_strategy": proof_strategy, "goals_considered": 0,
         "proof_attempts": 0, "internal_prover_calls": 0, "helper_probes_failed": 0,
         "helper_probes_filtered": 0, "helper_exams": 0, "signature_evals": 0,
-        "signature_cache_hits": 0, "verification_calls": 0, "failed_attempts": 0,
-        "budget_exhausted": False, "verified_certs": 0, "composed_reuses": 0,
+        "signature_cache_hits": 0, "skipped_known_failed": 0, "verification_calls": 0,
+        "failed_attempts": 0, "budget_exhausted": False, "verified_certs": 0, "composed_reuses": 0,
         "primitive_proofs": 0, "groups_formed": [], "composition_links": [],
         "selected_goal": None,
     }
@@ -485,7 +489,27 @@ def discover_semantic_prerequisites(
     same_var_toks = [(tid, ct) for tid, ct, pv in toks if pv == rel_var]
     tok_exprs = {ct for _, ct in same_var_toks}
 
-    pool = _enumerate_candidate_goals(rel_var, max_size=5) if candidate_goals is None else [canon_rel_expr(g) for g in candidate_goals]
+    if candidate_goals is not None:
+        pool = [canon_rel_expr(g) for g in candidate_goals]
+    elif match_live_atoms_only:
+        pool_set: dict[str, E] = {}
+        for _, ct in same_var_toks:
+            pool_set[ct.pretty()] = ct
+            if include_converse_orientations and ct.op == "SUBSET":
+                conv_g = canon_rel_expr(E("SUBSET", (E("CONV", (ct.args[0],)), E("CONV", (ct.args[1],)))))
+                pool_set[conv_g.pretty()] = conv_g
+        pool = [pool_set[k] for k in sorted(pool_set)]
+    else:
+        pool = _enumerate_candidate_goals(rel_var, max_size=5)
+        if include_converse_orientations:
+            seen_p = {p.pretty() for p in pool}
+            for _, ct in same_var_toks:
+                if ct.op == "SUBSET":
+                    conv_g = canon_rel_expr(E("SUBSET", (E("CONV", (ct.args[0],)), E("CONV", (ct.args[1],)))))
+                    ck = conv_g.pretty()
+                    if ck not in seen_p:
+                        seen_p.add(ck)
+                        pool.append(conv_g)
 
     def _eval_goal_sig(g: E) -> tuple[bool, ...]:
         return tuple(bool(eval_rel_expr(g, {rel_var: es}, ns)) for ns, es in (counterexample_graphs or ()))
@@ -576,6 +600,7 @@ def discover_semantic_prerequisites(
     helper_exams = 0
     signature_evals = 0
     signature_cache_hits = 0
+    skipped_known_failed = 0
     verification_calls = 0
     failed_attempts = 0
     budget_exhausted = False
@@ -701,6 +726,14 @@ def discover_semantic_prerequisites(
             if (tid, gk) in already_proved:
                 proved_members.append(tid)
                 continue
+            cur_helper_cnt = len(helpers_by_goal.get(g, ())) if use_retained_composition else 0
+            if (
+                use_failed_proof_memory
+                and hasattr(ledger, "should_skip_failed_proof")
+                and ledger.should_skip_failed_proof(ct.pretty(), gk, scope, max_direct_steps, cur_helper_cnt)
+            ):
+                skipped_known_failed += 1
+                continue
             proof_attempts += 1
             pf: list[ProofStep] | None = None
             used_comp = False
@@ -762,6 +795,8 @@ def discover_semantic_prerequisites(
                 proved_members.append(tid)
             else:
                 failed_attempts += 1
+                if retain and use_failed_proof_memory and not budget_exhausted and hasattr(ledger, "record_failed_proof"):
+                    ledger.record_failed_proof(ct.pretty(), gk, scope, max_direct_steps, cur_helper_cnt)
 
         if len(proved_members) >= min_group_size:
             groups_formed.append({
@@ -788,6 +823,7 @@ def discover_semantic_prerequisites(
         "helper_exams": helper_exams,
         "signature_evals": signature_evals,
         "signature_cache_hits": signature_cache_hits,
+        "skipped_known_failed": skipped_known_failed,
         "verification_calls": verification_calls,
         "failed_attempts": failed_attempts,
         "budget_exhausted": budget_exhausted,
@@ -1277,6 +1313,8 @@ class DependencyLedger:
         self.independent_evidence: dict[str, set[str]] = defaultdict(set)
         self.scopes: dict[str, str] = TrackedDict(self._bump_rev)
         self.proof_certs: list[dict[str, Any]] = []
+        # Cycle 77: persistent failed-investigation scheduling memory (NEVER epistemic authority!)
+        self.failed_proofs: list[dict[str, Any]] = []
         self._authority_lib: Any = None
 
     def _bump_rev(self) -> None:
@@ -1570,6 +1608,36 @@ class DependencyLedger:
             "dropped": dropped,
         }
 
+    def record_failed_proof(self, premise_key: str, goal_key: str, scope: str, max_steps: int, helper_count: int) -> None:
+        """Record an unresolved bounded proof attempt strictly for scheduling (NOT mathematical falsity!)."""
+        entry = {
+            "premise_key": str(premise_key),
+            "goal_key": str(goal_key),
+            "scope": str(scope),
+            "max_steps": int(max_steps),
+            "helper_count": int(helper_count),
+        }
+        self.failed_proofs = [
+            f for f in self.failed_proofs
+            if not (f.get("premise_key") == entry["premise_key"] and f.get("goal_key") == entry["goal_key"] and f.get("scope") == entry["scope"])
+        ]
+        self.failed_proofs.append(entry)
+
+    def should_skip_failed_proof(self, premise_key: str, goal_key: str, scope: str, max_steps: int, cur_helper_count: int) -> bool:
+        """Return True ONLY when the same (premise, goal, scope) already failed at >= max_steps with no new helpers."""
+        for f in self.failed_proofs:
+            if not isinstance(f, dict):
+                continue
+            if f.get("premise_key") == premise_key and f.get("goal_key") == goal_key and f.get("scope") == scope:
+                try:
+                    prev_steps = int(f.get("max_steps", 0))
+                    prev_helpers = int(f.get("helper_count", 0))
+                except (TypeError, ValueError):
+                    continue
+                if prev_steps >= max_steps and cur_helper_count <= prev_helpers:
+                    return True
+        return False
+
     def to_dict(self) -> dict[str, Any]:
         out: dict[str, Any] = {
             "items": dict(self.items),
@@ -1581,6 +1649,8 @@ class DependencyLedger:
         }
         if self.proof_certs:
             out["proof_certs"] = copy.deepcopy(self.proof_certs)
+        if self.failed_proofs:
+            out["failed_proofs"] = copy.deepcopy(self.failed_proofs)
         return out
 
     @classmethod
@@ -1589,6 +1659,11 @@ class DependencyLedger:
         dl.items = dict(data.get("items", {}))
         dl.scopes = TrackedDict(dl._bump_rev, data.get("scopes", {}))
         dl.proof_certs = copy.deepcopy(list(data.get("proof_certs", ())))
+        raw_fp = data.get("failed_proofs", ())
+        dl.failed_proofs = [
+            copy.deepcopy(f) for f in raw_fp
+            if isinstance(f, dict) and {"premise_key", "goal_key", "scope", "max_steps"}.issubset(f.keys())
+        ] if isinstance(raw_fp, list) else []
         for k, v in data.get("discovery_edges", {}).items():
             dl.discovery_edges[k] = set(v)
         for k, v in data.get("execution_edges", {}).items():
@@ -1690,6 +1765,9 @@ def _synthesize_conjunction_guided(
     counterexample_graphs: list[tuple[set[Any], set[tuple[Any, Any]]]] | None = None,
     max_proof_attempts: int = 24,
     max_internal_prover_calls: int | None = None,
+    pos_prefilter: bool = True,
+    dedup_canonical: bool = True,
+    force_discover_on_reuse: bool = False,
 ) -> dict[str, Any]:
     """Ordinary production conjunction synthesis guided by ACTUAL retained `dep_ledger.proof_certs`!
 
@@ -1736,17 +1814,38 @@ def _synthesize_conjunction_guided(
             p_n = canon_rel_expr(subst_rel(p_e, pv, E("REL", (in_rel,))))
             norm_implies.setdefault(p_n, set()).update(canon_rel_expr(subst_rel(g, pv, E("REL", (in_rel,)))) for g in gs)
 
-    # Also build truth-vector cache for atoms on (pos+neg) to avoid redundant eval
-    all_obs = list(pos_graphs) + list(neg_graphs)
+    # Cycle 77: positive-observation short-circuit pre-filtering!
+    # Every constituent of a conjunction MUST satisfy ALL pos_graphs (100% sound!).
     n_pos = len(pos_graphs)
-    atom_bits: dict[E, int] = {}
     full_pos_mask = (1 << n_pos) - 1
-    for a in atom_exprs:
-        b = 0
-        for i, (ns, es) in enumerate(all_obs):
-            if eval_rel_expr(a, {in_rel: es}, ns):
-                b |= (1 << i)
-        atom_bits[a] = b
+    atom_bits: dict[E, int] = {}
+    filtered_atoms: list[E] = []
+    atoms_eliminated_by_pos = 0
+    if pos_prefilter:
+        for a in atom_exprs:
+            pos_ok = True
+            for ns, es in pos_graphs:
+                if not eval_rel_expr(a, {in_rel: es}, ns):
+                    pos_ok = False
+                    break
+            if not pos_ok:
+                atoms_eliminated_by_pos += 1
+                continue
+            b = full_pos_mask
+            for j, (ns, es) in enumerate(neg_graphs):
+                if eval_rel_expr(a, {in_rel: es}, ns):
+                    b |= (1 << (n_pos + j))
+            atom_bits[a] = b
+            filtered_atoms.append(a)
+    else:
+        all_obs = list(pos_graphs) + list(neg_graphs)
+        for a in atom_exprs:
+            b = 0
+            for i, (ns, es) in enumerate(all_obs):
+                if eval_rel_expr(a, {in_rel: es}, ns):
+                    b |= (1 << i)
+            atom_bits[a] = b
+        filtered_atoms = list(atom_exprs)
 
     total_cands = 0
     pruned_count = 0
@@ -1755,8 +1854,8 @@ def _synthesize_conjunction_guided(
     seen_used: set[tuple[str, str]] = set()
     matched_conj: tuple[E, ...] | None = None
 
-    # Also check single-atom representatives (`k=1`) so pruning `A & B` NEVER hides `A` (Cycle 75-76!)
-    for a in atom_exprs:
+    # Also check single-atom representatives (`k=1`) so pruning `A & B` NEVER hides `A` (Cycle 75-77!)
+    for a in filtered_atoms:
         total_cands += 1
         candidate_exams += 1
         if (atom_bits[a] & full_pos_mask) == full_pos_mask and (atom_bits[a] >> n_pos) == 0:
@@ -1768,8 +1867,8 @@ def _synthesize_conjunction_guided(
                 break
 
     if matched_conj is None:
-        for k in range(2, min(max_arity, len(atom_exprs)) + 1):
-            for comb in combinations(atom_exprs, k):
+        for k in range(2, min(max_arity, len(filtered_atoms)) + 1):
+            for comb in combinations(filtered_atoms, k):
                 total_cands += 1
                 if use_implication_pruning and norm_implies:
                     cset = set(comb)
@@ -1831,6 +1930,17 @@ def _synthesize_conjunction_guided(
             ident = (comb_expr.pretty(), *pnames, scope) if scope else (comb_expr.pretty(), *pnames)
             tid = "tok:rel:" + digest(ident)
             existing = lib.tokens.get(tid)
+            # Cycle 77 fix: prevent duplicate registration of canonically identical tokens under custom IDs!
+            if existing is None and dedup_canonical:
+                for etid, etok in lib.tokens.items():
+                    if learner.graph.domains.get(etid) != "relation" or not lib.authorized(etid):
+                        continue
+                    if ledger is not None and ledger.scopes.get(etid, "") != scope:
+                        continue
+                    if etok.param_names == pnames and canon_rel_expr(etok.template) == comb_expr:
+                        tid = etid
+                        existing = etok
+                        break
             if existing is not None:
                 if lib.authorized(tid):
                     existing.validation_count += len(pos_graphs)
@@ -1860,7 +1970,13 @@ def _synthesize_conjunction_guided(
                 ledger.register(tid, "valid")
                 promoted_token_id = tid
                 promotion_status = "promoted"
-            if discover_after_promote and promoted_token_id is not None and promotion_status != "blocked_refuted":
+            should_disc = (
+                discover_after_promote
+                and promoted_token_id is not None
+                and promotion_status != "blocked_refuted"
+                and (promotion_status == "promoted" or force_discover_on_reuse)
+            )
+            if should_disc:
                 discovery_report = discover_semantic_prerequisites(
                     learner,
                     scope=scope,
@@ -1878,6 +1994,8 @@ def _synthesize_conjunction_guided(
         "combined_expr": comb_expr.pretty() if comb_expr is not None else None,
         "promoted_token_id": promoted_token_id,
         "promotion_status": promotion_status,
+        "atoms_available": len(atom_exprs),
+        "atoms_eliminated_by_pos": atoms_eliminated_by_pos,
         "total_candidates": total_cands,
         "pruned_by_implication": pruned_count,
         "candidate_exams": candidate_exams,
@@ -2024,6 +2142,9 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
                 counterexample_graphs=req.get("counterexample_graphs"),
                 max_proof_attempts=req.get("max_proof_attempts", 24),
                 max_internal_prover_calls=req.get("max_internal_prover_calls"),
+                pos_prefilter=req.get("pos_prefilter", True),
+                dedup_canonical=req.get("dedup_canonical", True),
+                force_discover_on_reuse=req.get("force_discover_on_reuse", False),
             )
         from concept.tokens.recursive_library import digest
         validation = req.get("validation_graphs")
@@ -2303,6 +2424,9 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
             use_retained_composition=req.get("use_retained_composition", True),
             use_bridge_filtering=req.get("use_bridge_filtering", True),
             use_bitmask_signatures=req.get("use_bitmask_signatures", True),
+            use_failed_proof_memory=req.get("use_failed_proof_memory", True),
+            include_converse_orientations=req.get("include_converse_orientations", False),
+            match_live_atoms_only=req.get("match_live_atoms_only", False),
             retain=req.get("retain", True),
             discovery_only_deps=req.get("discovery_only_deps", False),
         )
