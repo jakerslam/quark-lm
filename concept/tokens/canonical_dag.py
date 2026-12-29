@@ -151,6 +151,7 @@ def pack_recursive_library(
     share_evidence: bool = True,
     incremental_history: bool = True,
     learner_metadata: dict[str, Any] | None = None,
+    collect_stats: bool = True,
 ) -> CanonicalDAGPackage:
     """Losslessly pack a `RecursiveLibrary` (and optional learner metadata) into schema v32."""
     tb = _InternTables()
@@ -229,6 +230,9 @@ def pack_recursive_library(
         payload["l"] = meta_packed
     if getattr(graph, "acquisition_order", None):
         payload["o"] = [tb.intern_str(tid) for tid in graph.acquisition_order]
+
+    if not collect_stats:
+        return CanonicalDAGPackage(payload=payload, stats={})
 
     active_part = {"s": tb.strings, "n": tb.nodes, "t": tok_rows, "r": [[x[0], x[1], x[2], x[3]] for x in src_rows]}
     ev_hist_part = {"e": tb.evidences, "j": journal_rows, "h": event_rows, "prov": [[x[4], x[5], x[6]] for x in src_rows]}

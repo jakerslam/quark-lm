@@ -570,6 +570,7 @@ class ConsolidatingLearner:
             share_evidence=True,
             incremental_history=True,
             learner_metadata=metadata,
+            collect_stats=False,
         )
         if self.incremental:
             package.payload["incremental"] = True
