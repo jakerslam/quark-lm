@@ -223,6 +223,12 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Symmetric foundational goal grammar (`include_rel_lhs=True`):** `_enumerate_candidate_goals()` previously only generated `LHS ⊆ {R, ID, EMPTY}`, structurally excluding all `R ⊆ RHS` domain/range predicates. Adding `include_rel_lhs=True` (`42` pure goals at `max_size=4`, zero hardcoded target predicates) enabled **Condition C** with `q` completely absent: Concept enumerated `33` novel goals, independently proved & verified **`5` certs** (`853.05 ms`, `23` calls) for **`SUBSET(REL('R'), COMP(TOP(), CONV(REL('R'))))`**, promoted it as an ordinary `CognitiveToken`, propagated it in `0.308 ms`, restored `29/29` certs in a fresh subprocess (`0` dropped), and passed causal ablation (`13 → 12 → 13` prereqs, `24 → 26 → 24` excluded).
 - **Honest limits:** Early stopping on `info_gain` selected the `5`-member dual (`est_rej=270`) instead of the `21`-member `q` (`est_rej=262`), and discovery (`853.05 ms`) did not break even across `128` queries (`5.09 ms` saved; `1,148.31` vs. `300.35 ms`).
 
+## Cycle 83 Additions — Knowledge Scaling Siege V: Proof-Producing Transforms & Strategy Transfer
+
+- **Proof-producing regrouping & verified template replay (zero new axioms):** Added `reassoc_proof_transform()`, `proof_strategy_signature()`, `replay_proof_template()`, and `derive_with_strategy()` in `concept/tokens/relations.py` using only existing `verify_proof()` axioms (`PREMISE`, `COMP_ASSOC_R2L`, `COMP_ASSOC_L2R`, `TRANS`). Reproduces Astra's `36`-implication suffix failure (`0/36`, `351.34 ms`) and unlocks **`36/36` (`20.74 ms`, `16.9×`)** and **`36/36` with template replay (`4.25 ms`, `82.7×`)**, every proof independently verified end-to-end from the original premise.
+- **Autonomous strategy selection beats every fixed normalizer:** From `96.27 ms` of unlabeled training on lengths `2 & 3`, Concept selected `reassoc_left` for left-`TOP` goals and `identity` for right-`TOP` goals — achieving **`20/20` (`13.31 ms`; `109.58 ms` incl. full training)** on unseen deeper mixed workloads (lengths `4 & 5`) vs. `native` (`10/20`, `131.50 ms`), `fixed_left` (`10/20`, `140.83 ms`), and `fixed_right` (`10/20`, `132.33 ms`).
+- **Ordinary initiation fixes:** `auto_discover_on_cost` now counts `leaf_checks` in `cum_ops` (triggering at query `5`), and `include_rel_lhs` forwards cleanly through `resolve_requirement()`.
+
 
 
 

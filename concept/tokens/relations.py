@@ -120,6 +120,113 @@ def _rel_ast_size(e: E) -> int:
     return 1 + sum(_rel_ast_size(a) for a in e.args if isinstance(a, E))
 
 
+def reassoc_proof_transform(premise: E, direction: str) -> tuple[E, list[ProofStep]]:
+    """Apply a proof-producing associative regrouping using ONLY existing `verify_proof()` axioms.
+
+    Directions: `"identity" | "reassoc_left" | "reassoc_right"`.
+    Always returns `(transformed_premise, prefix_steps)` where `prefix_steps` starts from `premise`.
+    """
+    steps: list[ProofStep] = [ProofStep("PREMISE", premise)]
+    if direction == "identity" or premise.op != "SUBSET" or premise.args[1].op != "COMP":
+        return premise, steps
+    lhs = premise.args[0]
+    term = premise.args[1]
+    if direction == "reassoc_left":
+        # COMP_ASSOC_R2L exposes the rightmost/trailing factor of a COMP chain.
+        while term.op == "COMP" and term.args[1].op == "COMP":
+            left, right = term.args
+            u, v = right.args
+            nxt = E("COMP", (E("COMP", (left, u)), v))
+            i = len(steps)
+            steps.append(ProofStep("COMP_ASSOC_R2L", E("SUBSET", (term, nxt))))
+            steps.append(ProofStep("TRANS", E("SUBSET", (lhs, nxt)), (i - 1, i)))
+            term = nxt
+    elif direction == "reassoc_right":
+        # COMP_ASSOC_L2R exposes the leftmost/leading factor of a COMP chain.
+        while term.op == "COMP" and term.args[0].op == "COMP":
+            left, right = term.args
+            u, v = left.args
+            nxt = E("COMP", (u, E("COMP", (v, right))))
+            i = len(steps)
+            steps.append(ProofStep("COMP_ASSOC_L2R", E("SUBSET", (term, nxt))))
+            steps.append(ProofStep("TRANS", E("SUBSET", (lhs, nxt)), (i - 1, i)))
+            term = nxt
+    return steps[-1].conclusion, steps
+
+
+def proof_strategy_signature(premise: E, goal: E) -> tuple[str, str, bool, bool]:
+    """Observable structural configuration key (NO premise IDs, NO hardcoded target strings)."""
+    p_op = premise.args[1].op if (premise.op == "SUBSET" and len(premise.args) == 2) else ""
+    if goal.op == "SUBSET" and len(goal.args) == 2:
+        gr = goal.args[1]
+        g_op = gr.op
+        g_lt = (gr.op == "COMP" and gr.args[0].op == "TOP")
+        g_rt = (gr.op == "COMP" and gr.args[1].op == "TOP")
+    else:
+        g_op, g_lt, g_rt = "", False, False
+    return (p_op, g_op, g_lt, g_rt)
+
+
+def replay_proof_template(
+    template_steps: list[ProofStep],
+    var_name: str,
+    replacement: E,
+    concrete_premise: E,
+    goal: E,
+) -> list[ProofStep] | None:
+    """Instantiate a parameterized proof template and INDEPENDENTLY verify via `verify_proof()`."""
+    if not template_steps:
+        return None
+    inst = [
+        ProofStep(s.rule, subst_rel(s.conclusion, var_name, replacement), s.refs)
+        for s in template_steps
+    ]
+    if inst[0].conclusion != concrete_premise:
+        return None
+    ok, _ = verify_proof(concrete_premise, goal, inst)
+    return inst if ok else None
+
+
+def derive_with_strategy(
+    premise: E,
+    goal: E,
+    direction: str = "identity",
+    *,
+    max_steps: int = 200,
+    template_steps: list[ProofStep] | None = None,
+    template_var: str = "__X",
+    template_slot: str = "left",
+) -> tuple[list[ProofStep] | None, bool]:
+    """Run proof search after a proof-producing transform; verify end-to-end from ORIGINAL premise.
+
+    Returns `(verified_steps_or_None, used_template_replay)`.
+    """
+    transformed, prefix = reassoc_proof_transform(premise, direction)
+    used_replay = False
+    tail: list[ProofStep] | None = None
+    if (
+        template_steps is not None
+        and transformed.op == "SUBSET"
+        and transformed.args[1].op == "COMP"
+    ):
+        repl = transformed.args[1].args[0] if template_slot == "left" else transformed.args[1].args[1]
+        tail = replay_proof_template(template_steps, template_var, repl, transformed, goal)
+        if tail is not None:
+            used_replay = True
+    if tail is None:
+        tail = derive_implication_proof(transformed, goal, max_steps=max_steps)
+    if tail is None:
+        return None, False
+    offset = len(prefix) - 1
+    full = list(prefix)
+    full.extend(
+        ProofStep(s.rule, s.conclusion, tuple(ref + offset for ref in s.refs))
+        for s in tail[1:]
+    )
+    ok, _ = verify_proof(premise, goal, full)
+    return (full if ok else None), used_replay
+
+
 def derive_implication_proof(premise: E, goal: E, *, max_steps: int = 200) -> list[ProofStep] | None:
     """General forward-chaining proof searcher over Tarski axioms (NO theorem-string matching!).
 
@@ -449,6 +556,7 @@ def discover_semantic_prerequisites(
     lazy_signatures: bool = True,
     include_converse_orientations: bool = False,
     match_live_atoms_only: bool = False,
+    include_rel_lhs: bool = False,
     retain: bool = True,
     discovery_only_deps: bool = False,
 ) -> dict[str, Any]:
@@ -512,7 +620,7 @@ def discover_semantic_prerequisites(
                 pool_set[conv_g.pretty()] = conv_g
         pool = [pool_set[k] for k in sorted(pool_set)]
     else:
-        pool = _enumerate_candidate_goals(rel_var, max_size=5)
+        pool = _enumerate_candidate_goals(rel_var, max_size=5, include_rel_lhs=include_rel_lhs)
         if include_converse_orientations:
             seen_p = {p.pretty() for p in pool}
             for _, ct in same_var_toks:
@@ -3369,6 +3477,7 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
             use_failed_proof_memory=req.get("use_failed_proof_memory", True),
             include_converse_orientations=req.get("include_converse_orientations", False),
             match_live_atoms_only=req.get("match_live_atoms_only", False),
+            include_rel_lhs=req.get("include_rel_lhs", False),
             retain=req.get("retain", True),
             discovery_only_deps=req.get("discovery_only_deps", False),
         )
@@ -3429,7 +3538,11 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
                 learner._auto_disc_state = ad_state
             st_key = scope
             rec = ad_state.setdefault(st_key, {"cum_ops": 0, "last_rev": -1})
-            rec["cum_ops"] += res.get("covered_eval_ops", 0) + res.get("uncovered_eval_ops", 0)
+            rec["cum_ops"] += (
+                res.get("covered_eval_ops", 0)
+                + res.get("uncovered_eval_ops", 0)
+                + (res.get("leaf_checks", 0) if req.get("count_leaf_checks_in_cost", True) else 0)
+            )
             thresh = req.get("discovery_cost_threshold", 150)
             cur_rev = getattr(learner.graph.lib, "_rev", 0)
             if rec["cum_ops"] >= thresh and rec["last_rev"] != cur_rev:
@@ -3442,6 +3555,7 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
                     max_goals=req.get("max_goals", 16),
                     max_proof_attempts=req.get("max_proof_attempts", 24),
                     max_internal_prover_calls=req.get("max_internal_prover_calls", 24),
+                    include_rel_lhs=req.get("include_rel_lhs", False),
                     retain=True,
                 )
                 res["auto_discovery_triggered"] = True

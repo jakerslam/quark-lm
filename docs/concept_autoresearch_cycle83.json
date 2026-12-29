@@ -1,0 +1,204 @@
+{
+  "cycle": 83,
+  "baseline_commit": "8ca79a0",
+  "gate1_suffix_36": {
+    "native": {
+      "verified": 0,
+      "total": 36,
+      "ms": 351.34
+    },
+    "reassoc_left": {
+      "verified": 36,
+      "total": 36,
+      "ms": 20.74
+    },
+    "reassoc_left_template": {
+      "verified": 36,
+      "total": 36,
+      "ms": 4.25
+    }
+  },
+  "gate2_to_4_strategy_transfer": {
+    "training_ms": 96.27,
+    "learned_policy": {
+      "('COMP', 'COMP', True, False)": {
+        "identity": {
+          "succ": 0,
+          "att": 4,
+          "mean_ms": 7.38
+        },
+        "reassoc_left": {
+          "succ": 4,
+          "att": 4,
+          "mean_ms": 0.4
+        },
+        "reassoc_right": {
+          "succ": 0,
+          "att": 4,
+          "mean_ms": 7.18
+        }
+      },
+      "('COMP', 'COMP', False, True)": {
+        "identity": {
+          "succ": 4,
+          "att": 4,
+          "mean_ms": 0.38
+        },
+        "reassoc_left": {
+          "succ": 0,
+          "att": 4,
+          "mean_ms": 8.31
+        },
+        "reassoc_right": {
+          "succ": 4,
+          "att": 4,
+          "mean_ms": 0.42
+        }
+      }
+    },
+    "transfer_regimes": {
+      "unseen_deeper_suffix": {
+        "native": {
+          "verified": 0,
+          "total": 10,
+          "ms": 125.82,
+          "chosen_strategies": {
+            "identity": 10
+          }
+        },
+        "fixed_left": {
+          "verified": 10,
+          "total": 10,
+          "ms": 7.09,
+          "chosen_strategies": {
+            "reassoc_left": 10
+          }
+        },
+        "fixed_right": {
+          "verified": 0,
+          "total": 10,
+          "ms": 128.86,
+          "chosen_strategies": {
+            "reassoc_right": 10
+          }
+        },
+        "acquired_selection": {
+          "verified": 10,
+          "total": 10,
+          "ms": 6.34,
+          "chosen_strategies": {
+            "reassoc_left": 10
+          }
+        }
+      },
+      "unseen_deeper_prefix": {
+        "native": {
+          "verified": 10,
+          "total": 10,
+          "ms": 6.97,
+          "chosen_strategies": {
+            "identity": 10
+          }
+        },
+        "fixed_left": {
+          "verified": 0,
+          "total": 10,
+          "ms": 132.95,
+          "chosen_strategies": {
+            "reassoc_left": 10
+          }
+        },
+        "fixed_right": {
+          "verified": 10,
+          "total": 10,
+          "ms": 7.24,
+          "chosen_strategies": {
+            "reassoc_right": 10
+          }
+        },
+        "acquired_selection": {
+          "verified": 10,
+          "total": 10,
+          "ms": 6.37,
+          "chosen_strategies": {
+            "identity": 10
+          }
+        }
+      },
+      "mixed_suffix_and_prefix": {
+        "native": {
+          "verified": 10,
+          "total": 20,
+          "ms": 131.5,
+          "chosen_strategies": {
+            "identity": 20
+          }
+        },
+        "fixed_left": {
+          "verified": 10,
+          "total": 20,
+          "ms": 140.83,
+          "chosen_strategies": {
+            "reassoc_left": 20
+          }
+        },
+        "fixed_right": {
+          "verified": 10,
+          "total": 20,
+          "ms": 132.33,
+          "chosen_strategies": {
+            "reassoc_right": 20
+          }
+        },
+        "acquired_selection": {
+          "verified": 20,
+          "total": 20,
+          "ms": 13.31,
+          "chosen_strategies": {
+            "reassoc_left": 10,
+            "identity": 10
+          }
+        }
+      },
+      "unprovable_control": {
+        "native": {
+          "verified": 0,
+          "total": 1,
+          "ms": 0.33,
+          "chosen_strategies": {
+            "identity": 1
+          }
+        },
+        "fixed_left": {
+          "verified": 0,
+          "total": 1,
+          "ms": 0.33,
+          "chosen_strategies": {
+            "reassoc_left": 1
+          }
+        },
+        "fixed_right": {
+          "verified": 0,
+          "total": 1,
+          "ms": 0.35,
+          "chosen_strategies": {
+            "reassoc_right": 1
+          }
+        },
+        "acquired_selection": {
+          "verified": 0,
+          "total": 1,
+          "ms": 0.33,
+          "chosen_strategies": {
+            "identity": 1
+          }
+        }
+      }
+    }
+  },
+  "gate6_initiation_fixes": {
+    "leaf_checks_accumulated": 54,
+    "auto_discovery_triggered_at_query": 5,
+    "blocker_a_fixed": true
+  }
+}
