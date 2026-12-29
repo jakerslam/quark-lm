@@ -395,6 +395,27 @@ class ContextGuardEstimator:
             st["s"] = (1.0 - a) * st["s"] + a * float(covered_ops)
 
 
+def _obs_collection_key(
+    graphs: list[tuple[set[Any], set[tuple[Any, Any]]]],
+    rel_var: str,
+) -> str:
+    """Exact collision-proof SHA-256 identity over the complete ordered observation collection.
+
+    Cycle 76 fix: eliminates Cycle 75's sampled `(first_8, last_4)` node/edge-count collision bug.
+    """
+    import hashlib
+    h = hashlib.sha256()
+    h.update(repr(rel_var).encode("utf-8"))
+    h.update(b"\x00")
+    h.update(str(len(graphs)).encode("utf-8"))
+    for ns, es in graphs:
+        h.update(b"\x01")
+        h.update(",".join(sorted(repr(n) for n in ns)).encode("utf-8"))
+        h.update(b"\x02")
+        h.update(",".join(sorted(f"{repr(s)}>{repr(d)}" for s, d in es)).encode("utf-8"))
+    return h.hexdigest()
+
+
 def discover_semantic_prerequisites(
     learner: Any,
     *,
@@ -471,18 +492,17 @@ def discover_semantic_prerequisites(
 
     # Avoid upfront O(N_competitors * N_graphs) signature precomputation in `direct_first`/`direct_only`!
     skip_upfront_vecs = proof_strategy in ("direct_first", "direct_only") and candidate_goals is not None
-    # Skip re-evaluating `ct` if its packed bitmask is already warm in `derived_bits_cache` (Cycle 74-75!)
+    # Compute exact collision-proof observation key once if needed (Cycle 76 fix!)
+    obs_key: str | None = (
+        _obs_collection_key(counterexample_graphs, rel_var)
+        if (counterexample_graphs and use_bitmask_signatures)
+        else None
+    )
+
+    # Skip re-evaluating `ct` if its packed bitmask is already warm in `derived_bits_cache` (Cycle 74-76!)
     tok_vecs: dict[str, tuple[bool, ...]] = {}
     if counterexample_graphs and not skip_upfront_vecs:
-        _pre_bits = None
-        if use_bitmask_signatures:
-            _ok = (
-                len(counterexample_graphs),
-                rel_var,
-                tuple((len(ns), len(es)) for ns, es in counterexample_graphs[:8]),
-                tuple((len(ns), len(es)) for ns, es in counterexample_graphs[-4:]),
-            )
-            _pre_bits = getattr(learner, "_rel_sig_cache", {}).get(_ok)
+        _pre_bits = getattr(learner, "_rel_sig_cache", {}).get(obs_key) if obs_key is not None else None
         for tid, ct in same_var_toks:
             if _pre_bits is not None and ct in _pre_bits:
                 bm = _pre_bits[ct]
@@ -565,16 +585,9 @@ def discover_semantic_prerequisites(
     groups_formed: list[dict[str, Any]] = []
     composition_links: list[dict[str, str]] = []
 
-    # Derived packed integer bitmask signature cache (non-authoritative; keyed by obs identity!)
-    obs_key: tuple[Any, ...] | None = None
+    # Derived packed integer bitmask signature cache (non-authoritative; exact SHA-256 obs key!)
     derived_bits_cache: dict[E, int] = {}
-    if counterexample_graphs and use_bitmask_signatures:
-        obs_key = (
-            len(counterexample_graphs),
-            rel_var,
-            tuple((len(ns), len(es)) for ns, es in counterexample_graphs[:8]),
-            tuple((len(ns), len(es)) for ns, es in counterexample_graphs[-4:]),
-        )
+    if obs_key is not None:
         all_sig_caches = getattr(learner, "_rel_sig_cache", None)
         if all_sig_caches is None:
             all_sig_caches = {}
@@ -759,7 +772,12 @@ def discover_semantic_prerequisites(
             })
 
     groups_formed.sort(key=lambda x: (-x["score"], len(x["goal"]), x["goal"]))
+    epistemic_status = (
+        "verified" if verified_certs > 0
+        else ("budget_exhausted" if budget_exhausted else "unresolved")
+    )
     return {
+        "status": epistemic_status,
         "strategy": strategy,
         "proof_strategy": proof_strategy,
         "goals_considered": len(ranked),
@@ -1667,6 +1685,11 @@ def _synthesize_conjunction_guided(
     max_arity: int = 3,
     use_implication_pruning: bool = True,
     verify_graphs: list[tuple[set[Any], set[tuple[Any, Any]]]] | None = None,
+    promote: bool = False,
+    discover_after_promote: bool = False,
+    counterexample_graphs: list[tuple[set[Any], set[tuple[Any, Any]]]] | None = None,
+    max_proof_attempts: int = 24,
+    max_internal_prover_calls: int | None = None,
 ) -> dict[str, Any]:
     """Ordinary production conjunction synthesis guided by ACTUAL retained `dep_ledger.proof_certs`!
 
@@ -1732,19 +1755,17 @@ def _synthesize_conjunction_guided(
     seen_used: set[tuple[str, str]] = set()
     matched_conj: tuple[E, ...] | None = None
 
-    # Also check single-atom representatives (`k=1`) so pruning `A & B` NEVER hides `A` (Cycle 75!)
+    # Also check single-atom representatives (`k=1`) so pruning `A & B` NEVER hides `A` (Cycle 75-76!)
     for a in atom_exprs:
         total_cands += 1
         candidate_exams += 1
-        if atom_bits[a] == full_pos_mask:
-            # Check negatives too (must reject all neg_graphs!)
-            if (atom_bits[a] >> n_pos) == 0:
-                if verify_graphs is None or all(
-                    eval_rel_expr(a, {in_rel: es}, ns) == want
-                    for ns, es, want in verify_graphs
-                ):
-                    matched_conj = (a,)
-                    break
+        if (atom_bits[a] & full_pos_mask) == full_pos_mask and (atom_bits[a] >> n_pos) == 0:
+            if verify_graphs is None or all(
+                eval_rel_expr(a, {in_rel: es}, ns) == want
+                for ns, es, want in verify_graphs
+            ):
+                matched_conj = (a,)
+                break
 
     if matched_conj is None:
         for k in range(2, min(max_arity, len(atom_exprs)) + 1):
@@ -1771,7 +1792,7 @@ def _synthesize_conjunction_guided(
                 m = atom_bits[comb[0]]
                 for a in comb[1:]:
                     m &= atom_bits[a]
-                if m == full_pos_mask:
+                if (m & full_pos_mask) == full_pos_mask and (m >> n_pos) == 0:
                     if verify_graphs is None or all(
                         all(eval_rel_expr(a, {in_rel: es}, ns) for a in comb) == want
                         for ns, es, want in verify_graphs
@@ -1781,8 +1802,11 @@ def _synthesize_conjunction_guided(
             if matched_conj is not None:
                 break
 
-    # Optional real promotion into authoritative `graph.lib` + `dep_ledger` (Cycle 75!)
-    promoted_tid = None
+    # Real promotion into authoritative `graph.lib` + `dep_ledger` (Cycle 76 feedback loop!)
+    comb_expr: E | None = None
+    promoted_token_id: str | None = None
+    promotion_status: str | None = None
+    discovery_report: dict[str, Any] | None = None
     if matched_conj is not None and len(matched_conj) >= 1 and pos_graphs and neg_graphs:
         all_subset = all(a.op == "SUBSET" and a.args[0] == matched_conj[0].args[0] for a in matched_conj)
         if all_subset and len(matched_conj) >= 2:
@@ -1792,21 +1816,78 @@ def _synthesize_conjunction_guided(
             comb_expr = canon_rel_expr(E("SUBSET", (matched_conj[0].args[0], rhs_acc)))
         elif len(matched_conj) == 1:
             comb_expr = matched_conj[0]
-        else:
-            comb_expr = None
-        if comb_expr is not None:
-            promoted_tid = comb_expr.pretty()
+        if promote and comb_expr is not None:
+            from concept.tokens.cognitive_token_lib import CognitiveToken
+            from concept.tokens.recursive_library import digest
+            def _collect_vars(e: E) -> set[str]:
+                if e.op == "REL":
+                    return {str(e.args[0])}
+                out_v: set[str] = set()
+                for arg in e.args:
+                    if isinstance(arg, E):
+                        out_v |= _collect_vars(arg)
+                return out_v
+            pnames = tuple(sorted(_collect_vars(comb_expr)))
+            ident = (comb_expr.pretty(), *pnames, scope) if scope else (comb_expr.pretty(), *pnames)
+            tid = "tok:rel:" + digest(ident)
+            existing = lib.tokens.get(tid)
+            if existing is not None:
+                if lib.authorized(tid):
+                    existing.validation_count += len(pos_graphs)
+                    promoted_token_id = tid
+                    promotion_status = "resolved_by_reuse"
+                else:
+                    promotion_status = "blocked_refuted"
+            else:
+                learner.graph.validate_tree(comb_expr, "relation", set(pnames))
+                tok = CognitiveToken(
+                    immutable_id=tid,
+                    template=comb_expr,
+                    param_names=pnames,
+                    provenance="conj_synthesis",
+                    epistemic_status="validated",
+                    validation_count=len(pos_graphs),
+                )
+                lib.register(tok)
+                learner.graph.domains[tid] = "relation"
+                learner.graph.record_acquisition(tid)
+                if ledger is None:
+                    ledger = DependencyLedger()
+                    learner.dep_ledger = ledger
+                    ledger.attach_library(lib)
+                if scope:
+                    ledger.scopes[tid] = scope
+                ledger.register(tid, "valid")
+                promoted_token_id = tid
+                promotion_status = "promoted"
+            if discover_after_promote and promoted_token_id is not None and promotion_status != "blocked_refuted":
+                discovery_report = discover_semantic_prerequisites(
+                    learner,
+                    scope=scope,
+                    strategy="requirement_conditioned",
+                    counterexample_graphs=counterexample_graphs or (list(pos_graphs) + list(neg_graphs)),
+                    max_goals=16,
+                    max_proof_attempts=max_proof_attempts,
+                    max_internal_prover_calls=max_internal_prover_calls,
+                    retain=True,
+                )
 
-    return {
-        "status": "resolved_by_conjunction_synthesis" if matched_conj is not None else "unknown",
+    out_syn: dict[str, Any] = {
+        "status": "resolved_by_conjunction_synthesis" if matched_conj is not None else "unresolved",
         "conjunction": [a.pretty() for a in matched_conj] if matched_conj is not None else None,
-        "combined_expr": promoted_tid,
+        "combined_expr": comb_expr.pretty() if comb_expr is not None else None,
+        "promoted_token_id": promoted_token_id,
+        "promotion_status": promotion_status,
         "total_candidates": total_cands,
         "pruned_by_implication": pruned_count,
         "candidate_exams": candidate_exams,
         "used_implications": used_implications,
         "use_implication_pruning": use_implication_pruning,
+        "epistemic_basis": "empirically_supported" if verify_graphs is None else "audit_verified_empirical",
     }
+    if discovery_report is not None:
+        out_syn["discovery"] = discovery_report
+    return out_syn
 
 
 def _promote_rel_token(
@@ -1883,7 +1964,7 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
         return learner.dep_ledger.scopes.get(tok.immutable_id, "") == scope
 
     # 1. Contradictory / counterexample evidence -> auto-locate refuted tokens & revise!
-    if "counterexample_graphs" in req and req.get("mode") not in ("discover_prerequisites", "select_applicable") and not req.get("discover_prerequisites"):
+    if "counterexample_graphs" in req and req.get("mode") not in ("discover_prerequisites", "select_applicable") and not req.get("discover_prerequisites") and not req.get("synthesize_conjunction"):
         target_rel_expr = req.get("target_rel_expr")
         in_rel = req.get("input_rel_name", "R")
         c_graphs = req["counterexample_graphs"]
@@ -1927,6 +2008,23 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
         target_rel_expr = req.get("target_rel_expr")
         in_rel = req.get("input_rel_name", "B" if target_rel_expr is not None else "R")
         claim_id = req.get("claim_id")
+
+        if req.get("synthesize_conjunction"):
+            return _synthesize_conjunction_guided(
+                learner,
+                pos_graphs,
+                neg_graphs,
+                scope=scope,
+                in_rel=in_rel,
+                max_arity=req.get("max_arity", 3),
+                use_implication_pruning=req.get("use_implication_pruning", True),
+                verify_graphs=req.get("verify_graphs"),
+                promote=req.get("promote", False),
+                discover_after_promote=req.get("discover_after_promote", False),
+                counterexample_graphs=req.get("counterexample_graphs"),
+                max_proof_attempts=req.get("max_proof_attempts", 24),
+                max_internal_prover_calls=req.get("max_internal_prover_calls"),
+            )
         from concept.tokens.recursive_library import digest
         validation = req.get("validation_graphs")
         if "validation_graphs" in req:
@@ -2068,18 +2166,6 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
                     ],
                     "exams": exams,
                 }
-
-        if req.get("synthesize_conjunction"):
-            return _synthesize_conjunction_guided(
-                learner,
-                pos_graphs,
-                neg_graphs,
-                scope=scope,
-                in_rel=in_rel,
-                max_arity=req.get("max_arity", 3),
-                use_implication_pruning=req.get("use_implication_pruning", True),
-                verify_graphs=req.get("verify_graphs"),
-            )
 
         # 2c. No existing property resolved the requirement -> synthesize from generic ExprNode algebra!
         target_name = in_rel
