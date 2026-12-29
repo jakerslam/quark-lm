@@ -594,6 +594,10 @@ class ConsolidatingLearner:
             for tid, tok in graph.lib.tokens.items():
                 tok.template = graph.intern(tok.template)
             learner = cls(graph, incremental=incremental)
+            if any(tid.startswith("tok:rel:") for tid in graph.lib.tokens) and not (
+                metadata and metadata.get("dep_ledger")
+            ):
+                raise ValueError("missing_relational_ledger")
             if metadata is not None:
                 learner.events = metadata["events"]
                 learner.seconds = metadata["seconds"]
@@ -608,7 +612,31 @@ class ConsolidatingLearner:
                 if "dep_ledger" in metadata and metadata["dep_ledger"] is not None:
                     from concept.tokens.relations import DependencyLedger
                     learner.dep_ledger = DependencyLedger.from_dict(metadata["dep_ledger"])
-                    learner.dep_ledger.attach_library(learner.graph.lib)
+                    ledger = learner.dep_ledger
+                    for tid, token in graph.lib.tokens.items():
+                        if graph.domains[tid] != "relation" or not tid.startswith("tok:rel:"):
+                            continue
+                        if tid not in ledger.items:
+                            raise ValueError("missing_relational_authority")
+                        scope = ledger.scopes.get(tid, "")
+                        role, = token.param_names
+                        identity = (token.template.pretty(), role)
+                        if scope:
+                            identity += (scope,)
+                        if tid != "tok:rel:" + digest(identity):
+                            raise ValueError("inconsistent_relational_identity")
+                        support = ledger.execution_edges.get(tid, set())
+                        if set(token.dependencies) != support:
+                            # Legacy snapshots may have lost inlined support on a prior restart.
+                            if token.dependencies or not support or not any(
+                                j == support for j in ledger.justifications.get(tid, ())
+                            ):
+                                raise ValueError("inconsistent_relational_support")
+                            token.dependencies = tuple(sorted(support))
+                    if graph.lib.validate_integrity():
+                        raise ValueError("invalid_restored_dependencies")
+                    ledger.attach_library(learner.graph.lib)
+                    ledger.revalidate()
                 # Migrate any legacy Cycle 60 rel_store properties into shared graph.lib as domain="relation"
                 if learner.rel_store is not None:
                     from concept.tokens.relations import sync_rel_store_to_lib
