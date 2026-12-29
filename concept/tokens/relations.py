@@ -471,16 +471,15 @@ def discover_semantic_prerequisites(
     internal_cap = max_proof_attempts if max_internal_prover_calls is None else max_internal_prover_calls
 
     toks = []
+    canonical = {}
     for tid in sorted(lib.tokens):
         if learner.graph.domains.get(tid) != "relation":
             continue
-        if not lib.authorized(tid):
-            continue
-        if ledger.scopes.get(tid, "") != scope:
+        if ledger.scopes.get(tid, "") != scope or not lib.authorized(tid):
             continue
         tok = lib.tokens[tid]
         if len(tok.param_names) == 1:
-            toks.append((tid, canon_rel_expr(tok.template), tok.param_names[0]))
+            toks.append((tid, canon_rel_expr(tok.template, canonical), tok.param_names[0]))
 
     if len(toks) < min_group_size:
         return empty_out
@@ -1813,15 +1812,19 @@ def _synthesize_conjunction_guided(
     ledger = learner.dep_ledger
     atom_exprs: list[E] = []
     seen_atoms: set[E] = set()
+    canonical = {}
+    binding = E("REL", (in_rel,))
     for tid in sorted(lib.tokens):
-        if learner.graph.domains.get(tid) != "relation" or not lib.authorized(tid):
+        if learner.graph.domains.get(tid) != "relation":
             continue
         if ledger is not None and ledger.scopes.get(tid, "") != scope:
             continue
         tok = lib.tokens[tid]
-        if len(tok.param_names) != 1:
+        if len(tok.param_names) != 1 or not lib.authorized(tid):
             continue
-        ex = canon_rel_expr(subst_rel(tok.template, tok.param_names[0], E("REL", (in_rel,))))
+        name = tok.param_names[0]
+        bound = tok.template if name == in_rel else subst_rel(tok.template, name, binding)
+        ex = canon_rel_expr(bound, canonical)
         if ex not in seen_atoms:
             seen_atoms.add(ex)
             atom_exprs.append(ex)
