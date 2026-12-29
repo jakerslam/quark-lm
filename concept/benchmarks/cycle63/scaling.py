@@ -2,7 +2,8 @@
 
 from time import perf_counter_ns as clock
 from unittest.mock import patch
-import json, resource
+import json
+import resource
 from ..astra62.pressure import task, seed, Learner, E, r, probe
 from .composition import SEEDS
 

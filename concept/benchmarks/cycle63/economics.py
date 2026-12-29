@@ -1,6 +1,8 @@
 """Paired full-chain trials. All durations are ns. Profiling runs are separate."""
 
-import json, platform, tracemalloc
+import json
+import platform
+import tracemalloc
 from statistics import median
 from time import perf_counter_ns as clock
 from random import Random

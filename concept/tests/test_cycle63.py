@@ -56,11 +56,11 @@ def test_repeated_restart(s):
     for k in (2, 4, 8, 16):
         for _ in range(3):
             b = Learner.restore(b.serialize())
-        x, y = [probe(l, task(s, k), f"q{k}") for l in (a, b)]
+        x, y = [probe(learner, task(s, k), f"q{k}") for learner in (a, b)]
         assert x == y and x["valid"]
         assert a.dep_ledger.to_dict() == b.dep_ledger.to_dict()
-    for l in (a, b):
-        ledger = l.dep_ledger
+    for learner in (a, b):
+        ledger = learner.dep_ledger
         ledger.record_logical_support([x["tid"]], "dependent")
         ledger.record_logical_support([root], "alt")
         ledger.record_logical_support(["other"], "alt")
@@ -71,7 +71,7 @@ def test_repeated_restart(s):
         )
         ledger.add_independent_evidence("dependent", "measurement")
         assert ledger.items["dependent"] == "valid"
-        assert Learner.restore(l.serialize()).dep_ledger.to_dict() == ledger.to_dict()
+        assert Learner.restore(learner.serialize()).dep_ledger.to_dict() == ledger.to_dict()
 
 
 def test_partial_restore():
