@@ -1,0 +1,7 @@
+{"mode": "default", "cpu": 18.59000900000001, "triggers": [], "generated": 0, "ops": 0, "leaves": 768, "offered": false, "links": 0, "tokens": 12, "promoted": false}
+{"mode": "cost", "cpu": 25.91898100000003, "triggers": [], "generated": 0, "ops": 0, "leaves": 768, "offered": false, "links": 0, "tokens": 12, "promoted": false}
+{"mode": "threshold", "cpu": 391.29843000000005, "triggers": [1], "generated": 1, "ops": 0, "leaves": 768, "offered": false, "links": 0, "tokens": 12, "promoted": false}
+{"mode": "extended", "cpu": 3018.979147, "triggers": [1], "generated": 1, "ops": 2240, "leaves": 432, "offered": true, "links": 12, "tokens": 12, "promoted": false}
+{"mode": "explicit", "cpu": 278.9116060000006, "triggers": [], "generated": 0, "ops": 0, "leaves": 0, "offered": false, "links": 0, "tokens": 12, "promoted": false}
+{"mode": "goals", "cpu": 1551.0801039999997, "triggers": [], "generated": 0, "ops": 0, "leaves": 0, "offered": true, "links": 12, "tokens": 12, "promoted": false}
+{"mode": "benchmark", "cpu": 255.40200000000004, "triggers": [], "generated": 0, "ops": 0, "leaves": 0, "offered": true, "links": 12, "tokens": 13, "promoted": true}
