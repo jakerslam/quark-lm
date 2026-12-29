@@ -603,6 +603,10 @@ class ConsolidatingLearner:
                 if "dep_ledger" in metadata and metadata["dep_ledger"] is not None:
                     from concept.tokens.relations import DependencyLedger
                     learner.dep_ledger = DependencyLedger.from_dict(metadata["dep_ledger"])
+                # Migrate any legacy Cycle 60 rel_store properties into shared graph.lib as domain="relation"
+                if learner.rel_store is not None:
+                    from concept.tokens.relations import sync_rel_store_to_lib
+                    sync_rel_store_to_lib(learner.rel_store, learner.graph)
                 learner._restore_verified_original_aliases(incremental=incremental)
             return learner
         if "active" in raw and "archive" in raw:
@@ -636,6 +640,11 @@ class ConsolidatingLearner:
         ).solve(demos, names, domain, excluded=excluded)
         self.seconds["search"] += time.perf_counter()-t
         return out
+
+    def resolve(self, requirement):
+        """Unified requirement-driven entry point over shared `graph.lib` and `dep_ledger`."""
+        from concept.tokens.relations import resolve_requirement
+        return resolve_requirement(self, requirement)
 
     def promote(self, identity, expr, names, held, domain="number", *,
                 incremental=None, eval_max_depth=64, memoize=False, auto_abstract=False):

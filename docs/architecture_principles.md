@@ -100,6 +100,13 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Schema v32 lossless consolidation without version bump:** `ConsolidatingLearner` integrates optional `RelationalPropertyStore` (`rel_store`) and `DependencyLedger` (`dep_ledger`) inside v32 `learner_metadata` with full backward compatibility and fresh-process `subprocess` restoration parity.
 - **Production integrity invariants:** `CognitiveTokenLibrary.invalidate_dependency()` runs in `O(V + E)` via reverse adjacency BFS (`collections.deque`), `ConceptRegistry.derive_for_concept()` returns defensive copies to prevent external cache corruption, and `MultiDomainKnowledgeEngine.register_principle()` removes stale `principles_by_output` entries on replacement.
 
+## Cycle 61 Additions — Unified Tokens, Well-Founded Grounding & 10/10 Audit Remediation
+
+- **No duplicate authoritative relational store:** Relational properties are ordinary `CognitiveToken`s inside `RecursiveLibrary.lib` (`domain="relation"`), sharing schema v32 canonical DAG persistence (`2,102 B → 1,423 B`), identity, and epistemic status (`validated` / `refuted`) with arithmetic, Boolean, and spatial tokens. Legacy `"rel_store"` payloads auto-migrate on `restore()`.
+- **Well-founded revision semantics:** `DependencyLedger` computes least-fixed-point grounding from uncontradicted base axioms and independently verified conclusions — mathematically preventing cyclic justifications (`A ↔ B`) and invalidated alternative justifications from manufacturing fake support.
+- **Requirement-driven ordinary entry point:** `ConsolidatingLearner.resolve(req)` dispatches retrieval, synthesis, promotion, and contradiction-driven revision from the shape of observations and unresolved requirements without requiring callers to supply internal token IDs or mechanism names.
+- **Full 10/10 audit remediation:** Resolved all remaining Astra audit defects (`fresh_id`, per-example adaptive halting, equal-cost contradiction detection & `_root_principle` strict check, `multi_relations` ambiguity, `missing_evidence` guard, `macro_deps` cleanup, `(uid, ordered, ...)` composite keys, `frozenset` context keys, and empty-premise rule seeding). Verified `GenuineSparseGraph` exact equivalence (`≤ 1e-7`) and `512×` fewer hooked `(batch, edge)` transforms at `E = 4,096`.
+
 
 
 

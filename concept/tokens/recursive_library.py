@@ -115,6 +115,10 @@ def run_expression(expr, env, lib, domain="number", trace=None, on_op=None):
         from concept.perception.spatial_ops import SPATIAL_PRIMITIVES, apply_object_masked, InvalidOperation
         return execute_expr(expr, env["grid"], SPATIAL_PRIMITIVES, apply_object_masked, lib,
                             _max_depth=64, _invalid_cls=InvalidOperation, _trace=trace)
+    if domain == "relation":
+        from concept.tokens.relations import eval_rel_expr
+        if on_op: on_op("REL_EVAL", 0)
+        return eval_rel_expr(expr, env["relations"], env["nodes"])
     if domain != "logic":
         raise ValueError("unsupported_domain")
 
@@ -251,9 +255,9 @@ class RecursiveLibrary:
 
     def validate_tree(self, body, domain, parameters=None):
         """Check scoped leaves, primitive signatures and same-domain calls."""
-        if domain not in ("number", "logic", "spatial"):
+        if domain not in ("number", "logic", "spatial", "relation"):
             raise ValueError("unknown_domain")
-        expected = {"number": "number", "logic": "bool", "spatial": "grid"}[domain]
+        expected = {"number": "number", "logic": "bool", "spatial": "grid", "relation": "relation"}[domain]
         def callable_argument(n):
             if isinstance(n, P):
                 if n.param_type != "callable" or parameters is not None and n.name not in parameters:
@@ -298,6 +302,19 @@ class RecursiveLibrary:
                         walk(a)
                     return
                 raise ValueError("invalid_spatial_operation")
+            if domain == "relation":
+                rel_arities = {"REL": 1, "ID": 0, "CONV": 1, "COMP": 2, "INTER": 2, "SUBSET": 2}
+                if n.op not in rel_arities or len(n.args) != rel_arities[n.op]:
+                    raise ValueError("invalid_relation_operation")
+                if n.op == "REL":
+                    if not isinstance(n.args[0], str):
+                        raise ValueError("invalid_relation_name")
+                    if parameters is not None and n.args[0] not in parameters:
+                        raise ValueError("invalid_relation_parameter")
+                    return
+                for a in n.args:
+                    walk(a)
+                return
             arities = ({"ADD": 2, "SUB": 2, "MUL": 2, "DIV": 2, "IF_GT": 4}
                        if domain == "number" else {"AND": 2, "OR": 2, "NOT": 1})
             if n.op == "CONST" and domain == "number" and len(n.args) == 1:

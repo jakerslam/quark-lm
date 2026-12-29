@@ -2380,6 +2380,41 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertEqual(el["stage_fg_revision_report"]["preserved_independent_evidence"], ["conc:indep_verified"])
         self.assertTrue(el["stage_h_continued_learning_ok"])
 
+    def test_autoresearch_cycle61_autonomous_integration_and_grounding(self) -> None:
+        from concept.benchmarks.autoresearch_cycle61 import (
+            run_autonomous_lifecycle_stages_1_to_8,
+            run_deep_dependency_and_grounding_audit,
+            run_epistemic_and_legacy_migration_audit,
+            run_sparse_execution_audit,
+        )
+
+        # 1. Autonomous Stages 1 -> 8 via ordinary resolve(), zero separate rel_store key
+        lc = run_autonomous_lifecycle_stages_1_to_8()
+        self.assertTrue(lc["all_stages_passed"])
+        self.assertFalse(lc["stage4_has_separate_rel_store_key"])
+        self.assertTrue(lc["stage5_subprocess_restore_and_transfer"]["rel_store_is_none"])
+        self.assertEqual(lc["stage5_subprocess_restore_and_transfer"]["arith_6"], "36")
+        self.assertTrue(lc["stage7_continued_learning"]["refuted_not_reused"])
+        self.assertTrue(lc["stage8_ablation_fresh_vs_experienced"]["ok"])
+
+        # 2. Well-founded grounding (breaks cycles, propagates invalidated alts, revalidates)
+        gr = run_deep_dependency_and_grounding_audit()
+        self.assertTrue(gr["all_passed"])
+
+        # 3. Honest insufficient-evidence handling & legacy v32 rel_store migration
+        ep = run_epistemic_and_legacy_migration_audit()
+        self.assertTrue(ep["empty_evidence_unknown"])
+        self.assertTrue(ep["missing_neg_unknown"])
+        self.assertTrue(ep["migration_ok"])
+
+        # 4. Sparse execution exactness & hooked transform counts (no flaky wall-clock assertions)
+        sp = run_sparse_execution_audit()
+        self.assertTrue(sp["numerical_equivalent"])
+        self.assertTrue(sp["empty_selection_ok"])
+        self.assertTrue(sp["batch_independent_ok"])
+        self.assertEqual(sp["scaling"][-1]["hooked_transformed_pairs"], 32)
+        self.assertEqual(sp["scaling"][-1]["dense_batch_edge_pairs"], 16384)
+
 
 if __name__ == "__main__":
     unittest.main()
