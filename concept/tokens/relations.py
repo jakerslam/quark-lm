@@ -90,6 +90,75 @@ def subst_rel(expr: E, target_name: str, replacement: E) -> E:
     return E(expr.op, tuple(subst_rel(a, target_name, replacement) if isinstance(a, E) else a for a in expr.args))
 
 
+def canon_rel_expr(expr: E) -> E:
+    """Sound canonical normalizer over Tarski relation-algebra identities (preserves noncommutativity!).
+
+    Applies only universally valid laws:
+      - Associativity of `COMP` (right-associated flat chain)
+      - `ID` left/right identity elimination
+      - `EMPTY` left/right annihilation & `CONV(EMPTY) = EMPTY`
+      - Double `CONV` elimination & `CONV(ID)=ID`, `CONV(TOP)=TOP`
+      - `CONV(COMP(A, B)) = COMP(CONV(B), CONV(A))`
+      - `COMP(TOP, TOP) = TOP`
+      - Commutativity & idempotence of `INTER`
+    """
+    op = expr.op
+    if op in ("REL", "ID", "TOP", "EMPTY"):
+        return expr
+    if op == "SUBSET":
+        return E("SUBSET", (canon_rel_expr(expr.args[0]), canon_rel_expr(expr.args[1])))
+    if op == "CONV":
+        a = canon_rel_expr(expr.args[0])
+        if a.op in ("ID", "TOP", "EMPTY"):
+            return a
+        if a.op == "CONV":
+            return a.args[0]
+        if a.op == "COMP":
+            # Reverses order: (A o B)^-1 = B^-1 o A^-1
+            return canon_rel_expr(E("COMP", (E("CONV", (a.args[1],)), E("CONV", (a.args[0],)))))
+        return E("CONV", (a,))
+    if op == "COMP":
+        # Flatten associative chain preserving strict left-to-right order!
+        def _flat(n: E) -> list[E]:
+            cn = canon_rel_expr(n)
+            if cn.op == "COMP":
+                return _flat(cn.args[0]) + _flat(cn.args[1])
+            return [cn]
+        parts: list[E] = []
+        for p in _flat(expr.args[0]) + _flat(expr.args[1]):
+            if p.op == "EMPTY":
+                return E("EMPTY", ())
+            if p.op == "ID":
+                continue
+            if parts and parts[-1].op == "TOP" and p.op == "TOP":
+                continue
+            parts.append(p)
+        if not parts:
+            return E("ID", ())
+        acc = parts[-1]
+        for p in reversed(parts[:-1]):
+            acc = E("COMP", (p, acc))
+        return acc
+    if op == "INTER":
+        def _flat_i(n: E) -> list[E]:
+            cn = canon_rel_expr(n)
+            if cn.op == "INTER":
+                return _flat_i(cn.args[0]) + _flat_i(cn.args[1])
+            return [cn]
+        uniq = {p.pretty(): p for p in _flat_i(expr.args[0]) + _flat_i(expr.args[1])}
+        if any(p.op == "EMPTY" for p in uniq.values()):
+            return E("EMPTY", ())
+        items = [p for p in uniq.values() if p.op != "TOP"]
+        if not items:
+            return E("TOP", ())
+        items.sort(key=lambda e: e.pretty())
+        acc = items[-1]
+        for p in reversed(items[:-1]):
+            acc = E("INTER", (p, acc))
+        return acc
+    return expr
+
+
 
 def _checked_steps(learner, tid, scope):
     """Prove exact unary substitutions for this read only. Edges alone prove nothing."""
@@ -945,7 +1014,12 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
                 "expr": expr.pretty(),
                 "work": work.spent(),
             }
-        if expr.op == "CALL" and refs and learner.graph.lib.tokens[refs[0]].epistemic_status == "validated":
+        # Cycle 67 fix: canonical reuse emitted by `promote()` (e.g. ADD/MUL/OR expressions, not only CALL)
+        if learner.events and learner.events[-1].get("kind") == "reused" and learner.events[-1].get("source") == identity:
+            reused_tid = learner.events[-1]["token"]
+            if learner.graph.lib.authorized(reused_tid):
+                return {"status": "resolved_by_reuse", "token_id": reused_tid, "expr": expr.pretty(), "work": work.spent()}
+        if expr.op == "CALL" and refs and learner.graph.lib.authorized(refs[0]):
             return {"status": "resolved_by_reuse", "token_id": refs[0], "expr": expr.pretty(), "work": work.spent()}
         return {"status": "rejected", "reason": "promotion_declined", "expr": expr.pretty(), "work": work.spent()}
 
