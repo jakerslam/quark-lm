@@ -511,9 +511,6 @@ def discover_semantic_prerequisites(
                         seen_p.add(ck)
                         pool.append(conv_g)
 
-    def _eval_goal_sig(g: E) -> tuple[bool, ...]:
-        return tuple(bool(eval_rel_expr(g, {rel_var: es}, ns)) for ns, es in (counterexample_graphs or ()))
-
     # Avoid upfront O(N_competitors * N_graphs) signature precomputation in `direct_first`/`direct_only`!
     skip_upfront_vecs = proof_strategy in ("direct_first", "direct_only") and candidate_goals is not None
     # Compute exact collision-proof observation key once if needed (Cycle 76 fix!)
@@ -523,30 +520,28 @@ def discover_semantic_prerequisites(
         else None
     )
 
-    # Skip re-evaluating `ct` if its packed bitmask is already warm in `derived_bits_cache` (Cycle 74-76!)
-    tok_vecs: dict[str, tuple[bool, ...]] = {}
+    signatures: dict[E, int] = {}
+    tok_bits: dict[str, int] = {}
     if counterexample_graphs and not skip_upfront_vecs:
-        _pre_bits = getattr(learner, "_rel_sig_cache", {}).get(obs_key) if obs_key is not None else None
-        for tid, ct in same_var_toks:
-            if _pre_bits is not None and ct in _pre_bits:
-                bm = _pre_bits[ct]
-                tok_vecs[tid] = tuple(bool((bm >> i) & 1) for i in range(len(counterexample_graphs)))
-            else:
-                tok_vecs[tid] = _eval_goal_sig(ct)
+        warm = getattr(learner, "_rel_sig_cache", {}).get(obs_key, {}) if obs_key is not None else {}
+        signatures = _graph_signatures([ct for _, ct in same_var_toks] + pool,
+                                       counterexample_graphs, rel_var, warm)
+        tok_bits = {tid: signatures[ct] for tid, ct in same_var_toks}
+        universe = (1 << len(counterexample_graphs)) - 1
 
     filtered: list[tuple[E, int, int]] = []
     for g in pool:
         est_cov = len(same_var_toks)
         est_rej = 0
         if counterexample_graphs and not skip_upfront_vecs:
-            gv = _eval_goal_sig(g)
-            if all(gv) or not any(gv):
+            gv = signatures[g]
+            if gv == universe or not gv:
                 continue
-            cov_tids = [tid for tid, tv in tok_vecs.items() if all((not t_b) or g_b for t_b, g_b in zip(tv, gv))]
-            est_cov = len(cov_tids)
+            missing = universe ^ gv
+            est_cov = sum(not (bits & missing) for bits in tok_bits.values())
             if est_cov < min_group_size:
                 continue
-            est_rej = sum(1 for g_b in gv if not g_b)
+            est_rej = missing.bit_count()
         elif g in tok_exprs and candidate_goals is None:
             # Allow existing token expressions as shared goals for OTHER tokens (Cycle 74 fix!)
             # only skipping exact self-implication inside the proof loop below.
@@ -635,15 +630,10 @@ def discover_semantic_prerequisites(
             derived_bits_cache[e] = b
         return b
 
-    # Seed token bitmasks from already-computed tok_vecs (zero double evaluation!)
-    if counterexample_graphs and use_bitmask_signatures and obs_key is not None and tok_vecs:
+    if use_bitmask_signatures and obs_key is not None:
         for tid, ct in same_var_toks:
-            if tid in tok_vecs and ct not in derived_bits_cache:
-                b = 0
-                for i, flag in enumerate(tok_vecs[tid]):
-                    if flag:
-                        b |= (1 << i)
-                derived_bits_cache[ct] = b
+            if tid in tok_bits:
+                derived_bits_cache.setdefault(ct, tok_bits[tid])
 
     # Pre-index retained helpers by goal for O(1) goal lookup instead of scanning all helpers!
     helpers_by_goal: dict[E, list[tuple[E, list[ProofStep], str]]] = defaultdict(list)
@@ -706,9 +696,9 @@ def discover_semantic_prerequisites(
                 budget_exhausted = True
             break
         gk = g.pretty()
-        gv = _eval_goal_sig(g) if (counterexample_graphs and not skip_upfront_vecs) else None
-        if gv is not None:
-            eligible = [(tid, ct) for tid, ct in same_var_toks if all((not t_b) or g_b for t_b, g_b in zip(tok_vecs[tid], gv))]
+        if counterexample_graphs and not skip_upfront_vecs:
+            missing = universe ^ signatures[g]
+            eligible = [(tid, ct) for tid, ct in same_var_toks if not (tok_bits[tid] & missing)]
         else:
             eligible = list(same_var_toks)
         if len(eligible) < min_group_size:
@@ -834,6 +824,29 @@ def discover_semantic_prerequisites(
         "composition_links": composition_links,
         "selected_goal": groups_formed[0]["goal"] if groups_formed else None,
     }
+
+
+def _graph_signatures(expressions, graphs, role, warm):
+    """Pack predicate columns, sharing pure intermediate relations only within one graph."""
+    result = dict.fromkeys(expressions, 0)
+    pending = []
+    for expr in result:
+        if expr in warm:
+            result[expr] = warm[expr] & ((1 << len(graphs)) - 1)
+        else:
+            pending.append(expr)
+    if not pending:
+        return result
+    masks = [0] * len(pending)
+    for i, (nodes, edges) in enumerate(graphs):
+        memo = {}
+        env = {role: edges}
+        bit = 1 << i
+        for j, expr in enumerate(pending):
+            if _eval_rel(expr, env, nodes, memo, None):
+                masks[j] |= bit
+    result.update(zip(pending, masks))
+    return result
 
 
 def eval_rel_expr(expr: E, env: dict[str, set[tuple[str, str]]], nodes: set[str],
