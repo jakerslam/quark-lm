@@ -44,6 +44,7 @@ def sabotage(mode):
                 with patch.object(Learner,'solve',stop),patch.object(Constructor,'solve',stop), \
                      patch.object(UnifiedScheduler,'solve',stop):
                     suite.run_autonomous_lifecycle_stages_1_to_8()
+                raise AssertionError("Search unexpectedly bypassed")
             r = suite.run_autonomous_lifecycle_stages_1_to_8()
             return dict(passed=r['all_stages_passed'],stage3=r['stage3_recursive_reuse']['status'],
                         stage5=r['stage5_subprocess_restore_and_transfer']['resolve_status'],
@@ -83,6 +84,14 @@ def probes():
         out['refuted_replay'] = l.resolve(r)
         out['same_refuted_id'] = out['refuted_replay'].get('token_id')==token
         out['rel_status'] = l.graph.lib.tokens[token].epistemic_status
+    from concept.benchmarks.relational_controls import transfer
+    from random import Random
+    learner = Learner(incremental=True)
+    learner.resolve(r)
+    positive, negative = transfer(Random(801),7,10)
+    request = dict(pos_graphs=positive,neg_graphs=negative,input_rel_name='B')
+    out['omitted_expression'] = [Learner.restore(learner.serialize()).resolve(
+        dict(request,max_depth=depth))['status'] for depth in (1,2,3)]
     return out
 
 

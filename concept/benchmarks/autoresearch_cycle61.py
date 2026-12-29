@@ -15,10 +15,10 @@ import tempfile
 from time import perf_counter
 
 from concept.benchmarks.autoresearch_cycle59 import (
-    _random_equivalence_graph,
     _random_non_transitive_graph,
     _random_transitive_graph,
 )
+from concept.benchmarks.relational_controls import distinct, transfer
 from concept.benchmarks.autoresearch_cycle60 import _random_symmetric_graph
 from concept.tokens.anti_unify import ExprNode as E
 from concept.tokens.constructive_reasoner import ConsolidatingLearner
@@ -32,25 +32,32 @@ def run_autonomous_lifecycle_stages_1_to_8() -> dict:
 
     # Stage 1: Initial learning (no property name, no token ID, no detector supplied!)
     t0 = perf_counter()
-    g1_pos = [_random_transitive_graph(rng, 6) for _ in range(8)]
-    g1_neg = [_random_non_transitive_graph(rng, 6) for _ in range(8)]
+    seen = set()
+    g1_pos = distinct(lambda: _random_transitive_graph(rng, 6), 8, seen=seen)
+    g1_neg = distinct(lambda: _random_non_transitive_graph(rng, 6), 8, seen=seen)
     r1 = learner.resolve({"pos_graphs": g1_pos, "neg_graphs": g1_neg, "episode_id": "s1"})
     stage1_ms = (perf_counter() - t0) * 1000.0
     trans_tid = r1.get("token_id")
 
     # Stage 2: Unfamiliar arithmetic requirement through the EXACT SAME resolve() entry point!
     demos_sq = [({"x": F(v)}, F(v * v)) for v in (2, 3, 5)]
-    held_sq = [({"x": F(v)}, F(v * v)) for v in (4, 6)]
+    held_sq = [({"x": F(v)}, F(v * v)) for v in (4, 7)]
     r2 = learner.resolve({"demos": demos_sq, "names": ("x",), "held": held_sq, "domain": "number", "identity": "sq_61"})
 
     # Stage 3: Recursive reuse on derived C = B o B^-1 (NO ancestor token ID passed!)
     c_def = E("COMP", (E("REL", ("B",)), E("CONV", (E("REL", ("B",)),))))
-    g3_pos = [_random_equivalence_graph(rng, 6) for _ in range(10)]
-    g3_neg = [_random_non_transitive_graph(rng, 6) for _ in range(10)]
+    g3_pos, g3_neg = transfer(rng, 6, 10, seen)
     r3 = learner.resolve({
         "pos_graphs": g3_pos, "neg_graphs": g3_neg,
         "target_rel_expr": c_def, "input_rel_name": "B",
         "claim_id": "claim:equiv_trans",
+    })
+
+    # A selector that accepts every token must fail on swapped labels.
+    # Probe a clone, with new synthesis disabled, to leave training state unchanged.
+    contrast = ConsolidatingLearner.restore(learner.serialize()).resolve({
+        "pos_graphs": g3_neg, "neg_graphs": g3_pos, "target_rel_expr": c_def,
+        "input_rel_name": "B", "max_depth": 0,
     })
 
     # Stage 4: Ordinary v32 persistence (NO separate authoritative `rel_store`!)
@@ -70,24 +77,20 @@ def run_autonomous_lifecycle_stages_1_to_8() -> dict:
             "from random import Random\n"
             "from concept.tokens.constructive_reasoner import ConsolidatingLearner\n"
             "from concept.tokens.anti_unify import ExprNode as E\n"
-            "from concept.tokens.relations import eval_rel_expr\n"
-            "from concept.benchmarks.autoresearch_cycle59 import _random_equivalence_graph, _random_non_transitive_graph\n"
+            "from concept.benchmarks.relational_controls import transfer\n"
             "from concept.quantitative.engine import eval_math_expr\n"
             f"raw = open({tf_path!r}).read()\n"
             "rest = ConsolidatingLearner.restore(raw)\n"
             "c_def = E('COMP', (E('REL', ('B',)), E('CONV', (E('REL', ('B',)),))))\n"
-            "trans_c = E('SUBSET', (E('COMP', (c_def, c_def)), c_def))\n"
-            "g_pos = [_random_equivalence_graph(Random(801), 7) for _ in range(10)]\n"
-            "neg_rng = Random(802)\n"
-            "g_neg = []\n"
-            "while len(g_neg) < 10:\n"
-            "    ns, es = _random_non_transitive_graph(neg_rng, 7)\n"
-            "    if not eval_rel_expr(trans_c, {'B': es}, ns):\n"
-            "        g_neg.append((ns, es))\n"
+            "g_pos, g_neg = transfer(Random(801), 7, 10)\n"
+            "from concept.tokens.relations import eval_rel_expr, subst_rel\n"
+            f"tok = rest.graph.lib.tokens[{trans_tid!r}]\n"
+            "inst = subst_rel(tok.template, tok.param_names[0], c_def)\n"
+            "correct = sum(eval_rel_expr(inst, {'B': es}, ns) == label for label, group in [(True,g_pos),(False,g_neg)] for ns,es in group)\n"
             "ans = rest.resolve({'pos_graphs': g_pos, 'neg_graphs': g_neg, 'target_rel_expr': c_def, 'input_rel_name': 'B'})\n"
             f"arith_tid = {r2['token_id']!r}\n"
             "val = str(eval_math_expr(E('CALL', (arith_tid, F(6))), {}, rest.graph.lib))\n"
-            "print(json.dumps({'resolve_status': ans['status'], 'exams': ans['exams'], 'token_id': ans.get('token_id'), 'arith_6': val, 'rel_store_is_none': rest.rel_store is None}))\n"
+            "print(json.dumps({'correct_before_selection': correct, 'resolve_status': ans['status'], 'exams': ans['exams'], 'token_id': ans.get('token_id'), 'arith_6': val, 'rel_store_is_none': rest.rel_store is None}))\n"
         )
         proc = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
         r5 = json.loads(proc.stdout.strip())
@@ -96,12 +99,15 @@ def run_autonomous_lifecycle_stages_1_to_8() -> dict:
 
     # Stage 6: Contradictory evidence via resolve() (NO target token ID, NO invalidation list!)
     rest = ConsolidatingLearner.restore(raw_json)
-    contra_graphs = [_random_non_transitive_graph(Random(909), 6) for _ in range(4)]
+    contra_rng = Random(909)
+    contra_graphs = distinct(lambda: _random_non_transitive_graph(contra_rng, 6), 4, seen=seen)
     r6 = rest.resolve({"counterexample_graphs": contra_graphs, "input_rel_name": "R"})
 
     # Stage 7: Continued learning AFTER revision (must NOT reuse refuted token!)
-    sym_pos = [_random_symmetric_graph(Random(910), 6) for _ in range(8)]
-    sym_neg = [_random_non_transitive_graph(Random(911), 6) for _ in range(8)]
+    sym_rng = Random(910)
+    sym_pos = distinct(lambda: _random_symmetric_graph(sym_rng, 6), 8, seen=seen)
+    sym_neg = distinct(lambda: _random_non_transitive_graph(sym_rng, 6), 8,
+                       lambda es: any((j,i) not in es for i,j in es), seen)
     r7 = rest.resolve({"pos_graphs": sym_pos, "neg_graphs": sym_neg, "episode_id": "s7"})
     refuted_not_reused = (r7.get("token_id") != trans_tid) and (rest.graph.lib.tokens[trans_tid].epistemic_status == "refuted")
 
@@ -122,9 +128,11 @@ def run_autonomous_lifecycle_stages_1_to_8() -> dict:
         and r1["expr"] == "SUBSET(COMP(REL('R'), REL('R')), REL('R'))"
         and r2["status"] == "resolved_by_synthesis"
         and r3["status"] == "resolved_by_reuse"
+        and contrast["status"] == "unknown"
         and not has_rel_store_key
         and r5["resolve_status"] == "resolved_by_reuse"
         and r5["token_id"] == trans_tid
+        and r5["correct_before_selection"] == 20
         and r5["arith_6"] == "36"
         and r5["rel_store_is_none"]
         and r6["status"] == "revised"
@@ -140,6 +148,7 @@ def run_autonomous_lifecycle_stages_1_to_8() -> dict:
         "stage1_initial_learning": {**r1, "ms": round(stage1_ms, 2)},
         "stage2_arith_learning": r2,
         "stage3_recursive_reuse": r3,
+        "swapped_labels": contrast,
         "stage4_v32_bytes": ser_bytes,
         "stage4_has_separate_rel_store_key": has_rel_store_key,
         "stage5_subprocess_restore_and_transfer": r5,

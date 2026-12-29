@@ -14,6 +14,8 @@ from pathlib import Path
 from random import Random
 from time import perf_counter
 
+from concept.benchmarks.relational_controls import distinct, transfer
+
 from concept.benchmarks.autoresearch_cycle58 import RelationPropertyRecord
 from concept.tokens.anti_unify import ExprNode as E
 
@@ -115,8 +117,6 @@ def _random_non_transitive_graph(rng: Random, n_nodes: int = 6) -> tuple[set[str
             if (i, j) == (0, 2) or i == j:
                 continue
             if rng.random() < 0.15:
-                if (i, 0) in edges or (2, j) in edges:
-                    continue
                 edges.add((nodes[i], nodes[j]))
     return set(nodes), edges
 
@@ -167,8 +167,9 @@ def run_recursive_relational_acquisition() -> dict:
 
     # Held-out validation pools: 200 positive transitive graphs + 200 negative non-transitive graphs
     v_rng = Random(999)
-    pos_200 = [_random_transitive_graph(v_rng, 6) for _ in range(200)]
-    neg_200 = [_random_non_transitive_graph(v_rng, 6) for _ in range(200)]
+    held = set()
+    pos_200 = distinct(lambda: _random_transitive_graph(v_rng, 6), 200, seen=held)
+    neg_200 = distinct(lambda: _random_non_transitive_graph(v_rng, 6), 200, seen=held)
 
     # Distractor properties (plausible short predicates!)
     sym_prop = E("SUBSET", (E("CONV", (E("REL", ("R",)),)), E("REL", ("R",))))
@@ -192,11 +193,11 @@ def run_recursive_relational_acquisition() -> dict:
     for seed in seeds:
         rng = Random(seed)
         # Training graphs for Gen 1 (opaque transitive relation R + negative counterexamples)
-        g1_pos = [_random_transitive_graph(rng, 6) for _ in range(8)]
-        g1_neg = [_random_non_transitive_graph(rng, 6) for _ in range(8)]
-        # Training graphs for Gen 2 (derived C = B o B^-1 over random partial-equiv relations)
-        g2_pos = [_random_equivalence_graph(rng, 6) for _ in range(10)]
-        g2_neg = [_random_non_transitive_graph(rng, 6) for _ in range(10)]
+        seen = held.copy()
+        g1_pos = distinct(lambda: _random_transitive_graph(rng, 6), 8, seen=seen)
+        g1_neg = distinct(lambda: _random_non_transitive_graph(rng, 6), 8, seen=seen)
+        # Match labels on both the derived overlap and its square.
+        g2_pos, g2_neg = transfer(rng, 6, 10, seen, check_square=True)
 
         # --- Gen 1: Autonomously discover `SUBSET(COMP(R, R), R)` with NO detector! ---
         g1_exams = 0

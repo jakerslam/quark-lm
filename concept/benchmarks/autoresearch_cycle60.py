@@ -14,8 +14,9 @@ import sys
 import tempfile
 from time import perf_counter
 
+from concept.benchmarks.relational_controls import distinct, transfer
+
 from concept.benchmarks.autoresearch_cycle59 import (
-    _random_equivalence_graph,
     _random_non_transitive_graph,
     _random_transitive_graph,
 )
@@ -104,8 +105,7 @@ def run_end_to_end_lifecycle() -> dict:
 
     # Stage B: Autonomous selection & recursive use on derived C = B o B^-1
     c_def = E("COMP", (E("REL", ("B",)), E("CONV", (E("REL", ("B",)),))))
-    g2_pos = [_random_equivalence_graph(rng, 6) for _ in range(10)]
-    g2_neg = [_random_non_transitive_graph(rng, 6) for _ in range(10)]
+    g2_pos, g2_neg = transfer(rng, 6, 10)
     matched_b, exams_b = lr.rel_store.select_for_derived(c_def, g2_pos, g2_neg, input_rel_name="B")
     stage_b_ok = any(p.prop_id == pid for p in matched_b)
 
@@ -149,10 +149,9 @@ def run_end_to_end_lifecycle() -> dict:
         Path(tf_path).unlink(missing_ok=True)
     stage_d_ok = (sub_out["props"] >= 1 and sub_out["ledger"] >= 5 and sub_out["arith_6"] == "36")
 
-    # Stage E: Restore locally and verify independent transfer on unseen equivalence graphs
+    # Stage E: Restore locally and verify independent transfer on unseen shared-destination graphs
     rest = ConsolidatingLearner.restore(raw_json)
-    g_unseen_pos = [_random_equivalence_graph(Random(777), 7) for _ in range(12)]
-    g_unseen_neg = [_random_non_transitive_graph(Random(778), 7) for _ in range(12)]
+    g_unseen_pos, g_unseen_neg = transfer(Random(777), 7, 12)
     matched_e, exams_e = rest.rel_store.select_for_derived(c_def, g_unseen_pos, g_unseen_neg, input_rel_name="B")
     stage_e_ok = any(p.prop_id == pid for p in matched_e)
 
@@ -170,7 +169,8 @@ def run_end_to_end_lifecycle() -> dict:
 
     # Stage H: Continue acquiring a NEW relational property (symmetry!) AFTER revision!
     sym_pos = [_random_symmetric_graph(rng, 6) for _ in range(8)]
-    sym_neg = [_random_non_transitive_graph(rng, 6) for _ in range(8)]
+    sym_neg = distinct(lambda: _random_non_transitive_graph(rng, 6), 8,
+                       lambda es: any((j,i) not in es for i,j in es))
     new_props, exams_h = rest.rel_store.synthesize_and_add(sym_pos, sym_neg, rel_name="R", max_depth=1, episode_id="stage_h")
     stage_h_ok = any(p.expr.pretty() == "SUBSET(CONV(REL('R')), REL('R'))" for p in new_props)
 
