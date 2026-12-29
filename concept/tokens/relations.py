@@ -582,6 +582,8 @@ def discover_semantic_prerequisites(
             except Exception:
                 continue
 
+    # Derived only for this synchronous discovery. The ledger remains authoritative.
+    failures = None
     already_proved: set[tuple[str, str]] = {
         (c["premise_id"], canon_rel_expr(decode(c["goal"])).pretty())
         for c in getattr(ledger, "proof_certs", ())
@@ -717,11 +719,16 @@ def discover_semantic_prerequisites(
                 proved_members.append(tid)
                 continue
             cur_helper_cnt = len(helpers_by_goal.get(g, ())) if use_retained_composition else 0
-            if (
-                use_failed_proof_memory
-                and hasattr(ledger, "should_skip_failed_proof")
-                and ledger.should_skip_failed_proof(ct.pretty(), gk, scope, max_direct_steps, cur_helper_cnt)
-            ):
+            skip = False
+            if use_failed_proof_memory and hasattr(ledger, "should_skip_failed_proof"):
+                if type(ledger) is DependencyLedger and (failures is not None or ledger.failed_proofs):
+                    if failures is None:
+                        failures = ledger._failure_index(scope)
+                    skip = _failed_at_budget(failures.get((ct.pretty(), gk), ()),
+                                             max_direct_steps, cur_helper_cnt)
+                else:
+                    skip = ledger.should_skip_failed_proof(ct.pretty(), gk, scope, max_direct_steps, cur_helper_cnt)
+            if skip:
                 skipped_known_failed += 1
                 continue
             proof_attempts += 1
@@ -787,6 +794,8 @@ def discover_semantic_prerequisites(
                 failed_attempts += 1
                 if retain and use_failed_proof_memory and not budget_exhausted and hasattr(ledger, "record_failed_proof"):
                     ledger.record_failed_proof(ct.pretty(), gk, scope, max_direct_steps, cur_helper_cnt)
+                    if failures is not None:
+                        failures[ct.pretty(), gk] = [ledger.failed_proofs[-1]]
 
         if len(proved_members) >= min_group_size:
             groups_formed.append({
@@ -1302,6 +1311,17 @@ class RelationalPropertyStore:
 BLOCKED_EPISTEMIC_STATUSES = frozenset({"contradicted", "refuted", "invalidated"})
 
 
+def _failed_at_budget(rows, max_steps, cur_helper_count):
+    for row in rows:
+        try:
+            if (int(row.get("max_steps", 0)) >= max_steps
+                    and cur_helper_count <= int(row.get("helper_count", 0))):
+                return True
+        except (TypeError, ValueError):
+            continue
+    return False
+
+
 class DependencyLedger:
     """Authoritative grounding ledger separating discovery, execution, logical & evidence edges.
 
@@ -1638,18 +1658,19 @@ class DependencyLedger:
 
     def should_skip_failed_proof(self, premise_key: str, goal_key: str, scope: str, max_steps: int, cur_helper_count: int) -> bool:
         """Return True ONLY when the same (premise, goal, scope) already failed at >= max_steps with no new helpers."""
-        for f in self.failed_proofs:
-            if not isinstance(f, dict):
-                continue
-            if f.get("premise_key") == premise_key and f.get("goal_key") == goal_key and f.get("scope") == scope:
-                try:
-                    prev_steps = int(f.get("max_steps", 0))
-                    prev_helpers = int(f.get("helper_count", 0))
-                except (TypeError, ValueError):
-                    continue
-                if prev_steps >= max_steps and cur_helper_count <= prev_helpers:
-                    return True
-        return False
+        rows = (f for f in self.failed_proofs if isinstance(f, dict)
+                and f.get("premise_key") == premise_key and f.get("goal_key") == goal_key
+                and f.get("scope") == scope)
+        return _failed_at_budget(rows, max_steps, cur_helper_count)
+
+    def _failure_index(self, scope):
+        index = defaultdict(list)
+        for row in self.failed_proofs:
+            if isinstance(row, dict) and row.get("scope") == scope:
+                key = row.get("premise_key"), row.get("goal_key")
+                if isinstance(key[0], str) and isinstance(key[1], str):
+                    index[key].append(row)
+        return index
 
     def to_dict(self) -> dict[str, Any]:
         out: dict[str, Any] = {
