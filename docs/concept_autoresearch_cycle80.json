@@ -1,0 +1,133 @@
+{
+  "cycle": 80,
+  "baseline_commit": "9f51f14",
+  "gate1_and_3_scaling": {
+    "N_100": {
+      "atoms_available": 109,
+      "total_certs": 200,
+      "cold_ms": 54.3,
+      "warm_median_ms": 1.014,
+      "exhaustive_ms": 50.67,
+      "exhaustive_atoms_eval": 109,
+      "speedup_vs_exhaustive": 50.0,
+      "org_cache_hit": true,
+      "prereqs_evaluated": 1,
+      "atoms_excluded_by_prereq": 101,
+      "atoms_evaluated_on_pos": 8,
+      "outlier_preserved": true
+    },
+    "N_1000": {
+      "atoms_available": 1009,
+      "total_certs": 2000,
+      "cold_ms": 1144.37,
+      "warm_median_ms": 0.948,
+      "exhaustive_ms": 1070.29,
+      "exhaustive_atoms_eval": 1009,
+      "speedup_vs_exhaustive": 1129.1,
+      "org_cache_hit": true,
+      "prereqs_evaluated": 1,
+      "atoms_excluded_by_prereq": 1001,
+      "atoms_evaluated_on_pos": 8,
+      "outlier_preserved": true
+    },
+    "N_10000": {
+      "atoms_available": 10009,
+      "total_certs": 20000,
+      "cold_ms": 26833.36,
+      "warm_median_ms": 1.544,
+      "exhaustive_ms": null,
+      "exhaustive_atoms_eval": null,
+      "speedup_vs_exhaustive": null,
+      "org_cache_hit": true,
+      "prereqs_evaluated": 1,
+      "atoms_excluded_by_prereq": 10001,
+      "atoms_evaluated_on_pos": 8,
+      "outlier_preserved": true
+    }
+  },
+  "gate2_cert_scaling": {
+    "N_100": {
+      "unique_family_tokens": 100,
+      "total_certs": 200,
+      "build_ms": 93.28,
+      "ms_per_cert": 0.4664
+    },
+    "N_1000": {
+      "unique_family_tokens": 1000,
+      "total_certs": 2000,
+      "build_ms": 1904.32,
+      "ms_per_cert": 0.9522
+    },
+    "N_10000": {
+      "unique_family_tokens": 10000,
+      "total_certs": 20000,
+      "build_ms": 36729.34,
+      "ms_per_cert": 1.8365
+    }
+  },
+  "diverse_workloads": {
+    "satisfied_prereq_N500": {
+      "warm_ms": 837.42,
+      "prereqs_evaluated": 3,
+      "excluded": 0,
+      "evaluated_on_pos": 504,
+      "status": "resolved_by_conjunction_synthesis"
+    },
+    "unorganized_N100": {
+      "warm_ms": 1.47,
+      "prereqs_evaluated": 0,
+      "excluded": 0,
+      "evaluated_on_pos": 9,
+      "status": "resolved_by_conjunction_synthesis"
+    },
+    "mutation_heavy_10_reqs_N200": {
+      "total_ms": 861.32,
+      "cache_hits": 5,
+      "cache_rebuilds": 5
+    }
+  },
+  "gate5_recursive_3gen": {
+    "all_targets_pairwise_distinct": true,
+    "positive_counts": {
+      "a_dense": 333,
+      "a_w": 374,
+      "a_x": 374,
+      "a_y": 234,
+      "G1": 264,
+      "G2": 207,
+      "G3": 189
+    },
+    "gen1": {
+      "status": "resolved_by_conjunction_synthesis",
+      "conj": [
+        "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+        "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(REL('R'), REL('R'))))"
+      ],
+      "construction_certs": 2,
+      "composed_certs": 0
+    },
+    "gen2": {
+      "status": "resolved_by_conjunction_synthesis",
+      "conj": [
+        "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), CONV(REL('R')))))",
+        "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(REL('R'), REL('R'))), COMP(REL('R'), REL('R'))))"
+      ],
+      "construction_certs": 1,
+      "composed_certs": 0
+    },
+    "gen3": {
+      "status": "resolved_by_conjunction_synthesis",
+      "conj": [
+        "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+        "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(REL('R'), CONV(REL('R')))))"
+      ],
+      "construction_certs": 2,
+      "composed_certs": 0
+    },
+    "total_certs": 5,
+    "subprocess_restore": {
+      "valid": 5,
+      "dropped": 0
+    }
+  }
+}

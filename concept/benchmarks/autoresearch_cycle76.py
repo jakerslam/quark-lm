@@ -325,6 +325,7 @@ def run_gate4_causal_ablations() -> dict:
             "neg_graphs": neg,
             "synthesize_conjunction": True,
             "use_implication_pruning": use_pruning,
+            "inherit_construction_certs": False,
             "pos_prefilter": False,
             "promote": promote,
             "discover_after_promote": disc_after,

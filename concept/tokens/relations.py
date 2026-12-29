@@ -19,6 +19,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass, field
+import json
 from typing import Any
 
 from concept.tokens.anti_unify import ExprNode as E
@@ -1506,6 +1507,10 @@ class DependencyLedger:
         self.independent_evidence: dict[str, set[str]] = defaultdict(set)
         self.scopes: dict[str, str] = TrackedDict(self._bump_rev)
         self.proof_certs: list[dict[str, Any]] = []
+        # Cycle 80: derived O(1) certificate identity index (non-authoritative, never persisted)
+        self._cert_key_to_idx: dict[tuple[str, str], int] | None = None
+        self._certs_by_tid: dict[str, list[dict[str, Any]]] | None = None
+        self._certs_by_prem_str: dict[str, list[dict[str, Any]]] | None = None
         # Cycle 77: persistent failed-investigation scheduling memory (NEVER epistemic authority!)
         self.failed_proofs: list[dict[str, Any]] = []
         self._authority_lib: Any = None
@@ -1729,10 +1734,47 @@ class DependencyLedger:
             "steps": [{"rule": s.rule, "conclusion": encode(s.conclusion), "refs": list(s.refs)} for s in steps],
             "status": "verified" if self._authority_lib.authorized(premise_id) else "valid_math_unauthorized",
         })
-        self.proof_certs = [c for c in self.proof_certs if not (c["premise_id"] == premise_id and c["goal"] == cert["goal"])]
-        self.proof_certs.append(cert)
+        goal_key_s = json.dumps(cert["goal"], sort_keys=True, separators=(",", ":"))
+        idx_map = self._cert_key_to_idx
+        if idx_map is None or len(idx_map) != len(self.proof_certs):
+            idx_map = {}
+            for i_c, c_old in enumerate(self.proof_certs):
+                pid_old = c_old.get("premise_id")
+                g_old = c_old.get("goal")
+                if isinstance(pid_old, str) and g_old is not None:
+                    idx_map[(pid_old, json.dumps(g_old, sort_keys=True, separators=(",", ":")))] = i_c
+            self._cert_key_to_idx = idx_map
+        ck = (premise_id, goal_key_s)
+        prev_i = idx_map.get(ck)
+        if prev_i is not None and prev_i < len(self.proof_certs) and self.proof_certs[prev_i].get("premise_id") == premise_id:
+            self.proof_certs[prev_i] = cert
+            self._certs_by_tid = None
+            self._certs_by_prem_str = None
+        else:
+            idx_map[ck] = len(self.proof_certs)
+            self.proof_certs.append(cert)
+            if self._certs_by_tid is not None:
+                self._certs_by_tid.setdefault(premise_id, []).append(cert)
+            if self._certs_by_prem_str is not None:
+                pk_s = json.dumps(cert["canon_premise"], sort_keys=True, separators=(",", ":"))
+                self._certs_by_prem_str.setdefault(pk_s, []).append(cert)
         self._bump_rev()
         return True
+
+    def _ensure_cert_lookup_indexes(self) -> tuple[dict[str, list[dict[str, Any]]], dict[str, list[dict[str, Any]]]]:
+        if self._certs_by_tid is None or self._certs_by_prem_str is None:
+            by_t: dict[str, list[dict[str, Any]]] = defaultdict(list)
+            by_p: dict[str, list[dict[str, Any]]] = defaultdict(list)
+            for c in self.proof_certs:
+                pid = c.get("premise_id")
+                if isinstance(pid, str):
+                    by_t[pid].append(c)
+                cp = c.get("canon_premise")
+                if cp is not None:
+                    by_p[json.dumps(cp, sort_keys=True, separators=(",", ":"))].append(c)
+            self._certs_by_tid = by_t
+            self._certs_by_prem_str = by_p
+        return self._certs_by_tid, self._certs_by_prem_str
 
     def verify_proof_certs(self, verify_fn: Any, step_cls: Any) -> dict[str, list[str]]:
         """Re-verify every retained proof certificate on restore or on demand.
@@ -1792,6 +1834,9 @@ class DependencyLedger:
             retained.append(c)
             valid_premises.append(str(pid))
         self.proof_certs = retained
+        self._cert_key_to_idx = None
+        self._certs_by_tid = None
+        self._certs_by_prem_str = None
         new_sig = [(c.get("premise_id"), c.get("status")) for c in self.proof_certs]
         if new_sig != prev_sig:
             self._bump_rev()
@@ -2051,33 +2096,59 @@ def _record_construction_inherited_certs(
     if ledger is None or len(matched_conj) < 2 or comb_expr.op != "SUBSET":
         return 0, 0
     prem_c = canon_rel_expr(comb_expr)
-    existing_goals = {
-        canon_rel_expr(decode(c["goal"])).pretty()
-        for c in getattr(ledger, "proof_certs", ())
-        if c.get("premise_id") == tid and c.get("scope", "") == scope and c.get("status", "verified") == "verified"
-    }
-    # Match only existing authorized certificates whose premise is one of `matched_conj` leaves!
-    leaf_set = {canon_rel_expr(leaf) for leaf in matched_conj}
-    leaf_enc_list = [encode(lf) for lf in leaf_set]
-    by_prem: dict[E, list[tuple[E, list[ProofStep]]]] = defaultdict(list)
-    for c in list(getattr(ledger, "proof_certs", ())):
-        if c.get("status", "verified") != "verified" or c.get("scope", "") != scope:
-            continue
-        pid = c.get("premise_id")
-        if pid not in lib.tokens or not lib.authorized(pid):
-            continue
-        enc_p = c.get("canon_premise")
-        if enc_p is not None and enc_p not in leaf_enc_list:
-            continue
-        try:
-            cp = canon_rel_expr(lib.tokens[pid].template)
-            if cp not in leaf_set:
+    if type(ledger) is DependencyLedger:
+        by_tid_idx, by_prem_idx = ledger._ensure_cert_lookup_indexes()
+        existing_goals = {
+            canon_rel_expr(decode(c["goal"])).pretty()
+            for c in by_tid_idx.get(tid, ())
+            if c.get("scope", "") == scope and c.get("status", "verified") == "verified"
+        }
+        leaf_set = {canon_rel_expr(leaf) for leaf in matched_conj}
+        by_prem: dict[E, list[tuple[E, list[ProofStep]]]] = defaultdict(list)
+        for lf in leaf_set:
+            lf_s = json.dumps(encode(lf), sort_keys=True, separators=(",", ":"))
+            for c in by_prem_idx.get(lf_s, ()):
+                if c.get("status", "verified") != "verified" or c.get("scope", "") != scope:
+                    continue
+                pid = c.get("premise_id")
+                if pid not in lib.tokens or not lib.authorized(pid):
+                    continue
+                try:
+                    cp = canon_rel_expr(lib.tokens[pid].template)
+                    if cp != lf:
+                        continue
+                    cg = canon_rel_expr(decode(c["goal"]))
+                    stps = [ProofStep(s["rule"], decode(s["conclusion"]), tuple(s["refs"])) for s in c["steps"]]
+                    by_prem[cp].append((cg, stps))
+                except Exception:
+                    continue
+    else:
+        existing_goals = {
+            canon_rel_expr(decode(c["goal"])).pretty()
+            for c in getattr(ledger, "proof_certs", ())
+            if c.get("premise_id") == tid and c.get("scope", "") == scope and c.get("status", "verified") == "verified"
+        }
+        leaf_set = {canon_rel_expr(leaf) for leaf in matched_conj}
+        leaf_enc_list = [encode(lf) for lf in leaf_set]
+        by_prem = defaultdict(list)
+        for c in list(getattr(ledger, "proof_certs", ())):
+            if c.get("status", "verified") != "verified" or c.get("scope", "") != scope:
                 continue
-            cg = canon_rel_expr(decode(c["goal"]))
-            stps = [ProofStep(s["rule"], decode(s["conclusion"]), tuple(s["refs"])) for s in c["steps"]]
-            by_prem[cp].append((cg, stps))
-        except Exception:
-            continue
+            pid = c.get("premise_id")
+            if pid not in lib.tokens or not lib.authorized(pid):
+                continue
+            enc_p = c.get("canon_premise")
+            if enc_p is not None and enc_p not in leaf_enc_list:
+                continue
+            try:
+                cp = canon_rel_expr(lib.tokens[pid].template)
+                if cp not in leaf_set:
+                    continue
+                cg = canon_rel_expr(decode(c["goal"]))
+                stps = [ProofStep(s["rule"], decode(s["conclusion"]), tuple(s["refs"])) for s in c["steps"]]
+                by_prem[cp].append((cg, stps))
+            except Exception:
+                continue
 
     direct_added = 0
     composed_added = 0
@@ -2117,6 +2188,7 @@ def _synthesize_conjunction_guided(
     use_prereq_screening: bool = True,
     derive_compound_bits: bool = True,
     inherit_construction_certs: bool = True,
+    use_org_cache: bool = True,
     verify_graphs: list[tuple[set[Any], set[tuple[Any, Any]]]] | None = None,
     promote: bool = False,
     discover_after_promote: bool = False,
@@ -2141,46 +2213,122 @@ def _synthesize_conjunction_guided(
     from itertools import combinations
     lib = learner.graph.lib
     ledger = learner.dep_ledger
-    atom_exprs: list[E] = []
-    seen_atoms: set[E] = set()
-    canonical = {}
-    binding = E("REL", (in_rel,))
-    for tid in sorted(lib.tokens):
-        if learner.graph.domains.get(tid) != "relation":
-            continue
-        if ledger is not None and ledger.scopes.get(tid, "") != scope:
-            continue
-        tok = lib.tokens[tid]
-        if len(tok.param_names) != 1 or not lib.authorized(tid):
-            continue
-        name = tok.param_names[0]
-        bound = tok.template if name == in_rel else subst_rel(tok.template, name, binding)
-        ex = canon_rel_expr(bound, canonical)
-        if ex not in seen_atoms:
-            seen_atoms.add(ex)
-            atom_exprs.append(ex)
+    lib_rev = getattr(lib, "_rev", -1)
+    led_rev = getattr(ledger, "_rev", -1) if ledger is not None else -1
+    dom_rev = getattr(learner.graph, "_domains_rev", -1)
+    org_rev = (lib_rev, led_rev, dom_rev, bool(use_implication_pruning), bool(use_prereq_screening), bool(derive_compound_bits))
+    org_cache_hit = False
+    org_view = None
+    if use_org_cache:
+        all_org = getattr(learner, "_rel_org_cache", None)
+        if all_org is None:
+            all_org = {}
+            learner._rel_org_cache = all_org
+        cached_entry = all_org.get((scope, in_rel))
+        if cached_entry is not None and cached_entry[0] == org_rev:
+            org_view = cached_entry[1]
+            org_cache_hit = True
 
-    implies = _extract_verified_implications(learner, scope) if (use_implication_pruning or use_prereq_screening) else {}
-    # Normalize implication variable names into `in_rel` (preserving exact equivalence!)
-    norm_implies: dict[E, set[E]] = {}
-    if implies:
-        for p_e, gs in implies.items():
-            # Map single free rel var in p_e to `in_rel`
-            pv = None
-            def _find_v(n: E) -> str | None:
-                if n.op == "REL":
-                    return str(n.args[0])
-                for a in n.args:
-                    if isinstance(a, E):
-                        r_ = _find_v(a)
-                        if r_ is not None:
-                            return r_
-                return None
-            pv = _find_v(p_e)
-            if pv is None:
+    if org_view is not None:
+        atom_exprs = org_view["atom_exprs"]
+        atom_set = org_view["atom_set"]
+        ordered_atoms = org_view["ordered_atoms"]
+        atom_comps_map = org_view["atom_comps_map"]
+        norm_implies = org_view["norm_implies"]
+        shared_prereqs = org_view["shared_prereqs"]
+    else:
+        atom_exprs = []
+        seen_atoms: set[E] = set()
+        canonical: dict[E, E] = {}
+        binding = E("REL", (in_rel,))
+        for tid in sorted(lib.tokens):
+            if learner.graph.domains.get(tid) != "relation":
                 continue
-            p_n = canon_rel_expr(subst_rel(p_e, pv, E("REL", (in_rel,))))
-            norm_implies.setdefault(p_n, set()).update(canon_rel_expr(subst_rel(g, pv, E("REL", (in_rel,)))) for g in gs)
+            if ledger is not None and ledger.scopes.get(tid, "") != scope:
+                continue
+            tok = lib.tokens[tid]
+            if len(tok.param_names) != 1 or not lib.authorized(tid):
+                continue
+            name = tok.param_names[0]
+            bound = tok.template if name == in_rel else subst_rel(tok.template, name, binding)
+            ex = canon_rel_expr(bound, canonical)
+            if ex not in seen_atoms:
+                seen_atoms.add(ex)
+                atom_exprs.append(ex)
+
+        implies = _extract_verified_implications(learner, scope) if (use_implication_pruning or use_prereq_screening) else {}
+        # Normalize implication variable names into `in_rel` (preserving exact equivalence!)
+        norm_implies = {}
+        if implies:
+            for p_e, gs in implies.items():
+                def _find_v(n: E) -> str | None:
+                    if n.op == "REL":
+                        return str(n.args[0])
+                    for a in n.args:
+                        if isinstance(a, E):
+                            r_ = _find_v(a)
+                            if r_ is not None:
+                                return r_
+                    return None
+                pv = _find_v(p_e)
+                if pv is None:
+                    continue
+                p_n = canon_rel_expr(subst_rel(p_e, pv, E("REL", (in_rel,))))
+                norm_implies.setdefault(p_n, set()).update(canon_rel_expr(subst_rel(g, pv, E("REL", (in_rel,)))) for g in gs)
+
+        atom_set = set(atom_exprs)
+        shared_prereqs = []
+        if use_prereq_screening and norm_implies:
+            prereq_to_members: dict[E, set[E]] = defaultdict(set)
+            for a in atom_exprs:
+                if a not in norm_implies:
+                    continue
+                seen_p: set[E] = set()
+                stack = list(norm_implies[a])
+                while stack:
+                    p = stack.pop()
+                    if p == a or p in seen_p:
+                        continue
+                    seen_p.add(p)
+                    prereq_to_members[p].add(a)
+                    if p in atom_set:
+                        prereq_to_members[p].add(p)
+                    if p in norm_implies:
+                        stack.extend(norm_implies[p])
+            shared_prereqs = [
+                (p, frozenset(members)) for p, members in prereq_to_members.items() if len(members) >= 2
+            ]
+            shared_prereqs.sort(key=lambda item: (-len(item[1]), _rel_ast_size(item[0]), item[0].pretty()))
+
+        ordered_atoms = (
+            sorted(
+                atom_exprs,
+                key=lambda a: (len(_extract_conjuncts(a.args[1])) if a.op == "SUBSET" else 1, _rel_ast_size(a), a.pretty()),
+            )
+            if derive_compound_bits
+            else list(atom_exprs)
+        )
+        atom_comps_map: dict[E, tuple[E, ...] | None] = {}
+        if derive_compound_bits:
+            for a in ordered_atoms:
+                if a.op == "SUBSET" and a.args[1].op == "INTER":
+                    conjs = _extract_conjuncts(a.args[1])
+                    if len(conjs) >= 2:
+                        atom_comps_map[a] = tuple(canon_rel_expr(E("SUBSET", (a.args[0], c))) for c in conjs)
+                        continue
+                atom_comps_map[a] = None
+        if use_org_cache:
+            learner._rel_org_cache[(scope, in_rel)] = (
+                org_rev,
+                {
+                    "atom_exprs": atom_exprs,
+                    "atom_set": atom_set,
+                    "ordered_atoms": ordered_atoms,
+                    "atom_comps_map": atom_comps_map,
+                    "norm_implies": norm_implies,
+                    "shared_prereqs": shared_prereqs,
+                },
+            )
 
     # Cycle 77-79: hierarchical verified prerequisite screening + shared compound derivation
     # + positive-observation short-circuit pre-filtering + sound early negative rejection!
@@ -2211,40 +2359,16 @@ def _synthesize_conjunction_guided(
         witness_cache = wc
 
     if pos_prefilter:
-        atom_set = set(atom_exprs)
         eliminated_atoms: set[E] = set()
         passed_prereqs: set[E] = set()
 
-        # Gate 1 (Cycle 79): Evaluate shared verified prerequisites BEFORE member atoms!
-        # Transitive closure allows `A => P => Q` where rejecting `Q` eliminates `P` AND all `A`.
-        if use_prereq_screening and norm_implies and pos_graphs:
-            prereq_to_members: dict[E, set[E]] = defaultdict(set)
-            for a in atom_exprs:
-                if a not in norm_implies:
-                    continue
-                # BFS over verified implications (sound transitivity)
-                seen_p: set[E] = set()
-                stack = list(norm_implies[a])
-                while stack:
-                    p = stack.pop()
-                    if p == a or p in seen_p:
-                        continue
-                    seen_p.add(p)
-                    prereq_to_members[p].add(a)
-                    if p in atom_set:
-                        prereq_to_members[p].add(p)
-                    if p in norm_implies:
-                        stack.extend(norm_implies[p])
-            # Rank highest-fan-in shared prerequisites first (must cover >= 2 live atoms!)
-            shared_prereqs = [
-                (p, members) for p, members in prereq_to_members.items() if len(members) >= 2
-            ]
-            shared_prereqs.sort(key=lambda item: (-len(item[1]), _rel_ast_size(item[0]), item[0].pretty()))
+        # Gate 1 (Cycle 79-80): Evaluate pre-ranked shared verified prerequisites BEFORE member atoms!
+        # Collective set-difference exclusion skips entire rejected families without per-member checks.
+        if use_prereq_screening and shared_prereqs and pos_graphs:
             for p, members in shared_prereqs:
-                alive_members = [m for m in members if m not in eliminated_atoms]
-                if len(alive_members) < 2 or p in passed_prereqs:
+                if p in passed_prereqs or p in eliminated_atoms:
                     continue
-                if p in eliminated_atoms:
+                if len(members - eliminated_atoms) < 2:
                     continue
                 prereqs_evaluated += 1
                 p_ok = True
@@ -2253,38 +2377,29 @@ def _synthesize_conjunction_guided(
                         p_ok = False
                         break
                 if not p_ok:
+                    newly_excl = (members & atom_set) - eliminated_atoms
+                    atoms_excluded_by_prereq += len(newly_excl)
+                    eliminated_atoms |= members
                     eliminated_atoms.add(p)
-                    for m in alive_members:
-                        if m not in eliminated_atoms:
-                            eliminated_atoms.add(m)
-                            if m in atom_set:
-                                atoms_excluded_by_prereq += 1
                 else:
                     passed_prereqs.add(p)
 
-        # Gate 3 (Cycle 79): Evaluate primitive/smaller atoms first so compounds derive B(A & C) = B(A) & B(C)!
-        def _atom_comps(a: E) -> tuple[E, ...] | None:
-            if not derive_compound_bits or a.op != "SUBSET" or a.args[1].op != "INTER":
-                return None
-            conjs = _extract_conjuncts(a.args[1])
-            if len(conjs) < 2:
-                return None
-            return tuple(canon_rel_expr(E("SUBSET", (a.args[0], c))) for c in conjs)
-
-        ordered_atoms = (
-            sorted(
-                atom_exprs,
-                key=lambda a: (len(_extract_conjuncts(a.args[1])) if a.op == "SUBSET" else 1, _rel_ast_size(a), a.pretty()),
+        # Gate 3 (Cycle 79-80): Evaluate primitive/smaller atoms first so compounds derive B(A & C) = B(A) & B(C)!
+        # Skip already-excluded family members via set difference when prerequisites rejected them!
+        active_ordered = (
+            [a for a in ordered_atoms if a not in eliminated_atoms]
+            if not eliminated_atoms
+            else sorted(
+                (atom_set - eliminated_atoms),
+                key=lambda a: (len(_extract_conjuncts(a.args[1])) if a.op == "SUBSET" else 1, _rel_ast_size(a), a.pretty())
+                if derive_compound_bits
+                else (0, 0, a.pretty()),
             )
-            if derive_compound_bits
-            else atom_exprs
         )
         derived_comp_map: dict[E, tuple[E, ...]] = {}
         pos_survivors_set: set[E] = set()
-        for a in ordered_atoms:
-            if a in eliminated_atoms:
-                continue
-            comps = _atom_comps(a)
+        for a in active_ordered:
+            comps = atom_comps_map.get(a) if derive_compound_bits else None
             if comps is not None:
                 if any(c in eliminated_atoms for c in comps):
                     eliminated_atoms.add(a)
@@ -2544,6 +2659,7 @@ def _synthesize_conjunction_guided(
         "atoms_eliminated_by_component": atoms_eliminated_by_component,
         "construction_certs_added": construction_certs_added,
         "composed_certs_added": composed_certs_added,
+        "org_cache_hit": org_cache_hit,
         "total_candidates": total_cands,
         "pruned_by_implication": pruned_count,
         "candidate_exams": candidate_exams,
@@ -2692,6 +2808,10 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
                 in_rel=in_rel,
                 max_arity=req.get("max_arity", 3),
                 use_implication_pruning=req.get("use_implication_pruning", True),
+                use_prereq_screening=req.get("use_prereq_screening", True),
+                derive_compound_bits=req.get("derive_compound_bits", True),
+                inherit_construction_certs=req.get("inherit_construction_certs", True),
+                use_org_cache=req.get("use_org_cache", True),
                 verify_graphs=req.get("verify_graphs"),
                 promote=req.get("promote", False),
                 discover_after_promote=req.get("discover_after_promote", False),

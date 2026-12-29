@@ -208,6 +208,11 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Construction-inherited verified certificates (`113.6×` cheaper than global discovery):** `_construction_inter_proof()` and `_record_construction_inherited_certs()` emit minimal `PREMISE → INTER_LE_L/R → TRANS` proofs (using only existing `verify_proof()` axioms, zero proof search, optional 1-hop transitive composition) at **`0.369 ms/cert`** vs. **`41.888 ms/cert`** for global discovery (`100/100` fresh subprocess v32 restore valid, `0` dropped).
 - **Zero-overhead compound bitmask derivation (`B(A ∧ C) = B(A) ∩ B(C)`):** Ordering primitive atoms before compounds inside `pos_prefilter` derives compound truth values via bitwise AND with **exactly `0` extra `eval_rel_expr` calls** on Astra's width 2–3 fixture (`61,275 → 49,499` and `73,494 → 61,718`), cutting retention runtime `445 → 268 ms` (`1.66×`) and `515 → 337 ms` (`1.53×`).
 
+## Cycle 80 Additions — Knowledge Scaling Siege II: Rev-Gated Selective Retrieval & O(1) Cert Indexes
+
+- **Eliminated `O(N²)` certificate registration & lookup:** `DependencyLedger` maintains lazy derived `_cert_key_to_idx`, `_certs_by_tid`, and `_certs_by_prem_str` indexes (non-authoritative, never persisted, cleared on `verify_proof_certs()`), unblocking `20,000` verified certificates across `10,009` unique expressions (`36.7 s` total, `1.84 ms/cert`; previously `> 120 s` timeout).
+- **Rev-gated derived organizational view (`_rel_org_cache`):** Caches canonicalized `atom_exprs`, `ordered_atoms`, `atom_comps_map`, `norm_implies`, and pre-ranked `frozenset` transitive `shared_prereqs` per `(scope, in_rel)` keyed strictly on `(lib._rev, ledger._rev, graph._domains_rev, flags)`. Across `91.8×` library growth (`109 → 1,009 → 10,009` unique, `200 → 2,000 → 20,000` certs), warm selection + synthesis grew only **`1.52×`** (`1.014 → 0.948 → 1.544 ms`, **`1,129.1×`** faster than exhaustive at `N=1,009`, `atoms_evaluated_on_pos` flat at `8`). Remaining boundary: cold rebuild on mutation (`26.83 s` at `N=10,009`) motivates true local incremental updates in Cycle 81.
+
 
 
 

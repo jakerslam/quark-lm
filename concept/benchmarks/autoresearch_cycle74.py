@@ -208,6 +208,8 @@ def run_gate2_production_proof_guided_synthesis() -> dict:
         "neg_graphs": neg,
         "synthesize_conjunction": True,
         "use_implication_pruning": True,
+        "use_prereq_screening": False,
+        "pos_prefilter": False,
         "verify_graphs": verify_rows,
     })
 
@@ -217,6 +219,8 @@ def run_gate2_production_proof_guided_synthesis() -> dict:
         "neg_graphs": neg,
         "synthesize_conjunction": True,
         "use_implication_pruning": False,
+        "use_prereq_screening": False,
+        "pos_prefilter": False,
         "verify_graphs": verify_rows,
     })
 
@@ -227,6 +231,8 @@ def run_gate2_production_proof_guided_synthesis() -> dict:
         "neg_graphs": neg,
         "synthesize_conjunction": True,
         "use_implication_pruning": True,
+        "use_prereq_screening": False,
+        "pos_prefilter": False,
         "verify_graphs": verify_rows,
     })
 
@@ -238,6 +244,8 @@ def run_gate2_production_proof_guided_synthesis() -> dict:
         "neg_graphs": neg,
         "synthesize_conjunction": True,
         "use_implication_pruning": True,
+        "use_prereq_screening": False,
+        "pos_prefilter": False,
         "verify_graphs": verify_rows,
     })
     rev_stopped_empty = not any("EMPTY" in p for p, _ in res_rev["used_implications"])
@@ -257,7 +265,7 @@ def run_gate2_production_proof_guided_synthesis() -> dict:
             "r = E('REL', ('R',)); t = E('TOP', ())\n"
             "target = [E('SUBSET', (E('CONV', (r,)), r)), E('SUBSET', (E('COMP', (r, t)), r))]\n"
             "pos, neg = _split_pos_neg(_gen_dataset(74001, 48, 5), target)\n"
-            "ans = rest.resolve({'pos_graphs': pos, 'neg_graphs': neg, 'synthesize_conjunction': True, 'use_implication_pruning': True})\n"
+            "ans = rest.resolve({'pos_graphs': pos, 'neg_graphs': neg, 'synthesize_conjunction': True, 'use_implication_pruning': True, 'use_prereq_screening': False, 'pos_prefilter': False})\n"
             "print(json.dumps({'status': ans['status'], 'pruned': ans['pruned_by_implication'], 'used': len(ans['used_implications']), 'exams': ans['candidate_exams']}))\n"
         )
         sub_res = json.loads(subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout.strip())
@@ -320,8 +328,8 @@ def run_gate3_three_transition_acquisition() -> dict:
             if not pos or not neg:
                 continue
             vrows = [(ns, es, all(eval_rel_expr(a, {"R": es}, ns) for a in target)) for ns, es in audit]
-            rg = lr_g.resolve({"pos_graphs": pos, "neg_graphs": neg, "synthesize_conjunction": True, "use_implication_pruning": True, "verify_graphs": vrows})
-            re = lr_e.resolve({"pos_graphs": pos, "neg_graphs": neg, "synthesize_conjunction": True, "use_implication_pruning": True, "verify_graphs": vrows})
+            rg = lr_g.resolve({"pos_graphs": pos, "neg_graphs": neg, "synthesize_conjunction": True, "use_implication_pruning": True, "use_prereq_screening": False, "pos_prefilter": False, "verify_graphs": vrows})
+            re = lr_e.resolve({"pos_graphs": pos, "neg_graphs": neg, "synthesize_conjunction": True, "use_implication_pruning": True, "use_prereq_screening": False, "pos_prefilter": False, "verify_graphs": vrows})
             g_exams += rg["candidate_exams"]
             e_exams += re["candidate_exams"]
             g_pruned += rg["pruned_by_implication"]
