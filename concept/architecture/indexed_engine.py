@@ -42,7 +42,7 @@ class IndexedRuleEngine:
 
     def __init__(self) -> None:
         self.rules: dict[str, PersistentRule] = {}
-        self.pred_to_rules: dict[str, list[str]] = {}
+        self.pred_to_rules: dict[str | None, list[str]] = {}
         self.conseq_to_rules: dict[str, list[str]] = {}
         # Macro dependency tracking: macro_id -> set of constituent base rule IDs
         self.macro_deps: dict[str, set[str]] = {}
@@ -51,7 +51,7 @@ class IndexedRuleEngine:
         if rule.rule_id in self.rules:
             self.remove_rule(rule.rule_id)
         self.rules[rule.rule_id] = rule
-        for p in rule.pos_preconditions:
+        for p in rule.pos_preconditions or (None,):
             self.pred_to_rules.setdefault(p, []).append(rule.rule_id)
         if rule.consequence:
             self.conseq_to_rules.setdefault(rule.consequence, []).append(rule.rule_id)
@@ -60,7 +60,7 @@ class IndexedRuleEngine:
         old = self.rules.pop(rule_id, None)
         if old is None:
             return
-        for p in old.pos_preconditions:
+        for p in old.pos_preconditions or (None,):
             lst = self.pred_to_rules.get(p)
             if lst and rule_id in lst:
                 lst.remove(rule_id)
@@ -156,7 +156,10 @@ class IndexedRuleEngine:
             st = "disputed" if target in neg_set else "true"
             return IndexedDeductionResult(st, (), frozenset(facts), counters)
 
-        agenda: deque[str] = deque(facts)
+        agenda: deque[str | None] = deque(sorted(facts))
+        # Rules without positive premises cannot be triggered by a newly derived fact.
+        if self.pred_to_rules.get(None):
+            agenda.appendleft(None)
         fired_rules: set[str] = set()
 
         while agenda:
