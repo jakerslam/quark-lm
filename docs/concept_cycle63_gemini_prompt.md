@@ -20,7 +20,7 @@ git switch -c gemini/cycle63 "$base"
 git restore --source="$audit" -- concept/benchmarks/astra62 docs/astra62
 ```
 
-Read the complete [independent report](astra62/report.md), [protocol](astra62/protocol.md), [architecture principles](architecture_principles.md), every file in [the probe package](../concept/benchmarks/astra62), and all eight JSON artifacts under [docs/astra62](astra62). Check the original benchmark and resolver source against the claims. Research patches and external verification guards are experimental controls. Do not import their behavior into production by default.
+Read the complete [independent report](astra62/report.md), [protocol](astra62/protocol.md), [architecture principles](architecture_principles.md), every file in [the probe package](../concept/benchmarks/astra62), and all seven JSON artifacts under [docs/astra62](astra62). Check the original benchmark and resolver source against the claims. Research patches and external verification guards are experimental controls. Do not import their behavior into production by default.
 
 Run the historical driver in a disposable worktree because it writes the historical JSON. Preserve all original code and artifacts. Save new results separately.
 
