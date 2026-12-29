@@ -75,3 +75,24 @@ def test_verified_steps_and_revocation():
     with pytest.raises(ValueError):
         eval_rel_token(Learner.restore(lr.serialize()), key, e, n)
     assert eval_rel_expr(token.template, {str(k): e}, n) == b
+
+
+def test_scope_isolation_for_equal_bodies():
+    import pytest
+    from concept.tokens.relations import eval_rel_token
+    from concept.benchmarks.astra62.integrity import Learner, POS, NEG
+
+    lr = Learner(incremental=True)
+    ids = [
+        lr.resolve(dict(pos_graphs=[POS], neg_graphs=[NEG], scope=scope))["token_id"]
+        for scope in ("a", "b")
+    ]
+    assert lr.graph.lib.tokens[ids[0]].template == lr.graph.lib.tokens[ids[1]].template
+    for scope, tid in zip(("a", "b"), ids):
+        assert eval_rel_token(lr, tid, POS[1], POS[0], scope=scope)
+        assert not eval_rel_token(lr, tid, NEG[1], NEG[0], scope=scope)
+    lr.resolve(dict(scope="a", counterexample_graphs=[NEG]))
+    lr = Learner.restore(lr.serialize())
+    with pytest.raises(ValueError):
+        eval_rel_token(lr, ids[0], POS[1], POS[0], scope="a")
+    assert eval_rel_token(lr, ids[1], POS[1], POS[0], scope="b")

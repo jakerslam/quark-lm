@@ -131,6 +131,10 @@ def search(train, parents, mode, s, metrics, ops):
     for depth in range(1, 9):
         for tokens in product(atoms, repeat=depth):
             seq = sum(tokens, ())
+            # Optional post-freeze subtraction. Transitivity and symmetry
+            # are both invariant to conversing the complete relation.
+            if mode == "converse" and tuple(-x for x in reversed(seq)) in seen:
+                continue
             if seq in seen:
                 continue
             seen.add(seq)
