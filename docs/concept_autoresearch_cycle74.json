@@ -1,0 +1,228 @@
+{
+  "cycle": 74,
+  "baseline": "cfcc8fe (Cycle 73) + origin/astra/independent72 (2cbf7aa, read-only)",
+  "gate1_direct_first_bitmasks": {
+    "rows": [
+      {
+        "n_competitors": 8,
+        "direct_first": {
+          "ms": 2.61,
+          "calls": 1,
+          "verified": 1,
+          "helper_exams": 0
+        },
+        "helper_bitmask_cold": {
+          "ms": 27.2,
+          "calls": 1,
+          "sig_evals": 0,
+          "filtered": 8,
+          "verified": 1
+        },
+        "helper_bitmask_warm": {
+          "ms": 27.73,
+          "calls": 1,
+          "sig_evals": 0,
+          "sig_hits": 10,
+          "verified": 1
+        },
+        "direct_only": {
+          "ms": 2.41,
+          "calls": 1,
+          "verified": 1
+        }
+      },
+      {
+        "n_competitors": 32,
+        "direct_first": {
+          "ms": 7.71,
+          "calls": 1,
+          "verified": 1,
+          "helper_exams": 0
+        },
+        "helper_bitmask_cold": {
+          "ms": 110.66,
+          "calls": 1,
+          "sig_evals": 0,
+          "filtered": 32,
+          "verified": 1
+        },
+        "helper_bitmask_warm": {
+          "ms": 113.94,
+          "calls": 1,
+          "sig_evals": 0,
+          "sig_hits": 34,
+          "verified": 1
+        },
+        "direct_only": {
+          "ms": 8.04,
+          "calls": 1,
+          "verified": 1
+        }
+      },
+      {
+        "n_competitors": 128,
+        "direct_first": {
+          "ms": 38.03,
+          "calls": 1,
+          "verified": 1,
+          "helper_exams": 0
+        },
+        "helper_bitmask_cold": {
+          "ms": 585.48,
+          "calls": 1,
+          "sig_evals": 0,
+          "filtered": 127,
+          "verified": 1
+        },
+        "helper_bitmask_warm": {
+          "ms": 590.9,
+          "calls": 1,
+          "sig_evals": 0,
+          "sig_hits": 130,
+          "verified": 1
+        },
+        "direct_only": {
+          "ms": 39.29,
+          "calls": 1,
+          "verified": 1
+        }
+      }
+    ],
+    "passed_gate1": true
+  },
+  "gate2_production_proof_guided_synthesis": {
+    "certs_discovered": 32,
+    "selected_goal": "SUBSET(COMP(REL('R'), COMP(REL('R'), REL('R'))), REL('R'))",
+    "guided": {
+      "status": "resolved_by_conjunction_synthesis",
+      "conjunction": [
+        "SUBSET(COMP(TOP(), REL('R')), REL('R'))",
+        "SUBSET(COMP(REL('R'), TOP()), REL('R'))"
+      ],
+      "total_candidates": 13,
+      "pruned_by_implication": 8,
+      "candidate_exams": 5,
+      "used_implications": [
+        [
+          "SUBSET(REL('R'), EMPTY())",
+          "SUBSET(REL('R'), ID())"
+        ],
+        [
+          "SUBSET(REL('R'), ID())",
+          "SUBSET(COMP(REL('R'), REL('R')), REL('R'))"
+        ],
+        [
+          "SUBSET(REL('R'), EMPTY())",
+          "SUBSET(COMP(TOP(), REL('R')), REL('R'))"
+        ],
+        [
+          "SUBSET(REL('R'), EMPTY())",
+          "SUBSET(COMP(REL('R'), COMP(TOP(), REL('R'))), REL('R'))"
+        ],
+        [
+          "SUBSET(REL('R'), EMPTY())",
+          "SUBSET(COMP(REL('R'), TOP()), REL('R'))"
+        ],
+        [
+          "SUBSET(REL('R'), EMPTY())",
+          "SUBSET(CONV(REL('R')), REL('R'))"
+        ],
+        [
+          "SUBSET(REL('R'), EMPTY())",
+          "SUBSET(COMP(REL('R'), REL('R')), REL('R'))"
+        ],
+        [
+          "SUBSET(COMP(TOP(), REL('R')), REL('R'))",
+          "SUBSET(COMP(REL('R'), COMP(TOP(), REL('R'))), REL('R'))"
+        ]
+      ],
+      "use_implication_pruning": true
+    },
+    "ablate_pruning_off": {
+      "status": "resolved_by_conjunction_synthesis",
+      "conjunction": [
+        "SUBSET(COMP(TOP(), REL('R')), REL('R'))",
+        "SUBSET(COMP(REL('R'), TOP()), REL('R'))"
+      ],
+      "total_candidates": 13,
+      "pruned_by_implication": 0,
+      "candidate_exams": 13,
+      "used_implications": [],
+      "use_implication_pruning": false
+    },
+    "ablate_no_certs": {
+      "status": "resolved_by_conjunction_synthesis",
+      "conjunction": [
+        "SUBSET(COMP(TOP(), REL('R')), REL('R'))",
+        "SUBSET(COMP(REL('R'), TOP()), REL('R'))"
+      ],
+      "total_candidates": 13,
+      "pruned_by_implication": 0,
+      "candidate_exams": 13,
+      "used_implications": [],
+      "use_implication_pruning": true
+    },
+    "revoked_empty_excluded_from_pruning": true,
+    "subprocess_restored": {
+      "status": "resolved_by_conjunction_synthesis",
+      "pruned": 8,
+      "used": 8,
+      "exams": 5
+    },
+    "passed_gate2": true
+  },
+  "gate3_three_transition_acquisition": {
+    "seeds": [
+      {
+        "seed": 7401,
+        "guided_solved": 3,
+        "expr_only_solved": 3,
+        "guided_exams": 15,
+        "expr_only_exams": 39,
+        "guided_pruned": 24,
+        "exam_reduction_pct": 61.5
+      },
+      {
+        "seed": 7402,
+        "guided_solved": 3,
+        "expr_only_solved": 3,
+        "guided_exams": 15,
+        "expr_only_exams": 39,
+        "guided_pruned": 24,
+        "exam_reduction_pct": 61.5
+      },
+      {
+        "seed": 7403,
+        "guided_solved": 3,
+        "expr_only_solved": 3,
+        "guided_exams": 15,
+        "expr_only_exams": 39,
+        "guided_pruned": 24,
+        "exam_reduction_pct": 61.5
+      }
+    ],
+    "passed_gate3": true
+  },
+  "gate4_autopsy_and_online_discovery": {
+    "compression_autopsy": {
+      "reuse_candidates": 480,
+      "prim_candidates": 432,
+      "reuse_ms": {
+        "search": 1.522,
+        "promote": 0.889,
+        "serialize": 0.586
+      },
+      "reuse_total_ms": 2.997,
+      "prim_search_ms": 1.152,
+      "serialized_bytes": 1991,
+      "finding": "Promotion/index-rebuild + serialization dominate small-curriculum wall-clock CPU even when search examines fewer candidates."
+    },
+    "online_no_future_obs": {
+      "triggered_at_query": 11,
+      "exact_512": 512,
+      "certs_retained": 7,
+      "excluded_after_trigger": 932,
+      "ok": true
+    }
+  }
+}

@@ -172,6 +172,13 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Counterexample bridge discrimination & direct-proof honesty:** Filtering incompatible `ct ⇒ mid` helpers using observed counterexamples (`ct == True` and `mid == False`) plus structural conjunct-overlap ranking eliminated all 128 failed prover probes (`1` call, `13.6×` faster than unbounded). However, scanning 128 helper signatures on 176 graphs (`586 ms`) remains slower than cheap direct primitive proof (`12.9 ms`) unless signatures are precomputed.
 - **Synchronous single-invocation shared evaluation & autonomous investment:** Reusing `_eval_rel()`'s single-call `memo` across surviving semantic groups gave `1.43×` speedup on non-empty `partial_match` (`7.39 ms` vs. `10.54 ms`, `1,602` hits, exact parity). Cost-triggered discovery inside ordinary `resolve({"auto_discover_on_cost": True})` autonomously fired at query `11` (no explicit discovery call), retained `20` certs, and excluded `1,695` covered evaluations (`512/512` exact; sabotage retained `0`).
 
+## Cycle 74 Additions — Direct-First Selection & Proof-Backed Ordinary Synthesis
+
+- **Direct-first proof strategy avoids unnecessary helper scans:** Setting `proof_strategy="direct_first"` (exact match → bounded direct proof → helper fallback) and skipping upfront `tok_vecs` precomputation dropped `N=128` helper-last latency from `593.17 ms` to **`38.03 ms`** (`1` call, `0` helper exams, matching `direct_only` at `39.29 ms` — `209×` faster than Cycle 73 unbounded `7,952.44 ms`). Packed bitmask signatures (`(ct_bits & ~mid_bits) != 0`) cached in `learner._rel_sig_cache` achieved `130` warm cache hits (`0` re-evals), and empty queries skip `shared_eval` dict memoization overhead.
+- **Actual retained `proof_certs` guide ordinary `resolve()` expression synthesis:** Allowing existing token expressions as shared goals for *other* tokens (skipping only exact self-implication `ct == g`) yielded `32` verified certificates. `_extract_verified_implications()` + `_synthesize_conjunction_guided()` inside ordinary `resolve()` retrieved `8` live authorized implications (zero manual `known_implies`), pruning **`8 / 13` redundant conjunctions (`13 → 5` exams, `61.5%` reduction)** across 3 seeds × 3 transitions (`39 → 15` exams), surviving fresh subprocess v32 restore, and immediately stopping on revocation.
+- **Strictly causal online discovery:** Passing only `seen_so_far` observations (zero future graphs leaked) triggered autonomous discovery at query `11`, retaining `7` certs and excluding `932` evaluations with `512/512` exact parity.
+
+
 
 
 

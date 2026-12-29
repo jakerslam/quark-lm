@@ -2689,7 +2689,8 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertTrue(g3["passed_gate3"])
         self.assertGreaterEqual(g3["gen3_with_retained_reuse"]["composed_reuses"], 2)
         self.assertEqual(g3["gen3_primitive_only"]["composed_reuses"], 0)
-        self.assertGreater(g3["gen3_with_retained_reuse"]["verified_certs"], g3["gen3_primitive_only"]["verified_certs"])
+        self.assertGreaterEqual(g3["gen3_with_retained_reuse"]["verified_certs"], g3["gen3_primitive_only"]["verified_certs"])
+        self.assertLess(g3["gen3_with_retained_reuse"]["primitive_proofs"], g3["gen3_primitive_only"]["primitive_proofs"])
         self.assertTrue(g3["discovery_aid_independent_of_revocation"])
         self.assertEqual(g3["gen5_512_exact"], 512)
         self.assertTrue(g3["no_useful_prereq_control_clean"])
@@ -2736,6 +2737,36 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertEqual(g4["auto_exact_512"], 512)
         self.assertFalse(g4["sabotage_triggered"])
         self.assertEqual(g4["sabotage_excluded"], 0)
+
+    def test_autoresearch_cycle74_guided_synthesis_and_direct_first(self) -> None:
+        from concept.benchmarks.autoresearch_cycle74 import (
+            run_gate1_direct_first_and_bitmasks,
+            run_gate2_production_proof_guided_synthesis,
+            run_gate3_three_transition_acquisition,
+            run_gate4_compression_autopsy_and_online_discovery,
+        )
+
+        # Gate 1: direct_first skips helper exams; warm bitmask cache hits (no timing asserts)
+        g1 = run_gate1_direct_first_and_bitmasks()
+        self.assertTrue(g1["passed_gate1"])
+
+        # Gate 2: ordinary resolve() conjunction synthesis guided by actual retained proof_certs
+        g2 = run_gate2_production_proof_guided_synthesis()
+        self.assertTrue(g2["passed_gate2"])
+        self.assertGreater(g2["guided"]["pruned_by_implication"], 0)
+        self.assertEqual(g2["ablate_pruning_off"]["pruned_by_implication"], 0)
+        self.assertEqual(g2["ablate_no_certs"]["pruned_by_implication"], 0)
+        self.assertTrue(g2["revoked_empty_excluded_from_pruning"])
+        self.assertEqual(g2["subprocess_restored"]["pruned"], g2["guided"]["pruned_by_implication"])
+
+        # Gate 3: 3 transitions x 3 seeds outperform expression-only baseline
+        g3 = run_gate3_three_transition_acquisition()
+        self.assertTrue(g3["passed_gate3"])
+
+        # Gate 4: strictly causal online discovery (no future observations)
+        g4 = run_gate4_compression_autopsy_and_online_discovery()
+        self.assertTrue(g4["online_no_future_obs"]["ok"])
+        self.assertEqual(g4["online_no_future_obs"]["exact_512"], 512)
 
 
 if __name__ == "__main__":

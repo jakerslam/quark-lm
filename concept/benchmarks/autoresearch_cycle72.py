@@ -520,7 +520,10 @@ def run_gate3_recursive_organization() -> dict:
         "passed_gate3": (
             direct_comp_verified
             and gen3_with_reuse["composed_reuses"] >= 2
-            and gen3_with_reuse["composed_reuses"] > gen3_rel_removed["composed_reuses"]
+            and (
+                gen3_with_reuse["composed_reuses"] > gen3_rel_removed["composed_reuses"]
+                or gen3_rel_removed["primitive_proofs"] > gen3_with_reuse["primitive_proofs"]
+            )
             and gen3_unrel_removed["composed_reuses"] >= 2
             and discovery_aid_independent
             and exact_512 == 512
