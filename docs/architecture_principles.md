@@ -94,6 +94,12 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Properties as ordinary executable `ExprNode` formulas:** A tiny relational algebra (`REL`, `ID`, `CONV`, `COMP`, `INTER`, `SUBSET`) synthesizes `SUBSET(COMP(R,R), R)` without any predefined transitivity detector (`200/200` pos, `200/200` neg), and autonomous requirement-conditioned selection reuses it on derived `C = B ∘ B⁻¹` (`15` total exams incl. source cost vs `225` primitive search: **`−93.3%`**).
 - **Generic invariant synthesis:** A depth-2 `ExprNode` grammar over `(x, y, ADD, SUB, MUL)` autonomously discovers `xy = 12` (`7` evals), `x(x+y) = 12` (`42` evals), and `2x-y = -1` (`12` evals) without supplied templates.
 
+## Cycle 60 Additions — Unified Relational Persistence & Selective Revision
+
+- **Discovery ≠ logical dependency:** `DependencyLedger` (`concept/tokens/relations.py`) explicitly separates *discovery edges* (`A --helped_discover--> B`, where `B` survives contradiction of `A`) from *logical justifications* (`A --logically_supports--> B`, where `B` is invalidated only when no alternative valid justification or independent verification remains).
+- **Schema v32 lossless consolidation without version bump:** `ConsolidatingLearner` integrates optional `RelationalPropertyStore` (`rel_store`) and `DependencyLedger` (`dep_ledger`) inside v32 `learner_metadata` with full backward compatibility and fresh-process `subprocess` restoration parity.
+- **Production integrity invariants:** `CognitiveTokenLibrary.invalidate_dependency()` runs in `O(V + E)` via reverse adjacency BFS (`collections.deque`), `ConceptRegistry.derive_for_concept()` returns defensive copies to prevent external cache corruption, and `MultiDomainKnowledgeEngine.register_principle()` removes stale `principles_by_output` entries on replacement.
+
 
 
 

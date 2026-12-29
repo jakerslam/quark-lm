@@ -2352,6 +2352,34 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertGreater(ba["behavior_dedup_96"]["unique_funcs"], ba["raw_96"]["unique_funcs"])
         self.assertEqual(ba["wider_raw_200"]["direct_hit_30"], 30)
 
+    def test_autoresearch_cycle60_unified_lifecycle_and_integrity(self) -> None:
+        from concept.benchmarks.autoresearch_cycle60 import (
+            run_end_to_end_lifecycle,
+            run_production_defects_and_perf,
+        )
+
+        # Deterministic integrity & exact graph-invalidation counts (no wall-clock assertions)
+        pd = run_production_defects_and_perf()
+        self.assertTrue(pd["derivation_cache_immutable"])
+        self.assertTrue(pd["stale_principle_index_cleaned"])
+        self.assertEqual(pd["chain_4000_removed"], 4000)
+        self.assertEqual(pd["fanout_4000_removed"], 4000)
+
+        # End-to-end Stages A -> H lifecycle incl. fresh-subprocess v32 restore & selective revision
+        el = run_end_to_end_lifecycle()
+        self.assertTrue(el["all_stages_passed"])
+        self.assertEqual(el["stage_a_synthesized"], "SUBSET(COMP(REL('R'), REL('R')), REL('R'))")
+        self.assertTrue(el["stage_b_recursive_selected"])
+        self.assertTrue(el["stage_d_ok"])
+        self.assertEqual(el["stage_d_fresh_process_restore"]["arith_6"], "36")
+        self.assertTrue(el["stage_e_unseen_transfer_ok"])
+        self.assertTrue(el["stage_fg_ok"])
+        self.assertEqual(el["stage_fg_revision_report"]["invalidated"], ["conc:logical_only"])
+        self.assertEqual(el["stage_fg_revision_report"]["preserved_discovery_only"], ["conc:discovered_only"])
+        self.assertEqual(el["stage_fg_revision_report"]["preserved_alt_justification"], ["conc:alt_justified"])
+        self.assertEqual(el["stage_fg_revision_report"]["preserved_independent_evidence"], ["conc:indep_verified"])
+        self.assertTrue(el["stage_h_continued_learning_ok"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -62,7 +62,7 @@ class ConceptRegistry:
         cache_key = (uid, ctx_key)
         cached = self._derivation_cache.get(cache_key)
         if cached is not None and all(f.registry_version == self.version for f in cached):
-            return cached
+            return list(cached)
 
         concept = self.concepts[uid]
         active = set(concept.primitive_ids) | set(context_primitives or ())
@@ -85,7 +85,7 @@ class ConceptRegistry:
                     )
                 )
         self._derivation_cache[cache_key] = derived
-        return derived
+        return list(derived)
 
 
 def build_genesis_registry() -> ConceptRegistry:

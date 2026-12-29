@@ -448,6 +448,8 @@ class ConsolidatingLearner:
 
         self.implementations = {}
         self.org_store = None
+        self.rel_store = None
+        self.dep_ledger = None
         self.rebuild_implementations(incremental=incremental)
 
     def ensure_index(self):
@@ -554,6 +556,10 @@ class ConsolidatingLearner:
         }
         if self.org_store is not None:
             metadata["org_store"] = self.org_store.to_dict()
+        if self.rel_store is not None:
+            metadata["rel_store"] = self.rel_store.to_dict()
+        if self.dep_ledger is not None:
+            metadata["dep_ledger"] = self.dep_ledger.to_dict()
         package = pack_recursive_library(
             self.graph,
             share_evidence=True,
@@ -591,6 +597,12 @@ class ConsolidatingLearner:
                 if "org_store" in metadata and metadata["org_store"] is not None:
                     from concept.tokens.requirements import OrgStrategyStore
                     learner.org_store = OrgStrategyStore.from_dict(metadata["org_store"])
+                if "rel_store" in metadata and metadata["rel_store"] is not None:
+                    from concept.tokens.relations import RelationalPropertyStore
+                    learner.rel_store = RelationalPropertyStore.from_dict(metadata["rel_store"])
+                if "dep_ledger" in metadata and metadata["dep_ledger"] is not None:
+                    from concept.tokens.relations import DependencyLedger
+                    learner.dep_ledger = DependencyLedger.from_dict(metadata["dep_ledger"])
                 learner._restore_verified_original_aliases(incremental=incremental)
             return learner
         if "active" in raw and "archive" in raw:

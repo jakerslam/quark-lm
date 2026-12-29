@@ -58,16 +58,20 @@ class CognitiveTokenLibrary:
         self.tokens[token.immutable_id] = token
 
     def invalidate_dependency(self, dep_id: str) -> list[str]:
-        """Transitive cascade invalidation (A -> B -> C), cycle-safe."""
-        queue = [dep_id]
+        """Transitive cascade invalidation (A -> B -> C), cycle-safe and O(V + E) via reverse index."""
+        from collections import deque
+        rev: dict[str, list[str]] = {}
+        for tid, tok in self.tokens.items():
+            for d in tok.dependencies:
+                rev.setdefault(d, []).append(tid)
+        queue = deque([dep_id])
         seen_deps = {dep_id}
         removed: list[str] = []
         while queue:
-            cur_dep = queue.pop(0)
-            direct = [tid for tid, tok in self.tokens.items() if cur_dep in tok.dependencies]
-            for tid in direct:
-                self.tokens.pop(tid, None)
-                removed.append(tid)
+            cur_dep = queue.popleft()
+            for tid in rev.get(cur_dep, ()):
+                if self.tokens.pop(tid, None) is not None:
+                    removed.append(tid)
                 if tid not in seen_deps:
                     seen_deps.add(tid)
                     queue.append(tid)

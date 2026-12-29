@@ -221,8 +221,14 @@ class MultiDomainKnowledgeEngine:
         return list(self.multi_relations.get((subject_id, predicate), ()))
 
     def register_principle(self, spec: PrincipleSpec) -> None:
-        if spec.principle_id not in self.principles:
-            self.principles_by_output[spec.output_name].append(spec.principle_id)
+        old = self.principles.get(spec.principle_id)
+        if old is not None and old.output_name != spec.output_name:
+            self.principles_by_output[old.output_name] = [
+                x for x in self.principles_by_output[old.output_name] if x != spec.principle_id
+            ]
+        bucket = self.principles_by_output[spec.output_name]
+        if spec.principle_id not in bucket:
+            bucket.append(spec.principle_id)
         self.principles[spec.principle_id] = spec
 
     def remove_principle_for_token(self, token_id: str) -> int:

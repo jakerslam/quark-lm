@@ -1,0 +1,52 @@
+{
+  "cycle": 60,
+  "astra_external_patch_present": false,
+  "production_defects_and_perf": {
+    "derivation_cache_immutable": true,
+    "stale_principle_index_cleaned": true,
+    "chain_4000_removed": 4000,
+    "chain_4000_ms": 2.49,
+    "fanout_4000_removed": 4000,
+    "fanout_4000_ms": 4.28
+  },
+  "end_to_end_lifecycle": {
+    "stage_a_synthesized": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))",
+    "stage_a_exams": 2,
+    "stage_b_recursive_selected": true,
+    "stage_b_exams": 1,
+    "stage_c_v32_bytes": 2102,
+    "stage_d_fresh_process_restore": {
+      "props": 1,
+      "ledger": 7,
+      "arith_6": "36"
+    },
+    "stage_d_ok": true,
+    "stage_e_unseen_transfer_ok": true,
+    "stage_e_exams": 1,
+    "stage_fg_revision_report": {
+      "contradicted": [
+        "relprop:1"
+      ],
+      "invalidated": [
+        "conc:logical_only"
+      ],
+      "preserved_alt_justification": [
+        "conc:alt_justified"
+      ],
+      "preserved_independent_evidence": [
+        "conc:indep_verified"
+      ],
+      "preserved_discovery_only": [
+        "conc:discovered_only"
+      ],
+      "unaffected": [
+        "conc:unrelated",
+        "prem:alt_ok"
+      ]
+    },
+    "stage_fg_ok": true,
+    "stage_h_continued_learning_ok": true,
+    "stage_h_exams": 2,
+    "all_stages_passed": true
+  }
+}
