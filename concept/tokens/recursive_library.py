@@ -305,7 +305,7 @@ class RecursiveLibrary:
                     return
                 raise ValueError("invalid_spatial_operation")
             if domain == "relation":
-                rel_arities = {"REL": 1, "ID": 0, "CONV": 1, "COMP": 2, "INTER": 2, "SUBSET": 2}
+                rel_arities = {"REL": 1, "ID": 0, "TOP": 0, "EMPTY": 0, "CONV": 1, "COMP": 2, "INTER": 2, "SUBSET": 2}
                 if n.op not in rel_arities or len(n.args) != rel_arities[n.op]:
                     raise ValueError("invalid_relation_operation")
                 if n.op == "REL":

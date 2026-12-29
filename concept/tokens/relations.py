@@ -26,12 +26,16 @@ from concept.tokens.recursive_library import decode, encode
 
 
 def eval_rel_expr(expr: E, env: dict[str, set[tuple[str, str]]], nodes: set[str]) -> set[tuple[str, str]] | bool:
-    """Execute a pure `ExprNode` relational expression (`REL`, `ID`, `CONV`, `COMP`, `INTER`, `SUBSET`)."""
+    """Execute a pure `ExprNode` relational expression (`REL`, `ID`, `TOP`, `EMPTY`, `CONV`, `COMP`, `INTER`, `SUBSET`)."""
     op = expr.op
     if op == "REL":
         return set(env[expr.args[0]])
     if op == "ID":
         return {(n, n) for n in nodes}
+    if op == "TOP":
+        return {(a, b) for a in nodes for b in nodes}
+    if op == "EMPTY":
+        return set()
     if op == "CONV":
         r = eval_rel_expr(expr.args[0], env, nodes)
         return {(b, a) for a, b in r}
