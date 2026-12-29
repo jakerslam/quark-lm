@@ -1,0 +1,1084 @@
+{
+ "repeats": [
+  {
+   "71/fresh": {
+    "ns": 49195916,
+    "correct": 64
+   },
+   "71/double": {
+    "ns": 80438747,
+    "correct": 65
+   },
+   "71/whole": {
+    "ns": 45050042,
+    "correct": 108
+   },
+   "71/hier": {
+    "ns": 46566502,
+    "correct": 109
+   },
+   "71/constraint": {
+    "ns": 50787207,
+    "correct": 109
+   },
+   "71/generic": {
+    "ns": 58450959,
+    "correct": 57
+   },
+   "71/matched": {
+    "correct": 64,
+    "evals": 6893,
+    "work": 15465,
+    "ns": 52445458,
+    "search_ns": 46278079
+   },
+   "72/fresh": {
+    "ns": 52366833,
+    "correct": 56
+   },
+   "72/double": {
+    "ns": 88078247,
+    "correct": 56
+   },
+   "72/whole": {
+    "ns": 45866796,
+    "correct": 104
+   },
+   "72/hier": {
+    "ns": 46989500,
+    "correct": 104
+   },
+   "72/constraint": {
+    "ns": 50768543,
+    "correct": 104
+   },
+   "72/generic": {
+    "ns": 59901169,
+    "correct": 45
+   },
+   "72/matched": {
+    "correct": 56,
+    "evals": 7436,
+    "work": 16387,
+    "ns": 54889745,
+    "search_ns": 49761239
+   },
+   "73/fresh": {
+    "ns": 58239797,
+    "correct": 57
+   },
+   "73/double": {
+    "ns": 95756756,
+    "correct": 59
+   },
+   "73/whole": {
+    "ns": 48597541,
+    "correct": 113
+   },
+   "73/hier": {
+    "ns": 51135836,
+    "correct": 113
+   },
+   "73/constraint": {
+    "ns": 55616043,
+    "correct": 113
+   },
+   "73/generic": {
+    "ns": 64048126,
+    "correct": 50
+   },
+   "73/matched": {
+    "correct": 57,
+    "evals": 7963,
+    "work": 19057,
+    "ns": 59267763,
+    "search_ns": 54339467
+   },
+   "74/fresh": {
+    "ns": 54123415,
+    "correct": 60
+   },
+   "74/double": {
+    "ns": 88966207,
+    "correct": 61
+   },
+   "74/whole": {
+    "ns": 49803166,
+    "correct": 108
+   },
+   "74/hier": {
+    "ns": 51028879,
+    "correct": 108
+   },
+   "74/constraint": {
+    "ns": 53246287,
+    "correct": 108
+   },
+   "74/generic": {
+    "ns": 62896623,
+    "correct": 47
+   },
+   "74/matched": {
+    "correct": 60,
+    "evals": 7626,
+    "work": 17482,
+    "ns": 57497753,
+    "search_ns": 52349044
+   },
+   "75/fresh": {
+    "ns": 48863669,
+    "correct": 59
+   },
+   "75/double": {
+    "ns": 81951998,
+    "correct": 60
+   },
+   "75/whole": {
+    "ns": 46091037,
+    "correct": 107
+   },
+   "75/hier": {
+    "ns": 47691458,
+    "correct": 107
+   },
+   "75/constraint": {
+    "ns": 52950292,
+    "correct": 107
+   },
+   "75/generic": {
+    "ns": 60127832,
+    "correct": 55
+   },
+   "75/matched": {
+    "correct": 59,
+    "evals": 6998,
+    "work": 15896,
+    "ns": 52538419,
+    "search_ns": 47450378
+   }
+  },
+  {
+   "71/fresh": {
+    "ns": 49688787,
+    "correct": 64
+   },
+   "71/double": {
+    "ns": 80587547,
+    "correct": 65
+   },
+   "71/whole": {
+    "ns": 44773417,
+    "correct": 108
+   },
+   "71/hier": {
+    "ns": 46526910,
+    "correct": 109
+   },
+   "71/constraint": {
+    "ns": 49997380,
+    "correct": 109
+   },
+   "71/generic": {
+    "ns": 58441337,
+    "correct": 57
+   },
+   "71/matched": {
+    "correct": 64,
+    "evals": 6850,
+    "work": 15377,
+    "ns": 51174376,
+    "search_ns": 45822458
+   },
+   "72/fresh": {
+    "ns": 52558667,
+    "correct": 56
+   },
+   "72/double": {
+    "ns": 87964122,
+    "correct": 56
+   },
+   "72/whole": {
+    "ns": 46202371,
+    "correct": 104
+   },
+   "72/hier": {
+    "ns": 47477834,
+    "correct": 104
+   },
+   "72/constraint": {
+    "ns": 51462002,
+    "correct": 104
+   },
+   "72/generic": {
+    "ns": 60256495,
+    "correct": 45
+   },
+   "72/matched": {
+    "correct": 56,
+    "evals": 7466,
+    "work": 16465,
+    "ns": 54868002,
+    "search_ns": 49886797
+   },
+   "73/fresh": {
+    "ns": 55398504,
+    "correct": 57
+   },
+   "73/double": {
+    "ns": 98205547,
+    "correct": 59
+   },
+   "73/whole": {
+    "ns": 48990256,
+    "correct": 113
+   },
+   "73/hier": {
+    "ns": 50782917,
+    "correct": 113
+   },
+   "73/constraint": {
+    "ns": 55625541,
+    "correct": 113
+   },
+   "73/generic": {
+    "ns": 64186253,
+    "correct": 50
+   },
+   "73/matched": {
+    "correct": 57,
+    "evals": 7958,
+    "work": 18997,
+    "ns": 59202498,
+    "search_ns": 54272540
+   },
+   "74/fresh": {
+    "ns": 54249706,
+    "correct": 60
+   },
+   "74/double": {
+    "ns": 88838422,
+    "correct": 61
+   },
+   "74/whole": {
+    "ns": 49499961,
+    "correct": 108
+   },
+   "74/hier": {
+    "ns": 50938412,
+    "correct": 108
+   },
+   "74/constraint": {
+    "ns": 53211500,
+    "correct": 108
+   },
+   "74/generic": {
+    "ns": 63044664,
+    "correct": 47
+   },
+   "74/matched": {
+    "correct": 60,
+    "evals": 7600,
+    "work": 17430,
+    "ns": 57097207,
+    "search_ns": 51808127
+   },
+   "75/fresh": {
+    "ns": 51235960,
+    "correct": 59
+   },
+   "75/double": {
+    "ns": 82528659,
+    "correct": 60
+   },
+   "75/whole": {
+    "ns": 45956750,
+    "correct": 107
+   },
+   "75/hier": {
+    "ns": 47807953,
+    "correct": 107
+   },
+   "75/constraint": {
+    "ns": 52740926,
+    "correct": 107
+   },
+   "75/generic": {
+    "ns": 58212636,
+    "correct": 55
+   },
+   "75/matched": {
+    "correct": 59,
+    "evals": 7021,
+    "work": 15938,
+    "ns": 52517164,
+    "search_ns": 47437791
+   }
+  },
+  {
+   "71/fresh": {
+    "ns": 49069829,
+    "correct": 64
+   },
+   "71/double": {
+    "ns": 80973209,
+    "correct": 65
+   },
+   "71/whole": {
+    "ns": 44977170,
+    "correct": 108
+   },
+   "71/hier": {
+    "ns": 45827914,
+    "correct": 109
+   },
+   "71/constraint": {
+    "ns": 51663409,
+    "correct": 109
+   },
+   "71/generic": {
+    "ns": 58297042,
+    "correct": 57
+   },
+   "71/matched": {
+    "correct": 64,
+    "evals": 6894,
+    "work": 15471,
+    "ns": 51703678,
+    "search_ns": 46341588
+   },
+   "72/fresh": {
+    "ns": 52456122,
+    "correct": 56
+   },
+   "72/double": {
+    "ns": 87904163,
+    "correct": 56
+   },
+   "72/whole": {
+    "ns": 46156212,
+    "correct": 104
+   },
+   "72/hier": {
+    "ns": 47457838,
+    "correct": 104
+   },
+   "72/constraint": {
+    "ns": 51337119,
+    "correct": 104
+   },
+   "72/generic": {
+    "ns": 60101454,
+    "correct": 45
+   },
+   "72/matched": {
+    "correct": 56,
+    "evals": 7474,
+    "work": 16485,
+    "ns": 54904961,
+    "search_ns": 49955085
+   },
+   "73/fresh": {
+    "ns": 58005084,
+    "correct": 57
+   },
+   "73/double": {
+    "ns": 95690911,
+    "correct": 59
+   },
+   "73/whole": {
+    "ns": 48726341,
+    "correct": 113
+   },
+   "73/hier": {
+    "ns": 50953072,
+    "correct": 113
+   },
+   "73/constraint": {
+    "ns": 55926083,
+    "correct": 113
+   },
+   "73/generic": {
+    "ns": 64350918,
+    "correct": 50
+   },
+   "73/matched": {
+    "correct": 57,
+    "evals": 8003,
+    "work": 19137,
+    "ns": 59387922,
+    "search_ns": 54616334
+   },
+   "74/fresh": {
+    "ns": 53949335,
+    "correct": 60
+   },
+   "74/double": {
+    "ns": 88875958,
+    "correct": 61
+   },
+   "74/whole": {
+    "ns": 49409040,
+    "correct": 108
+   },
+   "74/hier": {
+    "ns": 50475625,
+    "correct": 108
+   },
+   "74/constraint": {
+    "ns": 53407420,
+    "correct": 108
+   },
+   "74/generic": {
+    "ns": 62584495,
+    "correct": 47
+   },
+   "74/matched": {
+    "correct": 60,
+    "evals": 7615,
+    "work": 17464,
+    "ns": 57236210,
+    "search_ns": 51973793
+   },
+   "75/fresh": {
+    "ns": 48616331,
+    "correct": 59
+   },
+   "75/double": {
+    "ns": 82051829,
+    "correct": 60
+   },
+   "75/whole": {
+    "ns": 46119626,
+    "correct": 107
+   },
+   "75/hier": {
+    "ns": 47515994,
+    "correct": 107
+   },
+   "75/constraint": {
+    "ns": 52641588,
+    "correct": 107
+   },
+   "75/generic": {
+    "ns": 57787917,
+    "correct": 55
+   },
+   "75/matched": {
+    "correct": 59,
+    "evals": 7002,
+    "work": 15890,
+    "ns": 52536825,
+    "search_ns": 47281246
+   }
+  }
+ ],
+ "utility": {
+  "calibration_ns": 122000,
+  "observations": 164,
+  "results": {
+   "utility": {
+    "correct": 231,
+    "work": 35227,
+    "unused": 140,
+    "merges": 171,
+    "ns": 165427416
+   },
+   "frequency": {
+    "correct": 186,
+    "work": 38607,
+    "unused": 185,
+    "merges": 75,
+    "ns": 173839083
+   },
+   "recent": {
+    "correct": 187,
+    "work": 38078,
+    "unused": 183,
+    "merges": 75,
+    "ns": 182969084
+   },
+   "simple": {
+    "correct": 186,
+    "work": 38589,
+    "unused": 184,
+    "merges": 75,
+    "ns": 180780708
+   },
+   "random": {
+    "correct": 235,
+    "work": 34316,
+    "unused": 132,
+    "merges": 156,
+    "ns": 164759333
+   }
+  }
+ },
+ "stress": [
+  {
+   "retrieved": 1,
+   "retrieve_ns": 2292,
+   "proposals": 25,
+   "found": 20,
+   "acq": 5,
+   "via_requirement": 0,
+   "work": 65,
+   "evals": 25,
+   "search_ns": 233250,
+   "stage": "before",
+   "n": 0,
+   "placement": "first",
+   "bytes": 466,
+   "build_ns": 53833,
+   "correct": true,
+   "ns": 375542
+  },
+  {
+   "retrieved": 1,
+   "retrieve_ns": 1750,
+   "proposals": 25,
+   "found": 20,
+   "acq": 5,
+   "via_requirement": 0,
+   "work": 65,
+   "evals": 25,
+   "search_ns": 232583,
+   "stage": "restored",
+   "n": 0,
+   "placement": "first",
+   "bytes": 466,
+   "build_ns": 53833,
+   "correct": true,
+   "ns": 684958
+  },
+  {
+   "retrieved": 1,
+   "retrieve_ns": 1750,
+   "proposals": 25,
+   "found": 20,
+   "acq": 5,
+   "via_requirement": 0,
+   "work": 65,
+   "evals": 25,
+   "search_ns": 228417,
+   "stage": "before",
+   "n": 0,
+   "placement": "last",
+   "bytes": 466,
+   "build_ns": 36250,
+   "correct": true,
+   "ns": 347541
+  },
+  {
+   "retrieved": 1,
+   "retrieve_ns": 1500,
+   "proposals": 25,
+   "found": 20,
+   "acq": 5,
+   "via_requirement": 0,
+   "work": 65,
+   "evals": 25,
+   "search_ns": 228042,
+   "stage": "restored",
+   "n": 0,
+   "placement": "last",
+   "bytes": 466,
+   "build_ns": 36250,
+   "correct": true,
+   "ns": 649916
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 4792,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 767208,
+   "stage": "before",
+   "n": 10,
+   "placement": "first",
+   "bytes": 4467,
+   "build_ns": 201459,
+   "correct": false,
+   "ns": 987209
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 3292,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 772167,
+   "stage": "restored",
+   "n": 10,
+   "placement": "first",
+   "bytes": 4467,
+   "build_ns": 201459,
+   "correct": false,
+   "ns": 1768875
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 3666,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 760250,
+   "stage": "before",
+   "n": 10,
+   "placement": "last",
+   "bytes": 4467,
+   "build_ns": 188750,
+   "correct": false,
+   "ns": 969458
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 3042,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 761375,
+   "stage": "restored",
+   "n": 10,
+   "placement": "last",
+   "bytes": 4467,
+   "build_ns": 188750,
+   "correct": false,
+   "ns": 1740291
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 7000,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 773042,
+   "stage": "before",
+   "n": 100,
+   "placement": "first",
+   "bytes": 40568,
+   "build_ns": 1759083,
+   "correct": false,
+   "ns": 2559250
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 4916,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 773958,
+   "stage": "restored",
+   "n": 100,
+   "placement": "first",
+   "bytes": 40568,
+   "build_ns": 1759083,
+   "correct": false,
+   "ns": 3343500
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 6833,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 766083,
+   "stage": "before",
+   "n": 100,
+   "placement": "last",
+   "bytes": 40568,
+   "build_ns": 1748792,
+   "correct": false,
+   "ns": 2554209
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 5000,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 772125,
+   "stage": "restored",
+   "n": 100,
+   "placement": "last",
+   "bytes": 40568,
+   "build_ns": 1748792,
+   "correct": false,
+   "ns": 3336459
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 7083,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 767042,
+   "stage": "before",
+   "n": 1000,
+   "placement": "first",
+   "bytes": 403279,
+   "build_ns": 17652166,
+   "correct": false,
+   "ns": 18482875
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 4875,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 770166,
+   "stage": "restored",
+   "n": 1000,
+   "placement": "first",
+   "bytes": 403279,
+   "build_ns": 17652166,
+   "correct": false,
+   "ns": 19268500
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 6584,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 764500,
+   "stage": "before",
+   "n": 1000,
+   "placement": "last",
+   "bytes": 403279,
+   "build_ns": 16819458,
+   "correct": false,
+   "ns": 17807250
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 4833,
+   "proposals": 96,
+   "found": 56,
+   "acq": 40,
+   "work": 206,
+   "evals": 96,
+   "search_ns": 776792,
+   "stage": "restored",
+   "n": 1000,
+   "placement": "last",
+   "bytes": 403279,
+   "build_ns": 16819458,
+   "correct": false,
+   "ns": 18599458
+  }
+ ],
+ "easy": [
+  {
+   "retrieved": 1,
+   "retrieve_ns": 1833,
+   "proposals": 24,
+   "found": 19,
+   "acq": 4,
+   "via_requirement": 0,
+   "work": 49,
+   "evals": 23,
+   "search_ns": 188041,
+   "stage": "before",
+   "n": 0,
+   "placement": "first",
+   "bytes": 396,
+   "build_ns": 27292,
+   "correct": true,
+   "ns": 281167
+  },
+  {
+   "retrieved": 1,
+   "retrieve_ns": 1709,
+   "proposals": 24,
+   "found": 19,
+   "acq": 4,
+   "via_requirement": 0,
+   "work": 49,
+   "evals": 23,
+   "search_ns": 187417,
+   "stage": "restored",
+   "n": 0,
+   "placement": "first",
+   "bytes": 396,
+   "build_ns": 27292,
+   "correct": true,
+   "ns": 525584
+  },
+  {
+   "retrieved": 1,
+   "retrieve_ns": 1667,
+   "proposals": 24,
+   "found": 19,
+   "acq": 4,
+   "via_requirement": 0,
+   "work": 49,
+   "evals": 23,
+   "search_ns": 190917,
+   "stage": "before",
+   "n": 0,
+   "placement": "last",
+   "bytes": 396,
+   "build_ns": 24625,
+   "correct": true,
+   "ns": 280167
+  },
+  {
+   "retrieved": 1,
+   "retrieve_ns": 1708,
+   "proposals": 24,
+   "found": 19,
+   "acq": 4,
+   "via_requirement": 0,
+   "work": 49,
+   "evals": 23,
+   "search_ns": 189750,
+   "stage": "restored",
+   "n": 0,
+   "placement": "last",
+   "bytes": 396,
+   "build_ns": 24625,
+   "correct": true,
+   "ns": 525958
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 3625,
+   "proposals": 74,
+   "found": 45,
+   "acq": 29,
+   "via_requirement": 0,
+   "work": 145,
+   "evals": 74,
+   "search_ns": 546333,
+   "stage": "before",
+   "n": 10,
+   "placement": "first",
+   "bytes": 3697,
+   "build_ns": 142625,
+   "correct": true,
+   "ns": 756583
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 3083,
+   "proposals": 74,
+   "found": 45,
+   "acq": 29,
+   "via_requirement": 0,
+   "work": 145,
+   "evals": 74,
+   "search_ns": 543042,
+   "stage": "restored",
+   "n": 10,
+   "placement": "first",
+   "bytes": 3697,
+   "build_ns": 142625,
+   "correct": true,
+   "ns": 1356917
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 3583,
+   "proposals": 74,
+   "found": 45,
+   "acq": 29,
+   "via_requirement": 0,
+   "work": 145,
+   "evals": 74,
+   "search_ns": 545292,
+   "stage": "before",
+   "n": 10,
+   "placement": "last",
+   "bytes": 3697,
+   "build_ns": 139416,
+   "correct": true,
+   "ns": 752000
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 2875,
+   "proposals": 74,
+   "found": 45,
+   "acq": 29,
+   "via_requirement": 0,
+   "work": 145,
+   "evals": 74,
+   "search_ns": 545875,
+   "stage": "restored",
+   "n": 10,
+   "placement": "last",
+   "bytes": 3697,
+   "build_ns": 139416,
+   "correct": true,
+   "ns": 1353583
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 6500,
+   "proposals": 74,
+   "found": 45,
+   "acq": 29,
+   "via_requirement": 0,
+   "work": 145,
+   "evals": 74,
+   "search_ns": 557000,
+   "stage": "before",
+   "n": 100,
+   "placement": "first",
+   "bytes": 33498,
+   "build_ns": 1330250,
+   "correct": true,
+   "ns": 1956250
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 4750,
+   "proposals": 74,
+   "found": 45,
+   "acq": 29,
+   "via_requirement": 0,
+   "work": 145,
+   "evals": 74,
+   "search_ns": 550583,
+   "stage": "restored",
+   "n": 100,
+   "placement": "first",
+   "bytes": 33498,
+   "build_ns": 1330250,
+   "correct": true,
+   "ns": 2564417
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 6500,
+   "proposals": 74,
+   "found": 45,
+   "acq": 29,
+   "via_requirement": 0,
+   "work": 145,
+   "evals": 74,
+   "search_ns": 552459,
+   "stage": "before",
+   "n": 100,
+   "placement": "last",
+   "bytes": 33498,
+   "build_ns": 1223459,
+   "correct": true,
+   "ns": 1858417
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 4708,
+   "proposals": 74,
+   "found": 45,
+   "acq": 29,
+   "via_requirement": 0,
+   "work": 145,
+   "evals": 74,
+   "search_ns": 548333,
+   "stage": "restored",
+   "n": 100,
+   "placement": "last",
+   "bytes": 33498,
+   "build_ns": 1223459,
+   "correct": true,
+   "ns": 2464167
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 6916,
+   "proposals": 74,
+   "found": 45,
+   "acq": 29,
+   "via_requirement": 0,
+   "work": 145,
+   "evals": 74,
+   "search_ns": 555125,
+   "stage": "before",
+   "n": 1000,
+   "placement": "first",
+   "bytes": 333209,
+   "build_ns": 12300083,
+   "correct": true,
+   "ns": 12944292
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 4792,
+   "proposals": 74,
+   "found": 45,
+   "acq": 29,
+   "via_requirement": 0,
+   "work": 145,
+   "evals": 74,
+   "search_ns": 551833,
+   "stage": "restored",
+   "n": 1000,
+   "placement": "first",
+   "bytes": 333209,
+   "build_ns": 12300083,
+   "correct": true,
+   "ns": 13559208
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 10792,
+   "proposals": 74,
+   "found": 45,
+   "acq": 29,
+   "via_requirement": 0,
+   "work": 145,
+   "evals": 74,
+   "search_ns": 562417,
+   "stage": "before",
+   "n": 1000,
+   "placement": "last",
+   "bytes": 333209,
+   "build_ns": 16196333,
+   "correct": true,
+   "ns": 16984625
+  },
+  {
+   "retrieved": 8,
+   "retrieve_ns": 5084,
+   "proposals": 74,
+   "found": 45,
+   "acq": 29,
+   "via_requirement": 0,
+   "work": 145,
+   "evals": 74,
+   "search_ns": 552334,
+   "stage": "restored",
+   "n": 1000,
+   "placement": "last",
+   "bytes": 333209,
+   "build_ns": 16196333,
+   "correct": true,
+   "ns": 17600000
+  }
+ ]
+}

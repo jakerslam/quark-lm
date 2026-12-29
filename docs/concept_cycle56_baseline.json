@@ -1,0 +1,932 @@
+{
+  "longitudinal_300": {
+    "A_stateless": {
+      "total_ok": "62/300",
+      "solved": 62,
+      "accuracy": 0.2067,
+      "work": 49122,
+      "evals": 25479,
+      "disc_per_1k": 1.262,
+      "ms": 170.1,
+      "quintiles": [
+        0.0,
+        0.183,
+        0.35,
+        0.283,
+        0.217
+      ]
+    },
+    "B_frontloaded_hier": {
+      "total_ok": "64/300",
+      "solved": 64,
+      "accuracy": 0.2133,
+      "work": 62652,
+      "evals": 25294,
+      "disc_per_1k": 1.022,
+      "ms": 233.2,
+      "quintiles": [
+        0.0,
+        0.283,
+        0.267,
+        0.267,
+        0.25
+      ]
+    },
+    "C_interleaved_50_50": {
+      "total_ok": "68/300",
+      "solved": 68,
+      "accuracy": 0.2267,
+      "work": 52403,
+      "evals": 25158,
+      "disc_per_1k": 1.298,
+      "ms": 209.6,
+      "quintiles": [
+        0.0,
+        0.217,
+        0.333,
+        0.3,
+        0.283
+      ]
+    },
+    "D_reserved_foundational": {
+      "total_ok": "68/300",
+      "solved": 68,
+      "accuracy": 0.2267,
+      "work": 52245,
+      "evals": 25256,
+      "disc_per_1k": 1.302,
+      "ms": 208.3,
+      "quintiles": [
+        0.0,
+        0.217,
+        0.333,
+        0.3,
+        0.283
+      ]
+    },
+    "E_interleaved_ctx_alpha": {
+      "total_ok": "68/300",
+      "solved": 68,
+      "accuracy": 0.2267,
+      "work": 52771,
+      "evals": 25245,
+      "disc_per_1k": 1.289,
+      "ms": 233.5,
+      "quintiles": [
+        0.0,
+        0.217,
+        0.35,
+        0.3,
+        0.267
+      ]
+    }
+  },
+  "longitudinal_600": {
+    "A_stateless": {
+      "total_ok": "113/600",
+      "solved": 113,
+      "accuracy": 0.1883,
+      "work": 98123,
+      "evals": 50816,
+      "disc_per_1k": 1.152,
+      "ms": 333.6,
+      "quintiles": [
+        0.0,
+        0.242,
+        0.233,
+        0.25,
+        0.217
+      ]
+    },
+    "B_frontloaded_hier": {
+      "total_ok": "100/600",
+      "solved": 100,
+      "accuracy": 0.1667,
+      "work": 128235,
+      "evals": 50933,
+      "disc_per_1k": 0.78,
+      "ms": 464.2,
+      "quintiles": [
+        0.0,
+        0.167,
+        0.192,
+        0.233,
+        0.242
+      ]
+    },
+    "C_interleaved_50_50": {
+      "total_ok": "117/600",
+      "solved": 117,
+      "accuracy": 0.195,
+      "work": 105175,
+      "evals": 50261,
+      "disc_per_1k": 1.112,
+      "ms": 420.6,
+      "quintiles": [
+        0.0,
+        0.208,
+        0.225,
+        0.283,
+        0.258
+      ]
+    },
+    "D_reserved_foundational": {
+      "total_ok": "113/600",
+      "solved": 113,
+      "accuracy": 0.1883,
+      "work": 104915,
+      "evals": 50636,
+      "disc_per_1k": 1.077,
+      "ms": 425.5,
+      "quintiles": [
+        0.0,
+        0.208,
+        0.225,
+        0.275,
+        0.233
+      ]
+    },
+    "E_interleaved_ctx_alpha": {
+      "total_ok": "120/600",
+      "solved": 120,
+      "accuracy": 0.2,
+      "work": 105583,
+      "evals": 50047,
+      "disc_per_1k": 1.137,
+      "ms": 464.2,
+      "quintiles": [
+        0.0,
+        0.208,
+        0.217,
+        0.308,
+        0.267
+      ]
+    }
+  },
+  "raw_front": {
+    "total_ok": "57/600",
+    "solved": 57,
+    "accuracy": 0.095,
+    "work": 128116,
+    "evals": 53203,
+    "disc_per_1k": 0.445,
+    "ms": 408.4,
+    "quintiles": [
+      0.0,
+      0.117,
+      0.108,
+      0.142,
+      0.108
+    ]
+  },
+  "dedup_only": {
+    "total_ok": "113/600",
+    "solved": 113,
+    "accuracy": 0.1883,
+    "work": 98123,
+    "evals": 50816,
+    "disc_per_1k": 1.152,
+    "ms": 388.9,
+    "quintiles": [
+      0.0,
+      0.242,
+      0.233,
+      0.25,
+      0.217
+    ]
+  },
+  "targets": {
+    "61": [
+      125,
+      118
+    ],
+    "62": [
+      116,
+      112
+    ]
+  },
+  "legacy_promoted": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "corrected": [
+    {
+      "eager": {
+        "ns": 27777208,
+        "first_index_ns": 833,
+        "index_seconds": 0.0006232070154510438,
+        "rows": [
+          {
+            "gen": 1,
+            "tid": "tok:learn:ea12e9c79379613ec69d",
+            "bytes": 1091,
+            "promote": 88666,
+            "serialize": 161709,
+            "restore": 78208,
+            "verify": 37542
+          },
+          {
+            "gen": 2,
+            "tid": "tok:learn:3abf64475164c0f31b2f",
+            "bytes": 1739,
+            "promote": 140042,
+            "serialize": 268708,
+            "restore": 156542,
+            "verify": 69750
+          },
+          {
+            "gen": 3,
+            "tid": "tok:learn:a0257aa991037594d349",
+            "bytes": 2347,
+            "promote": 184083,
+            "serialize": 364500,
+            "restore": 435167,
+            "verify": 101125
+          },
+          {
+            "gen": 4,
+            "tid": "tok:learn:37862194677d40e51b3c",
+            "bytes": 2967,
+            "promote": 239250,
+            "serialize": 462417,
+            "restore": 349208,
+            "verify": 127584
+          },
+          {
+            "gen": 5,
+            "tid": "tok:learn:2a75058e666b90eeddda",
+            "bytes": 3589,
+            "promote": 293459,
+            "serialize": 561916,
+            "restore": 750875,
+            "verify": 157334
+          },
+          {
+            "gen": 6,
+            "tid": "tok:learn:2aec47c0f84770d73087",
+            "bytes": 4211,
+            "promote": 352959,
+            "serialize": 660625,
+            "restore": 622375,
+            "verify": 188875
+          },
+          {
+            "gen": 7,
+            "tid": "tok:learn:3ea7f6e84ba2e2945949",
+            "bytes": 4827,
+            "promote": 573709,
+            "serialize": 768333,
+            "restore": 803250,
+            "verify": 225250
+          },
+          {
+            "gen": 8,
+            "tid": "tok:learn:198a316ed7b86c3ddf4b",
+            "bytes": 5448,
+            "promote": 468208,
+            "serialize": 1024750,
+            "restore": 1079875,
+            "verify": 250500
+          },
+          {
+            "gen": 9,
+            "tid": "tok:learn:4c8f68448d399d28ca5a",
+            "bytes": 6067,
+            "promote": 528292,
+            "serialize": 963125,
+            "restore": 1287917,
+            "verify": 280750
+          },
+          {
+            "gen": 10,
+            "tid": "tok:learn:262fa936f93c172b3c1d",
+            "bytes": 6691,
+            "promote": 627542,
+            "serialize": 1076833,
+            "restore": 1608709,
+            "verify": 343583
+          },
+          {
+            "gen": 11,
+            "tid": "tok:learn:ca16b36f4c3d3daf5a4f",
+            "bytes": 7314,
+            "promote": 769583,
+            "serialize": 1345167,
+            "restore": 1767833,
+            "verify": 375833
+          },
+          {
+            "gen": 12,
+            "tid": "tok:learn:8fafe1a22ab089c6515e",
+            "bytes": 7940,
+            "promote": 848583,
+            "serialize": 1445042,
+            "restore": 2042750,
+            "verify": 398958
+          }
+        ]
+      },
+      "lazy": {
+        "ns": 29535333,
+        "first_index_ns": 128542,
+        "index_seconds": 0.0001265419996343553,
+        "rows": [
+          {
+            "gen": 1,
+            "tid": "tok:learn:ea12e9c79379613ec69d",
+            "bytes": 1076,
+            "promote": 73833,
+            "serialize": 155375,
+            "restore": 71833,
+            "verify": 34542
+          },
+          {
+            "gen": 2,
+            "tid": "tok:learn:3abf64475164c0f31b2f",
+            "bytes": 1720,
+            "promote": 126042,
+            "serialize": 259666,
+            "restore": 151042,
+            "verify": 66542
+          },
+          {
+            "gen": 3,
+            "tid": "tok:learn:a0257aa991037594d349",
+            "bytes": 2327,
+            "promote": 172250,
+            "serialize": 355583,
+            "restore": 240500,
+            "verify": 97625
+          },
+          {
+            "gen": 4,
+            "tid": "tok:learn:37862194677d40e51b3c",
+            "bytes": 2949,
+            "promote": 220250,
+            "serialize": 736000,
+            "restore": 348208,
+            "verify": 127875
+          },
+          {
+            "gen": 5,
+            "tid": "tok:learn:2a75058e666b90eeddda",
+            "bytes": 3572,
+            "promote": 262292,
+            "serialize": 545917,
+            "restore": 473083,
+            "verify": 160333
+          },
+          {
+            "gen": 6,
+            "tid": "tok:learn:2aec47c0f84770d73087",
+            "bytes": 4192,
+            "promote": 468666,
+            "serialize": 644417,
+            "restore": 621583,
+            "verify": 189625
+          },
+          {
+            "gen": 7,
+            "tid": "tok:learn:3ea7f6e84ba2e2945949",
+            "bytes": 4810,
+            "promote": 353584,
+            "serialize": 1079541,
+            "restore": 786584,
+            "verify": 217708
+          },
+          {
+            "gen": 8,
+            "tid": "tok:learn:198a316ed7b86c3ddf4b",
+            "bytes": 5431,
+            "promote": 400292,
+            "serialize": 3390542,
+            "restore": 1047666,
+            "verify": 246959
+          },
+          {
+            "gen": 9,
+            "tid": "tok:learn:4c8f68448d399d28ca5a",
+            "bytes": 6049,
+            "promote": 450750,
+            "serialize": 952667,
+            "restore": 1283250,
+            "verify": 279792
+          },
+          {
+            "gen": 10,
+            "tid": "tok:learn:262fa936f93c172b3c1d",
+            "bytes": 6672,
+            "promote": 546792,
+            "serialize": 1229375,
+            "restore": 1498500,
+            "verify": 339916
+          },
+          {
+            "gen": 11,
+            "tid": "tok:learn:ca16b36f4c3d3daf5a4f",
+            "bytes": 7296,
+            "promote": 660500,
+            "serialize": 1298875,
+            "restore": 1747708,
+            "verify": 371083
+          },
+          {
+            "gen": 12,
+            "tid": "tok:learn:8fafe1a22ab089c6515e",
+            "bytes": 7921,
+            "promote": 704083,
+            "serialize": 1441417,
+            "restore": 2062292,
+            "verify": 398875
+          }
+        ]
+      }
+    },
+    {
+      "eager": {
+        "ns": 27806667,
+        "first_index_ns": 416,
+        "index_seconds": 0.0006164570222608745,
+        "rows": [
+          {
+            "gen": 1,
+            "tid": "tok:learn:ea12e9c79379613ec69d",
+            "bytes": 1093,
+            "promote": 81542,
+            "serialize": 161083,
+            "restore": 73750,
+            "verify": 34167
+          },
+          {
+            "gen": 2,
+            "tid": "tok:learn:3abf64475164c0f31b2f",
+            "bytes": 1738,
+            "promote": 133000,
+            "serialize": 256209,
+            "restore": 151916,
+            "verify": 66292
+          },
+          {
+            "gen": 3,
+            "tid": "tok:learn:a0257aa991037594d349",
+            "bytes": 2345,
+            "promote": 185459,
+            "serialize": 355791,
+            "restore": 241292,
+            "verify": 96833
+          },
+          {
+            "gen": 4,
+            "tid": "tok:learn:37862194677d40e51b3c",
+            "bytes": 2966,
+            "promote": 524375,
+            "serialize": 463000,
+            "restore": 351542,
+            "verify": 130500
+          },
+          {
+            "gen": 5,
+            "tid": "tok:learn:2a75058e666b90eeddda",
+            "bytes": 3590,
+            "promote": 290417,
+            "serialize": 555333,
+            "restore": 475459,
+            "verify": 157750
+          },
+          {
+            "gen": 6,
+            "tid": "tok:learn:2aec47c0f84770d73087",
+            "bytes": 4210,
+            "promote": 505625,
+            "serialize": 646833,
+            "restore": 632167,
+            "verify": 187958
+          },
+          {
+            "gen": 7,
+            "tid": "tok:learn:3ea7f6e84ba2e2945949",
+            "bytes": 4829,
+            "promote": 411417,
+            "serialize": 897625,
+            "restore": 783417,
+            "verify": 219583
+          },
+          {
+            "gen": 8,
+            "tid": "tok:learn:198a316ed7b86c3ddf4b",
+            "bytes": 5448,
+            "promote": 467208,
+            "serialize": 1217500,
+            "restore": 1067542,
+            "verify": 248167
+          },
+          {
+            "gen": 9,
+            "tid": "tok:learn:4c8f68448d399d28ca5a",
+            "bytes": 6068,
+            "promote": 527916,
+            "serialize": 978167,
+            "restore": 1281208,
+            "verify": 279417
+          },
+          {
+            "gen": 10,
+            "tid": "tok:learn:262fa936f93c172b3c1d",
+            "bytes": 6691,
+            "promote": 628375,
+            "serialize": 1071917,
+            "restore": 1616708,
+            "verify": 341333
+          },
+          {
+            "gen": 11,
+            "tid": "tok:learn:ca16b36f4c3d3daf5a4f",
+            "bytes": 7313,
+            "promote": 770917,
+            "serialize": 1369000,
+            "restore": 1763583,
+            "verify": 371334
+          },
+          {
+            "gen": 12,
+            "tid": "tok:learn:8fafe1a22ab089c6515e",
+            "bytes": 7938,
+            "promote": 823167,
+            "serialize": 1451833,
+            "restore": 2040334,
+            "verify": 405375
+          }
+        ]
+      },
+      "lazy": {
+        "ns": 27349292,
+        "first_index_ns": 130083,
+        "index_seconds": 0.00012866599718108773,
+        "rows": [
+          {
+            "gen": 1,
+            "tid": "tok:learn:ea12e9c79379613ec69d",
+            "bytes": 1075,
+            "promote": 75334,
+            "serialize": 156125,
+            "restore": 71583,
+            "verify": 34750
+          },
+          {
+            "gen": 2,
+            "tid": "tok:learn:3abf64475164c0f31b2f",
+            "bytes": 1720,
+            "promote": 123125,
+            "serialize": 257500,
+            "restore": 152125,
+            "verify": 67584
+          },
+          {
+            "gen": 3,
+            "tid": "tok:learn:a0257aa991037594d349",
+            "bytes": 2328,
+            "promote": 170292,
+            "serialize": 355583,
+            "restore": 241459,
+            "verify": 96875
+          },
+          {
+            "gen": 4,
+            "tid": "tok:learn:37862194677d40e51b3c",
+            "bytes": 2951,
+            "promote": 217583,
+            "serialize": 752542,
+            "restore": 350792,
+            "verify": 131916
+          },
+          {
+            "gen": 5,
+            "tid": "tok:learn:2a75058e666b90eeddda",
+            "bytes": 3571,
+            "promote": 267459,
+            "serialize": 549666,
+            "restore": 470584,
+            "verify": 158208
+          },
+          {
+            "gen": 6,
+            "tid": "tok:learn:2aec47c0f84770d73087",
+            "bytes": 4190,
+            "promote": 471125,
+            "serialize": 661083,
+            "restore": 619500,
+            "verify": 191917
+          },
+          {
+            "gen": 7,
+            "tid": "tok:learn:3ea7f6e84ba2e2945949",
+            "bytes": 4808,
+            "promote": 355709,
+            "serialize": 915916,
+            "restore": 786375,
+            "verify": 222750
+          },
+          {
+            "gen": 8,
+            "tid": "tok:learn:198a316ed7b86c3ddf4b",
+            "bytes": 5431,
+            "promote": 404417,
+            "serialize": 1019875,
+            "restore": 1274333,
+            "verify": 250083
+          },
+          {
+            "gen": 9,
+            "tid": "tok:learn:4c8f68448d399d28ca5a",
+            "bytes": 6049,
+            "promote": 448500,
+            "serialize": 962042,
+            "restore": 1296458,
+            "verify": 283750
+          },
+          {
+            "gen": 10,
+            "tid": "tok:learn:262fa936f93c172b3c1d",
+            "bytes": 6670,
+            "promote": 526750,
+            "serialize": 1052250,
+            "restore": 1606250,
+            "verify": 351375
+          },
+          {
+            "gen": 11,
+            "tid": "tok:learn:ca16b36f4c3d3daf5a4f",
+            "bytes": 7294,
+            "promote": 667708,
+            "serialize": 1374584,
+            "restore": 1770750,
+            "verify": 370166
+          },
+          {
+            "gen": 12,
+            "tid": "tok:learn:8fafe1a22ab089c6515e",
+            "bytes": 7921,
+            "promote": 705625,
+            "serialize": 1468333,
+            "restore": 2045792,
+            "verify": 400166
+          }
+        ]
+      }
+    },
+    {
+      "eager": {
+        "ns": 27921709,
+        "first_index_ns": 458,
+        "index_seconds": 0.0006186229875311255,
+        "rows": [
+          {
+            "gen": 1,
+            "tid": "tok:learn:ea12e9c79379613ec69d",
+            "bytes": 1093,
+            "promote": 79459,
+            "serialize": 157625,
+            "restore": 77333,
+            "verify": 35250
+          },
+          {
+            "gen": 2,
+            "tid": "tok:learn:3abf64475164c0f31b2f",
+            "bytes": 1738,
+            "promote": 133334,
+            "serialize": 259083,
+            "restore": 152250,
+            "verify": 68167
+          },
+          {
+            "gen": 3,
+            "tid": "tok:learn:a0257aa991037594d349",
+            "bytes": 2343,
+            "promote": 185583,
+            "serialize": 357167,
+            "restore": 241333,
+            "verify": 98417
+          },
+          {
+            "gen": 4,
+            "tid": "tok:learn:37862194677d40e51b3c",
+            "bytes": 2969,
+            "promote": 239667,
+            "serialize": 759208,
+            "restore": 350584,
+            "verify": 129958
+          },
+          {
+            "gen": 5,
+            "tid": "tok:learn:2a75058e666b90eeddda",
+            "bytes": 3590,
+            "promote": 292542,
+            "serialize": 555583,
+            "restore": 477083,
+            "verify": 160875
+          },
+          {
+            "gen": 6,
+            "tid": "tok:learn:2aec47c0f84770d73087",
+            "bytes": 4211,
+            "promote": 502042,
+            "serialize": 650958,
+            "restore": 624000,
+            "verify": 190625
+          },
+          {
+            "gen": 7,
+            "tid": "tok:learn:3ea7f6e84ba2e2945949",
+            "bytes": 4824,
+            "promote": 409625,
+            "serialize": 898000,
+            "restore": 789125,
+            "verify": 222792
+          },
+          {
+            "gen": 8,
+            "tid": "tok:learn:198a316ed7b86c3ddf4b",
+            "bytes": 5450,
+            "promote": 466583,
+            "serialize": 1034042,
+            "restore": 1070542,
+            "verify": 255208
+          },
+          {
+            "gen": 9,
+            "tid": "tok:learn:4c8f68448d399d28ca5a",
+            "bytes": 6067,
+            "promote": 531208,
+            "serialize": 975667,
+            "restore": 1503458,
+            "verify": 278875
+          },
+          {
+            "gen": 10,
+            "tid": "tok:learn:262fa936f93c172b3c1d",
+            "bytes": 6691,
+            "promote": 617208,
+            "serialize": 1076500,
+            "restore": 1599500,
+            "verify": 336625
+          },
+          {
+            "gen": 11,
+            "tid": "tok:learn:ca16b36f4c3d3daf5a4f",
+            "bytes": 7312,
+            "promote": 782542,
+            "serialize": 1379583,
+            "restore": 1773000,
+            "verify": 371500
+          },
+          {
+            "gen": 12,
+            "tid": "tok:learn:8fafe1a22ab089c6515e",
+            "bytes": 7940,
+            "promote": 850167,
+            "serialize": 1464500,
+            "restore": 2042041,
+            "verify": 399167
+          }
+        ]
+      },
+      "lazy": {
+        "ns": 27205042,
+        "first_index_ns": 129500,
+        "index_seconds": 0.0001282090088352561,
+        "rows": [
+          {
+            "gen": 1,
+            "tid": "tok:learn:ea12e9c79379613ec69d",
+            "bytes": 1075,
+            "promote": 74959,
+            "serialize": 155916,
+            "restore": 71834,
+            "verify": 34500
+          },
+          {
+            "gen": 2,
+            "tid": "tok:learn:3abf64475164c0f31b2f",
+            "bytes": 1721,
+            "promote": 125208,
+            "serialize": 255459,
+            "restore": 150958,
+            "verify": 68708
+          },
+          {
+            "gen": 3,
+            "tid": "tok:learn:a0257aa991037594d349",
+            "bytes": 2328,
+            "promote": 168500,
+            "serialize": 353375,
+            "restore": 240250,
+            "verify": 97709
+          },
+          {
+            "gen": 4,
+            "tid": "tok:learn:37862194677d40e51b3c",
+            "bytes": 2950,
+            "promote": 214875,
+            "serialize": 754708,
+            "restore": 350250,
+            "verify": 128958
+          },
+          {
+            "gen": 5,
+            "tid": "tok:learn:2a75058e666b90eeddda",
+            "bytes": 3571,
+            "promote": 260542,
+            "serialize": 549792,
+            "restore": 475583,
+            "verify": 158417
+          },
+          {
+            "gen": 6,
+            "tid": "tok:learn:2aec47c0f84770d73087",
+            "bytes": 4191,
+            "promote": 462500,
+            "serialize": 652042,
+            "restore": 618750,
+            "verify": 191708
+          },
+          {
+            "gen": 7,
+            "tid": "tok:learn:3ea7f6e84ba2e2945949",
+            "bytes": 4809,
+            "promote": 356417,
+            "serialize": 903458,
+            "restore": 784167,
+            "verify": 221583
+          },
+          {
+            "gen": 8,
+            "tid": "tok:learn:198a316ed7b86c3ddf4b",
+            "bytes": 5431,
+            "promote": 403166,
+            "serialize": 1016834,
+            "restore": 1068625,
+            "verify": 247166
+          },
+          {
+            "gen": 9,
+            "tid": "tok:learn:4c8f68448d399d28ca5a",
+            "bytes": 6049,
+            "promote": 454375,
+            "serialize": 965542,
+            "restore": 1289000,
+            "verify": 281750
+          },
+          {
+            "gen": 10,
+            "tid": "tok:learn:262fa936f93c172b3c1d",
+            "bytes": 6671,
+            "promote": 527042,
+            "serialize": 1074833,
+            "restore": 1803542,
+            "verify": 338375
+          },
+          {
+            "gen": 11,
+            "tid": "tok:learn:ca16b36f4c3d3daf5a4f",
+            "bytes": 7295,
+            "promote": 657917,
+            "serialize": 1176166,
+            "restore": 1872750,
+            "verify": 367792
+          },
+          {
+            "gen": 12,
+            "tid": "tok:learn:8fafe1a22ab089c6515e",
+            "bytes": 7922,
+            "promote": 935083,
+            "serialize": 1264959,
+            "restore": 2035750,
+            "verify": 399250
+          }
+        ]
+      }
+    }
+  ]
+}

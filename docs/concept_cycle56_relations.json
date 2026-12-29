@@ -1,0 +1,21 @@
+{
+  "False": {
+    "ns": 1667833,
+    "counts": {
+      "multiple": 7,
+      "unique": 254,
+      "inconsistent": 148,
+      "insufficient": 1
+    }
+  },
+  "True": {
+    "ns": 2198583,
+    "counts": {
+      "multiple": 7,
+      "unique": 254,
+      "inconsistent": 148,
+      "insufficient": 1
+    }
+  },
+  "parameter": "3"
+}
