@@ -1,0 +1,3376 @@
+[
+ {
+  "kind": "new",
+  "target": [
+   "rc_r",
+   "w"
+  ],
+  "full": {
+   "cpu": 509.20220600000005,
+   "resolve": 501.52179,
+   "restore": 2.668485000000004,
+   "save": 5.011931000000004,
+   "discovery": 430.09234999999995,
+   "bytes": 13264,
+   "created": [
+    [
+     "tok:b:empty",
+     "SUBSET(CONV(REL('R')), REL('R'))"
+    ],
+    [
+     "tok:b:empty",
+     "SUBSET(REL('R'), ID())"
+    ],
+    [
+     "tok:b:empty",
+     "SUBSET(CONV(REL('R')), ID())"
+    ],
+    [
+     "tok:b:corefl",
+     "SUBSET(COMP(REL('R'), REL('R')), ID())"
+    ],
+    [
+     "tok:b:empty",
+     "SUBSET(COMP(REL('R'), REL('R')), ID())"
+    ],
+    [
+     "tok:b:empty",
+     "SUBSET(COMP(REL('R'), CONV(REL('R'))), REL('R'))"
+    ],
+    [
+     "tok:b:empty",
+     "SUBSET(COMP(CONV(REL('R')), REL('R')), REL('R'))"
+    ]
+   ],
+   "used": [],
+   "calls": 16,
+   "proofs": 7,
+   "tokens": 16,
+   "exams": 88,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:edcaa6fe908b6de5cf8a",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ],
+   "learned_savings": 0
+  },
+  "default": {
+   "cpu": 73.37163599999997,
+   "resolve": 71.48931800000003,
+   "restore": 0.9551909999998998,
+   "save": 0.9271270000000413,
+   "discovery": 0,
+   "bytes": 1995,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 16,
+   "exams": 88,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:edcaa6fe908b6de5cf8a",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ]
+  },
+  "static": {
+   "cpu": 80.91173100000003,
+   "resolve": 78.78090399999996,
+   "restore": 1.008136000000036,
+   "save": 1.1226910000000316,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 88,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ]
+  },
+  "no_prune": {
+   "cpu": 503.6815809999998,
+   "resolve": 498.0450719999999,
+   "restore": 1.0736939999999322,
+   "save": 4.5628150000000005,
+   "discovery": 421.74546399999997,
+   "bytes": 13264,
+   "created": [
+    [
+     "tok:b:empty",
+     "SUBSET(CONV(REL('R')), REL('R'))"
+    ],
+    [
+     "tok:b:empty",
+     "SUBSET(REL('R'), ID())"
+    ],
+    [
+     "tok:b:empty",
+     "SUBSET(CONV(REL('R')), ID())"
+    ],
+    [
+     "tok:b:corefl",
+     "SUBSET(COMP(REL('R'), REL('R')), ID())"
+    ],
+    [
+     "tok:b:empty",
+     "SUBSET(COMP(REL('R'), REL('R')), ID())"
+    ],
+    [
+     "tok:b:empty",
+     "SUBSET(COMP(REL('R'), CONV(REL('R'))), REL('R'))"
+    ],
+    [
+     "tok:b:empty",
+     "SUBSET(COMP(CONV(REL('R')), REL('R')), REL('R'))"
+    ]
+   ],
+   "used": [],
+   "calls": 16,
+   "proofs": 7,
+   "tokens": 16,
+   "exams": 88,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:edcaa6fe908b6de5cf8a",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ]
+  }
+ },
+ {
+  "kind": "new",
+  "target": [
+   "r_rc",
+   "w"
+  ],
+  "no_prune": {
+   "cpu": 565.161767,
+   "resolve": 551.125173,
+   "restore": 5.277249999999981,
+   "save": 8.759344000000056,
+   "discovery": 469.98677799999996,
+   "bytes": 25403,
+   "created": [
+    [
+     "tok:b:corefl",
+     "SUBSET(COMP(REL('R'), COMP(REL('R'), REL('R'))), ID())"
+    ],
+    [
+     "tok:b:empty",
+     "SUBSET(COMP(REL('R'), COMP(REL('R'), REL('R'))), ID())"
+    ],
+    [
+     "tok:b:empty",
+     "SUBSET(COMP(REL('R'), CONV(REL('R'))), ID())"
+    ],
+    [
+     "tok:b:empty",
+     "SUBSET(COMP(CONV(REL('R')), REL('R')), ID())"
+    ],
+    [
+     "tok:b:corefl",
+     "SUBSET(COMP(REL('R'), REL('R')), REL('R'))"
+    ]
+   ],
+   "used": [],
+   "calls": 16,
+   "proofs": 12,
+   "tokens": 17,
+   "exams": 86,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), CONV(REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:90489bc8d84548d5b3fc",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), CONV(REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ]
+  },
+  "default": {
+   "cpu": 78.00988599999994,
+   "resolve": 75.88846699999999,
+   "restore": 1.0212040000000115,
+   "save": 1.1002149999999347,
+   "discovery": 0,
+   "bytes": 2093,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 17,
+   "exams": 86,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), CONV(REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:90489bc8d84548d5b3fc",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), CONV(REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ]
+  },
+  "full": {
+   "cpu": 532.150626,
+   "resolve": 518.790719,
+   "restore": 3.189149999999927,
+   "save": 10.170757000000094,
+   "discovery": 441.76542399999994,
+   "bytes": 25403,
+   "created": [
+    [
+     "tok:b:corefl",
+     "SUBSET(COMP(REL('R'), COMP(REL('R'), REL('R'))), ID())"
+    ],
+    [
+     "tok:b:empty",
+     "SUBSET(COMP(REL('R'), COMP(REL('R'), REL('R'))), ID())"
+    ],
+    [
+     "tok:b:empty",
+     "SUBSET(COMP(REL('R'), CONV(REL('R'))), ID())"
+    ],
+    [
+     "tok:b:empty",
+     "SUBSET(COMP(CONV(REL('R')), REL('R')), ID())"
+    ],
+    [
+     "tok:b:corefl",
+     "SUBSET(COMP(REL('R'), REL('R')), REL('R'))"
+    ]
+   ],
+   "used": [
+    [
+     [
+      "tok:b:empty"
+     ],
+     "SUBSET(REL('R'), ID())"
+    ]
+   ],
+   "calls": 16,
+   "proofs": 12,
+   "tokens": 17,
+   "exams": 85,
+   "pruned": 1,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), CONV(REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:90489bc8d84548d5b3fc",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), CONV(REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ],
+   "learned_savings": 0
+  },
+  "static": {
+   "cpu": 67.53526599999987,
+   "resolve": 65.6928539999999,
+   "restore": 0.9086849999998776,
+   "save": 0.9337270000000899,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 80,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), CONV(REL('R')))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), CONV(REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ]
+  }
+ },
+ {
+  "kind": "new",
+  "target": [
+   "r3",
+   "v"
+  ],
+  "static": {
+   "cpu": 74.61131500000002,
+   "resolve": 70.72617500000001,
+   "restore": 2.384629000000018,
+   "save": 1.5005109999999888,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 72,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), COMP(REL('R'), REL('R')))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R'))))",
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ]
+  },
+  "full": {
+   "cpu": 565.277764,
+   "resolve": 548.8847450000001,
+   "restore": 5.5454579999999964,
+   "save": 10.847560999999928,
+   "discovery": 452.17897300000004,
+   "bytes": 33991,
+   "created": [
+    [
+     "tok:b:empty",
+     "SUBSET(COMP(REL('R'), REL('R')), REL('R'))"
+    ],
+    [
+     "tok:b:corefl",
+     "SUBSET(COMP(REL('R'), COMP(REL('R'), REL('R'))), REL('R'))"
+    ],
+    [
+     "tok:b:empty",
+     "SUBSET(COMP(REL('R'), COMP(REL('R'), REL('R'))), REL('R'))"
+    ]
+   ],
+   "used": [
+    [
+     [
+      "tok:b:empty"
+     ],
+     "SUBSET(REL('R'), ID())"
+    ]
+   ],
+   "calls": 14,
+   "proofs": 15,
+   "tokens": 18,
+   "exams": 81,
+   "pruned": 1,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), COMP(REL('R'), REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:8e3b12deeab88bb69172",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R'))))",
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ],
+   "learned_savings": 0
+  },
+  "no_prune": {
+   "cpu": 583.720772,
+   "resolve": 564.58029,
+   "restore": 5.049447999999984,
+   "save": 14.091034000000036,
+   "discovery": 470.1250880000001,
+   "bytes": 33991,
+   "created": [
+    [
+     "tok:b:empty",
+     "SUBSET(COMP(REL('R'), REL('R')), REL('R'))"
+    ],
+    [
+     "tok:b:corefl",
+     "SUBSET(COMP(REL('R'), COMP(REL('R'), REL('R'))), REL('R'))"
+    ],
+    [
+     "tok:b:empty",
+     "SUBSET(COMP(REL('R'), COMP(REL('R'), REL('R'))), REL('R'))"
+    ]
+   ],
+   "used": [],
+   "calls": 14,
+   "proofs": 15,
+   "tokens": 18,
+   "exams": 82,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), COMP(REL('R'), REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:8e3b12deeab88bb69172",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R'))))",
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ]
+  },
+  "default": {
+   "cpu": 100.92523399999982,
+   "resolve": 98.78621799999996,
+   "restore": 1.1005999999999858,
+   "save": 1.03841599999987,
+   "discovery": 0,
+   "bytes": 2191,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 18,
+   "exams": 82,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), COMP(REL('R'), REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:8e3b12deeab88bb69172",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R'))))",
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ]
+  }
+ },
+ {
+  "kind": "new",
+  "target": [
+   "dense",
+   "r_rc",
+   "x"
+  ],
+  "no_prune": {
+   "cpu": 628.0755710000001,
+   "resolve": 608.9402660000001,
+   "restore": 8.25562499999998,
+   "save": 10.879680000000008,
+   "discovery": 504.321425,
+   "bytes": 34099,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 19,
+   "exams": 353,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), CONV(REL('R'))), INTER(COMP(REL('R'), CONV(REL('R'))), COMP(REL('R'), REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:a803b7d42ea32a1e3d0d",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+    "SUBSET(REL('R'), COMP(REL('R'), CONV(REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), CONV(REL('R'))))"
+   ]
+  },
+  "default": {
+   "cpu": 132.87447299999997,
+   "resolve": 130.24075799999991,
+   "restore": 1.18090600000005,
+   "save": 1.452809000000002,
+   "discovery": 0,
+   "bytes": 2299,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 19,
+   "exams": 353,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), CONV(REL('R'))), INTER(COMP(REL('R'), CONV(REL('R'))), COMP(REL('R'), REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:a803b7d42ea32a1e3d0d",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+    "SUBSET(REL('R'), COMP(REL('R'), CONV(REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), CONV(REL('R'))))"
+   ]
+  },
+  "full": {
+   "cpu": 662.3885410000001,
+   "resolve": 642.571426,
+   "restore": 6.532008000000019,
+   "save": 13.285107000000153,
+   "discovery": 499.6622689999999,
+   "bytes": 34099,
+   "created": [],
+   "used": [
+    [
+     [
+      "tok:b:empty"
+     ],
+     "SUBSET(REL('R'), ID())"
+    ]
+   ],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 19,
+   "exams": 336,
+   "pruned": 17,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), CONV(REL('R'))), INTER(COMP(REL('R'), CONV(REL('R'))), COMP(REL('R'), REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:a803b7d42ea32a1e3d0d",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+    "SUBSET(REL('R'), COMP(REL('R'), CONV(REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), CONV(REL('R'))))"
+   ],
+   "learned_savings": 0
+  },
+  "static": {
+   "cpu": 67.8820139999998,
+   "resolve": 65.72225600000002,
+   "restore": 1.14115599999991,
+   "save": 1.0186019999998734,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 248,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), CONV(REL('R'))), INTER(COMP(REL('R'), CONV(REL('R'))), COMP(REL('R'), REL('R')))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+    "SUBSET(REL('R'), COMP(REL('R'), CONV(REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), CONV(REL('R'))))"
+   ]
+  }
+ },
+ {
+  "kind": "repeat",
+  "target": [
+   "rc_r",
+   "w"
+  ],
+  "full": {
+   "cpu": 640.388327,
+   "resolve": 618.8659520000001,
+   "restore": 8.29339299999998,
+   "save": 13.228981999999974,
+   "discovery": 475.75480899999997,
+   "bytes": 34099,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 19,
+   "exams": 19,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:edcaa6fe908b6de5cf8a",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))"
+   ],
+   "learned_savings": 0
+  },
+  "default": {
+   "cpu": 121.79260899999997,
+   "resolve": 119.088573,
+   "restore": 1.2621139999999968,
+   "save": 1.4419219999999768,
+   "discovery": 0,
+   "bytes": 2299,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 19,
+   "exams": 19,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:edcaa6fe908b6de5cf8a",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))"
+   ]
+  },
+  "no_prune": {
+   "cpu": 595.7927030000002,
+   "resolve": 577.2461940000001,
+   "restore": 6.5760910000000194,
+   "save": 11.970418000000109,
+   "discovery": 451.7291469999998,
+   "bytes": 34099,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 19,
+   "exams": 19,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:edcaa6fe908b6de5cf8a",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))"
+   ]
+  },
+  "static": {
+   "cpu": 65.1616710000003,
+   "resolve": 63.158795000000055,
+   "restore": 1.235164000000168,
+   "save": 0.7677120000000741,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 88,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ]
+  }
+ },
+ {
+  "kind": "base",
+  "target": [
+   "dense"
+  ],
+  "default": {
+   "cpu": 226.74399100000005,
+   "resolve": 220.54737699999998,
+   "restore": 4.068166000000019,
+   "save": 2.1284480000000485,
+   "discovery": 0,
+   "bytes": 2376,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 20,
+   "exams": 2,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "promotion": "promoted",
+   "tid": "tok:rel:4e2e31d5a6edf3fcfa71",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))"
+   ]
+  },
+  "static": {
+   "cpu": 124.05973300000005,
+   "resolve": 120.35506399999997,
+   "restore": 2.108165999999983,
+   "save": 1.596503000000098,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 2,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))"
+   ]
+  },
+  "no_prune": {
+   "cpu": 1098.0057160000001,
+   "resolve": 1058.024439,
+   "restore": 13.78378500000008,
+   "save": 26.19749200000001,
+   "discovery": 838.767634,
+   "bytes": 34176,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 20,
+   "exams": 2,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "promotion": "promoted",
+   "tid": "tok:rel:4e2e31d5a6edf3fcfa71",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))"
+   ]
+  },
+  "full": {
+   "cpu": 1102.8992160000003,
+   "resolve": 1068.712393,
+   "restore": 13.24485699999991,
+   "save": 20.94196600000032,
+   "discovery": 853.839391,
+   "bytes": 34176,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 20,
+   "exams": 2,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "promotion": "promoted",
+   "tid": "tok:rel:4e2e31d5a6edf3fcfa71",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))"
+   ],
+   "learned_savings": 0
+  }
+ },
+ {
+  "kind": "repeat",
+  "target": [
+   "rc_r",
+   "w"
+  ],
+  "no_prune": {
+   "cpu": 712.3964579999999,
+   "resolve": 682.4820179999999,
+   "restore": 16.60760400000001,
+   "save": 13.306835999999976,
+   "discovery": 553.3193409999999,
+   "bytes": 34176,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 20,
+   "exams": 19,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:edcaa6fe908b6de5cf8a",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))"
+   ]
+  },
+  "full": {
+   "cpu": 600.8033039999999,
+   "resolve": 580.004766,
+   "restore": 7.788441000000034,
+   "save": 13.01009699999986,
+   "discovery": 465.0443539999999,
+   "bytes": 34176,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 20,
+   "exams": 19,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:edcaa6fe908b6de5cf8a",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))"
+   ],
+   "learned_savings": 0
+  },
+  "static": {
+   "cpu": 82.81761200000005,
+   "resolve": 80.83457900000008,
+   "restore": 1.111071999999922,
+   "save": 0.8719610000000557,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 88,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ]
+  },
+  "default": {
+   "cpu": 125.76290100000006,
+   "resolve": 122.67180000000008,
+   "restore": 1.7699749999999312,
+   "save": 1.3211260000000493,
+   "discovery": 0,
+   "bytes": 2376,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 20,
+   "exams": 19,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:edcaa6fe908b6de5cf8a",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))"
+   ]
+  }
+ },
+ {
+  "kind": "miss",
+  "target": [
+   "union"
+  ],
+  "no_prune": {
+   "cpu": 150.62668399999998,
+   "resolve": 128.698726,
+   "restore": 9.008737999999994,
+   "save": 12.919219999999996,
+   "discovery": 0,
+   "bytes": 34176,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 15,
+   "tokens": 20,
+   "exams": 1159,
+   "pruned": 0,
+   "errors": null,
+   "expr": null,
+   "promotion": null,
+   "tid": null,
+   "clauses": null
+  },
+  "static": {
+   "cpu": 77.24045099999995,
+   "resolve": 75.43503099999998,
+   "restore": 1.007881999999995,
+   "save": 0.7975379999999745,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 575,
+   "pruned": 0,
+   "errors": null,
+   "expr": null,
+   "promotion": null,
+   "tid": null,
+   "clauses": null
+  },
+  "default": {
+   "cpu": 128.543766,
+   "resolve": 125.675139,
+   "restore": 1.2298159999999712,
+   "save": 1.6388110000000324,
+   "discovery": 0,
+   "bytes": 2376,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 20,
+   "exams": 1159,
+   "pruned": 0,
+   "errors": null,
+   "expr": null,
+   "promotion": null,
+   "tid": null,
+   "clauses": null
+  },
+  "full": {
+   "cpu": 206.83112900000003,
+   "resolve": 181.73494900000003,
+   "restore": 7.247232000000054,
+   "save": 17.84894799999995,
+   "discovery": 0,
+   "bytes": 34176,
+   "created": [],
+   "used": [
+    [
+     [
+      "tok:b:empty"
+     ],
+     "SUBSET(REL('R'), ID())"
+    ]
+   ],
+   "calls": 0,
+   "proofs": 15,
+   "tokens": 20,
+   "exams": 1141,
+   "pruned": 18,
+   "errors": null,
+   "expr": null,
+   "promotion": null,
+   "tid": null,
+   "clauses": null,
+   "learned_savings": 0
+  }
+ },
+ {
+  "kind": "new",
+  "target": [
+   "r3",
+   "y"
+  ],
+  "default": {
+   "cpu": 210.008164,
+   "resolve": 203.093959,
+   "restore": 4.583377999999982,
+   "save": 2.3308269999999993,
+   "discovery": 0,
+   "bytes": 2474,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 21,
+   "exams": 97,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(REL('R'), REL('R'))), COMP(REL('R'), COMP(REL('R'), REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:8c2b0e808a99f5381aa1",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(REL('R'), REL('R'))))"
+   ]
+  },
+  "full": {
+   "cpu": 1138.9367080000002,
+   "resolve": 1102.312879,
+   "restore": 15.284309000000007,
+   "save": 21.339519999999993,
+   "discovery": 882.8380030000001,
+   "bytes": 34274,
+   "created": [],
+   "used": [
+    [
+     [
+      "tok:b:empty"
+     ],
+     "SUBSET(REL('R'), ID())"
+    ]
+   ],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 21,
+   "exams": 96,
+   "pruned": 1,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(REL('R'), REL('R'))), COMP(REL('R'), COMP(REL('R'), REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:8c2b0e808a99f5381aa1",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(REL('R'), REL('R'))))"
+   ],
+   "learned_savings": 0
+  },
+  "no_prune": {
+   "cpu": 1130.9410420000002,
+   "resolve": 1097.6560160000001,
+   "restore": 13.203472000000147,
+   "save": 20.08155399999987,
+   "discovery": 893.8609660000002,
+   "bytes": 34274,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 21,
+   "exams": 97,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(REL('R'), REL('R'))), COMP(REL('R'), COMP(REL('R'), REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:8c2b0e808a99f5381aa1",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(REL('R'), REL('R'))))"
+   ]
+  },
+  "static": {
+   "cpu": 126.03485200000023,
+   "resolve": 122.58272000000034,
+   "restore": 2.0222819999999047,
+   "save": 1.4298499999999876,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 74,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(REL('R'), REL('R'))), COMP(REL('R'), COMP(REL('R'), REL('R')))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(REL('R'), REL('R'))))"
+   ]
+  }
+ },
+ {
+  "kind": "new",
+  "target": [
+   "dense",
+   "v"
+  ],
+  "default": {
+   "cpu": 259.678918,
+   "resolve": 251.541071,
+   "restore": 5.426679000000007,
+   "save": 2.7111679999999865,
+   "discovery": 0,
+   "bytes": 2571,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 22,
+   "exams": 50,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), REL('R'))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:88c88c21445f1486f873",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ]
+  },
+  "static": {
+   "cpu": 147.69669,
+   "resolve": 144.159984,
+   "restore": 2.0027639999999565,
+   "save": 1.5339420000000246,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 39,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), REL('R'))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ]
+  },
+  "full": {
+   "cpu": 1177.4843380000002,
+   "resolve": 1143.140632,
+   "restore": 14.647260000000074,
+   "save": 19.696445999999924,
+   "discovery": 922.1641920000001,
+   "bytes": 34371,
+   "created": [],
+   "used": [
+    [
+     [
+      "tok:b:empty"
+     ],
+     "SUBSET(REL('R'), ID())"
+    ]
+   ],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 22,
+   "exams": 49,
+   "pruned": 1,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), REL('R'))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:88c88c21445f1486f873",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ],
+   "learned_savings": 0
+  },
+  "no_prune": {
+   "cpu": 1214.36542,
+   "resolve": 1180.6888410000001,
+   "restore": 13.853183000000172,
+   "save": 19.823395999999775,
+   "discovery": 950.5700099999999,
+   "bytes": 34371,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 22,
+   "exams": 50,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), REL('R'))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:88c88c21445f1486f873",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ]
+  }
+ },
+ {
+  "kind": "new",
+  "target": [
+   "u",
+   "v"
+  ],
+  "no_prune": {
+   "cpu": 1358.598467,
+   "resolve": 1320.689648,
+   "restore": 19.267641999999995,
+   "save": 18.64117699999997,
+   "discovery": 1015.3088960000001,
+   "bytes": 34469,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 23,
+   "exams": 206,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))), COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R'))))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:c6c560f5e7c6604a092c",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))))"
+   ]
+  },
+  "full": {
+   "cpu": 1310.444042,
+   "resolve": 1280.2008680000001,
+   "restore": 12.55201000000011,
+   "save": 17.691163999999844,
+   "discovery": 1018.158269,
+   "bytes": 34469,
+   "created": [],
+   "used": [
+    [
+     [
+      "tok:b:empty"
+     ],
+     "SUBSET(REL('R'), ID())"
+    ]
+   ],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 23,
+   "exams": 205,
+   "pruned": 1,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))), COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R'))))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:c6c560f5e7c6604a092c",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))))"
+   ],
+   "learned_savings": 0
+  },
+  "static": {
+   "cpu": 127.81752000000006,
+   "resolve": 124.36541500000021,
+   "restore": 2.1194559999999,
+   "save": 1.3326489999999467,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 115,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))), COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R'))))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))))"
+   ]
+  },
+  "default": {
+   "cpu": 281.3246330000002,
+   "resolve": 274.459691,
+   "restore": 4.312298000000283,
+   "save": 2.552643999999873,
+   "discovery": 0,
+   "bytes": 2669,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 23,
+   "exams": 206,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))), COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R'))))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:c6c560f5e7c6604a092c",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))))"
+   ]
+  }
+ },
+ {
+  "kind": "new",
+  "target": [
+   "rc_r",
+   "r_rc",
+   "w"
+  ],
+  "default": {
+   "cpu": 287.24042499999996,
+   "resolve": 279.333846,
+   "restore": 5.116850999999997,
+   "save": 2.7897279999999682,
+   "discovery": 0,
+   "bytes": 2778,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 24,
+   "exams": 133,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), INTER(COMP(CONV(REL('R')), REL('R')), COMP(REL('R'), CONV(REL('R'))))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:aaf00eb1675c8c6eeb53",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), CONV(REL('R'))))",
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))"
+   ]
+  },
+  "static": {
+   "cpu": 125.1553419999999,
+   "resolve": 121.83511299999998,
+   "restore": 1.9318099999999276,
+   "save": 1.388418999999999,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 459,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), INTER(COMP(CONV(REL('R')), REL('R')), COMP(REL('R'), CONV(REL('R'))))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), CONV(REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ]
+  },
+  "full": {
+   "cpu": 1276.9645070000004,
+   "resolve": 1242.028696,
+   "restore": 14.2590110000001,
+   "save": 20.676800000000185,
+   "discovery": 951.9457179999999,
+   "bytes": 34578,
+   "created": [],
+   "used": [
+    [
+     [
+      "tok:b:empty"
+     ],
+     "SUBSET(REL('R'), ID())"
+    ]
+   ],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 24,
+   "exams": 132,
+   "pruned": 1,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), INTER(COMP(CONV(REL('R')), REL('R')), COMP(REL('R'), CONV(REL('R'))))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:aaf00eb1675c8c6eeb53",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), CONV(REL('R'))))",
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))"
+   ],
+   "learned_savings": 0
+  },
+  "no_prune": {
+   "cpu": 1285.1419659999997,
+   "resolve": 1249.8064639999998,
+   "restore": 13.33095000000003,
+   "save": 22.004551999999876,
+   "discovery": 974.95586,
+   "bytes": 34578,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 24,
+   "exams": 133,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), INTER(COMP(CONV(REL('R')), REL('R')), COMP(REL('R'), CONV(REL('R'))))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:aaf00eb1675c8c6eeb53",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), CONV(REL('R'))))",
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))"
+   ]
+  }
+ },
+ {
+  "kind": "repeat",
+  "target": [
+   "r3",
+   "y"
+  ],
+  "default": {
+   "cpu": 360.806101,
+   "resolve": 352.553851,
+   "restore": 5.604028,
+   "save": 2.6482220000000325,
+   "discovery": 0,
+   "bytes": 2778,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 24,
+   "exams": 13,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(REL('R'), REL('R'))), COMP(REL('R'), COMP(REL('R'), REL('R')))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:8c2b0e808a99f5381aa1",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(REL('R'), REL('R'))), COMP(REL('R'), COMP(REL('R'), REL('R')))))"
+   ]
+  },
+  "full": {
+   "cpu": 1332.0769079999998,
+   "resolve": 1297.51661,
+   "restore": 13.62832400000002,
+   "save": 20.931973999999855,
+   "discovery": 994.944084,
+   "bytes": 34578,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 24,
+   "exams": 13,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(REL('R'), REL('R'))), COMP(REL('R'), COMP(REL('R'), REL('R')))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:8c2b0e808a99f5381aa1",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(REL('R'), REL('R'))), COMP(REL('R'), COMP(REL('R'), REL('R')))))"
+   ],
+   "learned_savings": 0
+  },
+  "static": {
+   "cpu": 131.40226700000017,
+   "resolve": 128.33430199999998,
+   "restore": 1.517287000000124,
+   "save": 1.5506780000000617,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 74,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(REL('R'), REL('R'))), COMP(REL('R'), COMP(REL('R'), REL('R')))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(REL('R'), REL('R'))))"
+   ]
+  },
+  "no_prune": {
+   "cpu": 1362.6810529999998,
+   "resolve": 1316.486007,
+   "restore": 13.742007999999714,
+   "save": 32.453038000000106,
+   "discovery": 1005.0154710000002,
+   "bytes": 34578,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 24,
+   "exams": 13,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(REL('R'), REL('R'))), COMP(REL('R'), COMP(REL('R'), REL('R')))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:8c2b0e808a99f5381aa1",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(REL('R'), REL('R'))), COMP(REL('R'), COMP(REL('R'), REL('R')))))"
+   ]
+  }
+ },
+ {
+  "kind": "base",
+  "target": [
+   "dense"
+  ],
+  "no_prune": {
+   "cpu": 1368.591501,
+   "resolve": 1332.839649,
+   "restore": 15.471346000000011,
+   "save": 20.28050600000006,
+   "discovery": 1019.01694,
+   "bytes": 34578,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 24,
+   "exams": 2,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:4e2e31d5a6edf3fcfa71",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))"
+   ]
+  },
+  "default": {
+   "cpu": 305.82315200000016,
+   "resolve": 299.89019200000007,
+   "restore": 3.4286799999999857,
+   "save": 2.504280000000108,
+   "discovery": 0,
+   "bytes": 2778,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 24,
+   "exams": 2,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:4e2e31d5a6edf3fcfa71",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))"
+   ]
+  },
+  "static": {
+   "cpu": 118.9649300000001,
+   "resolve": 115.77074400000015,
+   "restore": 1.7303709999998773,
+   "save": 1.4638150000000678,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 2,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))"
+   ]
+  },
+  "full": {
+   "cpu": 1306.9040319999995,
+   "resolve": 1272.1469429999997,
+   "restore": 12.732863999999608,
+   "save": 22.024225000000115,
+   "discovery": 965.0252970000001,
+   "bytes": 34578,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 24,
+   "exams": 2,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:4e2e31d5a6edf3fcfa71",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))"
+   ],
+   "learned_savings": 0
+  }
+ },
+ {
+  "kind": "repeat",
+  "target": [
+   "rc_r",
+   "w"
+  ],
+  "static": {
+   "cpu": 74.03147099999998,
+   "resolve": 69.175196,
+   "restore": 3.8341819999999984,
+   "save": 1.022092999999984,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 88,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ]
+  },
+  "no_prune": {
+   "cpu": 757.1137780000001,
+   "resolve": 733.206135,
+   "restore": 9.801355999999998,
+   "save": 14.106287000000066,
+   "discovery": 543.229255,
+   "bytes": 34578,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 24,
+   "exams": 23,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:edcaa6fe908b6de5cf8a",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))"
+   ]
+  },
+  "full": {
+   "cpu": 829.3600409999999,
+   "resolve": 806.59851,
+   "restore": 9.850021999999854,
+   "save": 12.911509000000024,
+   "discovery": 625.3810740000001,
+   "bytes": 34578,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 24,
+   "exams": 23,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:edcaa6fe908b6de5cf8a",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))"
+   ],
+   "learned_savings": 0
+  },
+  "default": {
+   "cpu": 190.36925399999973,
+   "resolve": 186.9942689999998,
+   "restore": 1.7226430000000619,
+   "save": 1.6523419999998623,
+   "discovery": 0,
+   "bytes": 2778,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 24,
+   "exams": 23,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:edcaa6fe908b6de5cf8a",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))"
+   ]
+  }
+ },
+ {
+  "kind": "miss",
+  "target": [
+   "union"
+  ],
+  "no_prune": {
+   "cpu": 360.256984,
+   "resolve": 320.89061399999997,
+   "restore": 16.454863999999986,
+   "save": 22.91150600000003,
+   "discovery": 0,
+   "bytes": 34578,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 15,
+   "tokens": 24,
+   "exams": 2047,
+   "pruned": 0,
+   "errors": null,
+   "expr": null,
+   "promotion": null,
+   "tid": null,
+   "clauses": null
+  },
+  "full": {
+   "cpu": 390.67311499999994,
+   "resolve": 353.617617,
+   "restore": 13.718665999999985,
+   "save": 23.33683199999996,
+   "discovery": 0,
+   "bytes": 34578,
+   "created": [],
+   "used": [
+    [
+     [
+      "tok:b:empty"
+     ],
+     "SUBSET(REL('R'), ID())"
+    ]
+   ],
+   "calls": 0,
+   "proofs": 15,
+   "tokens": 24,
+   "exams": 2025,
+   "pruned": 22,
+   "errors": null,
+   "expr": null,
+   "promotion": null,
+   "tid": null,
+   "clauses": null,
+   "learned_savings": 0
+  },
+  "default": {
+   "cpu": 330.3120839999999,
+   "resolve": 325.10362,
+   "restore": 2.626080999999999,
+   "save": 2.582382999999936,
+   "discovery": 0,
+   "bytes": 2778,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 24,
+   "exams": 2047,
+   "pruned": 0,
+   "errors": null,
+   "expr": null,
+   "promotion": null,
+   "tid": null,
+   "clauses": null
+  },
+  "static": {
+   "cpu": 133.71819900000014,
+   "resolve": 130.53375499999993,
+   "restore": 1.5408120000001873,
+   "save": 1.643632000000025,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 575,
+   "pruned": 0,
+   "errors": null,
+   "expr": null,
+   "promotion": null,
+   "tid": null,
+   "clauses": null
+  }
+ },
+ {
+  "kind": "new",
+  "target": [
+   "dense",
+   "w"
+  ],
+  "default": {
+   "cpu": 311.5037259999999,
+   "resolve": 301.632008,
+   "restore": 6.3357279999999605,
+   "save": 3.5359899999999698,
+   "discovery": 0,
+   "bytes": 2875,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 25,
+   "exams": 54,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), REL('R'))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:2119465bf00e2c448100",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ]
+  },
+  "no_prune": {
+   "cpu": 1376.9024380000003,
+   "resolve": 1339.2972730000001,
+   "restore": 18.468663000000106,
+   "save": 19.136502000000064,
+   "discovery": 1016.718221,
+   "bytes": 34675,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 25,
+   "exams": 54,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), REL('R'))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:2119465bf00e2c448100",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ]
+  },
+  "static": {
+   "cpu": 137.26492400000052,
+   "resolve": 133.80722000000014,
+   "restore": 1.554262000000108,
+   "save": 1.9034420000002683,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 38,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), REL('R'))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ]
+  },
+  "full": {
+   "cpu": 1340.3027179999995,
+   "resolve": 1306.9587239999996,
+   "restore": 13.249335999999857,
+   "save": 20.09465799999998,
+   "discovery": 998.031113,
+   "bytes": 34675,
+   "created": [],
+   "used": [
+    [
+     [
+      "tok:b:empty"
+     ],
+     "SUBSET(REL('R'), ID())"
+    ]
+   ],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 25,
+   "exams": 53,
+   "pruned": 1,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), REL('R'))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:2119465bf00e2c448100",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ],
+   "learned_savings": 0
+  }
+ },
+ {
+  "kind": "new",
+  "target": [
+   "r_rc",
+   "u"
+  ],
+  "default": {
+   "cpu": 340.48107300000015,
+   "resolve": 332.08291,
+   "restore": 5.127039999999994,
+   "save": 3.2711230000001024,
+   "discovery": 0,
+   "bytes": 2973,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 26,
+   "exams": 141,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))), COMP(REL('R'), CONV(REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:1e2e21ede470c77a3535",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), CONV(REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))))"
+   ]
+  },
+  "full": {
+   "cpu": 1367.541946,
+   "resolve": 1328.468648,
+   "restore": 15.744946000000027,
+   "save": 23.328351999999995,
+   "discovery": 999.2908859999999,
+   "bytes": 34773,
+   "created": [],
+   "used": [
+    [
+     [
+      "tok:b:empty"
+     ],
+     "SUBSET(REL('R'), ID())"
+    ]
+   ],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 26,
+   "exams": 140,
+   "pruned": 1,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))), COMP(REL('R'), CONV(REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:1e2e21ede470c77a3535",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), CONV(REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))))"
+   ],
+   "learned_savings": 0
+  },
+  "static": {
+   "cpu": 127.43270599999983,
+   "resolve": 124.0700589999999,
+   "restore": 1.923703999999816,
+   "save": 1.4389430000001084,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 82,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))), COMP(REL('R'), CONV(REL('R')))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), CONV(REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))))"
+   ]
+  },
+  "no_prune": {
+   "cpu": 1387.1735509999999,
+   "resolve": 1352.3802489999998,
+   "restore": 14.712884999999915,
+   "save": 20.080417000000125,
+   "discovery": 1005.0029099999997,
+   "bytes": 34773,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 26,
+   "exams": 141,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))), COMP(REL('R'), CONV(REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:1e2e21ede470c77a3535",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), CONV(REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))))"
+   ]
+  }
+ },
+ {
+  "kind": "new",
+  "target": [
+   "rc_r",
+   "r3"
+  ],
+  "full": {
+   "cpu": 1398.812793,
+   "resolve": 1359.720053,
+   "restore": 16.30030400000001,
+   "save": 22.792435999999952,
+   "discovery": 1026.3958659999998,
+   "bytes": 34871,
+   "created": [],
+   "used": [
+    [
+     [
+      "tok:b:empty"
+     ],
+     "SUBSET(REL('R'), ID())"
+    ]
+   ],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 27,
+   "exams": 116,
+   "pruned": 1,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), REL('R')), COMP(REL('R'), COMP(REL('R'), REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:ad77c861f213f9e9ae9b",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))"
+   ],
+   "learned_savings": 0
+  },
+  "no_prune": {
+   "cpu": 1417.1007110000003,
+   "resolve": 1370.5909060000001,
+   "restore": 23.69886099999985,
+   "save": 22.81094400000029,
+   "discovery": 1009.7929809999996,
+   "bytes": 34871,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 27,
+   "exams": 117,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), REL('R')), COMP(REL('R'), COMP(REL('R'), REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:ad77c861f213f9e9ae9b",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))"
+   ]
+  },
+  "default": {
+   "cpu": 369.57247099999995,
+   "resolve": 363.59616800000003,
+   "restore": 2.983466000000135,
+   "save": 2.9928369999997813,
+   "discovery": 0,
+   "bytes": 3071,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 27,
+   "exams": 117,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), REL('R')), COMP(REL('R'), COMP(REL('R'), REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:ad77c861f213f9e9ae9b",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))"
+   ]
+  },
+  "static": {
+   "cpu": 121.69288700000016,
+   "resolve": 118.47307200000023,
+   "restore": 1.7514249999999265,
+   "save": 1.4683899999999994,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 67,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), REL('R')), COMP(REL('R'), COMP(REL('R'), REL('R')))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))"
+   ]
+  }
+ },
+ {
+  "kind": "new",
+  "target": [
+   "dense",
+   "rc_r",
+   "z"
+  ],
+  "static": {
+   "cpu": 133.04759900000008,
+   "resolve": 125.09050200000001,
+   "restore": 6.242254000000031,
+   "save": 1.7148430000000303,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 258,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), REL('R')), INTER(COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), REL('R')))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))",
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ]
+  },
+  "no_prune": {
+   "cpu": 1589.089898,
+   "resolve": 1539.5861,
+   "restore": 23.120179000000007,
+   "save": 26.383618999999953,
+   "discovery": 1135.282276,
+   "bytes": 34969,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 28,
+   "exams": 168,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), REL('R')), INTER(COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:b787a531dd399c7f70e5",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))",
+    "SUBSET(REL('R'), INTER(COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), REL('R'))))"
+   ]
+  },
+  "full": {
+   "cpu": 1505.1042360000001,
+   "resolve": 1466.727464,
+   "restore": 14.351051999999981,
+   "save": 24.025720000000092,
+   "discovery": 1068.918713,
+   "bytes": 34969,
+   "created": [],
+   "used": [
+    [
+     [
+      "tok:b:empty"
+     ],
+     "SUBSET(REL('R'), ID())"
+    ]
+   ],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 28,
+   "exams": 167,
+   "pruned": 1,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), REL('R')), INTER(COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:b787a531dd399c7f70e5",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))",
+    "SUBSET(REL('R'), INTER(COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), REL('R'))))"
+   ],
+   "learned_savings": 0
+  },
+  "default": {
+   "cpu": 387.0461660000001,
+   "resolve": 379.85962599999993,
+   "restore": 3.4431110000000444,
+   "save": 3.7434290000001056,
+   "discovery": 0,
+   "bytes": 3169,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 28,
+   "exams": 168,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), REL('R')), INTER(COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:b787a531dd399c7f70e5",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))",
+    "SUBSET(REL('R'), INTER(COMP(REL('R'), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), REL('R'))))"
+   ]
+  }
+ },
+ {
+  "kind": "repeat",
+  "target": [
+   "dense",
+   "w"
+  ],
+  "full": {
+   "cpu": 1509.6643479999998,
+   "resolve": 1470.235274,
+   "restore": 17.045828,
+   "save": 22.383245999999872,
+   "discovery": 1061.8112500000002,
+   "bytes": 34969,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 28,
+   "exams": 12,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), REL('R'))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:2119465bf00e2c448100",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), REL('R'))))"
+   ],
+   "learned_savings": 0
+  },
+  "default": {
+   "cpu": 401.09949299999994,
+   "resolve": 393.858704,
+   "restore": 3.504746999999952,
+   "save": 3.7360419999999976,
+   "discovery": 0,
+   "bytes": 3169,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 28,
+   "exams": 12,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), REL('R'))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:2119465bf00e2c448100",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), REL('R'))))"
+   ]
+  },
+  "no_prune": {
+   "cpu": 1581.726706,
+   "resolve": 1541.956631,
+   "restore": 15.967611999999917,
+   "save": 23.80246299999999,
+   "discovery": 1139.9535609999998,
+   "bytes": 34969,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 28,
+   "exams": 12,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), REL('R'))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:2119465bf00e2c448100",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), REL('R'))))"
+   ]
+  },
+  "static": {
+   "cpu": 132.6427090000002,
+   "resolve": 129.263281,
+   "restore": 1.8081320000001142,
+   "save": 1.5712960000000749,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 38,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(REL('R'), REL('R'))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ]
+  }
+ },
+ {
+  "kind": "base",
+  "target": [
+   "dense"
+  ],
+  "default": {
+   "cpu": 425.4955970000001,
+   "resolve": 414.639958,
+   "restore": 6.556950999999998,
+   "save": 4.298688000000084,
+   "discovery": 0,
+   "bytes": 3170,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 28,
+   "exams": 2,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:4e2e31d5a6edf3fcfa71",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))"
+   ]
+  },
+  "full": {
+   "cpu": 1495.12684,
+   "resolve": 1458.2508309999998,
+   "restore": 15.197532000000024,
+   "save": 21.67847699999993,
+   "discovery": 1050.2631239999998,
+   "bytes": 34970,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 28,
+   "exams": 2,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:4e2e31d5a6edf3fcfa71",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))"
+   ],
+   "learned_savings": 0
+  },
+  "no_prune": {
+   "cpu": 1445.4544879999999,
+   "resolve": 1413.5679559999999,
+   "restore": 12.430679999999938,
+   "save": 19.45585200000005,
+   "discovery": 1021.5781119999997,
+   "bytes": 34970,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 28,
+   "exams": 2,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:4e2e31d5a6edf3fcfa71",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))"
+   ]
+  },
+  "static": {
+   "cpu": 115.38997500000005,
+   "resolve": 112.25689899999998,
+   "restore": 1.6626619999997274,
+   "save": 1.4704140000003463,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 2,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))"
+   ]
+  }
+ },
+ {
+  "kind": "repeat",
+  "target": [
+   "rc_r",
+   "w"
+  ],
+  "no_prune": {
+   "cpu": 1416.6468459999999,
+   "resolve": 1377.620762,
+   "restore": 16.570176000000004,
+   "save": 22.45590799999991,
+   "discovery": 991.1178870000001,
+   "bytes": 34970,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 28,
+   "exams": 27,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:edcaa6fe908b6de5cf8a",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))"
+   ]
+  },
+  "full": {
+   "cpu": 1413.632329,
+   "resolve": 1378.913658,
+   "restore": 14.733400000000074,
+   "save": 19.98527100000001,
+   "discovery": 1004.5746960000001,
+   "bytes": 34970,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 28,
+   "exams": 27,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:edcaa6fe908b6de5cf8a",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))"
+   ],
+   "learned_savings": 0
+  },
+  "default": {
+   "cpu": 379.7234290000001,
+   "resolve": 372.37286200000017,
+   "restore": 2.894728999999643,
+   "save": 4.455838000000313,
+   "discovery": 0,
+   "bytes": 3170,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 28,
+   "exams": 27,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:edcaa6fe908b6de5cf8a",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))"
+   ]
+  },
+  "static": {
+   "cpu": 120.33611800000017,
+   "resolve": 116.97147700000005,
+   "restore": 1.724369999999908,
+   "save": 1.6402710000002116,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 88,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ]
+  }
+ },
+ {
+  "kind": "miss",
+  "target": [
+   "union"
+  ],
+  "static": {
+   "cpu": 123.48963500000005,
+   "resolve": 117.06400700000003,
+   "restore": 4.766317000000015,
+   "save": 1.6593110000000024,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 575,
+   "pruned": 0,
+   "errors": null,
+   "expr": null,
+   "promotion": null,
+   "tid": null,
+   "clauses": null
+  },
+  "no_prune": {
+   "cpu": 441.315654,
+   "resolve": 395.271218,
+   "restore": 18.320304999999962,
+   "save": 27.724131000000057,
+   "discovery": 0,
+   "bytes": 34970,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 15,
+   "tokens": 28,
+   "exams": 3303,
+   "pruned": 0,
+   "errors": null,
+   "expr": null,
+   "promotion": null,
+   "tid": null,
+   "clauses": null
+  },
+  "default": {
+   "cpu": 406.794483,
+   "resolve": 399.730989,
+   "restore": 3.9241230000000087,
+   "save": 3.139370999999983,
+   "discovery": 0,
+   "bytes": 3170,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 28,
+   "exams": 3303,
+   "pruned": 0,
+   "errors": null,
+   "expr": null,
+   "promotion": null,
+   "tid": null,
+   "clauses": null
+  },
+  "full": {
+   "cpu": 499.76817500000016,
+   "resolve": 462.46432700000014,
+   "restore": 15.117036000000098,
+   "save": 22.186811999999918,
+   "discovery": 0,
+   "bytes": 34970,
+   "created": [],
+   "used": [
+    [
+     [
+      "tok:b:empty"
+     ],
+     "SUBSET(REL('R'), ID())"
+    ]
+   ],
+   "calls": 0,
+   "proofs": 15,
+   "tokens": 28,
+   "exams": 3277,
+   "pruned": 26,
+   "errors": null,
+   "expr": null,
+   "promotion": null,
+   "tid": null,
+   "clauses": null,
+   "learned_savings": 0
+  }
+ },
+ {
+  "kind": "new",
+  "target": [
+   "dense",
+   "x"
+  ],
+  "static": {
+   "cpu": 131.36628100000001,
+   "resolve": 126.28194100000002,
+   "restore": 3.704277999999988,
+   "save": 1.3800620000000094,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 37,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), CONV(REL('R'))), COMP(REL('R'), REL('R'))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), CONV(REL('R'))))"
+   ]
+  },
+  "default": {
+   "cpu": 416.76431199999996,
+   "resolve": 408.922693,
+   "restore": 3.9187430000000063,
+   "save": 3.922875999999974,
+   "discovery": 0,
+   "bytes": 3267,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 29,
+   "exams": 62,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), CONV(REL('R'))), COMP(REL('R'), REL('R'))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:be5497db255c30a373c8",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), CONV(REL('R'))))"
+   ]
+  },
+  "full": {
+   "cpu": 1502.798379,
+   "resolve": 1466.481961,
+   "restore": 15.32512900000006,
+   "save": 20.99128900000005,
+   "discovery": 1053.268081,
+   "bytes": 35067,
+   "created": [],
+   "used": [
+    [
+     [
+      "tok:b:empty"
+     ],
+     "SUBSET(REL('R'), ID())"
+    ]
+   ],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 29,
+   "exams": 61,
+   "pruned": 1,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), CONV(REL('R'))), COMP(REL('R'), REL('R'))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:be5497db255c30a373c8",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), CONV(REL('R'))))"
+   ],
+   "learned_savings": 0
+  },
+  "no_prune": {
+   "cpu": 1535.8007930000003,
+   "resolve": 1499.19909,
+   "restore": 14.260608000000047,
+   "save": 22.341095000000223,
+   "discovery": 1105.784529,
+   "bytes": 35067,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 29,
+   "exams": 62,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), CONV(REL('R'))), COMP(REL('R'), REL('R'))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:be5497db255c30a373c8",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), CONV(REL('R'))))"
+   ]
+  }
+ },
+ {
+  "kind": "new",
+  "target": [
+   "z",
+   "u"
+  ],
+  "static": {
+   "cpu": 66.71788599999996,
+   "resolve": 63.069300999999996,
+   "restore": 2.3044359999999813,
+   "save": 1.3441489999999874,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 119,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))), COMP(REL('R'), COMP(REL('R'), CONV(REL('R'))))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))))",
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), CONV(REL('R')))))"
+   ]
+  },
+  "full": {
+   "cpu": 849.1941079999998,
+   "resolve": 826.5927959999999,
+   "restore": 9.079984999999965,
+   "save": 13.521326999999928,
+   "discovery": 605.108777,
+   "bytes": 35165,
+   "created": [],
+   "used": [
+    [
+     [
+      "tok:b:empty"
+     ],
+     "SUBSET(REL('R'), ID())"
+    ]
+   ],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 30,
+   "exams": 368,
+   "pruned": 1,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))), COMP(REL('R'), COMP(REL('R'), CONV(REL('R'))))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:92ed873f1abf5579e05b",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))))",
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), CONV(REL('R')))))"
+   ],
+   "learned_savings": 0
+  },
+  "default": {
+   "cpu": 226.797323,
+   "resolve": 222.48623199999997,
+   "restore": 2.2001370000000406,
+   "save": 2.1109539999999924,
+   "discovery": 0,
+   "bytes": 3365,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 30,
+   "exams": 369,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))), COMP(REL('R'), COMP(REL('R'), CONV(REL('R'))))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:92ed873f1abf5579e05b",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))))",
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), CONV(REL('R')))))"
+   ]
+  },
+  "no_prune": {
+   "cpu": 823.1763629999998,
+   "resolve": 801.1889370000001,
+   "restore": 8.943651999999929,
+   "save": 13.043773999999758,
+   "discovery": 584.403916,
+   "bytes": 35165,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 30,
+   "exams": 369,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))), COMP(REL('R'), COMP(REL('R'), CONV(REL('R'))))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:92ed873f1abf5579e05b",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))))",
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), CONV(REL('R')))))"
+   ]
+  }
+ },
+ {
+  "kind": "new",
+  "target": [
+   "r3",
+   "u"
+  ],
+  "no_prune": {
+   "cpu": 951.8881040000002,
+   "resolve": 930.5029720000001,
+   "restore": 10.636381,
+   "save": 10.748751000000084,
+   "discovery": 616.3883950000001,
+   "bytes": 35263,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 31,
+   "exams": 150,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))), COMP(REL('R'), COMP(REL('R'), REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:b98178d02bf341902448",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))))"
+   ]
+  },
+  "default": {
+   "cpu": 257.71012399999995,
+   "resolve": 252.65180899999996,
+   "restore": 2.2479820000000927,
+   "save": 2.8103329999999005,
+   "discovery": 0,
+   "bytes": 3463,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 31,
+   "exams": 150,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))), COMP(REL('R'), COMP(REL('R'), REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:b98178d02bf341902448",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))))"
+   ]
+  },
+  "full": {
+   "cpu": 900.0299460000003,
+   "resolve": 876.857632,
+   "restore": 9.902649999999994,
+   "save": 13.269664000000375,
+   "discovery": 642.55043,
+   "bytes": 35263,
+   "created": [],
+   "used": [
+    [
+     [
+      "tok:b:empty"
+     ],
+     "SUBSET(REL('R'), ID())"
+    ]
+   ],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 31,
+   "exams": 149,
+   "pruned": 1,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))), COMP(REL('R'), COMP(REL('R'), REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:b98178d02bf341902448",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))))"
+   ],
+   "learned_savings": 0
+  },
+  "static": {
+   "cpu": 74.21879200000012,
+   "resolve": 71.8166940000001,
+   "restore": 1.301492000000053,
+   "save": 1.1006059999999707,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 73,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))), COMP(REL('R'), COMP(REL('R'), REL('R')))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R'))))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), REL('R'))))"
+   ]
+  }
+ },
+ {
+  "kind": "new",
+  "target": [
+   "dense",
+   "rc_r",
+   "x"
+  ],
+  "default": {
+   "cpu": 255.763581,
+   "resolve": 249.57320699999997,
+   "restore": 3.6161769999999933,
+   "save": 2.5741970000000265,
+   "discovery": 0,
+   "bytes": 3571,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 32,
+   "exams": 209,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), CONV(REL('R'))), INTER(COMP(CONV(REL('R')), REL('R')), COMP(REL('R'), REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:d4b4235a3e9d1b5e463d",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))",
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), CONV(REL('R'))), COMP(REL('R'), REL('R'))))"
+   ]
+  },
+  "static": {
+   "cpu": 68.6850080000001,
+   "resolve": 66.45774700000004,
+   "restore": 1.3130540000000224,
+   "save": 0.9142070000000331,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 256,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), CONV(REL('R'))), INTER(COMP(CONV(REL('R')), REL('R')), COMP(REL('R'), REL('R')))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), CONV(REL('R'))))"
+   ]
+  },
+  "full": {
+   "cpu": 959.0021639999999,
+   "resolve": 928.529018,
+   "restore": 9.516690999999923,
+   "save": 20.956455000000005,
+   "discovery": 678.395538,
+   "bytes": 35371,
+   "created": [],
+   "used": [
+    [
+     [
+      "tok:b:empty"
+     ],
+     "SUBSET(REL('R'), ID())"
+    ]
+   ],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 32,
+   "exams": 208,
+   "pruned": 1,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), CONV(REL('R'))), INTER(COMP(CONV(REL('R')), REL('R')), COMP(REL('R'), REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:d4b4235a3e9d1b5e463d",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))",
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), CONV(REL('R'))), COMP(REL('R'), REL('R'))))"
+   ],
+   "learned_savings": 0
+  },
+  "no_prune": {
+   "cpu": 943.7777849999995,
+   "resolve": 919.6804019999997,
+   "restore": 10.516990999999962,
+   "save": 13.580391999999847,
+   "discovery": 634.3069480000001,
+   "bytes": 35371,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 32,
+   "exams": 209,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), CONV(REL('R'))), INTER(COMP(CONV(REL('R')), REL('R')), COMP(REL('R'), REL('R')))))",
+   "promotion": "promoted",
+   "tid": "tok:rel:d4b4235a3e9d1b5e463d",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))",
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), CONV(REL('R'))), COMP(REL('R'), REL('R'))))"
+   ]
+  }
+ },
+ {
+  "kind": "repeat",
+  "target": [
+   "dense",
+   "x"
+  ],
+  "static": {
+   "cpu": 72.59907100000001,
+   "resolve": 68.07972699999999,
+   "restore": 3.087266999999997,
+   "save": 1.432077000000021,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 37,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), CONV(REL('R'))), COMP(REL('R'), REL('R'))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), CONV(REL('R'))))"
+   ]
+  },
+  "no_prune": {
+   "cpu": 936.9885660000001,
+   "resolve": 913.8591279999999,
+   "restore": 8.680194000000029,
+   "save": 14.449244000000135,
+   "discovery": 635.8979969999999,
+   "bytes": 35371,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 32,
+   "exams": 27,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), CONV(REL('R'))), COMP(REL('R'), REL('R'))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:be5497db255c30a373c8",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), CONV(REL('R'))), COMP(REL('R'), REL('R'))))"
+   ]
+  },
+  "full": {
+   "cpu": 891.9406909999998,
+   "resolve": 871.9856049999999,
+   "restore": 7.882129999999961,
+   "save": 12.072955999999976,
+   "discovery": 610.796323,
+   "bytes": 35371,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 32,
+   "exams": 27,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), CONV(REL('R'))), COMP(REL('R'), REL('R'))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:be5497db255c30a373c8",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), CONV(REL('R'))), COMP(REL('R'), REL('R'))))"
+   ],
+   "learned_savings": 0
+  },
+  "default": {
+   "cpu": 277.6726980000003,
+   "resolve": 272.49844900000016,
+   "restore": 2.3175300000002608,
+   "save": 2.8567189999998845,
+   "discovery": 0,
+   "bytes": 3571,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 32,
+   "exams": 27,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), CONV(REL('R'))), COMP(REL('R'), REL('R'))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:be5497db255c30a373c8",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), CONV(REL('R'))), COMP(REL('R'), REL('R'))))"
+   ]
+  }
+ },
+ {
+  "kind": "base",
+  "target": [
+   "dense"
+  ],
+  "no_prune": {
+   "cpu": 892.8587850000001,
+   "resolve": 865.5195090000001,
+   "restore": 13.807220000000001,
+   "save": 13.532056000000011,
+   "discovery": 602.7238010000001,
+   "bytes": 35371,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 32,
+   "exams": 2,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:4e2e31d5a6edf3fcfa71",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))"
+   ]
+  },
+  "full": {
+   "cpu": 904.8888809999999,
+   "resolve": 880.8050479999999,
+   "restore": 9.727959999999939,
+   "save": 14.355872999999974,
+   "discovery": 626.2947409999999,
+   "bytes": 35371,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 32,
+   "exams": 2,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:4e2e31d5a6edf3fcfa71",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))"
+   ],
+   "learned_savings": 0
+  },
+  "static": {
+   "cpu": 68.5462829999999,
+   "resolve": 66.32537400000001,
+   "restore": 1.32492400000001,
+   "save": 0.8959849999998823,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 2,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))"
+   ]
+  },
+  "default": {
+   "cpu": 266.2775419999998,
+   "resolve": 261.90329500000007,
+   "restore": 2.3978069999998297,
+   "save": 1.9764399999999114,
+   "discovery": 0,
+   "bytes": 3571,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 32,
+   "exams": 2,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:4e2e31d5a6edf3fcfa71",
+   "clauses": [
+    "SUBSET(REL('R'), COMP(REL('R'), REL('R')))"
+   ]
+  }
+ },
+ {
+  "kind": "repeat",
+  "target": [
+   "rc_r",
+   "w"
+  ],
+  "static": {
+   "cpu": 80.29283900000004,
+   "resolve": 76.03766900000002,
+   "restore": 3.0992160000000126,
+   "save": 1.1559540000000084,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 88,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": null,
+   "tid": null,
+   "clauses": [
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))",
+    "SUBSET(REL('R'), COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))))"
+   ]
+  },
+  "default": {
+   "cpu": 258.4456149999999,
+   "resolve": 253.64326,
+   "restore": 2.463180999999963,
+   "save": 2.3391739999999572,
+   "discovery": 0,
+   "bytes": 3571,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 32,
+   "exams": 31,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:edcaa6fe908b6de5cf8a",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))"
+   ]
+  },
+  "no_prune": {
+   "cpu": 932.3391929999999,
+   "resolve": 907.460143,
+   "restore": 11.386832000000027,
+   "save": 13.492217999999866,
+   "discovery": 650.535297,
+   "bytes": 35371,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 32,
+   "exams": 31,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:edcaa6fe908b6de5cf8a",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))"
+   ]
+  },
+  "full": {
+   "cpu": 907.9892679999996,
+   "resolve": 885.7240039999999,
+   "restore": 9.492154999999912,
+   "save": 12.77310899999975,
+   "discovery": 629.1464890000002,
+   "bytes": 35371,
+   "created": [],
+   "used": [],
+   "calls": 11,
+   "proofs": 15,
+   "tokens": 32,
+   "exams": 31,
+   "pruned": 0,
+   "errors": 0,
+   "expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))",
+   "promotion": "resolved_by_reuse",
+   "tid": "tok:rel:edcaa6fe908b6de5cf8a",
+   "clauses": [
+    "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), COMP(CONV(REL('R')), CONV(REL('R')))), COMP(CONV(REL('R')), REL('R'))))"
+   ],
+   "learned_savings": 0
+  }
+ },
+ {
+  "kind": "miss",
+  "target": [
+   "union"
+  ],
+  "full": {
+   "cpu": 400.1031519999999,
+   "resolve": 374.028176,
+   "restore": 12.374502999999976,
+   "save": 13.700472999999988,
+   "discovery": 0,
+   "bytes": 35371,
+   "created": [],
+   "used": [
+    [
+     [
+      "tok:b:empty"
+     ],
+     "SUBSET(REL('R'), ID())"
+    ]
+   ],
+   "calls": 0,
+   "proofs": 15,
+   "tokens": 32,
+   "exams": 4961,
+   "pruned": 30,
+   "errors": null,
+   "expr": null,
+   "promotion": null,
+   "tid": null,
+   "clauses": null,
+   "learned_savings": 0
+  },
+  "no_prune": {
+   "cpu": 295.242697,
+   "resolve": 274.590546,
+   "restore": 8.5311200000001,
+   "save": 12.121030999999903,
+   "discovery": 0,
+   "bytes": 35371,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 15,
+   "tokens": 32,
+   "exams": 4991,
+   "pruned": 0,
+   "errors": null,
+   "expr": null,
+   "promotion": null,
+   "tid": null,
+   "clauses": null
+  },
+  "static": {
+   "cpu": 70.60351100000003,
+   "resolve": 68.78281600000003,
+   "restore": 0.9508759999999938,
+   "save": 0.8698190000000068,
+   "discovery": 0,
+   "bytes": 1872,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 15,
+   "exams": 575,
+   "pruned": 0,
+   "errors": null,
+   "expr": null,
+   "promotion": null,
+   "tid": null,
+   "clauses": null
+  },
+  "default": {
+   "cpu": 304.9107389999999,
+   "resolve": 299.168732,
+   "restore": 2.3801600000000462,
+   "save": 3.361846999999898,
+   "discovery": 0,
+   "bytes": 3571,
+   "created": [],
+   "used": [],
+   "calls": 0,
+   "proofs": 0,
+   "tokens": 32,
+   "exams": 4991,
+   "pruned": 0,
+   "errors": null,
+   "expr": null,
+   "promotion": null,
+   "tid": null,
+   "clauses": null
+  }
+ }
+]

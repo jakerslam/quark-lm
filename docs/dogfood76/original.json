@@ -1,0 +1,102 @@
+[
+  {
+    "clauses": [
+      "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+      "SUBSET(REL('R'), CONV(REL('R')))"
+    ],
+    "used": [],
+    "before": {
+      "tok:b:corefl": "SUBSET(REL('R'), ID())",
+      "tok:b:dense": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+      "tok:b:empty": "SUBSET(REL('R'), EMPTY())",
+      "tok:b:lt_id": "SUBSET(REL('R'), COMP(TOP(), REL('R')))",
+      "tok:b:r3": "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R'))))",
+      "tok:b:r_rc": "SUBSET(REL('R'), COMP(REL('R'), CONV(REL('R'))))",
+      "tok:b:rc_r": "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))",
+      "tok:b:rt_id": "SUBSET(REL('R'), COMP(REL('R'), TOP()))",
+      "tok:b:sym": "SUBSET(REL('R'), CONV(REL('R')))"
+    },
+    "has_base_copy": false,
+    "status": "resolved_by_conjunction_synthesis",
+    "promoted_token_id": "tok:rel:0c5fbb0a2bf2408b883c",
+    "promotion_status": "promoted",
+    "combined_expr": "SUBSET(REL('R'), INTER(COMP(REL('R'), REL('R')), CONV(REL('R'))))",
+    "pruned": 0,
+    "exams": 24,
+    "used_imps": 0,
+    "before_toks": 9,
+    "after_toks": 10,
+    "before_certs": 0,
+    "after_certs": 7,
+    "disc_verified": 7
+  },
+  {
+    "clauses": [
+      "SUBSET(REL('R'), COMP(REL('R'), CONV(REL('R'))))",
+      "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))"
+    ],
+    "used": [
+      [
+        "SUBSET(REL('R'), EMPTY())",
+        "SUBSET(REL('R'), ID())"
+      ]
+    ],
+    "before": {
+      "tok:b:corefl": "SUBSET(REL('R'), ID())",
+      "tok:b:dense": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+      "tok:b:empty": "SUBSET(REL('R'), EMPTY())",
+      "tok:b:lt_id": "SUBSET(REL('R'), COMP(TOP(), REL('R')))",
+      "tok:b:r3": "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R'))))",
+      "tok:b:r_rc": "SUBSET(REL('R'), COMP(REL('R'), CONV(REL('R'))))",
+      "tok:b:rc_r": "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))",
+      "tok:b:rt_id": "SUBSET(REL('R'), COMP(REL('R'), TOP()))",
+      "tok:b:sym": "SUBSET(REL('R'), CONV(REL('R')))",
+      "tok:rel:0c5fbb0a2bf2408b883c": "SUBSET(REL('R'), INTER(COMP(REL('R'), REL('R')), CONV(REL('R'))))"
+    },
+    "has_base_copy": false,
+    "status": "resolved_by_conjunction_synthesis",
+    "promoted_token_id": "tok:rel:8f70c7823fcf9ba8b89a",
+    "promotion_status": "promoted",
+    "combined_expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), REL('R')), COMP(REL('R'), CONV(REL('R')))))",
+    "pruned": 1,
+    "exams": 45,
+    "used_imps": 1,
+    "before_toks": 10,
+    "after_toks": 11,
+    "before_certs": 7,
+    "after_certs": 11,
+    "disc_verified": 4
+  },
+  {
+    "clauses": [
+      "SUBSET(REL('R'), COMP(REL('R'), REL('R')))"
+    ],
+    "used": [],
+    "before": {
+      "tok:b:corefl": "SUBSET(REL('R'), ID())",
+      "tok:b:dense": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+      "tok:b:empty": "SUBSET(REL('R'), EMPTY())",
+      "tok:b:lt_id": "SUBSET(REL('R'), COMP(TOP(), REL('R')))",
+      "tok:b:r3": "SUBSET(REL('R'), COMP(REL('R'), COMP(REL('R'), REL('R'))))",
+      "tok:b:r_rc": "SUBSET(REL('R'), COMP(REL('R'), CONV(REL('R'))))",
+      "tok:b:rc_r": "SUBSET(REL('R'), COMP(CONV(REL('R')), REL('R')))",
+      "tok:b:rt_id": "SUBSET(REL('R'), COMP(REL('R'), TOP()))",
+      "tok:b:sym": "SUBSET(REL('R'), CONV(REL('R')))",
+      "tok:rel:0c5fbb0a2bf2408b883c": "SUBSET(REL('R'), INTER(COMP(REL('R'), REL('R')), CONV(REL('R'))))",
+      "tok:rel:8f70c7823fcf9ba8b89a": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), REL('R')), COMP(REL('R'), CONV(REL('R')))))"
+    },
+    "has_base_copy": true,
+    "status": "resolved_by_conjunction_synthesis",
+    "promoted_token_id": "tok:rel:4e2e31d5a6edf3fcfa71",
+    "promotion_status": "promoted",
+    "combined_expr": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+    "pruned": 0,
+    "exams": 2,
+    "used_imps": 0,
+    "before_toks": 11,
+    "after_toks": 12,
+    "before_certs": 11,
+    "after_certs": 15,
+    "disc_verified": 4
+  }
+]
