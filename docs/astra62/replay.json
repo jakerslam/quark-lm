@@ -1,0 +1,138 @@
+{
+  "cycle": 62,
+  "authoritative_integrity": {
+    "validated_exec_ok": true,
+    "auto_exec_dep_recorded": true,
+    "wrong_held_status": "failed_verification",
+    "ledger_and_token_synced": true,
+    "trusted_call_blocked": true,
+    "nested_call_blocked": true,
+    "experimental_call_allowed": true,
+    "restore_preserves_block": true,
+    "replay_blocked_untrusted": true,
+    "conflicting_labels_detected": true,
+    "refuted_rel_replay_blocked": true,
+    "empty_justification_rejected": true,
+    "auto_recovery_without_revalidate": true,
+    "all_passed": true
+  },
+  "autonomous_relational_construction": {
+    "base_property": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))",
+    "astra_omitted_expr_depth_sweep": {
+      "depth_1": {
+        "status": "unknown",
+        "construction": null,
+        "exams": 5
+      },
+      "depth_2": {
+        "status": "resolved_by_construction",
+        "construction": "COMP(REL('B'), CONV(REL('B')))",
+        "exams": 6
+      },
+      "depth_3": {
+        "status": "resolved_by_construction",
+        "construction": "COMP(REL('B'), CONV(REL('B')))",
+        "exams": 6
+      }
+    },
+    "ablation_no_ancestor": {
+      "status": "unknown",
+      "exams": 8
+    },
+    "families": {
+      "shared_destination": {
+        "status": "resolved_by_construction",
+        "discovered_construction": "COMP(REL('B'), CONV(REL('B')))",
+        "statement_expr": "SUBSET(COMP(COMP(REL('B'), CONV(REL('B'))), COMP(REL('B'), CONV(REL('B')))), COMP(REL('B'), CONV(REL('B'))))",
+        "expected_construction": "COMP(REL('B'), CONV(REL('B')))",
+        "exact_expr_match": true,
+        "construction_persisted": true,
+        "statement_persisted": true,
+        "heldout_20": "20/20",
+        "competing_count": 0,
+        "exams": 6,
+        "ms": 0.38
+      },
+      "shared_origin": {
+        "status": "resolved_by_construction",
+        "discovered_construction": "COMP(CONV(REL('B')), REL('B'))",
+        "statement_expr": "SUBSET(COMP(COMP(CONV(REL('B')), REL('B')), COMP(CONV(REL('B')), REL('B'))), COMP(CONV(REL('B')), REL('B')))",
+        "expected_construction": "COMP(CONV(REL('B')), REL('B'))",
+        "exact_expr_match": true,
+        "construction_persisted": true,
+        "statement_persisted": true,
+        "heldout_20": "20/20",
+        "competing_count": 0,
+        "exams": 6,
+        "ms": 0.44
+      },
+      "two_hop_comp": {
+        "status": "resolved_by_construction",
+        "discovered_construction": "COMP(REL('B'), REL('B'))",
+        "statement_expr": "SUBSET(COMP(COMP(REL('B'), REL('B')), COMP(REL('B'), REL('B'))), COMP(REL('B'), REL('B')))",
+        "expected_construction": "COMP(REL('B'), REL('B'))",
+        "exact_expr_match": true,
+        "construction_persisted": true,
+        "statement_persisted": true,
+        "heldout_20": "20/20",
+        "competing_count": 1,
+        "exams": 6,
+        "ms": 0.4
+      }
+    },
+    "all_3_families_20_of_20": true
+  },
+  "end_to_end_lifecycle": {
+    "v32_bytes": 1079,
+    "total_ms": 327.09,
+    "stage12_acquire": "resolved_by_synthesis",
+    "stage34_construct": {
+      "status": "resolved_by_construction",
+      "construction": "COMP(REL('B'), CONV(REL('B')))",
+      "exams": 6
+    },
+    "stage56_subprocess": {
+      "heldout_20": 20,
+      "tokens": 3,
+      "exec_edges": [
+        "tok:rel:4c33328d7d38a86ed99b",
+        "tok:rel:5f09167737b051fc1c77"
+      ]
+    },
+    "stage78_enforce": {
+      "stmt_status": "refuted",
+      "claim_status": "invalidated",
+      "replay_status": "blocked_refuted"
+    },
+    "stage9_auto_recovered": true,
+    "stage10_continued_learning": {
+      "status": "resolved_by_synthesis",
+      "expr": "SUBSET(CONV(REL('R')), REL('R'))"
+    },
+    "stage11_sabotage": {
+      "normal": {
+        "passed": true,
+        "stage3": "resolved_by_reuse",
+        "stage5": "resolved_by_reuse",
+        "exams": 1
+      },
+      "disabled": {
+        "passed": false,
+        "blocked": "arithmetic solve"
+      },
+      "raw": {
+        "passed": false,
+        "stage3": "resolved_by_construction",
+        "stage5": "resolved_by_reuse",
+        "exams": 6
+      },
+      "blind": {
+        "passed": false,
+        "stage3": "resolved_by_reuse",
+        "stage5": "resolved_by_reuse",
+        "exams": 0
+      }
+    },
+    "all_stages_passed": true
+  }
+}
