@@ -141,6 +141,12 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Equivalence without epistemic collapse:** `canon_rel_expr(..., _memo=...)` speeds nested normalization `12×–19×` while token identity, scope, evidence, and contradiction status remain independent per acquired claim.
 - **Autonomous hypothesis construction + 4-partition evaluation:** Bottom-up synthesis feeds production `active_disambiguate()` in `relations.py` directly across Boolean, Arithmetic, and Relational domains with strict `initial / active_pool / verify / untouched_heldout` separation.
 
+## Cycle 69 Additions — Derived Multi-Source Selection Index & Scaling
+
+- **Automatic AST-derived organization (zero hardcoded guards or mappings):** `build_prereq_index()` in `relations.py` derives common `INTER` guards and a prefix trie directly from canonicalized `CognitiveToken.template` ASTs in `graph.lib`, handling variable lengths, `CONV` atoms, equivalent parenthesizations, and arbitrary node IDs.
+- **Multi-source correctness & live authorization:** `query_prereq_index()` tracks ALL `(src, dst)` pairs simultaneously (fixing Cycle 68's single-start-node defect) and checks `lib.authorized(tid)` + `scope` at every leaf so revocation/dependency invalidation takes effect immediately without rebuilding the derived trie.
+- **Verified `O(log₄ N)` scaling & rapid amortization:** Across `64 → 16,384` real tokens (`256×` growth), steps grew `12 → 28` (`2.33×`), query latency grew `0.045 → 0.062 ms` (`1.38×`), `4,096`-token query speedup was `1,181×` vs. direct oracle (`0.059 ms` vs. `69.65 ms`), and full index rebuild amortized in `2.3–5.2` queries. Pure shared suffixes remain a documented boundary for prefix-only tries.
+
 
 
 

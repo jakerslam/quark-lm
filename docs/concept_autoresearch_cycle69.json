@@ -1,0 +1,147 @@
+{
+  "cycle": 69,
+  "baseline": "main (aa2274b, Cycle 68)",
+  "correctness_and_auth": {
+    "cycle68_multi_loop_bug_reproduced": true,
+    "derived_common_guards": [
+      "ID()"
+    ],
+    "cases": {
+      "multi_loop_arbitrary_ids": true,
+      "empty_vacuous": true,
+      "non_id_auto_guard": true,
+      "mixed_edges": true,
+      "converse_atom": true,
+      "equivalent_parenthesization": true,
+      "revoked_without_rebuild": true,
+      "revalidated_recovery": true,
+      "invalidated_dependency": true,
+      "ordinary_resolve_live": true,
+      "subprocess_restore_resolve": true
+    },
+    "all_passed": true
+  },
+  "structural_vs_intellectual_guard": {
+    "syntactic_common_conjuncts": [],
+    "intellectual_proved_common_consequences": [
+      "SUBSET(COMP(REL('R'), REL('R')), REL('R'))"
+    ],
+    "intellectual_beyond_syntax": true
+  },
+  "multiscale_and_generalization": {
+    "scaling_rows": [
+      {
+        "tokens": 64,
+        "word_len": 3,
+        "build_ms": 1.19,
+        "unique_cycle_steps": 12,
+        "unique_cycle_leaves": 1,
+        "unique_cycle_ms": 0.0447,
+        "oracle_ms": 0.82,
+        "non_id_guard_checks": 1,
+        "non_id_no_guard_steps": 12,
+        "parity_ok": true
+      },
+      {
+        "tokens": 256,
+        "word_len": 4,
+        "build_ms": 6.56,
+        "unique_cycle_steps": 16,
+        "unique_cycle_leaves": 1,
+        "unique_cycle_ms": 0.0336,
+        "oracle_ms": 2.47,
+        "non_id_guard_checks": 1,
+        "non_id_no_guard_steps": 16,
+        "parity_ok": true
+      },
+      {
+        "tokens": 1024,
+        "word_len": 5,
+        "build_ms": 32.03,
+        "unique_cycle_steps": 20,
+        "unique_cycle_leaves": 1,
+        "unique_cycle_ms": 0.0432,
+        "oracle_ms": 13.23,
+        "non_id_guard_checks": 1,
+        "non_id_no_guard_steps": 20,
+        "parity_ok": true
+      },
+      {
+        "tokens": 4096,
+        "word_len": 6,
+        "build_ms": 178.22,
+        "unique_cycle_steps": 24,
+        "unique_cycle_leaves": 1,
+        "unique_cycle_ms": 0.0588,
+        "oracle_ms": 69.65,
+        "non_id_guard_checks": 1,
+        "non_id_no_guard_steps": 24,
+        "parity_ok": true
+      },
+      {
+        "tokens": 16384,
+        "word_len": 7,
+        "build_ms": 955.5,
+        "unique_cycle_steps": 28,
+        "unique_cycle_leaves": 1,
+        "unique_cycle_ms": 0.0619,
+        "oracle_ms": null,
+        "non_id_guard_checks": 1,
+        "non_id_no_guard_steps": 28,
+        "parity_ok": true
+      }
+    ],
+    "all_parity": true,
+    "shared_suffix_16": {
+      "tokens": 16,
+      "steps": 12,
+      "leaves": 1,
+      "applicable": 1
+    }
+  },
+  "continual_stream_and_amortization": {
+    "waves": [
+      {
+        "wave": 1,
+        "total_tokens": 1024,
+        "rebuild_ms": 46.16,
+        "prog_query_ms": 0.0441,
+        "oracle_query_ms": 16.35,
+        "steps": 21,
+        "parity_ok": true,
+        "breakeven_queries": 2.8
+      },
+      {
+        "wave": 2,
+        "total_tokens": 2048,
+        "rebuild_ms": 80.67,
+        "prog_query_ms": 0.048,
+        "oracle_query_ms": 32.48,
+        "steps": 22,
+        "parity_ok": true,
+        "breakeven_queries": 2.5
+      },
+      {
+        "wave": 3,
+        "total_tokens": 3072,
+        "rebuild_ms": 261.97,
+        "prog_query_ms": 0.0455,
+        "oracle_query_ms": 50.11,
+        "steps": 23,
+        "parity_ok": true,
+        "breakeven_queries": 5.2
+      },
+      {
+        "wave": 4,
+        "total_tokens": 4096,
+        "rebuild_ms": 153.2,
+        "prog_query_ms": 0.0547,
+        "oracle_query_ms": 66.61,
+        "steps": 24,
+        "parity_ok": true,
+        "breakeven_queries": 2.3
+      }
+    ],
+    "all_parity": true
+  }
+}

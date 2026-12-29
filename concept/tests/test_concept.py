@@ -2570,6 +2570,31 @@ class TestQuarkConcept(unittest.TestCase):
         epi = run_canon_perf_and_epistemic_noncollapse()
         self.assertTrue(epi["passed_level_i"])
 
+    def test_autoresearch_cycle69_prereq_index_and_scaling(self) -> None:
+        from concept.benchmarks.autoresearch_cycle69 import (
+            run_continual_stream_and_amortization,
+            run_correctness_and_authorization_autopsy,
+            run_multiscale_and_generalization,
+            run_structural_vs_intellectual_guard,
+        )
+
+        # 1. All 11 multi-source, auth, revocation, recovery, resolve() & subprocess cases
+        corr = run_correctness_and_authorization_autopsy()
+        self.assertTrue(corr["all_passed"])
+
+        # 2. Prover-derived intellectual guard across syntactically disjoint properties
+        svi = run_structural_vs_intellectual_guard()
+        self.assertTrue(svi["intellectual_beyond_syntax"])
+
+        # 3. Exact parity & exact 4*len step scaling across 64 -> 16,384 real tokens (no timing asserts)
+        sc = run_multiscale_and_generalization()
+        self.assertTrue(sc["all_parity"])
+        self.assertEqual([r["unique_cycle_steps"] for r in sc["scaling_rows"]], [12, 16, 20, 24, 28])
+
+        # 4. Continual acquisition stream parity across all 4 waves
+        st = run_continual_stream_and_amortization()
+        self.assertTrue(st["all_parity"])
+
 
 if __name__ == "__main__":
     unittest.main()
