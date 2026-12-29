@@ -75,7 +75,7 @@ def schedule(n, bank, arm, policy):
             yield op,w,helpers
 
 
-def trial(lr,data,arm,policy=None):
+def trial(lr,data,arm,policy=None,planner=None):
     # Inject only candidate order. Cycle 64 handles validation, storage, restore and revocation.
     original = r._rel_operation
     visits = 0
@@ -90,7 +90,7 @@ def trial(lr,data,arm,policy=None):
     def search(train,parents,mode,s,metrics,ops):
         names = sorted(train[0][1])
         caches = [{} for _ in train]
-        candidates = schedule(len(names),parents,arm,policy)
+        candidates = (planner(train,arm,hit) if planner else schedule(len(names),parents,arm,policy))
         for op,w,ids in islice(candidates,128):
             path = term(w,names)
             left = E(op,(path,path) if op=='COMP' else (path,))
