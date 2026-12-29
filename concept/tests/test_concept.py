@@ -2415,6 +2415,32 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertEqual(sp["scaling"][-1]["hooked_transformed_pairs"], 32)
         self.assertEqual(sp["scaling"][-1]["dense_batch_edge_pairs"], 16384)
 
+    def test_autoresearch_cycle62_authoritative_construction_and_controls(self) -> None:
+        from concept.benchmarks.autoresearch_cycle62 import (
+            run_authoritative_integrity_suite,
+            run_end_to_end_authoritative_lifecycle,
+            run_multi_family_autonomous_construction,
+        )
+
+        # 1. Single authoritative lifecycle, trusted CALL enforcement, epistemic fixes & auto-recovery
+        auth = run_authoritative_integrity_suite()
+        self.assertTrue(auth["all_passed"])
+
+        # 2. Multi-family autonomous relational construction (no target_rel_expr!) + depth sweep + ablation
+        constr = run_multi_family_autonomous_construction()
+        self.assertEqual(constr["astra_omitted_expr_depth_sweep"]["depth_1"]["status"], "unknown")
+        self.assertEqual(constr["astra_omitted_expr_depth_sweep"]["depth_2"]["status"], "resolved_by_construction")
+        self.assertEqual(constr["ablation_no_ancestor"]["status"], "unknown")
+        self.assertTrue(constr["all_3_families_20_of_20"])
+
+        # 3. End-to-end Stages 1 -> 11 lifecycle incl. fresh-subprocess restore & sabotage controls
+        lc = run_end_to_end_authoritative_lifecycle()
+        self.assertTrue(lc["all_stages_passed"])
+        self.assertEqual(lc["stage56_subprocess"]["heldout_20"], 20)
+        self.assertTrue(lc["stage11_sabotage"]["normal"]["passed"])
+        for mode in ("disabled", "raw", "blind"):
+            self.assertFalse(lc["stage11_sabotage"][mode]["passed"])
+
 
 if __name__ == "__main__":
     unittest.main()
