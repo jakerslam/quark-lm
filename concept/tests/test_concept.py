@@ -2800,6 +2800,30 @@ class TestQuarkConcept(unittest.TestCase):
         self.assertGreater(g4["warm_sig_hits"], 0)
         self.assertEqual(g4["warm_verified"], 1)
 
+    def test_autoresearch_cycle76_closed_feedback_loop(self) -> None:
+        from concept.benchmarks.autoresearch_cycle76 import (
+            run_gate1_signature_identity_and_epistemics,
+            run_gate2_and_3_fresh_process_feedback_loop,
+            run_gate4_causal_ablations,
+        )
+
+        # Gate 1: Collision-proof SHA-256 signature key & explicit epistemic status separation
+        g1 = run_gate1_signature_identity_and_epistemics()
+        self.assertTrue(g1["passed_gate1"])
+
+        # Gate 2 & 3: 3-generation fresh-process v32 feedback loop (A -> B -> C)
+        g23 = run_gate2_and_3_fresh_process_feedback_loop()
+        self.assertTrue(g23["passed_gate2_and_3"])
+        self.assertTrue(g23["targets_semantically_distinct"])
+        self.assertTrue(g23["all_distinct_ids"])
+        self.assertEqual(g23["final_tokens"], 12)
+        self.assertGreater(g23["final_certs"], 0)
+        self.assertGreater(g23["generations"][1]["pruned"], 0)
+
+        # Gate 4: Causal ablations (`no_pruning`, `no_discovery`, `no_promotion`)
+        g4 = run_gate4_causal_ablations()
+        self.assertTrue(g4["passed_gate4"])
+
 
 if __name__ == "__main__":
     unittest.main()

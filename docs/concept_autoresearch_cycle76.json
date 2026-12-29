@@ -1,0 +1,115 @@
+{
+  "cycle": 76,
+  "baseline": "87c1bfb (Cycle 75) + origin/astra/loop74 (115d721, read-only)",
+  "gate1_signature_and_epistemics": {
+    "collision_metadata_same_diff_truth": true,
+    "all_5_keys_distinct": true,
+    "cache_keys_separate": true,
+    "budget_exhausted_status_ok": true,
+    "empirically_supported_label_ok": true,
+    "audit_verified_label_ok": true,
+    "contradiction_distinct_ok": true,
+    "passed_gate1": true
+  },
+  "gate2_3_fresh_process_loop": {
+    "targets_semantically_distinct": true,
+    "generations": [
+      {
+        "status": "resolved_by_conjunction_synthesis",
+        "promoted_token_id": "tok:rel:0c5fbb0a2bf2408b883c",
+        "promotion_status": "promoted",
+        "combined_expr": "SUBSET(REL('R'), INTER(COMP(REL('R'), REL('R')), CONV(REL('R'))))",
+        "pruned": 0,
+        "exams": 24,
+        "used_imps": 0,
+        "before_toks": 9,
+        "after_toks": 10,
+        "before_certs": 0,
+        "after_certs": 7,
+        "disc_verified": 7
+      },
+      {
+        "status": "resolved_by_conjunction_synthesis",
+        "promoted_token_id": "tok:rel:8f70c7823fcf9ba8b89a",
+        "promotion_status": "promoted",
+        "combined_expr": "SUBSET(REL('R'), INTER(COMP(CONV(REL('R')), REL('R')), COMP(REL('R'), CONV(REL('R')))))",
+        "pruned": 1,
+        "exams": 45,
+        "used_imps": 1,
+        "before_toks": 10,
+        "after_toks": 11,
+        "before_certs": 7,
+        "after_certs": 11,
+        "disc_verified": 4
+      },
+      {
+        "status": "resolved_by_conjunction_synthesis",
+        "promoted_token_id": "tok:rel:4e2e31d5a6edf3fcfa71",
+        "promotion_status": "promoted",
+        "combined_expr": "SUBSET(REL('R'), COMP(REL('R'), REL('R')))",
+        "pruned": 0,
+        "exams": 2,
+        "used_imps": 0,
+        "before_toks": 11,
+        "after_toks": 12,
+        "before_certs": 11,
+        "after_certs": 15,
+        "disc_verified": 4
+      }
+    ],
+    "distinct_promoted_token_ids": [
+      "tok:rel:0c5fbb0a2bf2408b883c",
+      "tok:rel:8f70c7823fcf9ba8b89a",
+      "tok:rel:4e2e31d5a6edf3fcfa71"
+    ],
+    "all_promoted": true,
+    "all_distinct_ids": true,
+    "final_tokens": 12,
+    "final_certs": 15,
+    "total_subprocess_loop_ms": 719.95,
+    "passed_gate2_and_3": true
+  },
+  "gate4_causal_ablations": {
+    "complete_loop": {
+      "status": "resolved_by_conjunction_synthesis",
+      "pruned": 1,
+      "exams": 23,
+      "promoted": true,
+      "tokens_after": 10,
+      "base_tokens": 9,
+      "certs_after": 9,
+      "ms": 154.0
+    },
+    "ablate_no_pruning": {
+      "status": "resolved_by_conjunction_synthesis",
+      "pruned": 0,
+      "exams": 24,
+      "promoted": true,
+      "tokens_after": 10,
+      "base_tokens": 9,
+      "certs_after": 9,
+      "ms": 149.96
+    },
+    "ablate_no_discovery": {
+      "status": "resolved_by_conjunction_synthesis",
+      "pruned": 0,
+      "exams": 24,
+      "promoted": true,
+      "tokens_after": 10,
+      "base_tokens": 9,
+      "certs_after": 0,
+      "ms": 7.07
+    },
+    "ablate_no_promotion": {
+      "status": "resolved_by_conjunction_synthesis",
+      "pruned": 1,
+      "exams": 23,
+      "promoted": false,
+      "tokens_after": 9,
+      "base_tokens": 9,
+      "certs_after": 7,
+      "ms": 7.05
+    },
+    "passed_gate4": true
+  }
+}

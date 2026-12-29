@@ -184,6 +184,13 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Multi-role persistence, goal-bounded longer proofs & `k=1` representatives:** `ConsolidatingLearner.restore()` unpacks `*token.param_names` (byte-identical for 1-role tokens; fixes 6-role `tok:rel:` subprocess restore). `derive_implication_proof()` uses goal-directed `max_rhs_size = min(12, max(6, _rel_ast_size(goal.args[1]) + 2))` and skips `TOP`/`EMPTY` seeding when absent from `premise`/`goal`, proving `H(ce)` (8 steps), `H(ceb)` (10), and `H(ceba)` (12) while speeding proof-guided transfer `2.7×–3.2×`. `_synthesize_conjunction_guided()` checks `k=1` single-atom representatives so pruning `A ∧ B` never hides `A`.
 - **Warm bitmask cache reuse:** Reusing `derived_bits_cache` before `tok_vecs` evaluation cut `N=128` warm `helper_first` latency from **`574.01 ms → 44.58 ms` (`12.88×` speedup, `0` re-evals)**.
 
+## Cycle 76 Additions — Collision-Proof Signature Identity & Closed Fresh-Process Feedback Loop
+
+- **Exact behavioral signature identity:** `_obs_collection_key()` hashes the complete ordered `(nodes, edges)` collection and `rel_var` via SHA-256 (replacing Cycle 75's sampled `(first_8, last_4)` count key). Eliminates false cache collisions across identical-count graphs, reordered observations, renamed nodes, and changed variables.
+- **Explicit epistemic outcomes & real promotion inside ordinary `resolve()`:** `_synthesize_conjunction_guided()` fixes negative bitmask checking (`(m & full_pos_mask) == full_pos_mask and (m >> n_pos) == 0`), labels `empirically_supported` vs. `audit_verified_empirical` explicitly, promotes synthesized same-LHS `SUBSET(R, INTER(...))` tokens directly into `graph.lib` + `dep_ledger` (`promote=True`), and optionally triggers bounded post-promotion discovery (`discover_after_promote=True`). `discover_semantic_prerequisites()` reports explicit `verified` / `budget_exhausted` / `unresolved` status.
+- **Closed 3-generation fresh-process v32 loop:** Three consecutive fresh Python interpreters restored strictly from v32 JSON promoted 3 distinct tokens (`9 → 12`), grew verified certificates (`0 → 15`), and reused a Gen 1 cert inside Gen 2's ordinary `resolve()` (`pruned=1`, `exams: 24 → 23`), with `no_pruning`, `no_discovery`, and `no_promotion` causal ablations verified.
+
+
 
 
 
