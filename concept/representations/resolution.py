@@ -49,7 +49,7 @@ class SemanticResolver:
     def __init__(self, registry: ConceptRegistry) -> None:
         self.registry = registry
         self.set_engine = ConceptualSetEngine(registry)
-        self._composite_cache: dict[tuple[str, ...], CompositeConcept] = {}
+        self._composite_cache: dict[tuple[str, bool, tuple[str, ...]], CompositeConcept] = {}
 
     def resolve(
         self,
@@ -112,7 +112,7 @@ class SemanticResolver:
         return AdaptiveDescription(concept_id, level, tuple(active[:max_primitives]), facts, 0, truncated)
 
     def compose(self, uid: str, *components: str, ordered: bool = False) -> CompositeConcept:
-        key = tuple(components) if ordered else tuple(sorted(components))
+        key = (uid, ordered, components if ordered else tuple(sorted(components)))
         if key in self._composite_cache:
             return self._composite_cache[key]
         comp = CompositeConcept(uid=uid, components=tuple(components), ordered=ordered)

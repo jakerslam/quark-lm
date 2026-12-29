@@ -57,6 +57,13 @@ class CognitiveTokenLibrary:
     def register(self, token: CognitiveToken) -> None:
         self.tokens[token.immutable_id] = token
 
+    def fresh_id(self, prefix: str) -> str:
+        """Preserve legacy numbering without overwriting live tokens after removals."""
+        index = len(self.tokens)
+        while f"{prefix}_{index}" in self.tokens:
+            index += 1
+        return f"{prefix}_{index}"
+
     def invalidate_dependency(self, dep_id: str) -> list[str]:
         """Transitive cascade invalidation (A -> B -> C), cycle-safe and O(V + E) via reverse index."""
         from collections import deque
