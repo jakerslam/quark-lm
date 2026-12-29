@@ -1,0 +1,103 @@
+{
+  "sabotage": {
+    "normal": {
+      "passed": true,
+      "stage3": "resolved_by_reuse",
+      "stage5": "resolved_by_reuse",
+      "exams": 1
+    },
+    "disabled": {
+      "passed": false,
+      "blocked": "arithmetic solve"
+    },
+    "raw": {
+      "passed": true,
+      "stage3": "resolved_by_reuse",
+      "stage5": "resolved_by_reuse",
+      "exams": 1
+    },
+    "blind": {
+      "passed": true,
+      "stage3": "resolved_by_reuse",
+      "stage5": "resolved_by_reuse",
+      "exams": 0
+    }
+  },
+  "tokens": {
+    "square": "tok:learn:ea12e9c79379613ec69d",
+    "ledger": "contradicted",
+    "token": "validated",
+    "value": "64",
+    "failed_verification": {
+      "status": "resolved_by_reuse",
+      "expr": "CALL('tok:learn:ea12e9c79379613ec69d', VAR('x'))",
+      "work": 3
+    },
+    "replay": {
+      "status": "resolved_by_synthesis",
+      "token_id": "tok:learn:bdbc9ad367a67e412496",
+      "expr": "CALL('tok:learn:ea12e9c79379613ec69d', VAR('x'))",
+      "work": 3
+    },
+    "execution_edges": {},
+    "empty": "unknown",
+    "repeat": "resolved_by_reuse",
+    "support": 1,
+    "conflicting_labels": "resolved_by_reuse",
+    "counterexample": "revised",
+    "refuted_replay": {
+      "status": "resolved_by_synthesis",
+      "token_id": "tok:rel:5f09167737b051fc1c77",
+      "expr": "SUBSET(COMP(REL('R'), REL('R')), REL('R'))",
+      "promoted_ids": [
+        "tok:rel:5f09167737b051fc1c77"
+      ],
+      "exams": 2
+    },
+    "same_refuted_id": true,
+    "rel_status": "refuted"
+  },
+  "grounding": {
+    "chain": 100,
+    "restored": 100,
+    "first": {
+      "contradicted": [
+        "root"
+      ],
+      "invalidated": [
+        "a",
+        "b",
+        "c",
+        "g",
+        "z"
+      ],
+      "preserved_alt_justification": [
+        "d",
+        "f"
+      ],
+      "preserved_independent_evidence": [
+        "e"
+      ],
+      "preserved_discovery_only": [],
+      "revalidated": [],
+      "unaffected": [
+        "ok",
+        "other"
+      ]
+    },
+    "before_revalidate": "invalidated",
+    "after_revalidate": "valid",
+    "builtin": {
+      "deep_5hop_chain_invalidated": true,
+      "discovery_only_preserved_with_provenance": true,
+      "conjunctive_invalidated": true,
+      "valid_alt_preserved": true,
+      "invalidated_alt_propagated": true,
+      "cyclic_self_justification_broken": true,
+      "independent_evidence_preserved": true,
+      "json_roundtrip_ok": true,
+      "revalidation_restored_chain": true,
+      "all_passed": true
+    }
+  }
+}
