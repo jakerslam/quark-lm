@@ -722,7 +722,7 @@ def discover_semantic_prerequisites(
             if use_failed_proof_memory and hasattr(ledger, "should_skip_failed_proof"):
                 if type(ledger) is DependencyLedger and (failures is not None or ledger.failed_proofs):
                     if failures is None:
-                        failures = ledger._failure_index(scope)
+                        failures = ledger._failure_index(scope, {goal.pretty() for goal, _, _ in ranked})
                     skip = _failed_at_budget(failures.get((ct.pretty(), gk), ()),
                                              max_direct_steps, cur_helper_cnt)
                 else:
@@ -1662,12 +1662,12 @@ class DependencyLedger:
                 and f.get("scope") == scope)
         return _failed_at_budget(rows, max_steps, cur_helper_count)
 
-    def _failure_index(self, scope):
+    def _failure_index(self, scope, goals):
         index = defaultdict(list)
         for row in self.failed_proofs:
             if isinstance(row, dict) and row.get("scope") == scope:
                 key = row.get("premise_key"), row.get("goal_key")
-                if isinstance(key[0], str) and isinstance(key[1], str):
+                if isinstance(key[0], str) and isinstance(key[1], str) and key[1] in goals:
                     index[key].append(row)
         return index
 
