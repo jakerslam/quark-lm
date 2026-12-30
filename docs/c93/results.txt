@@ -1,0 +1,36 @@
+16 cache phase evals 2.0 8.4 8.5 13.1 8.2 transfer inspections 9.359375 priced ms 2.419 bounded optimal 282
+16 context phase evals 2.0 1.0 1.9 1.1 8.5 transfer inspections 17.0 priced ms 2.172 bounded optimal 959
+16 explore phase evals 2.1 1.1 2.1 1.2 8.4 transfer inspections 17.09375 priced ms 2.208 bounded optimal 948
+16 fresh phase evals 9.2 8.4 8.5 13.1 8.2 transfer inspections 8.359375 priced ms 2.176 bounded optimal 282
+16 global phase evals 4.4 4.1 3.8 2.7 7.7 transfer inspections 20.0625 priced ms 1.954 bounded optimal 768
+16 goal phase evals 3.0 2.0 2.5 2.4 8.5 transfer inspections 18.0 priced ms 1.98 bounded optimal 859
+16 identity phase evals 2.0 8.4 8.5 13.1 8.2 transfer inspections 24.359375 priced ms 9.893 bounded optimal 435
+16 irrelevant phase evals 9.8 10.0 10.0 10.6 8.5 transfer inspections 26.0 priced ms 3.777 bounded optimal 257
+16 local phase evals 6.5 6.8 7.3 8.3 8.4 transfer inspections 22.828125 priced ms 3.301 bounded optimal 292
+16 mean phase evals 2.0 1.0 2.2 1.2 8.4 transfer inspections 17.0 priced ms 2.17 bounded optimal 913
+16 mtf phase evals 2.0 1.0 1.9 2.0 8.2 transfer inspections 18.0 priced ms 1.129 bounded optimal 575
+16 neutral phase evals 9.2 8.4 8.5 13.1 8.2 transfer inspections 8.359375 priced ms 2.157 bounded optimal 282
+16 positive phase evals 2.0 1.0 2.7 3.4 8.2 transfer inspections 17.0 priced ms 1.698 bounded optimal 590
+16 uniform phase evals 9.2 1.7 6.4 11.6 8.3 transfer inspections 17.71875 priced ms 3.064 bounded optimal 264
+paired 16 neutral -0.007758165351092083 -0.021216407355021172 0.024390243902439046
+paired 16 mtf -0.9216931216931217 -0.9792043399638337 -0.896139705882353
+paired 16 mean 0.0019196070468097126 -0.005009107468123775 0.0185537583254044
+paired 16 cache 0.09569984014662775 0.08309802339653083 0.12505158893933144
+128 cache phase evals 7.0 64.6 62.8 100.8 69.0 transfer inspections 65.578125 priced ms 12.207 bounded optimal 45
+128 context phase evals 7.0 1.0 9.7 2.5 70.0 transfer inspections 129.0 priced ms 12.064 bounded optimal 224
+128 explore phase evals 7.1 1.1 9.7 2.5 69.7 transfer inspections 129.09375 priced ms 12.149 bounded optimal 211
+128 fresh phase evals 49.4 64.6 62.8 100.8 69.0 transfer inspections 64.578125 priced ms 13.067 bounded optimal 45
+128 global phase evals 10.7 7.8 3.8 2.7 67.7 transfer inspections 135.8125 priced ms 8.662 bounded optimal 198
+128 goal phase evals 11.0 2.0 5.5 4.8 70.4 transfer inspections 130.0 priced ms 10.898 bounded optimal 131
+128 identity phase evals 7.0 64.6 62.8 100.8 69.0 transfer inspections 192.578125 priced ms 72.072 bounded optimal 69
+128 irrelevant phase evals 51.1 60.8 61.9 79.5 63.0 transfer inspections 188.796875 priced ms 23.105 bounded optimal 42
+128 local phase evals 46.5 48.2 52.2 64.4 67.3 transfer inspections 176.15625 priced ms 21.55 bounded optimal 70
+128 mean phase evals 7.0 1.0 9.9 2.5 70.3 transfer inspections 129.0 priced ms 12.19 bounded optimal 210
+128 mtf phase evals 7.0 1.0 8.1 9.0 69.4 transfer inspections 130.0 priced ms 4.782 bounded optimal 161
+128 neutral phase evals 49.4 64.6 62.8 100.8 69.0 transfer inspections 64.578125 priced ms 13.033 bounded optimal 45
+128 positive phase evals 7.0 1.0 9.0 10.4 70.6 transfer inspections 129.0 priced ms 7.157 bounded optimal 144
+128 uniform phase evals 49.4 5.1 29.9 75.9 63.5 transfer inspections 133.109375 priced ms 17.724 bounded optimal 70
+paired 128 neutral 0.0648644922422782 0.052120633404949435 0.08043326345213142
+paired 128 mtf -1.5706182939578706 -1.6851218956482112 -1.4900095147478591
+paired 128 mean 0.0009900120101398735 -0.01121954968108807 0.014236081687992508
+paired 128 cache -0.009504917123261458 -0.07428999750145748 0.02628174025553942

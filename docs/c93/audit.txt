@@ -1,0 +1,9 @@
+runs 448
+16 neutral [1, None, None, None, None, None, 14, None]
+16 mtf [None, None, None, None, None, None, None, None]
+128 neutral [15, 9, 9, 10, 19, 12, 14, 13]
+128 mtf [None, None, None, None, None, None, None, None]
+neutral late reversal 55.4375 bytes 18.0
+context late reversal 1.0 bytes 10882.0
+global late reversal 4.0 bytes 2342.0
+mtf late reversal 1.0 bytes 52.0
