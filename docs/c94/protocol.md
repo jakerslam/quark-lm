@@ -1,0 +1,11 @@
+# Cycle 94 semantics and pre-evaluation decision rule
+
+Pins are Genesis acd98ad5, Square One 9af979e, production 10ba197 and research parent 94dc96e. Use an isolated production checkout for execution. No statistical fitting.
+
+Genesis: a fixed subject supplies asserted positive/negative IDs and context. Test antecedents and exclusions against that input snapshot. Emit rule conclusions with provenance. Property lookup retains unknown/disputed. Sets and reachability have their own native, host-implemented contracts. An external closure driver may monotonically union new positive facts up to a fixed vocabulary.
+
+Production logical expressions comprise finite Bool/Var trees, typed Boolean operators and checked acyclic CALL expansion. Evaluate children before the parent, with arguments bound by value; reject unsupported operations, cycles, wrong types or untrusted calls. Evaluating a tuple of output bits means independently evaluating its component roots. Relational evaluation uses finite sets over the supplied universe. Registry persistence is separate from program-local state.
+
+Extension under test: finite program consists of Boolean roots for next control state, written bit, direction and halt, read against the current state bits and one tape bit. Blank is 0. At halt leave configuration unchanged. Otherwise perform one simultaneous output commit, move one cell left/right and feed state back. Integers used as tape addresses model a two-way unbounded blank tape. Missing input assignments/invalid encodings outside the compiler contract are errors. A step cap returns incomplete, not halted. No external program-specific conditionals permitted during target execution.
+
+A = limited symbolic execution; B = compositional circuits/procedures; C requires represented branching, state and input-dependent repetition; D requires a precisely specified extension simulating every source machine, independently checked traces, no host solution; E requires the same within native semantics. Exhaust finite small arithmetic inputs, compare complete configurations to separate instruction semantics, charge circuit representation and execution separately. One fixed-width instance cannot establish D/E. Reject a native universality claim absent a translation covering all programs and arbitrary storage.
