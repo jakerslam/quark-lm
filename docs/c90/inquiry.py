@@ -17,8 +17,9 @@ def step(f, cap, state, action):
     return q, count + (f == 'joint' and action == 1)
 
 
-def output(state):
+def output(state, f):
     q, n = state
+    if f == "register": return n
     return (q[0]+1 if q else 0) + 3*n
 
 
@@ -30,7 +31,7 @@ def predict(f, cap, x):
     state = (),0
     for a in x:
         state = step(f,cap,state,a)
-    return output(state)
+    return output(state, f)
 
 
 def search(f,k,ports,budget):
@@ -48,7 +49,7 @@ def search(f,k,ports,budget):
         work += 1
         for a in ports:
             pair = step(f,k,left,a),step(f,0,right,a)
-            if output(pair[0])!=output(pair[1]):
+            if output(pair[0], f)!=output(pair[1], f):
                 return x+(a,),work
             if pair not in seen:
                 seen.add(pair)
