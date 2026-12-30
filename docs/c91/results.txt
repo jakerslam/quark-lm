@@ -1,0 +1,32 @@
+full 99 54 3.168 7.548
+roots 128 56 2.9565 7.3365
+compiler 128 128 1.5415 5.9215
+drop0 32 38 3.64 8.02
+drop1 64 45 3.278 7.658
+drop2 99 50 3.1195 7.4995
+latest 128 44 2.7745 7.1545
+examples 76 14 7.653 12.033
+irrelevant 32 32 3.6795 8.0595
+fresh 32 32 3.615 7.995
+mixed 0
+0 [('full', 32), ('fresh', 32), ('examples', 32), ('latest', 32)] needed []
+1 [('full', 32), ('fresh', 0), ('examples', 32), ('latest', 32)] needed [32]
+2 [('full', 32), ('fresh', 0), ('examples', 12), ('latest', 32)] needed [0, 32]
+3 [('full', 3), ('fresh', 0), ('examples', 0), ('latest', 32)] needed [0, 3, 0]
+chains 32
+parents Counter({(): 61, (1,): 35, (0,): 32})
+mixed 1
+0 [('full', 10), ('fresh', 10), ('examples', 10), ('latest', 10)] needed []
+1 [('full', 10), ('fresh', 6), ('examples', 4), ('latest', 10)] needed [4]
+2 [('full', 11), ('fresh', 5), ('examples', 0), ('latest', 9)] needed [2, 4]
+3 [('full', 23), ('fresh', 11), ('examples', 0), ('latest', 15)] needed [4, 4, 4]
+chains 7
+parents Counter({(): 106, (0,): 10, (1,): 8, (2,): 4})
+savings -0.2739031492821067 -0.28826163617231115 -0.22375504710632566
+pressure 0 1462500.0 4000.0 6012.0 99
+pressure 10 2832500.0 7000.0 9039.5 32
+pressure 100 3324000.0 23000.0 9147.5 32
+pressure 1000 4585500.0 216000.0 9990.5 32
+full [('observe', 412000.0), ('activate', 7000.0), ('search', 2432500.0), ('verify', 8500.0), ('execute', 69500.0), ('maintain', 209000.0), ('work', 14992.0), ('rebuilt', 0.0)]
+compiler [('observe', 414000.0), ('activate', 13000.0), ('search', 108500.0), ('verify', 21000.0), ('execute', 553000.0), ('maintain', 412000.0), ('work', 80.5), ('rebuilt', 0.0)]
+examples [('observe', 419000.0), ('activate', 5967500.0), ('search', 1008500.0), ('verify', 7000.0), ('execute', 52000.0), ('maintain', 194500.0), ('work', 6000.0), ('rebuilt', 37001.5)]
