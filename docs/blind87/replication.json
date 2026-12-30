@@ -1,0 +1,181 @@
+{
+  "frontier": {
+    "budget_40": {
+      "foundational_direct": {
+        "solved": 1,
+        "by_gen": {
+          "B": true,
+          "C": false,
+          "D": false,
+          "E": false
+        },
+        "cpu_ms": 10.336
+      },
+      "concept_recursive": {
+        "solved": 2,
+        "by_gen": {
+          "B": true,
+          "C": true,
+          "D": false,
+          "E": false
+        },
+        "cpu_ms": 6.095
+      },
+      "conventional_macro": {
+        "solved": 4,
+        "by_gen": {
+          "B": true,
+          "C": true,
+          "D": true,
+          "E": true
+        },
+        "cpu_ms": 0.08
+      }
+    },
+    "budget_80": {
+      "foundational_direct": {
+        "solved": 2,
+        "by_gen": {
+          "B": true,
+          "C": true,
+          "D": false,
+          "E": false
+        },
+        "cpu_ms": 26.63
+      },
+      "concept_recursive": {
+        "solved": 4,
+        "by_gen": {
+          "B": true,
+          "C": true,
+          "D": true,
+          "E": true
+        },
+        "cpu_ms": 3.109
+      },
+      "conventional_macro": {
+        "solved": 4,
+        "by_gen": {
+          "B": true,
+          "C": true,
+          "D": true,
+          "E": true
+        },
+        "cpu_ms": 0.071
+      }
+    },
+    "budget_160": {
+      "foundational_direct": {
+        "solved": 2,
+        "by_gen": {
+          "B": true,
+          "C": true,
+          "D": false,
+          "E": false
+        },
+        "cpu_ms": 55.908
+      },
+      "concept_recursive": {
+        "solved": 4,
+        "by_gen": {
+          "B": true,
+          "C": true,
+          "D": true,
+          "E": true
+        },
+        "cpu_ms": 3.07
+      },
+      "conventional_macro": {
+        "solved": 4,
+        "by_gen": {
+          "B": true,
+          "C": true,
+          "D": true,
+          "E": true
+        },
+        "cpu_ms": 0.064
+      }
+    },
+    "budget_320": {
+      "foundational_direct": {
+        "solved": 3,
+        "by_gen": {
+          "B": true,
+          "C": true,
+          "D": false,
+          "E": true
+        },
+        "cpu_ms": 103.257
+      },
+      "concept_recursive": {
+        "solved": 4,
+        "by_gen": {
+          "B": true,
+          "C": true,
+          "D": true,
+          "E": true
+        },
+        "cpu_ms": 3.155
+      },
+      "conventional_macro": {
+        "solved": 4,
+        "by_gen": {
+          "B": true,
+          "C": true,
+          "D": true,
+          "E": true
+        },
+        "cpu_ms": 0.08
+      }
+    }
+  },
+  "transfer": {
+    "invalid_control_rejected": true,
+    "concept_acquisition_cpu_ms": 3.13,
+    "horizons": {
+      "K_1": {
+        "concept_solved": 1,
+        "concept_lifecycle_cpu_ms": 3.217,
+        "concept_reuse_only_cpu_ms": 0.087,
+        "conventional_macro_solved": 1,
+        "conventional_macro_cpu_ms": 0.028,
+        "concept_beats_macro_lifecycle": false
+      },
+      "K_8": {
+        "concept_solved": 8,
+        "concept_lifecycle_cpu_ms": 3.762,
+        "concept_reuse_only_cpu_ms": 0.632,
+        "conventional_macro_solved": 8,
+        "conventional_macro_cpu_ms": 0.188,
+        "concept_beats_macro_lifecycle": false
+      },
+      "K_32": {
+        "concept_solved": 32,
+        "concept_lifecycle_cpu_ms": 5.816,
+        "concept_reuse_only_cpu_ms": 2.686,
+        "conventional_macro_solved": 32,
+        "conventional_macro_cpu_ms": 0.729,
+        "concept_beats_macro_lifecycle": false
+      },
+      "K_128": {
+        "concept_solved": 128,
+        "concept_lifecycle_cpu_ms": 12.597,
+        "concept_reuse_only_cpu_ms": 9.467,
+        "conventional_macro_solved": 128,
+        "conventional_macro_cpu_ms": 3.12,
+        "concept_beats_macro_lifecycle": false
+      }
+    }
+  },
+  "ablation": {
+    "max_steps": 160,
+    "full_chain_reached_D": true,
+    "full_chain_reached_E": true,
+    "without_C_direct_B_to_D": true,
+    "without_C_direct_B_to_E": true,
+    "without_irrel_reached_D": true,
+    "without_irrel_reached_E": true,
+    "irrel_proof_valid": true,
+    "non_theorem_R3_to_R4_rejected": true
+  }
+}
