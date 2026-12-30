@@ -1,0 +1,72 @@
+Fit: correct/abstain/train correct per seed (median), states, bytes, evidence, induction, save+load, execution, total, separate universal audit (ms)
+robot lookup 0 2560 3280 3280 38363 1.373 0.003 1.165 0.06 2.555 -
+robot recent 468 0 1910 120 1065 1.373 0.892 0.047 5.38 7.692 -
+robot score 0 2560 0 0 0 1.373 0.009 0.0 0.034 1.422 -
+robot absolute 0 2560 0 0 0 1.373 0.202 0.0 0.033 1.582 -
+robot additive 2560 0 3280 4 134 1.373 2.721 0.026 5.021 9.146 0.452
+robot affine 2560 0 3280 4 134 1.373 41.841 0.028 5.144 48.347 0.474
+robot linear 2560 0 3280 3 220 1.373 25.558 0.036 67.5 94.387 0.473
+robot known 2560 0 3280 0 0 0.0 0.0 0.0 2.853 2.853 -
+robot affine by length 640 640 640 640 stress 5
+robot linear by length 640 640 640 640 stress 5
+jobs lookup 0 2560 3280 3280 38156 3.242 0.004 0.752 0.082 4.079 -
+jobs recent 344 0 1712 120 1063 3.242 0.808 0.047 5.624 9.688 -
+jobs score 0 2560 0 0 0 3.242 0.012 0.0 0.033 3.286 -
+jobs absolute 0 2560 0 0 0 3.242 0.178 0.0 0.033 3.477 -
+jobs additive 2560 0 3280 4 133 3.242 2.701 0.029 5.274 11.198 0.496
+jobs affine 2560 0 3280 4 133 3.242 42.727 0.029 5.306 51.203 0.467
+jobs linear 2560 0 3280 5 383 3.242 41.021 0.041 115.208 159.46 1.167
+jobs known 2560 0 3280 0 0 0.0 0.0 0.0 8.142 8.142 -
+jobs affine by length 640 640 640 640 stress 5
+jobs linear by length 640 640 640 640 stress 5
+store lookup 0 2560 3280 3280 37751 2.058 0.003 0.775 0.059 2.874 -
+store recent 1116 0 3162 120 1091 2.058 0.834 0.081 5.426 8.459 -
+store score 2560 0 3280 12 132 2.058 3.113 0.023 6.434 11.658 -
+store absolute 2560 0 3280 4 133 2.058 2.685 0.025 5.177 9.887 0.23
+store additive 2560 0 3280 4 139 2.058 2.647 0.025 4.851 9.589 0.238
+store affine 2560 0 3280 4 133 2.058 128.125 0.028 5.012 135.248 0.267
+store linear 2560 0 3280 4 274 2.058 31.264 0.04 83.867 117.255 0.463
+store known 2560 0 3280 0 0 0.0 0.0 0.0 4.263 4.263 -
+store affine by length 640 640 640 640 stress 5
+store linear by length 640 640 640 640 stress 5
+pairs lookup 0 2560 3280 3280 37761 1.097 0.003 0.718 0.063 1.847 -
+pairs recent 191 0 1389 120 1063 1.097 0.816 0.048 5.419 7.577 -
+pairs score 0 2560 0 0 0 1.097 0.009 0.0 0.034 1.162 -
+pairs absolute 0 2560 0 0 0 1.097 0.261 0.0 0.033 1.392 -
+pairs additive 0 2560 0 0 0 1.097 0.318 0.0 0.032 1.453 -
+pairs affine 0 2560 0 0 0 1.097 57.088 0.0 0.033 58.218 -
+pairs linear 2560 0 3280 3 213 1.097 24.271 0.035 69.972 95.416 0.139
+pairs known 2560 0 3280 0 0 0.0 0.0 0.0 2.141 2.141 -
+pairs affine by length 0 0 0 0 stress 0
+pairs linear by length 640 640 640 640 stress 5
+calc lookup 0 2560 3280 3280 39295 1.153 0.003 1.326 0.061 2.546 -
+calc recent 206 0 1666 120 1087 1.153 0.997 0.05 5.594 7.787 -
+calc score 694 1866 3280 99 1001 1.153 3.196 0.05 0.869 5.262 -
+calc absolute 0 2560 0 0 0 1.153 0.282 0.0 0.034 1.461 -
+calc additive 0 2560 0 0 0 1.153 0.317 0.0 0.034 1.498 -
+calc affine 2560 0 3280 1 74 1.153 65.061 0.025 6.62 73.21 0.088
+calc linear 2560 0 3280 2 164 1.153 19.444 0.031 57.132 77.86 0.071
+calc known 2560 0 3280 0 0 0.0 0.0 0.0 2.827 2.827 -
+calc affine by length 640 640 640 640 stress 5
+calc linear by length 640 640 640 640 stress 5
+queue lookup 0 2560 3280 3280 37751 1.288 0.003 1.017 0.061 2.367 -
+queue recent 730 0 3064 120 1063 1.288 0.806 0.044 5.531 7.683 -
+queue score 0 2560 0 0 0 1.288 0.009 0.0 0.033 1.329 -
+queue absolute 0 2560 0 0 0 1.288 0.315 0.0 0.032 1.676 -
+queue additive 1313 0 3280 4 133 1.288 2.68 0.026 4.86 8.881 0.443
+queue affine 1313 0 3280 4 133 1.288 72.249 0.027 4.887 78.911 0.431
+queue linear 1313 0 3280 5 312 1.288 35.475 0.039 101.153 138.827 0.585
+queue known 2560 0 3280 0 0 0.0 0.0 0.0 2.639 2.639 -
+queue affine by length 640 570 103 0 stress 0
+queue linear by length 640 570 103 0 stress 0
+Audit Counter({('store', True): 20, ('robot', True): 15, ('jobs', True): 15, ('queue', True): 15, ('calc', True): 10, ('pairs', True): 5})
+Planning: exact by length, total regret, max width, total transitions attempted, median per-seed CPU ms execution / with two fits / also audits
+additive-both 80 80 80 0 16 373494 20.075 30.155 31.104
+additive-jobs 43 13 0 1094 4 96608 5.535 15.606 16.555
+additive-neither 15 2 0 3001 1 27200 1.911 11.995 12.974
+additive-robot 60 36 2 393 4 106060 6.301 16.382 17.331
+affine-both 80 80 80 0 16 373494 20.398 109.597 110.539
+affine-jobs 43 13 0 1094 4 96608 5.56 95.306 96.248
+affine-neither 15 2 0 3001 1 27200 1.949 91.303 92.245
+affine-robot 60 36 2 393 4 106060 6.34 95.89 96.832
+known 80 80 80 0 8 317700 23.103 23.103 23.103

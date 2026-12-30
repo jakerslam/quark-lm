@@ -1,0 +1,80 @@
+{"seed": 8801, "name": "robot", "arm": "additive", "ns": 604665, "equal": true, "dimension": 5}
+{"seed": 8801, "name": "robot", "arm": "affine", "ns": 487173, "equal": true, "dimension": 5}
+{"seed": 8801, "name": "robot", "arm": "linear", "ns": 454059, "equal": true, "dimension": 5}
+{"seed": 8801, "name": "jobs", "arm": "affine", "ns": 521352, "equal": true, "dimension": 5}
+{"seed": 8801, "name": "jobs", "arm": "linear", "ns": 1091714, "equal": true, "dimension": 5}
+{"seed": 8801, "name": "jobs", "arm": "additive", "ns": 520935, "equal": true, "dimension": 5}
+{"seed": 8801, "name": "store", "arm": "additive", "ns": 238375, "equal": true, "dimension": 4}
+{"seed": 8801, "name": "store", "arm": "absolute", "ns": 230152, "equal": true, "dimension": 4}
+{"seed": 8801, "name": "store", "arm": "affine", "ns": 257727, "equal": true, "dimension": 4}
+{"seed": 8801, "name": "store", "arm": "linear", "ns": 463058, "equal": true, "dimension": 4}
+{"seed": 8801, "name": "pairs", "arm": "linear", "ns": 139385, "equal": true, "dimension": 3}
+{"seed": 8801, "name": "calc", "arm": "linear", "ns": 74607, "equal": true, "dimension": 2}
+{"seed": 8801, "name": "calc", "arm": "affine", "ns": 87993, "equal": true, "dimension": 2}
+{"seed": 8801, "name": "queue", "arm": "linear", "ns": 539539, "equal": true, "dimension": 5, "reference": "capacity_three", "unbounded_witness": "22220000", "prediction": 3, "truth": 4}
+{"seed": 8801, "name": "queue", "arm": "affine", "ns": 428153, "equal": true, "dimension": 5, "reference": "capacity_three", "unbounded_witness": "22220000", "prediction": 3, "truth": 4}
+{"seed": 8801, "name": "queue", "arm": "additive", "ns": 439261, "equal": true, "dimension": 5, "reference": "capacity_three", "unbounded_witness": "22220000", "prediction": 3, "truth": 4}
+{"seed": 8802, "name": "robot", "arm": "affine", "ns": 470150, "equal": true, "dimension": 5}
+{"seed": 8802, "name": "robot", "arm": "linear", "ns": 469436, "equal": true, "dimension": 5}
+{"seed": 8802, "name": "robot", "arm": "additive", "ns": 447298, "equal": true, "dimension": 5}
+{"seed": 8802, "name": "jobs", "arm": "additive", "ns": 530983, "equal": true, "dimension": 5}
+{"seed": 8802, "name": "jobs", "arm": "linear", "ns": 1190981, "equal": true, "dimension": 5}
+{"seed": 8802, "name": "jobs", "arm": "affine", "ns": 480030, "equal": true, "dimension": 5}
+{"seed": 8802, "name": "store", "arm": "linear", "ns": 372638, "equal": true, "dimension": 4}
+{"seed": 8802, "name": "store", "arm": "additive", "ns": 227681, "equal": true, "dimension": 4}
+{"seed": 8802, "name": "store", "arm": "affine", "ns": 273174, "equal": true, "dimension": 4}
+{"seed": 8802, "name": "store", "arm": "absolute", "ns": 227097, "equal": true, "dimension": 4}
+{"seed": 8802, "name": "pairs", "arm": "linear", "ns": 141589, "equal": true, "dimension": 3}
+{"seed": 8802, "name": "calc", "arm": "affine", "ns": 80468, "equal": true, "dimension": 2}
+{"seed": 8802, "name": "calc", "arm": "linear", "ns": 69403, "equal": true, "dimension": 2}
+{"seed": 8802, "name": "queue", "arm": "affine", "ns": 431249, "equal": true, "dimension": 5, "reference": "capacity_three", "unbounded_witness": "11112222", "prediction": 3, "truth": 4}
+{"seed": 8802, "name": "queue", "arm": "linear", "ns": 585290, "equal": true, "dimension": 5, "reference": "capacity_three", "unbounded_witness": "11112222", "prediction": 3, "truth": 4}
+{"seed": 8802, "name": "queue", "arm": "additive", "ns": 433823, "equal": true, "dimension": 5, "reference": "capacity_three", "unbounded_witness": "11112222", "prediction": 3, "truth": 4}
+{"seed": 8803, "name": "robot", "arm": "additive", "ns": 466378, "equal": true, "dimension": 5}
+{"seed": 8803, "name": "robot", "arm": "linear", "ns": 498526, "equal": true, "dimension": 5}
+{"seed": 8803, "name": "robot", "arm": "affine", "ns": 425367, "equal": true, "dimension": 5}
+{"seed": 8803, "name": "jobs", "arm": "linear", "ns": 1190185, "equal": true, "dimension": 5}
+{"seed": 8803, "name": "jobs", "arm": "affine", "ns": 466798, "equal": true, "dimension": 5}
+{"seed": 8803, "name": "jobs", "arm": "additive", "ns": 478569, "equal": true, "dimension": 5}
+{"seed": 8803, "name": "store", "arm": "affine", "ns": 272082, "equal": true, "dimension": 4}
+{"seed": 8803, "name": "store", "arm": "linear", "ns": 510194, "equal": true, "dimension": 4}
+{"seed": 8803, "name": "store", "arm": "additive", "ns": 259875, "equal": true, "dimension": 4}
+{"seed": 8803, "name": "store", "arm": "absolute", "ns": 232269, "equal": true, "dimension": 4}
+{"seed": 8803, "name": "pairs", "arm": "linear", "ns": 132456, "equal": true, "dimension": 3}
+{"seed": 8803, "name": "calc", "arm": "affine", "ns": 88289, "equal": true, "dimension": 2}
+{"seed": 8803, "name": "calc", "arm": "linear", "ns": 69726, "equal": true, "dimension": 2}
+{"seed": 8803, "name": "queue", "arm": "additive", "ns": 454268, "equal": true, "dimension": 5, "reference": "capacity_three", "unbounded_witness": "11110000", "prediction": 3, "truth": 4}
+{"seed": 8803, "name": "queue", "arm": "linear", "ns": 539822, "equal": true, "dimension": 5, "reference": "capacity_three", "unbounded_witness": "11110000", "prediction": 3, "truth": 4}
+{"seed": 8803, "name": "queue", "arm": "affine", "ns": 444896, "equal": true, "dimension": 5, "reference": "capacity_three", "unbounded_witness": "11110000", "prediction": 3, "truth": 4}
+{"seed": 8804, "name": "robot", "arm": "affine", "ns": 474310, "equal": true, "dimension": 5}
+{"seed": 8804, "name": "robot", "arm": "linear", "ns": 503603, "equal": true, "dimension": 5}
+{"seed": 8804, "name": "robot", "arm": "additive", "ns": 435428, "equal": true, "dimension": 5}
+{"seed": 8804, "name": "jobs", "arm": "additive", "ns": 485587, "equal": true, "dimension": 5}
+{"seed": 8804, "name": "jobs", "arm": "affine", "ns": 461891, "equal": true, "dimension": 5}
+{"seed": 8804, "name": "jobs", "arm": "linear", "ns": 1143569, "equal": true, "dimension": 5}
+{"seed": 8804, "name": "store", "arm": "linear", "ns": 389429, "equal": true, "dimension": 4}
+{"seed": 8804, "name": "store", "arm": "additive", "ns": 229716, "equal": true, "dimension": 4}
+{"seed": 8804, "name": "store", "arm": "affine", "ns": 257758, "equal": true, "dimension": 4}
+{"seed": 8804, "name": "store", "arm": "absolute", "ns": 230177, "equal": true, "dimension": 4}
+{"seed": 8804, "name": "pairs", "arm": "linear", "ns": 140235, "equal": true, "dimension": 3}
+{"seed": 8804, "name": "calc", "arm": "affine", "ns": 82736, "equal": true, "dimension": 2}
+{"seed": 8804, "name": "calc", "arm": "linear", "ns": 70881, "equal": true, "dimension": 2}
+{"seed": 8804, "name": "queue", "arm": "additive", "ns": 442706, "equal": true, "dimension": 5, "reference": "capacity_three", "unbounded_witness": "00001111", "prediction": 3, "truth": 4}
+{"seed": 8804, "name": "queue", "arm": "affine", "ns": 460593, "equal": true, "dimension": 5, "reference": "capacity_three", "unbounded_witness": "00001111", "prediction": 3, "truth": 4}
+{"seed": 8804, "name": "queue", "arm": "linear", "ns": 618378, "equal": true, "dimension": 5, "reference": "capacity_three", "unbounded_witness": "00001111", "prediction": 3, "truth": 4}
+{"seed": 8805, "name": "robot", "arm": "additive", "ns": 452268, "equal": true, "dimension": 5}
+{"seed": 8805, "name": "robot", "arm": "affine", "ns": 478212, "equal": true, "dimension": 5}
+{"seed": 8805, "name": "robot", "arm": "linear", "ns": 473171, "equal": true, "dimension": 5}
+{"seed": 8805, "name": "jobs", "arm": "additive", "ns": 496402, "equal": true, "dimension": 5}
+{"seed": 8805, "name": "jobs", "arm": "affine", "ns": 463727, "equal": true, "dimension": 5}
+{"seed": 8805, "name": "jobs", "arm": "linear", "ns": 1166944, "equal": true, "dimension": 5}
+{"seed": 8805, "name": "store", "arm": "affine", "ns": 267027, "equal": true, "dimension": 4}
+{"seed": 8805, "name": "store", "arm": "absolute", "ns": 231729, "equal": true, "dimension": 4}
+{"seed": 8805, "name": "store", "arm": "linear", "ns": 524224, "equal": true, "dimension": 4}
+{"seed": 8805, "name": "store", "arm": "additive", "ns": 238825, "equal": true, "dimension": 4}
+{"seed": 8805, "name": "pairs", "arm": "linear", "ns": 135502, "equal": true, "dimension": 3}
+{"seed": 8805, "name": "calc", "arm": "linear", "ns": 73503, "equal": true, "dimension": 2}
+{"seed": 8805, "name": "calc", "arm": "affine", "ns": 89628, "equal": true, "dimension": 2}
+{"seed": 8805, "name": "queue", "arm": "affine", "ns": 428103, "equal": true, "dimension": 5, "reference": "capacity_three", "unbounded_witness": "22221111", "prediction": 3, "truth": 4}
+{"seed": 8805, "name": "queue", "arm": "linear", "ns": 597573, "equal": true, "dimension": 5, "reference": "capacity_three", "unbounded_witness": "22221111", "prediction": 3, "truth": 4}
+{"seed": 8805, "name": "queue", "arm": "additive", "ns": 443804, "equal": true, "dimension": 5, "reference": "capacity_three", "unbounded_witness": "22221111", "prediction": 3, "truth": 4}
