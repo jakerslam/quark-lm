@@ -1,0 +1,36 @@
+arithmetic astar {'solved': 23, 'impossible': 17} mean expansions 8.2 mean inspections 1473.6 mean CPU 0.334 ms median frontier 7.5
+arithmetic astar-no-prune {'solved': 23, 'impossible': 17} mean expansions 8.2 mean inspections 1473.6 mean CPU 0.324 ms median frontier 7.5
+arithmetic flat {'solved': 23, 'impossible': 17} mean expansions 12.2 mean inspections 2241.6 mean CPU 0.534 ms median frontier 11.0
+arithmetic indexed {'solved': 23, 'impossible': 17} mean expansions 11.6 mean inspections 176.8 mean CPU 0.117 ms median frontier 11.0
+arithmetic no-prune {'solved': 23, 'impossible': 17} mean expansions 11.6 mean inspections 176.8 mean CPU 0.112 ms median frontier 11.0
+combined astar {'impossible': 23, 'solved': 17} mean expansions 79.6 mean inspections 3954.6 mean CPU 1.545 ms median frontier 20.5
+combined astar-no-prune {'impossible': 23, 'solved': 17} mean expansions 79.6 mean inspections 3954.6 mean CPU 1.462 ms median frontier 20.5
+combined flat {'impossible': 23, 'solved': 17} mean expansions 81.9 mean inspections 4083.8 mean CPU 1.506 ms median frontier 21.0
+combined indexed {'impossible': 23, 'solved': 17} mean expansions 81.9 mean inspections 716.8 mean CPU 0.527 ms median frontier 21.5
+combined no-prune {'impossible': 23, 'solved': 17} mean expansions 81.9 mean inspections 716.8 mean CPU 0.476 ms median frontier 21.5
+delivery astar {'impossible': 17, 'solved': 23} mean expansions 40.4 mean inspections 1881.8 mean CPU 0.749 ms median frontier 12.0
+delivery astar-no-prune {'impossible': 17, 'solved': 23} mean expansions 40.4 mean inspections 1881.8 mean CPU 0.716 ms median frontier 12.0
+delivery flat {'impossible': 17, 'solved': 23} mean expansions 43.3 mean inspections 2040.0 mean CPU 0.763 ms median frontier 12.0
+delivery indexed {'impossible': 17, 'solved': 23} mean expansions 43.2 mean inspections 331.7 mean CPU 0.274 ms median frontier 13.0
+delivery no-prune {'impossible': 17, 'solved': 23} mean expansions 43.2 mean inspections 331.7 mean CPU 0.250 ms median frontier 13.0
+temporal astar {'impossible': 31, 'solved': 9} mean expansions 7.1 mean inspections 27.5 mean CPU 0.024 ms median frontier 3.0
+temporal astar-no-prune {'impossible': 31, 'solved': 9} mean expansions 7.1 mean inspections 27.5 mean CPU 0.020 ms median frontier 3.0
+temporal flat {'impossible': 31, 'solved': 9} mean expansions 7.3 mean inspections 28.2 mean CPU 0.021 ms median frontier 3.0
+temporal indexed {'impossible': 31, 'solved': 9} mean expansions 7.3 mean inspections 17.1 mean CPU 0.026 ms median frontier 3.0
+temporal no-prune {'impossible': 31, 'solved': 9} mean expansions 7.3 mean inspections 17.1 mean CPU 0.021 ms median frontier 3.0
+delivery no-turn 40 {('impossible', 'impossible'): 17, ('solved', 'impossible'): 7, ('solved', 'solved'): 16}
+delivery more-time 40 {('impossible', 'impossible'): 16, ('solved', 'solved'): 23, ('impossible', 'solved'): 1}
+delivery withdraw 23 {('solved', 'solved'): 13, ('solved', 'impossible'): 10}
+delivery restore 23 {('solved', 'solved'): 23}
+combined no-turn 40 {('impossible', 'impossible'): 23, ('solved', 'solved'): 12, ('solved', 'impossible'): 5}
+combined more-time 40 {('impossible', 'impossible'): 16, ('impossible', 'solved'): 7, ('solved', 'solved'): 17}
+combined withdraw 17 {('solved', 'impossible'): 7, ('solved', 'solved'): 10}
+combined restore 17 {('solved', 'solved'): 17}
+resume {('budget', 'budget', 'budget'): 40}
+safety {('unknown', 'unknown'): 5, ('disputed-goal', 'contradiction'): 5, ('deadline', 'impossible'): 5, ('early-window', 'solved'): 5}
+identity medians
+setup_ns [1828500.0, 1150500.0, 1431500.0]
+query_ns [1487500.0, 7155000.0, 6500.0]
+edit_ns [3000.0, 1000.0]
+bytes [50818.0, 68849.0, 78370.0]
+abstraction {'kind': 'abstraction', 'identity': 'affine', 'body': [['multiply', 2], ['add', 1]], 'results': [{'mode': 'surface', 'verified': 16, 'operations': 24, 'query_ns': 4000}, {'mode': 'expanded', 'verified': 24, 'operations': 48, 'query_ns': 14000}, {'mode': 'adaptive', 'verified': 24, 'operations': 32, 'query_ns': 6000}], 'certificate_cases': 24, 'wrong_definition_rejected': True}

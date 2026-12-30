@@ -1,0 +1,9 @@
+{"seed": 10501, "kind": "identity", "checks": 48, "setup_ns": [2044000, 1547000, 1833000], "query_ns": [1654000, 6783000, 7000], "edit_ns": [3000, 2000], "bytes": [50818, 68849, 78370]}
+{"seed": 10502, "kind": "identity", "checks": 48, "setup_ns": [1822000, 1910000, 2184000], "query_ns": [1438000, 7093000, 8000], "edit_ns": [4000, 1000], "bytes": [50818, 68849, 78370]}
+{"seed": 10503, "kind": "identity", "checks": 48, "setup_ns": [1835000, 1059000, 1362000], "query_ns": [1486000, 6980000, 6000], "edit_ns": [3000, 1000], "bytes": [50818, 68849, 78370]}
+{"seed": 10504, "kind": "identity", "checks": 48, "setup_ns": [1808000, 1348000, 1608000], "query_ns": [1487000, 7571000, 8000], "edit_ns": [3000, 1000], "bytes": [50818, 68849, 78370]}
+{"seed": 10505, "kind": "identity", "checks": 48, "setup_ns": [1869000, 1067000, 1322000], "query_ns": [1518000, 7238000, 5000], "edit_ns": [2000, 6000], "bytes": [50818, 68849, 78370]}
+{"seed": 10506, "kind": "identity", "checks": 48, "setup_ns": [1808000, 1029000, 1304000], "query_ns": [1478000, 7182000, 5000], "edit_ns": [1000, 1000], "bytes": [50818, 68849, 78370]}
+{"seed": 10507, "kind": "identity", "checks": 48, "setup_ns": [1981000, 1204000, 1501000], "query_ns": [1512000, 7128000, 7000], "edit_ns": [3000, 2000], "bytes": [50818, 68849, 78370]}
+{"seed": 10508, "kind": "identity", "checks": 48, "setup_ns": [1771000, 1097000, 1346000], "query_ns": [1488000, 7221000, 5000], "edit_ns": [2000, 1000], "bytes": [50818, 68849, 78370]}
+{"kind": "abstraction", "identity": "affine", "body": [["multiply", 2], ["add", 1]], "results": [{"mode": "surface", "verified": 16, "operations": 24, "query_ns": 4000}, {"mode": "expanded", "verified": 24, "operations": 48, "query_ns": 14000}, {"mode": "adaptive", "verified": 24, "operations": 32, "query_ns": 6000}], "certificate_cases": 24, "wrong_definition_rejected": true}
