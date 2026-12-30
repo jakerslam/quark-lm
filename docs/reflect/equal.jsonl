@@ -1,0 +1,15 @@
+{"seed": 851, "arm": "default", "triggers": [], "cpu": 105.26716699999999, "certs": 0, "target": 0, "promoted": false}
+{"seed": 851, "arm": "enabled", "triggers": [7], "cpu": 2092.101444, "certs": 6, "target": 6, "promoted": true}
+{"seed": 851, "arm": "supplied", "triggers": [], "cpu": 2086.995655999999, "certs": 6, "target": 6, "promoted": true}
+{"seed": 852, "arm": "default", "triggers": [], "cpu": 134.9856000000009, "certs": 0, "target": 0, "promoted": false}
+{"seed": 852, "arm": "enabled", "triggers": [7], "cpu": 2220.814397, "certs": 6, "target": 6, "promoted": true}
+{"seed": 852, "arm": "supplied", "triggers": [], "cpu": 3460.4874599999994, "certs": 6, "target": 6, "promoted": true}
+{"seed": 853, "arm": "default", "triggers": [], "cpu": 161.429752, "certs": 0, "target": 0, "promoted": false}
+{"seed": 853, "arm": "enabled", "triggers": [7], "cpu": 3792.864455000001, "certs": 6, "target": 6, "promoted": true}
+{"seed": 853, "arm": "supplied", "triggers": [], "cpu": 3082.8862509999963, "certs": 6, "target": 6, "promoted": true}
+{"seed": 854, "arm": "default", "triggers": [], "cpu": 172.71292399999948, "certs": 0, "target": 0, "promoted": false}
+{"seed": 854, "arm": "enabled", "triggers": [7], "cpu": 2199.3826640000007, "certs": 6, "target": 6, "promoted": true}
+{"seed": 854, "arm": "supplied", "triggers": [], "cpu": 2138.528561999996, "certs": 6, "target": 6, "promoted": true}
+{"seed": 855, "arm": "default", "triggers": [], "cpu": 131.33773099999962, "certs": 0, "target": 0, "promoted": false}
+{"seed": 855, "arm": "enabled", "triggers": [7], "cpu": 2351.83051, "certs": 6, "target": 6, "promoted": true}
+{"seed": 855, "arm": "supplied", "triggers": [], "cpu": 2374.670548000002, "certs": 6, "target": 6, "promoted": true}
