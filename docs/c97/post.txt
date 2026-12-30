@@ -1,0 +1,17 @@
+sustained break-even vs sparse [1, 117, 27, 36, 61, 21, 24, 32, 42, 35, 30, 29, 14, 47, 31, 21] 193 censored
+sustained break-even vs index [144, 193, 5, 153, 193, 80, 193, 193, 137, 35, 48, 193, 184, 173, 167, 134] 193 censored
+sustained break-even vs library [193, 193, 172, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193] 193 censored
+base pressure correct,failed saved calls [448, 0]
+base parts correct,failed saved calls [384, 0]
+base library correct,failed saved calls [448, 0]
+novel pressure correct,failed saved calls [66.1875, 3097.375]
+novel parts correct,failed saved calls [346.125, 13543.25]
+novel library correct,failed saved calls [5.6875, 1769.25]
+base index early/late price 10.253 1.769
+base library early/late price 9.614 1.024
+base parts early/late price 12.629 1.185
+base pressure early/late price 10.731 1.033
+novel index early/late price 7.156 152.331
+novel library early/late price 6.496 169.071
+novel parts early/late price 9.674 143.925
+novel pressure early/late price 7.663 167.614
