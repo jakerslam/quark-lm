@@ -1,0 +1,37 @@
+{
+  "old": {
+    "tasks": 64,
+    "reads": 5047,
+    "single_predecessor_false_exclusions": 169,
+    "single_predecessor_empty": 58,
+    "stale_false_exclusions": 0
+  },
+  "new": {
+    "tasks": 64,
+    "reads": 5809,
+    "single_predecessor_false_exclusions": 494,
+    "single_predecessor_empty": 64,
+    "stale_false_exclusions": 494
+  },
+  "empirical": {
+    "agreement": 8,
+    "left": [
+      7,
+      7
+    ],
+    "right": [
+      5,
+      5
+    ],
+    "counterexamples": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14
+    ]
+  }
+}
