@@ -1,0 +1,10 @@
+concept:basketball ('prim:inflated',) True
+concept:steel_cube ('prim:heavy',) True
+concept:glass_marble ('prim:brittle',) True
+concept:cardboard_box ('prim:container',) True
+concept:rubber_ball ('prim:red',) True
+concept:wooden_block ('prim:blue', 'prim:cube') True
+set pairs 2916
+disputed antecedent, missing blocker and explicitly false consequent [DerivedFact(subject_id='s', conclusion='prim:adjacent', premises=('prim:acyclic',), rule_id='r', exact=True, confidence=0.95, registry_version=3)]
+typed one-hop 1 untyped 2
+depth ablations passed
