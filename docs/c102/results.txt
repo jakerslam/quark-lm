@@ -1,0 +1,34 @@
+verified rows 3104
+16 hybrid coverage 128 full 128 work first/last 185.0 645.5 pairs 85.9375 cost 0.617 1.514 9.582 bytes 800.0
+16 join coverage 128 full 128 work first/last 647.0 581.5 pairs 143.875 cost 0.73 2.095 14.363 bytes 793.0
+16 last coverage 128 full 128 work first/last 2487.0 8953.5 pairs 86.875 cost 14.637 27.052 138.782 bytes 800.0
+16 random coverage 128 full 126 work first/last 8835.5 8422.5 pairs 120.625 cost 20.543 38.1 196.118 bytes 793.0
+16 raw coverage 128 full 128 work first/last 647.0 581.5 pairs 143.875 cost 0.677 2.043 14.31 bytes 602.0
+16 rewired coverage 128 full 128 work first/last 10169.5 9344.0 pairs 132.875 cost 22.587 41.867 215.382 bytes 1050.0
+16 scan coverage 128 full 128 work first/last 9855.0 8913.5 pairs 145.0625 cost 24.334 45.014 231.139 bytes 793.0
+16 shared coverage 128 full 128 work first/last 10219.0 9258.0 pairs 135.1875 cost 22.748 42.309 218.368 bytes 1050.0
+16 matched paired savings vs scan 16 0.9632098863137403 0.9586397058823529 0.9660755426856333
+16 matched paired savings vs raw 16 0.205318909080698 0.10651171567340512 0.26510989010989017
+64 hybrid coverage 128 full 117 work first/last 2746.5 8886.0 pairs 1342.1875 cost 5.369 16.924 120.914 bytes 2543.0
+64 join coverage 128 full 112 work first/last 7149.5 8630.0 pairs 1940.4375 cost 6.907 23.199 169.817 bytes 2536.0
+64 last coverage 8 full 4 work first/last 80000.0 80000.0 pairs 248.0 cost 181.069 341.068 1780.971 bytes 2541.5
+64 random coverage 14 full 10 work first/last 80000.0 80000.0 pairs 247.8125 cost 180.538 340.436 1779.523 bytes 2536.0
+64 raw coverage 128 full 112 work first/last 7149.5 8630.0 pairs 1940.4375 cost 6.726 23.017 169.637 bytes 2330.0
+64 rewired coverage 9 full 5 work first/last 80000.0 80000.0 pairs 247.0 cost 180.023 340.023 1780.023 bytes 3287.0
+64 scan coverage 8 full 4 work first/last 80000.0 80000.0 pairs 248.0 cost 180.879 340.54 1780.54 bytes 2536.0
+64 shared coverage 7 full 3 work first/last 80000.0 80000.0 pairs 247.0 cost 180.166 340.167 1780.166 bytes 3287.0
+64 matched paired savings vs raw 16 0.25562545239995427 0.20296505211688748 0.30807509382621834
+256 hybrid coverage 105 full 56 work first/last 18397.0 31762.5 pairs 6448.25 cost 24.885 79.868 574.715 bytes 9234.5
+256 join coverage 105 full 50 work first/last 40577.5 30866.5 pairs 8372.9375 cost 28.643 97.946 721.673 bytes 9227.5
+256 last coverage 10 full 5 work first/last 80000.0 80000.0 pairs 1.0 cost 138.992 298.992 1738.992 bytes 9231.0
+256 random coverage 10 full 5 work first/last 80000.0 80000.0 pairs 1.0 cost 139.358 299.358 1739.358 bytes 9227.5
+256 raw coverage 105 full 50 work first/last 40577.5 30866.5 pairs 8372.9375 cost 28.385 97.924 721.651 bytes 9242.0
+256 rewired coverage 10 full 5 work first/last 80000.0 80000.0 pairs 1.0 cost 138.08 298.08 1738.08 bytes 11487.5
+256 scan coverage 10 full 5 work first/last 80000.0 80000.0 pairs 1.0 cost 139.0 299.0 1738.999 bytes 9227.5
+256 shared coverage 10 full 5 work first/last 80000.0 80000.0 pairs 1.0 cost 137.702 297.702 1737.702 bytes 11487.5
+256 matched paired savings vs raw 16 -0.020903117078428624 -0.036629307066939454 0.16327769347496213
+1000 hybrid coverage 5 full 0 work first/last 44011 32908 pairs 7856.75 cost 47.301 124.22 816.491 bytes 34634
+1000 join coverage 5 full 0 work first/last 43011 29908 pairs 8105.75 cost 39.724 112.643 768.914 bytes 34626
+1000 raw coverage 5 full 0 work first/last 43011 29908 pairs 8105.75 cost 37.022 109.941 766.212 bytes 36026
+1000 scan coverage 0 full 0 work first/last 80000 80000 pairs 1.0 cost 147.127 307.127 1747.127 bytes 34626
+1000 matched paired savings vs raw 1 -0.12987875314941655 -0.12987875314941655 -0.12987875314941655
