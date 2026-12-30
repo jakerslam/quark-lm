@@ -71,7 +71,9 @@ def trial(seed):
         queries.append((a,b))
     rows=[]
     reference=None
-    for kind in ('explicit','implicit','canonical','lazy','selective','inverted'):
+    kinds=['explicit','implicit','canonical','lazy','selective','inverted']
+    r.shuffle(kinds)
+    for kind in kinds:
         start=clock()
         network=Network(programs,kind)
         build=clock()-start
@@ -97,6 +99,11 @@ def trial(seed):
             traces.append(examined)
         if reference is None:reference=traces
         assert traces==reference
+        for i,p in enumerate(programs):
+            expected=[]
+            for f in sorted(fragments(p),key=lambda f:(sum(f in fragments(q) for q in programs),f)):
+                expected.extend(j for j,q in enumerate(programs) if j!=i and f in fragments(q) and j not in expected)
+            assert network.neighbors(i)==expected
         tick=clock()
         network.insert(128,tuple(range(5)))
         network.rebuild()
@@ -110,7 +117,7 @@ def trial(seed):
                          total=build+serialization+selection+execution+mutation,
                          traces=traces,proposals=sum(map(len,traces)),
                          pairs=sum(map(len,network.pairs.values())) if kind=='explicit' else 0,
-                         incidence=sum(map(len,network.posts.values()))))
+                         behaviors=len(set(behaviors)),incidence=sum(map(len,network.posts.values()))))
     return rows
 
 if __name__=='__main__':
