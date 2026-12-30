@@ -1,0 +1,9 @@
+# Independent methodological review
+
+A read-only reviewer separate from the implementation regenerated geometry and clocks directly from the seeds. Explicit time-layer enumeration matched all 80 delivery and combined outcomes and optimum times. The reviewer also reported that 5,000 independently generated finite worlds matched the explicit-time reference across four planner variants after the preimage update. The review took place in the same workspace. External replication remains open.
+
+The review identified incorrect impossibility on unknown goal values, ineffective global producer checks and repeated goal facts that could overstate the A* bound. The final code preserves unknown goal values as unresolved when search cannot verify a result, computes slot-specific backward reachability and deduplicates goal facts for the heuristic. The equally indexed A* control receives the same pruning. Grounding and model serialization are measured separately.
+
+Earliest-arrival dominance relies on waiting and the absence of spontaneous state changes. The A* lower bound relies on positive durations and a bound on effects per action. Every actual plan projects to a path in each single-slot model, which drops other guards and time restrictions. Thus a known value absent from the projected preimage cannot reach the required value. Unknowns provide no hard exclusion. Conservative abstention can miss separately provable impossibilities.
+
+The generic verifier consumes the same supplied action table. The separate direct oracle bypasses its compilation only for spatial and combined cases. Geometric validity here means discrete width checks on a one-way corridor with allowed in-place rotation. Scheduling uses one sequential clock. The results cannot validate continuous geometry, concurrency, open-world deduction, or the unavailable earlier runs.

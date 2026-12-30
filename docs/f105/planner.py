@@ -25,14 +25,15 @@ class Problem:
 class Search:
     def __init__(self, problem, *, indexed=True, protect=True, astar=False, memo=False):
         self.problem = problem
+        self.goal = frozenset(problem.goal)
         self.indexed = indexed
         self.protect = protect
         self.astar = astar
         self.memo = {} if memo else None
         self.index = defaultdict(list)
         self.unconditional = []
-        self.producers = {fact for action in problem.actions for fact in action.writes}
-        self.max_effects = max((len(action.writes) for action in problem.actions), default=1)
+        self.max_effects = max(1, max((len(action.writes) for action in problem.actions), default=0))
+        self.requirements = self.relaxed_preimages() if protect else {}
         if indexed:
             for action in problem.actions:
                 if action.requires:
@@ -51,8 +52,33 @@ class Search:
         self.result = None
         self.push(problem.initial, 0)
 
+    def relaxed_preimages(self):
+        """Project actions onto each goal slot. Drop other guards and all timing."""
+        result = {}
+        for key, desired in self.problem.goal:
+            predecessors = defaultdict(set)
+            for action in self.problem.actions:
+                writes = dict(action.writes)
+                if key not in writes:
+                    continue
+                required = dict(action.requires)
+                if key not in required:
+                    # From any known value one can reach this effect in the relaxation.
+                    predecessors[writes[key]].add(None)
+                else:
+                    predecessors[writes[key]].add(required[key])
+            reachable = {desired}
+            pending = [desired]
+            while pending:
+                new = predecessors[pending.pop()] - reachable
+                reachable.update(new)
+                pending.extend(new)
+            if None not in reachable:
+                result[key] = reachable
+        return result
+
     def push(self, values, time):
-        unsatisfied = sum(values[key] != value for key, value in self.problem.goal)
+        unsatisfied = sum(values[key] != value for key, value in self.goal)
         h = (unsatisfied + self.max_effects - 1) // self.max_effects if self.astar else 0
         heappush(self.queue, (time + h, time, next(self.sequence), values))
         self.peak = max(self.peak, len(self.queue))
@@ -90,6 +116,8 @@ class Search:
                     plan.append(name)
                 self.result = ('solved', time, plan[::-1])
                 return self.result
+            if any(values[key] is UNKNOWN for key, _ in self.problem.goal):
+                self.unknown = True
             for action in self.candidates(values):
                 self.inspections += 1
                 finish = max(time, action.earliest) + action.duration
@@ -113,8 +141,8 @@ class Search:
                     if self.memo is not None:
                         self.memo[values, action.name] = successor
                 if self.protect and any(
-                    successor[key] is not UNKNOWN and successor[key] != value and (key, value) not in self.producers
-                    for key, value in self.problem.goal
+                    successor[key] is not UNKNOWN and successor[key] not in allowed
+                    for key, allowed in self.requirements.items()
                 ):
                     self.exclusions += 1
                     continue

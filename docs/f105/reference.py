@@ -26,6 +26,8 @@ def solve(problem):
         for state in states:
             if all(state[key] == value for key, value in problem.goal):
                 return 'solved', clock
+            if any(state[key] is None for key, _ in problem.goal):
+                uncertain = True
             if clock < problem.deadline:
                 timeline[clock + 1].add(state)
             for action in problem.actions:
