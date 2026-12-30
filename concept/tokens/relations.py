@@ -1250,7 +1250,7 @@ def discover_semantic_prerequisites(
         return (0, 0)
 
     def _try_direct(premise, goal):
-        nonlocal internal_prover_calls, patterns, guidance_uses, reflective_induction
+        nonlocal internal_prover_calls, patterns, guidance_uses, reflective_induction, observations
         if reflective_mode == "off":
             internal_prover_calls += 1
             return derive_implication_proof(premise, goal, max_steps=max_direct_steps)
@@ -1275,7 +1275,12 @@ def discover_semantic_prerequisites(
         guidance_uses += bool(patterns)
         if result["observations"]:
             observations.extend(result["observations"])
-            del observations[:-64]
+            # A long run of failures should not erase every verified example.
+            # Preserve the latest outcome for each observed episode/state.
+            latest = {(ep, p, g): ok for ep, p, g, ok in observations}
+            samples = [(*key, ok) for key, ok in latest.items()]
+            observations = ([item for item in samples if item[3]][-16:]
+                            + [item for item in samples if not item[3]][-48:])
             ledger.reflective_observations[scope] = observations
         return result["steps"]
 
