@@ -1,0 +1,30 @@
+full Counter({'pass': 208, 'abstain': 32}) Counter({'abstain': 14, 'wrong': 10}) 6.704 31.5 39.167
+stages 4.668 3.874 3.526 3.625
+no_prior Counter({'pass': 208, 'abstain': 32}) Counter({'abstain': 14, 'wrong': 10}) 6.407 32.5 39.465
+stages 4.649 3.907 3.625 3.809
+no_policy Counter({'pass': 208, 'abstain': 32}) Counter({'abstain': 13, 'wrong': 11}) 17.697 26.0 44.506
+stages 4.591 4.717 4.766 3.758
+paired 0.12299750113037738 0.07809677726019582 0.13572055810322947
+no_exec Counter({'pass': 208, 'abstain': 32}) Counter({'abstain': 14, 'wrong': 10}) 5.592 31.5 38.135
+stages 4.597 3.75 3.489 3.647
+irrelevant Counter({'pass': 208, 'abstain': 32}) Counter({'abstain': 14, 'wrong': 10}) 5.904 33.0 39.389
+stages 4.637 3.783 3.38 3.931
+fresh Counter({'pass': 208, 'abstain': 32}) Counter({'abstain': 14, 'wrong': 10}) 16.774 27.0 43.872
+stages 4.653 4.707 4.713 4.261
+greedy Counter({'pass': 208, 'abstain': 32}) Counter({'abstain': 14, 'wrong': 10}) 17.902 27.0 44.677
+stages 4.644 4.659 4.739 3.837
+paired 0.14243116569379005 0.10400836528407109 0.164570712345937
+priced Counter({'pass': 208, 'abstain': 32}) Counter({'abstain': 14, 'wrong': 10}) 17.855 24.0 42.012
+stages 3.759 4.727 3.851 3.886
+paired 0.05834047095572331 0.034533549877193426 0.09786627466702302
+0 Counter({'pass': 22, 'abstain': 2})
+1 Counter({'pass': 22, 'abstain': 2})
+2 Counter({'pass': 23, 'abstain': 1})
+3 Counter({'pass': 21, 'abstain': 3})
+4 Counter({'pass': 24})
+5 Counter({'pass': 24})
+6 Counter({'pass': 24})
+7 Counter({'pass': 24})
+8 Counter({'abstain': 24})
+9 Counter({'pass': 24})
+10 Counter({'abstain': 14, 'wrong': 10})
