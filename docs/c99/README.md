@@ -67,3 +67,7 @@ Next test a truly canonical DAG through native execution and update its reverse-
 ## Reproduce
 
 Python standard library, from repository root. python3 docs/c98/verify.py docs/c98/confirmatory_raw.jsonl.gz --results docs/c98/confirmatory_results.json --mode confirmatory. Use a disposable copy for python3 docs/c99/experiment.py, then audit.py, scale.py and acquire.py. Scripts overwrite research result files. Raw times are CPU ns. No physical energy or full process resident memory measurement. This report is a standalone research result with explicit incomplete gates.
+
+### Final independent-review corrections
+
+[Read-only review](review.md) identified additional scope limits after the locked run. Selective-cache bytes were measured empty. Parity validation then warms every anchor before timing mutation, so that arm's total includes validation-induced cache disposal. The all-neighbor parity check itself is outside timers. Common fallback code repeatedly constructs set(ordered) inside a list comprehension, adding avoidable O(N times neighborhood-size) work. Consequently the paired CPU difference describes this harness, and does not certify minimal lifecycle implementations. The 51% storage result applies to explicit versus uncached implicit state. Selective total-state memory remains unmeasured. Cap16 figures are retained-neighbor fractions only. The transfer catalog supplies macros. Treat E as exploratory bounded vocabulary reuse. F remains untested. Original raw results and source are preserved. These findings narrow C and I further.
