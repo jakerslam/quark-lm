@@ -1,0 +1,1624 @@
+{
+  "gates": {
+    "not": {
+      "inputs": [
+        "a"
+      ],
+      "code": {
+        "op": "NOT",
+        "args": [
+          {
+            "op": "VAR",
+            "args": [
+              "a"
+            ]
+          }
+        ]
+      },
+      "outputs": "10"
+    },
+    "and": {
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "code": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "VAR",
+            "args": [
+              "a"
+            ]
+          },
+          {
+            "op": "VAR",
+            "args": [
+              "b"
+            ]
+          }
+        ]
+      },
+      "outputs": "0001"
+    },
+    "or": {
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "code": {
+        "op": "NOT",
+        "args": [
+          {
+            "op": "AND",
+            "args": [
+              {
+                "op": "NOT",
+                "args": [
+                  {
+                    "op": "VAR",
+                    "args": [
+                      "a"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "NOT",
+                "args": [
+                  {
+                    "op": "VAR",
+                    "args": [
+                      "b"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": "0111"
+    },
+    "nand": {
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "code": {
+        "op": "NOT",
+        "args": [
+          {
+            "op": "AND",
+            "args": [
+              {
+                "op": "VAR",
+                "args": [
+                  "a"
+                ]
+              },
+              {
+                "op": "VAR",
+                "args": [
+                  "b"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": "1110"
+    },
+    "nor": {
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "code": {
+        "op": "NOT",
+        "args": [
+          {
+            "op": "CALL",
+            "args": [
+              "or",
+              {
+                "op": "VAR",
+                "args": [
+                  "a"
+                ]
+              },
+              {
+                "op": "VAR",
+                "args": [
+                  "b"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": "1000"
+    },
+    "xor": {
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "code": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "CALL",
+            "args": [
+              "or",
+              {
+                "op": "VAR",
+                "args": [
+                  "a"
+                ]
+              },
+              {
+                "op": "VAR",
+                "args": [
+                  "b"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "CALL",
+            "args": [
+              "nand",
+              {
+                "op": "VAR",
+                "args": [
+                  "a"
+                ]
+              },
+              {
+                "op": "VAR",
+                "args": [
+                  "b"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": "0110"
+    },
+    "eq": {
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "code": {
+        "op": "NOT",
+        "args": [
+          {
+            "op": "CALL",
+            "args": [
+              "xor",
+              {
+                "op": "VAR",
+                "args": [
+                  "a"
+                ]
+              },
+              {
+                "op": "VAR",
+                "args": [
+                  "b"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": "1001"
+    },
+    "mux": {
+      "inputs": [
+        "a",
+        "b",
+        "c"
+      ],
+      "code": {
+        "op": "CALL",
+        "args": [
+          "or",
+          {
+            "op": "AND",
+            "args": [
+              {
+                "op": "VAR",
+                "args": [
+                  "a"
+                ]
+              },
+              {
+                "op": "VAR",
+                "args": [
+                  "b"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "AND",
+            "args": [
+              {
+                "op": "NOT",
+                "args": [
+                  {
+                    "op": "VAR",
+                    "args": [
+                      "a"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "VAR",
+                "args": [
+                  "c"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": "01010011"
+    },
+    "hs": {
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "code": {
+        "op": "CALL",
+        "args": [
+          "xor",
+          {
+            "op": "VAR",
+            "args": [
+              "a"
+            ]
+          },
+          {
+            "op": "VAR",
+            "args": [
+              "b"
+            ]
+          }
+        ]
+      },
+      "outputs": "0110"
+    },
+    "hc": {
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "code": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "VAR",
+            "args": [
+              "a"
+            ]
+          },
+          {
+            "op": "VAR",
+            "args": [
+              "b"
+            ]
+          }
+        ]
+      },
+      "outputs": "0001"
+    },
+    "fs": {
+      "inputs": [
+        "a",
+        "b",
+        "c"
+      ],
+      "code": {
+        "op": "CALL",
+        "args": [
+          "hs",
+          {
+            "op": "CALL",
+            "args": [
+              "hs",
+              {
+                "op": "VAR",
+                "args": [
+                  "a"
+                ]
+              },
+              {
+                "op": "VAR",
+                "args": [
+                  "b"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "VAR",
+            "args": [
+              "c"
+            ]
+          }
+        ]
+      },
+      "outputs": "01101001"
+    },
+    "fc": {
+      "inputs": [
+        "a",
+        "b",
+        "c"
+      ],
+      "code": {
+        "op": "CALL",
+        "args": [
+          "or",
+          {
+            "op": "CALL",
+            "args": [
+              "hc",
+              {
+                "op": "VAR",
+                "args": [
+                  "a"
+                ]
+              },
+              {
+                "op": "VAR",
+                "args": [
+                  "b"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "CALL",
+            "args": [
+              "hc",
+              {
+                "op": "CALL",
+                "args": [
+                  "hs",
+                  {
+                    "op": "VAR",
+                    "args": [
+                      "a"
+                    ]
+                  },
+                  {
+                    "op": "VAR",
+                    "args": [
+                      "b"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "VAR",
+                "args": [
+                  "c"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": "00010111"
+    }
+  },
+  "state": {
+    "bit_updates": [
+      [
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        true,
+        false
+      ],
+      [
+        false,
+        true,
+        false,
+        false
+      ],
+      [
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        false,
+        false,
+        true
+      ],
+      [
+        true,
+        false,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "counter_traces": [
+      [
+        [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          false,
+          false,
+          false,
+          true,
+          true
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          false,
+          false,
+          true,
+          false,
+          true
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          2,
+          2
+        ]
+      ],
+      [
+        [
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          false,
+          true,
+          false,
+          false,
+          true
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ]
+      ],
+      [
+        [
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          false,
+          true,
+          true,
+          false,
+          false
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          2,
+          2
+        ]
+      ],
+      [
+        [
+          false,
+          true,
+          true,
+          false,
+          true
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          false,
+          true,
+          true,
+          true,
+          false
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          3,
+          3
+        ]
+      ],
+      [
+        [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          3,
+          0
+        ]
+      ],
+      [
+        [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          true,
+          false,
+          false,
+          false,
+          true
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          true,
+          false,
+          false,
+          true,
+          false
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          2,
+          2
+        ]
+      ],
+      [
+        [
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          true,
+          false,
+          true,
+          false,
+          false
+        ],
+        [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ]
+      ],
+      [
+        [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        [
+          0,
+          1,
+          1,
+          2,
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        [
+          0,
+          1,
+          1,
+          2,
+          3,
+          3
+        ]
+      ],
+      [
+        [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        [
+          0,
+          1,
+          1,
+          2,
+          3,
+          0
+        ]
+      ],
+      [
+        [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          0,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      [
+        [
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        [
+          0,
+          1,
+          2,
+          2,
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        [
+          0,
+          1,
+          2,
+          2,
+          3,
+          3
+        ]
+      ],
+      [
+        [
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        [
+          0,
+          1,
+          2,
+          2,
+          3,
+          0
+        ]
+      ],
+      [
+        [
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          3,
+          3
+        ]
+      ],
+      [
+        [
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          3,
+          0
+        ]
+      ],
+      [
+        [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1
+        ]
+      ]
+    ],
+    "edges": 160
+  },
+  "arithmetic": [
+    {
+      "width": 1,
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "checks": 32,
+      "cpu_ns": 1217774,
+      "build_ns": 47367,
+      "ref_ns": 51364,
+      "encoded_bytes": 3774,
+      "mul_peak_runtime_bytes": 2840,
+      "nodes_evaluated": {
+        "add": {
+          "CALL": 9,
+          "AND": 6,
+          "NOT": 8
+        },
+        "sub": {
+          "CALL": 9,
+          "NOT": 9,
+          "AND": 6
+        },
+        "inc": {
+          "CALL": 9,
+          "AND": 6,
+          "NOT": 8
+        },
+        "eq": {
+          "AND": 4,
+          "CALL": 4,
+          "NOT": 5
+        },
+        "gt": {
+          "AND": 11,
+          "CALL": 12,
+          "NOT": 14
+        },
+        "bitxor": {
+          "CALL": 3,
+          "AND": 3,
+          "NOT": 4
+        },
+        "branch": {
+          "CALL": 47,
+          "AND": 39,
+          "NOT": 52
+        },
+        "mul": {
+          "CALL": 28,
+          "AND": 20,
+          "NOT": 23
+        }
+      }
+    },
+    {
+      "width": 2,
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "checks": 128,
+      "cpu_ns": 27264155,
+      "build_ns": 147010,
+      "ref_ns": 8237,
+      "encoded_bytes": 12765,
+      "mul_peak_runtime_bytes": 4296,
+      "nodes_evaluated": {
+        "add": {
+          "CALL": 26,
+          "AND": 18,
+          "NOT": 23
+        },
+        "sub": {
+          "CALL": 26,
+          "NOT": 26,
+          "AND": 18
+        },
+        "inc": {
+          "CALL": 26,
+          "AND": 18,
+          "NOT": 23
+        },
+        "eq": {
+          "AND": 8,
+          "CALL": 8,
+          "NOT": 10
+        },
+        "gt": {
+          "AND": 21,
+          "CALL": 24,
+          "NOT": 27
+        },
+        "bitxor": {
+          "CALL": 6,
+          "AND": 6,
+          "NOT": 8
+        },
+        "branch": {
+          "CALL": 150,
+          "AND": 124,
+          "NOT": 162
+        },
+        "mul": {
+          "CALL": 428,
+          "AND": 333,
+          "NOT": 370
+        }
+      }
+    },
+    {
+      "width": 3,
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "checks": 512,
+      "cpu_ns": 446589532,
+      "build_ns": 266880,
+      "ref_ns": 29137,
+      "encoded_bytes": 43344,
+      "mul_peak_runtime_bytes": 6280,
+      "nodes_evaluated": {
+        "add": {
+          "CALL": 51,
+          "AND": 36,
+          "NOT": 45
+        },
+        "sub": {
+          "CALL": 51,
+          "NOT": 51,
+          "AND": 36
+        },
+        "inc": {
+          "CALL": 51,
+          "AND": 36,
+          "NOT": 45
+        },
+        "eq": {
+          "AND": 12,
+          "CALL": 12,
+          "NOT": 15
+        },
+        "gt": {
+          "AND": 31,
+          "CALL": 36,
+          "NOT": 40
+        },
+        "bitxor": {
+          "CALL": 9,
+          "AND": 9,
+          "NOT": 12
+        },
+        "branch": {
+          "CALL": 309,
+          "AND": 255,
+          "NOT": 330
+        },
+        "mul": {
+          "CALL": 2280,
+          "AND": 1809,
+          "NOT": 1989
+        }
+      }
+    },
+    {
+      "width": 6,
+      "inputs": [
+        [
+          40,
+          41
+        ],
+        [
+          25,
+          57
+        ],
+        [
+          62,
+          43
+        ],
+        [
+          19,
+          51
+        ],
+        [
+          54,
+          54
+        ],
+        [
+          5,
+          55
+        ],
+        [
+          36,
+          13
+        ],
+        [
+          25,
+          41
+        ],
+        [
+          34,
+          47
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          63,
+          63
+        ],
+        [
+          0,
+          63
+        ],
+        [
+          63,
+          0
+        ]
+      ],
+      "checks": 104,
+      "cpu_ns": 1342764077,
+      "build_ns": 1356670,
+      "ref_ns": 10913,
+      "encoded_bytes": 548640,
+      "mul_peak_runtime_bytes": 13288,
+      "nodes_evaluated": {
+        "add": {
+          "CALL": 174,
+          "AND": 126,
+          "NOT": 153
+        },
+        "sub": {
+          "CALL": 174,
+          "NOT": 174,
+          "AND": 126
+        },
+        "inc": {
+          "CALL": 174,
+          "AND": 126,
+          "NOT": 153
+        },
+        "eq": {
+          "AND": 24,
+          "CALL": 24,
+          "NOT": 30
+        },
+        "gt": {
+          "AND": 61,
+          "CALL": 72,
+          "NOT": 79
+        },
+        "bitxor": {
+          "CALL": 18,
+          "AND": 18,
+          "NOT": 24
+        },
+        "branch": {
+          "CALL": 1122,
+          "AND": 924,
+          "NOT": 1182
+        },
+        "mul": {
+          "CALL": 38868,
+          "AND": 31275,
+          "NOT": 34038
+        }
+      }
+    }
+  ]
+}

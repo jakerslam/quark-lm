@@ -1,0 +1,207 @@
+{
+  "descriptors": 54,
+  "native_gates": [
+    {
+      "input": [
+        false,
+        false,
+        false
+      ],
+      "positive": [
+        "eq",
+        "nand",
+        "nor",
+        "not"
+      ]
+    },
+    {
+      "input": [
+        false,
+        false,
+        true
+      ],
+      "positive": [
+        "eq",
+        "nand",
+        "nor",
+        "not"
+      ]
+    },
+    {
+      "input": [
+        false,
+        true,
+        false
+      ],
+      "positive": [
+        "mux",
+        "nand",
+        "not",
+        "or",
+        "xor"
+      ]
+    },
+    {
+      "input": [
+        false,
+        true,
+        true
+      ],
+      "positive": [
+        "nand",
+        "not",
+        "or",
+        "xor"
+      ]
+    },
+    {
+      "input": [
+        true,
+        false,
+        false
+      ],
+      "positive": [
+        "nand",
+        "or",
+        "xor"
+      ]
+    },
+    {
+      "input": [
+        true,
+        false,
+        true
+      ],
+      "positive": [
+        "mux",
+        "nand",
+        "or",
+        "xor"
+      ]
+    },
+    {
+      "input": [
+        true,
+        true,
+        false
+      ],
+      "positive": [
+        "and",
+        "eq",
+        "mux",
+        "or"
+      ]
+    },
+    {
+      "input": [
+        true,
+        true,
+        true
+      ],
+      "positive": [
+        "and",
+        "eq",
+        "mux",
+        "or"
+      ]
+    }
+  ],
+  "chain": [
+    {
+      "depth": 1,
+      "native": [
+        "1"
+      ],
+      "externally_fed_deltas": [
+        [
+          "1"
+        ]
+      ]
+    },
+    {
+      "depth": 4,
+      "native": [
+        "1"
+      ],
+      "externally_fed_deltas": [
+        [
+          "1"
+        ],
+        [
+          "2"
+        ],
+        [
+          "3"
+        ],
+        [
+          "4"
+        ]
+      ]
+    },
+    {
+      "depth": 16,
+      "native": [
+        "1"
+      ],
+      "externally_fed_deltas": [
+        [
+          "1"
+        ],
+        [
+          "2"
+        ],
+        [
+          "3"
+        ],
+        [
+          "4"
+        ],
+        [
+          "5"
+        ],
+        [
+          "6"
+        ],
+        [
+          "7"
+        ],
+        [
+          "8"
+        ],
+        [
+          "9"
+        ],
+        [
+          "10"
+        ],
+        [
+          "11"
+        ],
+        [
+          "12"
+        ],
+        [
+          "13"
+        ],
+        [
+          "14"
+        ],
+        [
+          "15"
+        ],
+        [
+          "16"
+        ]
+      ]
+    }
+  ],
+  "absent_guard_rounds": [
+    [
+      "q",
+      "z"
+    ],
+    [
+      "q"
+    ]
+  ]
+}

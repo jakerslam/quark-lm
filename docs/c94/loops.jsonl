@@ -1,0 +1,105 @@
+{"program": "increment", "trace": [[0, 0]], "cpu_ns": 93750, "ref_ns": 1924}
+{"program": "multiply", "trace": [[0, 0, 0]], "cpu_ns": 68684, "ref_ns": 1378}
+{"program": "increment", "trace": [[0, 1]], "cpu_ns": 61442, "ref_ns": 963}
+{"program": "multiply", "trace": [[0, 1, 0]], "cpu_ns": 81421, "ref_ns": 1027}
+{"program": "increment", "trace": [[0, 2]], "cpu_ns": 59705, "ref_ns": 747}
+{"program": "multiply", "trace": [[0, 2, 0]], "cpu_ns": 60853, "ref_ns": 685}
+{"program": "increment", "trace": [[0, 3]], "cpu_ns": 56461, "ref_ns": 540}
+{"program": "multiply", "trace": [[0, 3, 0]], "cpu_ns": 56518, "ref_ns": 551}
+{"program": "increment", "trace": [[0, 4]], "cpu_ns": 54050, "ref_ns": 549}
+{"program": "multiply", "trace": [[0, 4, 0]], "cpu_ns": 56258, "ref_ns": 535}
+{"program": "increment", "trace": [[0, 5]], "cpu_ns": 54192, "ref_ns": 574}
+{"program": "multiply", "trace": [[0, 5, 0]], "cpu_ns": 56337, "ref_ns": 615}
+{"program": "increment", "trace": [[1, 0], [0, 1]], "cpu_ns": 666762, "ref_ns": 1818}
+{"program": "multiply", "trace": [[1, 0, 0], [0, 0, 0]], "cpu_ns": 791236, "ref_ns": 2385}
+{"program": "increment", "trace": [[1, 1], [0, 2]], "cpu_ns": 676332, "ref_ns": 1665}
+{"program": "multiply", "trace": [[1, 1, 0], [0, 1, 1]], "cpu_ns": 657777, "ref_ns": 1432}
+{"program": "gcd", "trace": [[1, 1]], "cpu_ns": 58037, "ref_ns": 864}
+{"program": "increment", "trace": [[1, 2], [0, 3]], "cpu_ns": 709636, "ref_ns": 1445}
+{"program": "multiply", "trace": [[1, 2, 0], [0, 2, 2]], "cpu_ns": 669716, "ref_ns": 1506}
+{"program": "gcd", "trace": [[1, 2], [1, 1]], "cpu_ns": 1793678, "ref_ns": 1915}
+{"program": "increment", "trace": [[1, 3], [0, 4]], "cpu_ns": 647862, "ref_ns": 1138}
+{"program": "multiply", "trace": [[1, 3, 0], [0, 3, 3]], "cpu_ns": 674734, "ref_ns": 1398}
+{"program": "gcd", "trace": [[1, 3], [1, 2], [1, 1]], "cpu_ns": 3364964, "ref_ns": 1961}
+{"program": "increment", "trace": [[1, 4], [0, 5]], "cpu_ns": 708860, "ref_ns": 1385}
+{"program": "multiply", "trace": [[1, 4, 0], [0, 4, 4]], "cpu_ns": 711811, "ref_ns": 1482}
+{"program": "gcd", "trace": [[1, 4], [1, 3], [1, 2], [1, 1]], "cpu_ns": 4899715, "ref_ns": 1933}
+{"program": "increment", "trace": [[1, 5], [0, 6]], "cpu_ns": 654014, "ref_ns": 1363}
+{"program": "multiply", "trace": [[1, 5, 0], [0, 5, 5]], "cpu_ns": 666299, "ref_ns": 1516}
+{"program": "gcd", "trace": [[1, 5], [1, 4], [1, 3], [1, 2], [1, 1]], "cpu_ns": 6582976, "ref_ns": 2337}
+{"program": "increment", "trace": [[2, 0], [1, 1], [0, 2]], "cpu_ns": 1434102, "ref_ns": 1895}
+{"program": "multiply", "trace": [[2, 0, 0], [1, 0, 0], [0, 0, 0]], "cpu_ns": 1360591, "ref_ns": 1882}
+{"program": "increment", "trace": [[2, 1], [1, 2], [0, 3]], "cpu_ns": 1443979, "ref_ns": 2241}
+{"program": "multiply", "trace": [[2, 1, 0], [1, 1, 1], [0, 1, 2]], "cpu_ns": 1933980, "ref_ns": 3122}
+{"program": "gcd", "trace": [[2, 1], [1, 1]], "cpu_ns": 1835407, "ref_ns": 2024}
+{"program": "increment", "trace": [[2, 2], [1, 3], [0, 4]], "cpu_ns": 1246031, "ref_ns": 1672}
+{"program": "multiply", "trace": [[2, 2, 0], [1, 2, 2], [0, 2, 4]], "cpu_ns": 1303011, "ref_ns": 2150}
+{"program": "gcd", "trace": [[2, 2]], "cpu_ns": 59821, "ref_ns": 785}
+{"program": "increment", "trace": [[2, 3], [1, 4], [0, 5]], "cpu_ns": 1281615, "ref_ns": 1628}
+{"program": "multiply", "trace": [[2, 3, 0], [1, 3, 3], [0, 3, 6]], "cpu_ns": 1320322, "ref_ns": 1897}
+{"program": "gcd", "trace": [[2, 3], [2, 1], [1, 1]], "cpu_ns": 3277273, "ref_ns": 2146}
+{"program": "increment", "trace": [[2, 4], [1, 5], [0, 6]], "cpu_ns": 1248125, "ref_ns": 1607}
+{"program": "multiply", "trace": [[2, 4, 0], [1, 4, 4], [0, 4, 8]], "cpu_ns": 1269065, "ref_ns": 1714}
+{"program": "gcd", "trace": [[2, 4], [2, 2]], "cpu_ns": 1665841, "ref_ns": 1360}
+{"program": "increment", "trace": [[2, 5], [1, 6], [0, 7]], "cpu_ns": 1322912, "ref_ns": 1576}
+{"program": "multiply", "trace": [[2, 5, 0], [1, 5, 5], [0, 5, 10]], "cpu_ns": 1570557, "ref_ns": 1764}
+{"program": "gcd", "trace": [[2, 5], [2, 3], [2, 1], [1, 1]], "cpu_ns": 5270352, "ref_ns": 2267}
+{"program": "increment", "trace": [[3, 0], [2, 1], [1, 2], [0, 3]], "cpu_ns": 1857360, "ref_ns": 1797}
+{"program": "multiply", "trace": [[3, 0, 0], [2, 0, 0], [1, 0, 0], [0, 0, 0]], "cpu_ns": 1945223, "ref_ns": 2109}
+{"program": "increment", "trace": [[3, 1], [2, 2], [1, 3], [0, 4]], "cpu_ns": 1855917, "ref_ns": 1799}
+{"program": "multiply", "trace": [[3, 1, 0], [2, 1, 1], [1, 1, 2], [0, 1, 3]], "cpu_ns": 1932760, "ref_ns": 1995}
+{"program": "gcd", "trace": [[3, 1], [2, 1], [1, 1]], "cpu_ns": 3619700, "ref_ns": 2031}
+{"program": "increment", "trace": [[3, 2], [2, 3], [1, 4], [0, 5]], "cpu_ns": 1862505, "ref_ns": 1805}
+{"program": "multiply", "trace": [[3, 2, 0], [2, 2, 2], [1, 2, 4], [0, 2, 6]], "cpu_ns": 1961627, "ref_ns": 1806}
+{"program": "gcd", "trace": [[3, 2], [1, 2], [1, 1]], "cpu_ns": 3279732, "ref_ns": 1898}
+{"program": "increment", "trace": [[3, 3], [2, 4], [1, 5], [0, 6]], "cpu_ns": 1880146, "ref_ns": 1687}
+{"program": "multiply", "trace": [[3, 3, 0], [2, 3, 3], [1, 3, 6], [0, 3, 9]], "cpu_ns": 1850433, "ref_ns": 1957}
+{"program": "gcd", "trace": [[3, 3]], "cpu_ns": 58499, "ref_ns": 792}
+{"program": "increment", "trace": [[3, 4], [2, 5], [1, 6], [0, 7]], "cpu_ns": 1918053, "ref_ns": 1756}
+{"program": "multiply", "trace": [[3, 4, 0], [2, 4, 4], [1, 4, 8], [0, 4, 12]], "cpu_ns": 1936540, "ref_ns": 2017}
+{"program": "gcd", "trace": [[3, 4], [3, 1], [2, 1], [1, 1]], "cpu_ns": 4902183, "ref_ns": 2065}
+{"program": "increment", "trace": [[3, 5], [2, 6], [1, 7], [0, 8]], "cpu_ns": 1876971, "ref_ns": 1812}
+{"program": "multiply", "trace": [[3, 5, 0], [2, 5, 5], [1, 5, 10], [0, 5, 15]], "cpu_ns": 2033333, "ref_ns": 2053}
+{"program": "gcd", "trace": [[3, 5], [3, 2], [1, 2], [1, 1]], "cpu_ns": 4947877, "ref_ns": 2135}
+{"program": "increment", "trace": [[4, 0], [3, 1], [2, 2], [1, 3], [0, 4]], "cpu_ns": 2494068, "ref_ns": 1993}
+{"program": "multiply", "trace": [[4, 0, 0], [3, 0, 0], [2, 0, 0], [1, 0, 0], [0, 0, 0]], "cpu_ns": 2505855, "ref_ns": 2099}
+{"program": "increment", "trace": [[4, 1], [3, 2], [2, 3], [1, 4], [0, 5]], "cpu_ns": 2547756, "ref_ns": 2058}
+{"program": "multiply", "trace": [[4, 1, 0], [3, 1, 1], [2, 1, 2], [1, 1, 3], [0, 1, 4]], "cpu_ns": 2478120, "ref_ns": 2203}
+{"program": "gcd", "trace": [[4, 1], [3, 1], [2, 1], [1, 1]], "cpu_ns": 4910897, "ref_ns": 1767}
+{"program": "increment", "trace": [[4, 2], [3, 3], [2, 4], [1, 5], [0, 6]], "cpu_ns": 2460594, "ref_ns": 1821}
+{"program": "multiply", "trace": [[4, 2, 0], [3, 2, 2], [2, 2, 4], [1, 2, 6], [0, 2, 8]], "cpu_ns": 2516108, "ref_ns": 1865}
+{"program": "gcd", "trace": [[4, 2], [2, 2]], "cpu_ns": 1638348, "ref_ns": 1385}
+{"program": "increment", "trace": [[4, 3], [3, 4], [2, 5], [1, 6], [0, 7]], "cpu_ns": 2456807, "ref_ns": 1816}
+{"program": "multiply", "trace": [[4, 3, 0], [3, 3, 3], [2, 3, 6], [1, 3, 9], [0, 3, 12]], "cpu_ns": 2524147, "ref_ns": 1985}
+{"program": "gcd", "trace": [[4, 3], [1, 3], [1, 2], [1, 1]], "cpu_ns": 4942411, "ref_ns": 1961}
+{"program": "increment", "trace": [[4, 4], [3, 5], [2, 6], [1, 7], [0, 8]], "cpu_ns": 2432582, "ref_ns": 18354}
+{"program": "multiply", "trace": [[4, 4, 0], [3, 4, 4], [2, 4, 8], [1, 4, 12], [0, 4, 16]], "cpu_ns": 2642408, "ref_ns": 2585}
+{"program": "gcd", "trace": [[4, 4]], "cpu_ns": 60948, "ref_ns": 943}
+{"program": "increment", "trace": [[4, 5], [3, 6], [2, 7], [1, 8], [0, 9]], "cpu_ns": 3154913, "ref_ns": 2660}
+{"program": "multiply", "trace": [[4, 5, 0], [3, 5, 5], [2, 5, 10], [1, 5, 15], [0, 5, 20]], "cpu_ns": 2666000, "ref_ns": 2476}
+{"program": "gcd", "trace": [[4, 5], [4, 1], [3, 1], [2, 1], [1, 1]], "cpu_ns": 6992929, "ref_ns": 2656}
+{"program": "increment", "trace": [[5, 0], [4, 1], [3, 2], [2, 3], [1, 4], [0, 5]], "cpu_ns": 3531317, "ref_ns": 2850}
+{"program": "multiply", "trace": [[5, 0, 0], [4, 0, 0], [3, 0, 0], [2, 0, 0], [1, 0, 0], [0, 0, 0]], "cpu_ns": 3401985, "ref_ns": 3016}
+{"program": "increment", "trace": [[5, 1], [4, 2], [3, 3], [2, 4], [1, 5], [0, 6]], "cpu_ns": 3705744, "ref_ns": 2778}
+{"program": "multiply", "trace": [[5, 1, 0], [4, 1, 1], [3, 1, 2], [2, 1, 3], [1, 1, 4], [0, 1, 5]], "cpu_ns": 3284590, "ref_ns": 2837}
+{"program": "gcd", "trace": [[5, 1], [4, 1], [3, 1], [2, 1], [1, 1]], "cpu_ns": 6597606, "ref_ns": 2243}
+{"program": "increment", "trace": [[5, 2], [4, 3], [3, 4], [2, 5], [1, 6], [0, 7]], "cpu_ns": 3221790, "ref_ns": 2530}
+{"program": "multiply", "trace": [[5, 2, 0], [4, 2, 2], [3, 2, 4], [2, 2, 6], [1, 2, 8], [0, 2, 10]], "cpu_ns": 3261889, "ref_ns": 2761}
+{"program": "gcd", "trace": [[5, 2], [3, 2], [1, 2], [1, 1]], "cpu_ns": 5041079, "ref_ns": 2242}
+{"program": "increment", "trace": [[5, 3], [4, 4], [3, 5], [2, 6], [1, 7], [0, 8]], "cpu_ns": 3357566, "ref_ns": 2575}
+{"program": "multiply", "trace": [[5, 3, 0], [4, 3, 3], [3, 3, 6], [2, 3, 9], [1, 3, 12], [0, 3, 15]], "cpu_ns": 3454010, "ref_ns": 2868}
+{"program": "gcd", "trace": [[5, 3], [2, 3], [2, 1], [1, 1]], "cpu_ns": 4992392, "ref_ns": 2310}
+{"program": "increment", "trace": [[5, 4], [4, 5], [3, 6], [2, 7], [1, 8], [0, 9]], "cpu_ns": 3165709, "ref_ns": 2194}
+{"program": "multiply", "trace": [[5, 4, 0], [4, 4, 4], [3, 4, 8], [2, 4, 12], [1, 4, 16], [0, 4, 20]], "cpu_ns": 3182526, "ref_ns": 2610}
+{"program": "gcd", "trace": [[5, 4], [1, 4], [1, 3], [1, 2], [1, 1]], "cpu_ns": 7204234, "ref_ns": 2690}
+{"program": "increment", "trace": [[5, 5], [4, 6], [3, 7], [2, 8], [1, 9], [0, 10]], "cpu_ns": 3108180, "ref_ns": 2438}
+{"program": "multiply", "trace": [[5, 5, 0], [4, 5, 5], [3, 5, 10], [2, 5, 15], [1, 5, 20], [0, 5, 25]], "cpu_ns": 3333783, "ref_ns": 2860}
+{"program": "gcd", "trace": [[5, 5]], "cpu_ns": 59884, "ref_ns": 859}
+{"program": "factorial", "trace": [[0, 1, 0, 0]], "cpu_ns": 61773, "ref_ns": 799}
+{"program": "factorial", "trace": [[1, 1, 1, 0], [1, 1, 0, 1], [0, 1, 0, 0]], "cpu_ns": 5097386, "ref_ns": 3265}
+{"program": "factorial", "trace": [[2, 1, 2, 0], [2, 1, 1, 1], [2, 1, 0, 2], [1, 2, 1, 0], [1, 2, 0, 2], [0, 2, 0, 0]], "cpu_ns": 11841124, "ref_ns": 3394}
+{"program": "factorial", "trace": [[3, 1, 3, 0], [3, 1, 2, 1], [3, 1, 1, 2], [3, 1, 0, 3], [2, 3, 2, 0], [2, 3, 1, 3], [2, 3, 0, 6], [1, 6, 1, 0], [1, 6, 0, 6], [0, 6, 0, 0]], "cpu_ns": 22098725, "ref_ns": 4968}
+{"program": "factorial", "trace": [[4, 1, 4, 0], [4, 1, 3, 1], [4, 1, 2, 2], [4, 1, 1, 3], [4, 1, 0, 4], [3, 4, 3, 0], [3, 4, 2, 4], [3, 4, 1, 8], [3, 4, 0, 12], [2, 12, 2, 0], [2, 12, 1, 12], [2, 12, 0, 24], [1, 24, 1, 0], [1, 24, 0, 24], [0, 24, 0, 0]], "cpu_ns": 33807607, "ref_ns": 6160}
+{"seed": ["0"], "status": "true", "evaluated": 16}
+{"seed": ["9"], "status": "true", "evaluated": 7}
+{"seed": [], "status": "unknown", "evaluated": 0}
