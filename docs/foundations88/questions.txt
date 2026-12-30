@@ -1,0 +1,7 @@
+table classes {16} cases 80 unique after 0..4 [0, 24, 80, 80, 80] mean questions 1.7 median setup/execution/total ms 0.328 1.816 6.991
+compiled classes {16} cases 80 unique after 0..4 [0, 24, 80, 80, 80] mean questions 1.7 median setup/execution/total ms 5.579 1.795 12.845
+long classes {16} cases 80 unique after 0..4 [0, 40, 80, 80, 80] mean questions 1.5 median setup/execution/total ms 12.097 43.664 60.586
+fixed classes {16} cases 80 unique after 0..4 [0, 40, 80, 80, 80] mean questions 1.5 median setup/execution/total ms 19.41 0.085 24.857
+random classes {16} cases 1600 unique after 0..4 [0, 72, 386, 709, 921] mean questions 3.270625 median setup/execution/total ms 12.364 0.148 17.279
+extended table shrink False limits [4, 4, 4, 4, 4] mean lower bound 1.7 mean questions 1.7 identified 80 median total ms 6.884
+extended table shrink True limits [5, 5, 5, 5, 5] mean lower bound 1.5 mean questions 1.5 identified 80 median total ms 8.411
