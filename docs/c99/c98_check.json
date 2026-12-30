@@ -1,0 +1,22 @@
+{
+  "mode": "confirmatory",
+  "rows_checked": {
+    "S1": 256,
+    "S2": 160,
+    "S3": 288,
+    "S4": 672,
+    "S5": 11,
+    "S6": 32,
+    "S7": 64
+  },
+  "s3_discovered_programs_reexecuted": 745,
+  "all_seeds_graph_hygiene_and_rewiring_verified": 32,
+  "raw_bootstrap_spot": {
+    "A": 46.84,
+    "B": 93.937,
+    "C_unidx": 95.753,
+    "C_boltz": 93.265,
+    "G": -402.573
+  },
+  "all_8_milestones_independently_verified": true
+}
