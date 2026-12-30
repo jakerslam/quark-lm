@@ -1,0 +1,184 @@
+{
+  "cycle": 87,
+  "baseline_commit": "7612ea4",
+  "protocol": "frozen_4gen_compositional_capability_frontier",
+  "frontier": {
+    "budget_40": {
+      "foundational_direct": {
+        "solved": 1,
+        "by_gen": {
+          "B": true,
+          "C": false,
+          "D": false,
+          "E": false
+        },
+        "cpu_ms": 7.304
+      },
+      "concept_recursive": {
+        "solved": 2,
+        "by_gen": {
+          "B": true,
+          "C": true,
+          "D": false,
+          "E": false
+        },
+        "cpu_ms": 4.275
+      },
+      "conventional_macro": {
+        "solved": 4,
+        "by_gen": {
+          "B": true,
+          "C": true,
+          "D": true,
+          "E": true
+        },
+        "cpu_ms": 0.062
+      }
+    },
+    "budget_80": {
+      "foundational_direct": {
+        "solved": 2,
+        "by_gen": {
+          "B": true,
+          "C": true,
+          "D": false,
+          "E": false
+        },
+        "cpu_ms": 19.043
+      },
+      "concept_recursive": {
+        "solved": 4,
+        "by_gen": {
+          "B": true,
+          "C": true,
+          "D": true,
+          "E": true
+        },
+        "cpu_ms": 2.414
+      },
+      "conventional_macro": {
+        "solved": 4,
+        "by_gen": {
+          "B": true,
+          "C": true,
+          "D": true,
+          "E": true
+        },
+        "cpu_ms": 0.048
+      }
+    },
+    "budget_160": {
+      "foundational_direct": {
+        "solved": 2,
+        "by_gen": {
+          "B": true,
+          "C": true,
+          "D": false,
+          "E": false
+        },
+        "cpu_ms": 40.387
+      },
+      "concept_recursive": {
+        "solved": 4,
+        "by_gen": {
+          "B": true,
+          "C": true,
+          "D": true,
+          "E": true
+        },
+        "cpu_ms": 2.279
+      },
+      "conventional_macro": {
+        "solved": 4,
+        "by_gen": {
+          "B": true,
+          "C": true,
+          "D": true,
+          "E": true
+        },
+        "cpu_ms": 0.048
+      }
+    },
+    "budget_320": {
+      "foundational_direct": {
+        "solved": 3,
+        "by_gen": {
+          "B": true,
+          "C": true,
+          "D": false,
+          "E": true
+        },
+        "cpu_ms": 79.414
+      },
+      "concept_recursive": {
+        "solved": 4,
+        "by_gen": {
+          "B": true,
+          "C": true,
+          "D": true,
+          "E": true
+        },
+        "cpu_ms": 2.276
+      },
+      "conventional_macro": {
+        "solved": 4,
+        "by_gen": {
+          "B": true,
+          "C": true,
+          "D": true,
+          "E": true
+        },
+        "cpu_ms": 0.052
+      }
+    }
+  },
+  "causal_ablation": {
+    "max_steps": 160,
+    "full_chain_reached_D": true,
+    "full_chain_reached_E": true,
+    "without_C_direct_B_to_D": true,
+    "without_C_direct_B_to_E": true,
+    "without_irrel_reached_D": true,
+    "without_irrel_reached_E": true,
+    "irrel_proof_valid": true,
+    "non_theorem_R3_to_R4_rejected": true
+  },
+  "transfer_and_economics": {
+    "invalid_control_rejected": true,
+    "concept_acquisition_cpu_ms": 2.197,
+    "horizons": {
+      "K_1": {
+        "concept_solved": 1,
+        "concept_lifecycle_cpu_ms": 2.259,
+        "concept_reuse_only_cpu_ms": 0.062,
+        "conventional_macro_solved": 1,
+        "conventional_macro_cpu_ms": 0.02,
+        "concept_beats_macro_lifecycle": false
+      },
+      "K_8": {
+        "concept_solved": 8,
+        "concept_lifecycle_cpu_ms": 2.799,
+        "concept_reuse_only_cpu_ms": 0.602,
+        "conventional_macro_solved": 8,
+        "conventional_macro_cpu_ms": 0.148,
+        "concept_beats_macro_lifecycle": false
+      },
+      "K_32": {
+        "concept_solved": 32,
+        "concept_lifecycle_cpu_ms": 3.881,
+        "concept_reuse_only_cpu_ms": 1.684,
+        "conventional_macro_solved": 32,
+        "conventional_macro_cpu_ms": 0.563,
+        "concept_beats_macro_lifecycle": false
+      },
+      "K_128": {
+        "concept_solved": 128,
+        "concept_lifecycle_cpu_ms": 9.111,
+        "concept_reuse_only_cpu_ms": 6.914,
+        "conventional_macro_solved": 128,
+        "conventional_macro_cpu_ms": 2.282,
+        "concept_beats_macro_lifecycle": false
+      }
+    }
+  }
+}
