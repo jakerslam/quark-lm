@@ -1,0 +1,94 @@
+{
+  "cycle": 85,
+  "baseline_commit": "3d2f009",
+  "training": {
+    "episodes": 8,
+    "positive_obs": 8,
+    "negative_obs": 34,
+    "train_cpu_ms": 231.56,
+    "induction_cpu_ms": 0.68,
+    "patterns_induced": 1
+  },
+  "arms": {
+    "native": {
+      "by_family": {
+        "first_target": 10,
+        "last_target": 10,
+        "interior_target": 10,
+        "direct_proof": 10,
+        "renamed_variable": 10,
+        "alternate_goal": 10,
+        "false_conclusions": 10
+      },
+      "provable_solved": 60,
+      "provable_total": 60,
+      "false_accepted": 0,
+      "proof_attempts": 437,
+      "states_popped": 437,
+      "fallback_used_count": 0,
+      "eval_cpu_ms": 2605.09,
+      "eval_wall_ms": 2605.32,
+      "full_lifecycle_cpu_ms": 2605.09
+    },
+    "hard_handoff": {
+      "by_family": {
+        "first_target": 10,
+        "last_target": 10,
+        "interior_target": 10,
+        "direct_proof": 0,
+        "renamed_variable": 10,
+        "alternate_goal": 0,
+        "false_conclusions": 10
+      },
+      "provable_solved": 40,
+      "provable_total": 60,
+      "false_accepted": 0,
+      "proof_attempts": 40,
+      "states_popped": 524,
+      "fallback_used_count": 0,
+      "eval_cpu_ms": 28.54,
+      "eval_wall_ms": 28.55,
+      "full_lifecycle_cpu_ms": 260.78
+    },
+    "soft_protected_handoff": {
+      "by_family": {
+        "first_target": 10,
+        "last_target": 10,
+        "interior_target": 10,
+        "direct_proof": 10,
+        "renamed_variable": 10,
+        "alternate_goal": 10,
+        "false_conclusions": 10
+      },
+      "provable_solved": 60,
+      "provable_total": 60,
+      "false_accepted": 0,
+      "proof_attempts": 189,
+      "states_popped": 603,
+      "fallback_used_count": 20,
+      "eval_cpu_ms": 1027.27,
+      "eval_wall_ms": 1027.46,
+      "full_lifecycle_cpu_ms": 1259.51
+    },
+    "permuted_control": {
+      "by_family": {
+        "first_target": 10,
+        "last_target": 0,
+        "interior_target": 10,
+        "direct_proof": 10,
+        "renamed_variable": 0,
+        "alternate_goal": 10,
+        "false_conclusions": 10
+      },
+      "provable_solved": 40,
+      "provable_total": 60,
+      "false_accepted": 0,
+      "proof_attempts": 399,
+      "states_popped": 961,
+      "fallback_used_count": 60,
+      "eval_cpu_ms": 2512.82,
+      "eval_wall_ms": 2513.02,
+      "full_lifecycle_cpu_ms": 2512.82
+    }
+  }
+}

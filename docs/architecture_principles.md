@@ -235,6 +235,11 @@ Updated at **Cycle 48.1** (baseline `c78de08`). Guides subsequent research cycle
 - **Condition C (multi-op construction) & Condition D (causal recursive composition):** Added atomic `inter_proj_l` / `inter_proj_r`, `apply_strategy_seq()`, `derive_with_strategy_seq()`, bounded BFS `discover_strategy_seq()`, and persisted non-authoritative `DependencyLedger.strategy_records` (sanitized on load, never bypasses `verify_proof()`). Constructed `M1 = ["inter_proj_r", "reassoc_left"]` (`65.5 ms` CPU) and `M2 = ["inter_proj_l", "reassoc_left"]` (`47.2 ms` CPU) with zero supplied sequences, restored & transferred to deeper `++++` paths in a fresh subprocess, and demonstrated **`causal_recursive_gain = true`** on depth-3 `M3` (`without_s1=false`, `irrelevant_macro=false`, `with_acquired_s1=true` in `4` calls / `95.1 ms` CPU, `verify_proof()=true`).
 - **Closed Astra's 3rd initiation blocker:** `promote_discovered_goals=True` inside ordinary `resolve()` autonomously promoted `3` novel `tok:org:...` tokens (`17` certs).
 
+## Cycle 85 Additions — Knowledge Scaling Siege VII: Reflective Verification Guidance & Full-Lifecycle Win
+
+- **Reused existing `anti_unify()` on reflective observations (zero new engines/axioms/loop language):** Added `_normalize_single_rel_var()`, `_truncate_rel_expr()`, `_rel_pattern_matches()`, `induce_verification_patterns()`, and `discover_strategy_guided()` in `concept/tokens/relations.py`. From `8` ordinary BFS training episodes (`8` pos + `34` neg obs, `231.56 ms` CPU) + `0.68 ms` induction, Concept compressed all episodes into **`1` generalized verification-handoff pattern**.
+- **First equal-coverage full-lifecycle CPU win (`2.07×`):** On a 70-problem equal-budget tournament (`max_states=40, reserved_native=8`), **`soft_protected_handoff`** achieved **`60/60` (`0` false proofs)** in **`1,259.51 ms` full lifecycle CPU** (`1,027.27 ms` eval + `232.24 ms` train/induct; **`189` proof attempts**) vs. **`native`** (`60/60`, **`2,605.09 ms`**, `437` attempts). `hard_handoff` lost `direct_proof` & `alternate_goal` (`40/60`), and `permuted_control` collapsed to `40/60` (`2,512.82 ms`).
+
 
 
 

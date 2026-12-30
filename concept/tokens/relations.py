@@ -221,6 +221,245 @@ def derive_with_strategy_seq(
     return (full if ok else None), len(ops)
 
 
+def _normalize_single_rel_var(expr: E, target: str = "__R") -> E:
+    """Consistently rename the single free `REL` variable in `expr` to `target`."""
+    found: str | None = None
+    def _find(n: Any) -> str | None:
+        if isinstance(n, E):
+            if n.op == "REL":
+                return str(n.args[0])
+            for a in n.args:
+                r_ = _find(a)
+                if r_ is not None:
+                    return r_
+        return None
+    found = _find(expr)
+    if found is None or found == target:
+        return expr
+    return subst_rel(expr, found, E("REL", (target,)))
+
+
+def _truncate_rel_expr(expr: Any, max_depth: int = 3) -> Any:
+    """Uniformly truncate AST subtrees below `max_depth` to `ParamVar` for pattern matching only."""
+    from concept.tokens.anti_unify import ParamVar
+    if not isinstance(expr, E):
+        return expr
+    if max_depth <= 0:
+        return ParamVar("?t", "any")
+    return E(expr.op, tuple(_truncate_rel_expr(a, max_depth - 1) for a in expr.args))
+
+
+def _rel_pattern_matches(pattern: Any, target: Any, env: dict[str, Any] | None = None) -> bool:
+    """Match an `ExprNode`/`ParamVar` pattern against a concrete expression with consistent bindings."""
+    from concept.tokens.anti_unify import ParamVar
+    if isinstance(pattern, ParamVar):
+        if pattern.name == "?t":
+            return True
+        if env is None:
+            return True
+        if pattern.name in env:
+            return env[pattern.name] == target
+        env[pattern.name] = target
+        return True
+    if isinstance(pattern, E) and isinstance(target, E):
+        if pattern.op != target.op or len(pattern.args) != len(target.args):
+            return False
+        for pa, ta in zip(pattern.args, target.args):
+            if not _rel_pattern_matches(pa, ta, env):
+                return False
+        return True
+    return pattern == target
+
+
+def induce_verification_patterns(
+    observations: list[tuple[str, E, E, bool]],
+    *,
+    max_depth: int = 3,
+    min_episodes: int = 2,
+    max_patterns: int = 8,
+) -> list[tuple[Any, Any]]:
+    """Induce compact variable-normalized verification-handoff patterns from reflective observations.
+
+    Uses EXISTING `concept.tokens.anti_unify.anti_unify()`. Rejects any pattern that matches an
+    observed negative verification outcome or lacks `min_episodes` distinct supporting episodes.
+    Strictly non-authoritative scheduling metadata — NEVER bypasses `verify_proof()`.
+    """
+    from concept.tokens.anti_unify import anti_unify
+    pos_obs = [
+        (ep, _truncate_rel_expr(_normalize_single_rel_var(p), max_depth), _truncate_rel_expr(_normalize_single_rel_var(g), max_depth))
+        for ep, p, g, ok in observations if ok
+    ]
+    neg_obs = [
+        (_truncate_rel_expr(_normalize_single_rel_var(p), max_depth), _truncate_rel_expr(_normalize_single_rel_var(g), max_depth))
+        for _, p, g, ok in observations if not ok
+    ]
+    if not pos_obs:
+        return []
+
+    cand_support: dict[tuple[Any, Any], set[str]] = defaultdict(set)
+    # Pairwise anti-unification over truncated positive state/goal pairs
+    unique_pos = list({(p, g) for _, p, g in pos_obs})
+    for i in range(len(unique_pos)):
+        p1, g1 = unique_pos[i]
+        # Direct truncated form as candidate
+        pair1 = (p1, g1)
+        for ep, pp, gp in pos_obs:
+            if _rel_pattern_matches(p1, pp, {}) and _rel_pattern_matches(g1, gp, {}):
+                cand_support[pair1].add(ep)
+        for j in range(i + 1, len(unique_pos)):
+            p2, g2 = unique_pos[j]
+            if not (isinstance(p1, E) and isinstance(p2, E) and isinstance(g1, E) and isinstance(g2, E)):
+                continue
+            if p1.op != p2.op or g1.op != g2.op:
+                continue
+            try:
+                ap = anti_unify(p1, p2)
+                ag = anti_unify(g1, g2)
+            except Exception:
+                continue
+            # Unify variable names consistently so matching works reliably
+            ap_pair = (ap[0] if isinstance(ap, tuple) else ap)
+            ag_pair = (ag[0] if isinstance(ag, tuple) else ag)
+            key = (ap_pair, ag_pair)
+            if key in cand_support:
+                continue
+            # Count distinct episodes supported & reject if matches ANY negative observation!
+            if any(_rel_pattern_matches(ap_pair, np_, {}) and _rel_pattern_matches(ag_pair, ng_, {}) for np_, ng_ in neg_obs):
+                continue
+            eps = {
+                ep for ep, pp, gp in pos_obs
+                if _rel_pattern_matches(ap_pair, pp, {}) and _rel_pattern_matches(ag_pair, gp, {})
+            }
+            if len(eps) >= min_episodes:
+                cand_support[key] = eps
+
+    # Keep only negative-clean patterns with >= min_episodes distinct episodes; greedy set cover!
+    clean: list[tuple[tuple[Any, Any], set[str]]] = []
+    for key, eps in cand_support.items():
+        if len(eps) < min_episodes:
+            continue
+        if any(_rel_pattern_matches(key[0], np_, {}) and _rel_pattern_matches(key[1], ng_, {}) for np_, ng_ in neg_obs):
+            continue
+        clean.append((key, eps))
+    clean.sort(key=lambda item: (-len(item[1]), str(item[0])))
+
+    selected: list[tuple[Any, Any]] = []
+    covered: set[str] = set()
+    all_eps = {ep for ep, _, _ in pos_obs}
+    for key, eps in clean:
+        if len(selected) >= max_patterns:
+            break
+        if eps - covered:
+            selected.append(key)
+            covered |= eps
+        if covered == all_eps:
+            break
+    return selected
+
+
+def discover_strategy_guided(
+    premise: E,
+    goal: E,
+    *,
+    atomic_ops: tuple[str, ...] = ("inter_proj_l", "inter_proj_r", "reassoc_left", "reassoc_right"),
+    verification_patterns: list[tuple[Any, Any]] | tuple[tuple[Any, Any], ...] = (),
+    guidance_mode: str = "soft_protected",
+    max_states: int = 40,
+    reserved_native: int = 8,
+    max_steps: int = 64,
+    collect_observations: bool = False,
+    episode_id: str = "",
+) -> dict[str, Any]:
+    """Bounded strategy BFS with variable-normalized verification-handoff guidance & protected fallback.
+
+    Modes:
+      - `"native"`: unmodified BFS verifying every dequeued state.
+      - `"hard"`: verify ONLY states matching `verification_patterns` (never falls back).
+      - `"soft_protected"`: verify original premise directly first, then prioritize pattern matches
+        while explicitly reserving `reserved_native` verification budget for skipped states.
+    """
+    from collections import deque
+
+    def _matches_any(st_expr: E) -> bool:
+        if not verification_patterns:
+            return False
+        ns = _normalize_single_rel_var(st_expr)
+        ng = _normalize_single_rel_var(goal)
+        return any(_rel_pattern_matches(pp, ns, {}) and _rel_pattern_matches(gp, ng, {}) for pp, gp in verification_patterns)
+
+    obs: list[tuple[str, E, E, bool]] = []
+    proof_attempts = 0
+    states_popped = 0
+    fallback_used = False
+    skipped_for_fallback: list[tuple[E, tuple[str, ...]]] = []
+
+    def _try_verify(cur: E, seq: tuple[str, ...]) -> list[ProofStep] | None:
+        nonlocal proof_attempts
+        proof_attempts += 1
+        pf, _ = derive_with_strategy_seq(premise, goal, seq, max_steps=max_steps)
+        ok = pf is not None
+        if collect_observations:
+            obs.append((episode_id, cur, goal, ok))
+        return pf
+
+    # Always test original premise directly first in soft_protected (zero cost for direct proofs!)
+    if guidance_mode == "soft_protected":
+        pf0 = _try_verify(premise, ())
+        if pf0 is not None:
+            return {
+                "found": True, "ops": [], "proof_attempts": proof_attempts,
+                "states_popped": 1, "fallback_used": False, "steps": pf0, "observations": obs,
+            }
+
+    q: deque[tuple[E, tuple[str, ...]]] = deque([(premise, ())])
+    seen: set[E] = {premise}
+    primary_cap = max(1, max_states - reserved_native) if guidance_mode == "soft_protected" else max_states
+
+    while q and states_popped < primary_cap:
+        cur, seq = q.popleft()
+        states_popped += 1
+        should_verify = (
+            guidance_mode == "native"
+            or (seq != () and _matches_any(cur))
+            or (guidance_mode == "hard" and _matches_any(cur))
+        )
+        if should_verify:
+            pf = _try_verify(cur, seq)
+            if pf is not None:
+                return {
+                    "found": True, "ops": list(seq), "proof_attempts": proof_attempts,
+                    "states_popped": states_popped, "fallback_used": False, "steps": pf, "observations": obs,
+                }
+        elif guidance_mode == "soft_protected" and seq != ():
+            skipped_for_fallback.append((cur, seq))
+        for op in atomic_ops:
+            nxt, _ = reassoc_proof_transform(cur, op)
+            if nxt != cur and nxt not in seen:
+                seen.add(nxt)
+                q.append((nxt, seq + (op,)))
+
+    # Phase 2: Explicitly protected foundational fallback over skipped states!
+    if guidance_mode == "soft_protected" and skipped_for_fallback:
+        fallback_used = True
+        fb_used = 0
+        for cur, seq in skipped_for_fallback:
+            if fb_used >= reserved_native:
+                break
+            fb_used += 1
+            states_popped += 1
+            pf = _try_verify(cur, seq)
+            if pf is not None:
+                return {
+                    "found": True, "ops": list(seq), "proof_attempts": proof_attempts,
+                    "states_popped": states_popped, "fallback_used": True, "steps": pf, "observations": obs,
+                }
+
+    return {
+        "found": False, "ops": None, "proof_attempts": proof_attempts,
+        "states_popped": states_popped, "fallback_used": fallback_used, "steps": None, "observations": obs,
+    }
+
+
 def discover_strategy_seq(
     premise: E,
     goal: E,
