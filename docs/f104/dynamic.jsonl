@@ -1,0 +1,12 @@
+{"mode": "fixed", "seed": 0, "setup": 50908762, "size": 688699, "save": 9407230, "query": 10795402, "select": 69451, "life": 71111394, "probes": 256, "short": 7.583333333333333}
+{"mode": "global", "seed": 0, "setup": 34086504, "size": 688716, "save": 6300015, "query": 4004593, "select": 58571, "life": 44391112, "probes": 216, "short": 6.416666666666667}
+{"mode": "active", "seed": 0, "setup": 22736201, "size": 688699, "save": 6926877, "query": 259845679, "select": 255415674, "life": 289508757, "probes": 256, "short": 5.833333333333333}
+{"mode": "fixed", "seed": 1, "setup": 24335136, "size": 688699, "save": 6102054, "query": 3540071, "select": 62922, "life": 33977261, "probes": 256, "short": 7.583333333333333}
+{"mode": "global", "seed": 1, "setup": 34334118, "size": 688716, "save": 6124661, "query": 3724132, "select": 65220, "life": 44182911, "probes": 252, "short": 7.083333333333333}
+{"mode": "active", "seed": 1, "setup": 24177826, "size": 688699, "save": 6411001, "query": 248307873, "select": 243901569, "life": 278896700, "probes": 256, "short": 7.0}
+{"mode": "fixed", "seed": 2, "setup": 24011332, "size": 688699, "save": 7164515, "query": 4005059, "select": 65257, "life": 35180906, "probes": 256, "short": 5.833333333333333}
+{"mode": "global", "seed": 2, "setup": 33127663, "size": 688716, "save": 7027345, "query": 3960343, "select": 58333, "life": 44115351, "probes": 208, "short": 5.333333333333333}
+{"mode": "active", "seed": 2, "setup": 25440499, "size": 688699, "save": 6601638, "query": 259839367, "select": 255420429, "life": 291881504, "probes": 205, "short": 5.083333333333333}
+{"mode": "fixed", "seed": 3, "setup": 23059487, "size": 688699, "save": 6025290, "query": 4261420, "select": 67612, "life": 33346197, "probes": 256, "short": 5.666666666666667}
+{"mode": "global", "seed": 3, "setup": 38200028, "size": 688716, "save": 6052196, "query": 5341247, "select": 69347, "life": 49593471, "probes": 256, "short": 5.916666666666667}
+{"mode": "active", "seed": 3, "setup": 23406342, "size": 688699, "save": 8221653, "query": 342416302, "select": 337688665, "life": 374044297, "probes": 256, "short": 4.916666666666667}

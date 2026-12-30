@@ -1,0 +1,4 @@
+pilot and revised panel counters identical
+thread caps, revision and periods verified
+65792 distance comparisons on additional seed
+112 new scalar comparisons passed
