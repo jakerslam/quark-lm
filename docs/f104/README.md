@@ -62,3 +62,7 @@ Ledger by panel in A–C. Timing uses process CPU nanoseconds, displayed as medi
 Python 3.12 standard library. From docs/f104 run `python check.py` for archived cross-checks and `python summarize.py` to regenerate tables. Run `sh reproduce.sh` in a disposable checkout to regenerate all data including the pilot. It overwrites local result files and requires sibling historical source directories. Timings vary. The separate reviewer examined A and early B. [Further checks](check.txt) by the investigator cover repaired controls, thread caps, periods and an additional all-pairs distance audit.
 
 [Address and growth results](A.txt) · [Door and thread results](B.txt) · [Placement and dynamic maps](more.txt) · [Navigation and memory](extra.txt) · [Translation](C.txt) · [Period diagnostics](P.txt) · [Remapped storage](remap.txt) · [Map traces](maps.jsonl) · [Recovery paths](paths.jsonl) · [Revision observations](revision.jsonl).
+
+### Clean-checkout replay
+
+Ran reproduce.sh on a second worktree at 307661c. All 1,636 JSONL records across 16 files matched when excluding time fields, including pilot and revised traces. See [comparison](compare.py) and [counts](replay.txt). To compare, run python compare.py with the other docs/f104 directory as argument. Periodic 256-goal medians on replay were 1.014 ms offset, 1.262 ms conventional commutation and 7.336 ms ordinary memo. Same seeds and environment, not an independent statistical replication. The smaller remap and memory diagnostics have their own assertions and text summaries outside that JSONL count.
