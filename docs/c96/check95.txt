@@ -1,0 +1,21 @@
+{
+  "mode": "confirmatory",
+  "rows_checked": 1536,
+  "expected_rows": 1536,
+  "invalid_claims": 0,
+  "milestones_rechecked": true,
+  "solved_by_arm": {
+    "indexed_ref": 32768,
+    "cue_last_winner": 32768,
+    "history_cache": 32768,
+    "prob_strength": 32768,
+    "learned_policy": 32768,
+    "decision_tree": 32768,
+    "rule_induction": 32768,
+    "state_refinement": 32768,
+    "active_automata": 32768,
+    "cegis_memo": 32768,
+    "factor_bp": 32768,
+    "concept_ard": 32768
+  }
+}

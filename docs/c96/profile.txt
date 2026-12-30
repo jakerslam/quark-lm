@@ -1,0 +1,57 @@
+state_refinement {'price_ms': 47.964, 'acq_attempts': 1111.5, 'tr_attempts': 288.0, 'ad_attempts': 527.0, 'probes': 0.0, 'prim_execs': 2036.5, 'verifies': 2036.5, 'feature_scans': 3796.0, 'activations': 0.0, 'revisions_count': 0.0, 'state_bytes': 24043.5}
+         2179095 function calls in 1.698 seconds
+
+   Ordered by: internal time
+   List reduced from 70 to 17 due to restriction <'learners|obs|verify|pickle'>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     1280    0.524    0.000    0.962    0.001 learners.py:870(run_episode)
+     3840    0.036    0.000    0.038    0.000 learners.py:222(_record_example)
+       62    0.024    0.000    0.044    0.001 learners.py:71(_find_minimal_separator)
+     5120    0.019    0.000    0.032    0.000 learners.py:498(_propose_ops)
+     5120    0.016    0.000    0.105    0.000 learners.py:728(_update)
+     1280    0.015    0.000    0.022    0.000 oracle.py:74(verify_primary_episode)
+     5120    0.011    0.000    0.013    0.000 env.py:357(make_obs_dict)
+    11309    0.006    0.000    0.008    0.000 learners.py:555(<genexpr>)
+     8493    0.003    0.000    0.004    0.000 learners.py:805(<genexpr>)
+        5    0.002    0.000    0.002    0.000 {built-in method _pickle.dumps}
+      849    0.000    0.000    0.000    0.000 learners.py:817(<genexpr>)
+       39    0.000    0.000    0.045    0.001 learners.py:245(_handle_contradiction_window)
+        5    0.000    0.000    0.000    0.000 learners.py:303(__init__)
+       39    0.000    0.000    0.000    0.000 learners.py:64(_all_candidate_keys)
+        5    0.000    0.000    0.002    0.000 learners.py:1050(serialized_bytes)
+       20    0.000    0.000    0.000    0.000 learners.py:323(<lambda>)
+        5    0.000    0.000    0.000    0.000 learners.py:374(apply_transfer_ablation)
+
+
+peak 6594931
+concept_ard {'price_ms': 52.329, 'acq_attempts': 1112.5, 'tr_attempts': 288.0, 'ad_attempts': 654.0, 'probes': 0.0, 'prim_execs': 2120.5, 'verifies': 2120.5, 'feature_scans': 3318.0, 'activations': 2289.0, 'revisions_count': 1.0, 'state_bytes': 26146.0}
+rep0 paired median saving -0.10170477429077174
+         2409347 function calls in 1.795 seconds
+
+   Ordered by: internal time
+   List reduced from 78 to 24 due to restriction <'learners|obs|verify|pickle'>
+   List reduced from 24 to 18 due to restriction <18>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     1280    0.541    0.000    1.147    0.001 learners.py:870(run_episode)
+      359    0.056    0.000    0.100    0.000 learners.py:71(_find_minimal_separator)
+     3840    0.036    0.000    0.039    0.000 learners.py:222(_record_example)
+     5120    0.032    0.000    0.078    0.000 learners.py:455(_ard_propose_ops)
+     3840    0.030    0.000    0.193    0.000 learners.py:589(_ard_revise_and_discover)
+     1280    0.016    0.000    0.023    0.000 oracle.py:74(verify_primary_episode)
+    20336    0.013    0.000    0.018    0.000 learners.py:43(matches)
+     5120    0.011    0.000    0.012    0.000 env.py:357(make_obs_dict)
+     5065    0.010    0.000    0.014    0.000 learners.py:49(wilson_lower)
+     5120    0.010    0.000    0.090    0.000 learners.py:498(_propose_ops)
+     5120    0.009    0.000    0.204    0.000 learners.py:728(_update)
+     4255    0.007    0.000    0.007    0.000 learners.py:689(_upsert_relation)
+     5065    0.006    0.000    0.022    0.000 learners.py:485(<lambda>)
+     8324    0.004    0.000    0.005    0.000 learners.py:654(<genexpr>)
+     8960    0.002    0.000    0.002    0.000 learners.py:356(_is_ard_family)
+        5    0.002    0.000    0.002    0.000 {built-in method _pickle.dumps}
+      130    0.001    0.000    0.001    0.000 learners.py:359(_rebuild_rel_index)
+     1227    0.000    0.000    0.000    0.000 learners.py:685(<genexpr>)
+
+
+peak 6655037
