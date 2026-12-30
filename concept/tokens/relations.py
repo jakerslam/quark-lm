@@ -375,6 +375,7 @@ def discover_strategy_guided(
     Modes:
       - `"native"`: unmodified BFS verifying every dequeued state.
       - `"hard"`: verify ONLY states matching `verification_patterns` (never falls back).
+      - `"interleaved"`: retain a native prefix and periodically verify without guidance.
       - `"soft_protected"`: verify original premise directly first, then prioritize pattern matches
         while explicitly reserving `reserved_native` verification budget for skipped states.
     """
@@ -403,7 +404,7 @@ def discover_strategy_guided(
         return pf
 
     # Always test original premise directly first in soft_protected (zero cost for direct proofs!)
-    if guidance_mode == "soft_protected":
+    if guidance_mode == "soft_protected" and max_states > 0:
         pf0 = _try_verify(premise, ())
         if pf0 is not None:
             return {
@@ -420,6 +421,8 @@ def discover_strategy_guided(
         states_popped += 1
         should_verify = (
             guidance_mode == "native"
+            or (guidance_mode == "interleaved" and
+                (states_popped <= reserved_native or states_popped % 4 == 0))
             or (seq != () and _matches_any(cur))
             or (guidance_mode == "hard" and _matches_any(cur))
         )
@@ -430,7 +433,7 @@ def discover_strategy_guided(
                     "found": True, "ops": list(seq), "proof_attempts": proof_attempts,
                     "states_popped": states_popped, "fallback_used": False, "steps": pf, "observations": obs,
                 }
-        elif guidance_mode == "soft_protected" and seq != ():
+        elif guidance_mode == "interleaved" or (guidance_mode == "soft_protected" and seq != ()):
             skipped_for_fallback.append((cur, seq))
         for op in atomic_ops:
             nxt, _ = reassoc_proof_transform(cur, op)
@@ -439,14 +442,16 @@ def discover_strategy_guided(
                 q.append((nxt, seq + (op,)))
 
     # Phase 2: Explicitly protected foundational fallback over skipped states!
-    if guidance_mode == "soft_protected" and skipped_for_fallback:
+    if skipped_for_fallback and guidance_mode in ("soft_protected", "interleaved"):
         fallback_used = True
+        fallback_cap = (max_states - proof_attempts if guidance_mode == "interleaved" else reserved_native)
         fb_used = 0
         for cur, seq in skipped_for_fallback:
-            if fb_used >= reserved_native:
+            if fb_used >= fallback_cap:
                 break
             fb_used += 1
-            states_popped += 1
+            if guidance_mode == "soft_protected":
+                states_popped += 1
             pf = _try_verify(cur, seq)
             if pf is not None:
                 return {
@@ -911,6 +916,7 @@ def discover_semantic_prerequisites(
     promote_discovered_goals: bool = False,
     retain: bool = True,
     discovery_only_deps: bool = False,
+    reflective_mode: str = "off",
 ) -> dict[str, Any]:
     """Autonomously discover, verify & retain shared semantic prerequisites (ZERO hardcoded `TRANS`!).
 
@@ -942,6 +948,17 @@ def discover_semantic_prerequisites(
         return empty_out
 
     internal_cap = max_proof_attempts if max_internal_prover_calls is None else max_internal_prover_calls
+
+    if reflective_mode not in ("off", "native", "learned"):
+        raise ValueError("Unknown reflective_mode")
+    # Different schedules can reach different states under the same budget.
+    # Legacy failed-proof records cannot suppress these investigations.
+    if reflective_mode != "off":
+        use_failed_proof_memory = False
+    observations = ledger.reflective_observations.get(scope, [])
+    patterns = ()
+    guidance_uses = 0
+    reflective_induction = False
 
     toks = []
     canonical = {}
@@ -1232,6 +1249,36 @@ def discover_semantic_prerequisites(
             return (0, len(c_set & m_set))
         return (0, 0)
 
+    def _try_direct(premise, goal):
+        nonlocal internal_prover_calls, patterns, guidance_uses, reflective_induction
+        if reflective_mode == "off":
+            internal_prover_calls += 1
+            return derive_implication_proof(premise, goal, max_steps=max_direct_steps)
+
+        # Induce only after observed repeated work. A single request performs
+        # at most one induction. All labels describe bounded proof outcomes.
+        if reflective_mode == "learned" and not reflective_induction:
+            positives = {ep for ep, _, _, ok in observations if ok}
+            failures = sum(not ok for _, _, _, ok in observations)
+            if len(positives) >= 2 and failures >= 8:
+                reflective_induction = True
+                patterns = induce_verification_patterns(observations, max_depth=3, max_patterns=8)
+        result = discover_strategy_guided(
+            premise, goal, max_steps=max_direct_steps, reserved_native=2,
+            max_states=min(12, internal_cap - internal_prover_calls),
+            verification_patterns=patterns,
+            guidance_mode="interleaved" if patterns else "native",
+            collect_observations=retain and reflective_mode == "learned",
+            episode_id=premise.pretty() + " => " + goal.pretty(),
+        )
+        internal_prover_calls += result["proof_attempts"]
+        guidance_uses += bool(patterns)
+        if result["observations"]:
+            observations.extend(result["observations"])
+            del observations[:-64]
+            ledger.reflective_observations[scope] = observations
+        return result["steps"]
+
     def _try_helpers(ct: E, g: E) -> tuple[list[ProofStep] | None, bool, str | None]:
         nonlocal internal_prover_calls, helper_probes_failed, helper_probes_filtered, helper_exams, verification_calls, budget_exhausted
         if not (use_retained_composition and g in helpers_by_goal):
@@ -1329,8 +1376,7 @@ def discover_semantic_prerequisites(
                 if internal_prover_calls >= internal_cap:
                     budget_exhausted = True
                     break
-                internal_prover_calls += 1
-                pf = derive_implication_proof(ct, g, max_steps=max_direct_steps)
+                pf = _try_direct(ct, g)
             elif proof_strategy == "direct_first":
                 # Free exact match check first, then cheap direct proof, then helper fallback!
                 if use_retained_composition and g in helpers_by_goal:
@@ -1342,15 +1388,13 @@ def discover_semantic_prerequisites(
                     if internal_prover_calls >= internal_cap:
                         budget_exhausted = True
                         break
-                    internal_prover_calls += 1
-                    pf = derive_implication_proof(ct, g, max_steps=max_direct_steps)
+                    pf = _try_direct(ct, g)
                 if pf is None and internal_prover_calls < internal_cap:
                     pf, used_comp, helper_pid = _try_helpers(ct, g)
             else:  # "helper_first" (default for Cycle 72-73 compatibility)
                 pf, used_comp, helper_pid = _try_helpers(ct, g)
                 if pf is None and internal_prover_calls < internal_cap:
-                    internal_prover_calls += 1
-                    pf = derive_implication_proof(ct, g, max_steps=max_direct_steps)
+                    pf = _try_direct(ct, g)
                 elif pf is None and internal_prover_calls >= internal_cap:
                     budget_exhausted = True
                     break
@@ -1431,6 +1475,8 @@ def discover_semantic_prerequisites(
         "primitive_proofs": primitive_proofs,
         "groups_formed": groups_formed,
         "composition_links": composition_links,
+        **({"reflective_patterns": len(patterns), "reflective_guidance_uses": guidance_uses,
+            "reflective_induction": reflective_induction} if reflective_mode != "off" else {}),
         "selected_goal": groups_formed[0]["goal"] if groups_formed else None,
         "preflight_skipped": preflight_skipped,
         "unresolved_pairs_preflight": unresolved_pairs_preflight,
@@ -1994,6 +2040,8 @@ class DependencyLedger:
         self.failed_proofs: list[dict[str, Any]] = []
         # Cycle 84: persistent acquired strategy records (STRICTLY scheduling metadata — NEVER bypasses verify_proof!)
         self.strategy_records: list[dict[str, Any]] = []
+        # Scoped scheduling evidence. Never used to authorize a proof.
+        self.reflective_observations: dict[str, list[tuple[str, E, E, bool]]] = {}
         self._authority_lib: Any = None
 
     def _bump_rev(self) -> None:
@@ -2413,6 +2461,11 @@ class DependencyLedger:
             out["failed_proofs"] = copy.deepcopy(self.failed_proofs)
         if self.strategy_records:
             out["strategy_records"] = copy.deepcopy(self.strategy_records)
+        if self.reflective_observations:
+            out["reflective_observations"] = {
+                scope: [[ep, encode(p), encode(g), ok] for ep, p, g, ok in rows]
+                for scope, rows in self.reflective_observations.items()
+            }
         return out
 
     @classmethod
@@ -2463,6 +2516,31 @@ class DependencyLedger:
                     "att": int(sr["att"]) if isinstance(sr.get("att"), (int, float)) else 0,
                 })
         dl.strategy_records = cleaned_sr
+        reflected = data.get("reflective_observations")
+        if isinstance(reflected, dict):
+            from concept.tokens.recursive_library import RecursiveLibrary
+            validator = RecursiveLibrary()
+            for scope, rows in reflected.items():
+                if not isinstance(scope, str) or not isinstance(rows, list):
+                    continue
+                valid = []
+                for row in rows[-64:]:
+                    if not isinstance(row, list) or len(row) != 4:
+                        continue
+                    ep, p, g, ok = row
+                    if not isinstance(ep, str) or type(ok) is not bool:
+                        continue
+                    try:
+                        p, g = decode(p), decode(g)
+                        if all(isinstance(expr, E) and expr.op == "SUBSET"
+                               and len(expr.args) == 2 for expr in (p, g)):
+                            validator.validate_tree(p, "relation")
+                            validator.validate_tree(g, "relation")
+                            valid.append((ep, p, g, ok))
+                    except (KeyError, TypeError, ValueError, RecursionError):
+                        continue
+                if valid:
+                    dl.reflective_observations[scope] = valid
         for k, v in data.get("discovery_edges", {}).items():
             dl.discovery_edges[k] = set(v)
         for k, v in data.get("execution_edges", {}).items():
@@ -3860,6 +3938,7 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
             promote_discovered_goals=req.get("promote_discovered_goals", False),
             retain=req.get("retain", True),
             discovery_only_deps=req.get("discovery_only_deps", False),
+            reflective_mode=req.get("reflective_mode", "off"),
         )
 
     if req.get("mode") == "select_applicable" or ("target_edges" in req and "env" in req and "nodes" in req):
@@ -3932,6 +4011,7 @@ def resolve_requirement(learner: Any, req: dict[str, Any]) -> dict[str, Any]:
                     scope=scope,
                     strategy="requirement_conditioned",
                     counterexample_graphs=req.get("observed_graphs"),
+                    reflective_mode=req.get("reflective_mode", "off"),
                     max_goals=req.get("max_goals", 16),
                     max_proof_attempts=req.get("max_proof_attempts", 24),
                     max_internal_prover_calls=req.get("max_internal_prover_calls", 24),
