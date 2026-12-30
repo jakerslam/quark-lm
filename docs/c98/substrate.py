@@ -45,7 +45,7 @@ def det_seed(base_seed: int, tag: str) -> int:
 
 def build_confirmatory_seeds(n: int = 32) -> list[int]:
     return [
-        int.from_bytes(hashlib.sha256(f"quark-c98-confirmatory-v1:{i}".encode()).digest()[:8], "big") % (2**31 - 1)
+        int.from_bytes(hashlib.sha256(f"quark-c98-confirmatory-v2:{i}".encode()).digest()[:8], "big") % (2**31 - 1)
         for i in range(n)
     ]
 

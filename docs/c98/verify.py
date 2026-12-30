@@ -70,7 +70,7 @@ def main() -> None:
     if args.mode == "confirmatory":
         expected_seeds = json.loads((HERE / "seeds.json").read_text())["seeds"]
         recomp_seeds = [
-            int.from_bytes(hashlib.sha256(f"quark-c98-confirmatory-v1:{i}".encode()).digest()[:8], "big") % (2**31 - 1)
+            int.from_bytes(hashlib.sha256(f"quark-c98-confirmatory-v2:{i}".encode()).digest()[:8], "big") % (2**31 - 1)
             for i in range(32)
         ]
         assert expected_seeds == recomp_seeds == build_confirmatory_seeds(32), "seeds.json SHA-256 mismatch!"

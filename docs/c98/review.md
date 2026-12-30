@@ -32,3 +32,9 @@
 5. **Suite 6:** `NC3` appends 16 isolated distractor nodes (testing dilution soundness without reporting proposal inflation); `NC2` does not assert exact `3/3` primitive decoy overlap (penalty confirms misleading neighbors); `verify.py` enforces `nc4_ok, nc5_ok, nc6_ok` for Milestone E.
 6. **Suite 7:** Static catalog lifecycle (build + traversal + verification CPU + `0.01*proposals`); maintenance/retirement tested separately in Suite 5.
 7. **General:** Suites 3, 5, and 6 run `reps=1` in confirmatory mode (proposals/degrees deterministic; Suite 5 warm traversal runs 3 reps across 100 nodes). Suite 1 `raw_out` logs `r == 0` (deterministic proposals); `build_cpu` rotates across `reps`. `verified_experience` tracks directed edges (`directed_flag=1`).
+
+## 4. Aborted Confirmatory Run (`eadc52b`, `v1` Seeds) & `v2` Re-Lock
+
+- **Event:** The first locked confirmatory run on `eadc52b` (`quark-c98-confirmatory-v1`) crashed immediately on seed 0 (`391119811`), Suite 1, `no_topology`, query `qi=10`, with `AssertionError: assert found == target_idx` (`a=277, t=277, f=None`) before writing any output files.
+- **Root cause:** `_generate_sibling_queries` (`run_all.py`) appended program index `i` once per bigram occurrence rather than once per unique bigram in `p`, so a program with a repeated bigram (`(x, y, x, y)` or `(x, x, x, y)`) could enter `by_sub2[s2]` twice (`[277, 277]`), letting `rng.sample(b, 2)` pick `u == v`.
+- **Fix & hygiene:** Deduplicated `by_sub2` membership per program (`for s2 in {(p[k], p[k+1]) ...}:`), added `assert u != v`, preserved this aborted-run record transparently, and drew fresh untouched **`quark-c98-confirmatory-v2`** seeds (`32` SHA-256 streams) in a separate lock commit prior to the final confirmatory run. No metric values from `v1` were read or used.

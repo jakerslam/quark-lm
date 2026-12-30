@@ -154,13 +154,14 @@ def _generate_sibling_queries(
     m = len(progs)
     by_sub2: dict[tuple[int, int], list[int]] = defaultdict(list)
     for i, p in enumerate(progs):
-        for k in range(len(p) - 1):
-            by_sub2[(p[k], p[k + 1])].append(i)
+        for s2 in {(p[k], p[k + 1]) for k in range(len(p) - 1)}:
+            by_sub2[s2].append(i)
     rich_buckets = [v for v in by_sub2.values() if len(v) >= 2]
     sibling: list[tuple[int, int]] = []
     for _ in range(n_sibling):
         b = rng.choice(rich_buckets)
         u, v = rng.sample(b, 2)
+        assert u != v
         sibling.append((u, v))
     mislead: list[tuple[int, int]] = []
     for _ in range(n_mislead):
