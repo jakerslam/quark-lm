@@ -1,0 +1,1 @@
+{'all': {'solved': 126, 'median_proposals': 45.0}, 'drop_old': {'solved': 74, 'median_proposals': 600.0}, 'recent': {'solved': 74, 'median_proposals': 600.0}, 'conventional': {'solved': 126, 'median_proposals': 45.0}, 'raw': {'solved': 84, 'median_proposals': 507.5}}
