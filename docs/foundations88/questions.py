@@ -12,3 +12,12 @@ for arm in ['table','compiled','long','fixed','random']:
           'median setup/execution/total ms',
           *(round(median(x)/1e6,3) for x in ([r['setup'] for r in rows],
               [r['total']-r['evidence']-r['setup'] for r in rows],[r['total'] for r in rows])))
+data=list(map(json.loads,open("frontier.jsonl")))
+for shrink in (False,True):
+    rows=[x for x in data if x['shrink']==shrink]
+    trials=[t for x in rows for t in x['tests']]
+    print('extended table','shrink',shrink,'limits',[x['limit'] for x in rows],
+          'mean lower bound',mean(x['lower_bound'] for x in rows),
+          'mean questions',mean(len(t['questions']) for t in trials),
+          'identified',sum(t['sizes'][-1]==1 for t in trials),
+          'median total ms',round(median(x['total'] for x in rows)/1e6,3))
