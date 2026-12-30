@@ -1,0 +1,25 @@
+diagnostic 16 4 6 random 100 1 848 1.271
+diagnostic 16 4 6 shared 772 1 688 0.849
+diagnostic 16 4 6 identity 5460 5460 384 0.592
+diagnostic 32 4 6 random 35 1 1384 2.557
+diagnostic 32 4 6 shared 960 1 1112 1.382
+diagnostic 32 4 6 identity 5460 5460 768 1.691
+diagnostic 64 4 6 random 4 1 2160 8.769
+diagnostic 64 4 6 shared 128 1 2476 3.349
+diagnostic 64 4 6 identity 5460 5460 1536 2.461
+diagnostic 32 8 5 random 34 1 2504 4.136
+diagnostic 32 8 5 shared 5184 1 4296 2.739
+diagnostic 32 8 5 identity 37448 37448 1280 2.003
+diagnostic 32 16 4 random 87 1 5152 8.626
+diagnostic 32 16 4 shared 719 1 5680 3.848
+diagnostic 32 16 4 identity 69904 69904 2048 2.777
+peak 3 warm 150447
+peak 3 bulk 34763
+peak 4 warm 377005
+peak 4 bulk 72138
+peak 5 warm 2314411
+peak 5 bulk 338258
+peak 6 warm 18708076
+peak 6 bulk 374031
+peak 7 warm 265492386
+peak 7 bulk 2360287
