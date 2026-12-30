@@ -1,0 +1,37 @@
+Verified 5880 full query traces; 70242 observations; graph and flat active traces identical.
+
+SIZE 8 seeds 16 median classes 582.0 syntax 584
+flat-random median life ms 2.081 mean shortlist present 3.242 median shortlist present 3.0 unique by4 243 / 256 absent false singleton4 1 / 128 mean full present 16 mean absent rejection 3.07 score eval median/stream 0.0 hit median 0.0 median bytes 30670.5
+flat-cache median life ms 3.189 mean shortlist present 2.914 median shortlist present 3.0 unique by4 256 / 256 absent false singleton4 2 / 128 mean full present 16 mean absent rejection 3.188 score eval median/stream 448.5 hit median 37.0 median bytes 32850.5
+graph-cache median life ms 4.117 mean shortlist present 2.914 median shortlist present 3.0 unique by4 256 / 256 absent false singleton4 2 / 128 mean full present 16 mean absent rejection 3.188 score eval median/stream 448.5 hit median 37.0 median bytes 36748.5
+flat-active median life ms 5.097 mean shortlist present 2.914 median shortlist present 3.0 unique by4 256 / 256 absent false singleton4 2 / 128 mean full present 16 mean absent rejection 3.188 score eval median/stream 1038.0 hit median 0.0 median bytes 30670.5
+flat-global median life ms 2.138 mean shortlist present 3.184 median shortlist present 3.0 unique by4 243 / 256 absent false singleton4 2 / 128 mean full present 16 mean absent rejection 3.102 score eval median/stream 0.0 hit median 0.0 median bytes 30704.5
+graph vs flat same-cache paired lifecycle savings -0.256984066711083 95% CI -0.5212109575692123 -0.003131105311258209
+active vs global paired shortlist savings 0.04040816326530616
+
+SIZE 16 seeds 16 median classes 4293.5 syntax 4368
+flat-random median life ms 20.874 mean shortlist present 4.164 median shortlist present 4.0 unique by4 196 / 256 absent false singleton4 11 / 128 mean full present 16 mean absent rejection 3.773 score eval median/stream 0.0 hit median 0.0 median bytes 224032.0
+flat-cache median life ms 25.722 mean shortlist present 3.629 median shortlist present 4.0 unique by4 256 / 256 absent false singleton4 15 / 128 mean full present 16 mean absent rejection 4.016 score eval median/stream 675.0 hit median 38.0 median bytes 245611.5
+graph-cache median life ms 30.333 mean shortlist present 3.629 median shortlist present 4.0 unique by4 256 / 256 absent false singleton4 15 / 128 mean full present 16 mean absent rejection 4.016 score eval median/stream 675.0 hit median 38.0 median bytes 275830.5
+flat-active median life ms 26.897 mean shortlist present 3.629 median shortlist present 4.0 unique by4 256 / 256 absent false singleton4 15 / 128 mean full present 16 mean absent rejection 4.016 score eval median/stream 1262.0 hit median 0.0 median bytes 224032.0
+flat-global median life ms 21.16 mean shortlist present 4.012 median shortlist present 4.0 unique by4 211 / 256 absent false singleton4 14 / 128 mean full present 16 mean absent rejection 3.875 score eval median/stream 0.0 hit median 0.0 median bytes 224066.0
+graph vs flat same-cache paired lifecycle savings -0.13263894500521556 95% CI -0.3415606463615203 -0.056545140661068416
+active vs global paired shortlist savings 0.0905330882352941
+
+SIZE 24 seeds 16 median classes 14185.0 syntax 14424
+flat-random median life ms 92.839 mean shortlist present 4.762 median shortlist present 4.0 unique by4 137 / 256 absent false singleton4 28 / 128 mean full present 16 mean absent rejection 4.273 score eval median/stream 0.0 hit median 0.0 median bytes 737616.0
+flat-cache median life ms 102.039 mean shortlist present 4.066 median shortlist present 4.0 unique by4 235 / 256 absent false singleton4 49 / 128 mean full present 16 mean absent rejection 4.43 score eval median/stream 813.5 hit median 37.5 median bytes 822423.5
+graph-cache median life ms 130.642 mean shortlist present 4.066 median shortlist present 4.0 unique by4 235 / 256 absent false singleton4 49 / 128 mean full present 16 mean absent rejection 4.43 score eval median/stream 813.5 hit median 37.5 median bytes 922731.5
+flat-active median life ms 110.786 mean shortlist present 4.066 median shortlist present 4.0 unique by4 235 / 256 absent false singleton4 49 / 128 mean full present 16 mean absent rejection 4.43 score eval median/stream 1404.0 hit median 0.0 median bytes 737616.0
+flat-global median life ms 90.56 mean shortlist present 4.73 median shortlist present 4.0 unique by4 145 / 256 absent false singleton4 24 / 128 mean full present 16 mean absent rejection 4.281 score eval median/stream 0.0 hit median 0.0 median bytes 737650.0
+graph vs flat same-cache paired lifecycle savings -0.3208758670423678 95% CI -0.47131283647390565 -0.16195021222545014
+active vs global paired shortlist savings 0.1342342342342342
+
+SIZE 32 seeds 1 median classes 29837 syntax 33824
+flat-random median life ms 414.45 mean shortlist present 5.188 median shortlist present 5.0 unique by4 6 / 16 absent false singleton4 3 / 8 mean full present 16 mean absent rejection 4.5 score eval median/stream 0 hit median 0 median bytes 1550173
+flat-cache median life ms 419.748 mean shortlist present 4.375 median shortlist present 4.0 unique by4 10 / 16 absent false singleton4 5 / 8 mean full present 16 mean absent rejection 4.875 score eval median/stream 905 hit median 37 median bytes 1780336
+graph-cache median life ms 553.503 mean shortlist present 4.375 median shortlist present 4.0 unique by4 10 / 16 absent false singleton4 5 / 8 mean full present 16 mean absent rejection 4.875 score eval median/stream 905 hit median 37 median bytes 2016072
+flat-active median life ms 417.887 mean shortlist present 4.375 median shortlist present 4.0 unique by4 10 / 16 absent false singleton4 5 / 8 mean full present 16 mean absent rejection 4.875 score eval median/stream 1476 hit median 0 median bytes 1550173
+flat-global median life ms 505.978 mean shortlist present 6.062 median shortlist present 5.5 unique by4 4 / 16 absent false singleton4 4 / 8 mean full present 16 mean absent rejection 4.75 score eval median/stream 0 hit median 0 median bytes 1550207
+graph vs flat same-cache paired lifecycle savings -0.3186573858252122 95% CI -0.3186573858252122 -0.3186573858252122
+active vs global paired shortlist savings 0.27835051546391754

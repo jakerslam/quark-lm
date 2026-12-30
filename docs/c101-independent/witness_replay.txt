@@ -1,0 +1,5 @@
+Direct original Graph.execute witness matches: 784
+size 8 post-lock median derived witness view build ms 2.468
+size 16 post-lock median derived witness view build ms 8.227
+size 24 post-lock median derived witness view build ms 37.645
+size 32 post-lock median derived witness view build ms 90.017
