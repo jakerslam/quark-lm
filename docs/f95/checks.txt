@@ -1,0 +1,1 @@
+Counter({'scan': 2304, 'reverse': 2304, 'global': 2304, 'static': 2304, 'last': 2304, 'prob': 2304, 'joint': 2304, 'single': 0})
