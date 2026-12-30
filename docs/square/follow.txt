@@ -1,0 +1,5 @@
+10 3.0 4.0 200.0 9.0 212.0 2.0 7.0 0.0 {'prune': True, 'positive': True, 'select': 13000, 'examined': 16, 'relevant': 16, 'active': 16, 'evaluate': 219000, 'total': 232000}
+100 9.0 10.0 319.0 15.0 220.0 12.0 37.0 1.0 {'prune': True, 'positive': True, 'select': 15000, 'examined': 42, 'relevant': 16, 'active': 16, 'evaluate': 216000, 'total': 231000}
+1000 56.0 55.0 1828.0 76.0 279.0 112.0 358.0 7.0 {'prune': True, 'positive': True, 'select': 77000, 'examined': 402, 'relevant': 16, 'active': 16, 'evaluate': 205000, 'total': 282000}
+10000 540.0 445.0 17067.0 693.0 1080.0 1801.0 3579.0 141.0 {'prune': True, 'positive': True, 'select': 674000, 'examined': 3939, 'relevant': 16, 'active': 16, 'evaluate': 209000, 'total': 883000}
+100000 7513.0 7333.0 201937.0 10457.0 10686.0 25294.0 51609.0 1777.0 {'prune': True, 'positive': True, 'select': 10394000, 'examined': 39309, 'relevant': 16, 'active': 16, 'evaluate': 239000, 'total': 10633000}
