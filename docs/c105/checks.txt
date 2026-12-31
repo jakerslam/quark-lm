@@ -1,0 +1,3 @@
+{'witnesses': 384, 'main': 768, 'interaction': 64}
+distinct specifications {'branch': 32, 'equations': 29, 'reconnect': 32, 'resource': 32, 'unknown': 32, 'windows': 32}
+equation action tables invariant when only the objective changes

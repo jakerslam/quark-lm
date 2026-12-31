@@ -1,0 +1,489 @@
+{
+  "stage": "post-lock diagnostic",
+  "bundle_bytes": 1734,
+  "load_ns": 1671000,
+  "export_ns": 602000,
+  "import_ns": 318000,
+  "records": [
+    {
+      "seed": 10984519262199563142,
+      "ground_ns": 1571000,
+      "result": {
+        "status": "solved",
+        "finish": 14,
+        "plan": [
+          "pick 0",
+          "turn 0",
+          "edge 0 0 1 5",
+          "refill 1",
+          "edge 3 0 1 5",
+          "inspect 4",
+          "edge 4 0 1 2",
+          "edge 5 0 1 1",
+          "deliver 0"
+        ],
+        "setup_ns": 58000,
+        "search_ns": 483000,
+        "verify_ns": 16000,
+        "serialize_ns": 147000,
+        "restore_ns": 67000,
+        "wall_ns": 820333,
+        "expanded": 50,
+        "inspected": 752,
+        "peak_frontier": 9,
+        "model_bytes": 7703,
+        "exclusions": 0
+      }
+    },
+    {
+      "seed": 5321106210167885536,
+      "ground_ns": 340000,
+      "result": {
+        "status": "solved",
+        "finish": 15,
+        "plan": [
+          "pick 0",
+          "turn 0",
+          "edge 0 0 1 5",
+          "refill 1",
+          "edge 3 0 1 5",
+          "inspect 4",
+          "edge 4 0 1 2",
+          "edge 5 0 1 1",
+          "deliver 0"
+        ],
+        "setup_ns": 39000,
+        "search_ns": 624000,
+        "verify_ns": 12000,
+        "serialize_ns": 82000,
+        "restore_ns": 58000,
+        "wall_ns": 857291,
+        "expanded": 69,
+        "inspected": 1058,
+        "peak_frontier": 12,
+        "model_bytes": 7703,
+        "exclusions": 0
+      }
+    },
+    {
+      "seed": 17853087375611039598,
+      "ground_ns": 531000,
+      "result": {
+        "status": "solved",
+        "finish": 14,
+        "plan": [
+          "pick 0",
+          "turn 0",
+          "edge 0 0 1 7",
+          "refill 1",
+          "edge 3 0 1 7",
+          "inspect 6",
+          "edge 4 0 1 4",
+          "edge 5 0 1 3",
+          "deliver 0"
+        ],
+        "setup_ns": 45000,
+        "search_ns": 602000,
+        "verify_ns": 16000,
+        "serialize_ns": 124000,
+        "restore_ns": 284000,
+        "wall_ns": 1146458,
+        "expanded": 50,
+        "inspected": 984,
+        "peak_frontier": 9,
+        "model_bytes": 10068,
+        "exclusions": 0
+      }
+    },
+    {
+      "seed": 13174344901500095185,
+      "ground_ns": 376000,
+      "result": {
+        "status": "solved",
+        "finish": 16,
+        "plan": [
+          "pick 0",
+          "turn 0",
+          "edge 0 0 1 7",
+          "refill 1",
+          "edge 3 0 1 7",
+          "inspect 6",
+          "edge 4 0 1 4",
+          "edge 5 0 1 3",
+          "deliver 0"
+        ],
+        "setup_ns": 47000,
+        "search_ns": 553000,
+        "verify_ns": 14000,
+        "serialize_ns": 110000,
+        "restore_ns": 74000,
+        "wall_ns": 854542,
+        "expanded": 50,
+        "inspected": 984,
+        "peak_frontier": 9,
+        "model_bytes": 10068,
+        "exclusions": 0
+      }
+    },
+    {
+      "seed": 11328053504594573180,
+      "ground_ns": 332000,
+      "result": {
+        "status": "solved",
+        "finish": 16,
+        "plan": [
+          "pick 0",
+          "turn 0",
+          "edge 0 0 1 5",
+          "refill 1",
+          "edge 3 0 1 5",
+          "inspect 4",
+          "edge 4 0 1 2",
+          "edge 5 0 1 1",
+          "deliver 0"
+        ],
+        "setup_ns": 40000,
+        "search_ns": 654000,
+        "verify_ns": 14000,
+        "serialize_ns": 96000,
+        "restore_ns": 64000,
+        "wall_ns": 1060500,
+        "expanded": 69,
+        "inspected": 1058,
+        "peak_frontier": 12,
+        "model_bytes": 7703,
+        "exclusions": 0
+      }
+    },
+    {
+      "seed": 12394322478681082762,
+      "ground_ns": 354000,
+      "result": {
+        "status": "solved",
+        "finish": 16,
+        "plan": [
+          "pick 0",
+          "turn 0",
+          "edge 0 0 1 5",
+          "refill 1",
+          "edge 3 0 1 5",
+          "inspect 4",
+          "edge 4 0 1 2",
+          "edge 5 0 1 1",
+          "deliver 0"
+        ],
+        "setup_ns": 40000,
+        "search_ns": 469000,
+        "verify_ns": 15000,
+        "serialize_ns": 88000,
+        "restore_ns": 65000,
+        "wall_ns": 730542,
+        "expanded": 50,
+        "inspected": 752,
+        "peak_frontier": 9,
+        "model_bytes": 7703,
+        "exclusions": 0
+      }
+    },
+    {
+      "seed": 8270661631223300532,
+      "ground_ns": 361000,
+      "result": {
+        "status": "solved",
+        "finish": 15,
+        "plan": [
+          "pick 0",
+          "turn 0",
+          "edge 0 0 1 6",
+          "refill 1",
+          "edge 3 0 1 6",
+          "inspect 5",
+          "edge 4 0 1 3",
+          "edge 5 0 1 2",
+          "deliver 0"
+        ],
+        "setup_ns": 44000,
+        "search_ns": 706000,
+        "verify_ns": 13000,
+        "serialize_ns": 102000,
+        "restore_ns": 82000,
+        "wall_ns": 1004667,
+        "expanded": 69,
+        "inspected": 1232,
+        "peak_frontier": 12,
+        "model_bytes": 8884,
+        "exclusions": 0
+      }
+    },
+    {
+      "seed": 18443627799281219574,
+      "ground_ns": 334000,
+      "result": {
+        "status": "solved",
+        "finish": 15,
+        "plan": [
+          "pick 0",
+          "turn 0",
+          "edge 0 0 1 5",
+          "refill 1",
+          "edge 3 0 1 5",
+          "inspect 4",
+          "edge 4 0 1 2",
+          "edge 5 0 1 1",
+          "deliver 0"
+        ],
+        "setup_ns": 35000,
+        "search_ns": 473000,
+        "verify_ns": 11000,
+        "serialize_ns": 85000,
+        "restore_ns": 56000,
+        "wall_ns": 703333,
+        "expanded": 50,
+        "inspected": 752,
+        "peak_frontier": 9,
+        "model_bytes": 7703,
+        "exclusions": 0
+      }
+    },
+    {
+      "seed": 1378491110093494923,
+      "ground_ns": 564000,
+      "result": {
+        "status": "solved",
+        "finish": 14,
+        "plan": [
+          "pick 0",
+          "turn 0",
+          "edge 0 0 1 7",
+          "refill 1",
+          "edge 3 0 1 7",
+          "inspect 6",
+          "edge 4 0 1 4",
+          "edge 5 0 1 3",
+          "deliver 0"
+        ],
+        "setup_ns": 42000,
+        "search_ns": 765000,
+        "verify_ns": 13000,
+        "serialize_ns": 103000,
+        "restore_ns": 75000,
+        "wall_ns": 1056000,
+        "expanded": 70,
+        "inspected": 1408,
+        "peak_frontier": 12,
+        "model_bytes": 10068,
+        "exclusions": 0
+      }
+    },
+    {
+      "seed": 7598180149099196285,
+      "ground_ns": 597000,
+      "result": {
+        "status": "solved",
+        "finish": 15,
+        "plan": [
+          "pick 0",
+          "turn 0",
+          "edge 0 0 1 5",
+          "refill 1",
+          "edge 3 0 1 5",
+          "inspect 4",
+          "edge 4 0 1 2",
+          "edge 5 0 1 1",
+          "deliver 0"
+        ],
+        "setup_ns": 45000,
+        "search_ns": 765000,
+        "verify_ns": 12000,
+        "serialize_ns": 101000,
+        "restore_ns": 323000,
+        "wall_ns": 1350875,
+        "expanded": 69,
+        "inspected": 1338,
+        "peak_frontier": 12,
+        "model_bytes": 9903,
+        "exclusions": 0
+      }
+    },
+    {
+      "seed": 1660943551103570078,
+      "ground_ns": 331000,
+      "result": {
+        "status": "solved",
+        "finish": 15,
+        "plan": [
+          "pick 0",
+          "turn 0",
+          "edge 0 0 1 5",
+          "refill 1",
+          "edge 3 0 1 5",
+          "inspect 4",
+          "edge 4 0 1 2",
+          "edge 5 0 1 1",
+          "deliver 0"
+        ],
+        "setup_ns": 35000,
+        "search_ns": 455000,
+        "verify_ns": 11000,
+        "serialize_ns": 77000,
+        "restore_ns": 50000,
+        "wall_ns": 671542,
+        "expanded": 50,
+        "inspected": 752,
+        "peak_frontier": 9,
+        "model_bytes": 7703,
+        "exclusions": 0
+      }
+    },
+    {
+      "seed": 8527307784515424481,
+      "ground_ns": 373000,
+      "result": {
+        "status": "solved",
+        "finish": 15,
+        "plan": [
+          "pick 0",
+          "turn 0",
+          "edge 0 0 1 5",
+          "refill 1",
+          "edge 3 0 1 5",
+          "inspect 4",
+          "edge 4 0 1 2",
+          "edge 5 0 1 1",
+          "deliver 0"
+        ],
+        "setup_ns": 39000,
+        "search_ns": 748000,
+        "verify_ns": 11000,
+        "serialize_ns": 99000,
+        "restore_ns": 70000,
+        "wall_ns": 1019167,
+        "expanded": 69,
+        "inspected": 1338,
+        "peak_frontier": 12,
+        "model_bytes": 9903,
+        "exclusions": 0
+      }
+    },
+    {
+      "seed": 15157145582031330716,
+      "ground_ns": 339000,
+      "result": {
+        "status": "solved",
+        "finish": 14,
+        "plan": [
+          "pick 0",
+          "turn 0",
+          "edge 0 0 1 7",
+          "refill 1",
+          "edge 3 0 1 7",
+          "inspect 6",
+          "edge 4 0 1 4",
+          "edge 5 0 1 3",
+          "deliver 0"
+        ],
+        "setup_ns": 41000,
+        "search_ns": 470000,
+        "verify_ns": 9000,
+        "serialize_ns": 76000,
+        "restore_ns": 53000,
+        "wall_ns": 687625,
+        "expanded": 50,
+        "inspected": 720,
+        "peak_frontier": 8,
+        "model_bytes": 7164,
+        "exclusions": 0
+      }
+    },
+    {
+      "seed": 5614843562578217711,
+      "ground_ns": 258000,
+      "result": {
+        "status": "solved",
+        "finish": 16,
+        "plan": [
+          "pick 0",
+          "turn 0",
+          "edge 0 0 1 7",
+          "refill 1",
+          "edge 3 0 1 7",
+          "inspect 6",
+          "edge 4 0 1 4",
+          "edge 5 0 1 3",
+          "deliver 0"
+        ],
+        "setup_ns": 22000,
+        "search_ns": 190000,
+        "verify_ns": 8000,
+        "serialize_ns": 49000,
+        "restore_ns": 253000,
+        "wall_ns": 548542,
+        "expanded": 30,
+        "inspected": 256,
+        "peak_frontier": 5,
+        "model_bytes": 4257,
+        "exclusions": 0
+      }
+    },
+    {
+      "seed": 13291367770313873402,
+      "ground_ns": 294000,
+      "result": {
+        "status": "solved",
+        "finish": 16,
+        "plan": [
+          "pick 0",
+          "turn 0",
+          "edge 0 0 1 6",
+          "refill 1",
+          "edge 3 0 1 6",
+          "inspect 5",
+          "edge 4 0 1 3",
+          "edge 5 0 1 2",
+          "deliver 0"
+        ],
+        "setup_ns": 40000,
+        "search_ns": 435000,
+        "verify_ns": 13000,
+        "serialize_ns": 97000,
+        "restore_ns": 311000,
+        "wall_ns": 962875,
+        "expanded": 49,
+        "inspected": 634,
+        "peak_frontier": 9,
+        "model_bytes": 6329,
+        "exclusions": 0
+      }
+    },
+    {
+      "seed": 17559475072129305996,
+      "ground_ns": 362000,
+      "result": {
+        "status": "solved",
+        "finish": 16,
+        "plan": [
+          "pick 0",
+          "turn 0",
+          "edge 0 0 1 6",
+          "refill 1",
+          "edge 3 0 1 6",
+          "inspect 5",
+          "edge 4 0 1 3",
+          "edge 5 0 1 2",
+          "deliver 0"
+        ],
+        "setup_ns": 39000,
+        "search_ns": 673000,
+        "verify_ns": 12000,
+        "serialize_ns": 88000,
+        "restore_ns": 63000,
+        "wall_ns": 920083,
+        "expanded": 69,
+        "inspected": 1232,
+        "peak_frontier": 12,
+        "model_bytes": 8884,
+        "exclusions": 0
+      }
+    }
+  ]
+}

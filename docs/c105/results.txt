@@ -1,0 +1,35 @@
+branch flat-astar {'solved': 22, 'impossible': 10} mean expanded 30.72 mean inspected 959.81 median CPU ms 3.0675 median planner CPU ms 0.7875 median model bytes 2534.0
+branch indexed-astar {'solved': 22, 'impossible': 10} mean expanded 30.72 mean inspected 188.31 median CPU ms 2.7825 median planner CPU ms 0.3125 median model bytes 2675.5
+branch shared-indexed {'solved': 22, 'impossible': 10} mean expanded 32.06 mean inspected 192.56 median CPU ms 2.713 median planner CPU ms 0.366 median model bytes 2675.5
+branch unpruned-indexed {'solved': 22, 'impossible': 10} mean expanded 32.06 mean inspected 192.56 median CPU ms 2.61 median planner CPU ms 0.3065 median model bytes 2675.5
+equations flat-astar {'impossible': 18, 'solved': 14} mean expanded 56.09 mean inspected 3525.94 median CPU ms 2.1905 median planner CPU ms 1.1325 median model bytes 3373.0
+equations indexed-astar {'impossible': 18, 'solved': 14} mean expanded 56.09 mean inspected 502.12 median CPU ms 1.3425 median planner CPU ms 0.3915 median model bytes 3603.0
+equations shared-indexed {'impossible': 18, 'solved': 14} mean expanded 72.84 mean inspected 649.69 median CPU ms 1.4765 median planner CPU ms 0.4985 median model bytes 3603.0
+equations unpruned-indexed {'impossible': 18, 'solved': 14} mean expanded 107.5 mean inspected 958.56 median CPU ms 1.6075 median planner CPU ms 0.5155 median model bytes 3594.0
+reconnect flat-astar {'solved': 28, 'impossible': 4} mean expanded 31.06 mean inspected 1628.28 median CPU ms 4.2485 median planner CPU ms 1.235 median model bytes 4407.5
+reconnect indexed-astar {'solved': 28, 'impossible': 4} mean expanded 31.06 mean inspected 298.12 median CPU ms 3.5585 median planner CPU ms 0.425 median model bytes 4663.0
+reconnect shared-indexed {'solved': 28, 'impossible': 4} mean expanded 33.12 mean inspected 309.84 median CPU ms 3.4265 median planner CPU ms 0.39 median model bytes 4663.0
+reconnect unpruned-indexed {'solved': 28, 'impossible': 4} mean expanded 33.12 mean inspected 309.84 median CPU ms 3.4355 median planner CPU ms 0.4395 median model bytes 4663.0
+resource flat-astar {'impossible': 25, 'solved': 7} mean expanded 141.56 mean inspected 38097.88 median CPU ms 19.9755 median planner CPU ms 16.0375 median model bytes 21722.5
+resource indexed-astar {'impossible': 25, 'solved': 7} mean expanded 141.56 mean inspected 6532.81 median CPU ms 7.3345 median planner CPU ms 4.0065 median model bytes 23019.0
+resource shared-indexed {'impossible': 25, 'solved': 7} mean expanded 142.81 mean inspected 6595.25 median CPU ms 7.558 median planner CPU ms 4.043 median model bytes 23019.0
+resource unpruned-indexed {'impossible': 25, 'solved': 7} mean expanded 142.81 mean inspected 6595.25 median CPU ms 7.7015 median planner CPU ms 3.738 median model bytes 23008.0
+unknown flat-astar {'unknown': 23, 'impossible': 9} mean expanded 27.75 mean inspected 939.69 median CPU ms 1.6515 median planner CPU ms 0.4505 median model bytes 2859.5
+unknown indexed-astar {'unknown': 23, 'impossible': 9} mean expanded 27.75 mean inspected 189.69 median CPU ms 1.402 median planner CPU ms 0.181 median model bytes 3016.5
+unknown shared-indexed {'unknown': 23, 'impossible': 9} mean expanded 27.75 mean inspected 189.69 median CPU ms 1.412 median planner CPU ms 0.1775 median model bytes 3016.5
+unknown unpruned-indexed {'unknown': 23, 'impossible': 9} mean expanded 27.75 mean inspected 189.69 median CPU ms 1.393 median planner CPU ms 0.1635 median model bytes 3016.5
+windows flat-astar {'solved': 21, 'impossible': 11} mean expanded 51.19 mean inspected 2802.53 median CPU ms 2.8395 median planner CPU ms 1.244 median model bytes 4629.0
+windows indexed-astar {'solved': 21, 'impossible': 11} mean expanded 51.19 mean inspected 466.75 median CPU ms 2.0 median planner CPU ms 0.404 median model bytes 4897.0
+windows shared-indexed {'solved': 21, 'impossible': 11} mean expanded 52.56 mean inspected 479 median CPU ms 2.0415 median planner CPU ms 0.429 median model bytes 4897.0
+windows unpruned-indexed {'solved': 21, 'impossible': 11} mean expanded 52.56 mean inspected 479 median CPU ms 2.0025 median planner CPU ms 0.3635 median model bytes 4886.0
+paired CPU savings vs indexed-astar 192 -0.0055 -0.01413 0.00464
+paired CPU savings vs unpruned-indexed 192 -0.01804 -0.02535 -0.0096
+paired CPU savings vs flat-astar 192 0.21353 0.18906 0.23492
+interaction full {'solved': 16}
+interaction no-turn {'impossible': 16}
+interaction no-refill {'impossible': 16}
+interaction shorter-window {'impossible': 16}
+revision {'impossible': 4, 'solved': 3}
+revealed clearance {('unknown', 'solved'): 19, ('impossible', 'impossible'): 9, ('unknown', 'impossible'): 4}
+peak diagnostics {'shared-indexed': 194454, 'indexed-astar': 191262, 'flat-astar': 188902, 'unpruned-indexed': 190758}
+all records 875
