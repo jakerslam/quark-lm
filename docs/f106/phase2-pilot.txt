@@ -1,0 +1,3 @@
+100 cold loads ms 204.56828 definitions 10
+incremental addition with baseline full revalidation ms 0.24803 new records 3
+Counter({(None, 'impossible'): 80, ('objects', 'impossible'): 80, ('resource', 'impossible'): 80, ('time', 'impossible'): 80, ('geometry', 'impossible'): 70, ('geometry', 'solved'): 10})

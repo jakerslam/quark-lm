@@ -1,0 +1,313 @@
+[
+  {
+    "id": "math.balance",
+    "version": 1,
+    "category": "math",
+    "scope": "Two additive demands under a common capacity",
+    "inputs": [
+      [
+        0,
+        32
+      ],
+      [
+        0,
+        32
+      ],
+      [
+        0,
+        32
+      ]
+    ],
+    "body": [
+      "call",
+      "math.le",
+      [
+        "call",
+        "math.add",
+        [
+          "arg",
+          0
+        ],
+        [
+          "arg",
+          1
+        ]
+      ],
+      [
+        "arg",
+        2
+      ]
+    ],
+    "dependencies": [
+      "math.le",
+      "math.add"
+    ],
+    "evidence": [
+      [
+        [
+          2,
+          3,
+          5
+        ],
+        true
+      ],
+      [
+        [
+          3,
+          3,
+          5
+        ],
+        false
+      ]
+    ],
+    "provenance": "researcher-supplied composition",
+    "status": "supplied_checked"
+  },
+  {
+    "id": "spatial.rectangle",
+    "version": 1,
+    "category": "spatial",
+    "scope": "Two-dimensional static aperture compatibility",
+    "inputs": [
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        8
+      ]
+    ],
+    "body": [
+      "if",
+      [
+        "call",
+        "spatial.fit",
+        [
+          "arg",
+          0
+        ],
+        [
+          "arg",
+          1
+        ],
+        [
+          "arg",
+          2
+        ],
+        [
+          "arg",
+          3
+        ]
+      ],
+      [
+        "call",
+        "spatial.fit",
+        [
+          "arg",
+          1
+        ],
+        [
+          "arg",
+          0
+        ],
+        [
+          "arg",
+          2
+        ],
+        [
+          "arg",
+          4
+        ]
+      ],
+      [
+        "literal",
+        false
+      ]
+    ],
+    "dependencies": [
+      "spatial.fit"
+    ],
+    "evidence": [
+      [
+        [
+          2,
+          4,
+          0,
+          2,
+          4
+        ],
+        true
+      ],
+      [
+        [
+          2,
+          4,
+          1,
+          2,
+          4
+        ],
+        false
+      ]
+    ],
+    "provenance": "researcher-supplied composition",
+    "status": "supplied_checked"
+  },
+  {
+    "id": "temporal.window",
+    "version": 1,
+    "category": "temporal",
+    "scope": "Finishing a task by a deadline given an admissible start",
+    "inputs": [
+      [
+        0,
+        32
+      ],
+      [
+        0,
+        32
+      ],
+      [
+        0,
+        32
+      ]
+    ],
+    "body": [
+      "call",
+      "math.le",
+      [
+        "call",
+        "math.add",
+        [
+          "arg",
+          0
+        ],
+        [
+          "arg",
+          1
+        ]
+      ],
+      [
+        "arg",
+        2
+      ]
+    ],
+    "dependencies": [
+      "math.le",
+      "math.add"
+    ],
+    "evidence": [
+      [
+        [
+          3,
+          2,
+          5
+        ],
+        true
+      ],
+      [
+        [
+          3,
+          2,
+          4
+        ],
+        false
+      ]
+    ],
+    "provenance": "researcher-supplied composition",
+    "status": "supplied_checked"
+  },
+  {
+    "id": "objects.admissible",
+    "version": 1,
+    "category": "objects",
+    "scope": "Match required class and capacity. Instance identity is external.",
+    "inputs": [
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        32
+      ],
+      [
+        0,
+        32
+      ]
+    ],
+    "body": [
+      "if",
+      [
+        "call",
+        "math.eq",
+        [
+          "arg",
+          0
+        ],
+        [
+          "arg",
+          1
+        ]
+      ],
+      [
+        "call",
+        "math.le",
+        [
+          "arg",
+          2
+        ],
+        [
+          "arg",
+          3
+        ]
+      ],
+      [
+        "literal",
+        false
+      ]
+    ],
+    "dependencies": [
+      "math.eq",
+      "math.le"
+    ],
+    "evidence": [
+      [
+        [
+          1,
+          1,
+          4,
+          4
+        ],
+        true
+      ],
+      [
+        [
+          2,
+          1,
+          1,
+          4
+        ],
+        false
+      ]
+    ],
+    "provenance": "researcher-supplied composition",
+    "status": "supplied_checked"
+  }
+]

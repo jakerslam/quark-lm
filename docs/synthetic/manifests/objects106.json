@@ -1,0 +1,20 @@
+{
+  "name": "objects106",
+  "format": 1,
+  "packs": [
+    "math",
+    "spatial",
+    "phase2"
+  ],
+  "concepts": [
+    "objects.admissible"
+  ],
+  "optional": [],
+  "assumptions": [
+    "bounded integers",
+    "trusted observations"
+  ],
+  "runtime": "Foundations 105 plus demand-driven movement",
+  "verification": "docs/f106/phase2.py",
+  "limitations": "Static apertures, integer time and immutable object properties"
+}
