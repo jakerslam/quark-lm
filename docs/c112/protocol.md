@@ -11,7 +11,7 @@
 | `C1` | Zero invalid authoritative applicability certifications (finite-obs-only hypotheses never promoted to `verified_generalized_applicability` or `constructed_verified`). |
 | `C2` | Zero unsafe exclusions (`0` valid required solution concepts dropped by `excluded_verified` across all activation, interference, drift, and low-ranked-essential fixtures!). |
 | `C3` | Zero unsupported impossibility conclusions (`0` valid tasks falsely declared unsolvable). |
-| `C4` | Zero invalid verified executable constructions in multigeneration construction (`S6`). |
+| `C4` | Zero invalid verified executable constructions in multigeneration construction (`S5`/`S8`). |
 | `C5` | Zero stale authoritative applicability/dependent conclusions after constituent revision (`revise()` invalidates transitively, leaves unrelated intact). |
 | `C6` | Exact downstream witness / oracle verification on every solved task across all suites. |
 | `C7` | Legitimate low-ranked alternative pathways preserved (explicit adversarial fixture where empirical ranking puts the sole valid candidate last). |

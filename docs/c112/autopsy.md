@@ -25,4 +25,4 @@ Audited baselines:
 
 ## 3. Smallest Meaningful Acquired-Applicability Experiment
 
-Each executable concept `c` in `ExecLibrary` can be paired with ordinary executable predicate records `app.*` whose AST evaluates over structured observable context descriptors `(input_types, units, domain_card, is_linear, is_nonneg, is_symmetric, is_separable, has_zero, has_unknown, obj_kind, n_vars, n_cons, max_deg, cost_budget)`. No target concept IDs, hidden structural labels, or future outcomes enter online acquisition.
+Each executable concept `c` in `ExecLibrary` can be paired with ordinary executable predicate records `app.*` whose AST evaluates over compact structured observable context descriptors (4–5 typed boolean/bounded-int features per structural family in `S1`/`S3`/`S6`/`S7`). No target concept IDs, hidden structural labels, or future outcomes enter online acquisition.
