@@ -1,0 +1,80 @@
+[
+  {
+    "id": "mechanics.balance_at",
+    "version": 1,
+    "category": "mechanics",
+    "status": "supplied_checked",
+    "provenance": "researcher-supplied quasistatic law",
+    "inputs": [
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        6
+      ]
+    ],
+    "scope": "Load at zero, fulcrum p, counterweight x > p. Forces N and positions dm.",
+    "body": [
+      "call",
+      "mechanics.equilibrium",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ],
+      [
+        "arg",
+        2
+      ],
+      [
+        "call",
+        "math.sub",
+        [
+          "arg",
+          3
+        ],
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [
+      "mechanics.equilibrium",
+      "math.sub"
+    ],
+    "evidence": [
+      [
+        [
+          2,
+          2,
+          2,
+          4
+        ],
+        true
+      ],
+      [
+        [
+          1,
+          3,
+          1,
+          4
+        ],
+        false
+      ]
+    ]
+  }
+]
