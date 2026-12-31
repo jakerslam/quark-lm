@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "baseline": "63b009e",
+  "library_manifests": ["phase2", "mathematics"],
+  "portable_pack": "mechanics.json",
+  "relations": "relations.py",
+  "engine": "../f105/planner.py",
+  "limits": ["discrete quasistatic actions", "integer time", "finite observed candidate configurations", "ideal counterbalance interlock"]
+}

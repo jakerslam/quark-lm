@@ -1,0 +1,191 @@
+[
+  {
+    "id": "mechanics.moment",
+    "version": 1,
+    "category": "mechanics",
+    "status": "supplied_checked",
+    "provenance": "supplied idealized mechanics",
+    "scope": "Point load in N times perpendicular arm in dm gives N dm",
+    "inputs": [
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        8
+      ]
+    ],
+    "body": [
+      "call",
+      "math.mul",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [
+      "math.mul"
+    ],
+    "evidence": [
+      [
+        [
+          3,
+          4
+        ],
+        12
+      ],
+      [
+        [
+          8,
+          8
+        ],
+        64
+      ]
+    ]
+  },
+  {
+    "id": "mechanics.equilibrium",
+    "version": 1,
+    "category": "mechanics",
+    "status": "supplied_checked",
+    "provenance": "supplied idealized mechanics",
+    "scope": "Ideal rigid massless lever, opposite vertical weights",
+    "inputs": [
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        8
+      ]
+    ],
+    "body": [
+      "kernel",
+      "eq",
+      [
+        "call",
+        "mechanics.moment",
+        [
+          "arg",
+          0
+        ],
+        [
+          "arg",
+          1
+        ]
+      ],
+      [
+        "call",
+        "mechanics.moment",
+        [
+          "arg",
+          2
+        ],
+        [
+          "arg",
+          3
+        ]
+      ]
+    ],
+    "dependencies": [
+      "mechanics.moment"
+    ],
+    "evidence": [
+      [
+        [
+          2,
+          3,
+          3,
+          2
+        ],
+        true
+      ],
+      [
+        [
+          2,
+          2,
+          3,
+          2
+        ],
+        false
+      ]
+    ]
+  },
+  {
+    "id": "mechanics.traction",
+    "version": 1,
+    "category": "mechanics",
+    "status": "supplied_checked",
+    "provenance": "supplied idealized mechanics",
+    "scope": "Level track. Ratio mu=arg1/4. Last argument is 4 times applied force in N",
+    "inputs": [
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        8
+      ]
+    ],
+    "body": [
+      "kernel",
+      "le",
+      [
+        "call",
+        "math.mul",
+        [
+          "arg",
+          0
+        ],
+        [
+          "arg",
+          1
+        ]
+      ],
+      [
+        "arg",
+        2
+      ]
+    ],
+    "dependencies": [
+      "math.mul"
+    ],
+    "evidence": [
+      [
+        [
+          2,
+          3,
+          6
+        ],
+        true
+      ],
+      [
+        [
+          3,
+          3,
+          8
+        ],
+        false
+      ]
+    ]
+  }
+]

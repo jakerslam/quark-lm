@@ -1,0 +1,2 @@
+Counter({('branch', 'solved'): 34, ('equations', 'solved'): 27, ('windows', 'impossible'): 22, ('windows', 'solved'): 18, ('equations', 'impossible'): 13, ('branch', 'impossible'): 6})
+total CPU nanoseconds Counter({('equations', 'ground/search/replay'): 73438120, ('windows', 'ground/search/replay'): 50499289, ('branch', 'ground/search/replay'): 26718981, ('windows', 'explicit oracle'): 13920192, ('branch', 'explicit oracle'): 7204315, ('equations', 'explicit oracle'): 290487})

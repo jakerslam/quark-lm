@@ -1,0 +1,7 @@
+# Evaluation plan
+
+Pin the unchanged Foundations 105 planner and portable library interpreter from Cycle 106. Develop on seeds 0–11. Hold out 40 seeds per family for verification. Record raw plans, expansion counts, inspections, calls and CPU. Compare the same atomic equations with an independently written minute-layer reachability solver. Check shortest elapsed time, independent plan replay and expected unresolved status. A 10,000 expansion cap applies to the shared engine. A timeout or disagreement is retained as a failure.
+
+Introduce levels with one objective per case: counterbalance, delivery and the combination of both, including an alternative exit topology in the held-out combined family. Preserve a deadline probe, immutable world revision, unknown material reading and contradictory goals. Use removal of prerequisite execution, weakened physical guards, type relay removal, structural scrambling and an irrelevant-knowledge control. Check soundness against the unmodified physical model separately from agreement on changed law sets.
+
+The system supports the capability hypothesis only if it solves actual unfamiliar multi-step objectives with the unchanged agenda and both known success and failure are verified. Conventional parity is expected. Any additional machinery for grounding must be described explicitly. Selection stress independently varies rows of a separate property type, rows of the requested type, and rows that pass initial type checks but fail a semantic guard. This is finite typed retrieval, not semantic acquisition.
