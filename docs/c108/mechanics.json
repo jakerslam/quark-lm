@@ -1,0 +1,71 @@
+[
+  {
+    "id": "mechanics.signed_moment",
+    "version": 1,
+    "category": "mechanics",
+    "provenance": "supplied idealized mechanics",
+    "status": "supplied_checked",
+    "scope": "Vertical positive N and signed position in dm",
+    "inputs": [
+      [
+        1,
+        4
+      ],
+      [
+        -2,
+        2
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "dependencies": [],
+    "body": [
+      "kernel",
+      "mul",
+      [
+        "arg",
+        0
+      ],
+      [
+        "kernel",
+        "sub",
+        [
+          "arg",
+          1
+        ],
+        [
+          "arg",
+          2
+        ]
+      ]
+    ],
+    "evidence": [
+      [
+        [
+          3,
+          -2,
+          1
+        ],
+        -9
+      ],
+      [
+        [
+          4,
+          2,
+          -1
+        ],
+        12
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        0
+      ]
+    ]
+  }
+]

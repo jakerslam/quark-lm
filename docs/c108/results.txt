@@ -1,0 +1,37 @@
+alternate commit {'solved': 12, 'impossible': 4} invalid 0 mismatch 12 CPU ms 8.041 expansions 15.938 attempts 40.562 reuse 0 snapshot 1699.25 depth 4
+alternate constraints {'solved': 16} invalid 0 mismatch 0 CPU ms 0.048 expansions 0 attempts 0 reuse 0 snapshot 0 depth 2
+alternate drop-clearance {'solved': 16} invalid 0 mismatch 0 CPU ms 2.447 expansions 53 attempts 790.188 reuse 0 snapshot 7614.938 depth 2
+alternate drop-moment {'solved': 16} invalid 5 mismatch 5 CPU ms 1.323 expansions 40.188 attempts 599.312 reuse 0 snapshot 6025.688 depth 2
+alternate dynamic {'solved': 16} invalid 0 mismatch 0 CPU ms 2.741 expansions 53 attempts 790 reuse 0 snapshot 7595.688 depth 2
+alternate flat {'solved': 16} invalid 0 mismatch 0 CPU ms 8.83 expansions 53 attempts 799.438 reuse 0 snapshot 5161.062 depth 2
+alternate regression {'solved': 16} invalid 0 mismatch 0 CPU ms 7.902 expansions 3.875 attempts 7.25 reuse 0 snapshot 550.688 depth 2
+alternate resume {'solved': 16} invalid 0 mismatch 0 CPU ms 7.898 expansions 3.875 attempts 7.25 reuse 0 snapshot 550.688 depth 2
+alternate reuse {'solved': 16} invalid 0 mismatch 0 CPU ms 7.649 expansions 3.875 attempts 7.25 reuse 96 snapshot 798.25 depth 2
+four commit {'impossible': 12, 'solved': 4} invalid 0 mismatch 0 CPU ms 12.046 expansions 12.375 attempts 36.375 reuse 0 snapshot 2069.312 depth 4
+four constraints {'impossible': 12, 'solved': 4} invalid 0 mismatch 0 CPU ms 0.053 expansions 0 attempts 0 reuse 0 snapshot 0 depth 4
+four drop-clearance {'solved': 14, 'impossible': 2} invalid 11 mismatch 11 CPU ms 3.146 expansions 57.375 attempts 794.188 reuse 0 snapshot 7762.125 depth 3
+four drop-moment {'solved': 8, 'impossible': 8} invalid 8 mismatch 8 CPU ms 2.515 expansions 83.5 attempts 1166 reuse 0 snapshot 6957.5 depth 3
+four dynamic {'impossible': 12, 'solved': 4} invalid 0 mismatch 0 CPU ms 6.04 expansions 113.875 attempts 1591.812 reuse 0 snapshot 10020.5 depth 4
+four flat {'impossible': 12, 'solved': 4} invalid 0 mismatch 0 CPU ms 11.005 expansions 113.5 attempts 1618.125 reuse 0 snapshot 5560.5 depth 4
+four regression {'impossible': 12, 'solved': 4} invalid 0 mismatch 0 CPU ms 9.591 expansions 12.375 attempts 36.375 reuse 0 snapshot 2069.312 depth 4
+four resume {'impossible': 12, 'solved': 4} invalid 0 mismatch 0 CPU ms 9.828 expansions 12.375 attempts 36.375 reuse 0 snapshot 2069.312 depth 4
+four reuse {'impossible': 12, 'solved': 4} invalid 0 mismatch 0 CPU ms 11.161 expansions 12.375 attempts 36.375 reuse 126 snapshot 15016.75 depth 4
+split commit {'impossible': 12, 'solved': 4} invalid 0 mismatch 0 CPU ms 27.474 expansions 33.188 attempts 97.312 reuse 0 snapshot 4605.5 depth 5
+split constraints {'impossible': 12, 'solved': 4} invalid 0 mismatch 0 CPU ms 0.04 expansions 0 attempts 0 reuse 0 snapshot 0 depth 5
+split drop-clearance {'impossible': 8, 'solved': 8} invalid 5 mismatch 5 CPU ms 16.061 expansions 284.25 attempts 4825.688 reuse 0 snapshot 26417.875 depth 5
+split drop-moment {'solved': 8, 'impossible': 8} invalid 8 mismatch 8 CPU ms 5.473 expansions 198 attempts 3362.5 reuse 0 snapshot 14400.5 depth 3
+split dynamic {'impossible': 12, 'solved': 4} invalid 0 mismatch 0 CPU ms 17.849 expansions 334.75 attempts 5687.25 reuse 0 snapshot 28715.25 depth 5
+split flat {'impossible': 12, 'solved': 4} invalid 0 mismatch 0 CPU ms 32.493 expansions 334.25 attempts 5763.25 reuse 0 snapshot 16737.438 depth 5
+split regression {'impossible': 12, 'solved': 4} invalid 0 mismatch 0 CPU ms 29.558 expansions 33.188 attempts 97.312 reuse 0 snapshot 4605.5 depth 5
+split resume {'impossible': 12, 'solved': 4} invalid 0 mismatch 0 CPU ms 31.605 expansions 33.188 attempts 97.312 reuse 0 snapshot 4605.5 depth 5
+split reuse {'impossible': 12, 'solved': 4} invalid 0 mismatch 0 CPU ms 27.736 expansions 33.188 attempts 97.312 reuse 858 snapshot 19059.188 depth 5
+three commit {'impossible': 9, 'solved': 7} invalid 0 mismatch 0 CPU ms 4.85 expansions 4.875 attempts 10.375 reuse 0 snapshot 577.125 depth 3
+three constraints {'impossible': 9, 'solved': 7} invalid 0 mismatch 0 CPU ms 0.05 expansions 0 attempts 0 reuse 0 snapshot 0 depth 3
+three drop-clearance {'solved': 14, 'impossible': 2} invalid 8 mismatch 8 CPU ms 2.01 expansions 26.5 attempts 284.375 reuse 0 snapshot 3165.188 depth 3
+three drop-moment {'impossible': 6, 'solved': 10} invalid 8 mismatch 8 CPU ms 1.902 expansions 26.375 attempts 287.25 reuse 0 snapshot 2777.312 depth 3
+three dynamic {'impossible': 9, 'solved': 7} invalid 0 mismatch 0 CPU ms 2.773 expansions 35.688 attempts 388.438 reuse 0 snapshot 3334.875 depth 3
+three flat {'impossible': 9, 'solved': 7} invalid 0 mismatch 0 CPU ms 5.039 expansions 34.75 attempts 385.25 reuse 0 snapshot 1704.438 depth 3
+three regression {'impossible': 9, 'solved': 7} invalid 0 mismatch 0 CPU ms 4.278 expansions 4.875 attempts 10.375 reuse 0 snapshot 577.125 depth 3
+three resume {'impossible': 9, 'solved': 7} invalid 0 mismatch 0 CPU ms 9.197 expansions 4.875 attempts 10.375 reuse 0 snapshot 577.125 depth 3
+three reuse {'impossible': 9, 'solved': 7} invalid 0 mismatch 0 CPU ms 5.313 expansions 4.875 attempts 10.375 reuse 46 snapshot 2842.875 depth 3
+first held-out alternate witness ['prepare', 'bypass']

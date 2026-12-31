@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "name": "component-mechanics-108",
+  "parent": "../c107/model.json",
+  "expression_pack": "mechanics.json",
+  "requirement_artifact": "requirement.json",
+  "component_adapter": "model.compile",
+  "agenda": "../f105/planner.py",
+  "binder": "model.AggregatingBinder",
+  "reference": "oracle.evaluate",
+  "scope": "unit sequential actions on supported independent rigid beams and immutable bounded forces"
+}

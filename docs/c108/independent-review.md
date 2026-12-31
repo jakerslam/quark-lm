@@ -4,7 +4,7 @@ I reviewed the component model, raw breadth-first oracle, regression, pilot runn
 
 ## What checked out
 
-For 2,000 deterministic four-bit systems I compared regression with exact depth-by-depth enumeration. The systems included arbitrary subsets of initial values, joint goals, cyclic transitions, actions with multiple writes, destructive interference and empty conditions. I interrupted each investigation after one expansion and continued in blocks of three, sharing a regression cache across systems. All statuses and minimum lengths agreed and all returned witnesses replayed. On eight two-component development worlds, regression also matched the raw oracle, with five solves and three scoped impossibilities.
+For 2,000 deterministic four-bit systems I compared regression with exact depth-by-depth enumeration. The systems included random initial values, joint goals, cyclic transitions, actions with multiple writes, destructive interference and empty conditions. I interrupted each investigation after one expansion and continued in blocks of three, sharing a regression cache across systems. All statuses and minimum lengths agreed and all returned witnesses replayed. On eight two-component development worlds, regression also matched the raw oracle, with five solves and three scoped impossibilities.
 
 Within the declared fragment, a useful final action must achieve at least one pending literal, preserve all untouched literals, and avoid contradicting another requested effect. Regression adds its preconditions simultaneously to the untouched conjunction. Alternative achievers belong to separate branches. Unit costs, deterministic constant writes and time-independent guards let a breadth-first agenda discard a repeated conjunction reached at greater depth. This is conventional goal regression. Reusing a transformation keyed by the goal, preconditions and effects is exact syntactic reuse over planner slots. A cache hit alone proves neither discovery nor transfer under a new variable binding.
 
@@ -97,4 +97,3 @@ check(((0,),))
 p=Problem((1,0),((0,0),(0,1),(1,1)),1,(Action('do',(),((1,1),)),))
 print('conflicting', Investigation(p).advance(3))
 ```
-
