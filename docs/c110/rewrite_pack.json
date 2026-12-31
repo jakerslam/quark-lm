@@ -1,0 +1,90 @@
+[
+  {
+    "id": "rw.distribute_mul_sub",
+    "provenance_class": "supplied_rewrite_rule",
+    "pattern": "a*(b - c)",
+    "replacement": "a*b - a*c",
+    "guard": "commutative_ring",
+    "direction": "bidir"
+  },
+  {
+    "id": "rw.distribute_sum_mul_sub",
+    "provenance_class": "supplied_rewrite_rule",
+    "pattern": "sum(F_i*(x_i - p))",
+    "replacement": "sum(F_i*x_i) - sum(F_i*p)",
+    "guard": "finite_sum_ring",
+    "direction": "bidir"
+  },
+  {
+    "id": "rw.factor_const_from_sum",
+    "provenance_class": "supplied_rewrite_rule",
+    "pattern": "sum(F_i*p)",
+    "replacement": "p*sum(F_i)",
+    "guard": "independent_of_index",
+    "direction": "bidir"
+  },
+  {
+    "id": "rw.factor_common_mul",
+    "provenance_class": "supplied_rewrite_rule",
+    "pattern": "a*(b + c) + a*d",
+    "replacement": "a*(b + c + d)",
+    "guard": "commutative_ring",
+    "direction": "bidir"
+  },
+  {
+    "id": "rw.sub_zero_move_rhs",
+    "provenance_class": "supplied_rewrite_rule",
+    "pattern": "A - B == 0",
+    "replacement": "A == B",
+    "guard": "additive_group",
+    "direction": "bidir"
+  },
+  {
+    "id": "rw.group_additive_terms",
+    "provenance_class": "supplied_rewrite_rule",
+    "pattern": "a + b - c - d",
+    "replacement": "(a + b) - (c + d)",
+    "guard": "additive_group",
+    "direction": "bidir"
+  },
+  {
+    "id": "rw.add_sub_cancel",
+    "provenance_class": "supplied_rewrite_rule",
+    "pattern": "(x + y) - y",
+    "replacement": "x",
+    "guard": "additive_group",
+    "direction": "fwd"
+  },
+  {
+    "id": "rw.substitute_eq",
+    "provenance_class": "supplied_rewrite_rule",
+    "pattern": "P = I*V, V = I*R",
+    "replacement": "P = I*I*R",
+    "guard": "exact_equality_scope",
+    "direction": "fwd"
+  },
+  {
+    "id": "rw.cancel_mul_factor",
+    "provenance_class": "supplied_rewrite_rule",
+    "pattern": "a*x == a*y -> x == y",
+    "replacement": "x == y",
+    "guard": "nonzero_factor",
+    "direction": "fwd"
+  },
+  {
+    "id": "rw.cancel_square",
+    "provenance_class": "supplied_rewrite_rule",
+    "pattern": "x**2 == y**2 -> x == y",
+    "replacement": "x == y",
+    "guard": "same_sign_domain",
+    "direction": "fwd"
+  },
+  {
+    "id": "rw.int_div_roundtrip",
+    "provenance_class": "supplied_rewrite_rule",
+    "pattern": "(x // k) * k -> x",
+    "replacement": "x",
+    "guard": "divisible_by_k",
+    "direction": "fwd"
+  }
+]

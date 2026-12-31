@@ -1,0 +1,418 @@
+[
+  {
+    "id": "alg.indexed_binding",
+    "version": 1,
+    "backend": "binder.py",
+    "implementation_kind": "python_reference",
+    "license": "repo-internal",
+    "inputs": [
+      "FactWorld",
+      "LawSpec",
+      "ObjectiveSpec"
+    ],
+    "outputs": [
+      "RoleBinding",
+      "VarSpec[]"
+    ],
+    "applicability": {
+      "all_true": [
+        "has_fact_graph"
+      ]
+    },
+    "guarantees": [
+      "typed_unit_direction_sound"
+    ],
+    "limitations": [
+      "finite_relations_only"
+    ],
+    "complexity_prior": "O(|V_local| + |E_local|)",
+    "dependencies": [],
+    "compositional_steps": [
+      "retrieve_local_subgraph",
+      "filter_by_unit_and_kind",
+      "unify_directed_edges",
+      "check_uniqueness"
+    ]
+  },
+  {
+    "id": "alg.symbolic_rewrite",
+    "version": 1,
+    "backend": "sympy+equiv.py",
+    "implementation_kind": "native_library",
+    "license": "BSD-3 (sympy 1.14.0)",
+    "inputs": [
+      "ExprAST",
+      "RewritePack",
+      "DomainGuards"
+    ],
+    "outputs": [
+      "EquivCertificate",
+      "RewrittenExpr"
+    ],
+    "applicability": {
+      "all_true": [
+        "all_finite_domains"
+      ]
+    },
+    "guarantees": [
+      "sympy_cross_verified",
+      "guard_checked"
+    ],
+    "limitations": [
+      "bounded_rewrite_depth"
+    ],
+    "complexity_prior": "O(b^d)",
+    "dependencies": [],
+    "compositional_steps": [
+      "match_rewrite_rule",
+      "verify_guard",
+      "apply_rewrite",
+      "sympy_verify_equiv"
+    ]
+  },
+  {
+    "id": "alg.constraint_propagation",
+    "version": 1,
+    "backend": "backends.py::propagate_ir",
+    "implementation_kind": "reused_repo_module",
+    "license": "repo-internal (C109 derivative)",
+    "inputs": [
+      "FormulatedModel"
+    ],
+    "outputs": [
+      "ReducedDomains",
+      "ContradictionOrActive"
+    ],
+    "applicability": {
+      "all_true": [
+        "all_finite_domains"
+      ],
+      "all_false": [
+        "has_transitions"
+      ]
+    },
+    "guarantees": [
+      "sound_interval_narrowing"
+    ],
+    "limitations": [
+      "incomplete_without_search"
+    ],
+    "complexity_prior": "O(pass * |C| * |D|)",
+    "dependencies": [],
+    "compositional_steps": [
+      "queue_constraints",
+      "narrow_intervals",
+      "prune_empty"
+    ]
+  },
+  {
+    "id": "alg.dependency_decomp",
+    "version": 1,
+    "backend": "networkx.connected_components",
+    "implementation_kind": "native_library",
+    "license": "BSD-3 (networkx 3.6.1)",
+    "inputs": [
+      "FormulatedModel"
+    ],
+    "outputs": [
+      "ComponentPartition[]"
+    ],
+    "applicability": {
+      "all_true": [
+        "all_finite_domains"
+      ],
+      "all_false": [
+        "has_transitions"
+      ],
+      "min_components": 2
+    },
+    "guarantees": [
+      "exact_separable_partition"
+    ],
+    "limitations": [
+      "no_gain_if_single_component"
+    ],
+    "complexity_prior": "O(|V| + |E|)",
+    "dependencies": [],
+    "compositional_steps": [
+      "build_primal_graph",
+      "connected_components",
+      "summarize_additive_budget"
+    ]
+  },
+  {
+    "id": "alg.dp_chain",
+    "version": 1,
+    "backend": "backends.py::solve_dp_chain",
+    "implementation_kind": "python_reference",
+    "license": "repo-internal",
+    "inputs": [
+      "FormulatedModel"
+    ],
+    "outputs": [
+      "ExactOptimalWitness"
+    ],
+    "applicability": {
+      "all_true": [
+        "all_finite_domains",
+        "is_chain",
+        "nonneg_costs"
+      ],
+      "all_false": [
+        "has_transitions",
+        "has_unknowns",
+        "has_routes"
+      ]
+    },
+    "guarantees": [
+      "exact_global_optimum_polytime"
+    ],
+    "limitations": [
+      "chain_pathwidth_1_only"
+    ],
+    "complexity_prior": "O(N * |D|^2)",
+    "dependencies": [
+      "alg.constraint_propagation"
+    ],
+    "compositional_steps": [
+      "order_chain_vars",
+      "forward_min_cost_dp",
+      "backtrack_argmin"
+    ]
+  },
+  {
+    "id": "alg.variable_elimination",
+    "version": 1,
+    "backend": "networkx+backends.py::solve_var_elim",
+    "implementation_kind": "native_library",
+    "license": "BSD-3 (networkx min-fill) + repo-internal",
+    "inputs": [
+      "FormulatedModel"
+    ],
+    "outputs": [
+      "ExactOptimalWitness"
+    ],
+    "applicability": {
+      "all_true": [
+        "all_finite_domains",
+        "nonneg_costs"
+      ],
+      "all_false": [
+        "has_transitions",
+        "has_unknowns",
+        "has_routes"
+      ],
+      "max_treewidth": 3,
+      "max_comp_vars": 32
+    },
+    "guarantees": [
+      "exact_global_optimum"
+    ],
+    "limitations": [
+      "exponential_in_treewidth"
+    ],
+    "complexity_prior": "O(N * |D|^(tw+1))",
+    "dependencies": [
+      "alg.dependency_decomp"
+    ],
+    "compositional_steps": [
+      "min_fill_order",
+      "build_factors",
+      "bucket_eliminate_min",
+      "backtrack"
+    ]
+  },
+  {
+    "id": "alg.highs_milp",
+    "version": 1,
+    "backend": "scipy.optimize.milp (HiGHS)",
+    "implementation_kind": "native_library",
+    "license": "BSD-3 (scipy 1.17.1) / MIT (HiGHS)",
+    "inputs": [
+      "FormulatedModel"
+    ],
+    "outputs": [
+      "ExactOptimalWitness"
+    ],
+    "applicability": {
+      "all_true": [
+        "all_finite_domains",
+        "is_linear_milp_ok",
+        "nonneg_costs"
+      ],
+      "all_false": [
+        "has_transitions",
+        "has_unknowns"
+      ]
+    },
+    "guarantees": [
+      "exact_global_milp_optimum"
+    ],
+    "limitations": [
+      "linear_integer_only",
+      "rejects_bilinear"
+    ],
+    "complexity_prior": "native C++ branch-and-cut",
+    "dependencies": [],
+    "compositional_steps": [
+      "encode_indicators",
+      "build_sparse_matrix",
+      "invoke_highs",
+      "decode_witness"
+    ]
+  },
+  {
+    "id": "alg.deferred_mrv",
+    "version": 1,
+    "backend": "backends.py::solve_factored_csp",
+    "implementation_kind": "reused_repo_module",
+    "license": "repo-internal (C109 derivative)",
+    "inputs": [
+      "FormulatedModel"
+    ],
+    "outputs": [
+      "ExactOptimalWitness"
+    ],
+    "applicability": {
+      "all_true": [
+        "all_finite_domains"
+      ],
+      "all_false": [
+        "has_transitions"
+      ]
+    },
+    "guarantees": [
+      "exact_within_node_budget",
+      "supports_bilinear_and_unknowns"
+    ],
+    "limitations": [
+      "exponential_worst_case_dense"
+    ],
+    "complexity_prior": "O(branch^N)",
+    "dependencies": [
+      "alg.constraint_propagation",
+      "alg.dependency_decomp"
+    ],
+    "compositional_steps": [
+      "propagate",
+      "select_mrv_var",
+      "branch_and_bound",
+      "verify_leaf"
+    ]
+  },
+  {
+    "id": "alg.state_space_search",
+    "version": 1,
+    "backend": "backends.py::solve_sequential_search (heapq Dijkstra)",
+    "implementation_kind": "python_reference",
+    "license": "repo-internal (inspired by docs/f105/planner.py semantics)",
+    "inputs": [
+      "FormulatedModel (with TransitionDef)"
+    ],
+    "outputs": [
+      "ActionTrace"
+    ],
+    "applicability": {
+      "all_true": [
+        "has_transitions",
+        "nonneg_costs"
+      ]
+    },
+    "guarantees": [
+      "exact_shortest_valid_action_trace"
+    ],
+    "limitations": [
+      "state_space_blowup_large_N"
+    ],
+    "complexity_prior": "O(|S| log |S|)",
+    "dependencies": [],
+    "compositional_steps": [
+      "dijkstra_agenda",
+      "apply_transitions",
+      "replay_safety"
+    ]
+  },
+  {
+    "id": "alg.goal_regression",
+    "version": 1,
+    "backend": "docs/c108/regression.py::Investigation",
+    "implementation_kind": "reused_repo_module",
+    "license": "repo-internal (pinned C108)",
+    "inputs": [
+      "TransitionGoal"
+    ],
+    "outputs": [
+      "ActionTrace"
+    ],
+    "applicability": {
+      "all_true": [
+        "has_transitions",
+        "nonneg_costs"
+      ]
+    },
+    "guarantees": [
+      "exact_unit_cost_regression"
+    ],
+    "limitations": [
+      "requires_finite_grounded_rules"
+    ],
+    "complexity_prior": "backward agenda",
+    "dependencies": []
+  },
+  {
+    "id": "alg.scoped_memo",
+    "version": 1,
+    "backend": "compose.py::ScopedMemo",
+    "implementation_kind": "python_reference",
+    "license": "repo-internal",
+    "inputs": [
+      "ImmutableSubproblemKey"
+    ],
+    "outputs": [
+      "CachedSubResult"
+    ],
+    "applicability": {
+      "all_true": [
+        "all_finite_domains"
+      ]
+    },
+    "guarantees": [
+      "exact_keyed_hit"
+    ],
+    "limitations": [
+      "stale_if_deps_omitted"
+    ],
+    "complexity_prior": "O(1) hit",
+    "dependencies": []
+  },
+  {
+    "id": "alg.dep_invalidation",
+    "version": 1,
+    "backend": "compose.py::DepCache",
+    "implementation_kind": "python_reference",
+    "license": "repo-internal",
+    "inputs": [
+      "DependencyHash",
+      "CacheTable"
+    ],
+    "outputs": [
+      "ValidSubset",
+      "InvalidatedKeys"
+    ],
+    "applicability": {
+      "all_true": [
+        "all_finite_domains"
+      ]
+    },
+    "guarantees": [
+      "zero_stale_reuse"
+    ],
+    "limitations": [
+      "conservative_on_shared_globals"
+    ],
+    "complexity_prior": "O(|affected_components|)",
+    "dependencies": [
+      "alg.scoped_memo"
+    ]
+  }
+]

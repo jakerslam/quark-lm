@@ -1,0 +1,437 @@
+[
+  {
+    "id": "law.weighted_balance.v1",
+    "version": 1,
+    "provenance_class": "supplied_domain_law",
+    "origin": "generalized static equilibrium sum_i w_i*(x_i - o) = 0",
+    "scope_kind": "container",
+    "op": "eq_sum_moment",
+    "roles": {
+      "origin": {
+        "arity": "scalar",
+        "unit": "m",
+        "allowed_kinds": [
+          "mutable_state",
+          "fixed_fact"
+        ],
+        "edge_from_scope": "has_origin",
+        "on_member": false
+      },
+      "weights": {
+        "arity": "vector",
+        "unit": "N",
+        "allowed_kinds": [
+          "fixed_fact",
+          "unknown_obs"
+        ],
+        "edge_to_scope": "member_of",
+        "on_member": true
+      },
+      "positions": {
+        "arity": "vector",
+        "unit": "m",
+        "allowed_kinds": [
+          "mutable_state",
+          "fixed_fact"
+        ],
+        "edge_to_scope": "member_of",
+        "on_member": true
+      }
+    },
+    "exactness": "exact",
+    "dependencies": [
+      "mechanics.signed_moment",
+      "collection.pair_sum"
+    ],
+    "evidence": [
+      {
+        "w": [
+          2,
+          2
+        ],
+        "x": [
+          -1,
+          1
+        ],
+        "o": 0,
+        "sat": true
+      },
+      {
+        "w": [
+          2,
+          1
+        ],
+        "x": [
+          -1,
+          1
+        ],
+        "o": 0,
+        "sat": false
+      }
+    ]
+  },
+  {
+    "id": "law.symmetric_clearance.v1",
+    "version": 1,
+    "provenance_class": "supplied_domain_law",
+    "origin": "symmetric magnitude bound |x - c| <= r",
+    "scope_kind": "element",
+    "op": "abs_le",
+    "roles": {
+      "coord": {
+        "arity": "scalar",
+        "unit": "m",
+        "allowed_kinds": [
+          "mutable_state"
+        ],
+        "on_member": false,
+        "on_scope": true
+      },
+      "bound": {
+        "arity": "scalar",
+        "unit": "m_bound",
+        "allowed_kinds": [
+          "fixed_fact"
+        ],
+        "on_member": false,
+        "on_scope": true
+      }
+    },
+    "exactness": "exact",
+    "dependencies": [
+      "math.abs_int",
+      "collection.within_bound"
+    ],
+    "evidence": [
+      {
+        "x": -2,
+        "r": 2,
+        "sat": true
+      },
+      {
+        "x": 3,
+        "r": 2,
+        "sat": false
+      }
+    ]
+  },
+  {
+    "id": "law.origin_distinct.v1",
+    "version": 1,
+    "provenance_class": "supplied_domain_law",
+    "origin": "pairwise exclusion between origin resources",
+    "scope_kind": "pair_container",
+    "op": "neq_var",
+    "roles": {
+      "a": {
+        "arity": "scalar",
+        "unit": "m",
+        "allowed_kinds": [
+          "mutable_state",
+          "fixed_fact"
+        ],
+        "edge_from_scope": "has_origin"
+      },
+      "b": {
+        "arity": "scalar",
+        "unit": "m",
+        "allowed_kinds": [
+          "mutable_state",
+          "fixed_fact"
+        ],
+        "edge_from_scope": "has_origin"
+      }
+    },
+    "trigger_edge": "exclusive_with",
+    "exactness": "exact",
+    "dependencies": [],
+    "evidence": [
+      {
+        "a": 0,
+        "b": 1,
+        "sat": true
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "sat": false
+      }
+    ]
+  },
+  {
+    "id": "law.origin_equal.v1",
+    "version": 1,
+    "provenance_class": "supplied_domain_law",
+    "origin": "shared rigid coupling between origins",
+    "scope_kind": "pair_container",
+    "op": "eq_var",
+    "roles": {
+      "a": {
+        "arity": "scalar",
+        "unit": "m",
+        "allowed_kinds": [
+          "mutable_state",
+          "fixed_fact"
+        ],
+        "edge_from_scope": "has_origin"
+      },
+      "b": {
+        "arity": "scalar",
+        "unit": "m",
+        "allowed_kinds": [
+          "mutable_state",
+          "fixed_fact"
+        ],
+        "edge_from_scope": "has_origin"
+      }
+    },
+    "trigger_edge": "coupled_with",
+    "exactness": "exact",
+    "dependencies": [],
+    "evidence": [
+      {
+        "a": 1,
+        "b": 1,
+        "sat": true
+      },
+      {
+        "a": 0,
+        "b": 1,
+        "sat": false
+      }
+    ]
+  },
+  {
+    "id": "law.linear_budget.v1",
+    "version": 1,
+    "provenance_class": "supplied_domain_law",
+    "origin": "additive resource / schedule / power budget sum_i w_i*v_i <= B",
+    "scope_kind": "container",
+    "op": "le_linear_sum",
+    "roles": {
+      "weights": {
+        "arity": "vector",
+        "unit": "rate",
+        "allowed_kinds": [
+          "fixed_fact"
+        ],
+        "edge_to_scope": "member_of",
+        "on_member": true
+      },
+      "amounts": {
+        "arity": "vector",
+        "unit": "qty",
+        "allowed_kinds": [
+          "mutable_state",
+          "fixed_fact"
+        ],
+        "edge_to_scope": "member_of",
+        "on_member": true
+      },
+      "cap": {
+        "arity": "scalar",
+        "unit": "cap",
+        "allowed_kinds": [
+          "fixed_fact"
+        ],
+        "on_scope": true
+      }
+    },
+    "exactness": "exact",
+    "dependencies": [
+      "collection.pair_sum"
+    ],
+    "evidence": [
+      {
+        "w": [
+          1,
+          2
+        ],
+        "a": [
+          1,
+          1
+        ],
+        "cap": 3,
+        "sat": true
+      },
+      {
+        "w": [
+          1,
+          2
+        ],
+        "a": [
+          2,
+          2
+        ],
+        "cap": 3,
+        "sat": false
+      }
+    ]
+  },
+  {
+    "id": "law.linear_conservation.v1",
+    "version": 1,
+    "provenance_class": "supplied_domain_law",
+    "origin": "generic node conservation (Kirchhoff KCL / flow balance): sum(in) == sum(out)",
+    "scope_kind": "container",
+    "op": "kcl_balance",
+    "roles": {
+      "inflows": {
+        "arity": "vector",
+        "unit": "A",
+        "allowed_kinds": [
+          "mutable_state",
+          "fixed_fact",
+          "unknown_obs"
+        ],
+        "edge_to_scope": "flows_into",
+        "on_member": true
+      },
+      "outflows": {
+        "arity": "vector",
+        "unit": "A",
+        "allowed_kinds": [
+          "mutable_state",
+          "fixed_fact",
+          "unknown_obs"
+        ],
+        "edge_to_scope": "flows_out_of",
+        "on_member": true
+      }
+    },
+    "exactness": "exact",
+    "dependencies": [
+      "collection.pair_sum"
+    ],
+    "evidence": [
+      {
+        "in": [
+          3,
+          2
+        ],
+        "out": [
+          5
+        ],
+        "sat": true
+      },
+      {
+        "in": [
+          3,
+          1
+        ],
+        "out": [
+          5
+        ],
+        "sat": false
+      }
+    ]
+  },
+  {
+    "id": "law.ohm_bilinear.v1",
+    "version": 1,
+    "provenance_class": "supplied_domain_law",
+    "origin": "Ohm law V = I * R (linear when R fixed, bilinear when both I and R vary!)",
+    "scope_kind": "element",
+    "op": "bilinear_eq",
+    "roles": {
+      "voltage": {
+        "arity": "scalar",
+        "unit": "V",
+        "allowed_kinds": [
+          "mutable_state",
+          "fixed_fact",
+          "derived"
+        ],
+        "on_scope": true
+      },
+      "current": {
+        "arity": "scalar",
+        "unit": "A",
+        "allowed_kinds": [
+          "mutable_state",
+          "fixed_fact",
+          "unknown_obs"
+        ],
+        "on_scope": true
+      },
+      "resistance": {
+        "arity": "scalar",
+        "unit": "ohm",
+        "allowed_kinds": [
+          "mutable_state",
+          "fixed_fact",
+          "unknown_obs"
+        ],
+        "on_scope": true
+      }
+    },
+    "exactness": "exact",
+    "dependencies": [],
+    "evidence": [
+      {
+        "V": 6,
+        "I": 2,
+        "R": 3,
+        "sat": true
+      },
+      {
+        "V": 5,
+        "I": 2,
+        "R": 3,
+        "sat": false
+      }
+    ]
+  },
+  {
+    "id": "law.kvl_sum.v1",
+    "version": 1,
+    "provenance_class": "supplied_domain_law",
+    "origin": "Kirchhoff voltage loop sum(V_drop) == V_source",
+    "scope_kind": "container",
+    "op": "eq_linear_sum",
+    "roles": {
+      "drops": {
+        "arity": "vector",
+        "unit": "V",
+        "allowed_kinds": [
+          "mutable_state",
+          "fixed_fact",
+          "derived"
+        ],
+        "edge_to_scope": "in_loop",
+        "on_member": true
+      },
+      "source": {
+        "arity": "scalar",
+        "unit": "V_src",
+        "allowed_kinds": [
+          "fixed_fact",
+          "mutable_state"
+        ],
+        "on_scope": true
+      }
+    },
+    "exactness": "exact",
+    "dependencies": [
+      "collection.pair_sum"
+    ],
+    "evidence": [
+      {
+        "drops": [
+          2,
+          4
+        ],
+        "src": 6,
+        "sat": true
+      },
+      {
+        "drops": [
+          2,
+          3
+        ],
+        "src": 6,
+        "sat": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "domain_id": "dc_circuits.v1",
+  "provenance_class": "supplied_domain_law",
+  "description": "Discrete DC resistive circuits: KCL node balance, KVL loop sum, Ohm V=I*R, power budget, unknown fault current.",
+  "units": {
+    "V": "volt",
+    "V_src": "source_volt",
+    "A": "ampere",
+    "ohm": "resistance",
+    "W": "watt"
+  },
+  "reused_laws": [
+    "law.linear_conservation.v1",
+    "law.ohm_bilinear.v1",
+    "law.kvl_sum.v1",
+    "law.linear_budget.v1"
+  ],
+  "reused_algorithms": [
+    "alg.indexed_binding",
+    "alg.symbolic_rewrite",
+    "alg.constraint_propagation",
+    "alg.dependency_decomp",
+    "alg.highs_milp",
+    "alg.variable_elimination",
+    "alg.deferred_mrv"
+  ],
+  "engine_edits_required": 0
+}
