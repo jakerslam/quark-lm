@@ -1,0 +1,32 @@
+load and verify model CPU ms 1.868793
+panel mode outcome binding attempts records executions expansions packet bytes load prepare search verify save total (ms)
+cold-small demand {'impossible': 20} 0 0 0 4 883.6 0.0 0.042 0.038 0.001 0.026 0.107
+cold-small eager {'impossible': 20} 25.4 14.45 32.25 9.6 2357.7 1.21 0.3 0.125 0.001 0.058 1.694
+cold-small eager-warm {'impossible': 20} 25.4 14.45 32.25 9.6 2357.7 0.0 0.316 0.125 0.001 0.05 0.492
+cold-small lazy {'impossible': 20} 4 3.25 7.25 9.6 1165.8 0.0 0.038 0.149 0.001 0.028 0.217
+cold-small lifted {'impossible': 20} 4 3.25 5 9.6 1587.05 0.0 0.042 0.16 0.001 0.035 0.238
+coupled demand {'solved': 20} 42.4 21.15 14.4 47.75 3609.4 0.0 0.09 0.603 0.133 0.068 0.895
+coupled eager {'solved': 20} 270 73.35 259.35 47.75 9537.4 1.296 2.271 0.839 0.048 0.149 4.603
+coupled eager-warm {'solved': 20} 270 73.35 259.35 47.75 9537.4 0.0 2.249 0.792 0.046 0.151 3.239
+coupled lazy {'solved': 20} 42.4 21.15 59.75 47.75 3367.35 0.0 0.077 1.023 0.108 0.063 1.272
+coupled lifted {'solved': 20} 42.4 21.15 14.4 47.75 5986.2 0.0 0.084 0.621 0.112 0.094 0.911
+dense demand {'solved': 20} 130 130 5.7 29 3431.8 0.001 0.257 0.736 0.094 0.055 1.144
+dense eager {'solved': 20} 1143 1143 1143 28 98835.6 1.253 14.487 4.561 0.134 1.727 22.161
+dense eager-warm {'solved': 20} 1143 1143 1143 28 98835.6 0.001 13.668 4.473 0.117 1.621 19.879
+dense lazy {'solved': 20} 130 130 130 29 3326.6 0.001 0.5 2.238 0.105 0.099 2.943
+dense lifted {'solved': 20} 130 130 5.7 29 14606.6 0.001 0.622 0.746 0.112 0.328 1.808
+normal demand {'solved': 4, 'impossible': 16} 250.9 114.45 32.4 123.9 7843.95 0.001 0.1 1.713 0.027 0.106 1.947
+normal eager {'solved': 4, 'impossible': 16} 419.1 201.4 486.7 123.9 23606.15 1.475 4.576 4.374 0.012 0.362 10.8
+normal eager-warm {'solved': 4, 'impossible': 16} 419.1 201.4 486.7 123.9 23606.15 0.0 3.907 4.61 0.016 0.367 8.9
+normal lazy {'solved': 4, 'impossible': 16} 250.9 114.45 269.9 123.9 7038.8 0.001 0.121 3.435 0.083 0.094 3.733
+normal lifted {'solved': 4, 'impossible': 16} 207.3 96 32.4 123.9 16604.45 0.001 0.109 1.89 0.031 0.307 2.338
+sparse demand {'solved': 4, 'impossible': 16} 682.9 202.45 37.5 303.9 19186.85 0.001 0.852 3.772 0.037 0.314 4.976
+sparse eager {'solved': 4, 'impossible': 16} 23482.3 15720.6 34533.1 303.9 1363844.45 1.362 256.578 45.886 0.306 30.872 335.004
+sparse eager-warm {'solved': 4, 'impossible': 16} 23482.3 15720.6 34533.1 303.9 1363844.45 0.002 273.313 49.799 0.269 33.566 356.95
+sparse lazy {'solved': 4, 'impossible': 16} 682.9 202.45 733.9 303.9 18500.95 0.001 1.376 8.912 0.029 0.284 10.602
+sparse lifted {'solved': 4, 'impossible': 16} 639.3 184 37.5 303.9 36519.65 0.001 1.58 3.667 0.041 0.615 5.903
+unknown demand {'unknown': 13, 'impossible': 7} 32.35 25 16.1 28.35 2184.7 0.001 0.058 0.479 0.001 0.039 0.578
+unknown eager {'unknown': 13, 'impossible': 7} 36 27.75 30 28.35 4199.6 1.212 0.449 0.313 0.001 0.084 2.057
+unknown eager-warm {'unknown': 13, 'impossible': 7} 36 27.75 30 28.35 4199.6 0.0 0.444 0.286 0.001 0.074 0.805
+unknown lazy {'unknown': 13, 'impossible': 7} 32.35 25 28.15 28.35 1913.1 0.0 0.082 0.569 0.001 0.034 0.686
+unknown lifted {'unknown': 13, 'impossible': 7} 32.35 25 16.1 28.35 4622.15 0.0 0.082 0.521 0.001 0.087 0.692

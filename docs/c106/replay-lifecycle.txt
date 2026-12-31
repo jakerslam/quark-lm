@@ -1,0 +1,3 @@
+one-time validated session ms 0.490794 package bytes 3634
+mean CPU ms {'cold': 5.30479, 'eager-index': 6.98372, 'export / verify restore': 0.58404, 'scope reuse / revision': 0.91068, 'warm': 2.97255}
+revision checks 48 retained keys 3938 invalidated keys 288 partial joins 48
