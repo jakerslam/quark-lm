@@ -1,0 +1,825 @@
+[
+  {
+    "id": "math.id_int",
+    "version": 1,
+    "status": "supplied_checked",
+    "provenance_class": "supplied_foundational",
+    "inputs": [
+      [
+        -64,
+        64
+      ]
+    ],
+    "input_units": [
+      "1"
+    ],
+    "output_type": "int",
+    "output_unit": "1",
+    "dependencies": [],
+    "body": [
+      "kernel",
+      "id",
+      [
+        "arg",
+        0
+      ]
+    ],
+    "evidence": [
+      [
+        [
+          3
+        ],
+        3
+      ],
+      [
+        [
+          -2
+        ],
+        -2
+      ],
+      [
+        [
+          0
+        ],
+        0
+      ]
+    ],
+    "verification": {
+      "method": "exhaustive_finite",
+      "checked_cases": 129,
+      "scope_complete": true
+    }
+  },
+  {
+    "id": "math.mul_pair",
+    "version": 1,
+    "status": "supplied_checked",
+    "provenance_class": "supplied_foundational",
+    "inputs": [
+      [
+        -32,
+        32
+      ],
+      [
+        -32,
+        32
+      ]
+    ],
+    "input_units": [
+      "1",
+      "1"
+    ],
+    "output_type": "int",
+    "output_unit": "1",
+    "dependencies": [],
+    "body": [
+      "kernel",
+      "mul",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "evidence": [
+      [
+        [
+          2,
+          3
+        ],
+        6
+      ],
+      [
+        [
+          -2,
+          4
+        ],
+        -8
+      ],
+      [
+        [
+          0,
+          5
+        ],
+        0
+      ]
+    ],
+    "verification": {
+      "method": "exhaustive_finite",
+      "checked_cases": 4225,
+      "scope_complete": true
+    }
+  },
+  {
+    "id": "math.abs_int",
+    "version": 1,
+    "status": "supplied_checked",
+    "provenance_class": "supplied_practical",
+    "inputs": [
+      [
+        -64,
+        64
+      ]
+    ],
+    "input_units": [
+      "m"
+    ],
+    "output_type": "int",
+    "output_unit": "m",
+    "dependencies": [],
+    "body": [
+      "if",
+      [
+        "kernel",
+        "le",
+        [
+          "literal",
+          0
+        ],
+        [
+          "arg",
+          0
+        ]
+      ],
+      [
+        "arg",
+        0
+      ],
+      [
+        "kernel",
+        "sub",
+        [
+          "literal",
+          0
+        ],
+        [
+          "arg",
+          0
+        ]
+      ]
+    ],
+    "evidence": [
+      [
+        [
+          -4
+        ],
+        4
+      ],
+      [
+        [
+          4
+        ],
+        4
+      ],
+      [
+        [
+          0
+        ],
+        0
+      ]
+    ],
+    "verification": {
+      "method": "exhaustive_finite",
+      "checked_cases": 129,
+      "scope_complete": true
+    }
+  },
+  {
+    "id": "law.affine_diff",
+    "version": 1,
+    "status": "supplied_checked",
+    "provenance_class": "supplied_domain_law",
+    "inputs": [
+      [
+        -16,
+        16
+      ],
+      [
+        -16,
+        16
+      ],
+      [
+        -16,
+        16
+      ]
+    ],
+    "input_units": [
+      "1",
+      "m",
+      "m"
+    ],
+    "output_type": "int",
+    "output_unit": "m",
+    "dependencies": [],
+    "body": [
+      "kernel",
+      "mul",
+      [
+        "arg",
+        0
+      ],
+      [
+        "kernel",
+        "sub",
+        [
+          "arg",
+          1
+        ],
+        [
+          "arg",
+          2
+        ]
+      ]
+    ],
+    "evidence": [
+      [
+        [
+          3,
+          5,
+          2
+        ],
+        9
+      ],
+      [
+        [
+          2,
+          -1,
+          1
+        ],
+        -4
+      ],
+      [
+        [
+          4,
+          2,
+          2
+        ],
+        0
+      ]
+    ],
+    "verification": {
+      "method": "finite_spot_check",
+      "checked_cases": 3,
+      "scope_complete": false
+    }
+  },
+  {
+    "id": "law.spatial_clearance",
+    "version": 1,
+    "status": "supplied_checked",
+    "provenance_class": "supplied_domain_law",
+    "inputs": [
+      [
+        -16,
+        16
+      ],
+      [
+        -16,
+        16
+      ],
+      [
+        0,
+        16
+      ]
+    ],
+    "input_units": [
+      "m",
+      "m",
+      "m"
+    ],
+    "output_type": "bool",
+    "output_unit": "bool",
+    "dependencies": [
+      "math.abs_int"
+    ],
+    "body": [
+      "kernel",
+      "le",
+      [
+        "call",
+        "math.abs_int",
+        [
+          "kernel",
+          "sub",
+          [
+            "arg",
+            0
+          ],
+          [
+            "arg",
+            1
+          ]
+        ]
+      ],
+      [
+        "arg",
+        2
+      ]
+    ],
+    "evidence": [
+      [
+        [
+          -2,
+          0,
+          2
+        ],
+        true
+      ],
+      [
+        [
+          3,
+          0,
+          2
+        ],
+        false
+      ],
+      [
+        [
+          1,
+          3,
+          2
+        ],
+        true
+      ]
+    ],
+    "verification": {
+      "method": "finite_spot_check",
+      "checked_cases": 3,
+      "scope_complete": false
+    }
+  },
+  {
+    "id": "law.signed_moment",
+    "version": 1,
+    "status": "supplied_checked",
+    "provenance_class": "supplied_domain_law",
+    "inputs": [
+      [
+        1,
+        16
+      ],
+      [
+        -16,
+        16
+      ],
+      [
+        -16,
+        16
+      ]
+    ],
+    "input_units": [
+      "N",
+      "m",
+      "m"
+    ],
+    "output_type": "int",
+    "output_unit": "N*m",
+    "dependencies": [],
+    "body": [
+      "kernel",
+      "mul",
+      [
+        "arg",
+        0
+      ],
+      [
+        "kernel",
+        "sub",
+        [
+          "arg",
+          1
+        ],
+        [
+          "arg",
+          2
+        ]
+      ]
+    ],
+    "evidence": [
+      [
+        [
+          3,
+          -2,
+          1
+        ],
+        -9
+      ],
+      [
+        [
+          4,
+          2,
+          -1
+        ],
+        12
+      ],
+      [
+        [
+          2,
+          1,
+          1
+        ],
+        0
+      ]
+    ],
+    "verification": {
+      "method": "finite_spot_check",
+      "checked_cases": 3,
+      "scope_complete": false
+    }
+  },
+  {
+    "id": "law.mech_equilibrium",
+    "version": 1,
+    "status": "supplied_checked",
+    "provenance_class": "supplied_domain_law",
+    "inputs": [
+      {
+        "vec": [
+          1,
+          16
+        ],
+        "len": [
+          1,
+          16
+        ]
+      },
+      {
+        "vec": [
+          -16,
+          16
+        ],
+        "len": [
+          1,
+          16
+        ]
+      },
+      [
+        -16,
+        16
+      ]
+    ],
+    "input_units": [
+      "vec[N]",
+      "vec[m]",
+      "m"
+    ],
+    "output_type": "bool",
+    "output_unit": "bool",
+    "dependencies": [
+      "law.signed_moment"
+    ],
+    "body": [
+      "kernel",
+      "eq",
+      [
+        "fold_add",
+        "law.signed_moment",
+        [
+          [
+            "arg",
+            0
+          ],
+          [
+            "arg",
+            1
+          ]
+        ],
+        [
+          [
+            "arg",
+            2
+          ]
+        ]
+      ],
+      [
+        "literal",
+        0
+      ]
+    ],
+    "evidence": [
+      [
+        [
+          [
+            2,
+            2
+          ],
+          [
+            -1,
+            1
+          ],
+          0
+        ],
+        true
+      ],
+      [
+        [
+          [
+            2,
+            1
+          ],
+          [
+            -1,
+            1
+          ],
+          0
+        ],
+        false
+      ],
+      [
+        [
+          [
+            3,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          1
+        ],
+        true
+      ]
+    ],
+    "verification": {
+      "method": "finite_spot_check",
+      "checked_cases": 3,
+      "scope_complete": false
+    }
+  },
+  {
+    "id": "law.additive_budget",
+    "version": 1,
+    "status": "supplied_checked",
+    "provenance_class": "supplied_domain_law",
+    "inputs": [
+      {
+        "vec": [
+          0,
+          32
+        ],
+        "len": [
+          1,
+          16
+        ]
+      },
+      {
+        "vec": [
+          0,
+          32
+        ],
+        "len": [
+          1,
+          16
+        ]
+      },
+      [
+        0,
+        128
+      ]
+    ],
+    "input_units": [
+      "vec[rate]",
+      "vec[qty]",
+      "cap"
+    ],
+    "output_type": "bool",
+    "output_unit": "bool",
+    "dependencies": [
+      "math.mul_pair"
+    ],
+    "body": [
+      "kernel",
+      "le",
+      [
+        "fold_add",
+        "math.mul_pair",
+        [
+          [
+            "arg",
+            0
+          ],
+          [
+            "arg",
+            1
+          ]
+        ],
+        []
+      ],
+      [
+        "arg",
+        2
+      ]
+    ],
+    "evidence": [
+      [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          3
+        ],
+        true
+      ],
+      [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          3
+        ],
+        false
+      ]
+    ],
+    "verification": {
+      "method": "finite_spot_check",
+      "checked_cases": 2,
+      "scope_complete": false
+    }
+  },
+  {
+    "id": "law.ohm_law",
+    "version": 1,
+    "status": "supplied_checked",
+    "provenance_class": "supplied_domain_law",
+    "inputs": [
+      [
+        0,
+        64
+      ],
+      [
+        0,
+        16
+      ],
+      [
+        0,
+        16
+      ]
+    ],
+    "input_units": [
+      "V",
+      "A",
+      "ohm"
+    ],
+    "output_type": "bool",
+    "output_unit": "bool",
+    "dependencies": [],
+    "body": [
+      "kernel",
+      "eq",
+      [
+        "arg",
+        0
+      ],
+      [
+        "kernel",
+        "mul",
+        [
+          "arg",
+          1
+        ],
+        [
+          "arg",
+          2
+        ]
+      ]
+    ],
+    "evidence": [
+      [
+        [
+          6,
+          2,
+          3
+        ],
+        true
+      ],
+      [
+        [
+          5,
+          2,
+          3
+        ],
+        false
+      ],
+      [
+        [
+          0,
+          4,
+          0
+        ],
+        true
+      ]
+    ],
+    "verification": {
+      "method": "finite_spot_check",
+      "checked_cases": 3,
+      "scope_complete": false
+    }
+  },
+  {
+    "id": "law.kcl_balance",
+    "version": 1,
+    "status": "supplied_checked",
+    "provenance_class": "supplied_domain_law",
+    "inputs": [
+      {
+        "vec": [
+          0,
+          64
+        ],
+        "len": [
+          1,
+          16
+        ]
+      },
+      {
+        "vec": [
+          0,
+          64
+        ],
+        "len": [
+          1,
+          16
+        ]
+      }
+    ],
+    "input_units": [
+      "vec[A]",
+      "vec[A]"
+    ],
+    "output_type": "bool",
+    "output_unit": "bool",
+    "dependencies": [
+      "math.id_int"
+    ],
+    "body": [
+      "kernel",
+      "eq",
+      [
+        "fold_add",
+        "math.id_int",
+        [
+          [
+            "arg",
+            0
+          ]
+        ],
+        []
+      ],
+      [
+        "fold_add",
+        "math.id_int",
+        [
+          [
+            "arg",
+            1
+          ]
+        ],
+        []
+      ]
+    ],
+    "evidence": [
+      [
+        [
+          [
+            3,
+            2
+          ],
+          [
+            5
+          ]
+        ],
+        true
+      ],
+      [
+        [
+          [
+            3,
+            1
+          ],
+          [
+            5
+          ]
+        ],
+        false
+      ]
+    ],
+    "verification": {
+      "method": "finite_spot_check",
+      "checked_cases": 2,
+      "scope_complete": false
+    }
+  }
+]
