@@ -1,0 +1,358 @@
+[
+  {
+    "id": "mechanics.signed_moment",
+    "version": 1,
+    "category": "mechanics",
+    "provenance": "reused verbatim from docs/c108/mechanics.json",
+    "status": "supplied_checked",
+    "scope": "Vertical positive N (1..4) and signed position in dm (-2..2), pivot (-1..1)",
+    "inputs": [
+      [
+        1,
+        4
+      ],
+      [
+        -2,
+        2
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "dependencies": [],
+    "body": [
+      "kernel",
+      "mul",
+      [
+        "arg",
+        0
+      ],
+      [
+        "kernel",
+        "sub",
+        [
+          "arg",
+          1
+        ],
+        [
+          "arg",
+          2
+        ]
+      ]
+    ],
+    "evidence": [
+      [
+        [
+          3,
+          -2,
+          1
+        ],
+        -9
+      ],
+      [
+        [
+          4,
+          2,
+          -1
+        ],
+        12
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": "mechanics.torque_expanded_term",
+    "version": 1,
+    "category": "mechanics",
+    "provenance": "supplied algebraic identity F*x (paired with F*p for sum F*x = p*sum F)",
+    "status": "supplied_checked",
+    "scope": "Vertical positive N (1..8) and signed position in dm (-4..4)",
+    "inputs": [
+      [
+        1,
+        8
+      ],
+      [
+        -4,
+        4
+      ]
+    ],
+    "dependencies": [],
+    "body": [
+      "kernel",
+      "mul",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "evidence": [
+      [
+        [
+          3,
+          -2
+        ],
+        -6
+      ],
+      [
+        [
+          4,
+          3
+        ],
+        12
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": "collection.pair_sum",
+    "version": 1,
+    "category": "collection",
+    "provenance": "generic binary fold reusable across mechanics, scheduling, budgets",
+    "status": "supplied_checked",
+    "scope": "Two signed bounded integers (-64..64)",
+    "inputs": [
+      [
+        -64,
+        64
+      ],
+      [
+        -64,
+        64
+      ]
+    ],
+    "dependencies": [],
+    "body": [
+      "kernel",
+      "add",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "evidence": [
+      [
+        [
+          -9,
+          12
+        ],
+        3
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        0
+      ],
+      [
+        [
+          -4,
+          -5
+        ],
+        -9
+      ]
+    ]
+  },
+  {
+    "id": "math.sq_int",
+    "version": 1,
+    "category": "math",
+    "provenance": "noninvertible quadratic kernel for Cycle 109 multi-preimage tests",
+    "status": "supplied_checked",
+    "scope": "Signed integer (-8..8)",
+    "inputs": [
+      [
+        -8,
+        8
+      ]
+    ],
+    "dependencies": [],
+    "body": [
+      "kernel",
+      "mul",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        0
+      ]
+    ],
+    "evidence": [
+      [
+        [
+          -2
+        ],
+        4
+      ],
+      [
+        [
+          2
+        ],
+        4
+      ],
+      [
+        [
+          0
+        ],
+        0
+      ],
+      [
+        [
+          -3
+        ],
+        9
+      ]
+    ]
+  },
+  {
+    "id": "math.abs_int",
+    "version": 1,
+    "category": "math",
+    "provenance": "noninvertible absolute-value kernel (clearance, distance, slack)",
+    "status": "supplied_checked",
+    "scope": "Signed integer (-8..8)",
+    "inputs": [
+      [
+        -8,
+        8
+      ]
+    ],
+    "dependencies": [],
+    "body": [
+      "if",
+      [
+        "kernel",
+        "le",
+        [
+          "literal",
+          0
+        ],
+        [
+          "arg",
+          0
+        ]
+      ],
+      [
+        "arg",
+        0
+      ],
+      [
+        "kernel",
+        "sub",
+        [
+          "literal",
+          0
+        ],
+        [
+          "arg",
+          0
+        ]
+      ]
+    ],
+    "evidence": [
+      [
+        [
+          -3
+        ],
+        3
+      ],
+      [
+        [
+          3
+        ],
+        3
+      ],
+      [
+        [
+          0
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": "collection.within_bound",
+    "version": 1,
+    "category": "collection",
+    "provenance": "generic inclusive bound check reusable across clearance, deadline, resource budgets",
+    "status": "supplied_checked",
+    "scope": "Value and symmetric positive bound (-64..64, 0..64)",
+    "inputs": [
+      [
+        -64,
+        64
+      ],
+      [
+        0,
+        64
+      ]
+    ],
+    "dependencies": [
+      "math.abs_int"
+    ],
+    "body": [
+      "kernel",
+      "le",
+      [
+        "call",
+        "math.abs_int",
+        [
+          "arg",
+          0
+        ]
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "evidence": [
+      [
+        [
+          -2,
+          2
+        ],
+        true
+      ],
+      [
+        [
+          3,
+          2
+        ],
+        false
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        true
+      ]
+    ]
+  }
+]

@@ -1,0 +1,205 @@
+[
+  {
+    "id": "requirements.linear_balance.v1",
+    "version": 1,
+    "kind": "factored_constraint_template",
+    "origin": "derived from mechanics assembly equilibrium sum_i F_i*(x_i - p) = 0",
+    "scope": "finite integer weights > 0, positions x_i, reference origin p; exact equality",
+    "dependencies": [
+      "mechanics.signed_moment",
+      "collection.pair_sum"
+    ],
+    "roles": [
+      "weights",
+      "positions",
+      "origin"
+    ],
+    "template": {
+      "op": "eq_sum_weighted_diff",
+      "rhs": 0
+    },
+    "exactness": "exact",
+    "invalidating_conditions": [
+      "weight<=0",
+      "unbounded_domain",
+      "non_linear_term"
+    ],
+    "evidence": [
+      {
+        "weights": [
+          2,
+          2
+        ],
+        "positions": [
+          -1,
+          1
+        ],
+        "origin": 0,
+        "sat": true
+      },
+      {
+        "weights": [
+          2,
+          1
+        ],
+        "positions": [
+          -1,
+          1
+        ],
+        "origin": 0,
+        "sat": false
+      }
+    ]
+  },
+  {
+    "id": "requirements.symmetric_bound.v1",
+    "version": 1,
+    "kind": "factored_constraint_template",
+    "origin": "derived from mechanics clearance |x| < c",
+    "scope": "single integer variable, center c0, half-width r >= 0; exact domain restriction",
+    "dependencies": [
+      "math.abs_int",
+      "collection.within_bound"
+    ],
+    "roles": [
+      "var",
+      "center",
+      "radius"
+    ],
+    "template": {
+      "op": "abs_le"
+    },
+    "exactness": "exact",
+    "invalidating_conditions": [
+      "r<0",
+      "non_integer_domain"
+    ],
+    "evidence": [
+      {
+        "var": -2,
+        "center": 0,
+        "radius": 2,
+        "sat": true
+      },
+      {
+        "var": 3,
+        "center": 0,
+        "radius": 2,
+        "sat": false
+      }
+    ]
+  },
+  {
+    "id": "requirements.additive_budget.v1",
+    "version": 1,
+    "kind": "factored_constraint_template",
+    "origin": "derived from multi-assembly move-count deadline sum_i cost_i <= L",
+    "scope": "non-negative additive per-item costs, integer cap L >= 0; exact when terms disjoint",
+    "dependencies": [
+      "collection.pair_sum"
+    ],
+    "roles": [
+      "costs",
+      "budget"
+    ],
+    "template": {
+      "op": "le_sum"
+    },
+    "exactness": "exact",
+    "invalidating_conditions": [
+      "negative_cost",
+      "non_additive_coupling"
+    ],
+    "evidence": [
+      {
+        "costs": [
+          1,
+          2
+        ],
+        "budget": 3,
+        "sat": true
+      },
+      {
+        "costs": [
+          2,
+          2
+        ],
+        "budget": 3,
+        "sat": false
+      }
+    ]
+  },
+  {
+    "id": "requirements.independence_split.v1",
+    "version": 1,
+    "kind": "decomposition_rule",
+    "origin": "bipartite free-variable / active-constraint incidence",
+    "scope": "connected components with zero shared free variables; additive global budget summarized",
+    "dependencies": [
+      "requirements.additive_budget.v1"
+    ],
+    "roles": [
+      "free_vars",
+      "constraints",
+      "additive_budget"
+    ],
+    "template": {
+      "op": "connected_components"
+    },
+    "exactness": "exact",
+    "invalidating_conditions": [
+      "shared_free_variable",
+      "non_additive_coupling"
+    ],
+    "evidence": [
+      {
+        "shared": false,
+        "valid_split": true
+      },
+      {
+        "shared": true,
+        "valid_split": false
+      }
+    ]
+  },
+  {
+    "id": "requirements.moment_equiv_cert.v1",
+    "version": 1,
+    "kind": "equivalence_certificate",
+    "origin": "supplied distributive identity sum F_i*(x_i - p) == sum F_i*x_i - p*sum F_i",
+    "scope": "finite integer forces F_i, positions x_i, pivot p; verified across evidence tuples",
+    "dependencies": [
+      "mechanics.signed_moment",
+      "mechanics.torque_expanded_term"
+    ],
+    "roles": [
+      "forces",
+      "positions",
+      "pivot"
+    ],
+    "template": {
+      "from": "eq_sum_moment",
+      "to": "eq_sum_weighted"
+    },
+    "exactness": "exact",
+    "invalidating_conditions": [
+      "non_distributive_law",
+      "unknown_force_sign_flip"
+    ],
+    "evidence": [
+      {
+        "forces": [
+          3,
+          2
+        ],
+        "positions": [
+          -1,
+          3
+        ],
+        "pivot": 1,
+        "lhs_diff": 0,
+        "lhs_exp": 0
+      }
+    ]
+  }
+]
