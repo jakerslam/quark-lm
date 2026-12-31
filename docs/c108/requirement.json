@@ -1,0 +1,22 @@
+{
+  "id": "requirements.unit_setter.v1",
+  "format": 1,
+  "origin": "derived from mechanical bypass transition",
+  "scope": "single effect, single Boolean precondition on distinct slot and exact one-literal goal; unit untimed",
+  "dependencies": [
+    "constant-write",
+    "conjunctive-equality",
+    "unit-cost"
+  ],
+  "roles": [
+    "requires",
+    "writes"
+  ],
+  "result": "requires",
+  "evidence": [
+    [
+      6,
+      1
+    ]
+  ]
+}

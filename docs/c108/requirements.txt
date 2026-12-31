@@ -1,0 +1,3 @@
+transfer 192 Boolean states and 16 renamed scheduling objectives verified, exact plan parity
+missing observation ['a'] field force ('unknown', None, []) complete-world oracle [('solved', 2), ('solved', 2), ('solved', 3), ('solved', 3)]
+individually possible joint impossible; contradiction preserved
