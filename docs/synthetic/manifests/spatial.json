@@ -1,0 +1,20 @@
+{
+  "name": "spatial",
+  "format": 1,
+  "packs": [
+    "math",
+    "spatial"
+  ],
+  "concepts": [
+    "spatial.fit"
+  ],
+  "optional": [],
+  "assumptions": [
+    "positive integer action durations",
+    "finite states",
+    "sequential actions"
+  ],
+  "runtime": "Foundations 105 planner and synthetic library interpreter",
+  "verification": "docs/c105/domain_oracle.py",
+  "limitations": "Directed route table with discrete orientation and static openings"
+}

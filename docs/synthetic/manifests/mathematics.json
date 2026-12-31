@@ -1,0 +1,22 @@
+{
+  "name": "mathematics",
+  "format": 1,
+  "packs": [
+    "math"
+  ],
+  "concepts": [
+    "math.affine",
+    "math.sub",
+    "math.le",
+    "math.eq"
+  ],
+  "optional": [],
+  "assumptions": [
+    "positive integer action durations",
+    "finite states",
+    "sequential actions"
+  ],
+  "runtime": "Foundations 105 planner and synthetic library interpreter",
+  "verification": "docs/c105/domain_oracle.py",
+  "limitations": "Finite integer relation and synthesis fixtures"
+}

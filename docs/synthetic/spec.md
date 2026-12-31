@@ -1,0 +1,11 @@
+# Initial portable knowledge specification
+
+The persistent source is the JSON definition in its versioned pack. Model manifests select stable IDs and compute dependency closure. The planner consumes local executable results through a grounder. Materialized transitions are derived for each problem. No additional persistent copy of a definition lives in a model manifest. Classification names do not determine execution and no coordinate layout is required.
+
+A record holds a stable ID, schema version, category, declared finite integer input bounds, an executable expression, dependencies, scope, finite check cases, provenance and evidence status. Expressions may use positional arguments, typed literals, guarded branching, known kernel operations and explicit calls to other identities. The allowlist has five scalar operations. No arbitrary code is accepted. Calls outside declared bounds fail. Verification status supplied_checked indicates a researcher-supplied definition that passed finite examples. It grants neither a proof outside the declared scope nor a claim of autonomous acquisition.
+
+Export collects the transitive closure. Import stages the full incoming bundle, checks collisions, dependencies, expression arities and cycles, then runs every fixture before swapping the authority. Exact duplicates are idempotent. Conflicts, missing dependencies, failed fixtures and cycles leave the prior catalog intact. A revision uses a new versioned bundle and downstream rebuilding. The first implementation rejects conflicting same-ID records rather than attempting equivalence or merging provenance. It does not admit unverified hypotheses into the executable catalog.
+
+The initial operational body is already a decomposition. Stable IDs let future versions attach a verified equivalent lower-level form without renaming call sites. An authority-changing revision still requires an explicit version and dependent recheck. Alternative executable bodies and proof repair are future compatibility work. Foundations 105 separately demonstrated surface lookup with certified fallback. [Prior resolution check](../f105/representation.py)
+
+Persistent packs are experimental, scoped to these manifests. Production token persistence remains a separate executable system. A future importer should validate compatible types and scopes before translating any record.

@@ -1,0 +1,12 @@
+{
+  "cross_model_checks": 1024,
+  "rejected": [
+    "conflict",
+    "missing dependency",
+    "fixture mismatch",
+    "cycle",
+    "outside scope"
+  ],
+  "portable_bytes": 1734,
+  "import_and_verify_ns": 32489000
+}

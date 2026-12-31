@@ -1,0 +1,176 @@
+[
+  {
+    "id": "spatial.width",
+    "version": 1,
+    "category": "spatial",
+    "scope": "Axis-aligned width under either of two orientations",
+    "inputs": [
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "body": [
+      "if",
+      [
+        "call",
+        "math.eq",
+        [
+          "arg",
+          2
+        ],
+        [
+          "literal",
+          0
+        ]
+      ],
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [
+      "math.eq"
+    ],
+    "evidence": [
+      [
+        [
+          2,
+          4,
+          0
+        ],
+        2
+      ],
+      [
+        [
+          2,
+          4,
+          1
+        ],
+        4
+      ],
+      [
+        [
+          8,
+          1,
+          0
+        ],
+        8
+      ],
+      [
+        [
+          8,
+          1,
+          1
+        ],
+        1
+      ]
+    ],
+    "status": "supplied_checked",
+    "provenance": "researcher-supplied operational definition"
+  },
+  {
+    "id": "spatial.fit",
+    "version": 1,
+    "category": "spatial",
+    "scope": "Static clearance model, in-place turns assumed",
+    "inputs": [
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        8
+      ]
+    ],
+    "body": [
+      "call",
+      "math.le",
+      [
+        "call",
+        "spatial.width",
+        [
+          "arg",
+          0
+        ],
+        [
+          "arg",
+          1
+        ],
+        [
+          "arg",
+          2
+        ]
+      ],
+      [
+        "arg",
+        3
+      ]
+    ],
+    "dependencies": [
+      "math.le",
+      "spatial.width"
+    ],
+    "evidence": [
+      [
+        [
+          2,
+          4,
+          0,
+          3
+        ],
+        true
+      ],
+      [
+        [
+          2,
+          4,
+          1,
+          3
+        ],
+        false
+      ],
+      [
+        [
+          1,
+          8,
+          1,
+          8
+        ],
+        true
+      ],
+      [
+        [
+          8,
+          1,
+          0,
+          7
+        ],
+        false
+      ]
+    ],
+    "status": "supplied_checked",
+    "provenance": "researcher-supplied operational definition"
+  }
+]
