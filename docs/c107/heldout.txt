@@ -1,0 +1,7 @@
+validated cold load ms 10.390125
+allocation including traces, 1 example per arm
+static (52704, 77139)
+demand (53400, 83723)
+projected (52736, 108611)
+conventional (53800, 128499)
+join (31000, 53811)

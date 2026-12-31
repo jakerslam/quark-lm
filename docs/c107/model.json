@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "name": "dynamic-reference",
+  "parent": "b4f54bff04889ab49c9ef29be4bfd3562d8b82fc",
+  "imports": ["../f107/model.json", "dynamic.json"],
+  "loader": "pack.load",
+  "agenda": "../f105/planner.py",
+  "relationships": "worlds.schema",
+  "activation": "engine.Binder",
+  "verification": "oracle.solve",
+  "scope": "Finite explicit slots, immutable fixture facts during search, unit-duration actions, rigid ideal lever"
+}

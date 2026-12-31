@@ -1,0 +1,38 @@
+clearance conventional {'impossible': 9, 'solved': 15} oracle differences 0 invalid 0 mean CPU ms 0.4746 mean evaluated 12.17 mean bytes 771.5
+clearance demand {'impossible': 9, 'solved': 15} oracle differences 0 invalid 0 mean CPU ms 0.5118 mean evaluated 12.17 mean bytes 584.6
+clearance frozen {'impossible': 9, 'solved': 15} oracle differences 0 invalid 0 mean CPU ms 0.5801 mean evaluated 12.17 mean bytes 584.6
+clearance join {'impossible': 9, 'solved': 15} oracle differences 0 invalid 0 mean CPU ms 0.2705 mean evaluated 5.04 mean bytes 777.0
+clearance projected {'impossible': 9, 'solved': 15} oracle differences 0 invalid 0 mean CPU ms 0.4309 mean evaluated 9.33 mean bytes 821.8
+clearance static {'impossible': 9, 'solved': 15} oracle differences 0 invalid 0 mean CPU ms 0.6441 mean evaluated 18 mean bytes 743.9
+closed conventional {'impossible': 24} oracle differences 0 invalid 0 mean CPU ms 2.1592 mean evaluated 78 mean bytes 2466.5
+closed demand {'impossible': 24} oracle differences 0 invalid 0 mean CPU ms 2.1669 mean evaluated 78 mean bytes 1043.2
+closed frozen {'impossible': 24} oracle differences 0 invalid 0 mean CPU ms 2.135 mean evaluated 78 mean bytes 1017.2
+closed join {'impossible': 24} oracle differences 0 invalid 0 mean CPU ms 1.012 mean evaluated 15.75 mean bytes 1514
+closed projected {'impossible': 24} oracle differences 0 invalid 0 mean CPU ms 1.7933 mean evaluated 29.25 mean bytes 1703.8
+closed static {'impossible': 24} oracle differences 0 invalid 0 mean CPU ms 2.7709 mean evaluated 54 mean bytes 1309.6
+coupled conventional {'solved': 11, 'impossible': 13} oracle differences 0 invalid 0 mean CPU ms 8.1947 mean evaluated 295.17 mean bytes 5721
+coupled demand {'solved': 11, 'impossible': 13} oracle differences 0 invalid 0 mean CPU ms 8.3512 mean evaluated 295.17 mean bytes 1874.7
+coupled frozen {'solved': 4, 'impossible': 20} oracle differences 7 invalid 0 mean CPU ms 8.6774 mean evaluated 303.42 mean bytes 1839.6
+coupled join {'solved': 11, 'impossible': 13} oracle differences 0 invalid 0 mean CPU ms 1.7351 mean evaluated 21.58 mean bytes 2653.3
+coupled projected {'solved': 11, 'impossible': 13} oracle differences 0 invalid 0 mean CPU ms 4.1228 mean evaluated 64.17 mean bytes 3321.7
+coupled revision {'impossible': 11, 'solved': 13} oracle differences 0 invalid 0 mean CPU ms 4.0901 mean evaluated 61.83 mean bytes 3289.2
+coupled static {'solved': 11, 'impossible': 13} oracle differences 0 invalid 0 mean CPU ms 6.3211 mean evaluated 112 mean bytes 2340.7
+lever conventional {'impossible': 16, 'solved': 8} oracle differences 0 invalid 0 mean CPU ms 2.1287 mean evaluated 74.33 mean bytes 2511.6
+lever demand {'impossible': 16, 'solved': 8} oracle differences 0 invalid 0 mean CPU ms 2.1446 mean evaluated 74.33 mean bytes 1059.0
+lever frozen {'impossible': 23, 'solved': 1} oracle differences 7 invalid 0 mean CPU ms 2.4741 mean evaluated 77.33 mean bytes 1024.8
+lever join {'impossible': 16, 'solved': 8} oracle differences 0 invalid 0 mean CPU ms 0.9679 mean evaluated 15.29 mean bytes 1551.0
+lever projected {'impossible': 16, 'solved': 8} oracle differences 0 invalid 0 mean CPU ms 1.7062 mean evaluated 28.33 mean bytes 1735.9
+lever static {'impossible': 16, 'solved': 8} oracle differences 0 invalid 0 mean CPU ms 2.8807 mean evaluated 54 mean bytes 1373.2
+unknown conventional {'impossible': 16, 'unknown': 8} oracle differences 0 invalid 0 mean CPU ms 2.4586 mean evaluated 78 mean bytes 2488.5
+unknown demand {'impossible': 16, 'unknown': 8} oracle differences 0 invalid 0 mean CPU ms 2.4175 mean evaluated 78 mean bytes 1033.5
+unknown frozen {'impossible': 23, 'unknown': 1} oracle differences 7 invalid 0 mean CPU ms 2.1792 mean evaluated 78 mean bytes 1007.5
+unknown join {'impossible': 16, 'unknown': 8} oracle differences 0 invalid 0 mean CPU ms 1.0772 mean evaluated 15.75 mean bytes 1525.4
+unknown projected {'impossible': 16, 'unknown': 8} oracle differences 0 invalid 0 mean CPU ms 1.7384 mean evaluated 29.25 mean bytes 1707.6
+unknown static {'impossible': 16, 'unknown': 8} oracle differences 0 invalid 0 mean CPU ms 2.9479 mean evaluated 54 mean bytes 1345.8
+inverse configurations found 14 of 24
+revisions Counter({('impossible', 'solved'): 8, ('solved', 'impossible'): 6, ('solved', 'solved'): 5, ('impossible', 'impossible'): 5}) invalid old witnesses 11
+reviewer 0 ['solved', 5, ['pivot/3', 'clear', 'move/0', 'move/1', 'move/2']]
+reviewer 1 ['impossible', None, []]
+reviewer 2 ['unknown', None, []]
+reviewer 3 ['solved', 3, ['pivot/3', 'move/0', 'move/3']]
+three malformed rule controls rejected

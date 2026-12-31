@@ -1,0 +1,2 @@
+Portable closure round trip and 24/24 coupled witnesses matched after restore.
+Foundations 107 replay matched all 1,840 records excluding timing.
