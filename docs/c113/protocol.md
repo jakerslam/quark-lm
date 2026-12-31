@@ -9,7 +9,7 @@
 |---|---|
 | `C1` | Exact compiled vs interpreted parity across all supported Cycle 111/112 ASTs & adversarial edge cases (strict `int`/`bool`, negative/zero, `if`, `fold_add`, scope errors). |
 | `C2` | Zero stale compiled artifacts after constituent/equivalent/incompatible `revise()` or `delete()`. |
-| `C3` | Zero invalid authoritative proof reuse (all 8 adversarial scope-violation cases rejected!). |
+| `C3` | Zero invalid authoritative proof reuse (all 9 adversarial scope-violation cases rejected!). |
 | `C4` | Zero invalid concept promotions (`scope_complete=True` required for authoritative constructed/app records). |
 | `C5` | Zero unsafe invariant-based exclusions across all interference Siege families (`equiv.*` & valid foundations preserved!). |
 | `C6` | Zero unsupported applicability certifications. |
