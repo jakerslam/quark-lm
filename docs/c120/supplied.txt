@@ -1,0 +1,4 @@
+{'overlap rows': 0, 'replayed': 1248, 'labels': 1728}
+parallel-energy 96 1925000 162000 338
+load-fit 96 982000 8000 136
+reservoir-deadline 96 1750000 10000 271
