@@ -1,0 +1,126 @@
+{
+  "facts": {
+    "world": [
+      "state_problem",
+      {
+        "bounds": {
+          "position": [
+            0,
+            2
+          ],
+          "charge": [
+            0,
+            4
+          ]
+        },
+        "initial": {
+          "position": 0,
+          "charge": 2
+        },
+        "goal": [
+          [
+            "position",
+            "eq",
+            2
+          ]
+        ],
+        "deadline": 20,
+        "actions": [
+          {
+            "id": "to station",
+            "duration": 4,
+            "guards": [
+              [
+                "position",
+                "eq",
+                0
+              ]
+            ],
+            "effects": [
+              [
+                "position",
+                "set",
+                1
+              ],
+              [
+                "charge",
+                "add",
+                -2
+              ]
+            ]
+          },
+          {
+            "id": "charge",
+            "duration": 2,
+            "guards": [
+              [
+                "position",
+                "eq",
+                1
+              ],
+              [
+                "charge",
+                "eq",
+                0
+              ]
+            ],
+            "effects": [
+              [
+                "charge",
+                "set",
+                4
+              ]
+            ],
+            "earliest": 8,
+            "latest_finish": 13
+          },
+          {
+            "id": "depart",
+            "duration": 1,
+            "guards": [
+              [
+                "position",
+                "eq",
+                1
+              ],
+              [
+                "charge",
+                "ge",
+                4
+              ]
+            ],
+            "effects": [
+              [
+                "position",
+                "set",
+                2
+              ],
+              [
+                "charge",
+                "add",
+                -4
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "limit": [
+      "index",
+      10000
+    ]
+  },
+  "steps": [
+    {
+      "out": "solution",
+      "concept": "algorithms.guarded_plan",
+      "in": [
+        "world",
+        "limit"
+      ]
+    }
+  ],
+  "goals": [
+    "solution"
+  ]
+}

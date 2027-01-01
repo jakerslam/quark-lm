@@ -1,4 +1,4 @@
-"""Finite guarded transitions with exact-state uniform-cost search."""
+"""Finite guarded transitions with free waiting and exact-state uniform-cost search."""
 
 from collections import defaultdict
 from heapq import heappop, heappush
@@ -39,9 +39,11 @@ def compile_problem(problem):
         return tuple(result)
 
     actions = {}
+    timed = False
+    windows = {"earliest", "latest_start", "latest_finish"}
     for action in problem["actions"]:
         fields = {"id", "duration", "guards", "effects"}
-        if not fields <= action.keys() <= fields | {"enabled"}:
+        if not fields <= action.keys() <= fields | {"enabled"} | windows:
             raise ValueError("unsupported or missing action fields")
         name = action["id"]
         dt = action["duration"]
@@ -60,7 +62,14 @@ def compile_problem(problem):
             ):
                 raise ValueError("invalid simultaneous effect")
             effects[slots[key]] = op, x
-        actions[name] = (dt, enabled, guards(action["guards"]), effects)
+        supplied = windows & action.keys()
+        if any(not integer(action[k]) or action[k] < 0 for k in supplied):
+            raise ValueError("time restrictions must be nonnegative integers")
+        timed |= bool(supplied)
+        actions[name] = (
+            dt, enabled, guards(action["guards"]), effects,
+            action.get("earliest", 0), action.get("latest_start"), action.get("latest_finish")
+        )
     cap = problem["deadline"]
     if not integer(cap) or cap < 0:
         raise ValueError("deadline must be a nonnegative integer")
@@ -71,6 +80,7 @@ def compile_problem(problem):
         guards(problem["goal"]),
         actions,
         cap,
+        timed,
     )
 
 
@@ -79,10 +89,10 @@ def holds(state, conditions):
 
 
 def search(compiled, optimistic, limit, metrics=None, *, histories=False):
-    keys, bounds, initial, goal, actions, deadline = compiled
+    keys, bounds, initial, goal, actions, deadline, timed = compiled
     postings = defaultdict(list)
     residual = []
-    for name, (duration, enabled, conditions, effects) in actions.items():
+    for name, (_, enabled, conditions, _, _, _, _) in actions.items():
         if not (enabled is True or enabled is None and optimistic):
             continue
         anchor = next(((i, x) for i, op, x in conditions if op == "eq"), None)
@@ -129,8 +139,14 @@ def search(compiled, optimistic, limit, metrics=None, *, histories=False):
             name for i, x in enumerate(state) for name in postings.get((i, x), ())
         ]
         for name in candidates:
-            duration, _, conditions, effects = actions[name]
-            stamp = time + duration
+            duration, _, conditions, effects, earliest, latest_start, latest_finish = actions[name]
+            start = max(time, earliest) if timed else time
+            stamp = start + duration
+            if timed and (
+                (latest_start is not None and start > latest_start)
+                or (latest_finish is not None and stamp > latest_finish)
+            ):
+                continue
             if stamp > deadline or not holds(state, conditions):
                 continue
             update = list(state)
@@ -143,9 +159,10 @@ def search(compiled, optimistic, limit, metrics=None, *, histories=False):
             if stamp >= best.get(new, deadline + 1):
                 continue
             best[new] = stamp
+            entry = (name, start, stamp) if timed else name
             if not histories:
-                previous[new] = state, name
-            tail = (*path, name) if histories else ()
+                previous[new] = state, entry
+            tail = (*path, entry) if histories else ()
             heappush(heap, (stamp, next(serial), new, tail))
         peak = max(peak, len(heap))
     return finish(("infeasible",))

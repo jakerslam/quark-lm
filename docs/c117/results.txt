@@ -1,0 +1,15 @@
+access infeasible 37
+access optimal 19
+access unknown 8
+charging feasible 3
+charging infeasible 19
+charging optimal 27
+charging unknown 15
+control feasible 1
+control infeasible 3
+control optimal 6
+control unknown 1
+scheduling infeasible 44
+scheduling optimal 20
+distinct world count 203
+timestamp replay, no-wait control, capped states, 10^12 wait, and invalid schemas verified

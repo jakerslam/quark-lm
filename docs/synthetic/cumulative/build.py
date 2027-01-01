@@ -330,7 +330,7 @@ def build():
             [[probe, 4], ["optimal", 2, ["step", "step"], [["x", 2]]]],
             [[probe, 0], ["exhausted"]],
         ],
-        "Deterministic bounded integer state, conjunction guards, simultaneous constant writes or increments, nonnegative duration; optional static actions only",
+        "Deterministic bounded integer state, conjunction guards, simultaneous constant writes or increments, nonnegative duration; inclusive optional earliest/latest start and latest finish, free unchanged-state waiting, optional static action availability only",
     )
     (ROOT / "packs").mkdir(exist_ok=True)
     files = []
@@ -339,9 +339,9 @@ def build():
         (ROOT / path).write_text(json.dumps(records, indent=2) + "\n")
         files.append(path)
     manifest = dict(
-        name="Concept Cumulative 116",
+        name="Concept Cumulative 117",
         format=1,
-        parent="e7eb285",
+        parent="a0624b5",
         packs=files,
         heritage=[
             "../knowledge/math.json",

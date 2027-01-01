@@ -1,0 +1,147 @@
+{
+  "facts": {
+    "world": [
+      "state_problem",
+      {
+        "bounds": {
+          "room": [
+            0,
+            2
+          ],
+          "key": [
+            0,
+            1
+          ],
+          "gate": [
+            0,
+            1
+          ]
+        },
+        "initial": {
+          "room": 0,
+          "key": 0,
+          "gate": 0
+        },
+        "deadline": 9,
+        "goal": [
+          [
+            "room",
+            "eq",
+            2
+          ]
+        ],
+        "actions": [
+          {
+            "id": "key",
+            "duration": 3,
+            "guards": [
+              [
+                "room",
+                "eq",
+                0
+              ]
+            ],
+            "effects": [
+              [
+                "key",
+                "set",
+                1
+              ]
+            ],
+            "earliest": 2
+          },
+          {
+            "id": "approach",
+            "duration": 3,
+            "guards": [
+              [
+                "room",
+                "eq",
+                0
+              ]
+            ],
+            "effects": [
+              [
+                "room",
+                "set",
+                1
+              ]
+            ]
+          },
+          {
+            "id": "unlock",
+            "duration": 0,
+            "guards": [
+              [
+                "room",
+                "eq",
+                1
+              ],
+              [
+                "key",
+                "eq",
+                1
+              ]
+            ],
+            "effects": [
+              [
+                "gate",
+                "set",
+                1
+              ],
+              [
+                "key",
+                "set",
+                0
+              ]
+            ],
+            "earliest": 7
+          },
+          {
+            "id": "cross",
+            "duration": 0,
+            "guards": [
+              [
+                "room",
+                "eq",
+                1
+              ],
+              [
+                "gate",
+                "eq",
+                1
+              ]
+            ],
+            "effects": [
+              [
+                "room",
+                "set",
+                2
+              ]
+            ],
+            "earliest": 5,
+            "latest_finish": 13,
+            "enabled": true
+          }
+        ]
+      }
+    ],
+    "limit": [
+      "index",
+      10000
+    ]
+  },
+  "steps": [
+    {
+      "out": "solution",
+      "concept": "algorithms.guarded_plan",
+      "in": [
+        "world",
+        "limit"
+      ]
+    }
+  ],
+  "goals": [
+    "solution"
+  ]
+}

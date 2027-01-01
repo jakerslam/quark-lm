@@ -1,0 +1,134 @@
+{
+  "facts": {
+    "world": [
+      "state_problem",
+      {
+        "bounds": {
+          "a": [
+            0,
+            1
+          ],
+          "b": [
+            0,
+            1
+          ],
+          "resource": [
+            0,
+            4
+          ]
+        },
+        "initial": {
+          "a": 0,
+          "b": 0,
+          "resource": 3
+        },
+        "deadline": 17,
+        "goal": [
+          [
+            "b",
+            "eq",
+            1
+          ]
+        ],
+        "actions": [
+          {
+            "id": "first",
+            "duration": 1,
+            "guards": [
+              [
+                "a",
+                "eq",
+                0
+              ],
+              [
+                "resource",
+                "ge",
+                2
+              ]
+            ],
+            "effects": [
+              [
+                "a",
+                "set",
+                1
+              ],
+              [
+                "resource",
+                "add",
+                -2
+              ]
+            ],
+            "earliest": 4,
+            "latest_finish": 10
+          },
+          {
+            "id": "second",
+            "duration": 4,
+            "guards": [
+              [
+                "b",
+                "eq",
+                0
+              ],
+              [
+                "a",
+                "eq",
+                1
+              ],
+              [
+                "resource",
+                "ge",
+                2
+              ]
+            ],
+            "effects": [
+              [
+                "b",
+                "set",
+                1
+              ],
+              [
+                "resource",
+                "add",
+                -2
+              ]
+            ],
+            "earliest": 6,
+            "latest_start": 12
+          },
+          {
+            "id": "restock",
+            "duration": 4,
+            "guards": [],
+            "effects": [
+              [
+                "resource",
+                "add",
+                3
+              ]
+            ],
+            "earliest": 5,
+            "latest_start": 8
+          }
+        ]
+      }
+    ],
+    "limit": [
+      "index",
+      10000
+    ]
+  },
+  "steps": [
+    {
+      "out": "solution",
+      "concept": "algorithms.guarded_plan",
+      "in": [
+        "world",
+        "limit"
+      ]
+    }
+  ],
+  "goals": [
+    "solution"
+  ]
+}
