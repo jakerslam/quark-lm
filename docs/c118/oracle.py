@@ -36,9 +36,13 @@ def apply(p, state, a, t, optional):
     return dest, end
 
 
-def idle_tick(p,state):
-    after={k:x+p.get("idle",{}).get(k,0) for k,x in state.items()}
-    return after if all(lo<=after[k]<=hi for k,(lo,hi) in p["bounds"].items()) else None
+def idle_tick(p, state):
+    after = {k: x + p.get("idle", {}).get(k, 0) for k, x in state.items()}
+    return (
+        after
+        if all(lo <= after[k] <= hi for k, (lo, hi) in p["bounds"].items())
+        else None
+    )
 
 
 def exact(p, optional=False, wait=True, counters=None):
@@ -61,12 +65,16 @@ def exact(p, optional=False, wait=True, counters=None):
                 return t, path, state
             expansions += 1
             if wait and t < p["deadline"]:
-                idle=idle_tick(p,state)
+                idle = idle_tick(p, state)
                 if idle is not None:
-                    generated+=1
-                    idle_vector=tuple(sorted(idle.items()))
-                    step=(("$idle",t,t+1),) if any(p.get("idle",{}).values()) else ()
-                    layers[t+1].setdefault(idle_vector,path+step)
+                    generated += 1
+                    idle_vector = tuple(sorted(idle.items()))
+                    step = (
+                        (("$idle", t, t + 1),)
+                        if any(p.get("idle", {}).values())
+                        else ()
+                    )
+                    layers[t + 1].setdefault(idle_vector, path + step)
             for a in p["actions"]:
                 candidate = apply(p, state, a, t, optional)
                 if candidate is None:
@@ -84,7 +92,8 @@ def exact(p, optional=False, wait=True, counters=None):
 
 
 def verdict(p):
-    if None in p["initial"].values():return "unknown",None
+    if None in p["initial"].values():
+        return "unknown", None
     low, high = exact(p), exact(p, True)
     if low is not None:
         return ("optimal" if low[0] == high[0] else "feasible"), low[0]
@@ -97,15 +106,15 @@ def replay(p, r):
     state = dict(p["initial"])
     actions = {a["id"]: a for a in p["actions"]}
     for name, start, end in path:
-        assert now<=start
-        if any(p.get("idle",{}).values()):
-            assert now==start
-        if name=="$idle" and any(p.get("idle",{}).values()):
-            assert end==start+1 and end<=p["deadline"]
-            state=idle_tick(p,state)
+        assert now <= start
+        if any(p.get("idle", {}).values()):
+            assert now == start
+        if name == "$idle" and any(p.get("idle", {}).values()):
+            assert end == start + 1 and end <= p["deadline"]
+            state = idle_tick(p, state)
             assert state is not None
-            now=end
+            now = end
         else:
-            state,now=apply(p,state,actions[name],start,False)
-            assert now==end
+            state, now = apply(p, state, actions[name], start, False)
+            assert now == end
     assert now == time and dict(expected) == state and satisfied(state, p["goal"])

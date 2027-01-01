@@ -34,3 +34,9 @@ Try `python model.py solve ../../c116/charging-example.json --compact`. The [Cyc
 Existing `algorithms.guarded_plan` actions may declare nonnegative integer `earliest`, `latest_start` and `latest_finish` bounds. All boundaries are inclusive. Waiting is implicit and changes no physical state. Timed results return `[action_id, start, finish]` entries, while old untimed requests keep their action-ID lists. Static optional availability is supported. Unknown time bounds, resource-consuming waits and autonomous events are outside scope.
 
 Try `python model.py solve ../../c117/charging-example.json --compact`. The [Cycle 117 contract](../../c117/README.md) explains exact replay, dominance and supported statuses.
+
+## Cycle 118
+
+Guarded state problems can add `idle`, a map of bounded state-slot names to signed integer deltas per idle tick. Nonzero idle generates explicit one-unit `$idle` actions and keeps distinct time/state pairs. Ordinary actions do not apply idle deltas during their durations. Each step must satisfy bounds and the global deadline. Empty or all-zero idle keeps the Cycle 117 free-wait contract.
+
+Try `python model.py solve ../../c118/transport-example.json --compact`. The [Cycle 118 report](../../c118/README.md) describes uncertainty, output format, and independent costs.

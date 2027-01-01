@@ -1,22 +1,23 @@
 later-only ['optimal', 7, [['$idle', 0, 1], ['late', 1, 6], ['exit', 6, 7]], [['energy', 0], ['loc', 2]]]
 earlier-wins ['optimal', 4, [['$idle', 0, 1], ['early', 1, 3], ['exit', 3, 4]], [['energy', 0], ['loc', 2]]]
 depletion ['infeasible']
-optional shortcut ['unknown']
+optional shortcut ['feasible', 7, [['$idle', 0, 1], ['late', 1, 6], ['exit', 6, 7]], [['energy', 0], ['loc', 2]]]
 missing measurement ['unknown']
 wait is goal ['optimal', 3, [['$idle', 0, 1], ['$idle', 1, 2], ['$idle', 2, 3]], [['flag', 0], ['x', 3], ['y', 0]]]
 zero duration reset ['optimal', 4, [['$idle', 0, 1], ['$idle', 1, 2], ['reset', 2, 2], ['$idle', 2, 3], ['$idle', 3, 4]], [['flag', 1], ['x', 2], ['y', 1]]]
 idle suspended during action ['optimal', 2, [['occupied', 0, 2], ['final', 2, 2]], [['flag', 1], ['x', 3], ['y', 0]]]
-access infeasible 51
-access optimal 9
+access infeasible 53
+access optimal 7
 access unknown 4
+control feasible 1
 control infeasible 1
 control optimal 5
-control unknown 2
+control unknown 1
 scheduling infeasible 42
 scheduling optimal 17
 scheduling unknown 5
 transport infeasible 24
 transport optimal 37
 transport unknown 3
-distinct 199
+distinct 200
 budget controls, malformed idle, zero idle and reserved identity checked

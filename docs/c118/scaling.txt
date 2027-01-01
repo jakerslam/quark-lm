@@ -1,0 +1,12 @@
+64 release conventional {'expanded': 66, 'generated': 66, 'frontier': 2} 0.286 4.9 1259
+64 release integrated {'expanded': 65, 'generated': 66, 'discovered': 67, 'frontier': 2} 0.388 13.4 1259
+64 release event {'expanded': 3, 'generated': 3, 'frontier': 2} 0.067 2.2 1259
+512 release integrated {'expanded': 513, 'generated': 514, 'discovered': 515, 'frontier': 2} 2.233 99.9 10599
+512 release conventional {'expanded': 514, 'generated': 514, 'frontier': 2} 2.127 127.5 10599
+512 release event {'expanded': 3, 'generated': 3, 'frontier': 2} 0.421 21.9 10599
+2048 release conventional {'expanded': 2050, 'generated': 2050, 'frontier': 2} 8.024 1120.7 44955
+2048 release event {'expanded': 3, 'generated': 3, 'frontier': 2} 2.19 134.7 44955
+2048 release integrated {'expanded': 2049, 'generated': 2050, 'discovered': 2051, 'frontier': 2} 10.303 761.9 44955
+512 mixed integrated {'expanded': 513, 'generated': 1027, 'discovered': 515, 'frontier': 2} 2.883 67.9 10599
+512 mixed conventional {'expanded': 514, 'generated': 1028, 'frontier': 2} 2.693 127.9 10599
+512 mixed event {'expanded': 514, 'generated': 1028, 'frontier': 2} 2.919 127.9 10599

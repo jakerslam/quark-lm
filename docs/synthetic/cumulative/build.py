@@ -333,7 +333,7 @@ def build():
             }
         ],
     }
-    idle_probe={**probe,"actions":[],"idle":{"x":1}}
+    idle_probe = {**probe, "actions": [], "idle": {"x": 1}}
     add(
         "algorithms.guarded_plan",
         ["state_problem", "index"],
@@ -342,7 +342,10 @@ def build():
         [
             [[probe, 4], ["optimal", 2, ["step", "step"], [["x", 2]]]],
             [[probe, 0], ["exhausted"]],
-            [[idle_probe,2],["optimal",2,[["$idle",0,1],["$idle",1,2]],[["x",2]]]],
+            [
+                [idle_probe, 2],
+                ["optimal", 2, [["$idle", 0, 1], ["$idle", 1, 2]], [["x", 2]]],
+            ],
             [
                 [timed_probe, 4],
                 ["optimal", 6, [["step", 4, 5], ["step", 5, 6]], [["x", 2]]],

@@ -12,7 +12,7 @@ def integer(value):
 
 
 def compile_problem(problem):
-    required={"bounds", "initial", "goal", "deadline", "actions"}
+    required = {"bounds", "initial", "goal", "deadline", "actions"}
     if not required <= problem.keys() <= required | {"idle"}:
         raise ValueError("unsupported or missing state-problem fields")
     bounds = problem["bounds"]
@@ -77,14 +77,17 @@ def compile_problem(problem):
             action.get("latest_finish"),
         )
     rates = problem.get("idle", {})
-    if not isinstance(rates,dict) or any(k not in slots or not integer(v) for k,v in rates.items()):
+    if not isinstance(rates, dict) or any(
+        k not in slots or not integer(v) for k, v in rates.items()
+    ):
         raise ValueError("idle must map known slots to signed integer deltas")
-    effects={slots[k]:("add",v) for k,v in rates.items() if v}
-    active_idle=bool(effects)
+    effects = {slots[k]: ("add", v) for k, v in rates.items() if v}
+    active_idle = bool(effects)
     if active_idle:
-        if "$idle" in actions:raise ValueError("reserved wait action identity")
-        actions["$idle"]=(1,True,(),effects,0,None,None)
-        timed=True
+        if "$idle" in actions:
+            raise ValueError("reserved wait action identity")
+        actions["$idle"] = (1, True, (), effects, 0, None, None)
+        timed = True
     cap = problem["deadline"]
     if not integer(cap) or cap < 0:
         raise ValueError("deadline must be a nonnegative integer")
@@ -118,7 +121,7 @@ def search(compiled, optimistic, limit, metrics=None, *, histories=False):
             postings[anchor].append(name)
     serial = count()
     heap = [(0, next(serial), initial, ())]
-    best = {(0,initial) if active_idle else initial: 0}
+    best = {(0, initial) if active_idle else initial: 0}
     previous = {}
     expanded = generated = 0
     peak = 1
@@ -137,7 +140,7 @@ def search(compiled, optimistic, limit, metrics=None, *, histories=False):
 
     while heap:
         time, _, state, path = heappop(heap)
-        identity=(time,state) if active_idle else state
+        identity = (time, state) if active_idle else state
         if time != best[identity]:
             continue
         if holds(state, goal):
@@ -159,7 +162,7 @@ def search(compiled, optimistic, limit, metrics=None, *, histories=False):
             duration, _, conditions, effects, earliest, latest_start, latest_finish = (
                 actions[name]
             )
-            if active_idle and time<earliest:
+            if active_idle and time < earliest:
                 continue
             start = max(time, earliest) if timed and not active_idle else time
             stamp = start + duration
@@ -177,7 +180,7 @@ def search(compiled, optimistic, limit, metrics=None, *, histories=False):
                 continue
             generated += 1
             new = tuple(update)
-            successor=(stamp,new) if active_idle else new
+            successor = (stamp, new) if active_idle else new
             if stamp >= best.get(successor, deadline + 1):
                 continue
             best[successor] = stamp
