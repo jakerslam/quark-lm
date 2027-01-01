@@ -1,0 +1,13 @@
+closing ('infeasible', None)
+waiting ('optimal', 11)
+at-open ('optimal', 7)
+at-close ('optimal', 7)
+past-close ('infeasible', None)
+competing arrivals ('optimal', 11)
+zero at boundary ('optimal', 5)
+empty window ('infeasible', None)
+start boundary ('optimal', 11)
+optional station ('unknown', None)
+optional improvement ('feasible', 11)
+Cycle 116 unsupported or missing action fields
+deleting windows admits invalid charging schedule ('optimal', 7, ('to station', 'charge', 'depart'), (('charge', 0), ('position', 2)))
