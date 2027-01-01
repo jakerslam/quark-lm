@@ -1,0 +1,3 @@
+Single producer hid resistor contradiction. Full role graph detected it.
+Conditional assumption preserved explicitly.
+Fresh interpreter restored 13 definitions and 10 role rows for the withheld cross-domain objective.

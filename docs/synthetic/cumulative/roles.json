@@ -20,5 +20,6 @@
  ["fill.duration","temporal.fill_duration","fill.volume","fill.rate"],
  ["lift.work","mechanics.lift_work","lift.weight","lift.rise"],
  ["lift.duration","temporal.energy_duration","lift.work","lift.power"],
- ["lift.on_time","temporal.by_deadline","lift.duration","lift.available_time"]
+ ["lift.on_time","temporal.by_deadline","lift.duration","lift.available_time"],
+ ["battery.runtime","temporal.energy_duration","battery.usable_energy","battery.load_power"]
 ]

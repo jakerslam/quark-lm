@@ -40,3 +40,9 @@ Try `python model.py solve ../../c117/charging-example.json --compact`. The [Cyc
 Guarded state problems can add `idle`, a map of bounded state-slot names to signed integer deltas per idle tick. Nonzero idle generates explicit one-unit `$idle` actions and keeps distinct time/state pairs. Ordinary actions do not apply idle deltas during their durations. Each step must satisfy bounds and the global deadline. Empty or all-zero idle keeps the Cycle 117 free-wait contract.
 
 Try `python model.py solve ../../c118/transport-example.json --compact`. The [Cycle 118 report](../../c118/README.md) describes uncertainty, output format, and independent costs.
+
+## Cycle 122
+
+The optional [formulation interface](formulation.py) can bind six additional objectives over exact typed observations. The [Cycle 122 report](../../c122/README.md) gives physical scopes, portable replay and measured costs. Try `python formulation.py ../../c122/lift-example.json` from this directory.
+
+Each producer is still an ordinary canonical definition. When several producers are reachable, formulation returns an executable alternative plan and `solve` checks the values at each intermediate role. The registry groups producers by role. Caller-provided facts need explicit role names and may only bind observed leaves.

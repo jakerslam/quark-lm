@@ -1,0 +1,1 @@
+{'prebinding': 3.058, 'supplied plan execution': 15.694}

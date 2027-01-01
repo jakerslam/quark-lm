@@ -1,0 +1,34 @@
+{
+  "objective": "lift.on_time",
+  "facts": [
+    {
+      "id": "reading-0",
+      "role": "lift.weight",
+      "type": "N",
+      "value": 10
+    },
+    {
+      "id": "reading-1",
+      "role": "lift.rise",
+      "type": "m",
+      "value": 20
+    },
+    {
+      "id": "reading-2",
+      "role": "lift.power",
+      "type": "W",
+      "value": 26
+    },
+    {
+      "id": "reading-3",
+      "role": "lift.available_time",
+      "type": "s",
+      "value": {
+        "fraction": [
+          87,
+          13
+        ]
+      }
+    }
+  ]
+}

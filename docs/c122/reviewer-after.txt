@@ -1,0 +1,33 @@
+records 42 roles 23
+A0 {'fraction': [21, 4]} {'fraction': [21, 4]}
+A1 0 0
+A2 invalid blocked
+A3 unknown unknown
+M0 {'fraction': [63, 8]} {'fraction': [63, 8]}
+M1 underdetermined blocked
+M2 inconsistent blocked
+P0 54 54
+P1 54 54
+P2 54 54
+P3 inconsistent inconsistent
+P4 inconsistent inconsistent
+P5 unknown unknown
+P6 ambiguous ambiguous
+P7 54 54
+P8 invalid inconsistent
+F0 {'fraction': [77, 12]} {'fraction': [77, 12]}
+F1 0 0
+F2 invalid blocked
+F3 unknown unknown
+L0 True True
+L1 False False
+L2 True True
+L3 invalid blocked
+L4 unknown unknown
+X0 True True
+X1 False False
+X2 False False
+X3 inconsistent inconsistent
+definition and rule closure sizes {'accel.value': (1, 1), 'mass.value': (1, 1), 'resistor.power': (5, 3), 'fill.duration': (1, 1), 'lift.on_time': (4, 3), 'heated_batch.admissible': (13, 10)}
+extra resistor checks 165 {('valid', 'verified'): 59, ('impossible', 'inconsistent'): 90, ('impossible', 'blocked'): 16}
+violations 0 []
