@@ -96,11 +96,11 @@ class Investigation:
             visited = set(changed)
             while work:
                 source = work.popleft()
+                if source in self.memory:
+                    self.cost["evictions"] += 1
+                    del self.memory[source]
                 for target in self.reverse.get(source, ()):
                     self.cost["revision_edges"] += 1
-                    if target in self.memory:
-                        self.cost["evictions"] += 1
-                        del self.memory[target]
                     if target not in visited:
                         visited.add(target)
                         work.append(target)
