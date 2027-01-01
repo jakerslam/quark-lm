@@ -1,0 +1,10 @@
+C122 X0 True
+C122 X1 False
+C122 X2 False
+C122 X3 inconsistent
+C123 B0 ['singleton', {'fraction': [156, 35]}]
+C123 B1 ['singleton', 0]
+C123 B2 ['empty']
+C123 B3 ['domain', 'nonnegative']
+C123 B4 blocked
+C123 B5 unknown
