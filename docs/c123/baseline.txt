@@ -1,0 +1,8 @@
+mass.solutions unsupported
+flow.required_rate unsupported
+power.solutions unsupported
+motion.elapsed unsupported
+netflow.change unsupported
+plan.within_budget unsupported
+0 N / 0 m/s2 blocked
+5 N / 0 m/s2 blocked
