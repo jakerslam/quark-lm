@@ -383,5 +383,185 @@
     ],
     "scope": "Joule heating in one positive resistor at a steady DC operating point",
     "provenance": "Cycle 122 researcher supplied"
+  },
+  {
+    "id": "electrical.draw_solutions",
+    "version": 1,
+    "inputs": [
+      "J",
+      "s",
+      "bool"
+    ],
+    "output": "solution:W",
+    "body": [
+      "host",
+      "require",
+      [
+        "arg",
+        2
+      ],
+      [
+        "call",
+        "math.proportional_factor",
+        [
+          "host",
+          "nonnegative",
+          [
+            "arg",
+            1
+          ]
+        ],
+        [
+          "host",
+          "nonnegative",
+          [
+            "arg",
+            0
+          ]
+        ],
+        [
+          "literal",
+          false
+        ]
+      ]
+    ],
+    "dependencies": [
+      "math.proportional_factor"
+    ],
+    "evidence": [
+      [
+        [
+          19,
+          4,
+          true
+        ],
+        [
+          "singleton",
+          {
+            "fraction": [
+              19,
+              4
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          12,
+          0,
+          true
+        ],
+        [
+          "empty"
+        ]
+      ]
+    ],
+    "scope": "Nonnegative constant power draw and nonnegative electrical energy consumption over an elapsed interval",
+    "provenance": "Cycle 123 researcher supplied"
+  },
+  {
+    "id": "electrical.steady_draw",
+    "version": 1,
+    "inputs": [
+      "W",
+      "s",
+      "bool"
+    ],
+    "output": "J",
+    "body": [
+      "host",
+      "require",
+      [
+        "arg",
+        2
+      ],
+      [
+        "call",
+        "temporal.constant_accumulation",
+        [
+          "host",
+          "nonnegative",
+          [
+            "arg",
+            0
+          ]
+        ],
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [
+      "temporal.constant_accumulation"
+    ],
+    "evidence": [
+      [
+        [
+          6,
+          4,
+          true
+        ],
+        24
+      ],
+      [
+        [
+          0,
+          12,
+          true
+        ],
+        0
+      ]
+    ],
+    "scope": "Nonnegative electrical consumption over an elapsed interval with a constant power draw",
+    "provenance": "Cycle 123 researcher supplied"
+  },
+  {
+    "id": "electrical.total_energy",
+    "version": 1,
+    "inputs": [
+      "J",
+      "J"
+    ],
+    "output": "J",
+    "body": [
+      "host",
+      "add",
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          0
+        ]
+      ],
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          24,
+          10
+        ],
+        34
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        1
+      ]
+    ],
+    "scope": "Sum of separately accounted nonnegative expenditures for a common energy budget",
+    "provenance": "Cycle 123 researcher supplied"
   }
 ]

@@ -228,5 +228,228 @@
     ],
     "scope": "Nonnegative energy delivered at constant strictly positive useful power",
     "provenance": "Cycle 122 researcher supplied"
+  },
+  {
+    "id": "temporal.constant_accumulation",
+    "version": 1,
+    "inputs": [
+      "scalar",
+      "s"
+    ],
+    "output": "scalar",
+    "body": [
+      "call",
+      "math.product",
+      [
+        "arg",
+        0
+      ],
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [
+      "math.product"
+    ],
+    "evidence": [
+      [
+        [
+          -3,
+          5
+        ],
+        -15
+      ],
+      [
+        [
+          4,
+          0
+        ],
+        0
+      ]
+    ],
+    "scope": "Signed constant rate times nonnegative elapsed time, with units established by the caller",
+    "provenance": "Cycle 123 researcher supplied"
+  },
+  {
+    "id": "temporal.inflow_rate_solutions",
+    "version": 1,
+    "inputs": [
+      "m3",
+      "s",
+      "bool"
+    ],
+    "output": "solution:m3/s",
+    "body": [
+      "host",
+      "require",
+      [
+        "arg",
+        2
+      ],
+      [
+        "call",
+        "math.proportional_factor",
+        [
+          "host",
+          "nonnegative",
+          [
+            "arg",
+            1
+          ]
+        ],
+        [
+          "host",
+          "nonnegative",
+          [
+            "arg",
+            0
+          ]
+        ],
+        [
+          "literal",
+          false
+        ]
+      ]
+    ],
+    "dependencies": [
+      "math.proportional_factor"
+    ],
+    "evidence": [
+      [
+        [
+          17,
+          6,
+          true
+        ],
+        [
+          "singleton",
+          {
+            "fraction": [
+              17,
+              6
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          true
+        ],
+        [
+          "domain",
+          "nonnegative"
+        ]
+      ]
+    ],
+    "scope": "Nonnegative constant inflow delivering the observed nonnegative volume over an elapsed interval",
+    "provenance": "Cycle 123 researcher supplied"
+  },
+  {
+    "id": "temporal.net_inflow",
+    "version": 1,
+    "inputs": [
+      "m3/s",
+      "m3/s"
+    ],
+    "output": "m3/s",
+    "body": [
+      "host",
+      "sub",
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          0
+        ]
+      ],
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          4,
+          7
+        ],
+        -3
+      ],
+      [
+        [
+          3,
+          3
+        ],
+        0
+      ]
+    ],
+    "scope": "Difference of nonnegative inward and outward flow magnitudes",
+    "provenance": "Cycle 123 researcher supplied"
+  },
+  {
+    "id": "temporal.volume_change",
+    "version": 1,
+    "inputs": [
+      "m3/s",
+      "s",
+      "bool"
+    ],
+    "output": "m3",
+    "body": [
+      "host",
+      "require",
+      [
+        "arg",
+        2
+      ],
+      [
+        "call",
+        "temporal.constant_accumulation",
+        [
+          "arg",
+          0
+        ],
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [
+      "temporal.constant_accumulation"
+    ],
+    "evidence": [
+      [
+        [
+          -3,
+          3,
+          true
+        ],
+        -9
+      ],
+      [
+        [
+          6,
+          0,
+          true
+        ],
+        0
+      ]
+    ],
+    "scope": "Signed volume change under a constant net flow, independent of initial volume",
+    "provenance": "Cycle 123 researcher supplied"
   }
 ]

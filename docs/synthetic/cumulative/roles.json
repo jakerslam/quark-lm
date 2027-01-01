@@ -21,5 +21,15 @@
  ["lift.work","mechanics.lift_work","lift.weight","lift.rise"],
  ["lift.duration","temporal.energy_duration","lift.work","lift.power"],
  ["lift.on_time","temporal.by_deadline","lift.duration","lift.available_time"],
- ["battery.runtime","temporal.energy_duration","battery.usable_energy","battery.load_power"]
+ ["battery.runtime","temporal.energy_duration","battery.usable_energy","battery.load_power"],
+ ["mass.solutions","mechanics.mass_solutions","mass.net_force","mass.acceleration"],
+ ["flow.required_rate","temporal.inflow_rate_solutions","flow.target_change","flow.duration","flow.constant"],
+ ["power.solutions","electrical.draw_solutions","power.energy","power.duration","power.constant"],
+ ["motion.elapsed","mechanics.uniform_elapsed","motion.displacement","motion.velocity","motion.uniform"],
+ ["netflow.rate","temporal.net_inflow","netflow.in","netflow.out"],
+ ["netflow.change","temporal.volume_change","netflow.rate","netflow.duration","netflow.constant"],
+ ["plan.energy_1","electrical.steady_draw","plan.power_1","plan.duration_1","plan.steady_1"],
+ ["plan.energy_2","electrical.steady_draw","plan.power_2","plan.duration_2","plan.steady_2"],
+ ["plan.total_energy","electrical.total_energy","plan.energy_1","plan.energy_2"],
+ ["plan.within_budget","electrical.energy_within","plan.total_energy","plan.budget"]
 ]

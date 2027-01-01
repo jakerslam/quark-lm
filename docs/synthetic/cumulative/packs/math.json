@@ -235,5 +235,103 @@
     ],
     "scope": "Solve ax+b=c over rationals",
     "provenance": "researcher supplied"
+  },
+  {
+    "id": "math.proportional_factor",
+    "version": 1,
+    "inputs": [
+      "scalar",
+      "scalar",
+      "bool"
+    ],
+    "output": "solution",
+    "body": [
+      "host",
+      "restrict_factor",
+      [
+        "call",
+        "math.linear",
+        [
+          "arg",
+          0
+        ],
+        [
+          "literal",
+          0
+        ],
+        [
+          "arg",
+          1
+        ]
+      ],
+      [
+        "arg",
+        2
+      ]
+    ],
+    "dependencies": [
+      "math.linear"
+    ],
+    "evidence": [
+      [
+        [
+          0,
+          0,
+          true
+        ],
+        [
+          "domain",
+          "positive"
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          false
+        ],
+        [
+          "empty"
+        ]
+      ],
+      [
+        [
+          -4,
+          -9,
+          false
+        ],
+        [
+          "singleton",
+          {
+            "fraction": [
+              9,
+              4
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          -4,
+          9,
+          false
+        ],
+        [
+          "empty"
+        ]
+      ],
+      [
+        [
+          4,
+          0,
+          true
+        ],
+        [
+          "empty"
+        ]
+      ]
+    ],
+    "scope": "All rational solutions of coefficient times quantity equals target in the selected sign domain",
+    "provenance": "Cycle 123 researcher supplied"
   }
 ]

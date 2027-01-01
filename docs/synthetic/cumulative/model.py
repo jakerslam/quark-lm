@@ -81,12 +81,24 @@ def validate_value(kind, value):
             and bool(value[1])
             and all(type(x) is str for x in value[1])
         )
+    elif kind in {"solution:kg", "solution:m3/s", "solution:W", "solution:s"}:
+        valid = isinstance(value, (list, tuple)) and (
+            value in (("empty",), ["empty"])
+            or (
+                len(value) == 2 and (
+                    (value[0] == "domain" and value[1] in ("positive", "nonnegative"))
+                    or (value[0] == "singleton" and type(decode(value[1])) in (int, Fraction)
+                        and decode(value[1]) >= 0)
+                )
+            )
+        )
     elif kind in ("solution", "pair"):
         valid = isinstance(value, (tuple, list))
     elif kind in {
         "scalar",
         "kg",
         "m/s2",
+        "m/s",
         "m",
         "m2",
         "m3",

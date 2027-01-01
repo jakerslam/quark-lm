@@ -308,5 +308,153 @@
     ],
     "scope": "Ideal quasistatic vertical lift, nonnegative weight and rise; losses omitted",
     "provenance": "Cycle 122 researcher supplied"
+  },
+  {
+    "id": "mechanics.mass_solutions",
+    "version": 1,
+    "inputs": [
+      "N",
+      "m/s2"
+    ],
+    "output": "solution:kg",
+    "body": [
+      "call",
+      "math.proportional_factor",
+      [
+        "arg",
+        1
+      ],
+      [
+        "arg",
+        0
+      ],
+      [
+        "literal",
+        true
+      ]
+    ],
+    "dependencies": [
+      "math.proportional_factor"
+    ],
+    "evidence": [
+      [
+        [
+          -21,
+          -3
+        ],
+        [
+          "singleton",
+          7
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          "domain",
+          "positive"
+        ]
+      ],
+      [
+        [
+          5,
+          0
+        ],
+        [
+          "empty"
+        ]
+      ],
+      [
+        [
+          0,
+          3
+        ],
+        [
+          "empty"
+        ]
+      ]
+    ],
+    "scope": "Positive inertial mass for signed collinear net force and acceleration",
+    "provenance": "Cycle 123 researcher supplied"
+  },
+  {
+    "id": "mechanics.uniform_elapsed",
+    "version": 1,
+    "inputs": [
+      "m",
+      "m/s",
+      "bool"
+    ],
+    "output": "solution:s",
+    "body": [
+      "host",
+      "require",
+      [
+        "arg",
+        2
+      ],
+      [
+        "call",
+        "math.proportional_factor",
+        [
+          "arg",
+          1
+        ],
+        [
+          "arg",
+          0
+        ],
+        [
+          "literal",
+          false
+        ]
+      ]
+    ],
+    "dependencies": [
+      "math.proportional_factor"
+    ],
+    "evidence": [
+      [
+        [
+          -9,
+          -4,
+          true
+        ],
+        [
+          "singleton",
+          {
+            "fraction": [
+              9,
+              4
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          true
+        ],
+        [
+          "domain",
+          "nonnegative"
+        ]
+      ],
+      [
+        [
+          2,
+          -1,
+          true
+        ],
+        [
+          "empty"
+        ]
+      ]
+    ],
+    "scope": "Elapsed nonnegative time for signed displacement at constant signed velocity along one axis",
+    "provenance": "Cycle 123 researcher supplied"
   }
 ]

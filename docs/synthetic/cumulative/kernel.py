@@ -65,6 +65,18 @@ def linear(a, b, c):
     return ("singleton", divide(c - b, a))
 
 
+def restrict_factor(solution, strictly_positive):
+    """Intersect a linear solution with positive or nonnegative rationals."""
+    tag, *payload = solution
+    if tag == "all":
+        return ("domain", "positive" if strictly_positive else "nonnegative")
+    if tag == "singleton":
+        value, = payload
+        if value < 0 or (strictly_positive and value == 0):
+            return ("empty",)
+    return solution
+
+
 def pair(a, b):
     return a, b
 
@@ -103,6 +115,7 @@ HOST = {
     "require": (2, require),
     "nonnegative": (1, nonnegative),
     "linear": (3, linear),
+    "restrict_factor": (2, restrict_factor),
     "route": (3, path),
     "route_duration": (1, route_duration),
     "property": (3, select),
