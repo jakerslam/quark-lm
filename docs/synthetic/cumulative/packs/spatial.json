@@ -1,0 +1,205 @@
+[
+  {
+    "id": "spatial.displacement",
+    "version": 1,
+    "inputs": [
+      "m",
+      "m"
+    ],
+    "output": "m",
+    "body": [
+      "host",
+      "sub",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          2,
+          3
+        ],
+        -1
+      ]
+    ],
+    "scope": "Signed difference x minus reference",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "spatial.distance",
+    "version": 1,
+    "inputs": [
+      "m",
+      "m"
+    ],
+    "output": "m",
+    "body": [
+      "host",
+      "abs",
+      [
+        "call",
+        "spatial.displacement",
+        [
+          "arg",
+          0
+        ],
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [
+      "spatial.displacement"
+    ],
+    "evidence": [
+      [
+        [
+          2,
+          3
+        ],
+        1
+      ]
+    ],
+    "scope": "One-dimensional distance",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "spatial.area",
+    "version": 1,
+    "inputs": [
+      "m",
+      "m"
+    ],
+    "output": "m2",
+    "body": [
+      "host",
+      "mul",
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          0
+        ]
+      ],
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          3,
+          4
+        ],
+        12
+      ]
+    ],
+    "scope": "Rectangle",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "spatial.volume",
+    "version": 1,
+    "inputs": [
+      "m",
+      "m",
+      "m"
+    ],
+    "output": "m3",
+    "body": [
+      "host",
+      "mul",
+      [
+        "call",
+        "spatial.area",
+        [
+          "arg",
+          0
+        ],
+        [
+          "arg",
+          1
+        ]
+      ],
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          2
+        ]
+      ]
+    ],
+    "dependencies": [
+      "spatial.area"
+    ],
+    "evidence": [
+      [
+        [
+          3,
+          4,
+          2
+        ],
+        24
+      ]
+    ],
+    "scope": "Rectangular tank",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "spatial.fits_axis",
+    "version": 1,
+    "inputs": [
+      "m",
+      "m"
+    ],
+    "output": "bool",
+    "body": [
+      "host",
+      "le",
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          0
+        ]
+      ],
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          5,
+          3
+        ],
+        false
+      ]
+    ],
+    "scope": "Nonnegative extent and aperture along a known axis",
+    "provenance": "researcher supplied"
+  }
+]

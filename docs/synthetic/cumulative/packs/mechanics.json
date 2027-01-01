@@ -1,0 +1,179 @@
+[
+  {
+    "id": "mechanics.moment_si",
+    "version": 1,
+    "inputs": [
+      "N",
+      "m"
+    ],
+    "output": "N*m",
+    "body": [
+      "host",
+      "mul",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          12,
+          -4
+        ],
+        -48
+      ]
+    ],
+    "scope": "Signed perpendicular arm, static",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "mechanics.net_moment",
+    "version": 1,
+    "inputs": [
+      "N*m",
+      "N*m"
+    ],
+    "output": "N*m",
+    "body": [
+      "host",
+      "add",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          -12,
+          16
+        ],
+        4
+      ]
+    ],
+    "scope": "Add torque contributions",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "mechanics.equilibrium_si",
+    "version": 1,
+    "inputs": [
+      "N*m"
+    ],
+    "output": "bool",
+    "body": [
+      "host",
+      "eq",
+      [
+        "arg",
+        0
+      ],
+      [
+        "literal",
+        0
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          0
+        ],
+        true
+      ],
+      [
+        [
+          1
+        ],
+        false
+      ]
+    ],
+    "scope": "Zero net torque under supplied constraints",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "mechanics.required_arm",
+    "version": 1,
+    "inputs": [
+      "N*m",
+      "N"
+    ],
+    "output": "m",
+    "body": [
+      "host",
+      "quotient",
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          0
+        ]
+      ],
+      [
+        "host",
+        "positive",
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          72,
+          12
+        ],
+        6
+      ]
+    ],
+    "scope": "Moment magnitude divided by positive opposing load",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "mechanics.work",
+    "version": 1,
+    "inputs": [
+      "N",
+      "m"
+    ],
+    "output": "J",
+    "body": [
+      "host",
+      "mul",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          3,
+          4
+        ],
+        12
+      ]
+    ],
+    "scope": "Constant force parallel to displacement",
+    "provenance": "researcher supplied"
+  }
+]

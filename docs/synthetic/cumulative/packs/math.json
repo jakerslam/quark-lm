@@ -1,0 +1,239 @@
+[
+  {
+    "id": "math.sum",
+    "version": 1,
+    "inputs": [
+      "scalar",
+      "scalar"
+    ],
+    "output": "scalar",
+    "body": [
+      "host",
+      "add",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          -2,
+          3
+        ],
+        1
+      ]
+    ],
+    "scope": "Exact rational scalar semantics",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "math.difference",
+    "version": 1,
+    "inputs": [
+      "scalar",
+      "scalar"
+    ],
+    "output": "scalar",
+    "body": [
+      "host",
+      "sub",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          2,
+          5
+        ],
+        -3
+      ]
+    ],
+    "scope": "Exact rational scalar semantics",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "math.product",
+    "version": 1,
+    "inputs": [
+      "scalar",
+      "scalar"
+    ],
+    "output": "scalar",
+    "body": [
+      "host",
+      "mul",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          -2,
+          5
+        ],
+        -10
+      ]
+    ],
+    "scope": "Exact rational scalar semantics",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "math.ratio",
+    "version": 1,
+    "inputs": [
+      "scalar",
+      "scalar"
+    ],
+    "output": "scalar",
+    "body": [
+      "host",
+      "quotient",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          1,
+          2
+        ],
+        {
+          "fraction": [
+            1,
+            2
+          ]
+        }
+      ]
+    ],
+    "scope": "Exact rational scalar semantics",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "math.at_most",
+    "version": 1,
+    "inputs": [
+      "scalar",
+      "scalar"
+    ],
+    "output": "bool",
+    "body": [
+      "host",
+      "le",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          2,
+          1
+        ],
+        false
+      ]
+    ],
+    "scope": "Exact rational scalar semantics",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "math.linear",
+    "version": 1,
+    "inputs": [
+      "scalar",
+      "scalar",
+      "scalar"
+    ],
+    "output": "solution",
+    "body": [
+      "host",
+      "linear",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ],
+      [
+        "arg",
+        2
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          2,
+          1,
+          10
+        ],
+        [
+          "singleton",
+          {
+            "fraction": [
+              9,
+              2
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          "all"
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          "empty"
+        ]
+      ]
+    ],
+    "scope": "Solve ax+b=c over rationals",
+    "provenance": "researcher supplied"
+  }
+]

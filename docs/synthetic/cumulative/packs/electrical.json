@@ -1,0 +1,199 @@
+[
+  {
+    "id": "electrical.current",
+    "version": 1,
+    "inputs": [
+      "V",
+      "ohm"
+    ],
+    "output": "A",
+    "body": [
+      "host",
+      "quotient",
+      [
+        "arg",
+        0
+      ],
+      [
+        "host",
+        "positive",
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          12,
+          6
+        ],
+        2
+      ]
+    ],
+    "scope": "Ideal DC Ohm law, positive resistor",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "electrical.power",
+    "version": 1,
+    "inputs": [
+      "V",
+      "A"
+    ],
+    "output": "W",
+    "body": [
+      "host",
+      "mul",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          12,
+          2
+        ],
+        24
+      ]
+    ],
+    "scope": "DC electrical power",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "electrical.parallel",
+    "version": 1,
+    "inputs": [
+      "ohm",
+      "ohm"
+    ],
+    "output": "ohm",
+    "body": [
+      "host",
+      "quotient",
+      [
+        "host",
+        "mul",
+        [
+          "host",
+          "positive",
+          [
+            "arg",
+            0
+          ]
+        ],
+        [
+          "host",
+          "positive",
+          [
+            "arg",
+            1
+          ]
+        ]
+      ],
+      [
+        "host",
+        "add",
+        [
+          "arg",
+          0
+        ],
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          6,
+          3
+        ],
+        2
+      ]
+    ],
+    "scope": "Two positive resistors in parallel",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "electrical.energy",
+    "version": 1,
+    "inputs": [
+      "W",
+      "s"
+    ],
+    "output": "J",
+    "body": [
+      "host",
+      "mul",
+      [
+        "arg",
+        0
+      ],
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          72,
+          90
+        ],
+        6480
+      ]
+    ],
+    "scope": "Constant power interval",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "electrical.energy_within",
+    "version": 1,
+    "inputs": [
+      "J",
+      "J"
+    ],
+    "output": "bool",
+    "body": [
+      "host",
+      "le",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          2,
+          5
+        ],
+        true
+      ]
+    ],
+    "scope": "Consumption within supplied budget",
+    "provenance": "researcher supplied"
+  }
+]

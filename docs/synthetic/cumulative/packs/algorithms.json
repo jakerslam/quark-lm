@@ -1,0 +1,105 @@
+[
+  {
+    "id": "algorithms.shortest_route",
+    "version": 1,
+    "inputs": [
+      "graph",
+      "id",
+      "id"
+    ],
+    "output": "route",
+    "body": [
+      "host",
+      "route",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ],
+      [
+        "arg",
+        2
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          [
+            [
+              "a",
+              "b",
+              3
+            ],
+            [
+              "a",
+              "c",
+              1
+            ],
+            [
+              "c",
+              "b",
+              1
+            ]
+          ],
+          "a",
+          "b"
+        ],
+        [
+          2,
+          [
+            "a",
+            "c",
+            "b"
+          ]
+        ]
+      ],
+      [
+        [
+          [],
+          "a",
+          "b"
+        ],
+        null
+      ]
+    ],
+    "scope": "Directed multigraph with nonnegative integer costs and string vertices",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "algorithms.route_duration",
+    "version": 1,
+    "inputs": [
+      "route"
+    ],
+    "output": "s",
+    "body": [
+      "host",
+      "route_duration",
+      [
+        "arg",
+        0
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          [
+            5,
+            [
+              "a",
+              "b"
+            ]
+          ]
+        ],
+        5
+      ]
+    ],
+    "scope": "Known reachable route whose weights are seconds",
+    "provenance": "researcher supplied"
+  }
+]

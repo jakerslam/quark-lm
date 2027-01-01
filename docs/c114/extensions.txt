@@ -1,0 +1,6 @@
+48 integrated lift/charge/schedule queries match independent equations
+supplied grammar identified parallel-load power, 512 bounded checks; no new expression family
+1 independent assets, calls 13 CPU ms 0.294604 allocated retained/peak 4232 8174
+8 independent assets, calls 104 CPU ms 1.202041 allocated retained/peak 54952 58216
+32 independent assets, calls 416 CPU ms 5.124645 allocated retained/peak 131256 158782
+128 independent assets, calls 1664 CPU ms 20.913827 allocated retained/peak 606608 662566

@@ -1,0 +1,96 @@
+[
+  {
+    "id": "objects.width",
+    "version": 1,
+    "inputs": [
+      "objects",
+      "id"
+    ],
+    "output": "m",
+    "body": [
+      "host",
+      "nonnegative",
+      [
+        "host",
+        "property",
+        [
+          "arg",
+          0
+        ],
+        [
+          "arg",
+          1
+        ],
+        [
+          "literal",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          [
+            [
+              "x",
+              4,
+              6
+            ]
+          ],
+          "x"
+        ],
+        4
+      ]
+    ],
+    "scope": "Records [ID, width in m, weight in N]",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "objects.weight",
+    "version": 1,
+    "inputs": [
+      "objects",
+      "id"
+    ],
+    "output": "N",
+    "body": [
+      "host",
+      "nonnegative",
+      [
+        "host",
+        "property",
+        [
+          "arg",
+          0
+        ],
+        [
+          "arg",
+          1
+        ],
+        [
+          "literal",
+          2
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          [
+            [
+              "x",
+              4,
+              6
+            ]
+          ],
+          "x"
+        ],
+        6
+      ]
+    ],
+    "scope": "Records [ID, width in m, weight in N]",
+    "provenance": "researcher supplied"
+  }
+]

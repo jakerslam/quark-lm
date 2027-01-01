@@ -1,0 +1,30 @@
+{
+  "name": "Concept Cumulative 114",
+  "format": 1,
+  "parent": "65fcc3f",
+  "packs": [
+    "packs/algorithms.json",
+    "packs/electrical.json",
+    "packs/logic.json",
+    "packs/math.json",
+    "packs/mechanics.json",
+    "packs/objects.json",
+    "packs/spatial.json",
+    "packs/temporal.json"
+  ],
+  "heritage": [
+    "../knowledge/math.json",
+    "../knowledge/spatial.json",
+    "../knowledge/phase2.json",
+    "../../f107/mechanics.json",
+    "../../c107/dynamic.json",
+    "../../c108/mechanics.json",
+    "../../c111/exec_laws_pack.json"
+  ],
+  "runtime": "model.py",
+  "limitations": [
+    "supplied typed recipes",
+    "finite directed routing",
+    "exact rational arithmetic"
+  ]
+}

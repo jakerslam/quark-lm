@@ -1,0 +1,146 @@
+[
+  {
+    "id": "temporal.fill_duration",
+    "version": 1,
+    "inputs": [
+      "m3",
+      "m3/s"
+    ],
+    "output": "s",
+    "body": [
+      "host",
+      "quotient",
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          0
+        ]
+      ],
+      [
+        "host",
+        "positive",
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          24,
+          2
+        ],
+        12
+      ]
+    ],
+    "scope": "Constant positive inflow",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "temporal.finish",
+    "version": 1,
+    "inputs": [
+      "s",
+      "s"
+    ],
+    "output": "s",
+    "body": [
+      "host",
+      "add",
+      [
+        "arg",
+        0
+      ],
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          3,
+          8
+        ],
+        11
+      ]
+    ],
+    "scope": "Sequential start plus duration",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "temporal.join",
+    "version": 1,
+    "inputs": [
+      "s",
+      "s"
+    ],
+    "output": "s",
+    "body": [
+      "host",
+      "max",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          3,
+          5
+        ],
+        5
+      ]
+    ],
+    "scope": "Earliest start after both supplied predecessor finish times",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "temporal.by_deadline",
+    "version": 1,
+    "inputs": [
+      "s",
+      "s"
+    ],
+    "output": "bool",
+    "body": [
+      "host",
+      "le",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          4,
+          5
+        ],
+        true
+      ]
+    ],
+    "scope": "Finish no later than deadline",
+    "provenance": "researcher supplied"
+  }
+]

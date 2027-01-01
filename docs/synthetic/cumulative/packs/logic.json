@@ -1,0 +1,95 @@
+[
+  {
+    "id": "logic.and",
+    "version": 1,
+    "inputs": [
+      "bool",
+      "bool"
+    ],
+    "output": "bool",
+    "body": [
+      "host",
+      "and",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          true,
+          false
+        ],
+        false
+      ]
+    ],
+    "scope": "Conservative missing-input propagation by caller",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "logic.or",
+    "version": 1,
+    "inputs": [
+      "bool",
+      "bool"
+    ],
+    "output": "bool",
+    "body": [
+      "host",
+      "or",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          true,
+          false
+        ],
+        true
+      ]
+    ],
+    "scope": "Conservative missing-input propagation by caller",
+    "provenance": "researcher supplied"
+  },
+  {
+    "id": "logic.not",
+    "version": 1,
+    "inputs": [
+      "bool"
+    ],
+    "output": "bool",
+    "body": [
+      "host",
+      "not",
+      [
+        "arg",
+        0
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          true
+        ],
+        false
+      ]
+    ],
+    "scope": "Boolean negation",
+    "provenance": "researcher supplied"
+  }
+]

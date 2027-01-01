@@ -1,0 +1,227 @@
+{
+  "facts": {
+    "voltage": [
+      "V",
+      18
+    ],
+    "ra": [
+      "ohm",
+      7
+    ],
+    "rb": [
+      "ohm",
+      1
+    ],
+    "items": [
+      "objects",
+      [
+        [
+          "load",
+          5,
+          4
+        ]
+      ]
+    ],
+    "item": [
+      "id",
+      "load"
+    ],
+    "aperture": [
+      "m",
+      8
+    ],
+    "limit": [
+      "J",
+      1678
+    ],
+    "ready": [
+      "s",
+      2
+    ],
+    "deadline": [
+      "s",
+      14
+    ],
+    "graph": [
+      "graph",
+      [
+        [
+          "a",
+          "b",
+          6
+        ],
+        [
+          "a",
+          "c",
+          4
+        ],
+        [
+          "a",
+          "d",
+          3
+        ],
+        [
+          "b",
+          "a",
+          3
+        ],
+        [
+          "b",
+          "d",
+          5
+        ],
+        [
+          "c",
+          "a",
+          3
+        ],
+        [
+          "c",
+          "b",
+          2
+        ],
+        [
+          "c",
+          "d",
+          2
+        ],
+        [
+          "d",
+          "a",
+          6
+        ],
+        [
+          "d",
+          "b",
+          2
+        ],
+        [
+          "d",
+          "c",
+          7
+        ]
+      ]
+    ],
+    "source": [
+      "id",
+      "a"
+    ],
+    "target": [
+      "id",
+      "d"
+    ]
+  },
+  "steps": [
+    {
+      "out": "box",
+      "concept": "objects.width",
+      "in": [
+        "items",
+        "item"
+      ]
+    },
+    {
+      "out": "fits",
+      "concept": "spatial.fits_axis",
+      "in": [
+        "box",
+        "aperture"
+      ]
+    },
+    {
+      "out": "route",
+      "concept": "algorithms.shortest_route",
+      "in": [
+        "graph",
+        "source",
+        "target"
+      ]
+    },
+    {
+      "out": "travel",
+      "concept": "algorithms.route_duration",
+      "in": [
+        "route"
+      ]
+    },
+    {
+      "out": "finish",
+      "concept": "temporal.finish",
+      "in": [
+        "ready",
+        "travel"
+      ]
+    },
+    {
+      "out": "on_time",
+      "concept": "temporal.by_deadline",
+      "in": [
+        "finish",
+        "deadline"
+      ]
+    },
+    {
+      "out": "resistance",
+      "concept": "electrical.parallel",
+      "in": [
+        "ra",
+        "rb"
+      ]
+    },
+    {
+      "out": "current",
+      "concept": "electrical.current",
+      "in": [
+        "voltage",
+        "resistance"
+      ]
+    },
+    {
+      "out": "power",
+      "concept": "electrical.power",
+      "in": [
+        "voltage",
+        "current"
+      ]
+    },
+    {
+      "out": "energy",
+      "concept": "electrical.energy",
+      "in": [
+        "power",
+        "travel"
+      ]
+    },
+    {
+      "out": "in_budget",
+      "concept": "electrical.energy_within",
+      "in": [
+        "energy",
+        "limit"
+      ]
+    },
+    {
+      "out": "ready_and_fit",
+      "concept": "logic.and",
+      "in": [
+        "on_time",
+        "fits"
+      ]
+    },
+    {
+      "out": "allowed",
+      "concept": "logic.and",
+      "in": [
+        "ready_and_fit",
+        "in_budget"
+      ]
+    }
+  ],
+  "goals": [
+    "route",
+    "energy",
+    "allowed",
+    "finish",
+    "current"
+  ]
+}

@@ -1,0 +1,1 @@
+8 invalid inputs rejected; revised voltage recomputed dependent energy

@@ -1,0 +1,2 @@
+legacy portable expression records 17 Cycle 111 typed records 10 overlap across legacy formats []
+validated in original runtimes. No cross-format substitution was attempted.

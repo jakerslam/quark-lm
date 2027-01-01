@@ -1,0 +1,13 @@
+# Foundations 114 · Demand-driven Cognitive Scaling
+
+[Cycle 114](../c114/README.md) · [Measured workload](../c114/results.txt) · [Scaling probe](../c114/extensions.txt)
+
+The integrated delivery request asks for route, energy, eligibility, finish time and current. These outputs share route, current and power calculations. Following each dependency afresh repeated those computations. A request-local fact table provides exact reuse and expires at the request boundary.
+
+Across 96 paired requests, demand with request-local memoization executed 1,176 concept calls versus 2,403 without. Query-only process CPU fell from about 23.2 to 10.9 ms over the cohort, in one alternating-order run. The independent conventional topological pass used 1,167 calls, with the same answers, so this improvement is shared evaluation. On reachable cases both enabled implementations perform 1,131 calls. The nine-call gap is evaluation order before an unavailable dependency. A first-time manifest load plus shape and fixture checks averaged no claim beyond the observed 1.5 ms run. Serialization, revision and sustained compiled cache costs were not measured.
+
+From one to 128 independently named assets using the same recipe, calls rose from 13 to 1,664. CPU rose from roughly one tenth of a millisecond to roughly 11 ms, and instrumented peak Python allocation reached approximately 0.66 MB. These are one-batch observations on cloned asset data with new identities, not larger or more diverse intellectual libraries. Trace retention contributes to measured allocations. Processor process memory and long-running service budgets remain unmeasured. The per-request producer map still inspects all submitted recipe rows. Demand filters evaluation work only after indexing.
+
+**Subtraction decision.** Keep exact validation, typed local recipe bindings, the request-local memo and mature host procedures. Skip a new global selector, proof compiler and persistent cross-request value cache for this model. Fresh requests recompute after changed observations. Advanced invalidation and compilation become relevant if profiling a larger genuinely used model exposes repeated validation or inter-request reuse. Exact side-by-side comparison with conventional topological evaluation remains the baseline.
+
+Test the next meaningful bottleneck on requests with multiple routes and incompatible resource histories. Factor route eligibility into search rather than repeatedly computing infeasible paths. Include domain-independent output constraints, a conventional solver with the same observations, and task-driven measurements of how much of the library is activated.

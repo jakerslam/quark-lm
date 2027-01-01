@@ -1,0 +1,5 @@
+model records 32 cold load ms 1.509816
+cross-domain Counter({'ineligible': 62, 'eligible': 25, 'unreachable': 9})
+matched CPU and execution Counter({(False, 'cpu_ns'): 23196585, (True, 'cpu_ns'): 10913284, (False, 'calls'): 2403, (True, 'calls'): 1176})
+missing input and unit mismatch controls passed
+independently specified 6480 J, 6 m and 120 s cases passed (lever scaled consistently in metres)
