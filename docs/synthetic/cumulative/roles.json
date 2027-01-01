@@ -11,5 +11,14 @@
  ["lever.arm","mechanics.required_arm","lever.moment","lever.force"],
  ["lever.fits","spatial.fits_axis","lever.arm","lever.clearance"],
  ["work.cost","mechanics.work","work.force","work.distance"],
- ["work.within_budget","electrical.energy_within","work.cost","work.budget"]
+ ["work.within_budget","electrical.energy_within","work.cost","work.budget"],
+ ["accel.value","mechanics.acceleration","accel.net_force","accel.mass"],
+ ["mass.value","mechanics.inertial_mass","mass.net_force","mass.acceleration"],
+ ["resistor.power","electrical.dissipation_vi","resistor.voltage","resistor.current"],
+ ["resistor.power","electrical.dissipation_ir","resistor.current","resistor.resistance"],
+ ["resistor.power","electrical.dissipation_vr","resistor.voltage","resistor.resistance"],
+ ["fill.duration","temporal.fill_duration","fill.volume","fill.rate"],
+ ["lift.work","mechanics.lift_work","lift.weight","lift.rise"],
+ ["lift.duration","temporal.energy_duration","lift.work","lift.power"],
+ ["lift.on_time","temporal.by_deadline","lift.duration","lift.available_time"]
 ]

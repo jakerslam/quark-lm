@@ -175,5 +175,58 @@
     ],
     "scope": "Deadline minus absolute release time; may be negative",
     "provenance": "researcher supplied"
+  },
+  {
+    "id": "temporal.energy_duration",
+    "version": 1,
+    "inputs": [
+      "J",
+      "W"
+    ],
+    "output": "s",
+    "body": [
+      "host",
+      "quotient",
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          0
+        ]
+      ],
+      [
+        "host",
+        "positive",
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          120,
+          8
+        ],
+        15
+      ],
+      [
+        [
+          3,
+          2
+        ],
+        {
+          "fraction": [
+            3,
+            2
+          ]
+        }
+      ]
+    ],
+    "scope": "Nonnegative energy delivered at constant strictly positive useful power",
+    "provenance": "Cycle 122 researcher supplied"
   }
 ]

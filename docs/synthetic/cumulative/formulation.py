@@ -1,80 +1,186 @@
-"""Resolve explicitly declared quantity roles using the canonical evaluator."""
+"""Resolve supplied semantic roles and execute through the canonical evaluator."""
+
 from collections import defaultdict
-from pathlib import Path
 import json
-from model import load, validate_value, decode
+from pathlib import Path
+
+from kernel import OutsideScope
+from model import decode, load, validate_value
+
 
 def catalog(model, rows=None):
     if rows is None:
-        rows=json.loads(Path(__file__).with_name("roles.json").read_text())
-    rules={}
-    kinds={}
-    for out,name,*inputs in rows:
-        spec=model.records[name]
-        if out in rules or len(inputs)!=len(spec["inputs"]):
+        rows = json.loads(Path(__file__).with_name("roles.json").read_text())
+    rules, kinds = {}, {}
+    for out, name, *inputs in rows:
+        spec = model.records[name]
+        producer = (name, inputs)
+        if len(inputs) != len(spec["inputs"]) or producer in rules.get(out, ()):
             raise ValueError("duplicate producer or mismatched arity")
-        rules[out]=name,inputs
-        for role,kind in zip([out,*inputs],[spec["output"],*spec["inputs"]]):
-            if kinds.setdefault(role,kind)!=kind:
+        rules.setdefault(out, []).append(producer)
+        for role, kind in zip([out, *inputs], [spec["output"], *spec["inputs"]]):
+            if kinds.setdefault(role, kind) != kind:
                 raise ValueError("incompatible role")
-    return rules,kinds
+    return rules, kinds
 
-def formulate(model, request, registry=None):
-    rules,kinds=catalog(model) if registry is None else registry
-    goal=request["objective"]
-    if goal not in rules:
-        return dict(status="unsupported",requirement=goal)
-    facts=defaultdict(list)
-    identities=set()
-    for f in request["facts"]:
-        key,role,kind,value=(f[k] for k in ("id","role","type","value"))
+
+def observations(request, rules, kinds):
+    facts = defaultdict(list)
+    identities = set()
+    for fact in request["facts"]:
+        key, role, kind, value = (fact[k] for k in ("id", "role", "type", "value"))
         if type(key) is not str or key in identities or key.startswith("derived:"):
             raise ValueError("duplicate or reserved identity")
         if role is not None and type(role) is not str:
             raise ValueError("invalid role")
         identities.add(key)
-        if value is not None:validate_value(kind,decode(value))
-        if role in kinds and kinds[role]!=kind:raise ValueError("wrong role type")
-        # Only observed leaf quantities may enter. A supplied intermediate
-        # cannot bypass the declared computation or its applicability checks.
-        if role in rules:raise ValueError("derived roles cannot be supplied as facts")
-        facts[role].append((key,kind,value))
-    bindings={}
-    steps=[]
-    resolved={}
-    active=set()
-    inspected=0
-    def need(role):
-        nonlocal inspected
-        if role in resolved:return resolved[role]
-        if role in active:raise ValueError("cyclic role dependency")
-        observations=facts[role]
-        if len(observations)>1:raise LookupError("ambiguous",role)
-        if observations:
-            key,kind,value=observations[0]
-            if value is None:raise LookupError("unknown",role)
-            bindings[key]=[kind,value]
-        else:
-            if role not in rules:raise LookupError("unknown",role)
-            inspected+=1
-            name,inputs=rules[role]
-            active.add(role)
-            args=[need(r) for r in inputs]
-            active.remove(role)
-            key="derived:"+role
-            steps.append({"out":key,"concept":name,"in":args})
-        resolved[role]=key
-        return key
-    try:target=need(goal)
-    except LookupError as e:return dict(status=e.args[0],requirement=e.args[1],candidates=inspected)
-    return dict(status="formulated",candidates=inspected,
-                recipe=dict(facts=bindings,steps=steps,goals=[target]))
+        if value is not None:
+            validate_value(kind, decode(value))
+        if role in kinds and kinds[role] != kind:
+            raise ValueError("wrong role type")
+        if role in rules:
+            raise ValueError("derived roles cannot be supplied as facts")
+        facts[role].append((key, kind, value))
+    return facts
 
-def solve(model, request):
-    result=formulate(model,request)
-    if result["status"]=="formulated":result["answer"]=model.solve(result["recipe"])
+
+class Unresolved(Exception):
+    pass
+
+
+def observed(facts, role):
+    entries = facts.get(role, ())
+    if len(entries) > 1:
+        raise Unresolved("ambiguous", role)
+    if not entries or entries[0][2] is None:
+        raise Unresolved("unknown", role)
+    return entries[0]
+
+
+def formulate(model, request, registry=None):
+    rules, kinds = catalog(model) if registry is None else registry
+    goal = request["objective"]
+    if goal not in rules:
+        return dict(status="unsupported", requirement=goal)
+    facts = observations(request, rules, kinds)
+    order = {}
+    active = set()
+
+    def visit(role):
+        if role in active:
+            raise ValueError("cyclic role dependency")
+        if role in order or role not in rules:
+            return
+        active.add(role)
+        for _, inputs in rules[role]:
+            for dependency in inputs:
+                visit(dependency)
+        active.remove(role)
+        order[role] = rules[role]
+
+    visit(goal)
+    if any(len(producers) > 1 for producers in order.values()):
+        return dict(status="alternatives", goal=goal, order=order, facts=facts)
+
+    bindings, resolved, steps = {}, {}, []
+
+    def need(role):
+        if role not in resolved:
+            if role in order:
+                (name, inputs), = order[role]
+                key = "derived:" + role
+                steps.append({"out": key, "concept": name, "in": [need(r) for r in inputs]})
+            else:
+                key, kind, value = observed(facts, role)
+                bindings[key] = [kind, value]
+            resolved[role] = key
+        return resolved[role]
+
+    try:
+        target = need(goal)
+    except Unresolved as error:
+        status, requirement = error.args
+        return dict(status=status, requirement=requirement, candidates=len(order))
+    return dict(status="formulated", candidates=len(order),
+                recipe=dict(facts=bindings, steps=steps, goals=[target]))
+
+
+def evaluate_alternatives(model, plan):
+    # Settle each relevant role once. Compare intermediate values before they
+    # can be hidden by a downstream threshold or other many-to-one operation.
+    settled, receipts = {}, {}
+    for role, producers in plan["order"].items():
+        values, issues, attempts = [], [], []
+        for name, inputs in producers:
+            args, blockers = [], []
+            for dependency in inputs:
+                try:
+                    if dependency in settled:
+                        status, payload = settled[dependency]
+                        if status != "verified":
+                            raise Unresolved(status, dependency)
+                        args.append(payload)
+                    else:
+                        _, kind, value = observed(plan["facts"], dependency)
+                        args.append([kind, value])
+                except Unresolved as error:
+                    blockers.append(error.args[0])
+            if blockers:
+                issues.extend(blockers)
+                continue
+            keys = [str(i) for i in range(len(args))]
+            recipe = dict(facts=dict(zip(keys, args)), goals=[role],
+                          steps=[{"out": role, "concept": name, "in": keys}])
+            try:
+                answer = model.solve(recipe)
+                if answer["status"] != "evaluated":
+                    issues.append("blocked")
+                    attempts.append({"recipe": recipe, "answer": answer})
+                    continue
+                value = answer["values"][role]
+                attempts.append({"recipe": recipe, "answer": answer})
+                values.append(value)
+            except OutsideScope as error:
+                issues.append("blocked")
+                attempts.append({"recipe": recipe, "blocked": str(error)})
+        if ("inconsistent" in issues or any(v != values[0] for v in values)
+                or (values and "blocked" in issues)):
+            result = ("inconsistent", None)
+        elif "ambiguous" in issues:
+            result = ("ambiguous", None)
+        elif values:
+            result = ("verified", [model.records[producers[0][0]]["output"], values[0]])
+        else:
+            result = ("blocked" if "blocked" in issues else "unknown", None)
+        settled[role] = result
+        receipts[role] = attempts
+    status, payload = settled[plan["goal"]]
+    return dict(status=status, values={plan["goal"]: payload[1]} if payload else {},
+                attempts=receipts)
+
+
+def execute(model, result):
+    if result["status"] == "alternatives":
+        return evaluate_alternatives(model, result)
+    if result["status"] == "formulated":
+        try:
+            return dict(result, answer=model.solve(result["recipe"]))
+        except OutsideScope as error:
+            return dict(result, status="blocked", reason=str(error))
     return result
 
-if __name__=="__main__":
+
+def solve(model, request, registry=None):
+    result = execute(model, formulate(model, request, registry))
+    assumptions = request.get("assumptions", [])
+    if not isinstance(assumptions, list) or not all(type(a) is str and a for a in assumptions):
+        raise ValueError("assumptions must be named")
+    if assumptions and (result["status"] == "verified"
+                        or result.get("answer", {}).get("status") == "evaluated"):
+        return dict(result, status="conditional", assumptions=assumptions)
+    return result
+
+
+if __name__ == "__main__":
     import sys
-    print(json.dumps(solve(load(),json.loads(Path(sys.argv[1]).read_text())),indent=2))
+    print(json.dumps(solve(load(), json.loads(Path(sys.argv[1]).read_text())), indent=2))

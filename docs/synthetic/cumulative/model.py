@@ -85,6 +85,8 @@ def validate_value(kind, value):
         valid = isinstance(value, (tuple, list))
     elif kind in {
         "scalar",
+        "kg",
+        "m/s2",
         "m",
         "m2",
         "m3",

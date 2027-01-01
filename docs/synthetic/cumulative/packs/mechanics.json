@@ -175,5 +175,138 @@
     ],
     "scope": "Constant force parallel to displacement",
     "provenance": "researcher supplied"
+  },
+  {
+    "id": "mechanics.acceleration",
+    "version": 1,
+    "inputs": [
+      "N",
+      "kg"
+    ],
+    "output": "m/s2",
+    "body": [
+      "host",
+      "quotient",
+      [
+        "arg",
+        0
+      ],
+      [
+        "host",
+        "positive",
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          -15,
+          6
+        ],
+        {
+          "fraction": [
+            -5,
+            2
+          ]
+        }
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        0
+      ]
+    ],
+    "scope": "One signed axis, constant positive inertial mass and supplied net force",
+    "provenance": "Cycle 122 researcher supplied"
+  },
+  {
+    "id": "mechanics.inertial_mass",
+    "version": 1,
+    "inputs": [
+      "N",
+      "m/s2"
+    ],
+    "output": "kg",
+    "body": [
+      "host",
+      "quotient",
+      [
+        "host",
+        "positive",
+        [
+          "arg",
+          0
+        ]
+      ],
+      [
+        "host",
+        "positive",
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          21,
+          3
+        ],
+        7
+      ]
+    ],
+    "scope": "Positive magnitudes of collinear, consistent nonzero net force and acceleration",
+    "provenance": "Cycle 122 researcher supplied"
+  },
+  {
+    "id": "mechanics.lift_work",
+    "version": 1,
+    "inputs": [
+      "N",
+      "m"
+    ],
+    "output": "J",
+    "body": [
+      "call",
+      "mechanics.work",
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          0
+        ]
+      ],
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [
+      "mechanics.work"
+    ],
+    "evidence": [
+      [
+        [
+          24,
+          5
+        ],
+        120
+      ]
+    ],
+    "scope": "Ideal quasistatic vertical lift, nonnegative weight and rise; losses omitted",
+    "provenance": "Cycle 122 researcher supplied"
   }
 ]

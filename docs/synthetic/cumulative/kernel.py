@@ -30,21 +30,31 @@ def path(edges, source, goal):
     return None
 
 
+class OutsideScope(ValueError):
+    """The supplied quantities violate a quantitative applicability guard."""
+
+
 def divide(a, b):
     if not b:
-        raise ValueError("nonzero denominator required")
+        raise OutsideScope("nonzero denominator required")
     return Fraction(a) / Fraction(b)
+
+
+def require(condition, value):
+    if condition is not True:
+        raise OutsideScope("applicability condition failed")
+    return value
 
 
 def nonnegative(x):
     if x < 0:
-        raise ValueError("nonnegative physical quantity required")
+        raise OutsideScope("nonnegative physical quantity required")
     return x
 
 
 def positive(x):
     if x <= 0:
-        raise ValueError("positive physical quantity required")
+        raise OutsideScope("positive physical quantity required")
     return x
 
 
@@ -90,6 +100,7 @@ HOST = {
     "or": (2, operator.or_),
     "not": (1, operator.not_),
     "positive": (1, positive),
+    "require": (2, require),
     "nonnegative": (1, nonnegative),
     "linear": (3, linear),
     "route": (3, path),
