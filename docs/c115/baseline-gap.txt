@@ -1,0 +1,3 @@
+fastest (2, ('a', 'b', 'd')) known energy 16 budget 7
+cheapest-energy (2, ('a', 'e', 'd')) known duration 8 deadline 5
+valid alternative a-c-d, time 4 energy 6
