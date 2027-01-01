@@ -1,0 +1,2 @@
+Reset legal at every tested tick; only start 2 permits the final action.
+Unknown, resource-bounded exact search, cap split and fractional replay controls passed.
