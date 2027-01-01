@@ -1,0 +1,4 @@
+{"inventory": 29, "labels": 6, "attempts": 589, "tree": ["spatial.fits_axis", ["spatial.distance", 0, 1], 1], "search_cpu_ns": 59142422, "predictions": {"(True, True)": 41, "(False, False)": 11, "(True, False)": 33, "(False, True)": 11}}
+{"inventory": 29, "labels": 7, "attempts": 12000, "tree": null, "search_cpu_ns": 1119647043, "predictions": {}}
+{"inventory": 4, "labels": 6, "attempts": 183, "tree": ["temporal.by_deadline", ["temporal.fill_duration", ["spatial.volume", 0, 2, 2], 3], 5], "search_cpu_ns": 22632851, "predictions": {"(True, True)": 39, "(True, False)": 28, "(False, True)": 13, "(False, False)": 16}}
+{"inventory": 4, "labels": 7, "attempts": 527, "tree": ["temporal.by_deadline", ["temporal.finish", 4, ["temporal.fill_duration", ["spatial.volume", 0, 1, 2], 3]], 5], "search_cpu_ns": 64985103, "predictions": {"(True, True)": 52, "(False, False)": 44}}

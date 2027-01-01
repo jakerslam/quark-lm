@@ -1,0 +1,15 @@
+[
+ ["reservoir.volume","spatial.volume","reservoir.length","reservoir.width","reservoir.depth"],
+ ["reservoir.duration","temporal.fill_duration","reservoir.volume","reservoir.rate"],
+ ["reservoir.finish","temporal.finish","reservoir.start","reservoir.duration"],
+ ["reservoir.on_time","temporal.by_deadline","reservoir.finish","reservoir.deadline"],
+ ["circuit.resistance","electrical.parallel","circuit.r1","circuit.r2"],
+ ["circuit.current","electrical.current","circuit.voltage","circuit.resistance"],
+ ["circuit.power","electrical.power","circuit.voltage","circuit.current"],
+ ["circuit.heat","electrical.energy","circuit.power","circuit.duration"],
+ ["circuit.parallel_within_budget","electrical.energy_within","circuit.heat","circuit.budget"],
+ ["lever.arm","mechanics.required_arm","lever.moment","lever.force"],
+ ["lever.fits","spatial.fits_axis","lever.arm","lever.clearance"],
+ ["work.cost","mechanics.work","work.force","work.distance"],
+ ["work.within_budget","electrical.energy_within","work.cost","work.budget"]
+]
