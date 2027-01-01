@@ -18,12 +18,26 @@ def validate_value(kind, value):
     elif kind == "index":
         valid = type(value) is int
     elif kind == "state_problem":
-        valid = isinstance(value, dict) and {"bounds","initial","actions","goal","deadline"} <= value.keys()
+        valid = (
+            isinstance(value, dict)
+            and {"bounds", "initial", "actions", "goal", "deadline"} <= value.keys()
+        )
     elif kind == "state_plan":
-        valid = isinstance(value,(list,tuple)) and bool(value) and (
-            (value[0] in ("unknown","infeasible","exhausted") and len(value)==1) or
-            (value[0] in ("optimal","feasible","feasible_exhausted") and len(value)==4 and type(value[1]) is int and value[1]>=0
-             and isinstance(value[2],(list,tuple)) and isinstance(value[3],(list,tuple))))
+        valid = (
+            isinstance(value, (list, tuple))
+            and bool(value)
+            and (
+                (value[0] in ("unknown", "infeasible", "exhausted") and len(value) == 1)
+                or (
+                    value[0] in ("optimal", "feasible", "feasible_exhausted")
+                    and len(value) == 4
+                    and type(value[1]) is int
+                    and value[1] >= 0
+                    and isinstance(value[2], (list, tuple))
+                    and isinstance(value[3], (list, tuple))
+                )
+            )
+        )
     elif kind == "resource_graph":
         return validate_edges(value)
     elif kind == "resource_route":

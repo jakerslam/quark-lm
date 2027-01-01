@@ -312,11 +312,26 @@ def build():
         [[[12, 4], 8]],
         "Deadline minus absolute release time; may be negative",
     )
-    probe={"bounds":{"x":[0,2]},"initial":{"x":0},"goal":[["x","eq",2]],"deadline":2,
-           "actions":[{"id":"step","duration":1,"guards":[],"effects":[["x","add",1]]}]}
-    add("algorithms.guarded_plan",["state_problem","index"],"state_plan",H("guarded_plan",A(0),A(1)),
-        [[[probe,4],["optimal",2,["step","step"],[["x",2]]]],[[probe,0],["exhausted"]]],
-        "Deterministic bounded integer state, conjunction guards, simultaneous constant writes or increments, nonnegative duration; optional static actions only")
+    probe = {
+        "bounds": {"x": [0, 2]},
+        "initial": {"x": 0},
+        "goal": [["x", "eq", 2]],
+        "deadline": 2,
+        "actions": [
+            {"id": "step", "duration": 1, "guards": [], "effects": [["x", "add", 1]]}
+        ],
+    }
+    add(
+        "algorithms.guarded_plan",
+        ["state_problem", "index"],
+        "state_plan",
+        H("guarded_plan", A(0), A(1)),
+        [
+            [[probe, 4], ["optimal", 2, ["step", "step"], [["x", 2]]]],
+            [[probe, 0], ["exhausted"]],
+        ],
+        "Deterministic bounded integer state, conjunction guards, simultaneous constant writes or increments, nonnegative duration; optional static actions only",
+    )
     (ROOT / "packs").mkdir(exist_ok=True)
     files = []
     for key, records in sorted(packs.items()):

@@ -1,0 +1,4 @@
+after {'records': 35, 'pack_bytes': 22340, 'runtime_bytes': 24152, 'cpu_ns': 41990206.0, 'wall_ns': 41992955.0, 'resident': 86262, 'model_peak': 120794, 'peak': 557448}
+load ns 2230345
+before {'records': 34, 'pack_bytes': 20087, 'runtime_bytes': 16604, 'cpu_ns': 41948624.0, 'wall_ns': 43696366.0, 'resident': 76688, 'model_peak': 108444, 'peak': 556408}
+load ns 1970210

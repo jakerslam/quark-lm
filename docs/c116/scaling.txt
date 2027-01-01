@@ -1,0 +1,9 @@
+12 20 parent [{'expanded': 113, 'generated': 242, 'discovered': 128, 'frontier': 19}] CPU ms 1.152 peak KiB 20.5
+12 20 history [{'expanded': 113, 'generated': 242, 'discovered': 128, 'frontier': 19}] CPU ms 1.217 peak KiB 16.0
+12 20 eager [{'arcs': 989}] CPU ms 6.251 peak KiB 259.7
+24 32 history [{'expanded': 517, 'generated': 1279, 'discovered': 537, 'frontier': 42}] CPU ms 4.702 peak KiB 45.7
+24 32 parent [{'expanded': 517, 'generated': 1279, 'discovered': 537, 'frontier': 42}] CPU ms 4.911 peak KiB 63.3
+24 32 eager [{'arcs': 3705}] CPU ms 30.137 peak KiB 1369.9
+48 48 history [{'expanded': 1788, 'generated': 4788, 'discovered': 1838, 'frontier': 68}] CPU ms 18.151 peak KiB 160.5
+48 48 parent [{'expanded': 1788, 'generated': 4788, 'discovered': 1838, 'frontier': 68}] CPU ms 16.654 peak KiB 291.8
+48 48 eager [{'arcs': 12057}] CPU ms 143.244 peak KiB 5134.0

@@ -22,3 +22,9 @@ The recipe format describes a preformulated problem. It has no implicit unit con
 `algorithms.resource_route` resolves directed alternatives with integer seconds, integer joules and per-edge clearance. Input edge rows are `[id, from, to, seconds, joules, clearance]`, with null marking a missing edge observation. The operator minimizes elapsed time and then consumed energy within the given limits, returning an exact edge witness when supported. Missing facts can leave optimality unresolved. See the [contract and benchmark](../../c115/README.md).
 
 Use `python model.py solve ../../c115/route-example.json --compact` to omit the intermediate trace while retaining results and operation counts. Full tracing remains the default.
+
+## Cycle 116
+
+`algorithms.guarded_plan` accepts a bounded integer state problem and an expansion cap. Supplied actions have static Boolean or unresolved availability, conjunctive guards, simultaneous assignments or increments and nonnegative durations. The solver returns a scoped status, elapsed time, action IDs and final values for verified witnesses. No clock-valued action guards or implicit recharge semantics are supplied.
+
+Try `python model.py solve ../../c116/charging-example.json --compact`. The [Cycle 116 contract and evaluation](../../c116/README.md) explain bounds, uncertainty and exhaustion.
