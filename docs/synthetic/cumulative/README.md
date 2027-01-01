@@ -16,3 +16,9 @@ python model.py solve ../../c114/delivery-example.json
 Use `Model(json.loads(exported_text))` to restore an exported closure. Standalone packs load their dependency closures. `build.py` is the source generator for the existing JSON data. A problem specifies typed facts, named invocation steps and output goals. A fact is a pair of a quantity tag and value. Exact fractions may use an object with a `fraction` pair. Duplicate producers, incompatible bindings and cyclic reachable recipes are rejected. Unknown referenced facts yield an unknown status. An unreachable route is a legitimate route output and blocks a later request for its duration. Traces record evaluated values. External checks establish verification.
 
 The recipe format describes a preformulated problem. It has no implicit unit conversions, dynamic solver dispatch, alternative producers, generalized theorem prover or automatic authority for supplied facts. Legacy scopes and present SI scopes are distinct.
+
+## Cycle 115
+
+`algorithms.resource_route` resolves directed alternatives with integer seconds, integer joules and per-edge clearance. Input edge rows are `[id, from, to, seconds, joules, clearance]`, with null marking a missing edge observation. The operator minimizes elapsed time and then consumed energy within the given limits, returning an exact edge witness when supported. Missing facts can leave optimality unresolved. See the [contract and benchmark](../../c115/README.md).
+
+Use `python model.py solve ../../c115/route-example.json --compact` to omit the intermediate trace while retaining results and operation counts. Full tracing remains the default.

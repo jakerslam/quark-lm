@@ -1,0 +1,1 @@
+Counter({'optimal': 38, 'infeasible': 26})

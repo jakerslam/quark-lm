@@ -1,2 +1,2 @@
 Counter({'infeasible': 95, 'optimal': 31, 'unknown': 8, 'feasible': 2})
-mean solver us 137.0821029411765
+mean solver us 79.93741911764707

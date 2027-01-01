@@ -20,11 +20,20 @@ def validate_value(kind, value):
     elif kind == "resource_graph":
         return validate_edges(value)
     elif kind == "resource_route":
-        tags=("infeasible","unknown","optimal","feasible")
-        valid=(isinstance(value,(list,tuple)) and bool(value) and value[0] in tags and
-               (len(value)==1 if value[0] in tags[:2] else
-               len(value)==4 and all(type(v) is int and v>=0 for v in value[1:3]) and
-               isinstance(value[3],(list,tuple)) and all(type(v) is str for v in value[3])))
+        tags = ("infeasible", "unknown", "optimal", "feasible")
+        valid = (
+            isinstance(value, (list, tuple))
+            and bool(value)
+            and value[0] in tags
+            and (
+                len(value) == 1
+                if value[0] in tags[:2]
+                else len(value) == 4
+                and all(type(v) is int and v >= 0 for v in value[1:3])
+                and isinstance(value[3], (list, tuple))
+                and all(type(v) is str for v in value[3])
+            )
+        )
     elif kind == "graph":
         valid = isinstance(value, (tuple, list)) and all(
             isinstance(r, (tuple, list))
@@ -175,7 +184,7 @@ class Model:
             pending.extend(self.records[k]["dependencies"])
         return copy.deepcopy([self.records[k] for k in sorted(expanded)])
 
-    def solve(self, problem, *, memo=True):
+    def solve(self, problem, *, memo=True, trace=True):
         rows = problem["steps"]
         definitions = {r["out"]: r for r in rows}
         # Multiple producers require an explicit alternative representation.
@@ -191,7 +200,7 @@ class Model:
         memory = dict(facts)
         visiting = set()
         calls = Counter()
-        trace = []
+        events = []
 
         def need(key):
             if key in memory:
@@ -213,7 +222,8 @@ class Model:
             visiting.remove(key)
             if memo:
                 memory[key] = result
-            trace.append((key, step["concept"], encode(result[1])))
+            if trace:
+                events.append((key, step["concept"], encode(result[1])))
             return result
 
         values = {}
@@ -221,14 +231,14 @@ class Model:
             for k in problem["goals"]:
                 values[k] = encode(need(k)[1])
             return dict(
-                status="evaluated", values=values, trace=trace, calls=dict(calls)
+                status="evaluated", values=values, trace=events, calls=dict(calls)
             )
         except Missing as e:
             return dict(
                 status="unknown",
                 missing=e.args[0],
                 values=values,
-                trace=trace,
+                trace=events,
                 calls=dict(calls),
             )
         except Unavailable as e:
@@ -236,7 +246,7 @@ class Model:
                 status="blocked",
                 reason=e.args[0],
                 values=values,
-                trace=trace,
+                trace=events,
                 calls=dict(calls),
             )
 
@@ -290,7 +300,11 @@ if __name__ == "__main__":
     elif command == "export":
         result = lib.export(args or None)
     elif command == "solve":
-        result = lib.solve(json.loads(Path(args[0]).read_text()))
+        if len(args) not in (1, 2) or len(args) == 2 and args[1] != "--compact":
+            raise SystemExit("usage: model.py solve FILE [--compact]")
+        result = lib.solve(json.loads(Path(args[0]).read_text()), trace=len(args) == 1)
     else:
-        raise SystemExit("usage: model.py inspect [domain] | export [IDs] | solve FILE")
+        raise SystemExit(
+            "usage: model.py inspect [domain] | export [IDs] | solve FILE [--compact]"
+        )
     print(json.dumps(result, indent=2))

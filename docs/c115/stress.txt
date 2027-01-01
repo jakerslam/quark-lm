@@ -1,0 +1,4 @@
+4 (7, 8) Pareto ms 0.051395 expanded-state bare ms 0.020837
+6 (31, 32) Pareto ms 0.09964 expanded-state bare ms 0.046177
+8 (127, 128) Pareto ms 0.383176 expanded-state bare ms 0.161248
+10 (511, 512) Pareto ms 2.661686 expanded-state bare ms 1.134223
