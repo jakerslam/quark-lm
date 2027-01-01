@@ -1,0 +1,18 @@
+route permutations {('witness', 'verified'): 72, 'suboptimal but valid': 16, ('exact', 'optimal'): 72, ('witness', 'infeasible'): 72, ('exact', 'infeasible'): 72}
+route Limits(attempts=0, calls=12, expansions=250) exhausted None
+route Limits(attempts=8, calls=0, expansions=250) exhausted None
+route Limits(attempts=1, calls=12, expansions=250) verified ['feasible', 9, 3, ['da', 'db']]
+route latent shortcut feasible
+route warm streams {('last', 'verified'): 144, ('last', 'infeasible'): 144, ('success', 'verified'): 144, ('success', 'infeasible'): 144, ('cost', 'verified'): 144, ('cost', 'infeasible'): 144, ('ucb', 'verified'): 144, ('ucb', 'infeasible'): 144, ('fixed', 'verified'): 144, ('fixed', 'infeasible'): 144, ('uniform', 'verified'): 144, ('uniform', 'infeasible'): 144, ('restart', 'verified'): 140, ('restart', 'exhausted'): 148}
+plan permutations {('witness', 'verified'): 72, 'suboptimal but valid': 28, ('exact', 'optimal'): 72, ('witness', 'infeasible'): 48, ('exact', 'infeasible'): 48}
+plan Limits(attempts=0, calls=12, expansions=250) exhausted None
+plan Limits(attempts=8, calls=0, expansions=250) exhausted None
+plan Limits(attempts=1, calls=12, expansions=250) verified ['feasible', 9, ['pa', 'pb'], [['fuel', 5], ['node', 9]]]
+inner zero expansion witness exhausted
+inner zero expansion exact exhausted
+plan latent shortcut feasible
+plan warm streams {('last', 'verified'): 144, ('last', 'infeasible'): 96, ('success', 'verified'): 144, ('success', 'infeasible'): 96, ('cost', 'verified'): 144, ('cost', 'infeasible'): 96, ('ucb', 'verified'): 144, ('ucb', 'infeasible'): 96, ('fixed', 'verified'): 144, ('fixed', 'infeasible'): 96, ('uniform', 'verified'): 144, ('uniform', 'infeasible'): 96, ('restart', 'verified'): 140, ('restart', 'exhausted'): 100}
+one-prefix probe 1 exhausted {'examined': 1, 'attempts': 1, 'calls': 1, 'input_rows': 2, 'verified': 1}
+one-prefix probe 2 exhausted {'examined': 1, 'attempts': 1, 'calls': 2, 'input_rows': 3, 'verified': 1}
+one-prefix probe 3 verified {'examined': 1, 'attempts': 1, 'calls': 3, 'input_rows': 7, 'verified': 2, 'witness_steps': 2}
+independent DC consistency check passed

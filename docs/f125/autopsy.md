@@ -1,0 +1,7 @@
+# Previous stochastic selection and adaptation
+
+[Activation 109](../f124/autopsy.md) isolated stable-context last-success reuse and a zero-hit every-request drift condition. The operation was a conventional cache and did not confer applicability. [Cycle 112](../c112/README.md) found verified applicability useful for expensive candidate construction, but fewer warm probes did not repay expensive interpreted selection. [Cycle 113](../c113/README.md) retained the same warning under compiled dispatch and rapid drift.
+
+[Foundations 124](../f124/README.md) held the evidence and executable operations constant across scan, role index and composite index. It showed that equality keys avoid incompatible branches, while same-key alternatives remain. It also failed its blind incremental correctness gate: a cached unknown disappeared from the evidence path when late resistance contradicted a prior power witness. The repaired implementation restored correctness on targeted transitions without being promoted.
+
+The different question here is whether ordering actual eligible procedures improves verified feasibility under a shared finite budget. The only persistent state ranks procedures. Derived quantities stay local to a request and are keyed by that request's checkpoint and prefix edges. Optimization and consistency use existing canonical evaluation because the first witness is insufficient for those contracts.

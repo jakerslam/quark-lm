@@ -1,0 +1,20 @@
+record groups {'setup': 1, 'stream': 3648, 'transfer': 48, 'scale': 72, 'trace': 6, 'exact': 2}
+verified row records {'stream': 466944, 'transfer': 3072, 'scale': 2304}
+route abrupt cost vs last paired median percent saving -25.023
+route alternating cost vs last paired median percent saving -14.04
+route equal cost vs last paired median percent saving -16.087
+route every cost vs last paired median percent saving -5.96
+route gradual cost vs last paired median percent saving -14.748
+route return cost vs last paired median percent saving -7.968
+route stable cost vs last paired median percent saving -7.159
+route unseen cost vs last paired median percent saving -11.103
+route verified out of 24576 {'ucb': 24576, 'cost': 24576, 'last': 24576, 'global': 24576, 'uniform': 24576, 'success': 24576, 'fixed': 24576, 'direct': 24576, 'restart': 24440, 'uniform_cold': 24576}
+plan abrupt cost vs last paired median percent saving -11.49
+plan alternating cost vs last paired median percent saving -4.323
+plan equal cost vs last paired median percent saving -3.953
+plan every cost vs last paired median percent saving -3.835
+plan gradual cost vs last paired median percent saving -18.368
+plan return cost vs last paired median percent saving -3.493
+plan stable cost vs last paired median percent saving -4.898
+plan unseen cost vs last paired median percent saving -4.918
+plan verified out of 24576 {'ucb': 24576, 'cost': 24576, 'last': 24576, 'global': 24576, 'uniform': 24576, 'success': 24576, 'fixed': 24576, 'direct': 24576, 'restart': 24440}

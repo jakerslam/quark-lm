@@ -1,0 +1,13 @@
+route permutations {('witness', 'verified'): 72, 'suboptimal but valid': 16, ('exact', 'optimal'): 72, ('witness', 'infeasible'): 72, ('exact', 'infeasible'): 72}
+route Limits(attempts=0, calls=12, expansions=250) exhausted None
+route Limits(attempts=8, calls=0, expansions=250) exhausted None
+route Limits(attempts=1, calls=12, expansions=250) verified ['feasible', 9, 3, ['da', 'db']]
+route latent shortcut feasible
+Traceback (most recent call last):
+  File "/workspace/f125/docs/f125/reviewer.py", line 209, in <module>
+    if __name__=="__main__":tests(load())
+                            ^^^^^^^^^^^^^
+  File "/workspace/f125/docs/f125/reviewer.py", line 186, in tests
+    assert policy.history==before.history
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,141 @@
+{
+  "luby": {
+    "title": [
+      "Optimal speedup of Las Vegas algorithms"
+    ],
+    "DOI": "10.1016/0020-0190(93)90029-9",
+    "published": {
+      "date-parts": [
+        [
+          1993,
+          9
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1016/0020-0190(93)90029-9",
+    "authors": [
+      "Luby",
+      "Sinclair",
+      "Zuckerman"
+    ]
+  },
+  "auer": {
+    "title": [
+      "Finite-time Analysis of the Multiarmed Bandit Problem"
+    ],
+    "DOI": "10.1023/a:1013689704352",
+    "published": {
+      "date-parts": [
+        [
+          2002,
+          5
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1023/a:1013689704352",
+    "authors": [
+      "Auer",
+      "Cesa-Bianchi",
+      "Fischer"
+    ]
+  },
+  "li": {
+    "title": [
+      "A contextual-bandit approach to personalized news article recommendation"
+    ],
+    "DOI": "10.1145/1772690.1772758",
+    "published": {
+      "date-parts": [
+        [
+          2010,
+          4,
+          26
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1145/1772690.1772758",
+    "authors": [
+      "Li",
+      "Chu",
+      "Langford",
+      "Schapire"
+    ]
+  },
+  "sutton": {
+    "title": [
+      "Learning to predict by the methods of temporal differences"
+    ],
+    "DOI": "10.1007/bf00115009",
+    "published": {
+      "date-parts": [
+        [
+          1988,
+          8
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1007/bf00115009",
+    "authors": [
+      "Sutton"
+    ]
+  },
+  "bi": {
+    "title": [
+      "Synaptic Modifications in Cultured Hippocampal Neurons: Dependence on Spike Timing, Synaptic Strength, and Postsynaptic Cell Type"
+    ],
+    "DOI": "10.1523/jneurosci.18-24-10464.1998",
+    "published": {
+      "date-parts": [
+        [
+          1998,
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1523/jneurosci.18-24-10464.1998",
+    "authors": [
+      "Bi",
+      "Poo"
+    ]
+  },
+  "schultz": {
+    "title": [
+      "A Neural Substrate of Prediction and Reward"
+    ],
+    "DOI": "10.1126/science.275.5306.1593",
+    "published": {
+      "date-parts": [
+        [
+          1997,
+          3,
+          14
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1126/science.275.5306.1593",
+    "authors": [
+      "Schultz",
+      "Dayan",
+      "Montague"
+    ]
+  },
+  "korf": {
+    "title": [
+      "Real-time heuristic search"
+    ],
+    "DOI": "10.1016/0004-3702(90)90054-4",
+    "published": {
+      "date-parts": [
+        [
+          1990,
+          3
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1016/0004-3702(90)90054-4",
+    "authors": [
+      "Korf"
+    ]
+  }
+}

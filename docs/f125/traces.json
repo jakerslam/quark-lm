@@ -1,0 +1,311 @@
+[
+  {
+    "section": "trace",
+    "family": "route",
+    "mode": "fixed",
+    "result": {
+      "status": "verified",
+      "witness": [
+        "feasible",
+        5,
+        5,
+        [
+          "p.a",
+          "e1.0",
+          "e1.1",
+          "e1.2",
+          "e1.3"
+        ]
+      ],
+      "stats": {
+        "examined": 4,
+        "attempts": 2,
+        "calls": 3,
+        "input_rows": 9,
+        "verified": 2,
+        "memo_hits": 1,
+        "witness_steps": 5
+      },
+      "trace": [
+        [
+          "arm0",
+          "infeasible",
+          2,
+          0
+        ],
+        [
+          "arm1",
+          "feasible",
+          3,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "section": "trace",
+    "family": "route",
+    "mode": "uniform",
+    "result": {
+      "status": "verified",
+      "witness": [
+        "feasible",
+        6,
+        6,
+        [
+          "p.a",
+          "e2.0",
+          "e2.1",
+          "e2.2",
+          "e2.3",
+          "e2.4"
+        ]
+      ],
+      "stats": {
+        "examined": 4,
+        "attempts": 1,
+        "calls": 2,
+        "input_rows": 7,
+        "verified": 2,
+        "witness_steps": 6
+      },
+      "trace": [
+        [
+          "arm2",
+          "feasible",
+          2,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "section": "trace",
+    "family": "route",
+    "mode": "direct",
+    "result": {
+      "status": "verified",
+      "witness": [
+        "feasible",
+        5,
+        5,
+        [
+          "p.a",
+          "e1.0",
+          "e1.1",
+          "e1.2",
+          "e1.3"
+        ]
+      ],
+      "stats": {
+        "calls": 1,
+        "input_rows": 17,
+        "verified": 1,
+        "witness_steps": 5
+      },
+      "trace": []
+    }
+  },
+  {
+    "section": "exact",
+    "family": "route",
+    "default": {
+      "status": "optimal",
+      "witness": [
+        "optimal",
+        5,
+        5,
+        [
+          "p.a",
+          "e1.0",
+          "e1.1",
+          "e1.2",
+          "e1.3"
+        ]
+      ],
+      "stats": {
+        "calls": 1,
+        "input_rows": 17,
+        "verified": 1,
+        "witness_steps": 5
+      },
+      "trace": null
+    },
+    "zero_budget": {
+      "status": "exhausted",
+      "witness": null,
+      "stats": {},
+      "trace": null
+    }
+  },
+  {
+    "section": "trace",
+    "family": "plan",
+    "mode": "fixed",
+    "result": {
+      "status": "verified",
+      "witness": [
+        "feasible",
+        4,
+        [
+          "a1.0",
+          "a1.1",
+          "a1.2",
+          "a1.3"
+        ],
+        [
+          [
+            "phase",
+            9000
+          ],
+          [
+            "stock",
+            2
+          ]
+        ]
+      ],
+      "stats": {
+        "examined": 4,
+        "attempts": 2,
+        "calls": 2,
+        "input_rows": 7,
+        "verified": 1,
+        "witness_steps": 4
+      },
+      "trace": [
+        [
+          "arm0",
+          "infeasible",
+          1,
+          0
+        ],
+        [
+          "arm1",
+          "optimal",
+          2,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "section": "trace",
+    "family": "plan",
+    "mode": "uniform",
+    "result": {
+      "status": "verified",
+      "witness": [
+        "feasible",
+        5,
+        [
+          "a2.0",
+          "a2.1",
+          "a2.2",
+          "a2.3",
+          "a2.4"
+        ],
+        [
+          [
+            "phase",
+            9000
+          ],
+          [
+            "stock",
+            1
+          ]
+        ]
+      ],
+      "stats": {
+        "examined": 4,
+        "attempts": 1,
+        "calls": 1,
+        "input_rows": 5,
+        "verified": 1,
+        "witness_steps": 5
+      },
+      "trace": [
+        [
+          "arm2",
+          "optimal",
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "section": "trace",
+    "family": "plan",
+    "mode": "direct",
+    "result": {
+      "status": "verified",
+      "witness": [
+        "feasible",
+        4,
+        [
+          "a1.0",
+          "a1.1",
+          "a1.2",
+          "a1.3"
+        ],
+        [
+          [
+            "phase",
+            9000
+          ],
+          [
+            "stock",
+            2
+          ]
+        ]
+      ],
+      "stats": {
+        "calls": 1,
+        "input_rows": 15,
+        "verified": 1,
+        "witness_steps": 4
+      },
+      "trace": []
+    }
+  },
+  {
+    "section": "exact",
+    "family": "plan",
+    "default": {
+      "status": "optimal",
+      "witness": [
+        "optimal",
+        4,
+        [
+          "a1.0",
+          "a1.1",
+          "a1.2",
+          "a1.3"
+        ],
+        [
+          [
+            "phase",
+            9000
+          ],
+          [
+            "stock",
+            2
+          ]
+        ]
+      ],
+      "stats": {
+        "calls": 1,
+        "input_rows": 15,
+        "verified": 1,
+        "witness_steps": 4
+      },
+      "trace": null
+    },
+    "zero_budget": {
+      "status": "exhausted",
+      "witness": null,
+      "stats": {},
+      "trace": null
+    }
+  }
+]
