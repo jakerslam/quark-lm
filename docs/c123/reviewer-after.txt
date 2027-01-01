@@ -1,0 +1,65 @@
+archived C122 cases 288
+M0 ['singleton', '55/6'] ['singleton', {'fraction': [55, 6]}]
+M1 ['empty'] ['empty']
+M2 ['domain', 'positive'] ['domain', 'positive']
+M3 ['empty'] ['empty']
+M4 ['empty'] ['empty']
+M5 unknown unknown
+MA ambiguous ambiguous
+V0 ['singleton', '5/3'] ['singleton', {'fraction': [5, 3]}]
+V1 ['domain', 'nonnegative'] ['domain', 'nonnegative']
+V2 ['singleton', '0'] ['singleton', 0]
+V3 ['empty'] ['empty']
+V4 outside blocked
+V5 outside blocked
+VA ambiguous ambiguous
+E0 ['singleton', '20/7'] ['singleton', {'fraction': [20, 7]}]
+E1 ['domain', 'nonnegative'] ['domain', 'nonnegative']
+E2 ['singleton', '0'] ['singleton', 0]
+E3 ['empty'] ['empty']
+E4 outside blocked
+E5 unknown unknown
+EA ambiguous ambiguous
+T0 ['singleton', '31/7'] ['singleton', {'fraction': [31, 7]}]
+T1 ['empty'] ['empty']
+T2 ['domain', 'nonnegative'] ['domain', 'nonnegative']
+T3 ['singleton', '0'] ['singleton', 0]
+T4 ['empty'] ['empty']
+T5 unknown unknown
+TA ambiguous ambiguous
+N0 -16 -16
+N1 16 16
+N2 0 0
+N3 0 0
+variable flow at zero duration blocked
+N4 outside blocked
+N5 unknown unknown
+V0variable outside blocked
+V0missing unknown unknown
+V0conflict ambiguous ambiguous
+E0variable outside blocked
+E0missing unknown unknown
+E0conflict ambiguous ambiguous
+T0variable outside blocked
+T0missing unknown unknown
+T0conflict ambiguous ambiguous
+N0variable outside blocked
+N0missing unknown unknown
+N0conflict ambiguous ambiguous
+S0 True True
+S1 False False
+S2 unknown unknown
+S3 outside blocked
+B0 ['singleton', '156/35'] ['singleton', {'fraction': [156, 35]}]
+transfer definitions, edges 9 5
+B1 ['singleton', '0'] ['singleton', 0]
+B2 ['empty'] ['empty']
+B3 ['domain', 'nonnegative'] ['domain', 'nonnegative']
+B4 outside blocked
+B5 unknown unknown
+totals {('inverses', 'calls'): 34, ('inverses', 'answered'): 22, ('scope', 'calls'): 16, ('scope', 'answered'): 2, ('unseen', 'calls'): 6, ('unseen', 'answered'): 4}
+extra inverse tests mass.solutions {'empty': 160, 'singleton': 87, 'domain': 9}
+extra inverse tests motion.elapsed {'singleton': 125, 'empty': 122, 'domain': 9}
+extra inverse tests flow.required_rate {'singleton': 209, 'domain': 9, 'empty': 38}
+extra inverse tests power.solutions {'singleton': 209, 'domain': 9, 'empty': 38}
+zero duration, zero net rate and interval applicability tests passed

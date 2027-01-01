@@ -1,0 +1,21 @@
+shared records / executable body bytes / portable bytes 51 3388 17498
+specialized records / executable body bytes / portable bytes 50 3407 17005
+178 correct per arm and portable recipe replays
+(('shared', 'flow.required_rate'), 16)
+(('shared', 'mass.solutions'), 25)
+(('shared', 'motion.elapsed'), 25)
+(('shared', 'netflow.change'), 48)
+(('shared', 'plan.within_budget'), 48)
+(('shared', 'power.solutions'), 16)
+(('specialized', 'flow.required_rate'), 16)
+(('specialized', 'mass.solutions'), 25)
+(('specialized', 'motion.elapsed'), 25)
+(('specialized', 'netflow.change'), 48)
+(('specialized', 'plan.within_budget'), 48)
+(('specialized', 'power.solutions'), 16)
+(('shared', 'execution'), 21.342)
+(('shared', 'formulation'), 7.293)
+(('shared', 'verification'), 0.256)
+(('specialized', 'execution'), 28.923)
+(('specialized', 'formulation'), 10.143)
+(('specialized', 'verification'), 0.297)

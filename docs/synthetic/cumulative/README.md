@@ -46,3 +46,7 @@ Try `python model.py solve ../../c118/transport-example.json --compact`. The [Cy
 The optional [formulation interface](formulation.py) can bind six additional objectives over exact typed observations. The [Cycle 122 report](../../c122/README.md) gives physical scopes, portable replay and measured costs. Try `python formulation.py ../../c122/lift-example.json` from this directory.
 
 Each producer is still an ordinary canonical definition. When several producers are reachable, formulation returns an executable alternative plan and `solve` checks the values at each intermediate role. The registry groups producers by role. Caller-provided facts need explicit role names and may only bind observed leaves.
+
+## Cycle 123
+
+The [Cycle 123 model](../../c123/README.md) adds constrained inverses, signed net volume change, and two-interval energy feasibility. The structured formulation interface uses explicit constant-rate attestations where needed. A mass solution is tagged as `["singleton", value]`, `["domain", "positive"]`, or `["empty"]`. Quantities whose valid domain includes zero can return `["domain", "nonnegative"]`. Try `python formulation.py ../../c123/plan-example.json` from this directory.

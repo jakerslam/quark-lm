@@ -1,0 +1,264 @@
+{
+  "definitions": [
+    {
+      "id": "math.linear",
+      "version": 1,
+      "inputs": [
+        "scalar",
+        "scalar",
+        "scalar"
+      ],
+      "output": "solution",
+      "body": [
+        "host",
+        "linear",
+        [
+          "arg",
+          0
+        ],
+        [
+          "arg",
+          1
+        ],
+        [
+          "arg",
+          2
+        ]
+      ],
+      "dependencies": [],
+      "evidence": [
+        [
+          [
+            2,
+            1,
+            10
+          ],
+          [
+            "singleton",
+            {
+              "fraction": [
+                9,
+                2
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            "all"
+          ]
+        ],
+        [
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            "empty"
+          ]
+        ]
+      ],
+      "scope": "Solve ax+b=c over rationals",
+      "provenance": "researcher supplied"
+    },
+    {
+      "id": "math.proportional_factor",
+      "version": 1,
+      "inputs": [
+        "scalar",
+        "scalar",
+        "bool"
+      ],
+      "output": "solution",
+      "body": [
+        "host",
+        "restrict_factor",
+        [
+          "call",
+          "math.linear",
+          [
+            "arg",
+            0
+          ],
+          [
+            "literal",
+            0
+          ],
+          [
+            "arg",
+            1
+          ]
+        ],
+        [
+          "arg",
+          2
+        ]
+      ],
+      "dependencies": [
+        "math.linear"
+      ],
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            true
+          ],
+          [
+            "domain",
+            "positive"
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            false
+          ],
+          [
+            "empty"
+          ]
+        ],
+        [
+          [
+            -4,
+            -9,
+            false
+          ],
+          [
+            "singleton",
+            {
+              "fraction": [
+                9,
+                4
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            -4,
+            9,
+            false
+          ],
+          [
+            "empty"
+          ]
+        ],
+        [
+          [
+            4,
+            0,
+            true
+          ],
+          [
+            "empty"
+          ]
+        ]
+      ],
+      "scope": "All rational solutions of coefficient times quantity equals target in the selected sign domain",
+      "provenance": "Cycle 123 researcher supplied"
+    },
+    {
+      "id": "mechanics.mass_solutions",
+      "version": 1,
+      "inputs": [
+        "N",
+        "m/s2"
+      ],
+      "output": "solution:kg",
+      "body": [
+        "call",
+        "math.proportional_factor",
+        [
+          "arg",
+          1
+        ],
+        [
+          "arg",
+          0
+        ],
+        [
+          "literal",
+          true
+        ]
+      ],
+      "dependencies": [
+        "math.proportional_factor"
+      ],
+      "evidence": [
+        [
+          [
+            -21,
+            -3
+          ],
+          [
+            "singleton",
+            7
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            "domain",
+            "positive"
+          ]
+        ],
+        [
+          [
+            5,
+            0
+          ],
+          [
+            "empty"
+          ]
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            "empty"
+          ]
+        ]
+      ],
+      "scope": "Positive inertial mass for signed collinear net force and acceleration",
+      "provenance": "Cycle 123 researcher supplied"
+    }
+  ],
+  "roles": [
+    [
+      "mass.solutions",
+      "mechanics.mass_solutions",
+      "mass.net_force",
+      "mass.acceleration"
+    ]
+  ],
+  "request": {
+    "objective": "mass.solutions",
+    "facts": [
+      {
+        "id": "obs-0",
+        "role": "mass.net_force",
+        "type": "N",
+        "value": 0
+      },
+      {
+        "id": "obs-1",
+        "role": "mass.acceleration",
+        "type": "m/s2",
+        "value": 0
+      }
+    ]
+  }
+}

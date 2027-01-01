@@ -1,0 +1,47 @@
+{
+  "objective": "plan.within_budget",
+  "facts": [
+    {
+      "id": "obs-0",
+      "role": "plan.power_1",
+      "type": "W",
+      "value": 6
+    },
+    {
+      "id": "obs-1",
+      "role": "plan.power_2",
+      "type": "W",
+      "value": 2
+    },
+    {
+      "id": "obs-2",
+      "role": "plan.duration_1",
+      "type": "s",
+      "value": 4
+    },
+    {
+      "id": "obs-3",
+      "role": "plan.duration_2",
+      "type": "s",
+      "value": 5
+    },
+    {
+      "id": "obs-4",
+      "role": "plan.steady_1",
+      "type": "bool",
+      "value": true
+    },
+    {
+      "id": "obs-5",
+      "role": "plan.steady_2",
+      "type": "bool",
+      "value": true
+    },
+    {
+      "id": "obs-6",
+      "role": "plan.budget",
+      "type": "J",
+      "value": 33
+    }
+  ]
+}

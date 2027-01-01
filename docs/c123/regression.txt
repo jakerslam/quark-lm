@@ -1,0 +1,5 @@
+c116 193
+c117 203
+c118 200
+344 earlier expectations + 596 guarded = 940 total
+Full-model and per-recipe portable restores replayed 288/288
