@@ -319,6 +319,69 @@
         [
           "exhausted"
         ]
+      ],
+      [
+        [
+          {
+            "bounds": {
+              "x": [
+                0,
+                2
+              ]
+            },
+            "initial": {
+              "x": 0
+            },
+            "goal": [
+              [
+                "x",
+                "eq",
+                2
+              ]
+            ],
+            "deadline": 6,
+            "actions": [
+              {
+                "id": "step",
+                "duration": 1,
+                "guards": [],
+                "effects": [
+                  [
+                    "x",
+                    "add",
+                    1
+                  ]
+                ],
+                "earliest": 4,
+                "latest_start": 5,
+                "latest_finish": 6
+              }
+            ]
+          },
+          4
+        ],
+        [
+          "optimal",
+          6,
+          [
+            [
+              "step",
+              4,
+              5
+            ],
+            [
+              "step",
+              5,
+              6
+            ]
+          ],
+          [
+            [
+              "x",
+              2
+            ]
+          ]
+        ]
       ]
     ],
     "scope": "Deterministic bounded integer state, conjunction guards, simultaneous constant writes or increments, nonnegative duration; inclusive optional earliest/latest start and latest finish, free unchanged-state waiting, optional static action availability only",

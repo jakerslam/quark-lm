@@ -28,3 +28,9 @@ Use `python model.py solve ../../c115/route-example.json --compact` to omit the 
 `algorithms.guarded_plan` accepts a bounded integer state problem and an expansion cap. Supplied actions have static Boolean or unresolved availability, conjunctive guards, simultaneous assignments or increments and nonnegative durations. The solver returns a scoped status, elapsed time, action IDs and final values for verified witnesses. No clock-valued action guards or implicit recharge semantics are supplied.
 
 Try `python model.py solve ../../c116/charging-example.json --compact`. The [Cycle 116 contract and evaluation](../../c116/README.md) explain bounds, uncertainty and exhaustion.
+
+## Cycle 117
+
+Existing `algorithms.guarded_plan` actions may declare nonnegative integer `earliest`, `latest_start` and `latest_finish` bounds. All boundaries are inclusive. Waiting is implicit and changes no physical state. Timed results return `[action_id, start, finish]` entries, while old untimed requests keep their action-ID lists. Static optional availability is supported. Unknown time bounds, resource-consuming waits and autonomous events are outside scope.
+
+Try `python model.py solve ../../c117/charging-example.json --compact`. The [Cycle 117 contract](../../c117/README.md) explains exact replay, dominance and supported statuses.

@@ -1,0 +1,12 @@
+4 4 conventional {'expanded': 4, 'generated': 11, 'frontier': 1} 0.077 1.7
+4 4 exact {'expansions': 41, 'generated': 93, 'frontier': 5} 0.391 7.1
+4 4 model {'expanded': 4, 'generated': 11, 'discovered': 5, 'frontier': 1} 0.155 7.4
+4 4 eager {'vertices': 264, 'arcs': 391} 1.642 65.7
+8 12 conventional {'expanded': 8, 'generated': 23, 'frontier': 1} 0.223 2.1
+8 12 exact {'expansions': 433, 'generated': 829, 'frontier': 9} 6.481 30.5
+8 12 eager {'vertices': 1996, 'arcs': 2955} 19.208 738.1
+8 12 model {'expanded': 8, 'generated': 23, 'discovered': 9, 'frontier': 1} 0.272 10.6
+12 24 exact {'expansions': 1873, 'generated': 3549, 'frontier': 13} 40.288 123.1
+12 24 conventional {'expanded': 12, 'generated': 35, 'frontier': 1} 0.483 2.2
+12 24 eager {'vertices': 8036, 'arcs': 11923} 111.314 3725.7
+12 24 model {'expanded': 12, 'generated': 35, 'discovered': 13, 'frontier': 1} 0.426 13.9

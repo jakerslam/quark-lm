@@ -67,8 +67,13 @@ def compile_problem(problem):
             raise ValueError("time restrictions must be nonnegative integers")
         timed |= bool(supplied)
         actions[name] = (
-            dt, enabled, guards(action["guards"]), effects,
-            action.get("earliest", 0), action.get("latest_start"), action.get("latest_finish")
+            dt,
+            enabled,
+            guards(action["guards"]),
+            effects,
+            action.get("earliest", 0),
+            action.get("latest_start"),
+            action.get("latest_finish"),
         )
     cap = problem["deadline"]
     if not integer(cap) or cap < 0:
@@ -139,7 +144,9 @@ def search(compiled, optimistic, limit, metrics=None, *, histories=False):
             name for i, x in enumerate(state) for name in postings.get((i, x), ())
         ]
         for name in candidates:
-            duration, _, conditions, effects, earliest, latest_start, latest_finish = actions[name]
+            duration, _, conditions, effects, earliest, latest_start, latest_finish = (
+                actions[name]
+            )
             start = max(time, earliest) if timed else time
             stamp = start + duration
             if timed and (

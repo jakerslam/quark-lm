@@ -321,6 +321,18 @@ def build():
             {"id": "step", "duration": 1, "guards": [], "effects": [["x", "add", 1]]}
         ],
     }
+    timed_probe = {
+        **probe,
+        "deadline": 6,
+        "actions": [
+            {
+                **probe["actions"][0],
+                "earliest": 4,
+                "latest_start": 5,
+                "latest_finish": 6,
+            }
+        ],
+    }
     add(
         "algorithms.guarded_plan",
         ["state_problem", "index"],
@@ -329,6 +341,10 @@ def build():
         [
             [[probe, 4], ["optimal", 2, ["step", "step"], [["x", 2]]]],
             [[probe, 0], ["exhausted"]],
+            [
+                [timed_probe, 4],
+                ["optimal", 6, [["step", 4, 5], ["step", 5, 6]], [["x", 2]]],
+            ],
         ],
         "Deterministic bounded integer state, conjunction guards, simultaneous constant writes or increments, nonnegative duration; inclusive optional earliest/latest start and latest finish, free unchanged-state waiting, optional static action availability only",
     )
