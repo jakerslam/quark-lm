@@ -477,7 +477,7 @@
       ],
       [
         "call",
-        "temporal.constant_accumulation",
+        "math.product",
         [
           "host",
           "nonnegative",
@@ -487,13 +487,17 @@
           ]
         ],
         [
-          "arg",
-          1
+          "host",
+          "nonnegative",
+          [
+            "arg",
+            1
+          ]
         ]
       ]
     ],
     "dependencies": [
-      "temporal.constant_accumulation"
+      "math.product"
     ],
     "evidence": [
       [

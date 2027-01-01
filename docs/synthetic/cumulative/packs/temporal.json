@@ -230,52 +230,6 @@
     "provenance": "Cycle 122 researcher supplied"
   },
   {
-    "id": "temporal.constant_accumulation",
-    "version": 1,
-    "inputs": [
-      "scalar",
-      "s"
-    ],
-    "output": "scalar",
-    "body": [
-      "call",
-      "math.product",
-      [
-        "arg",
-        0
-      ],
-      [
-        "host",
-        "nonnegative",
-        [
-          "arg",
-          1
-        ]
-      ]
-    ],
-    "dependencies": [
-      "math.product"
-    ],
-    "evidence": [
-      [
-        [
-          -3,
-          5
-        ],
-        -15
-      ],
-      [
-        [
-          4,
-          0
-        ],
-        0
-      ]
-    ],
-    "scope": "Signed constant rate times nonnegative elapsed time, with units established by the caller",
-    "provenance": "Cycle 123 researcher supplied"
-  },
-  {
     "id": "temporal.inflow_rate_solutions",
     "version": 1,
     "inputs": [
@@ -417,19 +371,23 @@
       ],
       [
         "call",
-        "temporal.constant_accumulation",
+        "math.product",
         [
           "arg",
           0
         ],
         [
-          "arg",
-          1
+          "host",
+          "nonnegative",
+          [
+            "arg",
+            1
+          ]
         ]
       ]
     ],
     "dependencies": [
-      "temporal.constant_accumulation"
+      "math.product"
     ],
     "evidence": [
       [

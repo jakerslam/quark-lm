@@ -8,6 +8,12 @@ from kernel import HOST, Unavailable
 from resource_route import validate_edges
 
 ROOT = Path(__file__).resolve().parent
+SOLUTION_DOMAINS = {
+    "solution:kg": "positive",
+    "solution:m3/s": "nonnegative",
+    "solution:W": "nonnegative",
+    "solution:s": "nonnegative",
+}
 
 
 def validate_value(kind, value):
@@ -81,17 +87,22 @@ def validate_value(kind, value):
             and bool(value[1])
             and all(type(x) is str for x in value[1])
         )
-    elif kind in {"solution:kg", "solution:m3/s", "solution:W", "solution:s"}:
-        valid = isinstance(value, (list, tuple)) and (
-            value in (("empty",), ["empty"])
-            or (
-                len(value) == 2 and (
-                    (value[0] == "domain" and value[1] in ("positive", "nonnegative"))
-                    or (value[0] == "singleton" and type(decode(value[1])) in (int, Fraction)
-                        and decode(value[1]) >= 0)
+    elif kind in SOLUTION_DOMAINS:
+        domain = SOLUTION_DOMAINS[kind]
+        valid = False
+        if isinstance(value, (list, tuple)) and value:
+            tag, *payload = value
+            if tag == "empty":
+                valid = not payload
+            elif tag == "domain":
+                valid = payload == [domain]
+            elif tag == "singleton" and len(payload) == 1:
+                number = decode(payload[0])
+                valid = (
+                    type(number) in (int, Fraction)
+                    and number >= 0
+                    and (domain == "nonnegative" or number > 0)
                 )
-            )
-        )
     elif kind in ("solution", "pair"):
         valid = isinstance(value, (tuple, list))
     elif kind in {
