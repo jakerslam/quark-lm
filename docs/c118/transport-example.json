@@ -1,0 +1,118 @@
+{
+  "facts": {
+    "world": [
+      "state_problem",
+      {
+        "bounds": {
+          "loc": [
+            0,
+            2
+          ],
+          "energy": [
+            0,
+            8
+          ]
+        },
+        "initial": {
+          "loc": 0,
+          "energy": 4
+        },
+        "deadline": 10,
+        "goal": [
+          [
+            "loc",
+            "eq",
+            2
+          ]
+        ],
+        "idle": {
+          "energy": -1
+        },
+        "actions": [
+          {
+            "id": "early",
+            "duration": 2,
+            "guards": [
+              [
+                "loc",
+                "eq",
+                0
+              ]
+            ],
+            "effects": [
+              [
+                "loc",
+                "set",
+                1
+              ]
+            ]
+          },
+          {
+            "id": "late",
+            "duration": 5,
+            "guards": [
+              [
+                "loc",
+                "eq",
+                0
+              ]
+            ],
+            "effects": [
+              [
+                "loc",
+                "set",
+                1
+              ]
+            ]
+          },
+          {
+            "id": "exit",
+            "duration": 1,
+            "guards": [
+              [
+                "loc",
+                "eq",
+                1
+              ],
+              [
+                "energy",
+                "ge",
+                3
+              ]
+            ],
+            "effects": [
+              [
+                "loc",
+                "set",
+                2
+              ],
+              [
+                "energy",
+                "add",
+                -3
+              ]
+            ],
+            "earliest": 6
+          }
+        ]
+      }
+    ],
+    "limit": [
+      "index",
+      10000
+    ]
+  },
+  "steps": [
+    {
+      "out": "solution",
+      "concept": "algorithms.guarded_plan",
+      "in": [
+        "world",
+        "limit"
+      ]
+    }
+  ],
+  "goals": [
+    "solution"
+  ]
+}

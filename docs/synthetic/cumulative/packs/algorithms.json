@@ -339,6 +339,56 @@
                 2
               ]
             ],
+            "deadline": 2,
+            "actions": [],
+            "idle": {
+              "x": 1
+            }
+          },
+          2
+        ],
+        [
+          "optimal",
+          2,
+          [
+            [
+              "$idle",
+              0,
+              1
+            ],
+            [
+              "$idle",
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              "x",
+              2
+            ]
+          ]
+        ]
+      ],
+      [
+        [
+          {
+            "bounds": {
+              "x": [
+                0,
+                2
+              ]
+            },
+            "initial": {
+              "x": 0
+            },
+            "goal": [
+              [
+                "x",
+                "eq",
+                2
+              ]
+            ],
             "deadline": 6,
             "actions": [
               {
@@ -384,7 +434,7 @@
         ]
       ]
     ],
-    "scope": "Deterministic bounded integer state, conjunction guards, simultaneous constant writes or increments, nonnegative duration; inclusive optional earliest/latest start and latest finish, free unchanged-state waiting, optional static action availability only",
+    "scope": "Deterministic bounded integer state, conjunction guards, simultaneous constant writes or increments, nonnegative duration; inclusive optional earliest/latest start and latest finish, free unchanged-state waiting by default or explicit per-tick idle deltas, optional static action availability only",
     "provenance": "researcher supplied"
   }
 ]

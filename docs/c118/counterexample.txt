@@ -1,0 +1,4 @@
+Independent costly-wait oracle (7, (('$idle', 0, 1), ('late', 1, 6), ('exit', 6, 7)), {'energy': 0, 'loc': 2})
+Cycle 117 unsupported or missing state-problem fields
+Deleting idle costs admits a physically invalid witness ('optimal', 7, (('early', 0, 2), ('exit', 6, 7)), (('energy', 1), ('loc', 2)))
+Earlier route is preferred when release is at 3.

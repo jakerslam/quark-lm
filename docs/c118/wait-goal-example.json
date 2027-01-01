@@ -1,0 +1,115 @@
+{
+  "facts": {
+    "world": [
+      "state_problem",
+      {
+        "bounds": {
+          "x": [
+            0,
+            3
+          ],
+          "y": [
+            0,
+            3
+          ],
+          "flag": [
+            0,
+            1
+          ]
+        },
+        "initial": {
+          "x": 0,
+          "y": 3,
+          "flag": 0
+        },
+        "goal": [
+          [
+            "x",
+            "eq",
+            2
+          ],
+          [
+            "y",
+            "eq",
+            1
+          ],
+          [
+            "flag",
+            "eq",
+            1
+          ]
+        ],
+        "idle": {
+          "x": 1,
+          "y": -1
+        },
+        "deadline": 4,
+        "actions": [
+          {
+            "id": "reset",
+            "duration": 0,
+            "guards": [
+              [
+                "x",
+                "eq",
+                2
+              ],
+              [
+                "y",
+                "eq",
+                1
+              ],
+              [
+                "flag",
+                "eq",
+                0
+              ]
+            ],
+            "effects": [
+              [
+                "x",
+                "set",
+                0
+              ],
+              [
+                "y",
+                "set",
+                3
+              ],
+              [
+                "flag",
+                "set",
+                1
+              ]
+            ],
+            "earliest": 2,
+            "latest_finish": 2
+          },
+          {
+            "id": "zero loop",
+            "duration": 0,
+            "guards": [],
+            "effects": []
+          }
+        ]
+      }
+    ],
+    "limit": [
+      "index",
+      10000
+    ]
+  },
+  "steps": [
+    {
+      "out": "solution",
+      "concept": "algorithms.guarded_plan",
+      "in": [
+        "world",
+        "limit"
+      ]
+    }
+  ],
+  "goals": [
+    "solution"
+  ]
+}

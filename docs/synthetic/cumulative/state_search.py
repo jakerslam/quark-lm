@@ -1,4 +1,4 @@
-"""Finite guarded transitions with free waiting and exact-state uniform-cost search."""
+"""Finite guarded transitions with scoped free or state-changing waits."""
 
 from collections import defaultdict
 from heapq import heappop, heappush
@@ -12,7 +12,8 @@ def integer(value):
 
 
 def compile_problem(problem):
-    if set(problem) != {"bounds", "initial", "goal", "deadline", "actions"}:
+    required={"bounds", "initial", "goal", "deadline", "actions"}
+    if not required <= problem.keys() <= required | {"idle"}:
         raise ValueError("unsupported or missing state-problem fields")
     bounds = problem["bounds"]
     if any(type(k) is not str for k in bounds):
@@ -75,6 +76,15 @@ def compile_problem(problem):
             action.get("latest_start"),
             action.get("latest_finish"),
         )
+    rates = problem.get("idle", {})
+    if not isinstance(rates,dict) or any(k not in slots or not integer(v) for k,v in rates.items()):
+        raise ValueError("idle must map known slots to signed integer deltas")
+    effects={slots[k]:("add",v) for k,v in rates.items() if v}
+    active_idle=bool(effects)
+    if active_idle:
+        if "$idle" in actions:raise ValueError("reserved wait action identity")
+        actions["$idle"]=(1,True,(),effects,0,None,None)
+        timed=True
     cap = problem["deadline"]
     if not integer(cap) or cap < 0:
         raise ValueError("deadline must be a nonnegative integer")
@@ -86,6 +96,7 @@ def compile_problem(problem):
         actions,
         cap,
         timed,
+        active_idle,
     )
 
 
@@ -94,7 +105,7 @@ def holds(state, conditions):
 
 
 def search(compiled, optimistic, limit, metrics=None, *, histories=False):
-    keys, bounds, initial, goal, actions, deadline, timed = compiled
+    keys, bounds, initial, goal, actions, deadline, timed, active_idle = compiled
     postings = defaultdict(list)
     residual = []
     for name, (_, enabled, conditions, _, _, _, _) in actions.items():
@@ -107,7 +118,7 @@ def search(compiled, optimistic, limit, metrics=None, *, histories=False):
             postings[anchor].append(name)
     serial = count()
     heap = [(0, next(serial), initial, ())]
-    best = {initial: 0}
+    best = {(0,initial) if active_idle else initial: 0}
     previous = {}
     expanded = generated = 0
     peak = 1
@@ -126,12 +137,13 @@ def search(compiled, optimistic, limit, metrics=None, *, histories=False):
 
     while heap:
         time, _, state, path = heappop(heap)
-        if time != best[state]:
+        identity=(time,state) if active_idle else state
+        if time != best[identity]:
             continue
         if holds(state, goal):
             if not histories:
                 reverse = []
-                cursor = state
+                cursor = identity
                 while cursor in previous:
                     cursor, name = previous[cursor]
                     reverse.append(name)
@@ -147,7 +159,9 @@ def search(compiled, optimistic, limit, metrics=None, *, histories=False):
             duration, _, conditions, effects, earliest, latest_start, latest_finish = (
                 actions[name]
             )
-            start = max(time, earliest) if timed else time
+            if active_idle and time<earliest:
+                continue
+            start = max(time, earliest) if timed and not active_idle else time
             stamp = start + duration
             if timed and (
                 (latest_start is not None and start > latest_start)
@@ -163,12 +177,13 @@ def search(compiled, optimistic, limit, metrics=None, *, histories=False):
                 continue
             generated += 1
             new = tuple(update)
-            if stamp >= best.get(new, deadline + 1):
+            successor=(stamp,new) if active_idle else new
+            if stamp >= best.get(successor, deadline + 1):
                 continue
-            best[new] = stamp
+            best[successor] = stamp
             entry = (name, start, stamp) if timed else name
             if not histories:
-                previous[new] = state, entry
+                previous[successor] = identity, entry
             tail = (*path, entry) if histories else ()
             heappush(heap, (stamp, next(serial), new, tail))
         peak = max(peak, len(heap))

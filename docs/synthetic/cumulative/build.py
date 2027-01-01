@@ -333,6 +333,7 @@ def build():
             }
         ],
     }
+    idle_probe={**probe,"actions":[],"idle":{"x":1}}
     add(
         "algorithms.guarded_plan",
         ["state_problem", "index"],
@@ -341,12 +342,13 @@ def build():
         [
             [[probe, 4], ["optimal", 2, ["step", "step"], [["x", 2]]]],
             [[probe, 0], ["exhausted"]],
+            [[idle_probe,2],["optimal",2,[["$idle",0,1],["$idle",1,2]],[["x",2]]]],
             [
                 [timed_probe, 4],
                 ["optimal", 6, [["step", 4, 5], ["step", 5, 6]], [["x", 2]]],
             ],
         ],
-        "Deterministic bounded integer state, conjunction guards, simultaneous constant writes or increments, nonnegative duration; inclusive optional earliest/latest start and latest finish, free unchanged-state waiting, optional static action availability only",
+        "Deterministic bounded integer state, conjunction guards, simultaneous constant writes or increments, nonnegative duration; inclusive optional earliest/latest start and latest finish, free unchanged-state waiting by default or explicit per-tick idle deltas, optional static action availability only",
     )
     (ROOT / "packs").mkdir(exist_ok=True)
     files = []
@@ -355,9 +357,9 @@ def build():
         (ROOT / path).write_text(json.dumps(records, indent=2) + "\n")
         files.append(path)
     manifest = dict(
-        name="Concept Cumulative 117",
+        name="Concept Cumulative 118",
         format=1,
-        parent="a0624b5",
+        parent="550b2ce",
         packs=files,
         heritage=[
             "../knowledge/math.json",
