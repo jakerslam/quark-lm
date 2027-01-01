@@ -1,0 +1,108 @@
+{
+  "facts": {
+    "graph": [
+      "resource_graph",
+      [
+        [
+          "fast.a",
+          "s",
+          "m",
+          4,
+          9,
+          4
+        ],
+        [
+          "middle.a",
+          "s",
+          "m",
+          6,
+          3,
+          4
+        ],
+        [
+          "slow.a",
+          "s",
+          "m",
+          9,
+          1,
+          4
+        ],
+        [
+          "shared",
+          "m",
+          "t",
+          2,
+          2,
+          4
+        ]
+      ]
+    ],
+    "source": [
+      "id",
+      "s"
+    ],
+    "target": [
+      "id",
+      "t"
+    ],
+    "budget": [
+      "J",
+      7
+    ],
+    "deadline": [
+      "s",
+      9
+    ],
+    "release": [
+      "s",
+      0
+    ],
+    "objects": [
+      "objects",
+      [
+        [
+          "parcel",
+          1,
+          2
+        ]
+      ]
+    ],
+    "id": [
+      "id",
+      "parcel"
+    ]
+  },
+  "steps": [
+    {
+      "out": "remaining",
+      "concept": "temporal.remaining",
+      "in": [
+        "deadline",
+        "release"
+      ]
+    },
+    {
+      "out": "width",
+      "concept": "objects.width",
+      "in": [
+        "objects",
+        "id"
+      ]
+    },
+    {
+      "out": "route",
+      "concept": "algorithms.resource_route",
+      "in": [
+        "graph",
+        "source",
+        "target",
+        "budget",
+        "remaining",
+        "width"
+      ]
+    }
+  ],
+  "goals": [
+    "route"
+  ]
+}

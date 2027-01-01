@@ -44,5 +44,5 @@ def main():
          trial_ns=trial,cpu_median_ns=statistics.median(t[0] for t in trial),
          wall_median_ns=statistics.median(t[1] for t in trial),
          knowledge_bytes=sum(p.stat().st_size for p in (a.runtime/"packs").glob("*.json")),
-         runtime_bytes=sum((a.runtime/p).stat().st_size for p in ["model.py","kernel.py","resource.py"] if (a.runtime/p).exists())),indent=2))
+         runtime_bytes=sum((a.runtime/p).stat().st_size for p in ["model.py","kernel.py","resource_route.py"] if (a.runtime/p).exists())),indent=2))
 if __name__=="__main__":main()

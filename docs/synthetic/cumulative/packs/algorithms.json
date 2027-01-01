@@ -101,5 +101,108 @@
     ],
     "scope": "Known reachable route whose weights are seconds",
     "provenance": "researcher supplied"
+  },
+  {
+    "id": "algorithms.resource_route",
+    "version": 1,
+    "inputs": [
+      "resource_graph",
+      "id",
+      "id",
+      "J",
+      "s",
+      "m"
+    ],
+    "output": "resource_route",
+    "body": [
+      "host",
+      "resource_route",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ],
+      [
+        "arg",
+        2
+      ],
+      [
+        "arg",
+        3
+      ],
+      [
+        "arg",
+        4
+      ],
+      [
+        "arg",
+        5
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          [
+            [
+              "fast",
+              "a",
+              "b",
+              2,
+              8,
+              4
+            ],
+            [
+              "safe",
+              "a",
+              "b",
+              3,
+              2,
+              4
+            ]
+          ],
+          "a",
+          "b",
+          3,
+          4,
+          2
+        ],
+        [
+          "optimal",
+          3,
+          2,
+          [
+            "safe"
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            [
+              "unread",
+              "a",
+              "b",
+              null,
+              1,
+              4
+            ]
+          ],
+          "a",
+          "b",
+          3,
+          4,
+          2
+        ],
+        [
+          "unknown"
+        ]
+      ]
+    ],
+    "scope": "Directed additive nonnegative integer durations and joules. Edges carry independent aperture observations. Minimize time then energy. Unknowns permit only certified bounds.",
+    "provenance": "researcher supplied"
   }
 ]

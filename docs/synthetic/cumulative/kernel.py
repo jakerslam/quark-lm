@@ -4,6 +4,7 @@ from fractions import Fraction
 from heapq import heappop, heappush
 from collections import defaultdict
 import operator
+from resource_route import constrained_route
 
 
 def path(edges, source, goal):
@@ -75,6 +76,7 @@ def route_duration(result):
 
 
 HOST = {
+    "resource_route": (6, constrained_route),
     "add": (2, operator.add),
     "sub": (2, operator.sub),
     "mul": (2, operator.mul),

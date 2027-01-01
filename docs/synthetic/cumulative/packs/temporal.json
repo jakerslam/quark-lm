@@ -142,5 +142,38 @@
     ],
     "scope": "Finish no later than deadline",
     "provenance": "researcher supplied"
+  },
+  {
+    "id": "temporal.remaining",
+    "version": 1,
+    "inputs": [
+      "s",
+      "s"
+    ],
+    "output": "s",
+    "body": [
+      "host",
+      "sub",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          12,
+          4
+        ],
+        8
+      ]
+    ],
+    "scope": "Deadline minus absolute release time; may be negative",
+    "provenance": "researcher supplied"
   }
 ]

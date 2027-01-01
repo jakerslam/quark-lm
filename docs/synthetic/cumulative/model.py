@@ -5,6 +5,7 @@ from fractions import Fraction
 from pathlib import Path
 import json, sys, copy
 from kernel import HOST, Unavailable
+from resource_route import validate_edges
 
 ROOT = Path(__file__).resolve().parent
 
@@ -16,6 +17,14 @@ def validate_value(kind, value):
         valid = type(value) is str
     elif kind == "index":
         valid = type(value) is int
+    elif kind == "resource_graph":
+        return validate_edges(value)
+    elif kind == "resource_route":
+        tags=("infeasible","unknown","optimal","feasible")
+        valid=(isinstance(value,(list,tuple)) and bool(value) and value[0] in tags and
+               (len(value)==1 if value[0] in tags[:2] else
+               len(value)==4 and all(type(v) is int and v>=0 for v in value[1:3]) and
+               isinstance(value[3],(list,tuple)) and all(type(v) is str for v in value[3])))
     elif kind == "graph":
         valid = isinstance(value, (tuple, list)) and all(
             isinstance(r, (tuple, list))

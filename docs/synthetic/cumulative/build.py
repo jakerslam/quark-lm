@@ -283,6 +283,12 @@ def build():
         [[[2, 5], True]],
         "Consumption within supplied budget",
     )
+    add("algorithms.resource_route",["resource_graph","id","id","J","s","m"],"resource_route",
+        H("resource_route",*(A(i) for i in range(6))),
+        [[[ [["fast","a","b",2,8,4],["safe","a","b",3,2,4]],"a","b",3,4,2],["optimal",3,2,["safe"]]],
+         [[ [["unread","a","b",None,1,4]],"a","b",3,4,2],["unknown"]]],
+        "Directed additive nonnegative integer durations and joules. Edges carry independent aperture observations. Minimize time then energy. Unknowns permit only certified bounds.")
+    binary("temporal.remaining","sub",["s","s"],"s",[[[12,4],8]],"Deadline minus absolute release time; may be negative")
     (ROOT / "packs").mkdir(exist_ok=True)
     files = []
     for key, records in sorted(packs.items()):
