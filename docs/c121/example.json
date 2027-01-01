@@ -1,0 +1,47 @@
+{
+  "objective": "reservoir.on_time",
+  "facts": [
+    {
+      "id": "fact1-976965",
+      "role": "reservoir.width",
+      "type": "m",
+      "value": 16
+    },
+    {
+      "id": "fact4-333011",
+      "role": "reservoir.start",
+      "type": "s",
+      "value": 16
+    },
+    {
+      "id": "noise",
+      "role": "unrelated",
+      "type": "m",
+      "value": 99
+    },
+    {
+      "id": "fact0-73587",
+      "role": "reservoir.length",
+      "type": "m",
+      "value": 1
+    },
+    {
+      "id": "fact2-515369",
+      "role": "reservoir.depth",
+      "type": "m",
+      "value": 2
+    },
+    {
+      "id": "fact5-542384",
+      "role": "reservoir.deadline",
+      "type": "s",
+      "value": 16
+    },
+    {
+      "id": "fact3-237292",
+      "role": "reservoir.rate",
+      "type": "m3/s",
+      "value": 13
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+case reference result
+R0 True True
+R1 False False
+R2 False False
+R3 False False
+R4 invalid invalid
+R5 unresolved unknown
+R6 unresolved ambiguous
+E0 True True
+E1 False False
+E2 invalid invalid
+M0 True True
+M1 False False
+X0 True unsupported
+X1 False unsupported
+W0 True True
+W1 False False
+W2 invalid invalid
+one-edge deletions across ten complete cases {'unresolved': 34, 'answered': 96}
+same-unit law corruption [('R0', True, False), ('R3', False, True)]
+series declaration False series physics True
+externally taught edges 7
+assisted X0 True
+assisted X1 False

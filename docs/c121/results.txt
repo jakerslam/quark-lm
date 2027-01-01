@@ -1,0 +1,16 @@
+model and role index CPU ns 3484114
+(('circuit', 'forward'), 48)
+(('circuit', 'full'), 48)
+(('circuit', 'local'), 48)
+(('lever', 'forward'), 48)
+(('lever', 'full'), 48)
+(('lever', 'local'), 48)
+(('reservoir', 'forward'), 48)
+(('reservoir', 'full'), 48)
+(('reservoir', 'local'), 48)
+(('work', 'forward'), 48)
+(('work', 'full'), 48)
+(('work', 'local'), 48)
+full formulate/execute CPU ms 6.393239 18.124306
+local formulate/execute CPU ms 8.602693 22.432467
+forward formulate/execute CPU ms 3.292894 17.13778
