@@ -1,0 +1,112 @@
+rows 1760 snapshots 36960
+family regime size seeds arm examined calls warm_ms total_ms tracked_peak_bytes
+electric crowded 51 24 scan 414.0 90.0 1.302 1.671 51004
+electric crowded 51 24 role 126.0 90.0 2.292 2.663 51380
+electric crowded 51 24 composite 120.0 90.0 2.972 3.114 55092
+electric crowded 51 24 incremental 87.0 57.0 1.489 2.017 41970
+paired incremental lifecycle saving % and descriptive 95% interval 33.93 12.1 45.46
+electric crowded 100 24 scan 3381.0 90.0 3.809 4.503 55230
+electric crowded 100 24 role 1029.0 90.0 2.622 2.96 55416
+electric crowded 100 24 composite 120.0 90.0 2.366 3.146 49582
+electric crowded 100 24 incremental 87.0 57.0 2.11 2.71 46552
+paired incremental lifecycle saving % and descriptive 95% interval 9.5 -7.81 41.22
+electric crowded 1000 24 scan 65481.0 90.0 39.396 49.876 52390
+electric crowded 1000 24 role 19929.0 90.0 12.024 20.463 59894
+electric crowded 1000 24 composite 120.0 90.0 3.242 11.967 227632
+electric crowded 1000 24 incremental 87.0 57.0 2.54 11.806 210648
+paired incremental lifecycle saving % and descriptive 95% interval 1.1 -3.72 8.5
+electric crowded 10000 24 scan 686481.0 90.0 273.614 341.482 124398
+electric crowded 10000 24 role 208929.0 90.0 89.543 150.605 209238
+electric crowded 10000 24 composite 120.0 90.0 2.782 68.698 1851486
+electric crowded 10000 24 incremental 87.0 57.0 1.542 67.066 1852936
+paired incremental lifecycle saving % and descriptive 95% interval -0.81 -3.69 5.34
+electric crowded 100000 2 scan 6896481.0 90.0 2959.758 3835.859 843224
+electric crowded 100000 2 role 2098929.0 90.0 1052.339 1937.657 1644194
+electric crowded 100000 2 composite 120.0 90.0 2.544 1154.002 21247200
+electric crowded 100000 2 incremental 87.0 57.0 0.871 1625.966 21247200
+paired incremental lifecycle saving % and descriptive 95% interval -43.68 -76.45 -10.91
+electric unrelated 51 24 scan 414.0 90.0 2.171 2.597 51276
+electric unrelated 51 24 role 126.0 90.0 2.205 2.496 53116
+electric unrelated 51 24 composite 120.0 90.0 2.554 2.751 55300
+electric unrelated 51 24 incremental 87.0 57.0 1.835 1.978 42130
+paired incremental lifecycle saving % and descriptive 95% interval 17.88 0.24 48.51
+electric unrelated 100 24 scan 3381.0 90.0 3.427 4.34 60606
+electric unrelated 100 24 role 126.0 90.0 2.788 3.462 61422
+electric unrelated 100 24 composite 120.0 90.0 2.162 3.514 54990
+electric unrelated 100 24 incremental 87.0 57.0 2.574 2.939 51960
+paired incremental lifecycle saving % and descriptive 95% interval 8.43 -17.54 28.71
+electric unrelated 1000 24 scan 65481.0 90.0 28.706 36.387 143654
+electric unrelated 1000 24 role 126.0 90.0 2.644 9.425 261046
+electric unrelated 1000 24 composite 120.0 90.0 3.426 9.865 318928
+electric unrelated 1000 24 incremental 87.0 57.0 2.421 10.298 301944
+paired incremental lifecycle saving % and descriptive 95% interval 0.64 -18.6 7.69
+electric unrelated 10000 24 scan 686481.0 90.0 545.521 693.46 1440392
+electric unrelated 10000 24 role 126.0 90.0 4.119 146.953 2469152
+electric unrelated 10000 24 composite 120.0 90.0 4.354 152.146 3107406
+electric unrelated 10000 24 incremental 87.0 57.0 3.684 149.856 3108856
+paired incremental lifecycle saving % and descriptive 95% interval 1.46 -4.41 3.96
+electric unrelated 100000 2 scan 6896481.0 90.0 2720.612 4657.243 14956296
+electric unrelated 100000 2 role 126.0 90.0 6.785 1685.689 26490704
+electric unrelated 100000 2 composite 120.0 90.0 5.904 2233.522 33480400
+electric unrelated 100000 2 incremental 87.0 57.0 4.812 2014.661 33480400
+paired incremental lifecycle saving % and descriptive 95% interval 10.6 0.26 20.93
+electric wide 1000 24 scan 65481.0 11406.0 140.061 155.976 80804
+electric wide 1000 24 role 19929.0 11406.0 125.587 139.357 88768
+electric wide 1000 24 composite 14265.0 11406.0 120.773 136.868 96632
+electric wide 1000 24 incremental 8574.0 5715.0 66.371 81.232 84318
+paired incremental lifecycle saving % and descriptive 95% interval 40.49 39.74 41.7
+flow crowded 51 24 scan 192.0 60.0 0.714 0.87 32352
+flow crowded 51 24 role 84.0 60.0 1.277 1.696 32528
+flow crowded 51 24 composite 78.0 60.0 1.088 1.331 32888
+flow crowded 51 24 incremental 57.0 39.0 0.906 1.026 22832
+paired incremental lifecycle saving % and descriptive 95% interval 14.73 -55.63 44.14
+flow crowded 100 24 scan 2352.0 60.0 3.383 3.808 34656
+flow crowded 100 24 role 1029.0 60.0 2.357 3.422 35184
+flow crowded 100 24 composite 78.0 60.0 2.257 2.742 35278
+flow crowded 100 24 incremental 57.0 39.0 1.131 1.801 36280
+paired incremental lifecycle saving % and descriptive 95% interval 14.2 3.86 37.58
+flow crowded 1000 24 scan 45552.0 60.0 40.258 53.18 42136
+flow crowded 1000 24 role 19929.0 60.0 19.726 31.208 50024
+flow crowded 1000 24 composite 78.0 60.0 3.086 14.611 206832
+flow crowded 1000 24 incremental 57.0 39.0 2.437 15.247 207616
+paired incremental lifecycle saving % and descriptive 95% interval -6.66 -14.13 5.21
+flow crowded 10000 24 scan 477552.0 60.0 399.735 549.681 114148
+flow crowded 10000 24 role 208929.0 60.0 179.525 314.81 199368
+flow crowded 10000 24 composite 78.0 60.0 2.398 137.184 1841608
+flow crowded 10000 24 incremental 57.0 39.0 1.459 137.907 1833712
+paired incremental lifecycle saving % and descriptive 95% interval -3.38 -7.75 2.29
+flow crowded 100000 2 scan 4797552.0 60.0 2136.982 2992.217 840032
+flow crowded 100000 2 role 2098929.0 60.0 884.001 1741.584 1641188
+flow crowded 100000 2 composite 78.0 60.0 0.733 1246.655 21247560
+flow crowded 100000 2 incremental 57.0 39.0 1.318 1272.188 21247560
+paired incremental lifecycle saving % and descriptive 95% interval -2.22 -4.29 -0.15
+flow unrelated 51 24 scan 192.0 60.0 0.779 1.065 32352
+flow unrelated 51 24 role 84.0 60.0 0.77 1.012 32528
+flow unrelated 51 24 composite 78.0 60.0 0.932 1.695 32888
+flow unrelated 51 24 incremental 57.0 39.0 0.643 0.977 22832
+paired incremental lifecycle saving % and descriptive 95% interval 22.16 0.36 39.23
+flow unrelated 100 24 scan 2352.0 60.0 2.761 3.324 40032
+flow unrelated 100 24 role 84.0 60.0 1.072 2.65 43840
+flow unrelated 100 24 composite 78.0 60.0 1.438 1.708 40686
+flow unrelated 100 24 incremental 57.0 39.0 0.743 1.2 41688
+paired incremental lifecycle saving % and descriptive 95% interval 12.35 -9.08 37.96
+flow unrelated 1000 24 scan 45552.0 60.0 36.998 50.338 133400
+flow unrelated 1000 24 role 84.0 60.0 2.276 14.692 235376
+flow unrelated 1000 24 composite 78.0 60.0 2.316 14.965 298128
+flow unrelated 1000 24 incremental 57.0 39.0 2.304 14.76 298912
+paired incremental lifecycle saving % and descriptive 95% interval 6.18 -2.92 13.02
+flow unrelated 10000 24 scan 477552.0 60.0 184.233 271.358 1440392
+flow unrelated 10000 24 role 84.0 60.0 1.13 81.008 2441104
+flow unrelated 10000 24 composite 78.0 60.0 0.927 81.991 3097528
+flow unrelated 10000 24 incremental 57.0 39.0 0.995 83.296 3089632
+paired incremental lifecycle saving % and descriptive 95% interval 0.15 -5.97 3.1
+flow unrelated 100000 2 scan 4797552.0 60.0 1927.456 3456.173 14956432
+flow unrelated 100000 2 role 84.0 60.0 1.201 1277.957 26490768
+flow unrelated 100000 2 composite 78.0 60.0 2.243 1610.162 33480760
+flow unrelated 100000 2 incremental 57.0 39.0 2.163 1783.639 33480760
+paired incremental lifecycle saving % and descriptive 95% interval -10.74 -23.8 2.32
+flow wide 1000 24 scan 45552.0 11400.0 122.201 137.252 72718
+flow wide 1000 24 role 19929.0 11400.0 116.935 129.116 80618
+flow wide 1000 24 composite 14253.0 11400.0 113.169 128.808 81240
+flow wide 1000 24 incremental 8562.0 5709.0 61.213 75.935 86496
+paired incremental lifecycle saving % and descriptive 95% interval 39.9 38.2 41.56

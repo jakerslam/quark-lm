@@ -1,0 +1,122 @@
+{
+  "mante": [
+    {
+      "title": "Context-dependent computation by recurrent dynamics in prefrontal cortex.",
+      "authorString": "Mante V, Sussillo D, Shenoy KV, Newsome WT.",
+      "doi": "10.1038/nature12742",
+      "pmid": "24201281",
+      "pubYear": "2013",
+      "abstractText": "Prefrontal cortex is thought to have a fundamental role in flexible, context-dependent behaviour, but the exact nature of the computations underlying this role remains largely unknown. In particular, individual prefrontal neurons often generate remarkably complex responses that defy deep understanding of their contribution to behaviour. Here we study prefrontal cortex activity in macaque monkeys trained to flexibly select and integrate noisy sensory inputs towards a choice. We find that the observed complexity and functional roles of single neurons are readily understood in the framework of a dynamical process unfolding at the level of the population. The population dynamics can be reproduced by a trained recurrent neural network, which suggests a previously unknown mechanism for selection and integration of task-relevant inputs. This mechanism indicates that selection and integration are two aspects of a single dynamical process unfolding within the same prefrontal circuits, and potentially provides a novel, general framework for understanding context-dependent computations."
+    }
+  ],
+  "watts": [
+    {
+      "title": "Collective dynamics of 'small-world' networks.",
+      "authorString": "Watts DJ, Strogatz SH.",
+      "doi": "10.1038/30918",
+      "pmid": "9623998",
+      "pubYear": "1998",
+      "abstractText": "Networks of coupled dynamical systems have been used to model biological oscillators, Josephson junction arrays, excitable media, neural networks, spatial games, genetic control networks and many other self-organizing systems. Ordinarily, the connection topology is assumed to be either completely regular or completely random. But many biological, technological and social networks lie somewhere between these two extremes. Here we explore simple models of networks that can be tuned through this middle ground: regular networks 'rewired' to introduce increasing amounts of disorder. We find that these systems can be highly clustered, like regular lattices, yet have small characteristic path lengths, like random graphs. We call them 'small-world' networks, by analogy with the small-world phenomenon (popularly known as six degrees of separation. The neural network of the worm Caenorhabditis elegans, the power grid of the western United States, and the collaboration graph of film actors are shown to be small-world networks. Models of dynamical systems with small-world coupling display enhanced signal-propagation speed, computational power, and synchronizability. In particular, infectious diseases spread more easily in small-world networks than in regular lattices."
+    }
+  ],
+  "bullmore": [
+    {
+      "title": "The economy of brain network organization.",
+      "authorString": "Bullmore E, Sporns O.",
+      "doi": "10.1038/nrn3214",
+      "pmid": "22498897",
+      "pubYear": "2012",
+      "abstractText": "The brain is expensive, incurring high material and metabolic costs for its size--relative to the size of the body--and many aspects of brain network organization can be mostly explained by a parsimonious drive to minimize these costs. However, brain networks or connectomes also have high topological efficiency, robustness, modularity and a 'rich club' of connector hubs. Many of these and other advantageous topological properties will probably entail a wiring-cost premium. We propose that brain organization is shaped by an economic trade-off between minimizing costs and allowing the emergence of adaptively valuable topological patterns of anatomical or functional connectivity between multiple neuronal populations. This process of negotiating, and re-negotiating, trade-offs between wiring cost and topological value continues over long (decades) and short (millisecond) timescales as brain networks evolve, grow and adapt to changing cognitive demands. An economical analysis of neuropsychiatric disorders highlights the vulnerability of the more costly elements of brain networks to pathological attack or abnormal development."
+    }
+  ],
+  "nakazawa": [
+    {
+      "title": "Requirement for hippocampal CA3 NMDA receptors in associative memory recall.",
+      "authorString": "Nakazawa K, Quirk MC, Chitwood RA, Watanabe M, Yeckel MF, Sun LD, Kato A, Carr CA, Johnston D, Wilson MA, Tonegawa S.",
+      "doi": "10.1126/science.1071795",
+      "pmid": "12040087",
+      "pubYear": "2002",
+      "abstractText": "Pattern completion, the ability to retrieve complete memories on the basis of incomplete sets of cues, is a crucial function of biological memory systems. The extensive recurrent connectivity of the CA3 area of hippocampus has led to suggestions that it might provide this function. We have tested this hypothesis by generating and analyzing a genetically engineered mouse strain in which the N-methyl-D-asparate (NMDA) receptor gene is ablated specifically in the CA3 pyramidal cells of adult mice. The mutant mice normally acquired and retrieved spatial reference memory in the Morris water maze, but they were impaired in retrieving this memory when presented with a fraction of the original cues. Similarly, hippocampal CA1 pyramidal cells in mutant mice displayed normal place-related activity in a full-cue environment but showed a reduction in activity upon partial cue removal. These results provide direct evidence for CA3 NMDA receptor involvement in associative memory recall."
+    }
+  ],
+  "olshausen": [
+    {
+      "title": "Emergence of simple-cell receptive field properties by learning a sparse code for natural images.",
+      "authorString": "Olshausen BA, Field DJ.",
+      "doi": "10.1038/381607a0",
+      "pmid": "8637596",
+      "pubYear": "1996",
+      "abstractText": "The receptive fields of simple cells in mammalian primary visual cortex can be characterized as being spatially localized, oriented and bandpass (selective to structure at different spatial scales), comparable to the basis functions of wavelet transforms. One approach to understanding such response properties of visual neurons has been to consider their relationship to the statistical structure of natural images in terms of efficient coding. Along these lines, a number of studies have attempted to train unsupervised learning algorithms on natural images in the hope of developing receptive fields with similar properties, but none has succeeded in producing a full set that spans the image space and contains all three of the above properties. Here we investigate the proposal that a coding strategy that maximizes sparseness is sufficient to account for these properties. We show that a learning algorithm that attempts to find sparse linear codes for natural scenes will develop a complete family of localized, oriented, bandpass receptive fields, similar to those found in the primary visual cortex. The resulting sparse image code provides a more efficient representation for later stages of processing because it possesses a higher degree of statistical independence among its outputs."
+    }
+  ],
+  "oreilly": [
+    {
+      "title": "Making working memory work: a computational model of learning in the prefrontal cortex and basal ganglia.",
+      "authorString": "O'Reilly RC, Frank MJ.",
+      "doi": "10.1162/089976606775093909",
+      "pmid": "16378516",
+      "pubYear": "2006",
+      "abstractText": "The prefrontal cortex has long been thought to subserve both working memory (the holding of information online for processing) and executive functions (deciding how to manipulate working memory and perform processing). Although many computational models of working memory have been developed, the mechanistic basis of executive function remains elusive, often amounting to a homunculus. This article presents an attempt to deconstruct this homunculus through powerful learning mechanisms that allow a computational model of the prefrontal cortex to control both itself and other brain areas in a strategic, task-appropriate manner. These learning mechanisms are based on subcortical structures in the midbrain, basal ganglia, and amygdala, which together form an actor-critic architecture. The critic system learns which prefrontal representations are task relevant and trains the actor, which in turn provides a dynamic gating mechanism for controlling working memory updating. Computationally, the learning mechanism is designed to simultaneously solve the temporal and structural credit assignment problems. The model's performance compares favorably with standard backpropagation-based temporal learning mechanisms on the challenging 1-2-AX working memory task and other benchmark working memory tasks."
+    }
+  ],
+  "desimone": [
+    {
+      "title": "Neural mechanisms of selective visual attention.",
+      "authorString": "Desimone R, Duncan J.",
+      "doi": "10.1146/annurev.ne.18.030195.001205",
+      "pmid": "7605061",
+      "pubYear": "1995",
+      "abstractText": null
+    }
+  ],
+  "bi": [
+    {
+      "title": "Synaptic modifications in cultured hippocampal neurons: dependence on spike timing, synaptic strength, and postsynaptic cell type.",
+      "authorString": "Bi GQ, Poo MM.",
+      "doi": "10.1523/jneurosci.18-24-10464.1998",
+      "pmid": "9852584",
+      "pubYear": "1998",
+      "abstractText": "In cultures of dissociated rat hippocampal neurons, persistent potentiation and depression of glutamatergic synapses were induced by correlated spiking of presynaptic and postsynaptic neurons. The relative timing between the presynaptic and postsynaptic spiking determined the direction and the extent of synaptic changes. Repetitive postsynaptic spiking within a time window of 20 msec after presynaptic activation resulted in long-term potentiation (LTP), whereas postsynaptic spiking within a window of 20 msec before the repetitive presynaptic activation led to long-term depression (LTD). Significant LTP occurred only at synapses with relatively low initial strength, whereas the extent of LTD did not show obvious dependence on the initial synaptic strength. Both LTP and LTD depended on the activation of NMDA receptors and were absent in cases in which the postsynaptic neurons were GABAergic in nature. Blockade of L-type calcium channels with nimodipine abolished the induction of LTD and reduced the extent of LTP. These results underscore the importance of precise spike timing, synaptic strength, and postsynaptic cell type in the activity-induced modification of central synapses and suggest that Hebb's rule may need to incorporate a quantitative consideration of spike timing that reflects the narrow and asymmetric window for the induction of synaptic modification."
+    }
+  ],
+  "rao": [
+    {
+      "title": "Predictive coding in the visual cortex: a functional interpretation of some extra-classical receptive-field effects.",
+      "authorString": "Rao RP, Ballard DH.",
+      "doi": "10.1038/4580",
+      "pmid": "10195184",
+      "pubYear": "1999",
+      "abstractText": "We describe a model of visual processing in which feedback connections from a higher- to a lower-order visual cortical area carry predictions of lower-level neural activities, whereas the feedforward connections carry the residual errors between the predictions and the actual lower-level activities. When exposed to natural images, a hierarchical network of model neurons implementing such a model developed simple-cell-like receptive fields. A subset of neurons responsible for carrying the residual errors showed endstopping and other extra-classical receptive-field effects. These results suggest that rather than being exclusively feedforward phenomena, nonclassical surround effects in the visual cortex may also result from cortico-cortical feedback as a consequence of the visual system using an efficient hierarchical strategy for encoding natural images."
+    }
+  ],
+  "churchland": [
+    {
+      "title": "Neural population dynamics during reaching.",
+      "authorString": "Churchland MM, Cunningham JP, Kaufman MT, Foster JD, Nuyujukian P, Ryu SI, Shenoy KV.",
+      "doi": "10.1038/nature11129",
+      "pmid": "22722855",
+      "pubYear": "2012",
+      "abstractText": "Most theories of motor cortex have assumed that neural activity represents movement parameters. This view derives from what is known about primary visual cortex, where neural activity represents patterns of light. Yet it is unclear how well the analogy between motor and visual cortex holds. Single-neuron responses in motor cortex are complex, and there is marked disagreement regarding which movement parameters are represented. A better analogy might be with other motor systems, where a common principle is rhythmic neural activity. Here we find that motor cortex responses during reaching contain a brief but strong oscillatory component, something quite unexpected for a non-periodic behaviour. Oscillation amplitude and phase followed naturally from the preparatory state, suggesting a mechanistic role for preparatory neural activity. These results demonstrate an unexpected yet surprisingly simple structure in the population response. This underlying structure explains many of the confusing features of individual neural responses."
+    }
+  ],
+  "attwell": [
+    {
+      "title": "An energy budget for signaling in the grey matter of the brain.",
+      "authorString": "Attwell D, Laughlin SB.",
+      "doi": "10.1097/00004647-200110000-00001",
+      "pmid": "11598490",
+      "pubYear": "2001",
+      "abstractText": "Anatomic and physiologic data are used to analyze the energy expenditure on different components of excitatory signaling in the grey matter of rodent brain. Action potentials and postsynaptic effects of glutamate are predicted to consume much of the energy (47% and 34%, respectively), with the resting potential consuming a smaller amount (13%), and glutamate recycling using only 3%. Energy usage depends strongly on action potential rate--an increase in activity of 1 action potential/cortical neuron/s will raise oxygen consumption by 145 mL/100 g grey matter/h. The energy expended on signaling is a large fraction of the total energy used by the brain; this favors the use of energy efficient neural codes and wiring patterns. Our estimates of energy usage predict the use of distributed codes, with <or=15% of neurons simultaneously active, to reduce energy consumption and allow greater computing power from a fixed number of neurons. Functional magnetic resonance imaging signals are likely to be dominated by changes in energy usage associated with synaptic currents and action potential propagation."
+    }
+  ],
+  "felleman": [
+    {
+      "title": "Distributed hierarchical processing in the primate cerebral cortex.",
+      "authorString": "Felleman DJ, Van Essen DC.",
+      "doi": "10.1093/cercor/1.1.1-a",
+      "pmid": "1822724",
+      "pubYear": "1991",
+      "abstractText": "In recent years, many new cortical areas have been identified in the macaque monkey. The number of identified connections between areas has increased even more dramatically. We report here on (1) a summary of the layout of cortical areas associated with vision and with other modalities, (2) a computerized database for storing and representing large amounts of information on connectivity patterns, and (3) the application of these data to the analysis of hierarchical organization of the cerebral cortex. Our analysis concentrates on the visual system, which includes 25 neocortical areas that are predominantly or exclusively visual in function, plus an additional 7 areas that we regard as visual-association areas on the basis of their extensive visual inputs. A total of 305 connections among these 32 visual and visual-association areas have been reported. This represents 31% of the possible number of pathways if each area were connected with all others. The actual degree of connectivity is likely to be closer to 40%. The great majority of pathways involve reciprocal connections between areas. There are also extensive connections with cortical areas outside the visual system proper, including the somatosensory cortex, as well as neocortical, transitional, and archicortical regions in the temporal and frontal lobes. In the somatosensory/motor system, there are 62 identified pathways linking 13 cortical areas, suggesting an overall connectivity of about 40%. Based on the laminar patterns of connections between areas, we propose a hierarchy of visual areas and of somatosensory/motor areas that is more comprehensive than those suggested in other recent studies. The current version of the visual hierarchy includes 10 levels of cortical processing. Altogether, it contains 14 levels if one includes the retina and lateral geniculate nucleus at the bottom as well as the entorhinal cortex and hippocampus at the top. Within this hierarchy, there are multiple, intertwined processing streams, which, at a low level, are related to the compartmental organization of areas V1 and V2 and, at a high level, are related to the distinction between processing centers in the temporal and parietal lobes. However, there are some pathways and relationships (about 10% of the total) whose descriptions do not fit cleanly into this hierarchical scheme for one reason or another. In most instances, though, it is unclear whether these represent genuine exceptions to a strict hierarchy rather than inaccuracies or uncertainities in the reported assignment."
+    }
+  ]
+}

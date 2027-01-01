@@ -1,0 +1,70 @@
+link X-ray sensor full False
+link X-ray sensor no_cover unknown
+link X-ray sensor cross_device unknown
+link X-ray sensor wrong_account unknown
+link X-ray sensor missing_duration unknown
+link X-ray sensor non_unique_equal ambiguous
+link X-ray sensor non_unique_unequal ambiguous
+link X-ray sensor partial_second ambiguous
+link X-ray sensor missing_both unknown
+link air sampler full True
+link air sampler no_cover unknown
+link air sampler cross_device unknown
+link air sampler wrong_account unknown
+link air sampler missing_duration unknown
+link air sampler non_unique_equal ambiguous
+link air sampler non_unique_unequal ambiguous
+link air sampler partial_second ambiguous
+link air sampler missing_both unknown
+link warning beacon full True
+link warning beacon no_cover unknown
+link warning beacon cross_device unknown
+link warning beacon wrong_account unknown
+link warning beacon missing_duration unknown
+link warning beacon non_unique_equal ambiguous
+link warning beacon non_unique_unequal ambiguous
+link warning beacon partial_second ambiguous
+link warning beacon missing_both unknown
+semantic summary {'result': 3, 'unknown': 15, 'ambiguous': 9}
+mismatch 6 ('incremental', 'evidence', 18, None, 6, 'verified', ('unknown', None), ('unknown', None))
+mismatch 6 ('incremental', 'evidence', 18, 3, None, 'verified', ('unknown', None), ('unknown', None))
+mismatch 6 ('incremental', 'evidence', 18, 3, 0, 'conflict', ('unknown', None), ('unknown', None))
+mismatch 6 ('incremental', 'evidence', 0, 0, None, 'verified', ('unknown', None), ('unknown', None))
+mismatch 6 ('incremental', 'evidence', 18, 0, None, 'conflict', ('unknown', None), ('unknown', None))
+mismatch 6 ('incremental', 'edits', "{'v': 18, 'i': 3}", ('value', True), ('unknown', None))
+mismatch 6 ('incremental', 'edits', "{'v': 18, 'i': 3, 'r': 7}", ('inconsistent', None), ('unknown', None))
+mismatch 6 ('incremental', 'edits', "{'v': 18, 'i': 3, 'r': 6}", ('value', True), ('unknown', None))
+total mismatches 48
+DC checks across six permutations and four strategies {'evidence': 336, 'edits': 192}
+counts electric unrelated scan 69 65481 120 90 66 0
+counts electric unrelated role 69 126 120 90 66 0
+counts electric unrelated composite 69 120 120 90 66 0
+counts electric unrelated incremental 54 87 87 57 51 27
+counts electric crowded scan 69 65481 120 90 66 0
+counts electric crowded role 69 19929 120 90 66 0
+counts electric crowded composite 69 120 120 90 66 0
+counts electric crowded incremental 54 87 87 57 51 27
+counts electric wide scan 69 65481 14265 11406 66 0
+counts electric wide role 69 19929 14265 11406 66 0
+counts electric wide composite 69 14265 14265 11406 66 0
+counts electric wide incremental 54 8574 8574 5715 51 27
+counts flow unrelated scan 48 45552 78 60 46 0
+counts flow unrelated role 48 84 78 60 46 0
+counts flow unrelated composite 48 78 78 60 46 0
+counts flow unrelated incremental 39 57 57 39 37 21
+counts flow crowded scan 48 45552 78 60 46 0
+counts flow crowded role 48 19929 78 60 46 0
+counts flow crowded composite 48 78 78 60 46 0
+counts flow crowded incremental 39 57 57 39 37 21
+counts flow wide scan 48 45552 14253 11400 46 0
+counts flow wide role 48 19929 14253 11400 46 0
+counts flow wide composite 48 14253 14253 11400 46 0
+counts flow wide incremental 39 8562 8562 5709 37 21
+identity True 1 {'status': 'bound', 'covers': {'identity': 'run', 'value': 5}}
+identity None None {'status': 'bound', 'covers': {'identity': 'run', 'value': 5}}
+caller assumption formulated
+additional link checks passed
+conflicting update scan ('value', 54) ('inconsistent', None)
+conflicting update role ('value', 54) ('inconsistent', None)
+conflicting update composite ('value', 54) ('inconsistent', None)
+conflicting update incremental ('value', 54) ('value', 54)
