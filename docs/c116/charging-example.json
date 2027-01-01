@@ -1,0 +1,148 @@
+{
+  "facts": {
+    "world": [
+      "state_problem",
+      {
+        "bounds": {
+          "node": [
+            0,
+            2
+          ],
+          "energy": [
+            0,
+            5
+          ]
+        },
+        "initial": {
+          "node": 0,
+          "energy": 4
+        },
+        "deadline": 4,
+        "goal": [
+          [
+            "node",
+            "eq",
+            2
+          ]
+        ],
+        "actions": [
+          {
+            "id": "out",
+            "duration": 1,
+            "guards": [
+              [
+                "node",
+                "eq",
+                0
+              ]
+            ],
+            "effects": [
+              [
+                "node",
+                "set",
+                1
+              ],
+              [
+                "energy",
+                "add",
+                -1
+              ]
+            ],
+            "enabled": true
+          },
+          {
+            "id": "back",
+            "duration": 0,
+            "guards": [
+              [
+                "node",
+                "eq",
+                1
+              ]
+            ],
+            "effects": [
+              [
+                "node",
+                "set",
+                0
+              ]
+            ],
+            "enabled": true
+          },
+          {
+            "id": "charge",
+            "duration": 1,
+            "guards": [
+              [
+                "node",
+                "eq",
+                0
+              ]
+            ],
+            "effects": [
+              [
+                "energy",
+                "add",
+                2
+              ]
+            ],
+            "enabled": true
+          },
+          {
+            "id": "exit",
+            "duration": 1,
+            "guards": [
+              [
+                "node",
+                "eq",
+                0
+              ],
+              [
+                "energy",
+                "ge",
+                5
+              ]
+            ],
+            "effects": [
+              [
+                "node",
+                "set",
+                2
+              ],
+              [
+                "energy",
+                "add",
+                -5
+              ]
+            ],
+            "enabled": true
+          },
+          {
+            "id": "noop",
+            "duration": 0,
+            "guards": [],
+            "effects": [],
+            "enabled": true
+          }
+        ]
+      }
+    ],
+    "limit": [
+      "index",
+      10000
+    ]
+  },
+  "steps": [
+    {
+      "out": "solution",
+      "concept": "algorithms.guarded_plan",
+      "in": [
+        "world",
+        "limit"
+      ]
+    }
+  ],
+  "goals": [
+    "solution"
+  ]
+}

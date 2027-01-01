@@ -1,0 +1,13 @@
+before static ('infeasible',) after ['optimal', 3, ['out', 'back', 'charge', 'exit'], [['energy', 0], ['node', 2]]]
+(('access', 'infeasible'), 42)
+(('access', 'optimal'), 17)
+(('access', 'unknown'), 5)
+(('charging', 'feasible'), 2)
+(('charging', 'infeasible'), 42)
+(('charging', 'optimal'), 19)
+(('charging', 'unknown'), 1)
+(('cycle', 'optimal'), 1)
+(('scheduling', 'infeasible'), 50)
+(('scheduling', 'optimal'), 13)
+(('scheduling', 'unknown'), 1)
+unknown initial, invalid bounds, optional shortcut and exhaustion verified

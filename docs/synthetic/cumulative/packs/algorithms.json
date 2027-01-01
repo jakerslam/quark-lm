@@ -204,5 +204,124 @@
     ],
     "scope": "Directed additive nonnegative integer durations and joules. Edges carry independent aperture observations. Minimize time then energy. Unknowns permit only certified bounds.",
     "provenance": "researcher supplied"
+  },
+  {
+    "id": "algorithms.guarded_plan",
+    "version": 1,
+    "inputs": [
+      "state_problem",
+      "index"
+    ],
+    "output": "state_plan",
+    "body": [
+      "host",
+      "guarded_plan",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          {
+            "bounds": {
+              "x": [
+                0,
+                2
+              ]
+            },
+            "initial": {
+              "x": 0
+            },
+            "goal": [
+              [
+                "x",
+                "eq",
+                2
+              ]
+            ],
+            "deadline": 2,
+            "actions": [
+              {
+                "id": "step",
+                "duration": 1,
+                "guards": [],
+                "effects": [
+                  [
+                    "x",
+                    "add",
+                    1
+                  ]
+                ]
+              }
+            ]
+          },
+          4
+        ],
+        [
+          "optimal",
+          2,
+          [
+            "step",
+            "step"
+          ],
+          [
+            [
+              "x",
+              2
+            ]
+          ]
+        ]
+      ],
+      [
+        [
+          {
+            "bounds": {
+              "x": [
+                0,
+                2
+              ]
+            },
+            "initial": {
+              "x": 0
+            },
+            "goal": [
+              [
+                "x",
+                "eq",
+                2
+              ]
+            ],
+            "deadline": 2,
+            "actions": [
+              {
+                "id": "step",
+                "duration": 1,
+                "guards": [],
+                "effects": [
+                  [
+                    "x",
+                    "add",
+                    1
+                  ]
+                ]
+              }
+            ]
+          },
+          0
+        ],
+        [
+          "exhausted"
+        ]
+      ]
+    ],
+    "scope": "Deterministic bounded integer state, conjunction guards, simultaneous constant writes or increments, nonnegative duration; optional static actions only",
+    "provenance": "researcher supplied"
   }
 ]

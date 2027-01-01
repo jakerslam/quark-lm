@@ -1,0 +1,237 @@
+{
+  "facts": {
+    "world": [
+      "state_problem",
+      {
+        "bounds": {
+          "a": [
+            0,
+            1
+          ],
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "supply": [
+            0,
+            5
+          ]
+        },
+        "initial": {
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "supply": 0
+        },
+        "deadline": 4,
+        "goal": [
+          [
+            "a",
+            "eq",
+            1
+          ],
+          [
+            "b",
+            "eq",
+            1
+          ],
+          [
+            "c",
+            "eq",
+            1
+          ]
+        ],
+        "actions": [
+          {
+            "id": "do/a/0",
+            "duration": 2,
+            "guards": [
+              [
+                "a",
+                "eq",
+                0
+              ]
+            ],
+            "effects": [
+              [
+                "a",
+                "set",
+                1
+              ],
+              [
+                "supply",
+                "add",
+                -3
+              ]
+            ],
+            "enabled": true
+          },
+          {
+            "id": "do/a/1",
+            "duration": 1,
+            "guards": [
+              [
+                "a",
+                "eq",
+                0
+              ]
+            ],
+            "effects": [
+              [
+                "a",
+                "set",
+                1
+              ],
+              [
+                "supply",
+                "add",
+                -2
+              ]
+            ],
+            "enabled": true
+          },
+          {
+            "id": "do/b/0",
+            "duration": 4,
+            "guards": [
+              [
+                "b",
+                "eq",
+                0
+              ]
+            ],
+            "effects": [
+              [
+                "b",
+                "set",
+                1
+              ],
+              [
+                "supply",
+                "add",
+                -1
+              ]
+            ],
+            "enabled": true
+          },
+          {
+            "id": "do/b/1",
+            "duration": 3,
+            "guards": [
+              [
+                "b",
+                "eq",
+                0
+              ]
+            ],
+            "effects": [
+              [
+                "b",
+                "set",
+                1
+              ],
+              [
+                "supply",
+                "add",
+                -3
+              ]
+            ],
+            "enabled": true
+          },
+          {
+            "id": "do/c/0",
+            "duration": 4,
+            "guards": [
+              [
+                "c",
+                "eq",
+                0
+              ],
+              [
+                "a",
+                "eq",
+                1
+              ]
+            ],
+            "effects": [
+              [
+                "c",
+                "set",
+                1
+              ],
+              [
+                "supply",
+                "add",
+                -1
+              ]
+            ],
+            "enabled": true
+          },
+          {
+            "id": "do/c/1",
+            "duration": 2,
+            "guards": [
+              [
+                "c",
+                "eq",
+                0
+              ],
+              [
+                "a",
+                "eq",
+                1
+              ]
+            ],
+            "effects": [
+              [
+                "c",
+                "set",
+                1
+              ],
+              [
+                "supply",
+                "add",
+                -2
+              ]
+            ],
+            "enabled": true
+          },
+          {
+            "id": "replenish",
+            "duration": 2,
+            "guards": [],
+            "effects": [
+              [
+                "supply",
+                "add",
+                2
+              ]
+            ],
+            "enabled": true
+          }
+        ]
+      }
+    ],
+    "limit": [
+      "index",
+      10000
+    ]
+  },
+  "steps": [
+    {
+      "out": "solution",
+      "concept": "algorithms.guarded_plan",
+      "in": [
+        "world",
+        "limit"
+      ]
+    }
+  ],
+  "goals": [
+    "solution"
+  ]
+}
