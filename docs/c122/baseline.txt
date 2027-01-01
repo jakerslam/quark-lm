@@ -1,0 +1,6 @@
+accel.value unsupported
+mass.value unsupported
+resistor.power unsupported
+fill.duration unsupported
+lift.on_time unsupported
+35 definitions
