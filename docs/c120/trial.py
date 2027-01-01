@@ -13,7 +13,7 @@ def compile_body(expr, functions):
     key,*children=items
     f=HOST[key][1] if tag=='host' else functions[key]
     parts=[compile_body(x,functions) for x in children]
-    return lambda args:f(*(p(args) for p in parts))
+    return lambda args:f(*(p(args) for p in parts)) if tag=="host" else f(tuple(p(args) for p in parts))
 
 def synth(records,invoke,types,output,evidence,limit=12000):
     levels=[defaultdict(list)]
@@ -66,7 +66,7 @@ def main():
     seed=json.loads((HERE/'seed.json').read_text())
     with (HERE/'raw.jsonl').open('w') as out:
         for name,(types,output,remove) in FAMILIES.items():
-            train=list(sample(name,20,24))
+            train=list(sample(name,20,6))
             test=list(sample(name,seed,96))
             for arm in ('supplied','full','ablate','direct-typed','primitive','specialized'):
                 def direct(k,*a):return functions[k](a)

@@ -1,0 +1,1776 @@
+[
+  {
+    "id": "algorithms.guarded_plan",
+    "version": 1,
+    "inputs": [
+      "state_problem",
+      "index"
+    ],
+    "output": "state_plan",
+    "body": [
+      "host",
+      "guarded_plan",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          {
+            "bounds": {
+              "x": [
+                0,
+                2
+              ]
+            },
+            "initial": {
+              "x": 0
+            },
+            "goal": [
+              [
+                "x",
+                "eq",
+                2
+              ]
+            ],
+            "deadline": 2,
+            "actions": [
+              {
+                "id": "step",
+                "duration": 1,
+                "guards": [],
+                "effects": [
+                  [
+                    "x",
+                    "add",
+                    1
+                  ]
+                ]
+              }
+            ]
+          },
+          4
+        ],
+        [
+          "optimal",
+          2,
+          [
+            "step",
+            "step"
+          ],
+          [
+            [
+              "x",
+              2
+            ]
+          ]
+        ]
+      ],
+      [
+        [
+          {
+            "bounds": {
+              "x": [
+                0,
+                2
+              ]
+            },
+            "initial": {
+              "x": 0
+            },
+            "goal": [
+              [
+                "x",
+                "eq",
+                2
+              ]
+            ],
+            "deadline": 2,
+            "actions": [
+              {
+                "id": "step",
+                "duration": 1,
+                "guards": [],
+                "effects": [
+                  [
+                    "x",
+                    "add",
+                    1
+                  ]
+                ]
+              }
+            ]
+          },
+          0
+        ],
+        [
+          "exhausted"
+        ]
+      ],
+      [
+        [
+          {
+            "bounds": {
+              "x": [
+                0,
+                2
+              ]
+            },
+            "initial": {
+              "x": 0
+            },
+            "goal": [
+              [
+                "x",
+                "eq",
+                2
+              ]
+            ],
+            "deadline": 2,
+            "actions": [],
+            "idle": {
+              "x": 1
+            }
+          },
+          2
+        ],
+        [
+          "optimal",
+          2,
+          [
+            [
+              "$idle",
+              0,
+              1
+            ],
+            [
+              "$idle",
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              "x",
+              2
+            ]
+          ]
+        ]
+      ],
+      [
+        [
+          {
+            "bounds": {
+              "x": [
+                0,
+                2
+              ]
+            },
+            "initial": {
+              "x": 0
+            },
+            "goal": [
+              [
+                "x",
+                "eq",
+                2
+              ]
+            ],
+            "deadline": 6,
+            "actions": [
+              {
+                "id": "step",
+                "duration": 1,
+                "guards": [],
+                "effects": [
+                  [
+                    "x",
+                    "add",
+                    1
+                  ]
+                ],
+                "earliest": 4,
+                "latest_start": 5,
+                "latest_finish": 6
+              }
+            ]
+          },
+          4
+        ],
+        [
+          "optimal",
+          6,
+          [
+            [
+              "step",
+              4,
+              5
+            ],
+            [
+              "step",
+              5,
+              6
+            ]
+          ],
+          [
+            [
+              "x",
+              2
+            ]
+          ]
+        ]
+      ]
+    ],
+    "scope": "Deterministic bounded integer state, conjunction guards, simultaneous constant writes or increments, nonnegative duration; inclusive optional earliest/latest start and latest finish, free unchanged-state waiting by default or explicit per-tick idle deltas, optional static action availability only",
+    "provenance": "researcher supplied",
+    "host": [
+      "guarded_plan"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "algorithms.resource_route",
+    "version": 1,
+    "inputs": [
+      "resource_graph",
+      "id",
+      "id",
+      "J",
+      "s",
+      "m"
+    ],
+    "output": "resource_route",
+    "body": [
+      "host",
+      "resource_route",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ],
+      [
+        "arg",
+        2
+      ],
+      [
+        "arg",
+        3
+      ],
+      [
+        "arg",
+        4
+      ],
+      [
+        "arg",
+        5
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          [
+            [
+              "fast",
+              "a",
+              "b",
+              2,
+              8,
+              4
+            ],
+            [
+              "safe",
+              "a",
+              "b",
+              3,
+              2,
+              4
+            ]
+          ],
+          "a",
+          "b",
+          3,
+          4,
+          2
+        ],
+        [
+          "optimal",
+          3,
+          2,
+          [
+            "safe"
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            [
+              "unread",
+              "a",
+              "b",
+              null,
+              1,
+              4
+            ]
+          ],
+          "a",
+          "b",
+          3,
+          4,
+          2
+        ],
+        [
+          "unknown"
+        ]
+      ]
+    ],
+    "scope": "Directed additive nonnegative integer durations and joules. Edges carry independent aperture observations. Minimize time then energy. Unknowns permit only certified bounds.",
+    "provenance": "researcher supplied",
+    "host": [
+      "resource_route"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "algorithms.route_duration",
+    "version": 1,
+    "inputs": [
+      "route"
+    ],
+    "output": "s",
+    "body": [
+      "host",
+      "route_duration",
+      [
+        "arg",
+        0
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          [
+            5,
+            [
+              "a",
+              "b"
+            ]
+          ]
+        ],
+        5
+      ]
+    ],
+    "scope": "Known reachable route whose weights are seconds",
+    "provenance": "researcher supplied",
+    "host": [
+      "route_duration"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "algorithms.shortest_route",
+    "version": 1,
+    "inputs": [
+      "graph",
+      "id",
+      "id"
+    ],
+    "output": "route",
+    "body": [
+      "host",
+      "route",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ],
+      [
+        "arg",
+        2
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          [
+            [
+              "a",
+              "b",
+              3
+            ],
+            [
+              "a",
+              "c",
+              1
+            ],
+            [
+              "c",
+              "b",
+              1
+            ]
+          ],
+          "a",
+          "b"
+        ],
+        [
+          2,
+          [
+            "a",
+            "c",
+            "b"
+          ]
+        ]
+      ],
+      [
+        [
+          [],
+          "a",
+          "b"
+        ],
+        null
+      ]
+    ],
+    "scope": "Directed multigraph with nonnegative integer costs and string vertices",
+    "provenance": "researcher supplied",
+    "host": [
+      "route"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "electrical.current",
+    "version": 1,
+    "inputs": [
+      "V",
+      "ohm"
+    ],
+    "output": "A",
+    "body": [
+      "host",
+      "quotient",
+      [
+        "arg",
+        0
+      ],
+      [
+        "host",
+        "positive",
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          12,
+          6
+        ],
+        2
+      ]
+    ],
+    "scope": "Ideal DC Ohm law, positive resistor",
+    "provenance": "researcher supplied",
+    "host": [
+      "quotient",
+      "positive"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "electrical.energy",
+    "version": 1,
+    "inputs": [
+      "W",
+      "s"
+    ],
+    "output": "J",
+    "body": [
+      "host",
+      "mul",
+      [
+        "arg",
+        0
+      ],
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          72,
+          90
+        ],
+        6480
+      ]
+    ],
+    "scope": "Constant power interval",
+    "provenance": "researcher supplied",
+    "host": [
+      "mul",
+      "nonnegative"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "electrical.energy_within",
+    "version": 1,
+    "inputs": [
+      "J",
+      "J"
+    ],
+    "output": "bool",
+    "body": [
+      "host",
+      "le",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          2,
+          5
+        ],
+        true
+      ]
+    ],
+    "scope": "Consumption within supplied budget",
+    "provenance": "researcher supplied",
+    "host": [
+      "le"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "electrical.parallel",
+    "version": 1,
+    "inputs": [
+      "ohm",
+      "ohm"
+    ],
+    "output": "ohm",
+    "body": [
+      "host",
+      "quotient",
+      [
+        "host",
+        "mul",
+        [
+          "host",
+          "positive",
+          [
+            "arg",
+            0
+          ]
+        ],
+        [
+          "host",
+          "positive",
+          [
+            "arg",
+            1
+          ]
+        ]
+      ],
+      [
+        "host",
+        "add",
+        [
+          "arg",
+          0
+        ],
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          6,
+          3
+        ],
+        2
+      ]
+    ],
+    "scope": "Two positive resistors in parallel",
+    "provenance": "researcher supplied",
+    "host": [
+      "quotient",
+      "mul",
+      "positive",
+      "positive",
+      "add"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "electrical.power",
+    "version": 1,
+    "inputs": [
+      "V",
+      "A"
+    ],
+    "output": "W",
+    "body": [
+      "host",
+      "mul",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          12,
+          2
+        ],
+        24
+      ]
+    ],
+    "scope": "DC electrical power",
+    "provenance": "researcher supplied",
+    "host": [
+      "mul"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "logic.and",
+    "version": 1,
+    "inputs": [
+      "bool",
+      "bool"
+    ],
+    "output": "bool",
+    "body": [
+      "host",
+      "and",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          true,
+          false
+        ],
+        false
+      ]
+    ],
+    "scope": "Conservative missing-input propagation by caller",
+    "provenance": "researcher supplied",
+    "host": [
+      "and"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "logic.not",
+    "version": 1,
+    "inputs": [
+      "bool"
+    ],
+    "output": "bool",
+    "body": [
+      "host",
+      "not",
+      [
+        "arg",
+        0
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          true
+        ],
+        false
+      ]
+    ],
+    "scope": "Boolean negation",
+    "provenance": "researcher supplied",
+    "host": [
+      "not"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "logic.or",
+    "version": 1,
+    "inputs": [
+      "bool",
+      "bool"
+    ],
+    "output": "bool",
+    "body": [
+      "host",
+      "or",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          true,
+          false
+        ],
+        true
+      ]
+    ],
+    "scope": "Conservative missing-input propagation by caller",
+    "provenance": "researcher supplied",
+    "host": [
+      "or"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "math.at_most",
+    "version": 1,
+    "inputs": [
+      "scalar",
+      "scalar"
+    ],
+    "output": "bool",
+    "body": [
+      "host",
+      "le",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          2,
+          1
+        ],
+        false
+      ]
+    ],
+    "scope": "Exact rational scalar semantics",
+    "provenance": "researcher supplied",
+    "host": [
+      "le"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "math.difference",
+    "version": 1,
+    "inputs": [
+      "scalar",
+      "scalar"
+    ],
+    "output": "scalar",
+    "body": [
+      "host",
+      "sub",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          2,
+          5
+        ],
+        -3
+      ]
+    ],
+    "scope": "Exact rational scalar semantics",
+    "provenance": "researcher supplied",
+    "host": [
+      "sub"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "math.linear",
+    "version": 1,
+    "inputs": [
+      "scalar",
+      "scalar",
+      "scalar"
+    ],
+    "output": "solution",
+    "body": [
+      "host",
+      "linear",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ],
+      [
+        "arg",
+        2
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          2,
+          1,
+          10
+        ],
+        [
+          "singleton",
+          {
+            "fraction": [
+              9,
+              2
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          "all"
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          "empty"
+        ]
+      ]
+    ],
+    "scope": "Solve ax+b=c over rationals",
+    "provenance": "researcher supplied",
+    "host": [
+      "linear"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "math.product",
+    "version": 1,
+    "inputs": [
+      "scalar",
+      "scalar"
+    ],
+    "output": "scalar",
+    "body": [
+      "host",
+      "mul",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          -2,
+          5
+        ],
+        -10
+      ]
+    ],
+    "scope": "Exact rational scalar semantics",
+    "provenance": "researcher supplied",
+    "host": [
+      "mul"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "math.ratio",
+    "version": 1,
+    "inputs": [
+      "scalar",
+      "scalar"
+    ],
+    "output": "scalar",
+    "body": [
+      "host",
+      "quotient",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          1,
+          2
+        ],
+        {
+          "fraction": [
+            1,
+            2
+          ]
+        }
+      ]
+    ],
+    "scope": "Exact rational scalar semantics",
+    "provenance": "researcher supplied",
+    "host": [
+      "quotient"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "math.sum",
+    "version": 1,
+    "inputs": [
+      "scalar",
+      "scalar"
+    ],
+    "output": "scalar",
+    "body": [
+      "host",
+      "add",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          -2,
+          3
+        ],
+        1
+      ]
+    ],
+    "scope": "Exact rational scalar semantics",
+    "provenance": "researcher supplied",
+    "host": [
+      "add"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "mechanics.equilibrium_si",
+    "version": 1,
+    "inputs": [
+      "N*m"
+    ],
+    "output": "bool",
+    "body": [
+      "host",
+      "eq",
+      [
+        "arg",
+        0
+      ],
+      [
+        "literal",
+        0
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          0
+        ],
+        true
+      ],
+      [
+        [
+          1
+        ],
+        false
+      ]
+    ],
+    "scope": "Zero net torque under supplied constraints",
+    "provenance": "researcher supplied",
+    "host": [
+      "eq"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "mechanics.moment_si",
+    "version": 1,
+    "inputs": [
+      "N",
+      "m"
+    ],
+    "output": "N*m",
+    "body": [
+      "host",
+      "mul",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          12,
+          -4
+        ],
+        -48
+      ]
+    ],
+    "scope": "Signed perpendicular arm, static",
+    "provenance": "researcher supplied",
+    "host": [
+      "mul"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "mechanics.net_moment",
+    "version": 1,
+    "inputs": [
+      "N*m",
+      "N*m"
+    ],
+    "output": "N*m",
+    "body": [
+      "host",
+      "add",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          -12,
+          16
+        ],
+        4
+      ]
+    ],
+    "scope": "Add torque contributions",
+    "provenance": "researcher supplied",
+    "host": [
+      "add"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "mechanics.required_arm",
+    "version": 1,
+    "inputs": [
+      "N*m",
+      "N"
+    ],
+    "output": "m",
+    "body": [
+      "host",
+      "quotient",
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          0
+        ]
+      ],
+      [
+        "host",
+        "positive",
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          72,
+          12
+        ],
+        6
+      ]
+    ],
+    "scope": "Moment magnitude divided by positive opposing load",
+    "provenance": "researcher supplied",
+    "host": [
+      "quotient",
+      "nonnegative",
+      "positive"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "mechanics.work",
+    "version": 1,
+    "inputs": [
+      "N",
+      "m"
+    ],
+    "output": "J",
+    "body": [
+      "host",
+      "mul",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          3,
+          4
+        ],
+        12
+      ]
+    ],
+    "scope": "Constant force parallel to displacement",
+    "provenance": "researcher supplied",
+    "host": [
+      "mul"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "objects.weight",
+    "version": 1,
+    "inputs": [
+      "objects",
+      "id"
+    ],
+    "output": "N",
+    "body": [
+      "host",
+      "nonnegative",
+      [
+        "host",
+        "property",
+        [
+          "arg",
+          0
+        ],
+        [
+          "arg",
+          1
+        ],
+        [
+          "literal",
+          2
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          [
+            [
+              "x",
+              4,
+              6
+            ]
+          ],
+          "x"
+        ],
+        6
+      ]
+    ],
+    "scope": "Records [ID, width in m, weight in N]",
+    "provenance": "researcher supplied",
+    "host": [
+      "nonnegative",
+      "property"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "objects.width",
+    "version": 1,
+    "inputs": [
+      "objects",
+      "id"
+    ],
+    "output": "m",
+    "body": [
+      "host",
+      "nonnegative",
+      [
+        "host",
+        "property",
+        [
+          "arg",
+          0
+        ],
+        [
+          "arg",
+          1
+        ],
+        [
+          "literal",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          [
+            [
+              "x",
+              4,
+              6
+            ]
+          ],
+          "x"
+        ],
+        4
+      ]
+    ],
+    "scope": "Records [ID, width in m, weight in N]",
+    "provenance": "researcher supplied",
+    "host": [
+      "nonnegative",
+      "property"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "spatial.area",
+    "version": 1,
+    "inputs": [
+      "m",
+      "m"
+    ],
+    "output": "m2",
+    "body": [
+      "host",
+      "mul",
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          0
+        ]
+      ],
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          3,
+          4
+        ],
+        12
+      ]
+    ],
+    "scope": "Rectangle",
+    "provenance": "researcher supplied",
+    "host": [
+      "mul",
+      "nonnegative",
+      "nonnegative"
+    ],
+    "dependency_consumers": 1
+  },
+  {
+    "id": "spatial.displacement",
+    "version": 1,
+    "inputs": [
+      "m",
+      "m"
+    ],
+    "output": "m",
+    "body": [
+      "host",
+      "sub",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          2,
+          3
+        ],
+        -1
+      ]
+    ],
+    "scope": "Signed difference x minus reference",
+    "provenance": "researcher supplied",
+    "host": [
+      "sub"
+    ],
+    "dependency_consumers": 1
+  },
+  {
+    "id": "spatial.distance",
+    "version": 1,
+    "inputs": [
+      "m",
+      "m"
+    ],
+    "output": "m",
+    "body": [
+      "host",
+      "abs",
+      [
+        "call",
+        "spatial.displacement",
+        [
+          "arg",
+          0
+        ],
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [
+      "spatial.displacement"
+    ],
+    "evidence": [
+      [
+        [
+          2,
+          3
+        ],
+        1
+      ]
+    ],
+    "scope": "One-dimensional distance",
+    "provenance": "researcher supplied",
+    "host": [
+      "abs"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "spatial.fits_axis",
+    "version": 1,
+    "inputs": [
+      "m",
+      "m"
+    ],
+    "output": "bool",
+    "body": [
+      "host",
+      "le",
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          0
+        ]
+      ],
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          5,
+          3
+        ],
+        false
+      ]
+    ],
+    "scope": "Nonnegative extent and aperture along a known axis",
+    "provenance": "researcher supplied",
+    "host": [
+      "le",
+      "nonnegative",
+      "nonnegative"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "spatial.volume",
+    "version": 1,
+    "inputs": [
+      "m",
+      "m",
+      "m"
+    ],
+    "output": "m3",
+    "body": [
+      "host",
+      "mul",
+      [
+        "call",
+        "spatial.area",
+        [
+          "arg",
+          0
+        ],
+        [
+          "arg",
+          1
+        ]
+      ],
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          2
+        ]
+      ]
+    ],
+    "dependencies": [
+      "spatial.area"
+    ],
+    "evidence": [
+      [
+        [
+          3,
+          4,
+          2
+        ],
+        24
+      ]
+    ],
+    "scope": "Rectangular tank",
+    "provenance": "researcher supplied",
+    "host": [
+      "mul",
+      "nonnegative"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "temporal.by_deadline",
+    "version": 1,
+    "inputs": [
+      "s",
+      "s"
+    ],
+    "output": "bool",
+    "body": [
+      "host",
+      "le",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          4,
+          5
+        ],
+        true
+      ]
+    ],
+    "scope": "Finish no later than deadline",
+    "provenance": "researcher supplied",
+    "host": [
+      "le"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "temporal.fill_duration",
+    "version": 1,
+    "inputs": [
+      "m3",
+      "m3/s"
+    ],
+    "output": "s",
+    "body": [
+      "host",
+      "quotient",
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          0
+        ]
+      ],
+      [
+        "host",
+        "positive",
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          24,
+          2
+        ],
+        12
+      ]
+    ],
+    "scope": "Constant positive inflow",
+    "provenance": "researcher supplied",
+    "host": [
+      "quotient",
+      "nonnegative",
+      "positive"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "temporal.finish",
+    "version": 1,
+    "inputs": [
+      "s",
+      "s"
+    ],
+    "output": "s",
+    "body": [
+      "host",
+      "add",
+      [
+        "arg",
+        0
+      ],
+      [
+        "host",
+        "nonnegative",
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          3,
+          8
+        ],
+        11
+      ]
+    ],
+    "scope": "Sequential start plus duration",
+    "provenance": "researcher supplied",
+    "host": [
+      "add",
+      "nonnegative"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "temporal.join",
+    "version": 1,
+    "inputs": [
+      "s",
+      "s"
+    ],
+    "output": "s",
+    "body": [
+      "host",
+      "max",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          3,
+          5
+        ],
+        5
+      ]
+    ],
+    "scope": "Earliest start after both supplied predecessor finish times",
+    "provenance": "researcher supplied",
+    "host": [
+      "max"
+    ],
+    "dependency_consumers": 0
+  },
+  {
+    "id": "temporal.remaining",
+    "version": 1,
+    "inputs": [
+      "s",
+      "s"
+    ],
+    "output": "s",
+    "body": [
+      "host",
+      "sub",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          12,
+          4
+        ],
+        8
+      ]
+    ],
+    "scope": "Deadline minus absolute release time; may be negative",
+    "provenance": "researcher supplied",
+    "host": [
+      "sub"
+    ],
+    "dependency_consumers": 0
+  }
+]
