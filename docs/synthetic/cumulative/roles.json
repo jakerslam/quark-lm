@@ -35,7 +35,6 @@
  ["mixed.series","electrical.series_pair","mixed.r1","mixed.r2"],
  ["mixed.equivalent","electrical.parallel","mixed.series","mixed.r3"],
  ["mixed.power","electrical.dissipation_vr","mixed.voltage","mixed.equivalent"],
- ["mixed.power","electrical.parallel_branch_draw","mixed.voltage","mixed.series","mixed.r3"],
  ["mixed.energy","electrical.steady_draw","mixed.power","mixed.duration","mixed.steady"],
  ["mixed.within_budget","electrical.energy_within","mixed.energy","mixed.budget"],
  ["kinematics.displacement","mechanics.accelerated_displacement","kinematics.initial_velocity","kinematics.acceleration","kinematics.duration","kinematics.constant"],
