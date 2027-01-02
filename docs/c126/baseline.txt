@@ -1,0 +1,4 @@
+mixed.power unsupported
+mixed.within_budget unsupported
+kinematics.displacement unsupported
+kinematics.final_velocity unsupported
