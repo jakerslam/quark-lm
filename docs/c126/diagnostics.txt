@@ -1,0 +1,6 @@
+Preference witness ['long.0', 'long.1'] stored quick
+EligibleIncumbent witness ['long.0', 'long.1'] stored long
+improve {"first": {"median_cpu_ms": 126.641, "new_seen": 0}, "shortest": {"median_cpu_ms": 113.724, "new_seen": 24}, "last": {"median_cpu_ms": 130.715, "new_seen": 0}, "novel": {"median_cpu_ms": 120.826, "new_seen": 24}}
+equal {"first": {"median_cpu_ms": 120.485, "new_seen": 0}, "shortest": {"median_cpu_ms": 107.021, "new_seen": 0}, "last": {"median_cpu_ms": 96.155, "new_seen": 0}, "novel": {"median_cpu_ms": 107.401, "new_seen": 24}}
+switch {"first": {"median_cpu_ms": 72.436, "new_seen": 24}, "shortest": {"median_cpu_ms": 69.14, "new_seen": 24}, "last": {"median_cpu_ms": 69.81, "new_seen": 24}, "novel": {"median_cpu_ms": 68.825, "new_seen": 24}}
+crowded {"first": {"median_cpu_ms": 349.955, "new_seen": 0}, "shortest": {"median_cpu_ms": 321.342, "new_seen": 24}, "last": {"median_cpu_ms": 316.692, "new_seen": 0}, "novel": {"median_cpu_ms": 306.84, "new_seen": 24}}

@@ -1,0 +1,11 @@
+c116 193
+c117 203
+c118 200
+344 earlier expectations + 596 guarded = 940 total
+Full-model and per-recipe portable restores replayed 288/288
+Cycle 122 independent outcome log replayed.
+178 correct per arm and portable recipe replays
+Cycle 123 reviewer log, 288 archived cases and 1,024 inverse probes replayed.
+incremental ordered-pair transitions 1944 {'unknown': 648, 'value': 972, 'inconsistent': 324}
+restored full-stream snapshots 504
+Foundations 125 withheld feasibility, exact and exhaustion replay passed.

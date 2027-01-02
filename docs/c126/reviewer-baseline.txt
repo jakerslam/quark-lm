@@ -1,0 +1,1 @@
+F125 {('mixed.power', 'unsupported'): 10, ('mixed.energy', 'unsupported'): 10, ('mixed.within_budget', 'unsupported'): 10, ('kinematics.displacement', 'unsupported'): 10, ('kinematics.final_velocity', 'unsupported'): 10} frozen graph optima 17

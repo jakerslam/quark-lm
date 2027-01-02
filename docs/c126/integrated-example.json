@@ -1,0 +1,96 @@
+{
+  "process": "conveyor-cell",
+  "fill_interval": "fill",
+  "facts": [
+    {
+      "id": "reservoir.length",
+      "role": "reservoir.length",
+      "type": "m",
+      "value": 2
+    },
+    {
+      "id": "reservoir.width",
+      "role": "reservoir.width",
+      "type": "m",
+      "value": 3
+    },
+    {
+      "id": "reservoir.depth",
+      "role": "reservoir.depth",
+      "type": "m",
+      "value": 5
+    },
+    {
+      "id": "reservoir.rate",
+      "role": "reservoir.rate",
+      "type": "m3/s",
+      "value": 5
+    },
+    {
+      "id": "mixed.r1",
+      "role": "mixed.r1",
+      "type": "ohm",
+      "value": 3
+    },
+    {
+      "id": "mixed.r2",
+      "role": "mixed.r2",
+      "type": "ohm",
+      "value": 5
+    },
+    {
+      "id": "mixed.r3",
+      "role": "mixed.r3",
+      "type": "ohm",
+      "value": 8
+    },
+    {
+      "id": "mixed.voltage",
+      "role": "mixed.voltage",
+      "type": "V",
+      "value": 12
+    },
+    {
+      "id": "mixed.steady",
+      "role": "mixed.steady",
+      "type": "bool",
+      "value": true
+    },
+    {
+      "id": "kinematics.initial_velocity",
+      "role": "kinematics.initial_velocity",
+      "type": "m/s",
+      "value": -2
+    },
+    {
+      "id": "kinematics.acceleration",
+      "role": "kinematics.acceleration",
+      "type": "m/s2",
+      "value": 1
+    },
+    {
+      "id": "kinematics.constant",
+      "role": "kinematics.constant",
+      "type": "bool",
+      "value": true
+    }
+  ],
+  "evidence": {
+    "covers": [
+      [
+        "conveyor-cell",
+        "fill"
+      ]
+    ],
+    "charges": [
+      [
+        "conveyor-cell",
+        "mains"
+      ]
+    ],
+    "budgets": {
+      "mains": 216,
+      "spare": 900
+    }
+  }
+}

@@ -1,0 +1,14 @@
+# Independent challenge record
+
+A separate same-workspace reviewer specified positive integer seeds and independent problem fixtures, sent their digests before the lock at `f2df823`, and released both files afterward. This is separated engineering review with disclosed task domains, not external replication. [Seeds](reviewer-seeds.json) · [Challenges](reviewer-challenges.json)
+
+- The [baseline log](reviewer-baseline.txt) reports all 50 withheld objective requests unsupported on Cycle 123. The reviewer independently derived five outcomes per circuit or motion setting, and enumerated 17 exact graph optima.
+- The [final canonical replay](reviewer-final.txt) verifies all 50 blinded cases, 50 symmetry variations and 18 negative cases. The post-lock subtraction leaves all five objectives intact. A boundary check found lost conditional assumptions in the integrated example. The adapter now forwards them. [Original diagnostic](reviewer-assumptions-initial.txt)
+- The routing checks add 273 single-field unknown mutations. The 290 reference results include 110 optimal, 27 feasible with unresolved optimality, 61 unknown and 92 infeasible. The local and relaxed gates found 38 and 59 safe arm exclusions. Crossing-partition and Pareto-prefix diagnostics require full fallback and preserve exhaustion under a smaller budget.
+- The reviewer found stale incumbent selection in all eight minimized policy probes. The recorded witness was valid while the stored preference could still point to an unavailable path. The original research mechanism and its negative result remain available. A post-lock eligibility-aware subclass verifies the repair in the minimized case only.
+- Continued-success tests found the improved path under novelty triggering on 24 of 24 seeds, including a masked variant with equal branch row counts. The full-history CPU archive must be considered separately from the reviewer’s work proxy. A conventional optimistic time ordering beat the proxy in both visible and masked variants.
+- The separate recomputation verifies both recorded capability sets and the archived coverage and phase arithmetic over 184,320 route records. It reports a negative paired CPU difference for novelty triggering against the fastest full-coverage conventional control in each of the six regimes. [Independent recomputation](reviewer-recompute.txt)
+
+The fixture authors supplied role names, applicability statements and topology boundaries. Research branches differ in actual connectivity but are generated. The observed economics do not establish a general cost model for choosing among independently acquired concepts.
+
+Replay with `python reviewer.py` and `python reviewer-recompute.py confirmatory.jsonl.gz` from `docs/c126`. The original source is recoverable from the implementation lock. The report separates the locked experiment, the canonical subtraction, and the exploratory repair.

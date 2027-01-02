@@ -1,0 +1,2 @@
+{'mixed.power': 24, 'mixed.energy': 24, 'mixed.within_budget': 24, 'kinematics.displacement': 24, 'kinematics.final_velocity': 24}
+canonical and portable restored requests 120

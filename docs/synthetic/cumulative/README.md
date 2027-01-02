@@ -50,3 +50,7 @@ Each producer is still an ordinary canonical definition. When several producers 
 ## Cycle 123
 
 The [Cycle 123 model](../../c123/README.md) adds constrained inverses, signed net volume change, and two-interval energy feasibility. The structured formulation interface uses explicit constant-rate attestations where needed. A mass solution is tagged as `["singleton", value]`, `["domain", "positive"]`, or `["empty"]`. Quantities whose valid domain includes zero can return `["domain", "nonnegative"]`. Try `python formulation.py ../../c123/plan-example.json` from this directory.
+
+## Cycle 126
+
+The [Cycle 126 report](../../c126/README.md) introduces an ideal mixed series-parallel circuit and signed constant-acceleration kinematics. The canonical resolver uses the existing typed roles and execution contract. Run `python ../../c126/integration.py` from this directory to replay the linked reservoir, circuit and motion example.

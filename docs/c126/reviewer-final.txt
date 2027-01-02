@@ -1,0 +1,37 @@
+disabled cheaper incumbent last actual arm1 winner arm0
+relaxation excludes incumbent last actual arm1 winner arm0
+disabled cheaper incumbent eps05 actual arm1 winner arm0
+relaxation excludes incumbent eps05 actual arm1 winner arm0
+disabled cheaper incumbent eps20 actual arm1 winner arm0
+relaxation excludes incumbent eps20 actual arm1 winner arm0
+disabled cheaper incumbent novel actual arm1 winner arm0
+relaxation excludes incumbent novel actual arm1 winner arm0
+equations {('frozen', 'formulated'): 50, ('sign and series symmetry', 'formulated'): 30, ('reverse axis', 'formulated'): 20} negative cases {('mixed.within_budget', 'blocked'): 8, ('mixed.within_budget', 'unknown'): 3, ('mixed.within_budget', 'ambiguous'): 1, ('kinematics.displacement', 'blocked'): 2, ('kinematics.displacement', 'unknown'): 3, ('kinematics.displacement', 'ambiguous'): 1}
+exact pessimistic/optimistic statuses {'optimal': 110, 'feasible': 27, 'unknown': 61, 'infeasible': 92} exclusions {'relaxed': 59, 'local': 38}
+witness contract {('none', 'verified'): 137, ('local', 'verified'): 137, ('relaxed', 'verified'): 137, ('none', 'unknown'): 61, ('local', 'unknown'): 61, ('relaxed', 'unknown'): 61, ('none', 'infeasible'): 92, ('local', 'infeasible'): 92, ('relaxed', 'infeasible'): 92}
+cross-arm solution none 0 excluded verified zero calls exhausted
+cross-arm solution local 1 excluded verified zero calls exhausted
+cross-arm solution relaxed 2 excluded verified zero calls exhausted
+checkpoint tradeoff 2 exhausted
+checkpoint tradeoff 3 verified
+streams shortcut last {'proxy': 29184, 'explore': 0, 'visited': 0, 'choices': 0, 'last16': 0, 'retained': 0}
+streams shortcut eps05 {'proxy': 17088, 'explore': 80, 'visited': 21, 'choices': 864, 'last16': 289, 'retained': 21}
+streams shortcut eps20 {'proxy': 13378, 'explore': 334, 'visited': 24, 'choices': 1129, 'last16': 292, 'retained': 24}
+streams shortcut novel {'proxy': 8786, 'explore': 76, 'visited': 24, 'choices': 1457, 'last16': 369, 'retained': 24}
+streams shortcut uniform {'proxy': 19062, 'explore': 0, 'visited': 24, 'choices': 723, 'last16': 182, 'retained': 0}
+streams shortcut smallest {'proxy': 7680, 'explore': 0, 'visited': 24, 'choices': 1536, 'last16': 384, 'retained': 0}
+streams shortcut timebound {'proxy': 7680, 'explore': 0, 'visited': 24, 'choices': 1536, 'last16': 384, 'retained': 0}
+streams masked last {'proxy': 29184, 'explore': 0, 'visited': 0, 'choices': 0, 'last16': 0, 'retained': 0}
+streams masked eps05 {'proxy': 23136, 'explore': 80, 'visited': 21, 'choices': 864, 'last16': 289, 'retained': 21}
+streams masked eps20 {'proxy': 21281, 'explore': 334, 'visited': 24, 'choices': 1129, 'last16': 292, 'retained': 24}
+streams masked novel {'proxy': 18985, 'explore': 76, 'visited': 24, 'choices': 1457, 'last16': 369, 'retained': 24}
+streams masked uniform {'proxy': 24123, 'explore': 0, 'visited': 24, 'choices': 723, 'last16': 182, 'retained': 0}
+streams masked smallest {'proxy': 29184, 'explore': 0, 'visited': 0, 'choices': 0, 'last16': 0, 'retained': 0}
+streams masked timebound {'proxy': 18432, 'explore': 0, 'visited': 24, 'choices': 1536, 'last16': 384, 'retained': 0}
+streams control last {'proxy': 29184, 'explore': 0, 'visited': 0, 'choices': 0, 'last16': 0, 'retained': 0}
+streams control eps05 {'proxy': 29664, 'explore': 80, 'visited': 21, 'choices': 80, 'last16': 22, 'retained': 0}
+streams control eps20 {'proxy': 31188, 'explore': 334, 'visited': 24, 'choices': 334, 'last16': 92, 'retained': 0}
+streams control novel {'proxy': 29640, 'explore': 76, 'visited': 24, 'choices': 76, 'last16': 15, 'retained': 0}
+streams control uniform {'proxy': 33522, 'explore': 0, 'visited': 24, 'choices': 723, 'last16': 182, 'retained': 0}
+streams control smallest {'proxy': 29184, 'explore': 0, 'visited': 0, 'choices': 0, 'last16': 0, 'retained': 0}
+streams control timebound {'proxy': 29184, 'explore': 0, 'visited': 0, 'choices': 0, 'last16': 0, 'retained': 0}

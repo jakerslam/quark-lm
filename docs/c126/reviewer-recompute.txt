@@ -1,0 +1,81 @@
+capability-locked.jsonl 120 independent equations passed
+capability-raw.jsonl 120 independent equations passed
+archived streams 1440 requests {'verified': 181188, 'exhausted': 3132}
+crowded direct/none CPU ms median 344.333 verified 3072 new path 1920 exploration 0
+crowded eps05/relaxed CPU ms median 336.041 verified 3072 new path 1185 exploration 95
+crowded eps20/relaxed CPU ms median 345.614 verified 3072 new path 1443 exploration 404
+crowded fixed/local CPU ms median 217.124 verified 3072 new path 0 exploration 0
+crowded fixed/relaxed CPU ms median 365.54 verified 3072 new path 0 exploration 0
+crowded last/relaxed CPU ms median 346.808 verified 3072 new path 0 exploration 0
+crowded novel/relaxed CPU ms median 349.267 verified 3072 new path 1830 exploration 87
+crowded uniform/local CPU ms median 301.267 verified 1506 new path 527 exploration 0
+crowded uniform/none CPU ms median 206.005 verified 1506 new path 527 exploration 0
+crowded uniform/relaxed CPU ms median 344.768 verified 3072 new path 920 exploration 0
+paired CPU saving vs best complete crowded eps05/relaxed fixed/local median % -58.21 central sign interval % -63.24 -48.79
+paired CPU saving vs best complete crowded eps20/relaxed fixed/local median % -55.41 central sign interval % -59.94 -51.7
+paired CPU saving vs best complete crowded novel/relaxed fixed/local median % -56.23 central sign interval % -63.34 -51.17
+equal direct/none CPU ms median 63.989 verified 3072 new path 0 exploration 0
+equal eps05/relaxed CPU ms median 70.025 verified 3072 new path 95 exploration 95
+equal eps20/relaxed CPU ms median 71.783 verified 3072 new path 404 exploration 404
+equal fixed/local CPU ms median 49.316 verified 3072 new path 0 exploration 0
+equal fixed/relaxed CPU ms median 72.552 verified 3072 new path 0 exploration 0
+equal last/relaxed CPU ms median 71.424 verified 3072 new path 0 exploration 0
+equal novel/relaxed CPU ms median 68.304 verified 3072 new path 87 exploration 87
+equal uniform/local CPU ms median 65.409 verified 3072 new path 946 exploration 0
+equal uniform/none CPU ms median 50.347 verified 3072 new path 946 exploration 0
+equal uniform/relaxed CPU ms median 69.865 verified 3072 new path 920 exploration 0
+paired CPU saving vs best complete equal eps05/relaxed fixed/local median % -42.9 central sign interval % -51.81 -36.1
+paired CPU saving vs best complete equal eps20/relaxed fixed/local median % -45.52 central sign interval % -58.52 -34.35
+paired CPU saving vs best complete equal novel/relaxed fixed/local median % -40.16 central sign interval % -46.2 -35.83
+fresh direct/none CPU ms median 59.484 verified 3072 new path 1920 exploration 0
+fresh eps05/relaxed CPU ms median 72.37 verified 3072 new path 1681 exploration 96
+fresh eps20/relaxed CPU ms median 71.62 verified 3072 new path 1478 exploration 397
+fresh fixed/local CPU ms median 52.92 verified 3072 new path 0 exploration 0
+fresh fixed/relaxed CPU ms median 77.733 verified 3072 new path 0 exploration 0
+fresh last/relaxed CPU ms median 75.546 verified 3072 new path 0 exploration 0
+fresh novel/relaxed CPU ms median 70.471 verified 3072 new path 1821 exploration 88
+fresh uniform/local CPU ms median 69.066 verified 3072 new path 946 exploration 0
+fresh uniform/none CPU ms median 52.194 verified 3072 new path 946 exploration 0
+fresh uniform/relaxed CPU ms median 72.746 verified 3072 new path 920 exploration 0
+paired CPU saving vs best complete fresh eps05/relaxed uniform/none median % -37.06 central sign interval % -48.4 -28.98
+paired CPU saving vs best complete fresh eps20/relaxed uniform/none median % -38.27 central sign interval % -49.89 -32.41
+paired CPU saving vs best complete fresh novel/relaxed uniform/none median % -34.0 central sign interval % -42.42 -30.41
+improve direct/none CPU ms median 60.649 verified 3072 new path 1920 exploration 0
+improve eps05/relaxed CPU ms median 71.92 verified 3072 new path 1185 exploration 95
+improve eps20/relaxed CPU ms median 71.786 verified 3072 new path 1443 exploration 404
+improve fixed/local CPU ms median 52.04 verified 3072 new path 0 exploration 0
+improve fixed/relaxed CPU ms median 74.796 verified 3072 new path 0 exploration 0
+improve last/relaxed CPU ms median 75.041 verified 3072 new path 0 exploration 0
+improve novel/relaxed CPU ms median 71.24 verified 3072 new path 1830 exploration 87
+improve uniform/local CPU ms median 68.78 verified 3072 new path 946 exploration 0
+improve uniform/none CPU ms median 50.26 verified 3072 new path 946 exploration 0
+improve uniform/relaxed CPU ms median 71.246 verified 3072 new path 920 exploration 0
+paired CPU saving vs best complete improve eps05/relaxed uniform/none median % -43.24 central sign interval % -55.68 -38.23
+paired CPU saving vs best complete improve eps20/relaxed uniform/none median % -43.8 central sign interval % -48.24 -30.27
+paired CPU saving vs best complete improve novel/relaxed uniform/none median % -37.0 central sign interval % -44.04 -31.3
+rotated direct/none CPU ms median 62.156 verified 3072 new path 1920 exploration 0
+rotated eps05/relaxed CPU ms median 69.256 verified 3072 new path 1825 exploration 95
+rotated eps20/relaxed CPU ms median 72.49 verified 3072 new path 1516 exploration 404
+rotated fixed/local CPU ms median 52.191 verified 3072 new path 0 exploration 0
+rotated fixed/relaxed CPU ms median 73.73 verified 3072 new path 0 exploration 0
+rotated last/relaxed CPU ms median 69.252 verified 3072 new path 1920 exploration 0
+rotated novel/relaxed CPU ms median 70.259 verified 3072 new path 1833 exploration 87
+rotated uniform/local CPU ms median 67.729 verified 3072 new path 946 exploration 0
+rotated uniform/none CPU ms median 50.861 verified 3072 new path 946 exploration 0
+rotated uniform/relaxed CPU ms median 70.035 verified 3072 new path 920 exploration 0
+paired CPU saving vs best complete rotated eps05/relaxed uniform/none median % -34.44 central sign interval % -44.56 -19.01
+paired CPU saving vs best complete rotated eps20/relaxed uniform/none median % -43.67 central sign interval % -53.47 -33.93
+paired CPU saving vs best complete rotated novel/relaxed uniform/none median % -37.5 central sign interval % -43.07 -31.4
+switch direct/none CPU ms median 63.482 verified 3072 new path 1152 exploration 0
+switch eps05/relaxed CPU ms median 71.751 verified 3072 new path 1152 exploration 0
+switch eps20/relaxed CPU ms median 71.949 verified 3072 new path 1152 exploration 0
+switch fixed/local CPU ms median 54.286 verified 3072 new path 1152 exploration 0
+switch fixed/relaxed CPU ms median 68.794 verified 3072 new path 1152 exploration 0
+switch last/relaxed CPU ms median 69.885 verified 3072 new path 1152 exploration 0
+switch novel/relaxed CPU ms median 74.155 verified 3072 new path 1152 exploration 0
+switch uniform/local CPU ms median 76.415 verified 3072 new path 1152 exploration 0
+switch uniform/none CPU ms median 56.966 verified 3072 new path 1152 exploration 0
+switch uniform/relaxed CPU ms median 70.478 verified 3072 new path 1152 exploration 0
+paired CPU saving vs best complete switch eps05/relaxed fixed/local median % -30.45 central sign interval % -46.26 -20.71
+paired CPU saving vs best complete switch eps20/relaxed fixed/local median % -31.82 central sign interval % -35.81 -24.97
+paired CPU saving vs best complete switch novel/relaxed fixed/local median % -33.11 central sign interval % -43.49 -22.04

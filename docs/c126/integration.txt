@@ -1,0 +1,6 @@
+{
+  "mixed.within_budget": true,
+  "kinematics.displacement": 6,
+  "kinematics.final_velocity": 4,
+  "reservoir.duration": 6
+}
