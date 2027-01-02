@@ -456,5 +456,167 @@
     ],
     "scope": "Elapsed nonnegative time for signed displacement at constant signed velocity along one axis",
     "provenance": "Cycle 123 researcher supplied"
+  },
+  {
+    "id": "mechanics.accelerated_displacement",
+    "version": 1,
+    "inputs": [
+      "m/s",
+      "m/s2",
+      "s",
+      "bool"
+    ],
+    "output": "m",
+    "body": [
+      "host",
+      "require",
+      [
+        "arg",
+        3
+      ],
+      [
+        "host",
+        "mul",
+        [
+          "host",
+          "add",
+          [
+            "arg",
+            0
+          ],
+          [
+            "host",
+            "quotient",
+            [
+              "host",
+              "mul",
+              [
+                "arg",
+                1
+              ],
+              [
+                "host",
+                "nonnegative",
+                [
+                  "arg",
+                  2
+                ]
+              ]
+            ],
+            [
+              "literal",
+              2
+            ]
+          ]
+        ],
+        [
+          "arg",
+          2
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          2,
+          3,
+          3,
+          true
+        ],
+        {
+          "fraction": [
+            39,
+            2
+          ]
+        }
+      ],
+      [
+        [
+          6,
+          -4,
+          4,
+          true
+        ],
+        -8
+      ],
+      [
+        [
+          4,
+          7,
+          0,
+          true
+        ],
+        0
+      ]
+    ],
+    "scope": "Signed change in position on one axis at constant signed acceleration over nonnegative elapsed time",
+    "provenance": "Cycle 126 researcher supplied"
+  },
+  {
+    "id": "mechanics.accelerated_velocity",
+    "version": 1,
+    "inputs": [
+      "m/s",
+      "m/s2",
+      "s",
+      "bool"
+    ],
+    "output": "m/s",
+    "body": [
+      "host",
+      "require",
+      [
+        "arg",
+        3
+      ],
+      [
+        "host",
+        "add",
+        [
+          "arg",
+          0
+        ],
+        [
+          "host",
+          "mul",
+          [
+            "arg",
+            1
+          ],
+          [
+            "host",
+            "nonnegative",
+            [
+              "arg",
+              2
+            ]
+          ]
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          6,
+          -4,
+          4,
+          true
+        ],
+        -10
+      ],
+      [
+        [
+          3,
+          7,
+          0,
+          true
+        ],
+        3
+      ]
+    ],
+    "scope": "Signed final velocity on one axis at constant signed acceleration over nonnegative elapsed time",
+    "provenance": "Cycle 126 researcher supplied"
   }
 ]

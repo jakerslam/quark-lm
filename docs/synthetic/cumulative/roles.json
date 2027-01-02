@@ -31,5 +31,13 @@
  ["plan.energy_1","electrical.steady_draw","plan.power_1","plan.duration_1","plan.steady_1"],
  ["plan.energy_2","electrical.steady_draw","plan.power_2","plan.duration_2","plan.steady_2"],
  ["plan.total_energy","electrical.total_energy","plan.energy_1","plan.energy_2"],
- ["plan.within_budget","electrical.energy_within","plan.total_energy","plan.budget"]
+ ["plan.within_budget","electrical.energy_within","plan.total_energy","plan.budget"],
+ ["mixed.series","electrical.series_pair","mixed.r1","mixed.r2"],
+ ["mixed.equivalent","electrical.parallel","mixed.series","mixed.r3"],
+ ["mixed.power","electrical.dissipation_vr","mixed.voltage","mixed.equivalent"],
+ ["mixed.power","electrical.parallel_branch_draw","mixed.voltage","mixed.series","mixed.r3"],
+ ["mixed.energy","electrical.steady_draw","mixed.power","mixed.duration","mixed.steady"],
+ ["mixed.within_budget","electrical.energy_within","mixed.energy","mixed.budget"],
+ ["kinematics.displacement","mechanics.accelerated_displacement","kinematics.initial_velocity","kinematics.acceleration","kinematics.duration","kinematics.constant"],
+ ["kinematics.final_velocity","mechanics.accelerated_velocity","kinematics.initial_velocity","kinematics.acceleration","kinematics.duration","kinematics.constant"]
 ]

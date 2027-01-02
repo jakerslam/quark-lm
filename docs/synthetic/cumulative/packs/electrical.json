@@ -567,5 +567,107 @@
     ],
     "scope": "Sum of separately accounted nonnegative expenditures for a common energy budget",
     "provenance": "Cycle 123 researcher supplied"
+  },
+  {
+    "id": "electrical.series_pair",
+    "version": 1,
+    "inputs": [
+      "ohm",
+      "ohm"
+    ],
+    "output": "ohm",
+    "body": [
+      "host",
+      "add",
+      [
+        "host",
+        "positive",
+        [
+          "arg",
+          0
+        ]
+      ],
+      [
+        "host",
+        "positive",
+        [
+          "arg",
+          1
+        ]
+      ]
+    ],
+    "dependencies": [],
+    "evidence": [
+      [
+        [
+          3,
+          5
+        ],
+        8
+      ]
+    ],
+    "scope": "Two ideal positive resistors connected in series",
+    "provenance": "Cycle 126 researcher supplied"
+  },
+  {
+    "id": "electrical.parallel_branch_draw",
+    "version": 1,
+    "inputs": [
+      "V",
+      "ohm",
+      "ohm"
+    ],
+    "output": "W",
+    "body": [
+      "host",
+      "add",
+      [
+        "call",
+        "electrical.dissipation_vr",
+        [
+          "arg",
+          0
+        ],
+        [
+          "arg",
+          1
+        ]
+      ],
+      [
+        "call",
+        "electrical.dissipation_vr",
+        [
+          "arg",
+          0
+        ],
+        [
+          "arg",
+          2
+        ]
+      ]
+    ],
+    "dependencies": [
+      "electrical.dissipation_vr"
+    ],
+    "evidence": [
+      [
+        [
+          6,
+          4,
+          6
+        ],
+        15
+      ],
+      [
+        [
+          0,
+          4,
+          6
+        ],
+        0
+      ]
+    ],
+    "scope": "Total draw from two positive resistive branches at the same ideal steady DC source voltage",
+    "provenance": "Cycle 126 researcher supplied"
   }
 ]
